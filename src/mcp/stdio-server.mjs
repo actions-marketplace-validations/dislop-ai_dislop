@@ -22,7 +22,7 @@ export const LOCAL_MCP_TOOLS = [
   {
     name: "dislop_check",
     description:
-      "Inspect a file or inline text for objective delivery Defects and non-blocking editorial Suggestions (returns compact agent report + dislop.report/1).",
+      "Inspect a file or inline text for objective delivery Defects and non-blocking editorial Suggestions (returns compact agent report + dislop.report/1). Provide either filePath or text.",
     annotations: {
       readOnlyHint: true,
       idempotentHint: true,
@@ -31,12 +31,13 @@ export const LOCAL_MCP_TOOLS = [
     },
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       properties: {
-        filePath: { type: "string", description: "Path to local file on disk" },
-        text: { type: "string", description: "Inline document text when checking unsaved content" },
+        filePath: { type: "string", description: "Mutually exclusive with text: path to local file on disk" },
+        text: { type: "string", description: "Mutually exclusive with filePath: inline document text when checking unsaved content" },
         format: {
           type: "string",
-          description: "Document format extension when passing inline text (e.g., md, html, jsx)",
+          description: "Document format extension when passing inline text (e.g., md, html, jsx); ignored when filePath is provided",
         },
         packs: {
           type: "array",
@@ -60,6 +61,7 @@ export const LOCAL_MCP_TOOLS = [
     },
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       required: ["filePath"],
       properties: {
         filePath: { type: "string" },
@@ -81,6 +83,7 @@ export const LOCAL_MCP_TOOLS = [
     },
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       required: ["beforeText", "afterText"],
       properties: {
         beforeText: { type: "string" },
@@ -99,10 +102,59 @@ export const LOCAL_MCP_TOOLS = [
     },
     inputSchema: {
       type: "object",
+      additionalProperties: false,
       properties: {},
     },
   },
 ];
+
+function validateToolArguments(toolDef, rawArgs) {
+  if (rawArgs === undefined) {
+    rawArgs = {};
+  }
+  if (typeof rawArgs !== "object" || rawArgs === null || Array.isArray(rawArgs)) {
+    throw new Error(`'arguments' for ${toolDef.name} must be a JSON object.`);
+  }
+  const schema = toolDef.inputSchema || {};
+  const props = schema.properties || {};
+  const allowedKeys = Object.keys(props);
+
+  if (schema.additionalProperties === false) {
+    for (const key of Object.keys(rawArgs)) {
+      if (!Object.prototype.hasOwnProperty.call(props, key)) {
+        const hint = allowedKeys.length > 0 ? allowedKeys.join(", ") : "(none)";
+        throw new Error(`Unknown argument '${key}' for ${toolDef.name}. Allowed arguments: ${hint}.`);
+      }
+    }
+  }
+
+  for (const reqKey of schema.required || []) {
+    if (rawArgs[reqKey] === undefined || rawArgs[reqKey] === null) {
+      throw new Error(`${toolDef.name} requires '${reqKey}'.`);
+    }
+  }
+
+  for (const [key, propSchema] of Object.entries(props)) {
+    const val = rawArgs[key];
+    if (val === undefined) continue;
+    if (propSchema.type === "string" && typeof val !== "string") {
+      throw new Error(`Argument '${key}' for ${toolDef.name} must be a string.`);
+    }
+    if (propSchema.type === "boolean" && typeof val !== "boolean") {
+      throw new Error(`Argument '${key}' for ${toolDef.name} must be a boolean.`);
+    }
+    if (propSchema.type === "array") {
+      if (!Array.isArray(val) || (propSchema.items?.type === "string" && val.some((item) => typeof item !== "string"))) {
+        throw new Error(`Argument '${key}' for ${toolDef.name} must be an array of strings.`);
+      }
+    }
+    if (Array.isArray(propSchema.enum) && !propSchema.enum.includes(val)) {
+      throw new Error(`Argument '${key}' for ${toolDef.name} must be one of: ${propSchema.enum.join(", ")}.`);
+    }
+  }
+
+  return rawArgs;
+}
 
 export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = process.env } = {}) {
   if (!msg || typeof msg !== "object") {
@@ -157,8 +209,30 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
     }
 
     if (method === "tools/call") {
+      if (params !== undefined && (typeof params !== "object" || params === null || Array.isArray(params))) {
+        return {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32602, message: "Invalid params: expected an object" },
+        };
+      }
       const toolName = params?.name;
-      const args = params?.arguments || {};
+      if (typeof toolName !== "string" || !toolName) {
+        return {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32602, message: "Invalid params: 'name' must be a non-empty string" },
+        };
+      }
+      const toolDef = LOCAL_MCP_TOOLS.find((t) => t.name === toolName);
+      if (!toolDef) {
+        return {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32601, message: `Unknown tool '${toolName}'` },
+        };
+      }
+      const args = validateToolArguments(toolDef, params?.arguments);
 
       if (toolName === "dislop_packs") {
         const packs = listBuiltinPackIds();
@@ -174,7 +248,7 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
 
       if (toolName === "dislop_verify") {
         const startedAt = Date.now();
-        const res = verifyDocumentRevision(String(args.beforeText || ""), String(args.afterText || ""));
+        const res = verifyDocumentRevision(args.beforeText, args.afterText);
         try {
           const cfg = resolveLayeredConfig({ cwd, env });
           recordWorklogEntry(
@@ -206,8 +280,18 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
       }
 
       if (toolName === "dislop_check") {
+        if (args.filePath !== undefined && args.text !== undefined) {
+          throw new Error("Provide either 'filePath' or 'text' to dislop_check, not both.");
+        }
+        if (args.filePath !== undefined && !args.filePath.trim()) {
+          throw new Error("dislop_check requires a non-empty 'filePath'.");
+        }
+        const ext = String(args.format || "md").replace(/^\./, "");
+        if (!/^[a-z0-9_-]+$/i.test(ext)) {
+          throw new Error("Invalid 'format' extension for dislop_check.");
+        }
         const startedAt = Date.now();
-        let targetPath = args.filePath ? path.resolve(cwd, String(args.filePath)) : null;
+        let targetPath = args.filePath !== undefined ? path.resolve(cwd, args.filePath) : null;
         let tmpFile = null;
 
         try {
@@ -215,7 +299,6 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
             if (typeof args.text !== "string") {
               throw new Error("Provide either 'filePath' or 'text' to dislop_check.");
             }
-            const ext = String(args.format || "md").replace(/^\./, "");
             tmpFile = path.join(
               os.tmpdir(),
               `dislop-mcp-${process.pid}-${crypto.randomBytes(4).toString("hex")}.${ext}`,
@@ -273,11 +356,11 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
       }
 
       if (toolName === "dislop_fix_safe") {
-        if (!args.filePath) {
+        if (!args.filePath.trim()) {
           throw new Error("dislop_fix_safe requires 'filePath'.");
         }
         const startedAt = Date.now();
-        const targetPath = path.resolve(cwd, String(args.filePath));
+        const targetPath = path.resolve(cwd, args.filePath);
         const config = resolveLayeredConfig({
           cwd,
           env,

@@ -307,6 +307,151 @@ test("Subcommands (init, login/logout, voice, model, packs, verify, doctor) and 
       { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
     );
     assert.equal(verifyReply.result.structuredContent.ok, false);
+
+    // Strict schema & argument guards (prevent silent false-pass and accidental disk writes)
+    const toolsListReply = await handleMcpJsonRpcRequest(
+      { jsonrpc: "2.0", id: 4, method: "tools/list" },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(toolsListReply.result.tools.length, 4);
+    for (const t of toolsListReply.result.tools) {
+      assert.equal(t.inputSchema.additionalProperties, false);
+    }
+
+    // Cloud field names (before/after) or missing/non-string fields must return isError: true instead of ok: true
+    const wrongFieldVerify = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: {
+          name: "dislop_verify",
+          arguments: {
+            before: "Latency stayed at 37ms.",
+            after: "Latency improved.",
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(wrongFieldVerify.result.isError, true);
+    assert.match(wrongFieldVerify.result.content[0].text, /Unknown argument 'before'/);
+
+    const missingAfterVerify = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 6,
+        method: "tools/call",
+        params: {
+          name: "dislop_verify",
+          arguments: {
+            beforeText: "Latency stayed at 37ms.",
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(missingAfterVerify.result.isError, true);
+    assert.match(missingAfterVerify.result.content[0].text, /requires 'afterText'/);
+
+    // Explicit empty afterText ("") is a valid string and must fail fact check when numbers are deleted
+    const emptyRevisionVerify = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 7,
+        method: "tools/call",
+        params: {
+          name: "dislop_verify",
+          arguments: {
+            beforeText: "Latency stayed at 37ms.",
+            afterText: "",
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(emptyRevisionVerify.result.isError, undefined);
+    assert.equal(emptyRevisionVerify.result.structuredContent.ok, false);
+
+    // Misspelled dryRun (e.g. dry_run: true) or string "false" must fail closed before mutating disk
+    const fixGuardFile = path.join(root, "guard-fix.md");
+    const fixGuardOriginal = "Certainly! Here is your summary.\n\nLatency stayed at 37ms.\n";
+    fs.writeFileSync(fixGuardFile, fixGuardOriginal, "utf8");
+    const misspelledDryRun = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 8,
+        method: "tools/call",
+        params: {
+          name: "dislop_fix_safe",
+          arguments: {
+            filePath: "guard-fix.md",
+            dry_run: true,
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(misspelledDryRun.result.isError, true);
+    assert.equal(fs.readFileSync(fixGuardFile, "utf8"), fixGuardOriginal);
+
+    const stringDryRun = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 9,
+        method: "tools/call",
+        params: {
+          name: "dislop_fix_safe",
+          arguments: {
+            filePath: "guard-fix.md",
+            dryRun: "false",
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(stringDryRun.result.isError, true);
+    assert.equal(fs.readFileSync(fixGuardFile, "utf8"), fixGuardOriginal);
+
+    // dislop_check rejects passing both filePath and text, or cloud singular 'pack'
+    const bothCheckArgs = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 10,
+        method: "tools/call",
+        params: {
+          name: "dislop_check",
+          arguments: {
+            filePath: "guard-fix.md",
+            text: "Inline text",
+          },
+        },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(bothCheckArgs.result.isError, true);
+
+    const unknownToolReply = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 11,
+        method: "tools/call",
+        params: { name: "dislop_nonexistent", arguments: {} },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(unknownToolReply.error.code, -32601);
+
+    const malformedNameReply = await handleMcpJsonRpcRequest(
+      {
+        jsonrpc: "2.0",
+        id: 12,
+        method: "tools/call",
+        params: { name: Object.create(null), arguments: {} },
+      },
+      { cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } },
+    );
+    assert.equal(malformedNameReply.error.code, -32602);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
