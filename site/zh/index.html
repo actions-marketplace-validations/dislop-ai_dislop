@@ -197,7 +197,7 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">去 AI 味才是真正的生产力！</h1>
-            <p class="lead-sub" data-i18n="lead.sub">专用的 AI 味检查工具。在文档、网页和 Word/PPT 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。</p>
+            <p class="lead-sub" data-i18n="lead.sub">专用的 AI 味检查工具。在文档、网页、Word/PPT 和 PDF 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。</p>
           </div>
 
           <div class="hero-cta-row">
@@ -213,6 +213,16 @@
             <div class="cmd-box is-prompt">
               <code id="hero-prompt" data-i18n="lead.promptText">请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">复制发给 Agent</button>
+            </div>
+            <div class="hero-daily-row">
+              <div class="hero-daily-top">
+                <span class="hero-daily-label" data-i18n="lead.dailyLabel">装好后日常一句</span>
+              </div>
+              <div class="hero-daily-bubble">
+                <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">这个 PDF 要 dislop 一轮，包括文案和平面设计</code>
+                <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">复制</button>
+              </div>
+              <p class="hero-daily-note" data-i18n="lead.dailyNote">离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 锁死数字与链接。</p>
             </div>
           </div>
         </div>
@@ -423,7 +433,7 @@
           <ol class="setup-ledger">
             <li>
               <h3 data-i18n="surf.w1Title">纯文档 Agent Skill</h3>
-              <p data-i18n="surf.w1Desc">按文体整理的写作与界面避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完再调用本地 CLI 自检。</p>
+              <p data-i18n="surf.w1Desc">按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完后先跑本地 CLI 扫硬伤与链接、PDF 逐页看图审平面设计，再用 dislop verify 锁死数字无丢失。</p>
             </li>
             <li>
               <h3 data-i18n="surf.w2Title">开源本地 CLI 与插件</h3>
@@ -459,6 +469,9 @@
           <pre class="code-pre" id="snippet-panel" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0"><code id="snippet-code"><!-- BUILD:DEFAULT_SNIPPET -->
 # 复制下面这句话发给你的 Agent（自动评估、安装并试跑）：
 请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。
+
+# 装好后日常一句话就能触发全套审校：
+这个 PDF 要 dislop 一轮，包括文案和平面设计
 <!-- /BUILD:DEFAULT_SNIPPET --></code></pre>
         </div>
       </div>

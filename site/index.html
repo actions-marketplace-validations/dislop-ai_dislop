@@ -197,7 +197,7 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Cutting AI slop is real productivity.</h1>
-            <p class="lead-sub" data-i18n="lead.sub">A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, and PowerPoint before you ship. Connects in one command and runs offline by default.</p>
+            <p class="lead-sub" data-i18n="lead.sub">A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</p>
           </div>
 
           <div class="hero-cta-row">
@@ -213,6 +213,16 @@
             <div class="cmd-box is-prompt">
               <code id="hero-prompt" data-i18n="lead.promptText">Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">Copy for agent</button>
+            </div>
+            <div class="hero-daily-row">
+              <div class="hero-daily-top">
+                <span class="hero-daily-label" data-i18n="lead.dailyLabel">Once installed, just say</span>
+              </div>
+              <div class="hero-daily-bubble">
+                <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">Dislop this PDF — both copy and visual layout.</code>
+                <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">Copy</button>
+              </div>
+              <p class="hero-daily-note" data-i18n="lead.dailyNote">CLI checks copy, /URI links &amp; density → rendered pages checked for layout → dislop verify locks facts.</p>
             </div>
           </div>
         </div>
@@ -427,7 +437,7 @@
           <ol class="setup-ledger">
             <li>
               <h3 data-i18n="surf.w1Title">Markdown-only Agent Skill</h3>
-              <p data-i18n="surf.w1Desc">Writing and UI reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting and runs the local CLI afterward.</p>
+              <p data-i18n="surf.w1Desc">Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting, runs the local CLI + rendered-page checks, and locks facts with dislop verify.</p>
             </li>
             <li>
               <h3 data-i18n="surf.w2Title">Open-source local CLI, SDK, and plugins</h3>
@@ -463,6 +473,9 @@
           <pre class="code-pre" id="snippet-panel" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0"><code id="snippet-code"><!-- BUILD:DEFAULT_SNIPPET -->
 # Send this one-line prompt to your Agent (evaluate, install, and run first check):
 Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.
+
+# Once installed, trigger a full pass in one sentence:
+Dislop this PDF — both copy and visual layout.
 <!-- /BUILD:DEFAULT_SNIPPET --></code></pre>
         </div>
       </div>

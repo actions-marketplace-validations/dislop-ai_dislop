@@ -70,11 +70,15 @@ const I18N = {
     "lead.strike": "好的，以下是为您润色后的版本。",
     "lead.title": "去 AI 味才是真正的生产力！",
     "lead.sub":
-      "专用的 AI 味检查工具。在文档、网页和 Word/PPT 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。",
+      "专用的 AI 味检查工具。在文档、网页、Word/PPT 和 PDF 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。",
     "lead.promptLabel": "发给 Agent · 自动评估与安装",
     "lead.promptText":
       "请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。",
     "lead.copyPromptBtn": "复制发给 Agent",
+    "lead.dailyLabel": "装好后日常一句",
+    "lead.dailyPrompt": "这个 PDF 要 dislop 一轮，包括文案和平面设计",
+    "lead.dailyNote":
+      "离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 锁死数字与链接。",
     "lead.cta": "在工作台试一段 ↓",
     "lead.installBtn": "装进 Agent 或编辑器",
 
@@ -164,7 +168,7 @@ const I18N = {
       "按你手上的工具选一种，每种都有能直接复制的配置。",
     "surf.readTools": "完整接入文档（.md）→",
     "surf.w1Title": "纯文档 Agent Skill",
-    "surf.w1Desc": "按文体整理的写作与界面避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完再调用本地 CLI 自检。",
+    "surf.w1Desc": "按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完后先跑本地 CLI 扫硬伤与链接、PDF 逐页看图审平面设计，再用 dislop verify 锁死数字无丢失。",
     "surf.w2Title": "开源本地 CLI 与插件",
     "surf.w2Desc": "Node.js 20+ 零外部依赖微内核，内置 11 套模块化规则包，支持 .dislop.json 分目录覆盖与 .dislop/rules.json 自定义规则。断网也能查文档、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。",
     "surf.w3Title": "官方云端 MCP 与网页工作台",
@@ -377,11 +381,15 @@ const I18N = {
     "lead.strike": "Certainly! Here is your polished draft.",
     "lead.title": "Cutting AI slop is real productivity.",
     "lead.sub":
-      "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, and PowerPoint before you ship. Connects in one command and runs offline by default.",
+      "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.",
     "lead.promptLabel": "Agent prompt · auto-setup",
     "lead.promptText":
       "Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.",
     "lead.copyPromptBtn": "Copy for agent",
+    "lead.dailyLabel": "Once installed, just say",
+    "lead.dailyPrompt": "Dislop this PDF — both copy and visual layout.",
+    "lead.dailyNote":
+      "CLI checks copy, /URI links & density → rendered pages checked for layout → dislop verify locks facts.",
     "lead.cta": "Try it in the workbench ↓",
     "lead.installBtn": "Add to your agent or editor",
 
@@ -471,7 +479,7 @@ const I18N = {
       "Pick the one that matches your tools. Each comes with a copy-ready config.",
     "surf.readTools": "Full setup guide (.md) →",
     "surf.w1Title": "Markdown-only Agent Skill",
-    "surf.w1Desc": "Writing and UI reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting and runs the local CLI afterward.",
+    "surf.w1Desc": "Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting, runs the local CLI + rendered-page checks, and locks facts with dislop verify.",
     "surf.w2Title": "Open-source local CLI, SDK, and plugins",
     "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel with 11 modular Packs built in, walk-up .dislop.json overrides, and custom .dislop/rules.json. Checks docs, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.",
     "surf.w3Title": "Official Cloud MCP & web workbench",
@@ -1293,13 +1301,17 @@ const SHARE_BLURBS_BY_LANG = {
 const SNIPPETS_BY_LANG = {
   zh: {
     prompt: `# 复制下面这句话发给你的 Agent（自动评估、安装并试跑）：
-请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。`,
+请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。
+
+# 装好后日常一句话就能触发全套审校：
+这个 PDF 要 dislop 一轮，包括文案和平面设计`,
     skill: `# 一行安装跨宿主纯文档 Agent Skill（不含可执行脚本）
 npx skills add dislop-ai/dislop
 
 # 装完后全程本地运行（0 联网，不弹外网审批框）：
 # 1. 动笔前按需读取自带的 4 张场景参考卡（skills/dislop/references/*.md）
-# 2. 写完如有本地终端，自动调用 npx dislop check 自检硬伤与常见套话`,
+# 2. 写完调用 npx dislop check 扫硬伤，PDF 逐页渲染看图审平面设计，再用 dislop verify 核验数字与链接
+# 日常触发示例：这个 PDF 要 dislop 一轮，包括文案和平面设计`,
     plugin: `# 在 Claude Code 里一键安装 Plugin（纯文档 Skill + 官方云端 MCP）
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
@@ -1368,13 +1380,17 @@ jobs:
   },
   en: {
     prompt: `# Send this one-line prompt to your Agent (evaluate, install, and run first check):
-Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.`,
+Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.
+
+# Once installed, trigger a full pass in one sentence:
+Dislop this PDF — both copy and visual layout.`,
     skill: `# Install the pure-Markdown cross-host Agent Skill (no bundled scripts)
 npx skills add dislop-ai/dislop
 
 # Runs locally on your machine after install (0 network calls, 0 WebFetch prompts):
 # 1. Loads the matching local reference card before drafting (skills/dislop/references/*.md)
-# 2. Runs npx dislop check afterward when a local shell is available`,
+# 2. Runs npx dislop check on copy/links, inspects rendered PDF pages for layout, and runs dislop verify
+# Everyday trigger: "Dislop this PDF — both copy and visual layout."`,
     plugin: `# Install as a Claude Code Plugin (pure-doc SKILL.md + Official Cloud MCP)
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai

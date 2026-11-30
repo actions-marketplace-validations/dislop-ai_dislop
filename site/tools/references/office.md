@@ -1,7 +1,7 @@
-# Word (`.docx`) & PowerPoint (`.pptx`) Decks
+# Word (`.docx`), PowerPoint (`.pptx`), PDF & Graphic Layouts
 
-Scope: Word proposals and reports (`.docx`), executive decks (`.pptx`), slide outlines, and Office XML or document-API edits.
-CLI check: `dislop check <file.docx-or-pptx> --format agent` (mounts `slide-deck` + `artifact-qa` + `prose` automatically).
+Scope: Word proposals and reports (`.docx`), executive decks (`.pptx`), PDFs (`.pdf`), print/graphic layouts, slide outlines, and Office XML or document-API edits.
+CLI check: `dislop check <file.docx-pptx-or-pdf> --format agent` (mounts `slide-deck` + `artifact-qa` + `prose` automatically).
 
 ## Rules & Fixes
 
@@ -10,6 +10,7 @@ CLI check: `dislop check <file.docx-or-pptx> --format agent` (mounts `slide-deck
 3. **Write finding headlines (`buzzword-slide-headline`, `vague-slide-headline`, `closing-slide-slogan`)**: Replace generic headings (`"Overview"`, `"Strategic Synergy"`) with the specific finding and source number (`"North Pier Pump Drew $42k Excess Power"`), and drop closing slogan slides.
 4. **Keep slides scannable without repeating numbers (`slide-word-wall`, `slide-bullet-overload`, `slide-autofit-shrink`, `slide-prose-dump`)**: When drafting slides, stay within 120 words and 5–6 bullets without `<a:normAutofit fontScale="65000"/>`, and avoid repeating the headline number inside bullets. When revising, keep all source facts intact.
 5. **Break consecutive bullet skeletons (`repetitive-slide-skeleton`)**: Across 4+ slides, vary layouts with tables for comparisons and charts for trends, and strip image workflow metadata (`image-ai-workflow-residue`).
+6. **Two-layer PDF copy and graphic layout pass**: Run `dislop check <file.pdf> --format agent` offline first to catch raw Markdown, placeholders, chat wrappers, broken `/URI` links, and page word density. Then render each PDF page to PNG (for example via `pdftoppm`) and inspect visual hierarchy, typography, contrast, margins, and stock AI chrome directly—or call Cloud MCP `dislop_visual_review` with the matching target type (`poster`, `infographic`, `slide`, or `print`; never tell standalone posters or reports to move text into speaker notes). Edit the source document, re-export, and run `dislop verify` so every number, unit, and URL stays intact.
 
 ## Contrast
 

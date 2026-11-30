@@ -1,7 +1,7 @@
-# Word（`.docx`）与演示文稿（`.pptx`）
+# Word（`.docx`）、演示文稿（`.pptx`）与 PDF 版式
 
-适用范围：Word 交付方案与报告（`.docx`）、汇报幻灯片（`.pptx`）、单页大纲及 Office XML 或文档接口编辑。
-检查命令：`dislop check <file.docx-or-pptx> --format agent`（自动挂载 `slide-deck`、`artifact-qa` 与 `prose`）。
+适用范围：Word 交付方案与报告（`.docx`）、汇报幻灯片（`.pptx`）、PDF 成品（`.pdf`）、平面排版长图/报告、单页大纲及 Office XML 或文档接口编辑。
+检查命令：`dislop check <file.docx-pptx-or-pdf> --format agent`（自动挂载 `slide-deck`、`artifact-qa` 与 `prose`）。
 
 ## 常见问题与改法
 
@@ -10,6 +10,7 @@
 3. **把弱标签改成结论标题（`buzzword-slide-headline`、`vague-slide-headline`、`closing-slide-slogan`）**：把 `顶层设计与生态赋能`、`项目整体概况` 改成一句带数据的结论（如 `西站 6 号闸机早高峰积压 18 分钟`），并清掉 `携手并进，共创辉煌未来！` 类口号末页。
 4. **控住新建幻灯片密度且不重复数字（`slide-word-wall`、`slide-bullet-overload`、`slide-autofit-shrink`、`slide-prose-dump`）**：起草单页控制在 120 字和 5–6 条要点以内，不用缩排硬塞，标题写过的数字不要在要点里反复重复；改旧稿时不要为了凑字数删掉原稿事实。
 5. **打破连续同构模板页（`repetitive-slide-skeleton`）**：不要连续 4 页全放纯文字要点，对比改表格、趋势改图表；配图同步清掉生成工具工作流元数据（`image-ai-workflow-residue`）。
+6. **PDF 文案与平面设计双层审校**：先跑离线 `dislop check <file.pdf> --format agent` 扫出裸 Markdown、占位符、寒暄残留、失效 `/URI` 链接与单页字数密度；再把 PDF 逐页渲染成 PNG（如 `pdftoppm`）直接看图核对信息层级、字体字号、对比度、留白边距与模板装饰（或调用云端 MCP `dislop_visual_review` 并按实际类型传入 `poster`、`infographic`、`slide` 或 `print`——严禁要求独立海报或报告把正文移进演讲者备注）；最后修改源稿重新导出，并用 `dislop verify` 锁死所有数字、单位和链接无丢失。
 
 ## 三段对照
 

@@ -14,7 +14,7 @@ Pick the single reference card matching the **language of the text you are writi
 |---|---|---|
 | Docs, README, PR, RFC, postmortem, release notes, CLI help & error copy, email | `./references/work-docs.md` | `./references/work-docs.zh-CN.md` |
 | Essays, columns, narrative non-fiction | `./references/essay.md` | `./references/essay.zh-CN.md` |
-| Word (`.docx`) & PowerPoint (`.pptx`) files | `./references/office.md` | `./references/office.zh-CN.md` |
+| Word (`.docx`), PowerPoint (`.pptx`), PDF & graphic layouts | `./references/office.md` | `./references/office.zh-CN.md` |
 | Web pages, HTML/CSS/JSX & browser UI copy | `./references/web-ui.md` | `./references/web-ui.zh-CN.md` |
 
 ## 2. Drafting New Text
@@ -35,6 +35,7 @@ Pick the single reference card matching the **language of the text you are writi
 Run a check when a callable MCP tool or shell exists in your session:
 1. If `dislop_*` MCP tools are active: call `dislop_check` first, revise in project context, and verify with `dislop_verify`.
 2. If you have a shell tool: run `npx --yes dislop check <path> --format agent` (or `dislop fix --auto <path>` for verified `safe` cleanups), and finish with `npx --yes dislop verify --git HEAD <path>` (or `dislop verify <before> <after>`).
-3. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
+3. For `.pdf` or visual deliverables needing both copy and graphic layout review: run `dislop check <file.pdf>` for text, `/URI` link, and density defects first, render pages to PNG to inspect typography, contrast, and layout hierarchy (or call `dislop_visual_review` when Cloud MCP is enabled), then re-export from source and run `dislop verify`.
+4. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
 
 Always return the finished document or copy itself—never reply with only a tool name, shell command, or file path.

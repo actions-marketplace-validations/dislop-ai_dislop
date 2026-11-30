@@ -7,7 +7,7 @@
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:05a298647642961a4cf8a82406169011e6a2a7a9fdf3efb04672611b0d8cd62e",
+      "digest": "sha256:6875695221f2d928297844e42e54cc2d5fc9264506fa13923c6ecfe6eaa1eec3",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
@@ -33,12 +33,12 @@
         {
           "name": "office",
           "url": "https://dislop.com/tools/references/office.md",
-          "digest": "sha256:d480fc10b6aef73dc44beefea5525b30a12cb09d7c77139278cc822af40b7b1a"
+          "digest": "sha256:7fcda4a93cf4ea64b26c50b6cad53c16206e045a43f744782ed913da30e337cb"
         },
         {
           "name": "office.zh-CN",
           "url": "https://dislop.com/tools/references/office.zh-CN.md",
-          "digest": "sha256:5e54035ecee5a3e15562c2b14aa090da1f730ef7f509d161bb31635b82a78986"
+          "digest": "sha256:53a3f54c647798fa7a2ad3cf09513d1857fec781adcdc9d0172994e982de7535"
         },
         {
           "name": "web-ui",
@@ -65,7 +65,7 @@
       "type": "skill-md",
       "description": "Check Word (.docx), PowerPoint (.pptx), PDF, and raster image deliverables offline for raw Markdown leaks, placeholders, and slide overflow.",
       "url": "https://dislop.com/tools/skills/deslop-slides-docx.md",
-      "digest": "sha256:feaef3fac8df21a8286a28dc64c4f51c457e5fb8e72823862a4d4c1f21d54de2",
+      "digest": "sha256:f1832dcc66dcdefe4697e0d4efbbe95493ff12965045051d8da6d8e69a10ce36",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-slides-docx"
     },
     {
