@@ -34,6 +34,7 @@
     ".agents/plugins/marketplace.json",
     ".antigravity-plugin/",
     ".claude-plugin/",
+    ".codebuddy-plugin/",
     ".codex-plugin/",
     ".cursor-plugin/",
     ".mcp.json",

@@ -17,6 +17,10 @@ agy plugin install https://github.com/dislop-ai/dislop
 codex plugin marketplace add https://github.com/dislop-ai/dislop
 codex plugin add dislop@dislop-ai
 
+# Tencent WorkBuddy / CodeBuddy
+/plugin marketplace add dislop-ai/dislop
+/plugin install dislop@dislop-ai
+
 # Gemini CLI
 gemini extensions install https://github.com/dislop-ai/dislop
 ```

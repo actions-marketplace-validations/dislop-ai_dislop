@@ -1053,6 +1053,8 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
   const claudeSubPlugin = readJson("integrations/claude/.claude-plugin/plugin.json");
   const claudeMarket = readJson(".claude-plugin/marketplace.json");
   const codexPlugin = readJson(".codex-plugin/plugin.json");
+  const codebuddyPlugin = readJson(".codebuddy-plugin/plugin.json");
+  const codebuddyMarket = readJson(".codebuddy-plugin/marketplace.json");
   const cursorPlugin = readJson(".cursor-plugin/plugin.json");
   const geminiExt = readJson("gemini-extension.json");
   const serverJson = readJson("server.json");
@@ -1069,6 +1071,8 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
     ["integrations/claude/.claude-plugin/plugin.json", claudeSubPlugin.version],
     [".claude-plugin/marketplace.json", claudeMarket?.plugins?.[0]?.version],
     [".codex-plugin/plugin.json", codexPlugin.version],
+    [".codebuddy-plugin/plugin.json", codebuddyPlugin.version],
+    [".codebuddy-plugin/marketplace.json", codebuddyMarket?.plugins?.[0]?.version],
     [".cursor-plugin/plugin.json", cursorPlugin.version],
     ["gemini-extension.json", geminiExt.version],
     ["server.json", serverJson.version],
