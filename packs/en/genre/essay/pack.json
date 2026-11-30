@@ -1,0 +1,8 @@
+{
+  "name": "en/genre/essay",
+  "version": "1.0.0",
+  "description": "English essay, column, and narrative non-fiction pack: stacked em-dash overuse, balanced semicolon tricolons, narrative sandwich frames, and moralizing life-lesson endings.",
+  "languages": ["en"],
+  "genres": ["essay"],
+  "formats": ["md", "mdx", "txt", "docx", "pdf"]
+}

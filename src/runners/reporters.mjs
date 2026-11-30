@@ -189,6 +189,9 @@ export function formatTextReports(results, { lang = "en" } = {}) {
     if (report.documentToneAnchor) {
       lines.push(`  Tone: ${report.documentToneAnchor}`);
     }
+    if (report.detectedGenre) {
+      lines.push(`  Genre: ${report.detectedGenre}`);
+    }
 
     if (report.coverage && report.coverage.segmentCount === 0) {
       lines.push(

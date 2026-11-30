@@ -33,7 +33,7 @@ Usage:
   dislop logout                               Remove saved Official Cloud credentials
   dislop voice <extract|show|clear> [files]   Manage personal voice baseline (voice.json)
   dislop model <list|pull|rm> [name]          Manage Tier 3 local models (requires Ollama)
-  dislop packs [list|lint <path>] [--json]    List built-in Packs or lint external .pack.md / Pack dirs
+  dislop packs [list|show <id|path>|lint <path>] [--json]  List, inspect, or lint built-in and custom Packs
   dislop doctor [--json]                      Inspect active routing tier, Ollama status, auth, config, and Packs
   dislop worklog <status|list|show|stats|reflect|clear>  Inspect local dev worklog & reflection summaries
   dislop mcp                                  Start local stdio MCP server for coding & office agents
@@ -46,6 +46,10 @@ Options (check / fix):
   --changed                                   Inspect git-modified, staged, and untracked deliverable files
   --since <ref>                               Inspect deliverable files changed since git <ref>
   --fail-on <none|error|warning>              Minimum Defect severity to fail with Exit 1 (default: error; Suggestions always Exit 0)
+  --doc-lang <auto|en,zh,...>                 Document language(s) for pack selection (comma-separated; default: auto)
+  --report-lang <auto|en|zh>                  Diagnostic report language ('auto' matches primary document language)
+  --modality <auto|prose,document,web-ui,slide-deck>  Target modality list for pack selection (comma-separated; default: auto)
+  --genre <auto|tech-doc,essay,...>           Writing genre(s) for genre pack selection (comma-separated; default: auto)
   --pack <names/paths...>                     Mount specific Packs (comma-separated or repeated)
   --no-llm                                    Run deterministic Script Packs (pack.check) only
   --voice <files/globs...>                    Align review with hand-written voice reference files
@@ -56,7 +60,6 @@ Options (check / fix):
   --concurrency <n>                           Max parallel files during 'check' (1-16; default 4 for LLM)
   --dry-run                                   Preview unified diff without modifying files on disk
   --backup                                    Create <file>.bak before atomic write
-  --lang <auto|en|zh>                         Diagnostic language ('auto' matches target document language)
   --help, -h                                  Show this help message
   --version, -v                               Print version
 
@@ -91,7 +94,11 @@ const OPTIONS_WITH_VALUE = new Set([
   "--provider",
   "--model",
   "--concurrency",
-  "--lang",
+  "--doc-lang",
+  "--report-lang",
+  "--modality",
+  "--genre",
+  "--category",
   "--token",
   "--endpoint",
   "--since",
@@ -180,7 +187,11 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           concurrency: { type: "string" },
           "dry-run": { type: "boolean" },
           backup: { type: "boolean" },
-          lang: { type: "string" },
+          "doc-lang": { type: "string", multiple: true },
+          "report-lang": { type: "string" },
+          modality: { type: "string", multiple: true },
+          genre: { type: "string", multiple: true },
+          category: { type: "string" },
           global: { type: "boolean" },
           force: { type: "boolean" },
           token: { type: "string" },
@@ -200,7 +211,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
 
     if (values.patterns) {
       throw new DislopConfigError(
-        "Flag '--patterns' was removed in dislop v1.x. Use '--pack <names>' (for example '--pack en/prose' or '--pack common/artifact-qa').",
+        "Flag '--patterns' was removed in dislop v1.x. Use '--pack <names>' (for example '--pack en/core/prose' or '--pack common/core/artifact-qa').",
       );
     }
     if (values.ml || values.deep) {
@@ -237,7 +248,11 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
       concurrency: values.concurrency || null,
       dryRun: Boolean(values["dry-run"]),
       backup: Boolean(values.backup),
-      lang: values.lang || null,
+      docLang: values["doc-lang"] ? splitCommaValues(values["doc-lang"]) : null,
+      reportLang: values["report-lang"] || null,
+      modality: values.modality ? splitCommaValues(values.modality) : null,
+      genre: values.genre ? splitCommaValues(values.genre) : null,
+      category: values.category || null,
       stdinFilename: values["stdin-filename"] || null,
       changed: Boolean(values.changed),
       since: values.since || null,

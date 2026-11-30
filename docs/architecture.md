@@ -8,7 +8,7 @@
 
 1. **Domain-Blind Micro-Kernel vs. Pluggable Packs**:
    - `src/kernel/` knows nothing about specific prose clichés, UI gradients, or slide buzzwords. It owns only multi-modal document coordinate parsing (`DocumentModel`), stage-gated Pack loading, immutable safety & prompt-injection invariants, the Dual Post-LLM Fact Gate, coordinate-based lossless patching, and CI exit-code arbitration.
-   - Domain rules live exclusively inside Packs organized under `packs/<scope-or-lang>/<scenario>/{pack.json,scripts/,prompts/}` (`common/*`, `en/*`, `zh/*`), local `.mjs` plugins, npm packages, or standalone `<name>.pack.md` files.
+   - Domain rules live exclusively inside Packs organized under `packs/<scope-or-lang>/<category>/<name>/{pack.json,scripts/,prompts/}` (`common/*`, `en/*`, `zh/*` across `core`, `modality`, and `genre`), local `.mjs` plugins, npm packages, or standalone `<name>.pack.md` files.
 2. **Dual-Track Taxonomy (`Defect` vs. `Suggestion`)**:
    - **Editorial prose never fails CI**: Linguistic and layout-taste findings are `Suggestion`s (`strong | moderate | hint`) and always return **Exit Code `0`** (mapped strictly to `"note"` in SARIF).
    - **Objective delivery bugs fail CI**: Unfilled placeholders, stray chatbot wrappers, broken local links, and raw Markdown leaked into `.docx`/`.pptx` are `Defect`s (`error | warning`). Only deterministic `scripts/` hooks can call `ctx.reportDefect(...)`, and only unresolved `Defect: error` returns **Exit Code `1`**.
@@ -22,11 +22,11 @@
 
 ## 2. Separated Pack Layout & Stage-Gated Lazy Loading
 
-Every built-in Pack under `packs/{common,en,zh}/{artifact-qa,prose,web-ui,slide-deck}/` separates metadata, deterministic code, and Markdown prompts:
+Every built-in Pack under `packs/{common,en,zh}/{core,modality,genre}/<name>/` separates metadata, deterministic code, and Markdown prompts:
 
 ```text
-packs/<scope-or-lang>/<scenario>/
-├── pack.json              # Lightweight manifest (name, version, description, languages, formats)
+packs/<scope-or-lang>/<category>/<name>/
+├── pack.json              # Lightweight manifest (name, version, description, languages, modalities, genres, formats)
 ├── scripts/
 │   └── index.mjs          # Deterministic definePackScripts({ appliesTo, check, verifyFix })
 └── prompts/
@@ -34,7 +34,7 @@ packs/<scope-or-lang>/<scenario>/
 ```
 
 Loading in [pack-loader.mjs](../src/kernel/pack-loader.mjs) and [pipeline.mjs](../src/kernel/pipeline.mjs) is strictly stage-gated:
-1. **Admission (`resolveActivePacks`)**: Reads `pack.json` only. Packs whose `languages`, `formats`, or `modalities` do not match `doc` import `0` JS modules and read `0` Markdown files.
+1. **Admission (`resolveActivePacks`)**: Discovers packs recursively and reads `pack.json` only. Packs whose `languages`, `modalities`, `genres`, or `formats` do not match the resolved selectors import `0` JS modules and read `0` Markdown files.
 2. **Step 3 (`runDeterministicPackChecks`)**: Imports `scripts/*.mjs` only for admitted Packs. `prompts/*.md` remain unread on `--no-llm` and default offline deterministic runs.
 3. **Step 4 (`collectPackPromptRules`)**: Reads and compiles `prompts/*.md` **only when `!config.noLlm` and an active LLM execution route is present**.
 

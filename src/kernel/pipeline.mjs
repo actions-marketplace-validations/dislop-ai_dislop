@@ -182,7 +182,10 @@ function resolvePerFileSettings(filePath, cwd, config) {
       : (config.extraPacks || []).map((spec) => ({ spec, origin: config.packOrigin || "default" }));
   const rules = { ...(config.rules || {}) };
   let failOn = config.failOn || "error";
-  let lang = config.lang || "auto";
+  let docLang = config.docLang || "auto";
+  let reportLang = config.reportLang || "auto";
+  let modality = config.modality || "auto";
+  let genre = config.genre || "auto";
   let level = config.level || "all";
   let ignored = false;
   let overrideLocal = false;
@@ -219,7 +222,10 @@ function resolvePerFileSettings(filePath, cwd, config) {
       Object.assign(rules, ov.rules);
     }
     if (ov.failOn !== undefined) failOn = ov.failOn;
-    if (ov.lang !== undefined) lang = ov.lang;
+    if (ov.docLang !== undefined && !config.explicitDocLang) docLang = ov.docLang;
+    if (ov.reportLang !== undefined && !config.explicitReportLang) reportLang = ov.reportLang;
+    if (ov.modality !== undefined && !config.explicitModality) modality = ov.modality;
+    if (ov.genre !== undefined && !config.explicitGenre) genre = ov.genre;
     if (ov.level !== undefined) level = ov.level;
   }
 
@@ -230,7 +236,10 @@ function resolvePerFileSettings(filePath, cwd, config) {
     extraPackSpecs,
     rules,
     failOn,
-    lang,
+    docLang,
+    reportLang,
+    modality,
+    genre,
     level,
     ignored,
     overrideLocal,
@@ -239,15 +248,20 @@ function resolvePerFileSettings(filePath, cwd, config) {
   };
 }
 
-function evaluateDeclarativeRules(doc, relPath, declarativeRules = []) {
+function evaluateDeclarativeRules(doc, relPath, declarativeRules = [], activeLanguages = null) {
   if (!declarativeRules || declarativeRules.length === 0) return [];
   const found = [];
+  const langs = activeLanguages && activeLanguages.length > 0 ? activeLanguages : [doc.language];
 
   for (const rule of declarativeRules) {
     if (rule.formats && rule.formats.length > 0 && !rule.formats.includes(doc.format)) {
       continue;
     }
-    if (rule.languages && rule.languages.length > 0 && !rule.languages.includes(doc.language)) {
+    if (
+      rule.languages &&
+      rule.languages.length > 0 &&
+      !langs.some((l) => rule.languages.includes(l))
+    ) {
       continue;
     }
     if (rule.files && rule.files.length > 0) {
@@ -371,7 +385,18 @@ export async function runDocumentPipeline({
     throw new DislopConfigError(err.message);
   }
 
-  const diagnosticLang = effective.lang && effective.lang !== "auto" ? effective.lang : doc.language;
+  const resolvedLanguages =
+    Array.isArray(effective.docLang) && effective.docLang.length > 0
+      ? effective.docLang
+      : [doc.language];
+  const explicitModalities = Array.isArray(effective.modality) && effective.modality.length > 0;
+  const resolvedModalities = explicitModalities ? effective.modality : [doc.modality];
+  const resolvedGenres =
+    Array.isArray(effective.genre) && effective.genre.length > 0 ? effective.genre : [];
+  const diagnosticLang =
+    effective.reportLang && effective.reportLang !== "auto"
+      ? effective.reportLang
+      : resolvedLanguages[0] || doc.language;
 
   // Step 3: Zero-Import Metadata Admission + Lazy `scripts/` Execution
   // Always run deterministic Script Packs (even when `routing: "off"`, which disables LLM evaluation only)
@@ -380,6 +405,10 @@ export async function runDocumentPipeline({
     activePacks = await resolveActivePacks(doc, {
       packSpecifiers: effective.packs,
       extraPackSpecifiers: effective.extraPackSpecs,
+      languages: resolvedLanguages,
+      modalities: resolvedModalities,
+      genres: resolvedGenres,
+      explicitModalities,
       cwd,
       packOrigin: effective.packOrigin,
       projectDir: config.projectDir || cwd,
@@ -393,13 +422,19 @@ export async function runDocumentPipeline({
       diagnosticLang,
       cwd,
     })),
-    ...evaluateDeclarativeRules(doc, effective.relFromProject, config.declarativeRules),
+    ...evaluateDeclarativeRules(
+      doc,
+      effective.relFromProject,
+      config.declarativeRules,
+      resolvedLanguages,
+    ),
   ];
 
   // Step 4: Lazy `prompts/` Loading & 3-Tier LLM Evaluation (ONLY when an LLM route is active for this file!)
   const anyPackHasPrompts = activePacks.some((p) => p.hasPrompts);
   let llmItems = [];
   let documentToneAnchor = "";
+  let detectedGenre = "";
   let engineUsed = "deterministic";
   let routeHint = null;
 
@@ -435,6 +470,8 @@ export async function runDocumentPipeline({
             chunk,
             globalToneAnchor: documentToneAnchor || null,
             diagnosticLang,
+            genres: resolvedGenres,
+            modalities: resolvedModalities,
           });
 
           try {
@@ -451,6 +488,9 @@ export async function runDocumentPipeline({
             });
             if (!documentToneAnchor && normalized.documentToneAnchor) {
               documentToneAnchor = normalized.documentToneAnchor;
+            }
+            if (!detectedGenre && normalized.detectedGenre) {
+              detectedGenre = normalized.detectedGenre;
             }
             llmItems.push(...normalized.items.map((item) => ({ ...item, _source: "llm" })));
           } catch (err) {
@@ -493,11 +533,15 @@ export async function runDocumentPipeline({
     schema: "dislop.report/1",
     tool: { name: "dislop", version: DISLOP_VERSION },
     file: relDisplayPath.replace(/\\/g, "/"),
-    language: doc.language,
+    language: resolvedLanguages[0] || doc.language,
+    languages: resolvedLanguages,
+    modalities: resolvedModalities,
+    genres: resolvedGenres,
     engine: engineUsed,
     mountedPacks: activePacks.map((p) => p.name),
     coverage,
     documentToneAnchor,
+    ...(detectedGenre ? { detectedGenre } : {}),
     summary,
     items: orderedItems.map(serializeCleanReportItem),
   };

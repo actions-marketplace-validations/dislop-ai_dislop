@@ -2,7 +2,7 @@
  * Public Pack SDK for `dislop` (`import { definePack, definePackScripts, maskInlineCode } from 'dislop/sdk'`).
  *
  * @typedef {'md' | 'mdx' | 'txt' | 'html' | 'css' | 'jsx' | 'tsx' | 'svg' | 'docx' | 'pptx' | 'pdf' | 'png' | 'jpg' | 'jpeg' | 'webp' | 'gif' | string} DocumentFormat
- * @typedef {'prose' | 'markup' | 'stylesheet' | 'vector' | 'document' | 'presentation' | 'image' | string} DocumentModality
+ * @typedef {'prose' | 'document' | 'web-ui' | 'slide-deck' | string} DocumentModality
  * @typedef {'error' | 'warning'} DefectSeverity
  * @typedef {'strong' | 'moderate' | 'hint'} SuggestionPriority
  * @typedef {'safe' | 'review' | 'manual'} FixSafety
@@ -28,6 +28,7 @@ export const SUPPORTED_FORMATS = Object.freeze([
   "gif",
 ]);
 
+export const VALID_MODALITIES = Object.freeze(["prose", "document", "web-ui", "slide-deck"]);
 export const VALID_DEFECT_SEVERITIES = Object.freeze(["error", "warning"]);
 export const VALID_SUGGESTION_PRIORITIES = Object.freeze(["strong", "moderate", "hint"]);
 export const VALID_FIX_SAFETIES = Object.freeze(["safe", "review", "manual"]);
@@ -115,6 +116,14 @@ export function definePack(definition) {
     modalities = Object.freeze(definition.modalities.map((m) => m.trim().toLowerCase()).filter(Boolean));
   }
 
+  let genres = null;
+  if (definition.genres !== undefined) {
+    if (!Array.isArray(definition.genres) || definition.genres.some((g) => typeof g !== "string")) {
+      throw new TypeError(`definePack(${name}): 'genres' must be an array of genre strings`);
+    }
+    genres = Object.freeze(definition.genres.map((g) => g.trim().toLowerCase()).filter(Boolean));
+  }
+
   for (const fnKey of ["appliesTo", "check", "resolvePrompt", "verifyFix"]) {
     if (definition[fnKey] !== undefined && typeof definition[fnKey] !== "function") {
       throw new TypeError(`definePack(${name}): '${fnKey}' must be a function when provided`);
@@ -129,6 +138,7 @@ export function definePack(definition) {
     languages,
     formats,
     modalities,
+    genres,
     appliesTo: definition.appliesTo || null,
     check: definition.check || null,
     resolvePrompt: definition.resolvePrompt || null,

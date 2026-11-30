@@ -83,7 +83,7 @@ test("Dual-Track Exit Codes: prose Suggestions + Defect:warning exit 0; Defect:e
     assert.equal(sarifCode, 0);
     const sarif = JSON.parse(ioSarif.getStdout());
     const proseSarifLevels = sarif.runs[0].results
-      .filter((r) => r.ruleId.startsWith("en/prose/"))
+      .filter((r) => r.ruleId.startsWith("en/core/prose/"))
       .map((r) => r.level);
     assert.ok(proseSarifLevels.length === 12);
     assert.ok(proseSarifLevels.every((lvl) => lvl === "note"));
@@ -92,7 +92,7 @@ test("Dual-Track Exit Codes: prose Suggestions + Defect:warning exit 0; Defect:e
     const ioAgent = makeMemoryIo({ cwd: root, cfgDir });
     await runCli(["check", "prose.md", "--format", "agent", "--no-llm"], ioAgent);
     assert.match(ioAgent.getStdout(), /^# dislop file=prose\.md engine=deterministic defects=1 suggestions=12/m);
-    assert.match(ioAgent.getStdout(), /SUGGESTION\(strong,safe\) en\/prose\/hollow-transition/);
+    assert.match(ioAgent.getStdout(), /SUGGESTION\(strong,safe\) en\/core\/prose\/hollow-transition/);
 
     // 2. File with unresolved Defect: error (`[TODO]`) -> MUST exit 1
     const defectFile = path.join(root, "broken.md");
@@ -573,9 +573,9 @@ test("End-to-end 7-Step LLM Pipeline with BYOK mock, custom .pack.md, zh/prose a
     assert.equal(uiCode, 1); // `<a href="#">` in HTML markup is a Defect: error!
     const uiReport = JSON.parse(ioUi.getStdout());
     const uiRules = uiReport.items.map((i) => i.ruleId);
-    assert.ok(uiRules.includes("common/artifact-qa/placeholder-dead-link"));
-    assert.ok(uiRules.includes("common/web-ui/unexplained-disabled-button"));
-    assert.ok(uiRules.includes("common/web-ui/neon-ai-gradient"));
+    assert.ok(uiRules.includes("common/core/artifact-qa/placeholder-dead-link"));
+    assert.ok(uiRules.includes("common/modality/web-ui/unexplained-disabled-button"));
+    assert.ok(uiRules.includes("common/modality/web-ui/neon-ai-gradient"));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

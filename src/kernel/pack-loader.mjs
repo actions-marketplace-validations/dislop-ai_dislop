@@ -16,16 +16,15 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const BUILTIN_PACKS_ROOT = path.resolve(__dirname, "..", "..", "packs");
 
-const SHORTHAND_ALIASES = Object.freeze({
-  "prose-en": "en/prose",
-  "prose-zh": "zh/prose",
-  "artifact-qa-en": "en/artifact-qa",
-  "artifact-qa-zh": "zh/artifact-qa",
-  "web-ui-en": "en/web-ui",
-  "web-ui-zh": "zh/web-ui",
-  "slide-deck-en": "en/slide-deck",
-  "slide-deck-zh": "zh/slide-deck",
-});
+export const PACK_CATEGORIES = Object.freeze(["core", "modality", "genre"]);
+
+export function inferPackCategory(packName) {
+  const parts = String(packName || "").split("/");
+  if (parts.length >= 3 && PACK_CATEGORIES.includes(parts[1])) {
+    return parts[1];
+  }
+  return "custom";
+}
 
 function parseInlineArray(raw) {
   const inner = raw.trim().replace(/^\[/, "").replace(/\]$/, "").trim();
@@ -66,6 +65,7 @@ export function parseMarkdownPromptContent(markdownText, sourcePath = "rules.md"
   let languages;
   let formats;
   let modalities;
+  let genres;
   const frontmatterRules = [];
 
   let inRulesList = false;
@@ -110,6 +110,7 @@ export function parseMarkdownPromptContent(markdownText, sourcePath = "rules.md"
     else if (key === "languages") languages = parseInlineArray(val);
     else if (key === "formats") formats = parseInlineArray(val);
     else if (key === "modalities") modalities = parseInlineArray(val);
+    else if (key === "genres") genres = parseInlineArray(val);
   }
   if (currentRule) frontmatterRules.push(currentRule);
 
@@ -154,7 +155,7 @@ export function parseMarkdownPromptContent(markdownText, sourcePath = "rules.md"
   }
 
   return {
-    meta: { name, version, description, languages, formats, modalities },
+    meta: { name, version, description, languages, formats, modalities, genres },
     roleHint,
     rules: compiledRules,
   };
@@ -177,6 +178,7 @@ export function compileMarkdownPack(markdownText, sourcePath = "custom.pack.md")
     ...(parsed.meta.languages ? { languages: parsed.meta.languages } : {}),
     ...(parsed.meta.formats ? { formats: parsed.meta.formats } : {}),
     ...(parsed.meta.modalities ? { modalities: parsed.meta.modalities } : {}),
+    ...(parsed.meta.genres ? { genres: parsed.meta.genres } : {}),
     resolvePrompt(doc) {
       return {
         ...(parsed.roleHint ? { roleHint: interpolateRoleHint(parsed.roleHint, doc) } : {}),
@@ -184,7 +186,7 @@ export function compileMarkdownPack(markdownText, sourcePath = "custom.pack.md")
       };
     },
   });
-  return wrapEagerPackAsLazyHandle(pack);
+  return wrapEagerPackAsLazyHandle(pack, { sourcePath });
 }
 
 /**
@@ -252,6 +254,9 @@ export function createDirectoryPackHandle(packDir) {
   const modalities = Array.isArray(rawManifest.modalities)
     ? Object.freeze(rawManifest.modalities.map((m) => String(m).trim().toLowerCase()).filter(Boolean))
     : null;
+  const genres = Array.isArray(rawManifest.genres)
+    ? Object.freeze(rawManifest.genres.map((g) => String(g).trim().toLowerCase()).filter(Boolean))
+    : null;
 
   const scriptsDir = path.join(packDir, "scripts");
   const promptsDir = path.join(packDir, "prompts");
@@ -273,12 +278,17 @@ export function createDirectoryPackHandle(packDir) {
     __dislopPack: true,
     __lazyPackHandle: true,
     packDir,
+    sourcePath: packDir,
     name,
+    category: inferPackCategory(name),
     version,
     description,
     languages,
     formats,
     modalities,
+    genres,
+    scriptFiles: Object.freeze([...scriptFiles]),
+    promptFiles: Object.freeze([...promptFiles]),
     hasScripts: scriptFiles.length > 0,
     hasPrompts: promptFiles.length > 0,
     loadStats,
@@ -327,7 +337,7 @@ export function createDirectoryPackHandle(packDir) {
 /**
  * Wrap an in-memory programmatic `definePack()` object in the same `LazyPackHandle` interface.
  */
-export function wrapEagerPackAsLazyHandle(pack) {
+export function wrapEagerPackAsLazyHandle(pack, { sourcePath = null } = {}) {
   if (pack?.__lazyPackHandle) return pack;
   const validated = pack?.__dislopPack ? pack : definePack(pack);
 
@@ -341,12 +351,17 @@ export function wrapEagerPackAsLazyHandle(pack) {
   return Object.freeze({
     __dislopPack: true,
     __lazyPackHandle: true,
+    sourcePath,
     name: validated.name,
+    category: inferPackCategory(validated.name),
     version: validated.version,
     description: validated.description,
     languages: validated.languages,
     formats: validated.formats,
     modalities: validated.modalities,
+    genres: validated.genres || null,
+    scriptFiles: Object.freeze(sourcePath && (validated.check || validated.verifyFix) ? [sourcePath] : []),
+    promptFiles: Object.freeze(sourcePath && validated.resolvePrompt ? [sourcePath] : []),
     appliesTo: validated.appliesTo || null,
     hasScripts: Boolean(validated.check || validated.verifyFix),
     hasPrompts: Boolean(validated.resolvePrompt),
@@ -379,26 +394,29 @@ function isSeparatedPackDirectory(dirPath) {
 }
 
 /**
- * Enumerate all built-in Packs under `packs/<scope-or-lang>/<scenario>/` by reading `pack.json` only.
+ * Recursively enumerate all built-in Packs under `packs/<scope-or-lang>/<category>/<name>/`
+ * by reading directory markers (`pack.json`, `index.mjs`, or `pack.md`) only.
  */
 export function listBuiltinPackIds(packsRoot = BUILTIN_PACKS_ROOT) {
   if (!fs.existsSync(packsRoot)) return [];
   const results = [];
-  for (const level1 of fs.readdirSync(packsRoot, { withFileTypes: true })) {
-    if (!level1.isDirectory()) continue;
-    const level1Dir = path.join(packsRoot, level1.name);
-    for (const level2 of fs.readdirSync(level1Dir, { withFileTypes: true })) {
-      if (!level2.isDirectory()) continue;
-      const packDir = path.join(level1Dir, level2.name);
-      if (
-        isSeparatedPackDirectory(packDir) ||
-        fs.existsSync(path.join(packDir, "index.mjs")) ||
-        fs.existsSync(path.join(packDir, "pack.md"))
-      ) {
-        results.push(`${level1.name}/${level2.name}`);
-      }
+  const walk = (dir, relParts) => {
+    if (
+      relParts.length > 0 &&
+      (isSeparatedPackDirectory(dir) ||
+        fs.existsSync(path.join(dir, "index.mjs")) ||
+        fs.existsSync(path.join(dir, "pack.md")))
+    ) {
+      results.push(relParts.join("/"));
+      return;
     }
-  }
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (entry.name === "node_modules" || entry.name === ".git") continue;
+      walk(path.join(dir, entry.name), [...relParts, entry.name]);
+    }
+  };
+  walk(packsRoot, []);
   return results.sort();
 }
 
@@ -428,7 +446,7 @@ async function loadFromFilesystemEntry(targetPath) {
   if (!candidate || typeof candidate !== "object") {
     throw new Error(`Pack module '${targetPath}' does not export a default definePack() object`);
   }
-  return wrapEagerPackAsLazyHandle(candidate);
+  return wrapEagerPackAsLazyHandle(candidate, { sourcePath: targetPath });
 }
 
 /**
@@ -497,21 +515,37 @@ export async function loadSinglePack(
     return loadFromFilesystemEntry(abs);
   }
 
-  let normalizedId = SHORTHAND_ALIASES[raw] || raw;
+  let normalizedId = raw;
   if (normalizedId.includes("\0") || normalizedId.includes("\\") || normalizedId.includes("..")) {
     throw new DislopConfigError(`Invalid Pack identifier '${raw}'`);
   }
-  if (!normalizedId.includes("/")) {
-    const langDir = path.join(packsRoot, docLanguage, normalizedId);
-    const commonDir = path.join(packsRoot, "common", normalizedId);
-    if (fs.existsSync(langDir)) {
-      normalizedId = `${docLanguage}/${normalizedId}`;
-    } else if (fs.existsSync(commonDir)) {
-      normalizedId = `common/${normalizedId}`;
+
+  const builtinIds = new Set(listBuiltinPackIds(packsRoot));
+  if (!builtinIds.has(normalizedId)) {
+    const parts = normalizedId.split("/");
+    if (parts.length === 1) {
+      // Unscoped name (e.g., 'prose', 'tech-doc', 'web-ui') -> search categories under docLanguage then common
+      for (const scope of [docLanguage, "common"]) {
+        const hit = PACK_CATEGORIES.map((cat) => `${scope}/${cat}/${normalizedId}`).find((id) =>
+          builtinIds.has(id),
+        );
+        if (hit) {
+          normalizedId = hit;
+          break;
+        }
+      }
+    } else if (parts.length === 2 && PACK_CATEGORIES.includes(parts[0])) {
+      // Category-qualified name (e.g., 'genre/tech-doc', 'core/prose')
+      for (const scope of [docLanguage, "common"]) {
+        const candidate = `${scope}/${normalizedId}`;
+        if (builtinIds.has(candidate)) {
+          normalizedId = candidate;
+          break;
+        }
+      }
     }
   }
 
-  const builtinIds = new Set(listBuiltinPackIds(packsRoot));
   if (builtinIds.has(normalizedId)) {
     const realPacksRoot = fs.realpathSync(packsRoot);
     const builtinDir = path.join(realPacksRoot, ...normalizedId.split("/"));
@@ -556,51 +590,97 @@ function builtinPackExists(packsRoot, id) {
   );
 }
 
-/**
- * Determine default Pack specifiers for a `DocumentModel` when no custom `--pack` was given.
- */
-export function defaultPackSpecifiersForDoc(doc, packsRoot = BUILTIN_PACKS_ROOT) {
-  const lang = doc.language === "zh" ? "zh" : "en";
-  const specs = ["common/artifact-qa"];
+function normalizeAxisList(values) {
+  if (!values) return [];
+  const arr = Array.isArray(values) ? values : [values];
+  const seen = new Set();
+  const out = [];
+  for (const item of arr) {
+    for (const part of String(item || "").split(",")) {
+      const clean = part.trim().toLowerCase();
+      if (!clean || clean === "auto" || seen.has(clean)) continue;
+      seen.add(clean);
+      out.push(clean);
+    }
+  }
+  return out;
+}
 
+/**
+ * Determine default Pack specifiers for a `DocumentModel` from resolved
+ * `(languages, modalities, genres)` axes when no custom `--pack` was given.
+ */
+export function defaultPackSpecifiersForDoc(doc, packsRootOrOptions = BUILTIN_PACKS_ROOT) {
+  const opts =
+    typeof packsRootOrOptions === "string"
+      ? { packsRoot: packsRootOrOptions }
+      : packsRootOrOptions || {};
+  const packsRoot = opts.packsRoot || BUILTIN_PACKS_ROOT;
+
+  const langs = normalizeAxisList(opts.languages);
+  const effectiveLangs = langs.length > 0 ? langs : [doc.language === "zh" ? "zh" : "en"];
+
+  const mods = normalizeAxisList(opts.modalities);
+  const effectiveMods = mods.length > 0 ? mods : [doc.modality || "prose"];
+
+  const effectiveGenres = normalizeAxisList(opts.genres);
+  const hasSegments = (doc.segments || []).length > 0;
+
+  const specs = [];
+  const seen = new Set();
   const pushIfBuiltinExists = (id) => {
-    if (builtinPackExists(packsRoot, id)) specs.push(id);
+    if (!seen.has(id) && builtinPackExists(packsRoot, id)) {
+      seen.add(id);
+      specs.push(id);
+    }
   };
 
-  if (doc.segments.length > 0) {
-    pushIfBuiltinExists(`${lang}/artifact-qa`);
-  }
-
-  if (["html", "css", "jsx", "tsx", "svg"].includes(doc.format)) {
-    specs.push("common/web-ui");
-    if (doc.segments.length > 0) {
-      pushIfBuiltinExists(`${lang}/web-ui`);
+  pushIfBuiltinExists("common/core/artifact-qa");
+  if (hasSegments) {
+    for (const lang of effectiveLangs) {
+      pushIfBuiltinExists(`${lang}/core/artifact-qa`);
     }
   }
 
-  if (["pptx", "pdf", "png", "jpg", "jpeg", "webp", "gif"].includes(doc.format)) {
-    specs.push("common/slide-deck");
-    if (doc.segments.length > 0) {
-      pushIfBuiltinExists(`${lang}/slide-deck`);
+  for (const mod of effectiveMods) {
+    pushIfBuiltinExists(`common/modality/${mod}`);
+    if (hasSegments) {
+      for (const lang of effectiveLangs) {
+        pushIfBuiltinExists(`${lang}/modality/${mod}`);
+      }
     }
   }
 
-  if (doc.segments.length > 0) {
-    pushIfBuiltinExists(`${lang}/prose`);
+  if (hasSegments) {
+    for (const lang of effectiveLangs) {
+      pushIfBuiltinExists(`${lang}/core/prose`);
+    }
+  }
+
+  for (const gen of effectiveGenres) {
+    pushIfBuiltinExists(`common/genre/${gen}`);
+    if (hasSegments) {
+      for (const lang of effectiveLangs) {
+        pushIfBuiltinExists(`${lang}/genre/${gen}`);
+      }
+    }
   }
 
   return specs;
 }
 
-function expandScenarioShorthands(rawSpecs, docLanguage, packsRoot, defaultOrigin = "cli") {
+function expandScenarioShorthands(rawSpecs, docLanguages, packsRoot, defaultOrigin = "cli") {
+  const langs = normalizeAxisList(docLanguages);
+  const effectiveLangs = langs.length > 0 ? langs : ["en"];
   const expanded = [];
+
   for (const entry of rawSpecs) {
     const isWrapped = entry && typeof entry === "object" && typeof entry.spec === "string";
     const specVal = isWrapped ? entry.spec : entry;
     const itemOrigin = isWrapped && entry.origin ? entry.origin : defaultOrigin;
 
     if (typeof specVal !== "string") {
-      expanded.push({ spec: specVal, origin: itemOrigin });
+      expanded.push({ spec: specVal, origin: itemOrigin, explicit: true });
       continue;
     }
     const trimmed = specVal.trim();
@@ -610,35 +690,88 @@ function expandScenarioShorthands(rawSpecs, docLanguage, packsRoot, defaultOrigi
       path.isAbsolute(trimmed) ||
       /\.(?:mjs|js|cjs|md|json)$/i.test(trimmed);
 
-    if (looksLikePath || trimmed.includes("/") || SHORTHAND_ALIASES[trimmed]) {
-      expanded.push({ spec: trimmed, origin: itemOrigin });
+    if (looksLikePath) {
+      expanded.push({ spec: trimmed, origin: itemOrigin, explicit: true });
       continue;
     }
 
-    const commonId = `common/${trimmed}`;
-    const langId = `${docLanguage}/${trimmed}`;
-    const hasCommon = builtinPackExists(packsRoot, commonId);
-    const hasLang = builtinPackExists(packsRoot, langId);
+    const parts = trimmed.split("/");
+    if (parts.length >= 3) {
+      expanded.push({ spec: trimmed, origin: itemOrigin, explicit: true });
+      continue;
+    }
 
-    if (hasCommon && hasLang) {
-      expanded.push({ spec: commonId, origin: itemOrigin }, { spec: langId, origin: itemOrigin });
+    const matches = [];
+    if (parts.length === 2 && PACK_CATEGORIES.includes(parts[0])) {
+      const commonId = `common/${trimmed}`;
+      if (builtinPackExists(packsRoot, commonId)) matches.push(commonId);
+      for (const lang of effectiveLangs) {
+        const langId = `${lang}/${trimmed}`;
+        if (builtinPackExists(packsRoot, langId)) matches.push(langId);
+      }
+    } else if (parts.length === 1) {
+      for (const cat of PACK_CATEGORIES) {
+        const commonId = `common/${cat}/${trimmed}`;
+        if (builtinPackExists(packsRoot, commonId)) matches.push(commonId);
+        for (const lang of effectiveLangs) {
+          const langId = `${lang}/${cat}/${trimmed}`;
+          if (builtinPackExists(packsRoot, langId)) matches.push(langId);
+        }
+      }
+    }
+
+    if (matches.length > 0) {
+      for (const m of matches) {
+        expanded.push({ spec: m, origin: itemOrigin, explicit: true });
+      }
     } else {
-      expanded.push({ spec: trimmed, origin: itemOrigin });
+      expanded.push({ spec: trimmed, origin: itemOrigin, explicit: true });
     }
   }
   return expanded;
 }
 
-export function packMetadataAppliesToDoc(pack, doc) {
-  if (pack.languages && pack.languages.length > 0 && !pack.languages.includes(doc.language)) {
+export function packMetadataAppliesToDoc(pack, doc, options = {}) {
+  const activeLangs = normalizeAxisList(options.languages);
+  const effectiveLangs = activeLangs.length > 0 ? activeLangs : [doc.language];
+
+  const activeMods = normalizeAxisList(options.modalities);
+  const effectiveMods = activeMods.length > 0 ? activeMods : [doc.modality];
+
+  const activeGenres = normalizeAxisList(options.genres);
+  const explicitModalities = Boolean(options.explicitModalities);
+  const explicitPack = Boolean(options.explicitPack);
+
+  if (
+    pack.languages &&
+    pack.languages.length > 0 &&
+    !effectiveLangs.some((l) => pack.languages.includes(l))
+  ) {
     return false;
   }
-  if (pack.formats && pack.formats.length > 0 && !pack.formats.includes(doc.format)) {
+
+  const modalityMatched =
+    pack.modalities &&
+    pack.modalities.length > 0 &&
+    effectiveMods.some((m) => pack.modalities.includes(m));
+
+  if (pack.modalities && pack.modalities.length > 0 && !modalityMatched) {
     return false;
   }
-  if (pack.modalities && pack.modalities.length > 0 && !pack.modalities.includes(doc.modality)) {
-    return false;
+
+  if (pack.formats && pack.formats.length > 0) {
+    const bypassFormatForExplicitModality = explicitModalities && modalityMatched;
+    if (!bypassFormatForExplicitModality && !pack.formats.includes(doc.format)) {
+      return false;
+    }
   }
+
+  if (pack.genres && pack.genres.length > 0 && !explicitPack) {
+    if (!activeGenres.some((g) => pack.genres.includes(g))) {
+      return false;
+    }
+  }
+
   if (typeof pack.appliesTo === "function") {
     return Boolean(pack.appliesTo(doc));
   }
@@ -654,24 +787,39 @@ export async function resolveActivePacks(
   {
     packSpecifiers = null,
     extraPackSpecifiers = null,
+    languages = null,
+    modalities = null,
+    genres = null,
+    explicitModalities = false,
     cwd = process.cwd(),
     packsRoot = BUILTIN_PACKS_ROOT,
     packOrigin = "cli",
     projectDir = null,
   } = {},
 ) {
+  const effectiveLangs = normalizeAxisList(languages);
+  const resolvedLangs = effectiveLangs.length > 0 ? effectiveLangs : [doc.language];
+  const effectiveMods = normalizeAxisList(modalities);
+  const resolvedMods = effectiveMods.length > 0 ? effectiveMods : [doc.modality];
+  const resolvedGenres = normalizeAxisList(genres);
+
+  const defaultSpecs = defaultPackSpecifiersForDoc(doc, {
+    packsRoot,
+    languages: resolvedLangs,
+    modalities: resolvedMods,
+    genres: resolvedGenres,
+  });
+
   let requested =
     packSpecifiers && packSpecifiers.length > 0
-      ? expandScenarioShorthands(packSpecifiers, doc.language, packsRoot, packOrigin)
-      : defaultPackSpecifiersForDoc(doc, packsRoot).map((spec) => ({ spec, origin: "default" }));
+      ? expandScenarioShorthands(packSpecifiers, resolvedLangs, packsRoot, packOrigin)
+      : defaultSpecs.map((spec) => ({ spec, origin: "default", explicit: false }));
 
   if (packOrigin !== "cli" && packSpecifiers && packSpecifiers.length > 0) {
-    const qaDefaults = defaultPackSpecifiersForDoc(doc, packsRoot).filter((s) =>
-      s.endsWith("/artifact-qa"),
-    );
+    const qaDefaults = defaultSpecs.filter((s) => s.endsWith("/core/artifact-qa"));
     const missingQa = qaDefaults
       .filter((s) => !requested.some((r) => r.spec === s))
-      .map((spec) => ({ spec, origin: "default" }));
+      .map((spec) => ({ spec, origin: "default", explicit: false }));
     if (missingQa.length > 0) {
       requested = [...missingQa, ...requested];
     }
@@ -679,7 +827,7 @@ export async function resolveActivePacks(
   if (extraPackSpecifiers && extraPackSpecifiers.length > 0) {
     requested = [
       ...requested,
-      ...expandScenarioShorthands(extraPackSpecifiers, doc.language, packsRoot, packOrigin),
+      ...expandScenarioShorthands(extraPackSpecifiers, resolvedLangs, packsRoot, packOrigin),
     ];
   }
 
@@ -687,7 +835,7 @@ export async function resolveActivePacks(
   const seenNames = new Set();
   for (const item of requested) {
     const pack = await loadSinglePack(item.spec, {
-      docLanguage: doc.language,
+      docLanguage: resolvedLangs[0] || doc.language,
       cwd,
       packsRoot,
       packOrigin: item.origin,
@@ -695,11 +843,85 @@ export async function resolveActivePacks(
     });
     if (seenNames.has(pack.name)) continue;
     seenNames.add(pack.name);
-    if (packMetadataAppliesToDoc(pack, doc)) {
+    if (
+      packMetadataAppliesToDoc(pack, doc, {
+        languages: resolvedLangs,
+        modalities: resolvedMods,
+        genres: resolvedGenres,
+        explicitModalities,
+        explicitPack: Boolean(item.explicit),
+      })
+    ) {
       loaded.push(pack);
     }
   }
   return loaded;
+}
+
+/**
+ * Inspect full metadata, script hook summary, and compiled prompt rules for `dislop packs show`.
+ */
+export async function inspectPackDetails(
+  specifier,
+  { cwd = process.cwd(), packsRoot = BUILTIN_PACKS_ROOT } = {},
+) {
+  const pack = await loadSinglePack(specifier, {
+    cwd,
+    packsRoot,
+    packOrigin: "cli",
+  });
+
+  const hooks = [];
+  if (pack.hasScripts) {
+    const modules = await pack.loadScripts();
+    const seenHooks = new Set();
+    for (const m of modules) {
+      for (const hookName of ["appliesTo", "check", "verifyFix"]) {
+        if (typeof m?.[hookName] === "function" && !seenHooks.has(hookName)) {
+          seenHooks.add(hookName);
+          hooks.push(hookName);
+        }
+      }
+    }
+  }
+
+  const roleHints = [];
+  const promptRules = [];
+  if (pack.hasPrompts) {
+    const entries = await pack.loadPrompts(
+      { filePath: "sample.md", format: "md", modality: "prose", language: pack.languages?.[0] || "en", segments: [], artifacts: {} },
+      { diagnosticLang: pack.languages?.[0] || "en", cwd },
+    );
+    for (const entry of entries || []) {
+      if (entry?.roleHint) roleHints.push(entry.roleHint);
+      for (const r of entry?.rules || []) {
+        promptRules.push({
+          ruleId: qualifyRuleId(pack.name, r.ruleId),
+          priority: r.defaultPriority || "moderate",
+          instruction: r.instruction || "",
+        });
+      }
+    }
+  }
+
+  return {
+    name: pack.name,
+    category: pack.category || inferPackCategory(pack.name),
+    version: pack.version,
+    description: pack.description,
+    sourcePath: pack.sourcePath || pack.packDir || null,
+    languages: pack.languages ? [...pack.languages] : ["all"],
+    modalities: pack.modalities ? [...pack.modalities] : ["all"],
+    genres: pack.genres ? [...pack.genres] : ["all"],
+    formats: pack.formats ? [...pack.formats] : ["all"],
+    hasScripts: Boolean(pack.hasScripts),
+    hasPrompts: Boolean(pack.hasPrompts),
+    scriptFiles: pack.scriptFiles ? pack.scriptFiles.map((f) => path.relative(cwd, f)) : [],
+    promptFiles: pack.promptFiles ? pack.promptFiles.map((f) => path.relative(cwd, f)) : [],
+    scriptHooks: hooks,
+    roleHints,
+    promptRules,
+  };
 }
 
 export function qualifyRuleId(packName, ruleId) {

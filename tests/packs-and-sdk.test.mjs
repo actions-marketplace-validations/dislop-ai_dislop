@@ -24,31 +24,35 @@ import { definePack, definePackScripts } from "dislop/sdk";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-test("definePack & definePackScripts validate inputs and all 11 separated Packs resolve cleanly", async () => {
+test("definePack & definePackScripts validate inputs and all 15 separated 3-level Packs resolve cleanly", async () => {
   assert.throws(() => definePack(null), TypeError);
   assert.throws(() => definePack({ name: "" }), TypeError);
   assert.throws(() => definePackScripts(null), TypeError);
 
   const ids = listBuiltinPackIds();
   assert.deepEqual(ids, [
-    "common/artifact-qa",
-    "common/slide-deck",
-    "common/web-ui",
-    "en/artifact-qa",
-    "en/prose",
-    "en/slide-deck",
-    "en/web-ui",
-    "zh/artifact-qa",
-    "zh/prose",
-    "zh/slide-deck",
-    "zh/web-ui",
+    "common/core/artifact-qa",
+    "common/modality/slide-deck",
+    "common/modality/web-ui",
+    "en/core/artifact-qa",
+    "en/core/prose",
+    "en/genre/essay",
+    "en/genre/tech-doc",
+    "en/modality/slide-deck",
+    "en/modality/web-ui",
+    "zh/core/artifact-qa",
+    "zh/core/prose",
+    "zh/genre/essay",
+    "zh/genre/tech-doc",
+    "zh/modality/slide-deck",
+    "zh/modality/web-ui",
   ]);
 
   const enDoc = parseDocumentText("Queue depth stayed under 20ms.", "spec.md", "md");
   const enPacks = await resolveActivePacks(enDoc);
   assert.deepEqual(
     enPacks.map((p) => p.name),
-    ["common/artifact-qa", "en/artifact-qa", "en/prose"],
+    ["common/core/artifact-qa", "en/core/artifact-qa", "en/core/prose"],
   );
 
   // Verify EVERY built-in pack physically separates `pack.json`, `scripts/`, and `prompts/`
@@ -65,7 +69,7 @@ test("Stage-gated lazy loading: admission loads 0 files, deterministic runs load
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-lazy-pack-"));
   try {
     // 1. Metadata admission (`loadSinglePack` / `resolveActivePacks`) touches NEITHER scripts/ NOR prompts/
-    const handle = await loadSinglePack("en/web-ui");
+    const handle = await loadSinglePack("en/modality/web-ui");
     assert.equal(handle.hasScripts, true);
     assert.equal(handle.hasPrompts, true);
     assert.equal(handle.loadStats.scriptsLoaded, false);
@@ -103,7 +107,7 @@ test("Stage-gated lazy loading: admission loads 0 files, deterministic runs load
         tier: "byok",
         engineLabel: "byok:mock",
         maxInputTokens: 8000,
-        execute: async () => ({ documentToneAnchor: "concise", items: [] }),
+        execute: async () => ({ documentToneAnchor: "concise", detectedGenre: "tech-doc", items: [] }),
       },
       cwd: tmpDir,
     });
@@ -111,6 +115,7 @@ test("Stage-gated lazy loading: admission loads 0 files, deterministic runs load
       assert.equal(p.loadStats.scriptsLoaded, true);
       assert.equal(p.loadStats.promptsLoaded, true, `${p.name} prompts/ should load when LLM route executes`);
     }
+    assert.equal(llmRes.report.detectedGenre, "tech-doc");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -122,6 +127,7 @@ test("Declarative Markdown Pack (.pack.md) compiles frontmatter & rules into laz
     "name: academic-en",
     "languages: [en]",
     "formats: [md, txt, docx]",
+    "genres: [academic]",
     "rules:",
     "  - id: throat-clearing",
     "    priority: strong",
@@ -137,6 +143,7 @@ test("Declarative Markdown Pack (.pack.md) compiles frontmatter & rules into laz
   assert.equal(pack.name, "academic-en");
   assert.deepEqual(pack.languages, ["en"]);
   assert.deepEqual(pack.formats, ["md", "txt", "docx"]);
+  assert.deepEqual(pack.genres, ["academic"]);
 
   const doc = parseDocumentText("Sample text.", "paper.md", "md");
   const { rules } = await collectPackPromptRules(doc, [pack]);
@@ -146,7 +153,7 @@ test("Declarative Markdown Pack (.pack.md) compiles frontmatter & rules into laz
   assert.match(rules[1].instruction, /specific study or dataset/);
 });
 
-test("High-restraint en/prose + en/artifact-qa + common/artifact-qa catch defects & scaffolding without nagging on abstract verbs", async () => {
+test("High-restraint en/core/prose + en/core/artifact-qa + common/core/artifact-qa catch defects & scaffolding without nagging on abstract verbs", async () => {
   const cleanDoc = parseDocumentText(
     "The new worker streamlines deployment latency across regions. Unfilled `[TODO]` tokens fail artifact checks.",
     "clean.md",
@@ -170,11 +177,11 @@ test("High-restraint en/prose + en/artifact-qa + common/artifact-qa catch defect
   const sloppyFindings = await runDeterministicPackChecks(sloppyDoc, packs);
   const ruleIds = sloppyFindings.map((f) => f.ruleId);
 
-  assert.ok(ruleIds.includes("en/artifact-qa/chatbot-artifact"));
-  assert.ok(ruleIds.includes("en/artifact-qa/unfilled-placeholder"));
-  assert.ok(ruleIds.includes("common/artifact-qa/unfilled-placeholder"));
-  assert.ok(ruleIds.includes("en/prose/throat-clearing"));
-  assert.ok(ruleIds.includes("en/prose/unprompted-negation"));
+  assert.ok(ruleIds.includes("en/core/artifact-qa/chatbot-artifact"));
+  assert.ok(ruleIds.includes("en/core/artifact-qa/unfilled-placeholder"));
+  assert.ok(ruleIds.includes("common/core/artifact-qa/unfilled-placeholder"));
+  assert.ok(ruleIds.includes("en/core/prose/throat-clearing"));
+  assert.ok(ruleIds.includes("en/core/prose/unprompted-negation"));
 });
 
 test("Separated scripts/ and prompts/ across web-ui and slide-deck (en & zh) execute checks and interpolate telemetry hints", async () => {
@@ -198,16 +205,16 @@ test("Separated scripts/ and prompts/ across web-ui and slide-deck (en & zh) exe
     const enWebPacks = await resolveActivePacks(enHtml);
     const enWebFindings = await runDeterministicPackChecks(enHtml, enWebPacks);
     const enWebRuleIds = enWebFindings.map((f) => f.ruleId);
-    assert.ok(enWebRuleIds.includes("en/web-ui/placeholder-ui-copy"));
-    assert.ok(enWebRuleIds.includes("en/web-ui/prompt-echo-copy"));
-    assert.ok(enWebRuleIds.includes("en/web-ui/emoji-feature-grid"));
-    assert.ok(enWebRuleIds.includes("en/web-ui/synthetic-testimonial-cliche"));
+    assert.ok(enWebRuleIds.includes("en/modality/web-ui/placeholder-ui-copy"));
+    assert.ok(enWebRuleIds.includes("en/modality/web-ui/prompt-echo-copy"));
+    assert.ok(enWebRuleIds.includes("en/modality/web-ui/emoji-feature-grid"));
+    assert.ok(enWebRuleIds.includes("en/modality/web-ui/synthetic-testimonial-cliche"));
 
     const enWebPrompts = await collectPackPromptRules(enHtml, enWebPacks);
-    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "common/artifact-qa/unchosen-draft-options"));
-    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "en/artifact-qa/implicit-assistant-framing"));
-    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "common/web-ui/fabricated-stat-tile"));
-    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "en/web-ui/redundant-feature-card-echo"));
+    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "common/core/artifact-qa/unchosen-draft-options"));
+    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "en/core/artifact-qa/implicit-assistant-framing"));
+    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "common/modality/web-ui/fabricated-stat-tile"));
+    assert.ok(enWebPrompts.rules.some((r) => r.ruleId === "en/modality/web-ui/redundant-feature-card-echo"));
     assert.ok(enWebPrompts.roleHints.some((h) => h.includes("UI telemetry:")));
 
     const zhPptxPath = path.join(tmpDir, "zh-deck.pptx");
@@ -229,15 +236,15 @@ test("Separated scripts/ and prompts/ across web-ui and slide-deck (en & zh) exe
     const zhDeckPacks = await resolveActivePacks(zhPptxDoc);
     const zhDeckFindings = await runDeterministicPackChecks(zhPptxDoc, zhDeckPacks);
     const zhDeckRules = zhDeckFindings.map((f) => f.ruleId);
-    assert.ok(zhDeckRules.includes("zh/slide-deck/buzzword-slide-headline"));
-    assert.ok(zhDeckRules.includes("zh/slide-deck/leaked-slide-directive"));
-    assert.ok(zhDeckRules.includes("zh/artifact-qa/unfilled-placeholder"));
-    assert.ok(zhDeckRules.includes("zh/slide-deck/closing-slide-slogan"));
+    assert.ok(zhDeckRules.includes("zh/modality/slide-deck/buzzword-slide-headline"));
+    assert.ok(zhDeckRules.includes("zh/modality/slide-deck/leaked-slide-directive"));
+    assert.ok(zhDeckRules.includes("zh/core/artifact-qa/unfilled-placeholder"));
+    assert.ok(zhDeckRules.includes("zh/modality/slide-deck/closing-slide-slogan"));
 
     const zhDeckPrompts = await collectPackPromptRules(zhPptxDoc, zhDeckPacks);
-    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "common/slide-deck/repetitive-slide-skeleton"));
-    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "zh/slide-deck/slide-prose-dump"));
-    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "zh/artifact-qa/disguised-placeholder-prose"));
+    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "common/modality/slide-deck/repetitive-slide-skeleton"));
+    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "zh/modality/slide-deck/slide-prose-dump"));
+    assert.ok(zhDeckPrompts.rules.some((r) => r.ruleId === "zh/core/artifact-qa/disguised-placeholder-prose"));
     assert.ok(zhDeckPrompts.roleHints.some((h) => h.includes("Deck structure (1 slides)")));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -273,11 +280,11 @@ test("Strict single-language separation across all pack.json, scripts/*.mjs, and
     assert.equal(cjkRe.test(content), false, `${topDoc} must remain strictly English`);
   }
 
-  for (const zhScenario of ["artifact-qa", "prose", "slide-deck", "web-ui"]) {
+  for (const zhPackId of listBuiltinPackIds().filter((id) => id.startsWith("zh/"))) {
     for (const subFile of ["pack.json", "scripts/index.mjs", "prompts/rules.md"]) {
-      const zhPath = path.join(REPO_ROOT, "packs", "zh", zhScenario, subFile);
+      const zhPath = path.join(REPO_ROOT, "packs", ...zhPackId.split("/"), subFile);
       const zhContent = fs.readFileSync(zhPath, "utf8");
-      assert.equal(cjkRe.test(zhContent), true, `packs/zh/${zhScenario}/${subFile} must contain native Chinese`);
+      assert.equal(cjkRe.test(zhContent), true, `packs/${zhPackId}/${subFile} must contain native Chinese`);
     }
   }
 
@@ -366,7 +373,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
     fs.writeFileSync(twoLinksPath, "Compare [a](./missing-a.md) and [b](./missing-b.md).\n", "utf8");
     const detCfg = resolveLayeredConfig({ cwd: tmpDir, env: { DISLOP_CONFIG_DIR: tmpDir }, cliFlags: { noLlm: true } });
     const twoLinksRes = await runDocumentPipeline({ filePath: twoLinksPath, config: detCfg, route: null, cwd: tmpDir });
-    const brokenLinks = twoLinksRes.items.filter((i) => i.ruleId === "common/artifact-qa/broken-local-link");
+    const brokenLinks = twoLinksRes.items.filter((i) => i.ruleId === "common/core/artifact-qa/broken-local-link");
     assert.equal(brokenLinks.length, 2);
 
     // 2. Redundant LLM suggestion on deterministic full-segment DELETE or same-rule overlap is suppressed
@@ -388,7 +395,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
           documentToneAnchor: "Release note",
           items: [
             {
-              ruleId: "en/artifact-qa/implicit-assistant-framing",
+              ruleId: "en/core/artifact-qa/implicit-assistant-framing",
               targetId: "P1-S1",
               priority: "strong",
               fixSafety: "review",
@@ -399,7 +406,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
               rewritePrompt: "",
             },
             {
-              ruleId: "en/prose/moralizing-closer",
+              ruleId: "en/core/prose/moralizing-closer",
               targetId: "P2-S1",
               priority: "moderate",
               fixSafety: "review",
@@ -410,7 +417,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
               rewritePrompt: "",
             },
             {
-              ruleId: "en/prose/throat-clearing",
+              ruleId: "en/core/prose/throat-clearing",
               targetId: "P3-S1",
               priority: "moderate",
               fixSafety: "review",
@@ -421,7 +428,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
               rewritePrompt: "",
             },
             {
-              ruleId: "en/prose/stealth-vapor",
+              ruleId: "en/core/prose/stealth-vapor",
               targetId: "P3-S1",
               priority: "moderate",
               fixSafety: "manual",
@@ -437,12 +444,12 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
       cwd: tmpDir,
     });
     const rules = llmRes.items.map((i) => i.ruleId);
-    assert.ok(rules.includes("en/artifact-qa/chatbot-artifact"));
-    assert.ok(rules.includes("en/prose/hollow-transition"));
-    assert.ok(!rules.includes("en/artifact-qa/implicit-assistant-framing"));
-    assert.ok(!rules.includes("en/prose/moralizing-closer"));
-    assert.equal(rules.filter((r) => r === "en/prose/throat-clearing").length, 1);
-    assert.ok(rules.includes("en/prose/stealth-vapor"));
+    assert.ok(rules.includes("en/core/artifact-qa/chatbot-artifact"));
+    assert.ok(rules.includes("en/core/prose/hollow-transition"));
+    assert.ok(!rules.includes("en/core/artifact-qa/implicit-assistant-framing"));
+    assert.ok(!rules.includes("en/core/prose/moralizing-closer"));
+    assert.equal(rules.filter((r) => r === "en/core/prose/throat-clearing").length, 1);
+    assert.ok(rules.includes("en/core/prose/stealth-vapor"));
 
     // 3. bold-lead-list-wall resets across headings while still catching 4+ consecutive items
     const headingResetDoc = parseDocumentText(
@@ -460,7 +467,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
     );
     const enPacks = await resolveActivePacks(headingResetDoc);
     const resetFindings = await runDeterministicPackChecks(headingResetDoc, enPacks);
-    assert.equal(resetFindings.some((f) => f.ruleId === "en/prose/bold-lead-list-wall"), false);
+    assert.equal(resetFindings.some((f) => f.ruleId === "en/core/prose/bold-lead-list-wall"), false);
 
     const consecutiveWallDoc = parseDocumentText(
       [
@@ -473,7 +480,7 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
       "md",
     );
     const wallFindings = await runDeterministicPackChecks(consecutiveWallDoc, enPacks);
-    assert.equal(wallFindings.some((f) => f.ruleId === "en/prose/bold-lead-list-wall"), true);
+    assert.equal(wallFindings.some((f) => f.ruleId === "en/core/prose/bold-lead-list-wall"), true);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

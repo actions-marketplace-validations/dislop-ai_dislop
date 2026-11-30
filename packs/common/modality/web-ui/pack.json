@@ -1,0 +1,7 @@
+{
+  "name": "common/modality/web-ui",
+  "version": "1.0.0",
+  "description": "Multi-modal HTML, CSS, JSX, TSX, and SVG structural & AI-template chrome checks (deterministic scripts + prompt-based UI hierarchy review).",
+  "modalities": ["web-ui"],
+  "formats": ["html", "css", "jsx", "tsx", "svg"]
+}

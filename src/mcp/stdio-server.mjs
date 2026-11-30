@@ -2,9 +2,18 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import { resolveLayeredConfig } from "../kernel/config.mjs";
+import {
+  normalizeDocLangValue,
+  normalizeGenreValue,
+  normalizeModalityValue,
+  resolveLayeredConfig,
+} from "../kernel/config.mjs";
 import { verifyDocumentRevision } from "../kernel/fact-gate.mjs";
-import { listBuiltinPackIds } from "../kernel/pack-loader.mjs";
+import {
+  inspectPackDetails,
+  listBuiltinPackIds,
+  loadSinglePack,
+} from "../kernel/pack-loader.mjs";
 import { runDocumentPipeline } from "../kernel/pipeline.mjs";
 import { DISLOP_VERSION } from "../kernel/version.mjs";
 import { runAutoFixOnDocumentResult } from "../runners/auto-fix.mjs";
@@ -39,10 +48,27 @@ export const LOCAL_MCP_TOOLS = [
           type: "string",
           description: "Document format extension when passing inline text (e.g., md, html, jsx); ignored when filePath is provided",
         },
+        docLang: {
+          type: "string",
+          description: "Optional document language(s) for pack selection (comma-separated, e.g., 'en', 'zh', 'en,zh', or 'auto')",
+        },
+        reportLang: {
+          type: "string",
+          enum: ["auto", "en", "zh"],
+          description: "Optional diagnostic report language ('auto' matches primary document language)",
+        },
+        modality: {
+          type: "string",
+          description: "Optional target modality list (comma-separated: prose, document, web-ui, slide-deck, or 'auto')",
+        },
+        genre: {
+          type: "string",
+          description: "Optional writing genre list (comma-separated: tech-doc, essay, or 'auto')",
+        },
         packs: {
           type: "array",
           items: { type: "string" },
-          description: "Optional Pack IDs or paths (e.g., ['common/artifact-qa', 'en/prose'])",
+          description: "Optional Pack IDs or paths (e.g., ['common/core/artifact-qa', 'en/core/prose', 'en/genre/tech-doc'])",
         },
         noLlm: { type: "boolean", description: "Run deterministic Script Packs only (default true for fast local MCP checks)" },
         level: { type: "string", enum: ["strong", "moderate", "hint", "all"] },
@@ -93,7 +119,8 @@ export const LOCAL_MCP_TOOLS = [
   },
   {
     name: "dislop_packs",
-    description: "List built-in multi-modal and language Packs available in this dislop installation.",
+    description:
+      "List built-in Packs (optionally filtered by category, docLang, modality, or genre), or inspect full details of one built-in Pack via 'pack'.",
     annotations: {
       readOnlyHint: true,
       idempotentHint: true,
@@ -103,7 +130,29 @@ export const LOCAL_MCP_TOOLS = [
     inputSchema: {
       type: "object",
       additionalProperties: false,
-      properties: {},
+      properties: {
+        pack: {
+          type: "string",
+          description: "Optional built-in Pack ID (e.g., 'en/genre/tech-doc') to inspect full metadata, script hooks, and prompt rules",
+        },
+        category: {
+          type: "string",
+          enum: ["core", "modality", "genre"],
+          description: "Optional category filter when listing packs",
+        },
+        docLang: {
+          type: "string",
+          description: "Optional language filter (comma-separated, e.g., 'en', 'zh')",
+        },
+        modality: {
+          type: "string",
+          description: "Optional modality filter (comma-separated: prose, document, web-ui, slide-deck)",
+        },
+        genre: {
+          type: "string",
+          description: "Optional genre filter (comma-separated: tech-doc, essay)",
+        },
+      },
     },
   },
 ];
@@ -235,13 +284,78 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
       const args = validateToolArguments(toolDef, params?.arguments);
 
       if (toolName === "dislop_packs") {
-        const packs = listBuiltinPackIds();
+        const builtinIds = listBuiltinPackIds();
+        if (args.pack !== undefined) {
+          const requestedId = args.pack.trim();
+          if (!builtinIds.includes(requestedId)) {
+            throw new Error(
+              `Unknown built-in Pack '${args.pack}'. Available built-in packs: ${builtinIds.join(", ")}.`,
+            );
+          }
+          const detail = await inspectPackDetails(requestedId, { cwd });
+          return {
+            jsonrpc: "2.0",
+            id,
+            result: {
+              content: [{ type: "text", text: JSON.stringify(detail, null, 2) }],
+              structuredContent: detail,
+            },
+          };
+        }
+
+        const filterLangs = args.docLang ? normalizeDocLangValue(args.docLang, "docLang") : null;
+        const filterModalities = args.modality
+          ? normalizeModalityValue(args.modality, "modality")
+          : null;
+        const filterGenres = args.genre ? normalizeGenreValue(args.genre, "genre") : null;
+        const filterCategory = args.category || null;
+
+        const details = [];
+        for (const packId of builtinIds) {
+          const p = await loadSinglePack(packId, { cwd });
+          const entry = {
+            name: p.name,
+            category: p.category || "custom",
+            version: p.version,
+            description: p.description,
+            languages: p.languages ? [...p.languages] : ["all"],
+            modalities: p.modalities ? [...p.modalities] : ["all"],
+            genres: p.genres ? [...p.genres] : ["all"],
+            formats: p.formats ? [...p.formats] : ["all"],
+            hasScripts: Boolean(p.hasScripts),
+            hasPrompts: Boolean(p.hasPrompts),
+          };
+          if (filterCategory && entry.category !== filterCategory) continue;
+          if (
+            Array.isArray(filterLangs) &&
+            p.languages &&
+            p.languages.length > 0 &&
+            !filterLangs.some((l) => p.languages.includes(l))
+          ) {
+            continue;
+          }
+          if (
+            Array.isArray(filterModalities) &&
+            (!p.modalities || !filterModalities.some((m) => p.modalities.includes(m)))
+          ) {
+            continue;
+          }
+          if (
+            Array.isArray(filterGenres) &&
+            (!p.genres || !filterGenres.some((g) => p.genres.includes(g)))
+          ) {
+            continue;
+          }
+          details.push(entry);
+        }
+
+        const packs = details.map((d) => d.name);
         return {
           jsonrpc: "2.0",
           id,
           result: {
-            content: [{ type: "text", text: JSON.stringify({ packs }, null, 2) }],
-            structuredContent: { packs },
+            content: [{ type: "text", text: JSON.stringify({ packs, details }, null, 2) }],
+            structuredContent: { packs, details },
           },
         };
       }
@@ -313,6 +427,10 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
             cliFlags: {
               packs: Array.isArray(args.packs) ? args.packs : null,
               packOrigin: Array.isArray(args.packs) ? "mcp" : undefined,
+              docLang: args.docLang !== undefined ? [args.docLang] : null,
+              reportLang: args.reportLang || null,
+              modality: args.modality !== undefined ? [args.modality] : null,
+              genre: args.genre !== undefined ? [args.genre] : null,
               noLlm: args.noLlm !== undefined ? Boolean(args.noLlm) : true,
               level: args.level || "all",
             },

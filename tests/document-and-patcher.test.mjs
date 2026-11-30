@@ -276,7 +276,7 @@ test("HTML/JSX nested prose extraction, masking, avatar exemption, PPTX hidden s
     assert.ok(pdfText.includes("\u5ef6\u8fdf18ms"));
     assert.ok(pdfText.includes("**mono_literal**"));
     assert.equal(pdfDoc.artifacts.rawFormattingLeaks.length, 0);
-    assert.equal(pdfDoc.modality, "presentation");
+    assert.equal(pdfDoc.modality, "slide-deck");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

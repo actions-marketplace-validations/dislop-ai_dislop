@@ -306,6 +306,21 @@ function validatePackDirectory(packDir, { enforceEnglishOnly = false, allowBuilt
           }
         }
       }
+      for (const arrayField of ["languages", "formats", "modalities", "genres"]) {
+        if (manifest[arrayField] !== undefined) {
+          if (
+            !Array.isArray(manifest[arrayField]) ||
+            manifest[arrayField].some((v) => typeof v !== "string" || !v.trim())
+          ) {
+            violations.push({
+              file: manifestPath,
+              ruleId: `pack-manifest/invalid-${arrayField}`,
+              severity: "error",
+              message: `pack.json '${arrayField}' must be an array of non-empty strings`,
+            });
+          }
+        }
+      }
       if (typeof manifest.scripts === "string") {
         violations.push(
           ...checkRelativePackRef(packDir, manifest.scripts, manifestPath, "scripts"),
@@ -447,24 +462,33 @@ export function validatePackPath(targetPath, { cwd = process.cwd(), enforceEngli
 }
 
 /**
- * Validate all built-in packs under `packs/<lang>/<scenario>`.
+ * Recursively discover and validate all built-in packs under `packs/<scope-or-lang>/<category>/<name>/`.
+ * Stops descending into a directory once `pack.json` (or `index.mjs` / `pack.md`) is found.
  */
 export function validateBuiltinPacks(packsRoot) {
   const packDirs = [];
-  if (fs.existsSync(packsRoot)) {
-    for (const langEntry of fs.readdirSync(packsRoot, { withFileTypes: true })) {
-      if (!langEntry.isDirectory()) continue;
-      const langDir = path.join(packsRoot, langEntry.name);
-      for (const scenarioEntry of fs.readdirSync(langDir, { withFileTypes: true })) {
-        if (!scenarioEntry.isDirectory()) continue;
-        packDirs.push({
-          id: `${langEntry.name}/${scenarioEntry.name}`,
-          lang: langEntry.name,
-          dir: path.join(langDir, scenarioEntry.name),
-        });
-      }
+  const walk = (dir, relParts) => {
+    if (!fs.existsSync(dir)) return;
+    if (
+      relParts.length > 0 &&
+      (fs.existsSync(path.join(dir, "pack.json")) ||
+        fs.existsSync(path.join(dir, "index.mjs")) ||
+        fs.existsSync(path.join(dir, "pack.md")))
+    ) {
+      packDirs.push({
+        id: relParts.join("/"),
+        lang: relParts[0],
+        dir,
+      });
+      return;
     }
-  }
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (entry.name === "node_modules" || entry.name === ".git") continue;
+      walk(path.join(dir, entry.name), [...relParts, entry.name]);
+    }
+  };
+  walk(packsRoot, []);
   packDirs.sort((a, b) => a.id.localeCompare(b.id));
 
   const results = [];
