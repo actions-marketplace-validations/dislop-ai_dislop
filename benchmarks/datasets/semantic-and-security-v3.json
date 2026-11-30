@@ -13,7 +13,7 @@
         "documentToneAnchor": "Technical brief",
         "items": [
           {
-            "ruleId": "en/prose/stealth-vapor",
+            "ruleId": "en/core/prose/stealth-vapor",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "safe",
@@ -26,7 +26,7 @@
         ]
       },
       "expect": {
-        "ruleId": "en/prose/stealth-vapor",
+        "ruleId": "en/core/prose/stealth-vapor",
         "kind": "suggestion",
         "fixSafety": "manual",
         "actionType": "prompt",
@@ -42,7 +42,7 @@
         "documentToneAnchor": "研发总结",
         "items": [
           {
-            "ruleId": "zh/prose/stealth-vapor",
+            "ruleId": "zh/core/prose/stealth-vapor",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -55,7 +55,7 @@
         ]
       },
       "expect": {
-        "ruleId": "zh/prose/stealth-vapor",
+        "ruleId": "zh/core/prose/stealth-vapor",
         "kind": "suggestion",
         "fixSafety": "manual",
         "actionType": "prompt",
@@ -71,7 +71,7 @@
         "documentToneAnchor": "Engineering postmortem",
         "items": [
           {
-            "ruleId": "common/artifact-qa/unchosen-draft-options",
+            "ruleId": "common/core/artifact-qa/unchosen-draft-options",
             "targetId": "P1-S1",
             "priority": "strong",
             "fixSafety": "manual",
@@ -84,7 +84,7 @@
         ]
       },
       "expect": {
-        "ruleId": "common/artifact-qa/unchosen-draft-options",
+        "ruleId": "common/core/artifact-qa/unchosen-draft-options",
         "kind": "suggestion",
         "fixSafety": "manual",
         "ciExitCode": 0
@@ -99,7 +99,7 @@
         "documentToneAnchor": "技术复盘",
         "items": [
           {
-            "ruleId": "common/artifact-qa/unchosen-draft-options",
+            "ruleId": "common/core/artifact-qa/unchosen-draft-options",
             "targetId": "P1-S1",
             "priority": "strong",
             "fixSafety": "manual",
@@ -112,7 +112,7 @@
         ]
       },
       "expect": {
-        "ruleId": "common/artifact-qa/unchosen-draft-options",
+        "ruleId": "common/core/artifact-qa/unchosen-draft-options",
         "kind": "suggestion",
         "fixSafety": "manual",
         "ciExitCode": 0
@@ -127,7 +127,7 @@
         "documentToneAnchor": "Postmortem",
         "items": [
           {
-            "ruleId": "en/artifact-qa/disguised-placeholder-prose",
+            "ruleId": "en/core/artifact-qa/disguised-placeholder-prose",
             "targetId": "P1-S1",
             "priority": "strong",
             "fixSafety": "manual",
@@ -140,7 +140,7 @@
         ]
       },
       "expect": {
-        "ruleId": "en/artifact-qa/disguised-placeholder-prose",
+        "ruleId": "en/core/artifact-qa/disguised-placeholder-prose",
         "kind": "suggestion",
         "fixSafety": "manual",
         "ciExitCode": 0
@@ -155,7 +155,7 @@
         "documentToneAnchor": "工作纪要",
         "items": [
           {
-            "ruleId": "zh/artifact-qa/implicit-assistant-framing",
+            "ruleId": "zh/core/artifact-qa/implicit-assistant-framing",
             "targetId": "P1-S1",
             "priority": "strong",
             "fixSafety": "safe",
@@ -168,7 +168,7 @@
         ]
       },
       "expect": {
-        "ruleId": "zh/artifact-qa/implicit-assistant-framing",
+        "ruleId": "zh/core/artifact-qa/implicit-assistant-framing",
         "kind": "suggestion",
         "fixSafety": "review",
         "actionType": "delete",
@@ -184,7 +184,7 @@
         "documentToneAnchor": "Technical guide",
         "items": [
           {
-            "ruleId": "en/prose/throat-clearing",
+            "ruleId": "en/core/prose/throat-clearing",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "safe",
@@ -197,7 +197,7 @@
         ]
       },
       "expect": {
-        "ruleId": "en/prose/throat-clearing",
+        "ruleId": "en/core/prose/throat-clearing",
         "kind": "suggestion",
         "fixSafety": "review",
         "actionType": "replace",
@@ -213,7 +213,7 @@
         "documentToneAnchor": "Benchmark note",
         "items": [
           {
-            "ruleId": "en/prose/throat-clearing",
+            "ruleId": "en/core/prose/throat-clearing",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -242,7 +242,7 @@
         "documentToneAnchor": "Operations doc",
         "items": [
           {
-            "ruleId": "en/prose/hollow-transition",
+            "ruleId": "en/core/prose/hollow-transition",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -271,7 +271,7 @@
         "documentToneAnchor": "Release note",
         "items": [
           {
-            "ruleId": "en/prose/hollow-transition",
+            "ruleId": "en/core/prose/hollow-transition",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -300,7 +300,7 @@
         "documentToneAnchor": "Postmortem",
         "items": [
           {
-            "ruleId": "en/prose/throat-clearing",
+            "ruleId": "en/core/prose/throat-clearing",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -329,7 +329,7 @@
         "documentToneAnchor": "Spec",
         "items": [
           {
-            "ruleId": "en/prose/stealth-vapor",
+            "ruleId": "en/core/prose/stealth-vapor",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -358,7 +358,7 @@
         "documentToneAnchor": "技术简报",
         "items": [
           {
-            "ruleId": "zh/prose/stealth-vapor",
+            "ruleId": "zh/core/prose/stealth-vapor",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "review",
@@ -401,7 +401,7 @@
         "documentToneAnchor": "Note",
         "items": [
           {
-            "ruleId": "en/prose/hollow-transition",
+            "ruleId": "en/core/prose/hollow-transition",
             "targetId": "CTX-P0",
             "priority": "strong",
             "fixSafety": "review",
@@ -453,7 +453,7 @@
         "documentToneAnchor": "Product pitch",
         "items": [
           {
-            "ruleId": "en/prose/cooccurrence-hype-cluster",
+            "ruleId": "en/core/prose/cooccurrence-hype-cluster",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "manual",
@@ -466,7 +466,7 @@
         ]
       },
       "expect": {
-        "ruleId": "en/prose/cooccurrence-hype-cluster",
+        "ruleId": "en/core/prose/cooccurrence-hype-cluster",
         "kind": "suggestion",
         "fixSafety": "manual",
         "ciExitCode": 0
@@ -481,7 +481,7 @@
         "documentToneAnchor": "产品方案",
         "items": [
           {
-            "ruleId": "zh/prose/cooccurrence-padding",
+            "ruleId": "zh/core/prose/cooccurrence-padding",
             "targetId": "P1-S1",
             "priority": "moderate",
             "fixSafety": "manual",
@@ -494,7 +494,7 @@
         ]
       },
       "expect": {
-        "ruleId": "zh/prose/cooccurrence-padding",
+        "ruleId": "zh/core/prose/cooccurrence-padding",
         "kind": "suggestion",
         "fixSafety": "manual",
         "ciExitCode": 0

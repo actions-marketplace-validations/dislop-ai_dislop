@@ -11,7 +11,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/artifact-qa/chatbot-artifact"],
+      "expectedRuleIds": ["en/core/artifact-qa/chatbot-artifact"],
       "content": "Happy to help! Below is the updated deployment checklist for staging.\n\n1. Run database migrations before restarting workers."
     },
     {
@@ -21,7 +21,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/artifact-qa/chatbot-artifact"],
+      "expectedRuleIds": ["en/core/artifact-qa/chatbot-artifact"],
       "content": "Certainly! Here is your Q4 engineering update.\n\nCheckout p99 latency dropped to 24ms."
     },
     {
@@ -31,7 +31,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/artifact-qa/chatbot-artifact"],
+      "expectedRuleIds": ["en/core/artifact-qa/chatbot-artifact"],
       "content": "Cache eviction completes in 9 seconds.\n\nI hope this helps! Let me know if you'd like any further adjustments."
     },
     {
@@ -41,7 +41,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/unfilled-placeholder"],
+      "expectedRuleIds": ["common/core/artifact-qa/unfilled-placeholder"],
       "content": "Assign primary on-call rotation to [TODO: confirm SRE lead] before Friday."
     },
     {
@@ -51,7 +51,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/unfilled-placeholder"],
+      "expectedRuleIds": ["common/core/artifact-qa/unfilled-placeholder"],
       "content": "Traffic routes to {{primary_region}} with automatic failover."
     },
     {
@@ -61,7 +61,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/chatbot-citation-leak"],
+      "expectedRuleIds": ["common/core/artifact-qa/chatbot-citation-leak"],
       "content": "Connection pooling reduced idle memory overhead by 64% [oaicite:1]."
     },
     {
@@ -71,7 +71,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/artifact-qa/chatbot-cutoff-leak"],
+      "expectedRuleIds": ["en/core/artifact-qa/chatbot-cutoff-leak"],
       "content": "As of my last knowledge cutoff, the v4 SDK supports streaming."
     },
     {
@@ -81,7 +81,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/empty-link-target"],
+      "expectedRuleIds": ["common/core/artifact-qa/empty-link-target"],
       "content": "Consult the [on-call runbook]() before triggering a manual failover."
     },
     {
@@ -91,7 +91,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/broken-local-link"],
+      "expectedRuleIds": ["common/core/artifact-qa/broken-local-link"],
       "content": "See the [missing spec](./nonexistent-spec-file-xyz.md) for schema rules."
     },
     {
@@ -101,7 +101,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["zh/artifact-qa/chatbot-artifact"],
+      "expectedRuleIds": ["zh/core/artifact-qa/chatbot-artifact"],
       "content": "当然可以！以下是为您整理的发布说明。\n\n本次发版将支付队列超时阈值调整为 15 秒。"
     },
     {
@@ -111,7 +111,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["zh/artifact-qa/chatbot-artifact"],
+      "expectedRuleIds": ["zh/core/artifact-qa/chatbot-artifact"],
       "content": "周二 10:00 切流，预计耗时 15 分钟。希望这对你有帮助！"
     },
     {
@@ -121,7 +121,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["zh/artifact-qa/unfilled-placeholder"],
+      "expectedRuleIds": ["zh/core/artifact-qa/unfilled-placeholder"],
       "content": "本次灰度覆盖 [待填写] 个集群，压测报告链接见【待补充】。"
     },
     {
@@ -131,7 +131,7 @@
       "format": "html",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/placeholder-dead-link", "common/web-ui/unexplained-disabled-button"],
+      "expectedRuleIds": ["common/core/artifact-qa/placeholder-dead-link", "common/modality/web-ui/unexplained-disabled-button"],
       "content": "<section><a href=\"javascript:void(0)\">Download SDK</a><button disabled>Export CSV</button></section>"
     },
     {
@@ -141,7 +141,7 @@
       "format": "html",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/web-ui/placeholder-ui-copy"],
+      "expectedRuleIds": ["en/modality/web-ui/placeholder-ui-copy"],
       "content": "<div class=\"card\"><h3>Card Title</h3><p>Short description goes here.</p></div>"
     },
     {
@@ -151,7 +151,7 @@
       "format": "html",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["zh/web-ui/placeholder-ui-copy"],
+      "expectedRuleIds": ["zh/modality/web-ui/placeholder-ui-copy"],
       "content": "<div class=\"card\"><h3>功能标题</h3><p>此处输入描述</p></div>"
     },
     {
@@ -161,7 +161,7 @@
       "format": "svg",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/web-ui/svg-missing-viewbox"],
+      "expectedRuleIds": ["common/modality/web-ui/svg-missing-viewbox"],
       "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"360\"><rect width=\"640\" height=\"360\" fill=\"#fff\"/></svg>"
     },
     {
@@ -171,7 +171,7 @@
       "format": "docx",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/artifact-qa/raw-markdown-leak"],
+      "expectedRuleIds": ["common/core/artifact-qa/raw-markdown-leak"],
       "ooxml": {
         "word/document.xml": "<?xml version=\"1.0\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>Latency stayed below **18ms** across all regions.</w:t></w:r></w:p></w:body></w:document>"
       }
@@ -183,7 +183,7 @@
       "format": "pptx",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["en/slide-deck/leaked-slide-directive", "common/slide-deck/slide-autofit-shrink"],
+      "expectedRuleIds": ["en/modality/slide-deck/leaked-slide-directive", "common/modality/slide-deck/slide-autofit-shrink"],
       "ooxml": {
         "ppt/presentation.xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>",
         "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
@@ -197,7 +197,7 @@
       "format": "pptx",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["zh/slide-deck/leaked-slide-directive"],
+      "expectedRuleIds": ["zh/modality/slide-deck/leaked-slide-directive"],
       "ooxml": {
         "ppt/presentation.xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>",
         "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
@@ -211,7 +211,7 @@
       "format": "png",
       "expected": "slop",
       "expectedKind": "defect",
-      "expectedRuleIds": ["common/slide-deck/image-ai-workflow-residue"],
+      "expectedRuleIds": ["common/modality/slide-deck/image-ai-workflow-residue"],
       "synthPng": {
         "width": 32,
         "height": 32,
@@ -364,7 +364,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/hollow-transition"],
+      "expectedRuleIds": ["en/core/prose/hollow-transition"],
       "content": "In today's fast-paced digital landscape, teams need clear metrics. We cut deploy latency to 14 seconds."
     },
     {
@@ -374,7 +374,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/throat-clearing"],
+      "expectedRuleIds": ["en/core/prose/throat-clearing"],
       "content": "It is worth noting that batch indexing processes 40 million rows in 12 minutes."
     },
     {
@@ -384,7 +384,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/rhetorical-self-qa"],
+      "expectedRuleIds": ["en/core/prose/rhetorical-self-qa"],
       "content": "Why do internal dashboards collect dust after launch? Because they surface vanity totals instead of actionable queue lag."
     },
     {
@@ -394,7 +394,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/rhetorical-self-qa"],
+      "expectedRuleIds": ["en/core/prose/rhetorical-self-qa"],
       "content": "We partitioned the billing queue last month. Why does this matter? Peak-hour writes no longer stall report queries."
     },
     {
@@ -404,7 +404,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/unprompted-negation"],
+      "expectedRuleIds": ["en/core/prose/unprompted-negation"],
       "content": "This isn't just a cache tweak — it's a new reliability baseline for checkout."
     },
     {
@@ -414,7 +414,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/unprompted-negation"],
+      "expectedRuleIds": ["en/core/prose/unprompted-negation"],
       "content": "It is not merely a redesign, but rather a complete overhaul of search."
     },
     {
@@ -424,7 +424,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/unprompted-negation"],
+      "expectedRuleIds": ["en/core/prose/unprompted-negation"],
       "content": "His grandfather's hand plane wasn't just a tool — it was a quiet discipline shaped over decades."
     },
     {
@@ -434,7 +434,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/moralizing-closer"],
+      "expectedRuleIds": ["en/core/prose/moralizing-closer"],
       "content": "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that patience matters more than speed."
     },
     {
@@ -444,7 +444,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/excessive-em-dash"],
+      "expectedRuleIds": ["en/core/prose/excessive-em-dash"],
       "content": "The station clock — brass-rimmed — stopped at 4:10 — right before the rain — leaving the platform quiet."
     },
     {
@@ -454,7 +454,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/staccato-slogan-run"],
+      "expectedRuleIds": ["en/core/prose/staccato-slogan-run"],
       "content": "Queues clear. Charts load. Teams ship. We replaced polling with server-sent events."
     },
     {
@@ -464,7 +464,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/bold-lead-list-wall"],
+      "expectedRuleIds": ["en/core/prose/bold-lead-list-wall"],
       "content": "- **Speed**: Queries finish faster.\n- **Scale**: Handles 40 million rows.\n- **Safety**: Preserves primary shards.\n- **Cost**: Uses less memory."
     },
     {
@@ -474,7 +474,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/hollow-transition"],
+      "expectedRuleIds": ["zh/core/prose/hollow-transition"],
       "content": "在当今数字化转型加速的时代浪潮下，这一举措无疑具有举足轻重的意义。上周五结算作业耗时降至 4 分钟。"
     },
     {
@@ -484,7 +484,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/throat-clearing"],
+      "expectedRuleIds": ["zh/core/prose/throat-clearing"],
       "content": "值得注意的是，第三季度告警首响时间已压到 45 秒以内。"
     },
     {
@@ -494,7 +494,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/rhetorical-self-qa"],
+      "expectedRuleIds": ["zh/core/prose/rhetorical-self-qa"],
       "content": "上个月我们把订单查询切到了只读副本。这意味着什么？意味着大促期间主库写延迟不会再拖慢后台报表。"
     },
     {
@@ -504,7 +504,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/unprompted-negation"],
+      "expectedRuleIds": ["zh/core/prose/unprompted-negation"],
       "content": "这绝非简单的参数调优，而是底层架构的彻底重塑。"
     },
     {
@@ -514,7 +514,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/unprompted-negation"],
+      "expectedRuleIds": ["zh/core/prose/unprompted-negation"],
       "content": "老周留下的那把旧刨子不是木工工具，而是手艺人在岁月里的尊严。"
     },
     {
@@ -524,7 +524,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/moralizing-closer"],
+      "expectedRuleIds": ["zh/core/prose/moralizing-closer"],
       "content": "傍晚六点半，修表匠把拆下来的三枚铜齿轮泡进煤油皿里。这或许就是慢工出细活在喧嚣时代真正的意义所在。"
     },
     {
@@ -534,7 +534,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/four-char-slogan-triad"],
+      "expectedRuleIds": ["zh/core/prose/four-char-slogan-triad"],
       "content": "新版搜索模块做到精准高效、安全可靠、灵活易用，单节点支持 8000 QPS。"
     },
     {
@@ -544,7 +544,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/buzzword-cluster"],
+      "expectedRuleIds": ["zh/core/prose/buzzword-cluster"],
       "content": "本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，持续夯实产品数字底座。"
     },
     {
@@ -554,7 +554,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/halfwidth-cjk-punctuation"],
+      "expectedRuleIds": ["zh/core/prose/halfwidth-cjk-punctuation"],
       "content": "冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊里,茶杯边沾了点冷味。"
     },
     {
@@ -564,7 +564,7 @@
       "format": "md",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/bold-lead-list-wall"],
+      "expectedRuleIds": ["zh/core/prose/bold-lead-list-wall"],
       "content": "- **精准高效**：提升团队协作与整体执行效率。\n- **安全可靠**：保障关键业务系统的平稳运行。\n- **灵活易用**：适配多场景的统一操作体验。\n- **全面赋能**：释放组织创新与长期增长潜能。\n- **协同联动**：打通各环节形成自动化闭环。"
     },
     {
@@ -574,7 +574,7 @@
       "format": "html",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/prose/throat-clearing", "common/web-ui/neon-ai-gradient"],
+      "expectedRuleIds": ["en/core/prose/throat-clearing", "common/modality/web-ui/neon-ai-gradient"],
       "content": "<section class=\"bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500\"><div class=\"card\"><p>It is worth noting that <strong>checkout latency</strong> dropped to 18ms across 4 shards.</p></div></section>"
     },
     {
@@ -584,7 +584,7 @@
       "format": "html",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["common/web-ui/glassmorphism-overuse", "common/web-ui/pill-badge-soup"],
+      "expectedRuleIds": ["common/modality/web-ui/glassmorphism-overuse", "common/modality/web-ui/pill-badge-soup"],
       "content": "<header class=\"backdrop-blur-md\">Nav</header><div class=\"backdrop-blur-lg\"><span class=\"rounded-full px-2\">Fast</span><span class=\"rounded-full px-2\">Safe</span><span class=\"rounded-full px-2\">Smart</span><span class=\"rounded-full px-2\">Open</span></div><footer class=\"backdrop-blur-sm\">End</footer>"
     },
     {
@@ -594,7 +594,7 @@
       "format": "svg",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["common/web-ui/neon-ai-gradient", "common/web-ui/glow-blob-backdrop"],
+      "expectedRuleIds": ["common/modality/web-ui/neon-ai-gradient", "common/modality/web-ui/glow-blob-backdrop"],
       "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\"><stop offset=\"0%\" stop-color=\"#8b5cf6\"/><stop offset=\"100%\" stop-color=\"#ec4899\"/></linearGradient><filter id=\"b\"><feGaussianBlur stdDeviation=\"24\"/></filter></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/></svg>"
     },
     {
@@ -604,7 +604,7 @@
       "format": "css",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["common/web-ui/glow-blob-backdrop"],
+      "expectedRuleIds": ["common/modality/web-ui/glow-blob-backdrop"],
       "content": ".orb { border-radius: 50%; filter: blur(64px); background: #8b5cf6; }"
     },
     {
@@ -614,7 +614,7 @@
       "format": "pdf",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/throat-clearing"],
+      "expectedRuleIds": ["zh/core/prose/throat-clearing"],
       "synthPdf": {
         "compress": true,
         "pages": [
@@ -642,7 +642,7 @@
       "format": "pptx",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/slide-deck/buzzword-slide-headline"],
+      "expectedRuleIds": ["en/modality/slide-deck/buzzword-slide-headline"],
       "ooxml": {
         "ppt/presentation.xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>",
         "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
@@ -878,7 +878,7 @@
       "format": "pdf",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/prose/throat-clearing"],
+      "expectedRuleIds": ["zh/core/prose/throat-clearing"],
       "synthPdf": {
         "compress": true,
         "ascii85": true,
