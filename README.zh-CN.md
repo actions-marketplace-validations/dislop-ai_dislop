@@ -41,6 +41,30 @@ npx --yes dislop fix draft.md --auto --backup
 npx --yes dislop verify --git HEAD draft.md
 ```
 
+### Agent 客户端与命令行插件一键安装
+
+一键安装内置的 5 项场景 Skills 与 OAuth 2.1 远程 MCP（`https://dislop.com/mcp/oauth`，装完点击 Login 即可用 Google、GitHub 或邮箱验证码登录）：
+
+```bash
+# Google Antigravity
+agy plugin install https://github.com/dislop-ai/dislop
+
+# Claude Code (2.1.275+)
+/plugin install dislop --marketplace dislop-ai/dislop
+
+# OpenAI Codex
+codex plugin marketplace add https://github.com/dislop-ai/dislop
+codex plugin add dislop@dislop-ai
+
+# Gemini CLI
+gemini extensions install https://github.com/dislop-ai/dislop
+
+# 跨宿主纯文档 Agent Skills（兼容 75+ 编码 Agent）
+npx --yes skills add dislop-ai/dislop --skill dislop
+```
+
+纯离线本地 `stdio` MCP（`dislop-mcp`）与免登录确定性远程端点（`https://dislop.com/mcp`）配置详见 [llms-install.md](./llms-install.md)。
+
 ## 中文去 AI 味实战用例（基于 `slop-samples/zh-CN.md`）
 
 以下所有输出均基于仓库内的真实中文样本文稿 [slop-samples/zh-CN.md](./slop-samples/zh-CN.md) 实测采集，未做任何人工删改。

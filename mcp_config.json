@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "dislop": {
+      "url": "https://dislop.com/mcp/oauth"
+    }
+  }
+}

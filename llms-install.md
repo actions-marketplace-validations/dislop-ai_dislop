@@ -2,22 +2,41 @@
 
 Use this specification to install and verify `dislop` in Cline, Roo Code, Cursor, Claude Code, Codex, Antigravity, or Gemini CLI.
 
-## 1. Remote Streamable HTTP MCP (No Local Dependencies)
+## 1. One-Line Plugin Install (Skills + OAuth 2.1 Remote MCP)
 
-Connect directly to the hosted MCP endpoint at `https://dislop.com/mcp` using OAuth 2.1 discovery at `https://dislop.com/.well-known/oauth-authorization-server`.
+Install the complete plugin bundle (5 Agent Skills + OAuth 2.1 Remote MCP at `https://dislop.com/mcp/oauth`):
+
+```bash
+# Google Antigravity
+agy plugin install https://github.com/dislop-ai/dislop
+
+# Claude Code (2.1.275+)
+/plugin install dislop --marketplace dislop-ai/dislop
+
+# OpenAI Codex
+codex plugin marketplace add https://github.com/dislop-ai/dislop
+codex plugin add dislop@dislop-ai
+
+# Gemini CLI
+gemini extensions install https://github.com/dislop-ai/dislop
+```
+
+## 2. Remote Streamable HTTP MCP (No Local Dependencies)
+
+Connect directly to `https://dislop.com/mcp/oauth` for OAuth 2.1 PKCE sign-in on connect (discovery at `https://dislop.com/.well-known/oauth-protected-resource/mcp/oauth` and `https://dislop.com/.well-known/oauth-authorization-server`), or `https://dislop.com/mcp` for keyless deterministic checks (`dislop_check`, `dislop_verify`, `dislop_rules`):
 
 ```json
 {
   "mcpServers": {
     "dislop": {
-      "type": "http",
-      "url": "https://dislop.com/mcp"
+      "type": "streamable-http",
+      "url": "https://dislop.com/mcp/oauth"
     }
   }
 }
 ```
 
-## 2. Local Offline stdio MCP (Zero Network Uploads, Node.js 20+)
+## 3. Local Offline stdio MCP (Zero Network Uploads, Node.js 20+)
 
 Run the micro-kernel locally over stdio when drafts cannot leave the machine (`dislop_check`, `dislop_fix_safe`, `dislop_verify`, and `dislop_packs`):
 
@@ -32,7 +51,7 @@ Run the micro-kernel locally over stdio when drafts cannot leave the machine (`d
 }
 ```
 
-## 3. Pure-Markdown Agent Skills
+## 4. Pure-Markdown Agent Skills
 
 Install the router skill or individual workflow skills directly into agent skill directories:
 
@@ -47,7 +66,7 @@ Focused workflow skills in `dislop-ai/dislop`:
 - `deslop-web-ui`: HTML, CSS, JSX, TSX, and SVG web interfaces
 - `deslop-verify`: Fact preservation, direction-reversal, polarity, and anti-degradation checks against original text or git `HEAD`
 
-## 4. Verify Installation
+## 5. Verify Installation
 
 Run a local CLI check against any Markdown file:
 

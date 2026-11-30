@@ -2,7 +2,7 @@
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp"
+      "url": "https://dislop.com/mcp/oauth"
     }
   }
 }

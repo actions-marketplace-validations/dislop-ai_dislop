@@ -41,6 +41,30 @@ npx --yes dislop fix draft.md --auto --backup
 npx --yes dislop verify --git HEAD draft.md
 ```
 
+### Agent App & CLI Plugin Install
+
+Install the bundled Skills and OAuth 2.1 Remote MCP (`https://dislop.com/mcp/oauth`, supporting Google, GitHub, and email OTP sign-in) in a single command:
+
+```bash
+# Google Antigravity
+agy plugin install https://github.com/dislop-ai/dislop
+
+# Claude Code (2.1.275+)
+/plugin install dislop --marketplace dislop-ai/dislop
+
+# OpenAI Codex
+codex plugin marketplace add https://github.com/dislop-ai/dislop
+codex plugin add dislop@dislop-ai
+
+# Gemini CLI
+gemini extensions install https://github.com/dislop-ai/dislop
+
+# Portable Agent Skills only (75+ coding agents)
+npx --yes skills add dislop-ai/dislop --skill dislop
+```
+
+See [llms-install.md](./llms-install.md) for offline stdio MCP (`dislop-mcp`) and keyless HTTP MCP (`https://dislop.com/mcp`).
+
 ## Execution Tiers on `slop-samples/en.md`
 
 All outputs below were captured verbatim against [slop-samples/en.md](./slop-samples/en.md) (for Chinese anti-slop use cases on [slop-samples/zh-CN.md](./slop-samples/zh-CN.md), see [README.zh-CN.md](./README.zh-CN.md)).

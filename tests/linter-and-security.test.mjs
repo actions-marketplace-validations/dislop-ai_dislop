@@ -1025,3 +1025,50 @@ test("Web-UI false-positive guards, {priority} rule overrides, and directory ove
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("Multi-platform plugin & MCP manifests stay version-locked and point to OAuth 2.1 Streamable HTTP", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "..");
+  const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(repoRoot, rel), "utf8"));
+  const pkg = readJson("package.json");
+  const expectedVer = pkg.version;
+
+  const rootPlugin = readJson("plugin.json");
+  const agyPlugin = readJson(".antigravity-plugin/plugin.json");
+  const claudePlugin = readJson(".claude-plugin/plugin.json");
+  const claudeMarket = readJson(".claude-plugin/marketplace.json");
+  const codexPlugin = readJson(".codex-plugin/plugin.json");
+  const cursorPlugin = readJson(".cursor-plugin/plugin.json");
+  const geminiExt = readJson("gemini-extension.json");
+  const serverJson = readJson("server.json");
+  const mcpJson = readJson("mcp.json");
+  const dotMcpJson = readJson(".mcp.json");
+  const agyMcpJson = readJson("mcp_config.json");
+  const skillMd = fs.readFileSync(path.join(repoRoot, "skills/dislop/SKILL.md"), "utf8");
+  const skillVer = (skillMd.match(/^version:\s*"?([^\s"]+)"?/m) || [])[1];
+
+  for (const [label, ver] of [
+    ["plugin.json", rootPlugin.version],
+    [".antigravity-plugin/plugin.json", agyPlugin.version],
+    [".claude-plugin/plugin.json", claudePlugin.version],
+    [".claude-plugin/marketplace.json", claudeMarket?.plugins?.[0]?.version],
+    [".codex-plugin/plugin.json", codexPlugin.version],
+    [".cursor-plugin/plugin.json", cursorPlugin.version],
+    ["gemini-extension.json", geminiExt.version],
+    ["server.json", serverJson.version],
+    ["skills/dislop/SKILL.md", skillVer],
+  ]) {
+    assert.equal(ver, expectedVer, `Version drift in ${label}`);
+  }
+
+  assert.equal(mcpJson.mcpServers?.dislop?.type, "streamable-http");
+  assert.equal(mcpJson.mcpServers?.dislop?.url, "https://dislop.com/mcp/oauth");
+  assert.equal(dotMcpJson.mcpServers?.dislop?.url, "https://dislop.com/mcp/oauth");
+  assert.equal(agyMcpJson.mcpServers?.dislop?.url, "https://dislop.com/mcp/oauth");
+  assert.equal(geminiExt.mcpServers?.dislop?.httpUrl, "https://dislop.com/mcp/oauth");
+  assert.equal(agyPlugin.logo, "assets/logo.svg");
+  assert.equal(agyPlugin.suggestedPrompts?.length, 3);
+  assert.equal(claudePlugin.icon, "./assets/logo.svg");
+  assert.equal(rootPlugin.extensions?.["com.openai"]?.interface?.logo, "./assets/logo.svg");
+  assert.equal(rootPlugin.extensions?.["com.openai"]?.interface?.defaultPrompt?.length, 3);
+  assert.ok(fs.existsSync(path.join(repoRoot, "assets/logo.svg")));
+});

@@ -4,6 +4,17 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4] - 2026-11-30
+
+### Added
+- **Native Antigravity Plugin Bundle & Multi-Client OAuth 2.1 Alignment (`.antigravity-plugin/plugin.json`, `mcp_config.json`)**: Added native Google Antigravity plugin metadata (`displayName`, `logo`, 3 starter `suggestedPrompts`, and `mcp_config.json`) alongside Claude Code, OpenAI Codex, Cursor, and Gemini CLI manifests. Pointed plugin remote MCP configs (`mcp_config.json`, `mcp.json`, `.mcp.json`, `gemini-extension.json`) to `https://dislop.com/mcp/oauth` for immediate OAuth 2.1 PKCE sign-in discovery while preserving `https://dislop.com/mcp` for keyless deterministic checks.
+
+### Fixed
+- **Agent Plugins 1.0 MCP Transport & Icon Parity (`mcp.json`, `plugin.json`, `.claude-plugin/plugin.json`)**: Updated `mcp.json` transport from `"http"` to `"streamable-http"` so strict Agent Plugins 1.0 and Antigravity validators load the remote MCP server without error, added `icon` to `.claude-plugin/plugin.json`, and aligned `extensions.com.openai.interface` in root `plugin.json` with `.codex-plugin/plugin.json`.
+
+### Changed
+- **One-Line Plugin Installation Docs (`README.md`, `README.zh-CN.md`, `llms-install.md`)**: Documented direct CLI and marketplace plugin install commands for Antigravity, Claude Code (`/plugin install dislop --marketplace dislop-ai/dislop`), Codex, and Gemini CLI.
+
 ## [1.1.3] - 2026-11-30
 
 ### Fixed
