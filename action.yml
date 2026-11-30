@@ -11,7 +11,7 @@ inputs:
     required: false
     default: "."
   pack:
-    description: "Optional comma-separated Pack names or paths (e.g., `en/prose,common/artifact-qa`)."
+    description: "Optional comma-separated Pack names or paths (e.g., `en/core/prose,common/core/artifact-qa`)."
     required: false
     default: ""
   fail-on:
@@ -30,8 +30,20 @@ inputs:
     description: "Output format (`text`, `diff`, `json`, `agent`, `sarif`)."
     required: false
     default: "text"
-  lang:
-    description: "Diagnostic language (`auto`, `en`, `zh`)."
+  doc-lang:
+    description: "Document language(s) for pack selection (`auto`, or comma-separated `en,zh`)."
+    required: false
+    default: "auto"
+  report-lang:
+    description: "Diagnostic report language (`auto`, `en`, `zh`)."
+    required: false
+    default: "auto"
+  modality:
+    description: "Target modality list (`auto`, or comma-separated `prose,document,web-ui,slide-deck`)."
+    required: false
+    default: "auto"
+  genre:
+    description: "Writing genre(s) for genre pack selection (`auto`, or comma-separated `tech-doc,essay`)."
     required: false
     default: "auto"
   sarif-file:
@@ -56,12 +68,15 @@ runs:
         INPUT_SINCE: ${{ inputs.since }}
         INPUT_LEVEL: ${{ inputs.level }}
         INPUT_FORMAT: ${{ inputs.format }}
-        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_DOC_LANG: ${{ inputs.doc-lang }}
+        INPUT_REPORT_LANG: ${{ inputs.report-lang }}
+        INPUT_MODALITY: ${{ inputs.modality }}
+        INPUT_GENRE: ${{ inputs.genre }}
         INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         ACTION_DIR: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        ARGS=("check" "--no-llm" "--fail-on" "${INPUT_FAIL_ON}" "--level" "${INPUT_LEVEL}" "--format" "${INPUT_FORMAT}" "--lang" "${INPUT_LANG}")
+        ARGS=("check" "--no-llm" "--fail-on" "${INPUT_FAIL_ON}" "--level" "${INPUT_LEVEL}" "--format" "${INPUT_FORMAT}" "--doc-lang" "${INPUT_DOC_LANG}" "--report-lang" "${INPUT_REPORT_LANG}" "--modality" "${INPUT_MODALITY}" "--genre" "${INPUT_GENRE}")
         if [ -n "${INPUT_PACK}" ]; then
           ARGS+=("--pack" "${INPUT_PACK}")
         fi

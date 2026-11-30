@@ -383,17 +383,17 @@ dislop login [--token <dslp_*>]             保存官方云端访问凭据
 dislop logout                               清除本机保存的官方云端凭据
 dislop voice <extract|show|clear> [files]   提取并管理个人写作风格基线（voice.json）
 dislop model <list|pull|rm> [name]          管理 Tier 3 本地小模型（依赖 Ollama）
-dislop packs [list|lint <path>] [--json]    查看内置规则包，或对外部 .pack.md / 规则包目录运行安全与格式检查
+dislop packs [list|show <id|path>|lint <path>] [--json]  查看、展开详情或校验内置与外部规则包
 dislop doctor [--json]                      诊断当前路由层级、Ollama 状态、鉴权与规则包配置
 dislop worklog <status|list|show|stats|reflect|clear>  查看本地工作记录与反思摘要
 dislop mcp                                  启动本地 stdio MCP 服务（亦可直接运行 `dislop-mcp`）
 ```
 
-常用工程接入参数：`--fail-on <none|error|warning>`（仅控制确定性 Defect 退出码，Suggestion 恒为退出码 `0`）、`--changed` / `--since <ref>`（只扫 Git 变更文件）、`--stdin-filename <name>`（stdin 扩展名提示）。
+常用工程接入参数：`--fail-on <none|error|warning>`（仅控制确定性 Defect 退出码，Suggestion 恒为退出码 `0`）、`--doc-lang <auto|en,zh,...>`、`--report-lang <auto|en|zh>`、`--modality <auto|prose,document,web-ui,slide-deck>`、`--genre <auto|tech-doc,essay,...>`（支持逗号分隔多选）、`--changed` / `--since <ref>`（只扫 Git 变更文件）、`--stdin-filename <name>`（stdin 扩展名提示）。
 
 ## 分层配置边界（`~/.config/dislop/config.json` 与 `.dislop.json`）
 
-共享仓库内的 `.dislop.json` 按不可信配置隔离：`routing` 仅允许 `"local"` 或 `"off"`，支持按路径 `overrides`、`extraPacks`、`rules`、`failOn`、`ignore` 与项目内 `.dislop/rules.json`；大模型供应商与本地凭据仅可写在 `~/.config/dislop/config.json` 或未跟踪的 `.dislop.local.json` 中：
+共享仓库内的 `.dislop.json` 按不可信配置隔离：`routing` 仅允许 `"local"` 或 `"off"`，支持按路径 `overrides`、`docLang`、`reportLang`、`modality`、`genre`、`extraPacks`、`rules`、`failOn`、`ignore` 与项目内 `.dislop/rules.json`；大模型供应商与本地凭据仅可写在 `~/.config/dislop/config.json` 或未跟踪的 `.dislop.local.json` 中：
 
 ```json
 {
@@ -401,13 +401,14 @@ dislop mcp                                  启动本地 stdio MCP 服务（亦�
   "ignore": [".private/**"],
   "failOn": "error",
   "overrides": [
-    { "files": ["docs/**/*.md"], "packs": ["prose"] },
-    { "files": ["site/**/*.html"], "packs": ["web-ui"] }
+    { "files": ["docs/**/*.md"], "genre": "tech-doc" },
+    { "files": ["essays/**/*.md"], "genre": "essay" },
+    { "files": ["site/**/*.html"], "modality": "web-ui" }
   ]
 }
 ```
 
-`overrides` 中的 `packs` 会替换匹配文件的场景规则包，但 `common/artifact-qa` 与对应语言的 `en/artifact-qa` 或 `zh/artifact-qa` 始终保留（仅需追加时请用 `extraPacks`）。从父目录扫描以及 `--changed`、`--since` 均会自动跳过 `.dislop/`；校验项目自带规则包请运行 `dislop packs lint .dislop/<name>.pack.md`。
+`overrides` 中的 `packs` 会替换匹配文件的场景规则包，但 `common/core/artifact-qa` 与对应语言的 `en/core/artifact-qa` 或 `zh/core/artifact-qa` 始终保留（仅需追加时请用 `extraPacks`）。从父目录扫描以及 `--changed`、`--since` 均会自动跳过 `.dislop/`；查看单包详情可运行 `dislop packs show <pack-id>`，校验项目自带规则包请运行 `dislop packs lint .dislop/<name>.pack.md`。
 
 个人配置（`~/.config/dislop/config.json`）：
 

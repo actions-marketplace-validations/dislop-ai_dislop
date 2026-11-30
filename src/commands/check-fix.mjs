@@ -145,9 +145,11 @@ export async function runCheckCommand(targets, flags, io = {}) {
   }
 
   const uiLang =
-    config.lang && config.lang !== "auto"
-      ? config.lang
-      : results[0]?.doc?.language || "en";
+    config.reportLang && config.reportLang !== "auto"
+      ? config.reportLang
+      : Array.isArray(config.docLang) && config.docLang.length > 0
+        ? config.docLang[0]
+        : results[0]?.report?.language || results[0]?.doc?.language || "en";
 
   const rendered = renderReports(results, format, { lang: uiLang });
   if (rendered) {

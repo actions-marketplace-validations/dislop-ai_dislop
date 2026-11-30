@@ -321,7 +321,7 @@ test("Records check (with Fact Gate downgrade), fix --auto, interactive TTY fix,
                     documentToneAnchor: "Empirical systems paper.",
                     items: [
                       {
-                        ruleId: "en/prose/throat-clearing",
+                        ruleId: "en/core/prose/throat-clearing",
                         targetId: "P1-S1",
                         priority: "strong",
                         fixSafety: "safe",

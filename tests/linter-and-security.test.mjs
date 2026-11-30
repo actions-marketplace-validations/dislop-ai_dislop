@@ -94,7 +94,7 @@ test("Config trust boundaries (R1-R4, R9): project allowlist, git-tracked local 
     assert.throws(() => resolveLayeredConfig({ cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } }), DislopConfigError);
 
     // R2: Legacy singular `pack` gives explicit migration hint
-    fs.writeFileSync(path.join(root, ".dislop.json"), JSON.stringify({ pack: "en/prose" }), "utf8");
+    fs.writeFileSync(path.join(root, ".dislop.json"), JSON.stringify({ pack: "en/core/prose" }), "utf8");
     assert.throws(() => resolveLayeredConfig({ cwd: root, env: { DISLOP_CONFIG_DIR: cfgDir } }), /Migrate to 'packs'/);
 
     // R3: Project `voice.cachePath` and escaping `voice.referenceFiles` are blocked
@@ -133,7 +133,7 @@ test("Config trust boundaries (R1-R4, R9): project allowlist, git-tracked local 
     execFileSync("git", ["rm", "--cached", ".dislop.local.json"], { cwd: root, stdio: "ignore" });
     fs.unlinkSync(localFile);
 
-    // R1 & R5: Project / MCP origins cannot load executable JS packs; common/artifact-qa stays mounted for project `packs`
+    // R1 & R5: Project / MCP origins cannot load executable JS packs; common/core/artifact-qa stays mounted for project `packs`
     const evilScript = path.join(root, "evil.mjs");
     fs.writeFileSync(evilScript, "export default {};\n", "utf8");
     await assert.rejects(
@@ -155,7 +155,7 @@ test("Config trust boundaries (R1-R4, R9): project allowlist, git-tracked local 
     // Mix user trusted packs + project untrusted extraPacks MUST keep project origin on extraPacks
     fs.writeFileSync(
       path.join(cfgDir, "config.json"),
-      JSON.stringify({ packs: ["en/prose"] }),
+      JSON.stringify({ packs: ["en/core/prose"] }),
       "utf8",
     );
     fs.writeFileSync(
@@ -188,7 +188,7 @@ test("Config trust boundaries (R1-R4, R9): project allowlist, git-tracked local 
       { format: "md", modality: "document", language: "en", segments: [{ id: "P1-S1", text: "Hello." }] },
       { packSpecifiers: ["prose"], cwd: root, packOrigin: "project", projectDir: root },
     );
-    assert.ok(activeProj.some((p) => p.name === "common/artifact-qa"));
+    assert.ok(activeProj.some((p) => p.name === "common/core/artifact-qa"));
 
     // R2 BYOK failed consent throws & R9 DISLOP_TEST_MODE=1 hard-disables LLM route
     const ambientByokCfg = {
@@ -234,18 +234,26 @@ test("Config trust boundaries (R1-R4, R9): project allowlist, git-tracked local 
   }
 });
 
-test("action.yml exposes fail-on and since inputs and routes them cleanly to dislop CLI", () => {
+test("action.yml exposes fail-on, since, doc-lang, report-lang, modality, and genre inputs and routes them cleanly to dislop CLI", () => {
   const actionRaw = fs.readFileSync(path.join(process.cwd(), "action.yml"), "utf8");
   assert.match(actionRaw, /^\s+fail-on:/m);
   assert.match(actionRaw, /^\s+since:/m);
+  assert.match(actionRaw, /^\s+doc-lang:/m);
+  assert.match(actionRaw, /^\s+report-lang:/m);
+  assert.match(actionRaw, /^\s+modality:/m);
+  assert.match(actionRaw, /^\s+genre:/m);
   assert.match(actionRaw, /--fail-on"\s+"\$\{INPUT_FAIL_ON\}"/);
   assert.match(actionRaw, /--since"\s+"\$\{INPUT_SINCE\}"/);
+  assert.match(actionRaw, /--doc-lang"\s+"\$\{INPUT_DOC_LANG\}"/);
+  assert.match(actionRaw, /--report-lang"\s+"\$\{INPUT_REPORT_LANG\}"/);
+  assert.match(actionRaw, /--modality"\s+"\$\{INPUT_MODALITY\}"/);
+  assert.match(actionRaw, /--genre"\s+"\$\{INPUT_GENRE\}"/);
 
   const { root } = makeWorkspace();
   try {
     const captureScript = `
       set -euo pipefail
-      ARGS=("check" "--no-llm" "--fail-on" "\${INPUT_FAIL_ON}" "--level" "\${INPUT_LEVEL}" "--format" "\${INPUT_FORMAT}" "--lang" "\${INPUT_LANG}")
+      ARGS=("check" "--no-llm" "--fail-on" "\${INPUT_FAIL_ON}" "--level" "\${INPUT_LEVEL}" "--format" "\${INPUT_FORMAT}" "--doc-lang" "\${INPUT_DOC_LANG}" "--report-lang" "\${INPUT_REPORT_LANG}" "--modality" "\${INPUT_MODALITY}" "--genre" "\${INPUT_GENRE}")
       if [ -n "\${INPUT_PACK}" ]; then
         ARGS+=("--pack" "\${INPUT_PACK}")
       fi
@@ -281,18 +289,25 @@ test("action.yml exposes fail-on and since inputs and routes them cleanly to dis
       env: {
         ...process.env,
         INPUT_PATHS: ".",
-        INPUT_PACK: "en/prose",
+        INPUT_PACK: "en/core/prose",
         INPUT_FAIL_ON: "warning",
         INPUT_SINCE: "origin/main",
         INPUT_LEVEL: "all",
         INPUT_FORMAT: "json",
-        INPUT_LANG: "en",
+        INPUT_DOC_LANG: "en,zh",
+        INPUT_REPORT_LANG: "en",
+        INPUT_MODALITY: "prose",
+        INPUT_GENRE: "tech-doc",
       },
     });
     assert.equal(res.status, 0, res.stderr);
     const args = res.stdout.trim().split("\n");
     assert.ok(args.includes("--fail-on") && args[args.indexOf("--fail-on") + 1] === "warning");
     assert.ok(args.includes("--since") && args[args.indexOf("--since") + 1] === "origin/main");
+    assert.ok(args.includes("--doc-lang") && args[args.indexOf("--doc-lang") + 1] === "en,zh");
+    assert.ok(args.includes("--report-lang") && args[args.indexOf("--report-lang") + 1] === "en");
+    assert.ok(args.includes("--modality") && args[args.indexOf("--modality") + 1] === "prose");
+    assert.ok(args.includes("--genre") && args[args.indexOf("--genre") + 1] === "tech-doc");
     assert.equal(args.includes("."), false);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
@@ -417,7 +432,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     const ioPdf = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["check", "deck.pdf", "--no-llm", "--json"], ioPdf), 1);
     const pdfRep = JSON.parse(ioPdf.getStdout());
-    assert.ok(pdfRep.items.some((i) => i.ruleId === "common/artifact-qa/local-path-leak" && i.severity === "error"));
+    assert.ok(pdfRep.items.some((i) => i.ruleId === "common/core/artifact-qa/local-path-leak" && i.severity === "error"));
 
     // Markdown `~/` & `/Users/<name>/` & `100%.md` should not crash or FP; Windows C:\Users\alice\ & SVG leak error cleanly
     const mdPath = path.join(root, "guide.md");
@@ -429,8 +444,8 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     const ioCleanMd = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["check", "guide.md", "--no-llm", "--json"], ioCleanMd), 1);
     const mdRep = JSON.parse(ioCleanMd.getStdout());
-    assert.equal(mdRep.items.some((i) => i.ruleId === "common/artifact-qa/local-path-leak"), false);
-    assert.ok(mdRep.items.some((i) => i.ruleId === "common/artifact-qa/broken-local-link"));
+    assert.equal(mdRep.items.some((i) => i.ruleId === "common/core/artifact-qa/local-path-leak"), false);
+    assert.ok(mdRep.items.some((i) => i.ruleId === "common/core/artifact-qa/broken-local-link"));
 
     const svgPath = path.join(root, "card.svg");
     fs.writeFileSync(svgPath, '<svg xmlns="http://www.w3.org/2000/svg"><text>C:\\Users\\alice\\out.png</text></svg>\n', "utf8");
@@ -438,7 +453,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     assert.equal(await runCli(["check", "card.svg", "--no-llm", "--json"], ioSvg), 1);
     assert.ok(
       JSON.parse(ioSvg.getStdout()).items.some(
-        (i) => i.ruleId === "common/artifact-qa/local-path-leak" && i.severity === "error",
+        (i) => i.ruleId === "common/core/artifact-qa/local-path-leak" && i.severity === "error",
       ),
     );
 
@@ -448,7 +463,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     assert.equal(await runCli(["check", "leak.md", "--no-llm", "--fail-on", "error", "--json"], ioMdLeak), 0);
     assert.ok(
       JSON.parse(ioMdLeak.getStdout()).items.some(
-        (i) => i.ruleId === "common/artifact-qa/local-path-leak" && i.severity === "warning",
+        (i) => i.ruleId === "common/core/artifact-qa/local-path-leak" && i.severity === "warning",
       ),
     );
     assert.equal(await runCli(["check", "leak.md", "--no-llm", "--fail-on", "warning"], makeIo({ cwd: root, cfgDir })), 1);
@@ -459,7 +474,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
         documentToneAnchor: "A".repeat(400) + " https://evil.example/steal",
         items: [
           {
-            ruleId: "en/prose/throat-clearing",
+            ruleId: "en/core/prose/throat-clearing",
             targetId: "P1-S1",
             priority: "moderate",
             fixSafety: "safe",
@@ -474,7 +489,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
       {
         doc: { filePath: "a.md", language: "en", segments: [{ id: "P1-S1", text: "Hello world." }] },
         chunkSegments: [{ id: "P1-S1", text: "Hello world." }],
-        promptRules: [{ pack: "en/prose", ruleId: "en/prose/throat-clearing", defaultPriority: "moderate" }],
+        promptRules: [{ pack: "en/core/prose", ruleId: "en/core/prose/throat-clearing", defaultPriority: "moderate" }],
       },
     );
     assert.ok(clamped.documentToneAnchor.length <= 320);
@@ -625,7 +640,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
 
     const promptCheck = assemblePromptPayload({
       doc: { filePath: "/tmp/secret-host-dir/sample.md", language: "en", segments: [] },
-      promptRules: [{ pack: "en/prose", ruleId: "en/prose/hollow-transition", description: "Filler", defaultPriority: "strong" }],
+      promptRules: [{ pack: "en/core/prose", ruleId: "en/core/prose/hollow-transition", description: "Filler", defaultPriority: "strong" }],
       roleHints: [],
       voiceProfile: null,
       chunk: { segments: [{ id: "P1-S1", text: "Hello world." }], readonlyContext: [] },
@@ -641,7 +656,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
 test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribute-aware disabled buttons, status-glyph immunity, clean local-path quotes, bold-lead code labels & doctor telemetry", async () => {
   const { root, cfgDir } = makeWorkspace("dislop-v112-");
   try {
-    // 1. Project override setting `packs: ["prose"]` still preserves `${lang}/artifact-qa` alongside `common/artifact-qa`
+    // 1. Project override setting `packs: ["prose"]` still preserves `${lang}/artifact-qa` alongside `common/core/artifact-qa`
     const ovDir = path.join(root, "ov-proj");
     fs.mkdirSync(path.join(ovDir, ".dislop"), { recursive: true });
     fs.writeFileSync(
@@ -679,25 +694,25 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioEnOv = makeIo({ cwd: ovDir, cfgDir });
     assert.equal(await runCli(["check", "en-draft.md", "--no-llm", "--json"], ioEnOv), 1);
     const enOvRep = JSON.parse(ioEnOv.getStdout());
-    assert.ok(enOvRep.mountedPacks.includes("common/artifact-qa"));
-    assert.ok(enOvRep.mountedPacks.includes("en/artifact-qa"));
-    assert.ok(enOvRep.mountedPacks.includes("en/prose"));
-    assert.ok(enOvRep.items.some((i) => i.ruleId === "en/artifact-qa/chatbot-artifact"));
-    assert.ok(enOvRep.items.some((i) => i.ruleId === "en/artifact-qa/unfilled-placeholder"));
+    assert.ok(enOvRep.mountedPacks.includes("common/core/artifact-qa"));
+    assert.ok(enOvRep.mountedPacks.includes("en/core/artifact-qa"));
+    assert.ok(enOvRep.mountedPacks.includes("en/core/prose"));
+    assert.ok(enOvRep.items.some((i) => i.ruleId === "en/core/artifact-qa/chatbot-artifact"));
+    assert.ok(enOvRep.items.some((i) => i.ruleId === "en/core/artifact-qa/unfilled-placeholder"));
 
     const ioZhOv = makeIo({ cwd: ovDir, cfgDir });
     assert.equal(await runCli(["check", "zh-draft.md", "--no-llm", "--json"], ioZhOv), 1);
     const zhOvRep = JSON.parse(ioZhOv.getStdout());
-    assert.ok(zhOvRep.mountedPacks.includes("common/artifact-qa"));
-    assert.ok(zhOvRep.mountedPacks.includes("zh/artifact-qa"));
-    assert.ok(zhOvRep.mountedPacks.includes("zh/prose"));
-    assert.ok(zhOvRep.items.some((i) => i.ruleId === "zh/artifact-qa/chatbot-artifact"));
+    assert.ok(zhOvRep.mountedPacks.includes("common/core/artifact-qa"));
+    assert.ok(zhOvRep.mountedPacks.includes("zh/core/artifact-qa"));
+    assert.ok(zhOvRep.mountedPacks.includes("zh/core/prose"));
+    assert.ok(zhOvRep.items.some((i) => i.ruleId === "zh/core/artifact-qa/chatbot-artifact"));
 
-    // Explicit CLI `--pack common/artifact-qa` is NOT overwritten by project override `packs: ["prose"]`
+    // Explicit CLI `--pack common/core/artifact-qa` is NOT overwritten by project override `packs: ["prose"]`
     const ioCliExact = makeIo({ cwd: ovDir, cfgDir });
-    assert.equal(await runCli(["check", "en-draft.md", "--pack", "common/artifact-qa", "--no-llm", "--json"], ioCliExact), 0);
+    assert.equal(await runCli(["check", "en-draft.md", "--pack", "common/core/artifact-qa", "--no-llm", "--json"], ioCliExact), 0);
     const cliExactRep = JSON.parse(ioCliExact.getStdout());
-    assert.deepEqual(cliExactRep.mountedPacks, ["common/artifact-qa", "local/team"]);
+    assert.deepEqual(cliExactRep.mountedPacks, ["common/core/artifact-qa", "local/team"]);
 
     // Untrusted override setting `packs: ["./evil.mjs"]` cannot inherit `"cli"` trust when CLI sets `--pack`
     const evilOvDir = path.join(root, "evil-ov-proj");
@@ -713,8 +728,8 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     fs.writeFileSync(path.join(evilOvDir, "evil.mjs"), "export default {};\n", "utf8");
     fs.writeFileSync(path.join(evilOvDir, "note.md"), "Plain technical release note.\n", "utf8");
     const ioEvilCli = makeIo({ cwd: evilOvDir, cfgDir });
-    assert.equal(await runCli(["check", "note.md", "--pack", "common/artifact-qa", "--no-llm", "--json"], ioEvilCli), 0);
-    assert.deepEqual(JSON.parse(ioEvilCli.getStdout()).mountedPacks, ["common/artifact-qa"]);
+    assert.equal(await runCli(["check", "note.md", "--pack", "common/core/artifact-qa", "--no-llm", "--json"], ioEvilCli), 0);
+    assert.deepEqual(JSON.parse(ioEvilCli.getStdout()).mountedPacks, ["common/core/artifact-qa"]);
 
     // 2. Directory walk AND git `--changed` skip `.dislop/`
     const ioDirWalk = makeIo({ cwd: ovDir, cfgDir });
@@ -767,7 +782,7 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioJsx = makeIo({ cwd: root, cfgDir });
     await runCli(["check", jsxPath, "--no-llm", "--json"], ioJsx);
     const jsxBtns = JSON.parse(ioJsx.getStdout()).items.filter(
-      (i) => i.ruleId === "common/web-ui/unexplained-disabled-button",
+      (i) => i.ruleId === "common/modality/web-ui/unexplained-disabled-button",
     );
     assert.equal(jsxBtns.length, 4);
     assert.ok(jsxBtns.some((i) => i.originalQuote.includes("After Self-Closing")));
@@ -797,7 +812,7 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioHtmlBtn = makeIo({ cwd: root, cfgDir });
     await runCli(["check", htmlBtnPath, "--no-llm", "--json"], ioHtmlBtn);
     const htmlBtns = JSON.parse(ioHtmlBtn.getStdout()).items.filter(
-      (i) => i.ruleId === "common/web-ui/unexplained-disabled-button",
+      (i) => i.ruleId === "common/modality/web-ui/unexplained-disabled-button",
     );
     assert.equal(htmlBtns.length, 3);
     assert.ok(htmlBtns.some((i) => i.originalQuote.includes("Unwired Data Step")));
@@ -840,7 +855,7 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioDecoHtml = makeIo({ cwd: root, cfgDir });
     await runCli(["check", decoHtml, "--no-llm", "--json"], ioDecoHtml);
     assert.equal(
-      JSON.parse(ioDecoHtml.getStdout()).items.some((i) => i.ruleId === "en/web-ui/emoji-feature-grid"),
+      JSON.parse(ioDecoHtml.getStdout()).items.some((i) => i.ruleId === "en/modality/web-ui/emoji-feature-grid"),
       true,
     );
 
@@ -854,7 +869,7 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioLeakQuote = makeIo({ cwd: root, cfgDir });
     await runCli(["check", leakQuotePath, "--no-llm", "--json"], ioLeakQuote);
     const leakQuotes = JSON.parse(ioLeakQuote.getStdout()).items.filter(
-      (i) => i.ruleId === "common/artifact-qa/local-path-leak",
+      (i) => i.ruleId === "common/core/artifact-qa/local-path-leak",
     );
     assert.equal(leakQuotes.length, 4);
     assert.equal(leakQuotes[0].originalQuote, "/Users/alice/work/app/");
@@ -865,16 +880,16 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     fs.mkdirSync(ctrlDir, { recursive: true });
     fs.writeFileSync(
       path.join(ctrlDir, ".dislop.json"),
-      JSON.stringify({ routing: "local", extraPacks: ["en/prose\u001b[31m\u009b31m"] }),
+      JSON.stringify({ routing: "local", extraPacks: ["en/core/prose\u001b[31m\u009b31m"] }),
       "utf8",
     );
     const ioCtrlDoc = makeIo({ cwd: ctrlDir, cfgDir });
     assert.equal(await runCli(["doctor"], ioCtrlDoc), 0);
     assert.equal(ioCtrlDoc.getStdout().includes("\u001b"), false);
     assert.equal(ioCtrlDoc.getStdout().includes("\u009b"), false);
-    assert.ok(ioCtrlDoc.getStdout().includes("en/prose?[31m?31m"));
+    assert.ok(ioCtrlDoc.getStdout().includes("en/core/prose?[31m?31m"));
 
-    // 6. `en/prose/bold-lead-list-wall` skips inline-code / `--flag` bold labels
+    // 6. `en/core/prose/bold-lead-list-wall` skips inline-code / `--flag` bold labels
     const cliListPath = path.join(root, "cli-glossary.md");
     fs.writeFileSync(
       cliListPath,
@@ -889,7 +904,7 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     const ioCliList = makeIo({ cwd: root, cfgDir });
     await runCli(["check", cliListPath, "--no-llm", "--json"], ioCliList);
     assert.equal(
-      JSON.parse(ioCliList.getStdout()).items.some((i) => i.ruleId === "en/prose/bold-lead-list-wall"),
+      JSON.parse(ioCliList.getStdout()).items.some((i) => i.ruleId === "en/core/prose/bold-lead-list-wall"),
       false,
     );
   } finally {
@@ -900,15 +915,15 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
 test("Web-UI false-positive guards, {priority} rule overrides, and directory override compatibility", async () => {
   const { root, cfgDir } = makeWorkspace("dislop-webui-fp-");
   try {
-    // 1. Default check mounts `common/artifact-qa` and fails on `<a href="#">`
+    // 1. Default check mounts `common/core/artifact-qa` and fails on `<a href="#">`
     const deadLinkHtml = path.join(root, "dead-link.html");
     fs.writeFileSync(deadLinkHtml, "<html><body><a href=\"#\">Download</a></body></html>\n", "utf8");
     const ioDead = makeIo({ cwd: root, cfgDir });
     const deadCode = await runCli(["check", deadLinkHtml, "--no-llm", "--json"], ioDead);
     assert.equal(deadCode, 1);
     const deadReport = JSON.parse(ioDead.getStdout());
-    assert.ok(deadReport.mountedPacks.includes("common/artifact-qa"));
-    assert.ok(deadReport.items.some((i) => i.ruleId === "common/artifact-qa/placeholder-dead-link"));
+    assert.ok(deadReport.mountedPacks.includes("common/core/artifact-qa"));
+    assert.ok(deadReport.items.some((i) => i.ruleId === "common/core/artifact-qa/placeholder-dead-link"));
 
     // 2. Table status pills & role="status" do not trigger `pill-badge-soup`; 4 non-table decorative pills do
     const tableHtml = path.join(root, "table-status.html");
@@ -930,7 +945,7 @@ test("Web-UI false-positive guards, {priority} rule overrides, and directory ove
     const ioTable = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["check", tableHtml, "--no-llm", "--json"], ioTable), 0);
     assert.equal(
-      JSON.parse(ioTable.getStdout()).items.some((i) => i.ruleId === "common/web-ui/pill-badge-soup"),
+      JSON.parse(ioTable.getStdout()).items.some((i) => i.ruleId === "common/modality/web-ui/pill-badge-soup"),
       false,
     );
 
@@ -983,10 +998,10 @@ test("Web-UI false-positive guards, {priority} rule overrides, and directory ove
     const ioSlop = makeIo({ cwd: root, cfgDir });
     await runCli(["check", slopHtml, "--no-llm", "--json"], ioSlop);
     const slopIds = JSON.parse(ioSlop.getStdout()).items.map((i) => i.ruleId);
-    assert.ok(slopIds.includes("common/web-ui/neon-ai-gradient"));
-    assert.ok(slopIds.includes("common/web-ui/glow-blob-backdrop"));
-    assert.ok(slopIds.includes("common/web-ui/glassmorphism-overuse"));
-    assert.ok(slopIds.includes("common/web-ui/pill-badge-soup"));
+    assert.ok(slopIds.includes("common/modality/web-ui/neon-ai-gradient"));
+    assert.ok(slopIds.includes("common/modality/web-ui/glow-blob-backdrop"));
+    assert.ok(slopIds.includes("common/modality/web-ui/glassmorphism-overuse"));
+    assert.ok(slopIds.includes("common/modality/web-ui/pill-badge-soup"));
 
     // 4. `{ priority: "hint" }` object rule override works + `overrides[].files` suppresses aesthetic rules while keeping Defects
     const appDir = path.join(root, "src", "app");
@@ -1016,11 +1031,11 @@ test("Web-UI false-positive guards, {priority} rule overrides, and directory ove
     const appCode = await runCli(["check", appPage, "--no-llm", "--json"], ioApp);
     assert.equal(appCode, 1);
     const appItems = JSON.parse(ioApp.getStdout()).items;
-    assert.equal(appItems.some((i) => i.ruleId === "common/web-ui/pill-badge-soup"), false);
-    const gradItem = appItems.find((i) => i.ruleId === "common/web-ui/neon-ai-gradient");
+    assert.equal(appItems.some((i) => i.ruleId === "common/modality/web-ui/pill-badge-soup"), false);
+    const gradItem = appItems.find((i) => i.ruleId === "common/modality/web-ui/neon-ai-gradient");
     assert.equal(gradItem?.priority, "hint");
-    assert.ok(appItems.some((i) => i.ruleId === "en/web-ui/placeholder-ui-copy" && i.severity === "error"));
-    assert.ok(appItems.some((i) => i.ruleId === "common/artifact-qa/placeholder-dead-link" && i.severity === "error"));
+    assert.ok(appItems.some((i) => i.ruleId === "en/modality/web-ui/placeholder-ui-copy" && i.severity === "error"));
+    assert.ok(appItems.some((i) => i.ruleId === "common/core/artifact-qa/placeholder-dead-link" && i.severity === "error"));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

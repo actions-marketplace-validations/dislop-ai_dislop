@@ -1,0 +1,8 @@
+{
+  "name": "en/genre/tech-doc",
+  "version": "1.0.0",
+  "description": "English technical documentation, RFC, PR, and postmortem pack: unanchored multipliers, absolute reliability promises, unsourced attribution, shallow root causes, and vague action items.",
+  "languages": ["en"],
+  "genres": ["tech-doc"],
+  "formats": ["md", "mdx", "txt", "docx", "pptx", "pdf"]
+}

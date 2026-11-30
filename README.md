@@ -12,7 +12,7 @@ See [docs/architecture.md](./docs/architecture.md) for the full kernel lifecycle
 
 1. **Micro-Kernel + Stage-Gated Packs (`dislop/sdk`)**:
    - The kernel owns document coordinate parsing (`DocumentModel`), immutable safety and prompt-injection invariants, the Dual Post-LLM Fact Gate, 3-Tier LLM routing, lossless coordinate patching, and CI exit-code arbitration.
-   - Rules live in modular Packs under `packs/<scope-or-lang>/<scenario>/{pack.json,scripts/,prompts/}` (`common/*` structural checks + `en/*` and `zh/*` language packs across `artifact-qa`, `prose`, `web-ui`, and `slide-deck`), where `scripts/` and `prompts/` are loaded lazily on demand.
+   - Rules live in modular Packs under `packs/<scope-or-lang>/<category>/<name>/{pack.json,scripts/,prompts/}` (`common/*`, `en/*`, and `zh/*` across `core`, `modality`, and `genre`: `artifact-qa`, `prose`, `web-ui`, `slide-deck`, `tech-doc`, `essay`), where `scripts/` and `prompts/` are loaded lazily on demand.
 2. **Dual-Track Taxonomy (`Defect` vs. `Suggestion`)**:
    - **Prose never breaks CI**: Editorial anti-slop findings are `Suggestion`s (`strong | moderate | hint`) and always return **Exit Code `0`** (mapped to `"note"` in SARIF).
    - **Objective delivery bugs fail CI**: Unfilled `[TODO]` placeholders, stray chatbot wrappers, broken local links, and raw Markdown leaked into `.docx`/`.pptx` are `Defect`s (`error | warning`) emitted strictly by deterministic `scripts/` hooks. Only unresolved `Defect: error` returns **Exit Code `1`**.
@@ -346,17 +346,17 @@ dislop login [--token <dslp_*>]             Save Official Cloud credentials
 dislop logout                               Remove Official Cloud credentials
 dislop voice <extract|show|clear> [files]   Manage personal voice profile (voice.json)
 dislop model <list|pull|rm> [name]          Manage Tier 3 local models (requires Ollama)
-dislop packs [list|lint <path>] [--json]    List built-in Packs or lint external .pack.md / Pack dirs
+dislop packs [list|show <id|path>|lint <path>] [--json]  List, inspect, or lint built-in and custom Packs
 dislop doctor [--json]                      Diagnose active routing tier, Ollama status, auth, config, and Packs
 dislop worklog <status|list|show|stats|reflect|clear>  Inspect local dev worklog & reflection summaries
 dislop mcp                                  Start local stdio MCP server (also `dislop-mcp`)
 ```
 
-Key flags: `--fail-on <none|error|warning>` controls Defect CI exit thresholds (Suggestions remain non-blocking at Exit `0`), `--stdin-filename <name>` sets stdin format, and `--changed` / `--since <ref>` scope checks to modified git files.
+Key flags: `--fail-on <none|error|warning>` controls Defect CI exit thresholds (Suggestions remain non-blocking at Exit `0`), `--doc-lang <auto|en,zh,...>`, `--report-lang <auto|en|zh>`, `--modality <auto|prose,document,web-ui,slide-deck>`, and `--genre <auto|tech-doc,essay,...>` select packs by axis (comma-separated lists), `--stdin-filename <name>` sets stdin format, and `--changed` / `--since <ref>` scope checks to modified git files.
 
 ## Configuration Layering (`~/.config/dislop/config.json` vs `.dislop.json`)
 
-Shared repo `.dislop.json` files are isolated under untrusted linter rules (`routing` limited to `"local"` or `"off"`, per-glob `overrides`, `extraPacks`, `rules`, `failOn`, `ignore`, and `voice.referenceFiles` inside the repo root). Put personal LLM backends and credentials ONLY in `~/.config/dislop/config.json` or an untracked `.dislop.local.json`:
+Shared repo `.dislop.json` files are isolated under untrusted linter rules (`routing` limited to `"local"` or `"off"`, per-glob `overrides`, `docLang`, `reportLang`, `modality`, `genre`, `extraPacks`, `rules`, `failOn`, `ignore`, and `voice.referenceFiles` inside the repo root). Put personal LLM backends and credentials ONLY in `~/.config/dislop/config.json` or an untracked `.dislop.local.json`:
 
 ```json
 {
@@ -364,13 +364,14 @@ Shared repo `.dislop.json` files are isolated under untrusted linter rules (`rou
   "ignore": [".private/**"],
   "failOn": "error",
   "overrides": [
-    { "files": ["docs/**/*.md"], "packs": ["prose"] },
-    { "files": ["site/**/*.html"], "packs": ["web-ui"] }
+    { "files": ["docs/**/*.md"], "genre": "tech-doc" },
+    { "files": ["essays/**/*.md"], "genre": "essay" },
+    { "files": ["site/**/*.html"], "modality": "web-ui" }
   ]
 }
 ```
 
-A `packs` list inside `overrides` replaces the scenario packs for matching files, while `common/artifact-qa` and the matching `en/artifact-qa` or `zh/artifact-qa` stay enabled (use `extraPacks` to append packs without replacing). Scans from a parent directory, `--changed`, and `--since` skip `.dislop/`; validate project packs with `dislop packs lint .dislop/<name>.pack.md`.
+A `packs` list inside `overrides` replaces the scenario packs for matching files, while `common/core/artifact-qa` and the matching `en/core/artifact-qa` or `zh/core/artifact-qa` stay enabled (use `extraPacks` to append packs without replacing). Scans from a parent directory, `--changed`, and `--since` skip `.dislop/`; inspect built-in packs with `dislop packs show <pack-id>` and validate project packs with `dislop packs lint .dislop/<name>.pack.md`.
 
 User config (`~/.config/dislop/config.json`) holds credentials & providers:
 

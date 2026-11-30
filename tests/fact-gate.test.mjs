@@ -53,8 +53,8 @@ test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verif
     // Item 1: drops '4ms' -> Kernel Baseline Gate rejects & downgrades
     {
       kind: "suggestion",
-      pack: "en/prose",
-      ruleId: "en/prose/throat-clearing",
+      pack: "en/core/prose",
+      ruleId: "en/core/prose/throat-clearing",
       targetId: "P1-S1",
       priority: "strong",
       fixSafety: "safe",
@@ -63,11 +63,11 @@ test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verif
       suggestedReplacement: "Redis handled 18,000 ops.",
       reason: "Trimmed opener.",
     },
-    // Item 2: keeps all facts, but introduces 'game-changer' -> en/prose verifyFix rejects & downgrades
+    // Item 2: keeps all facts, but introduces 'game-changer' -> en/core/prose verifyFix rejects & downgrades
     {
       kind: "suggestion",
-      pack: "en/prose",
-      ruleId: "en/prose/throat-clearing",
+      pack: "en/core/prose",
+      ruleId: "en/core/prose/throat-clearing",
       targetId: "P1-S1",
       priority: "strong",
       fixSafety: "safe",
@@ -79,8 +79,8 @@ test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verif
     // Item 3: clean replacement keeping every fact -> stays 'safe'
     {
       kind: "suggestion",
-      pack: "en/prose",
-      ruleId: "en/prose/throat-clearing",
+      pack: "en/core/prose",
+      ruleId: "en/core/prose/throat-clearing",
       targetId: "P1-S1",
       priority: "strong",
       fixSafety: "safe",
@@ -99,7 +99,7 @@ test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verif
 
   assert.equal(gated[1].fixSafety, "manual");
   assert.equal(gated[1].suggestedReplacement, "");
-  assert.match(gated[1].verificationNote, /Pack 'en\/prose' withheld replacement/);
+  assert.match(gated[1].verificationNote, /Pack 'en\/core\/prose' withheld replacement/);
 
   assert.equal(gated[2].fixSafety, "safe");
   assert.equal(gated[2].suggestedReplacement, "Redis handled 18,000 ops in 4ms.");
@@ -108,8 +108,8 @@ test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verif
   const injectedItems = [
     {
       kind: "suggestion",
-      pack: "en/prose",
-      ruleId: "en/prose/throat-clearing",
+      pack: "en/core/prose",
+      ruleId: "en/core/prose/throat-clearing",
       targetId: "P1-S1",
       priority: "strong",
       fixSafety: "review",

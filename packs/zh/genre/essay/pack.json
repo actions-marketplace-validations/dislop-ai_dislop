@@ -1,0 +1,8 @@
+{
+  "name": "zh/genre/essay",
+  "version": "1.0.0",
+  "description": "中文随笔、专栏与非虚构长文规则包：工整分号三排比、失控一逗到底长句、强行拔高升华结尾与生硬译文腔。",
+  "languages": ["zh"],
+  "genres": ["essay"],
+  "formats": ["md", "mdx", "txt", "docx", "pdf"]
+}

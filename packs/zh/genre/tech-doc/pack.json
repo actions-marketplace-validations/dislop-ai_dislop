@@ -1,0 +1,8 @@
+{
+  "name": "zh/genre/tech-doc",
+  "version": "1.0.0",
+  "description": "中文技术文档、方案评审、发版说明与故障复盘规则包：悬空倍数宣称、绝对安全承诺、无出处背书、复盘根因敷衍与空泛改进项。",
+  "languages": ["zh"],
+  "genres": ["tech-doc"],
+  "formats": ["md", "mdx", "txt", "docx", "pptx", "pdf"]
+}

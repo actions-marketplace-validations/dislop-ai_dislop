@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { VALID_MODALITIES } from "../sdk/index.mjs";
 
 export class DislopConfigError extends Error {
   constructor(message) {
@@ -90,6 +91,10 @@ const VALID_PROJECT_ROUTING_MODES = new Set(["off", "local"]);
 const VALID_WORKLOG_PRIVACY_MODES = new Set(["metadata", "redacted", "local-full"]);
 const VALID_FAIL_ON_MODES = new Set(["none", "error", "warning"]);
 const VALID_RULE_SEVERITIES = new Set(["off", "error", "warning", "strong", "moderate", "hint"]);
+const VALID_REPORT_LANGS = new Set(["auto", "en", "zh"]);
+const VALID_MODALITY_SET = new Set(VALID_MODALITIES);
+const LANG_TOKEN_RE = /^[a-z]{2,8}(?:-[a-z0-9]{2,8})*$/;
+const GENRE_TOKEN_RE = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 
 const PROJECT_ALLOWED_KEYS = new Set([
   "$schema",
@@ -99,7 +104,10 @@ const PROJECT_ALLOWED_KEYS = new Set([
   "extraPacks",
   "overrides",
   "rules",
-  "lang",
+  "docLang",
+  "reportLang",
+  "modality",
+  "genre",
   "level",
   "concurrency",
   "failOn",
@@ -199,6 +207,85 @@ export function normalizeFailOnValue(raw, label = "failOn") {
     throw new DislopConfigError(`Invalid ${label} '${raw}' (expected 'none', 'error', or 'warning')`);
   }
   return val;
+}
+
+export function normalizeReportLangValue(raw, label = "reportLang") {
+  const val = String(raw || "").trim().toLowerCase();
+  if (!VALID_REPORT_LANGS.has(val)) {
+    throw new DislopConfigError(`Invalid ${label} '${raw}' (expected auto, en, or zh)`);
+  }
+  return val;
+}
+
+function splitSelectorRaw(raw, label) {
+  if (typeof raw !== "string" && !Array.isArray(raw)) {
+    throw new DislopConfigError(`${label} must be a string or array of strings`);
+  }
+  const items = (Array.isArray(raw) ? raw : [raw]).flatMap((entry) => {
+    if (typeof entry !== "string") {
+      throw new DislopConfigError(`${label} must contain only strings`);
+    }
+    return entry
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+  });
+  if (items.length === 0) {
+    throw new DislopConfigError(`${label} cannot be empty`);
+  }
+  return Array.from(new Set(items));
+}
+
+export function normalizeDocLangValue(raw, label = "docLang") {
+  const tokens = splitSelectorRaw(raw, label);
+  if (tokens.includes("auto")) {
+    if (tokens.length > 1) {
+      throw new DislopConfigError(`Invalid ${label} '${raw}': 'auto' cannot be combined with explicit languages`);
+    }
+    return "auto";
+  }
+  for (const tok of tokens) {
+    if (!LANG_TOKEN_RE.test(tok)) {
+      throw new DislopConfigError(`Invalid ${label} token '${tok}' (expected 'auto' or language codes like 'en', 'zh')`);
+    }
+  }
+  return tokens;
+}
+
+export function normalizeModalityValue(raw, label = "modality") {
+  const tokens = splitSelectorRaw(raw, label);
+  if (tokens.includes("auto")) {
+    if (tokens.length > 1) {
+      throw new DislopConfigError(`Invalid ${label} '${raw}': 'auto' cannot be combined with explicit modalities`);
+    }
+    return "auto";
+  }
+  for (const tok of tokens) {
+    if (!VALID_MODALITY_SET.has(tok)) {
+      throw new DislopConfigError(
+        `Invalid ${label} token '${tok}' (expected 'auto' or: ${VALID_MODALITIES.join(", ")})`,
+      );
+    }
+  }
+  return tokens;
+}
+
+export function normalizeGenreValue(raw, label = "genre") {
+  const tokens = splitSelectorRaw(raw, label);
+  if (tokens.includes("auto")) {
+    if (tokens.length > 1) {
+      throw new DislopConfigError(`Invalid ${label} '${raw}': 'auto' cannot be combined with explicit genres`);
+    }
+    return "auto";
+  }
+  for (const tok of tokens) {
+    if (!GENRE_TOKEN_RE.test(tok)) {
+      throw new DislopConfigError(
+        `Invalid ${label} token '${tok}' (expected 'auto' or alphanumeric/hyphen genre names like 'tech-doc', 'essay')`,
+      );
+    }
+  }
+  return tokens;
 }
 
 function validateProjectLayerKeys(d, source) {
@@ -401,7 +488,10 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
     rules: {},
     declarativeRules: [],
     failOn: "error",
-    lang: "auto",
+    docLang: "auto",
+    reportLang: "auto",
+    modality: "auto",
+    genre: "auto",
     level: "all",
     voice: {
       referenceFiles: [],
@@ -496,8 +586,17 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
     if (d.failOn !== undefined) {
       merged.failOn = normalizeFailOnValue(d.failOn, `'failOn' in '${layer.source}'`);
     }
-    if (d.lang !== undefined) {
-      merged.lang = String(d.lang);
+    if (d.docLang !== undefined) {
+      merged.docLang = normalizeDocLangValue(d.docLang, `'docLang' in '${layer.source}'`);
+    }
+    if (d.reportLang !== undefined) {
+      merged.reportLang = normalizeReportLangValue(d.reportLang, `'reportLang' in '${layer.source}'`);
+    }
+    if (d.modality !== undefined) {
+      merged.modality = normalizeModalityValue(d.modality, `'modality' in '${layer.source}'`);
+    }
+    if (d.genre !== undefined) {
+      merged.genre = normalizeGenreValue(d.genre, `'genre' in '${layer.source}'`);
     }
     if (d.level !== undefined) {
       merged.level = String(d.level);
@@ -529,7 +628,20 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
             `overrides[${i}] in '${layer.source}' must define 'files' (string or array)`,
           );
         }
-        const ovAllowed = new Set(["files", "packs", "extraPacks", "rules", "failOn", "lang", "level", "ignore", "routing"]);
+        const ovAllowed = new Set([
+          "files",
+          "packs",
+          "extraPacks",
+          "rules",
+          "failOn",
+          "docLang",
+          "reportLang",
+          "modality",
+          "genre",
+          "level",
+          "ignore",
+          "routing",
+        ]);
         for (const k of Object.keys(ov)) {
           if (!ovAllowed.has(k)) {
             throw new DislopConfigError(`Invalid override key '${k}' in '${layer.source}'`);
@@ -561,7 +673,22 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
           packs: Array.isArray(ov.packs) ? ov.packs : undefined,
           extraPacks: Array.isArray(ov.extraPacks) ? ov.extraPacks : undefined,
           failOn: ov.failOn !== undefined ? normalizeFailOnValue(ov.failOn, `overrides[${i}].failOn`) : undefined,
-          lang: ov.lang !== undefined ? String(ov.lang) : undefined,
+          docLang:
+            ov.docLang !== undefined
+              ? normalizeDocLangValue(ov.docLang, `overrides[${i}].docLang`)
+              : undefined,
+          reportLang:
+            ov.reportLang !== undefined
+              ? normalizeReportLangValue(ov.reportLang, `overrides[${i}].reportLang`)
+              : undefined,
+          modality:
+            ov.modality !== undefined
+              ? normalizeModalityValue(ov.modality, `overrides[${i}].modality`)
+              : undefined,
+          genre:
+            ov.genre !== undefined
+              ? normalizeGenreValue(ov.genre, `overrides[${i}].genre`)
+              : undefined,
           level: ov.level !== undefined ? String(ov.level) : undefined,
           ignore: Array.isArray(ov.ignore) ? ov.ignore : undefined,
           routing: ov.routing !== undefined ? String(ov.routing) : undefined,
@@ -710,11 +837,21 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
   if (cliFlags.failOn) {
     merged.failOn = normalizeFailOnValue(cliFlags.failOn, "--fail-on");
   }
-  if (cliFlags.lang) {
-    if (!["auto", "en", "zh"].includes(cliFlags.lang)) {
-      throw new DislopConfigError(`Invalid --lang '${cliFlags.lang}' (expected auto, en, or zh)`);
-    }
-    merged.lang = cliFlags.lang;
+  const explicitDocLang = Boolean(cliFlags.docLang && cliFlags.docLang.length > 0);
+  if (explicitDocLang) {
+    merged.docLang = normalizeDocLangValue(cliFlags.docLang, "--doc-lang");
+  }
+  const explicitReportLang = Boolean(cliFlags.reportLang);
+  if (explicitReportLang) {
+    merged.reportLang = normalizeReportLangValue(cliFlags.reportLang, "--report-lang");
+  }
+  const explicitModality = Boolean(cliFlags.modality && cliFlags.modality.length > 0);
+  if (explicitModality) {
+    merged.modality = normalizeModalityValue(cliFlags.modality, "--modality");
+  }
+  const explicitGenre = Boolean(cliFlags.genre && cliFlags.genre.length > 0);
+  if (explicitGenre) {
+    merged.genre = normalizeGenreValue(cliFlags.genre, "--genre");
   }
   if (cliFlags.level) {
     if (!["strong", "moderate", "hint", "all"].includes(cliFlags.level)) {
@@ -735,6 +872,10 @@ export function resolveLayeredConfig({ cwd = process.cwd(), env = process.env, c
     ...merged,
     explicitEngine,
     explicitFailOn: Boolean(cliFlags.failOn),
+    explicitDocLang,
+    explicitReportLang,
+    explicitModality,
+    explicitGenre,
     modelOverride: cliFlags.model ? String(cliFlags.model) : null,
     noLlm: Boolean(cliFlags.noLlm) || env.DISLOP_TEST_MODE === "1" || merged.routing === "off",
     homeDir,
