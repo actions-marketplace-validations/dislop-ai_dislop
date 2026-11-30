@@ -725,6 +725,82 @@ function extractButtonElements(rawSource) {
   return buttons;
 }
 
+function stripCssComments(cssText) {
+  let out = "";
+  let i = 0;
+  const len = cssText.length;
+  while (i < len) {
+    if (cssText[i] === "/" && cssText[i + 1] === "*") {
+      const end = cssText.indexOf("*/", i + 2);
+      const stop = end === -1 ? len : end + 2;
+      for (let j = i; j < stop; j += 1) {
+        out += cssText[j] === "\n" ? "\n" : " ";
+      }
+      i = stop;
+      continue;
+    }
+    out += cssText[i];
+    i += 1;
+  }
+  return out;
+}
+
+function buildTagBodyRanges(rawSource, tagNames) {
+  const ranges = [];
+  const openRe = new RegExp(`<(${tagNames.join("|")})(?=[\\s>])[^>]*>`, "gi");
+  let m;
+  while ((m = openRe.exec(rawSource)) !== null) {
+    const tag = m[1].toLowerCase();
+    const bodyStart = m.index + m[0].length;
+    const closeRe = new RegExp(`</${tag}\\s*>`, "gi");
+    closeRe.lastIndex = bodyStart;
+    const closeMatch = closeRe.exec(rawSource);
+    const bodyEnd = closeMatch ? closeMatch.index : bodyStart;
+    if (bodyEnd > bodyStart) {
+      ranges.push([bodyStart, bodyEnd]);
+    }
+  }
+  return ranges;
+}
+
+function isOffsetInRanges(offset, ranges) {
+  for (let i = 0; i < ranges.length; i += 1) {
+    if (offset >= ranges[i][0] && offset < ranges[i][1]) return true;
+  }
+  return false;
+}
+
+function extractCssRuleContext(source, offset) {
+  const braceOpen = source.lastIndexOf("{", offset);
+  const braceCloseBefore = source.lastIndexOf("}", offset);
+  if (braceOpen !== -1 && braceOpen > braceCloseBefore) {
+    const braceClose = source.indexOf("}", offset);
+    const end = braceClose === -1 ? Math.min(source.length, offset + 400) : braceClose + 1;
+    const selStart = Math.max(0, braceCloseBefore + 1);
+    return {
+      selector: source.slice(selStart, braceOpen),
+      block: source.slice(braceOpen, end),
+    };
+  }
+  const start = Math.max(0, offset - 200);
+  const end = Math.min(source.length, offset + 200);
+  return { selector: "", block: source.slice(start, end) };
+}
+
+function extractEnclosingOpeningTag(source, offset) {
+  const lt = source.lastIndexOf("<", offset);
+  const gtBefore = source.lastIndexOf(">", offset);
+  if (lt === -1 || lt < gtBefore) return null;
+  const gt = source.indexOf(">", offset);
+  if (gt === -1) return null;
+  const tagText = source.slice(lt, gt + 1);
+  const nameMatch = tagText.match(/^<([a-zA-Z][a-zA-Z0-9:-]*)/);
+  return {
+    tagName: nameMatch ? nameMatch[1].toLowerCase() : "",
+    tagText,
+  };
+}
+
 function collectUiSignals(rawSource, format, scriptText = "") {
   const purplePinkGradients = [];
   const glowBlobs = [];
@@ -732,11 +808,20 @@ function collectUiSignals(rawSource, format, scriptText = "") {
   const disabledButtonsWithoutTitle = [];
   let missingSvgViewBox = false;
 
-  const gradRe =
-    /(?:from-(?:purple|indigo|violet|fuchsia)-\d{2,3}[^\n"']{0,60}(?:via|to)-(?:pink|purple|fuchsia|indigo|cyan)-\d{2,3}|linear-gradient\([^)]*(?:#(?:8b5cf6|a855f7|ec4899|6366f1|d946ef)|purple|violet|magenta)[^)]*\))/gi;
+  const twGradRe =
+    /(?:from-(?:purple|indigo|violet)-\d{2,3}[^\n"']{0,60}(?:via|to)-(?:pink|fuchsia|cyan)-\d{2,3}|from-fuchsia-\d{2,3}[^\n"']{0,60}(?:via|to)-(?:indigo|purple|cyan)-\d{2,3})/gi;
   let m;
-  while ((m = gradRe.exec(rawSource)) !== null) {
+  while ((m = twGradRe.exec(rawSource)) !== null) {
     purplePinkGradients.push({ text: m[0], offset: m.index });
+  }
+
+  const cssGradRe = /(?:linear|radial)-gradient\([^)]*\)/gi;
+  const purpleHueRe = /#(?:8b5cf6|a855f7|6366f1|7c3aed|4f46e5|9333ea)\b|\b(?:purple|indigo|violet)\b/i;
+  const contrastNeonRe = /#(?:ec4899|d946ef|f43f5e|06b6d4|22d3ee)\b|\b(?:pink|magenta|fuchsia|cyan)\b/i;
+  while ((m = cssGradRe.exec(rawSource)) !== null) {
+    if (purpleHueRe.test(m[0]) && contrastNeonRe.test(m[0])) {
+      purplePinkGradients.push({ text: m[0], offset: m.index });
+    }
   }
 
   // SVG purple-pink gradients
@@ -756,8 +841,13 @@ function collectUiSignals(rawSource, format, scriptText = "") {
   }
 
   const cssBlurRe = /filter\s*:\s*blur\(\s*(?:[4-9]\d|\d{3,})px\s*\)/gi;
+  const cssOrbCooccurRe =
+    /\bposition\s*:\s*(?:absolute|fixed)\b|\bpointer-events\s*:\s*none\b|\bborder-radius\s*:\s*(?:50%(?!\d)|(?:9999|999)px\b)|\bopacity\s*:\s*0?\.[1-5]\b|\b(?:rounded-full|absolute|fixed|pointer-events-none)\b/i;
   while ((m = cssBlurRe.exec(rawSource)) !== null) {
-    glowBlobs.push({ text: m[0], offset: m.index });
+    const ctx = extractCssRuleContext(rawSource, m.index);
+    if (cssOrbCooccurRe.test(ctx.block)) {
+      glowBlobs.push({ text: m[0], offset: m.index });
+    }
   }
 
   const svgBlurRe = /<feGaussianBlur\b[^>]*\bstdDeviation\s*=\s*["']?(?:1[2-9]|[2-9]\d|\d{3,})\b[^>]*>/gi;
@@ -765,9 +855,16 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     glowBlobs.push({ text: m[0], offset: m.index });
   }
 
+  const tableCellRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["td", "th"]);
   const pillRe =
     /<(?:span|div)\b([^>]*class(?:Name)?=["'][^"']*\brounded-full\b[^"']*["'][^>]*)>([^<]{1,40})<\/(?:span|div)>/gi;
   while ((m = pillRe.exec(rawSource)) !== null) {
+    if (isOffsetInRanges(m.index, tableCellRanges)) {
+      continue;
+    }
+    if (/\brole\s*=\s*["']status["']|\bdata-status\b/i.test(m[1])) {
+      continue;
+    }
     const classMatch = m[1].match(/\bclass(?:Name)?=["']([^"']*)["']/i);
     const cls = classMatch ? classMatch[1] : "";
     const inner = m[2].trim();
@@ -840,10 +937,34 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     }
   }
 
-  const backdropBlurMatches = rawSource.match(
-    /\bbackdrop-blur(?:-(?:sm|md|lg|xl|2xl|3xl))?\b|backdrop-filter\s*:\s*blur\(/gi,
-  );
-  const backdropBlurCount = backdropBlurMatches ? backdropBlurMatches.length : 0;
+  const styleRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["style"]);
+  const backdropBlurRe =
+    /\bbackdrop-blur(?:-(?:sm|md|lg|xl|2xl|3xl))?\b|backdrop-filter\s*:\s*blur\(/gi;
+  let backdropBlurCount = 0;
+  while ((m = backdropBlurRe.exec(rawSource)) !== null) {
+    const inCssCtx = format === "css" || isOffsetInRanges(m.index, styleRanges);
+    if (inCssCtx) {
+      const ctx = extractCssRuleContext(rawSource, m.index);
+      if (
+        /\bposition\s*:\s*(?:sticky|fixed)\b/i.test(ctx.block) ||
+        /\bdialog\b|\.(?:modal|drawer|popover|dropdown|sticky)\b/i.test(ctx.selector)
+      ) {
+        continue;
+      }
+    } else {
+      const openTag = extractEnclosingOpeningTag(rawSource, m.index);
+      if (openTag) {
+        if (
+          openTag.tagName === "dialog" ||
+          /\brole\s*=\s*["'](?:dialog|menu|tooltip)["']/i.test(openTag.tagText) ||
+          /\b(?:sticky|fixed)\b/i.test(openTag.tagText)
+        ) {
+          continue;
+        }
+      }
+    }
+    backdropBlurCount += 1;
+  }
 
   return {
     purplePinkGradients,
@@ -1033,7 +1154,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   const paragraphs = [];
 
   if (format === "css") {
-    const uiSignals = collectUiSignals(rawText, format);
+    const uiSignals = collectUiSignals(stripCssComments(rawText), format);
     return {
       filePath,
       format,
@@ -1079,9 +1200,13 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(nonUiMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
   maskElementsByAttr(rawText, nonUiMask, /\bdata-dislop-ignore\b/i);
 
-  const maskedUiSource = Array.from(rawText)
+  let maskedUiSource = Array.from(rawText)
     .map((ch, idx) => (nonUiMask[idx] ? (ch === "\n" ? "\n" : " ") : ch))
     .join("");
+  maskedUiSource = maskedUiSource.replace(
+    /<style\b([^>]*)>([\s\S]*?)<\/style>/gi,
+    (_all, attrs, body) => `<style${attrs}>${stripCssComments(body)}</style>`,
+  );
   const uiSignals = collectUiSignals(maskedUiSource, format, scriptText);
 
   const proseMask = new Uint8Array(nonUiMask);

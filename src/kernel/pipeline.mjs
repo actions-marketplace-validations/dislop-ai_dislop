@@ -308,7 +308,7 @@ function applyRuleConfigOverrides(items, ruleOverrides = {}) {
       typeof setting === "object"
         ? setting.enabled === false
           ? "off"
-          : setting.severity || setting.level || "on"
+          : setting.severity || setting.priority || setting.level || "on"
         : String(setting);
     if (mode === "off") continue;
     const next = { ...item };

@@ -9,10 +9,10 @@ Use when reviewing or cleaning frontend components, landing pages, dashboards, o
 
 ## Workflow
 
-1. Run the multi-modal UI & artifact check:
+1. Run the multi-modal UI & artifact check (omit `--pack web-ui` alone so default `common/artifact-qa` dead-link checks still run):
    ```bash
    npx --yes dislop check <ui-dir-or-file> --format agent
    ```
-2. Fix `DEFECT` items first: empty links, `<a href="#">` placeholder links, unexplained `<button disabled>` controls, missing `<svg viewBox>`, and unrendered Markdown leaks.
-3. Review `SUGGESTION` items (`common/web-ui`): stock purple-to-pink gradients, `blur-3xl` glow orbs, and stacked `rounded-full` pill-badge soup.
+2. Clear all `DEFECT` items first: empty links, `<a href="#">` placeholder links, placeholder UI copy (`error`), unexplained `<button disabled>` controls, and missing `<svg viewBox>` (`warning`).
+3. Review `SUGGESTION` items (`common/web-ui`, `en/web-ui`, `zh/web-ui`) against the project's existing design system and selected visual references: trim unmotivated purple-pink/cyan neon gradients, blur-orb backdrops, `4+` non-table `rounded-full` pills, stacked non-overlay `backdrop-blur` panels, and hollow hype copy. Disable intentional brand or status-table rules per directory in `.dislop.json` `overrides`.
 4. Re-run `npx --yes dislop check <ui-dir-or-file> --format agent` before committing.

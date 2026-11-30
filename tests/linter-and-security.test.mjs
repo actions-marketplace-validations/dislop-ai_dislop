@@ -896,3 +896,132 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("Web-UI false-positive guards, {priority} rule overrides, and directory override compatibility", async () => {
+  const { root, cfgDir } = makeWorkspace("dislop-webui-fp-");
+  try {
+    // 1. Default check mounts `common/artifact-qa` and fails on `<a href="#">`
+    const deadLinkHtml = path.join(root, "dead-link.html");
+    fs.writeFileSync(deadLinkHtml, "<html><body><a href=\"#\">Download</a></body></html>\n", "utf8");
+    const ioDead = makeIo({ cwd: root, cfgDir });
+    const deadCode = await runCli(["check", deadLinkHtml, "--no-llm", "--json"], ioDead);
+    assert.equal(deadCode, 1);
+    const deadReport = JSON.parse(ioDead.getStdout());
+    assert.ok(deadReport.mountedPacks.includes("common/artifact-qa"));
+    assert.ok(deadReport.items.some((i) => i.ruleId === "common/artifact-qa/placeholder-dead-link"));
+
+    // 2. Table status pills & role="status" do not trigger `pill-badge-soup`; 4 non-table decorative pills do
+    const tableHtml = path.join(root, "table-status.html");
+    fs.writeFileSync(
+      tableHtml,
+      [
+        "<html><body><table><tbody>",
+        "<tr><td><span class=\"rounded-full px-2\">Queued</span></td></tr>",
+        "<tr><td><span class=\"rounded-full px-2\">Running</span></td></tr>",
+        "<tr><td><span class=\"rounded-full px-2\">Paused</span></td></tr>",
+        "<tr><td><span class=\"rounded-full px-2\">Complete</span></td></tr>",
+        "<tr><td><span class=\"rounded-full px-2\">Archived</span></td></tr>",
+        "</tbody></table>",
+        "<span role=\"status\" class=\"rounded-full px-2\">Synced</span>",
+        "</body></html>",
+      ].join("\n"),
+      "utf8",
+    );
+    const ioTable = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", tableHtml, "--no-llm", "--json"], ioTable), 0);
+    assert.equal(
+      JSON.parse(ioTable.getStdout()).items.some((i) => i.ruleId === "common/web-ui/pill-badge-soup"),
+      false,
+    );
+
+    // 3. CSS comment & monochromatic gradient do not trigger `neon-ai-gradient`; bare image blur does not trigger `glow-blob-backdrop`
+    const cleanCss = path.join(root, "brand.css");
+    fs.writeFileSync(
+      cleanCss,
+      [
+        "/* Example to avoid: linear-gradient(135deg, #8b5cf6, #ec4899) */",
+        ".hero { background: linear-gradient(135deg, #4f46e5, #6366f1); }",
+        "img.placeholder { filter: blur(40px); }",
+      ].join("\n"),
+      "utf8",
+    );
+    const ioCleanCss = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", cleanCss, "--no-llm", "--json"], ioCleanCss), 0);
+    assert.deepEqual(JSON.parse(ioCleanCss.getStdout()).items, []);
+
+    // Monochromatic Tailwind & sticky/fixed/dialog backdrop-blur also do not false-trigger
+    const cleanStickyHtml = path.join(root, "app-shell.html");
+    fs.writeFileSync(
+      cleanStickyHtml,
+      [
+        "<html><body>",
+        "<header class=\"sticky top-0 backdrop-blur-md\"><nav>Docs</nav></header>",
+        "<div class=\"fixed bottom-0 backdrop-blur-sm\">Bar</div>",
+        "<dialog class=\"backdrop-blur-lg\">Confirm</dialog>",
+        "<section class=\"bg-gradient-to-r from-indigo-600 to-indigo-500\"><p>Status ok.</p></section>",
+        "</body></html>",
+      ].join("\n"),
+      "utf8",
+    );
+    const ioSticky = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", cleanStickyHtml, "--no-llm", "--json"], ioSticky), 0);
+    assert.deepEqual(JSON.parse(ioSticky.getStdout()).items, []);
+
+    // Real decorative orb, contrasting gradient, 3 panel blurs, and 4 non-table pills still fire
+    const slopHtml = path.join(root, "slop-panels.html");
+    fs.writeFileSync(
+      slopHtml,
+      [
+        "<html><head><style>.orb { position: absolute; border-radius: 9999px; filter: blur(48px); }</style></head><body>",
+        "<div class=\"bg-gradient-to-r from-purple-600 to-pink-500\">",
+        "<div class=\"card backdrop-blur-md\">One</div><div class=\"card backdrop-blur-md\">Two</div><div class=\"card backdrop-blur-md\">Three</div>",
+        "<span class=\"rounded-full px-2\">Tag A</span><span class=\"rounded-full px-2\">Tag B</span><span class=\"rounded-full px-2\">Tag C</span><span class=\"rounded-full px-2\">Tag D</span>",
+        "</div></body></html>",
+      ].join("\n"),
+      "utf8",
+    );
+    const ioSlop = makeIo({ cwd: root, cfgDir });
+    await runCli(["check", slopHtml, "--no-llm", "--json"], ioSlop);
+    const slopIds = JSON.parse(ioSlop.getStdout()).items.map((i) => i.ruleId);
+    assert.ok(slopIds.includes("common/web-ui/neon-ai-gradient"));
+    assert.ok(slopIds.includes("common/web-ui/glow-blob-backdrop"));
+    assert.ok(slopIds.includes("common/web-ui/glassmorphism-overuse"));
+    assert.ok(slopIds.includes("common/web-ui/pill-badge-soup"));
+
+    // 4. `{ priority: "hint" }` object rule override works + `overrides[].files` suppresses aesthetic rules while keeping Defects
+    const appDir = path.join(root, "src", "app");
+    fs.mkdirSync(appDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(root, ".dislop.json"),
+      JSON.stringify({
+        routing: "local",
+        rules: { "neon-ai-gradient": { priority: "hint" } },
+        overrides: [{ files: ["src/app/**"], rules: { "pill-badge-soup": "off" } }],
+      }),
+      "utf8",
+    );
+    const appPage = path.join(appDir, "dashboard.html");
+    fs.writeFileSync(
+      appPage,
+      [
+        "<html><body>",
+        "<div class=\"bg-gradient-to-r from-purple-600 to-pink-500\">",
+        "<span class=\"rounded-full px-2\">A</span><span class=\"rounded-full px-2\">B</span><span class=\"rounded-full px-2\">C</span><span class=\"rounded-full px-2\">D</span>",
+        "<h2>Card Title</h2><a href=\"#\">Export</a>",
+        "</div></body></html>",
+      ].join("\n"),
+      "utf8",
+    );
+    const ioApp = makeIo({ cwd: root, cfgDir });
+    const appCode = await runCli(["check", appPage, "--no-llm", "--json"], ioApp);
+    assert.equal(appCode, 1);
+    const appItems = JSON.parse(ioApp.getStdout()).items;
+    assert.equal(appItems.some((i) => i.ruleId === "common/web-ui/pill-badge-soup"), false);
+    const gradItem = appItems.find((i) => i.ruleId === "common/web-ui/neon-ai-gradient");
+    assert.equal(gradItem?.priority, "hint");
+    assert.ok(appItems.some((i) => i.ruleId === "en/web-ui/placeholder-ui-copy" && i.severity === "error"));
+    assert.ok(appItems.some((i) => i.ruleId === "common/artifact-qa/placeholder-dead-link" && i.severity === "error"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

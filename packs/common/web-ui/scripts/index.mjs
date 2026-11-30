@@ -37,7 +37,8 @@ export default definePackScripts({
         actionType: "prompt",
         originalQuote: ui.purplePinkGradients[0].text.slice(0, 100),
         reason: "Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
-        rewritePrompt: "Replace stock purple-pink gradients with a restrained brand neutral or single accent token.",
+        rewritePrompt:
+          "Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.",
       });
     }
 
@@ -49,7 +50,8 @@ export default definePackScripts({
         actionType: "prompt",
         originalQuote: ui.glowBlobs[0].text.slice(0, 100),
         reason: "Blurred floating glow-orb backdrop is a recognizable stock AI UI trope.",
-        rewritePrompt: "Remove decorative blur-3xl orbs unless required by an established brand system.",
+        rewritePrompt:
+          "Verify whether this blurred backdrop orb belongs to the brand system; remove decorative boilerplate or disable this rule in .dislop.json.",
       });
     }
 
@@ -61,7 +63,8 @@ export default definePackScripts({
         actionType: "prompt",
         originalQuote: ui.pillBadges[0].text.slice(0, 100),
         reason: `Dense cluster of ${ui.pillBadges.length} rounded-full pill badges creates visual clutter.`,
-        rewritePrompt: "Consolidate decorative pill kickers into plain typographic labels or metadata rows.",
+        rewritePrompt:
+          "Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json.",
       });
     }
 
@@ -73,7 +76,8 @@ export default definePackScripts({
         actionType: "prompt",
         originalQuote: `backdrop-blur (${ui.backdropBlurCount} regions)`,
         reason: `Page stacks ${ui.backdropBlurCount} frosted-glass backdrop-blur panels, a common AI UI template default.`,
-        rewritePrompt: "Use crisp solid surfaces with 1px borders and reserve backdrop-blur for transient overlays.",
+        rewritePrompt:
+          "Confirm whether stacked backdrop-blur panels match the project's design system; reserve blur for intentional surfaces or overlays, or disable this rule in .dislop.json.",
       });
     }
   },
