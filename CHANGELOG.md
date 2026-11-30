@@ -4,6 +4,15 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-11-30
+
+### Fixed
+- **Strict Local MCP Tool Validation (`src/mcp/stdio-server.mjs`)**: Added `additionalProperties: false` to all 4 local stdio MCP tool schemas (`dislop_check`, `dislop_verify`, `dislop_fix_safe`, `dislop_packs`). Enforced pre-execution checks for required fields, argument types, enums, and unknown keys (preventing cloud-style `before`/`after` silent passes in `dislop_verify`, accidental writes on misspelled `dry_run` or string `"false"` in `dislop_fix_safe`, and combined `filePath`/`text` or invalid `format` in `dislop_check`), and guarded malformed `params` or non-string tool names with JSON-RPC `-32602` (`-32601` for unknown tools).
+- **Web UI Precision Guards & `{ priority }` Rule Overrides (`src/kernel/document-model.mjs`, `src/kernel/pipeline.mjs`)**: Stripped CSS comments in `.css` files and `<style>` blocks before UI signal extraction; narrowed `neon-ai-gradient` to genuine purple/indigo/violet-to-pink/fuchsia/cyan contrast stops; required orb layout co-occurrence (`position: absolute|fixed`, `pointer-events: none`, pill/circle radius, or low opacity) for CSS `filter: blur(>=40px)` in `glow-blob-backdrop`; exempted table cells (`<td>`/`<th>`) and `role="status"` / `data-status` badges from `pill-badge-soup`; exempted sticky/fixed bars and overlay surfaces (`<dialog>`, `role="dialog|menu|tooltip"`, `.modal`/`.drawer`/`.popover`/`.dropdown`/`.sticky`) from `glassmorphism-overuse`; and honored object `{ priority }` alongside `severity` and `level` in `rules` overrides.
+
+### Changed
+- **Design-System-Aligned Web UI Guidance (`packs/common/web-ui/scripts/index.mjs`, `skills/deslop-web-ui/SKILL.md`, `skills/dislop/references/web-ui*.md`)**: Updated visual heuristic rewrite prompts and bilingual skill reference cards to respect existing design tokens, warn against passing `--pack web-ui` alone (which drops default `common/artifact-qa` dead-link checks), document per-directory `.dislop.json` `overrides`, and distinguish standalone posters and architecture diagrams from slide decks and web UI chrome.
+
 ## [1.1.2] - 2026-11-28
 
 ### Fixed

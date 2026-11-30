@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: editorial-writing
-version: 1.1.2
+version: 1.1.3
 ---
 
 # Task Bundle: Editorial & Literary Writing
