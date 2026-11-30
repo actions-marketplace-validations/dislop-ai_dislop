@@ -1,0 +1,24 @@
+{
+  "name": "dislop",
+  "version": "1.1.4",
+  "description": "Cutting AI slop is real productivity. Pluggable editorial and artifact linter (11 modular Packs across docs, web UI, slides, and Office) via Agent Skills and Official Cloud MCP.",
+  "author": {
+    "name": "dislop-ai",
+    "url": "https://dislop.com"
+  },
+  "homepage": "https://dislop.com",
+  "icon": "./assets/logo.svg",
+  "privacyPolicyUrl": "https://dislop.com/privacy.md",
+  "repository": "https://github.com/dislop-ai/dislop",
+  "license": "Apache-2.0",
+  "keywords": [
+    "anti-slop",
+    "de-slop",
+    "writing",
+    "linter",
+    "mcp",
+    "skill"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

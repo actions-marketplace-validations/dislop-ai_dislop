@@ -1035,6 +1035,7 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
   const rootPlugin = readJson("plugin.json");
   const agyPlugin = readJson(".antigravity-plugin/plugin.json");
   const claudePlugin = readJson(".claude-plugin/plugin.json");
+  const claudeSubPlugin = readJson("integrations/claude/.claude-plugin/plugin.json");
   const claudeMarket = readJson(".claude-plugin/marketplace.json");
   const codexPlugin = readJson(".codex-plugin/plugin.json");
   const cursorPlugin = readJson(".cursor-plugin/plugin.json");
@@ -1050,6 +1051,7 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
     ["plugin.json", rootPlugin.version],
     [".antigravity-plugin/plugin.json", agyPlugin.version],
     [".claude-plugin/plugin.json", claudePlugin.version],
+    ["integrations/claude/.claude-plugin/plugin.json", claudeSubPlugin.version],
     [".claude-plugin/marketplace.json", claudeMarket?.plugins?.[0]?.version],
     [".codex-plugin/plugin.json", codexPlugin.version],
     [".cursor-plugin/plugin.json", cursorPlugin.version],
