@@ -1,6 +1,6 @@
 # Contributing to `dislop`
 
-Thank you for contributing to `dislop`! Because the micro-kernel (`src/kernel/`) is strictly domain-blind, all linguistic, UI, and slide anti-slop rules belong inside modular **Packs**.
+Thank you for contributing to `dislop`! Because the micro-kernel (`src/kernel/`) is strictly domain-blind, all linguistic, UI, slide, and genre anti-slop rules belong inside modular **Packs**.
 
 ---
 
@@ -10,10 +10,10 @@ Thank you for contributing to `dislop`! Because the micro-kernel (`src/kernel/`)
 
 ### A. Separated Pack Directory (`pack.json` + `scripts/` + `prompts/`) *(Recommended for Built-in & Multi-Rule Packs)*
 
-Every built-in Pack under `packs/<scope-or-lang>/<scenario>/` separates metadata, deterministic code, and Markdown prompts so the kernel can lazy-load each stage on demand:
+Every built-in Pack under `packs/<scope-or-lang>/<category>/<name>/` (`common`, `en`, or `zh` across `core`, `modality`, and `genre`) separates metadata, deterministic code, and Markdown prompts so the kernel can lazy-load each stage on demand:
 
 ```text
-packs/en/my-scenario/
+packs/en/genre/my-genre/
 ├── pack.json              # Lightweight admission manifest (read with 0 JS imports)
 ├── scripts/
 │   └── index.mjs          # Deterministic checks & post-LLM verifyFix() gate
@@ -24,16 +24,19 @@ packs/en/my-scenario/
 #### 1. `pack.json`
 ```json
 {
-  "name": "en/my-scenario",
+  "name": "en/genre/my-genre",
   "version": "0.1.0",
   "description": "Concise summary of what this Pack checks.",
   "languages": ["en"],
+  "genres": ["my-genre"],
   "formats": ["md", "mdx", "txt", "docx"]
 }
 ```
 
+Use `"modalities"` (`"prose"`, `"document"`, `"web-ui"`, or `"slide-deck"`) for `modality/*` packs and `"genres"` (e.g., `"tech-doc"`, `"essay"`) for `genre/*` packs.
+
 #### 2. `scripts/index.mjs` (`definePackScripts`)
-Loaded lazily in Step 3 (`check`) and Step 5 (`verifyFix`). Only deterministic `check(doc, ctx)` hooks may call `ctx.reportDefect(...)`:
+Loaded lazily in Step 3 (`check`) and Step 5 (`verifyFix`). Only deterministic `check(doc, ctx)` hooks may call `ctx.reportDefect(...)` (built-in `genre/*` and `core/prose` packs should emit `ctx.reportSuggestion(...)` for editorial style findings):
 
 ```js
 import { definePackScripts, maskInlineCode } from "dislop/sdk";
@@ -90,12 +93,13 @@ rules:
 
 ### B. Single-File Zero-Code Markdown Pack (`<name>.pack.md`)
 
-For quick team or personal prompt rules without any JavaScript, create a standalone `.pack.md` file with `name`, `languages`, `formats`, and `rules` in YAML frontmatter:
+For quick team or personal prompt rules without any JavaScript, create a standalone `.pack.md` file with `name`, `languages`, `formats`, optional `modalities`/`genres`, and `rules` in YAML frontmatter:
 
 ```markdown
 ---
 name: academic-en
 languages: [en]
+genres: [academic]
 formats: [md, txt, docx]
 rules:
   - id: vague-attribution
@@ -123,6 +127,8 @@ import { definePack } from "dislop/sdk";
 export default definePack({
   name: "custom/release-notes",
   version: "0.1.0",
+  languages: ["en"],
+  genres: ["tech-doc"],
   formats: ["md"],
   check(doc, ctx) {
     // ctx.reportDefect(...) or ctx.reportSuggestion(...)
@@ -144,12 +150,14 @@ export default definePack({
 
 ---
 
-## 3. Running Tests & Dogfood Checks Before Opening a PR
+## 3. Inspecting, Testing & Dogfooding Before Opening a PR
 
 ```bash
 npm test
 npm run check:security
 npm run bench:assert
 npm run dogfood
+node ./bin/dislop.mjs packs list --category genre
+node ./bin/dislop.mjs packs show en/genre/tech-doc
 node ./bin/dislop.mjs packs lint ./path/to/your.pack.md
 ```
