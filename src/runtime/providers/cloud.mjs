@@ -81,7 +81,7 @@ function adaptLegacyCloudFindings(data, doc, promptRules = []) {
   const proseFallbackRule =
     promptRules.find((r) => r.ruleId.endsWith("/stealth-vapor"))?.ruleId ||
     promptRules[0]?.ruleId ||
-    `${doc.language || "en"}/prose/stealth-vapor`;
+    `${doc.language || "en"}/core/prose/stealth-vapor`;
   const mountedByFull = new Map(promptRules.map((r) => [r.ruleId, r.ruleId]));
   const mountedByBare = new Map();
   for (const r of promptRules) {

@@ -149,7 +149,7 @@ function hasGlobMagic(input) {
  */
 export function expandTargetInputs(
   inputs,
-  { cwd = process.cwd(), ignorePatterns = [], projectRoot = null } = {},
+  { cwd = process.cwd(), ignorePatterns = [], projectRoot = null, onIgnoredExplicitFile = null } = {},
 ) {
   if (!inputs || inputs.length === 0) {
     throw new DislopConfigError("Missing target <files/globs...>. Example: dislop check README.md");
@@ -182,6 +182,8 @@ export function expandTargetInputs(
           .replace(/\\/g, "/");
         if (!isIgnored(relIgnore, false)) {
           found.add(abs);
+        } else if (typeof onIgnoredExplicitFile === "function") {
+          onIgnoredExplicitFile(input, abs, relIgnore);
         }
       }
       continue;

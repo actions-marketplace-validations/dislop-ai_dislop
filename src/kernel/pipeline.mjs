@@ -31,6 +31,26 @@ const LEVEL_THRESHOLD_MAX_RANK = Object.freeze({
   all: 3,
 });
 
+const BINARY_FORMATS = new Set(["docx", "pptx", "pdf", "png", "jpg", "jpeg", "webp", "gif"]);
+
+export const ZERO_SEGMENTS_NOTICE_EN =
+  "0 inspectable text segments extracted (visual-only or scanned file); container-level checks only.";
+export const ZERO_SEGMENTS_NOTICE_ZH =
+  "\u672a\u63d0\u53d6\u5230\u53ef\u5ba1\u8ba1\u6587\u672c\u6bb5\u843d\uff08\u53ef\u80fd\u662f\u626b\u63cf\u4ef6\u6216\u7eaf\u56fe\u7247\u5bb9\u5668\uff09\uff0c\u4ec5\u8fd0\u884c\u4e86\u5bb9\u5668\u5c42\u68c0\u67e5\u3002";
+
+function getBareRuleId(ruleId) {
+  const s = String(ruleId || "");
+  return s.includes("/") ? s.split("/").pop() : s;
+}
+
+function isGenrePack(packName) {
+  return String(packName || "").includes("/genre/");
+}
+
+function isCorePack(packName) {
+  return String(packName || "").includes("/core/");
+}
+
 export function getItemTierKey(item) {
   if (item.kind === "defect") {
     return `defect:${item.severity || "error"}`;
@@ -67,9 +87,7 @@ export function finalizeReportItems(rawItems, doc, { level = "all" } = {}) {
     }
   }
 
-  const seen = new Set();
-  const deduped = [];
-
+  const candidates = [];
   for (const item of rawItems) {
     if (item.kind === "suggestion") {
       if (item.fixSafety !== "safe" && item.targetId && fullyDeletedTargets.has(item.targetId)) {
@@ -81,8 +99,28 @@ export function finalizeReportItems(rawItems, doc, { level = "all" } = {}) {
       const pRank = SUGGESTION_PRIORITY_RANK[item.priority] ?? 2;
       if (pRank > maxSuggestionRank) continue;
     }
+    candidates.push(item);
+  }
 
-    const dedupeKey = `${item.targetId || `line:${item.line || 0}`}::${item.ruleId}::${item.originalQuote || ""}`;
+  // Prefer more specific `genre` findings over `core` findings when both emit the same bare rule on the same target/span.
+  const genreBareKeys = new Set();
+  for (const item of candidates) {
+    if (isGenrePack(item.pack)) {
+      const targetKey = item.targetId || `line:${item.line || 0}`;
+      genreBareKeys.add(`${targetKey}::${getBareRuleId(item.ruleId)}`);
+    }
+  }
+
+  const seen = new Set();
+  const deduped = [];
+
+  for (const item of candidates) {
+    const targetKey = item.targetId || `line:${item.line || 0}`;
+    if (isCorePack(item.pack) && genreBareKeys.has(`${targetKey}::${getBareRuleId(item.ruleId)}`)) {
+      continue;
+    }
+
+    const dedupeKey = `${targetKey}::${item.ruleId}::${item.originalQuote || ""}`;
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
     deduped.push(item);
@@ -189,11 +227,13 @@ function resolvePerFileSettings(filePath, cwd, config) {
   let level = config.level || "all";
   let ignored = false;
   let overrideLocal = false;
+  let overrideReplacedPacks = false;
+  let overridePacksRaw = null;
 
   for (const ov of config.overrides || []) {
     const matcher = compileIgnoreMatchers(ov.files || []);
     if (!matcher(relFromProject, false) && !matcher(relFromCwd, false)) continue;
-    if (ov.ignore && ov.ignore.length > 0) {
+    if (!config.noIgnore && ov.ignore && ov.ignore.length > 0) {
       const ovIgnoreMatcher = compileIgnoreMatchers(ov.ignore);
       if (ovIgnoreMatcher(relFromProject, false) || ovIgnoreMatcher(relFromCwd, false)) {
         ignored = true;
@@ -206,6 +246,8 @@ function resolvePerFileSettings(filePath, cwd, config) {
     if (ov.packs !== undefined && packOrigin !== "cli") {
       packs = ov.packs;
       packOrigin = ov.origin || "project";
+      overrideReplacedPacks = true;
+      overridePacksRaw = ov.packs;
     }
     if (ov.extraPacks !== undefined) {
       for (const ep of ov.extraPacks) {
@@ -243,9 +285,120 @@ function resolvePerFileSettings(filePath, cwd, config) {
     level,
     ignored,
     overrideLocal,
+    overrideReplacedPacks,
+    overridePacksRaw,
     relFromProject,
     relFromCwd,
   };
+}
+
+function buildLineStarts(text) {
+  const starts = [0];
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === "\n") starts.push(i + 1);
+  }
+  return starts;
+}
+
+function offsetToLineNum(lineStarts, offset) {
+  let lo = 0;
+  let hi = lineStarts.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (lineStarts[mid] <= offset) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return Math.max(1, hi + 1);
+}
+
+function parseDirectiveRuleList(rawArgs) {
+  if (!rawArgs || !rawArgs.trim()) return [];
+  return rawArgs
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter((s) => s && !s.startsWith("--"));
+}
+
+/**
+ * Scan raw text/markup outside fenced code blocks for inline `<!-- dislop-disable ... -->`
+ * and `<!-- dislop-ignore ... -->` suppression directives.
+ */
+export function extractInlineSuppressionDirectives(rawSource, format = "md") {
+  if (typeof rawSource !== "string" || !rawSource.includes("dislop-")) return [];
+  const lineStarts = buildLineStarts(rawSource);
+  const masked = new Uint8Array(rawSource.length);
+
+  if (format === "md" || format === "mdx") {
+    const fenceRe = /(^[ \t]*(`{3,}|~{3,})([^\r\n]*)\r?\n)([\s\S]*?)(^[ \t]*\2[ \t]*(?:\r?\n|$))/gm;
+    let fm;
+    while ((fm = fenceRe.exec(rawSource)) !== null) {
+      masked.fill(1, fm.index, fm.index + fm[0].length);
+    }
+  }
+
+  const directives = [];
+
+  const blockRe =
+    /(<!--\s*dislop-(?:ignore|quote|disable)-start(?:\s+([^>\r\n]+?))?\s*-->)([\s\S]*?)(<!--\s*dislop-(?:ignore|quote|disable)-end\s*-->)/gi;
+  let m;
+  while ((m = blockRe.exec(rawSource)) !== null) {
+    if (masked[m.index]) continue;
+    masked.fill(1, m.index, m.index + m[0].length);
+    const startLine = offsetToLineNum(lineStarts, m.index);
+    const endLine = offsetToLineNum(lineStarts, m.index + m[0].length - 1);
+    directives.push({
+      kind: "block",
+      line: startLine,
+      endLine,
+      targetLine: startLine,
+      rawComment: m[1].trim(),
+      targetRules: parseDirectiveRuleList(m[2]),
+      suppressedText: m[3] || "",
+      suppressedCount: 0,
+    });
+  }
+
+  const singleRe =
+    /<!--\s*dislop-(?:ignore|disable)(?:-next-line)?(?:\s+([^>\r\n]+?))?\s*-->/gi;
+  while ((m = singleRe.exec(rawSource)) !== null) {
+    if (masked[m.index]) continue;
+    if (/dislop-(?:ignore|quote|disable)-(?:start|end)\b/i.test(m[0])) continue;
+    const line = offsetToLineNum(lineStarts, m.index);
+    const lineStart = lineStarts[line - 1] ?? 0;
+    const nextNl = rawSource.indexOf("\n", m.index + m[0].length);
+    const lineEnd = nextNl === -1 ? rawSource.length : nextNl;
+    const sameLineWithoutComment = (
+      rawSource.slice(lineStart, m.index) + rawSource.slice(m.index + m[0].length, lineEnd)
+    ).trim();
+
+    let targetLine = line;
+    let suppressedText = sameLineWithoutComment;
+    if (!sameLineWithoutComment) {
+      targetLine = line + 1;
+      if (nextNl !== -1 && nextNl + 1 < rawSource.length) {
+        const afterNextNl = rawSource.indexOf("\n", nextNl + 1);
+        suppressedText = rawSource
+          .slice(nextNl + 1, afterNextNl === -1 ? rawSource.length : afterNextNl)
+          .replace(/\r$/, "");
+      } else {
+        suppressedText = "";
+      }
+    }
+
+    directives.push({
+      kind: "next-line",
+      line,
+      endLine: targetLine,
+      targetLine,
+      rawComment: m[0].trim(),
+      targetRules: parseDirectiveRuleList(m[1]),
+      suppressedText,
+      suppressedCount: 0,
+    });
+  }
+
+  directives.sort((a, b) => a.line - b.line);
+  return directives;
 }
 
 function evaluateDeclarativeRules(doc, relPath, declarativeRules = [], activeLanguages = null) {
@@ -385,6 +538,23 @@ export async function runDocumentPipeline({
     throw new DislopConfigError(err.message);
   }
 
+  // Preserve rawSource on text/markup docs (essential for stdin `--format diff` and inline ignore auditing)
+  if (doc && typeof doc.rawSource !== "string" && !BINARY_FORMATS.has(doc.format)) {
+    if (typeof textContent === "string") {
+      doc.rawSource = textContent;
+    } else if (bufferContent !== null) {
+      doc.rawSource = Buffer.isBuffer(bufferContent)
+        ? bufferContent.toString("utf8")
+        : String(bufferContent);
+    } else if (doc.filePath && fs.existsSync(doc.filePath)) {
+      try {
+        doc.rawSource = fs.readFileSync(doc.filePath, "utf8");
+      } catch {
+        // Ignore read failures for virtual paths
+      }
+    }
+  }
+
   const resolvedLanguages =
     Array.isArray(effective.docLang) && effective.docLang.length > 0
       ? effective.docLang
@@ -515,19 +685,153 @@ export async function runDocumentPipeline({
   // Step 5: Dual Post-LLM Fact Gate (lazily invokes `scripts/` `verifyFix` if present)
   const combinedRaw = [...deterministicItems, ...llmItems];
   const gatedItems = await applyDualFactGate(combinedRaw, doc, activePacks);
-  const adjustedItems = applyRuleConfigOverrides(gatedItems, effective.rules);
+  let adjustedItems = applyRuleConfigOverrides(gatedItems, effective.rules);
+
+  // Track inline `<!-- dislop-disable ... -->` directives (apply rule-scoped waivers + report unused waivers when requested)
+  const inlineDirectives =
+    !BINARY_FORMATS.has(doc.format) && typeof doc.rawSource === "string"
+      ? extractInlineSuppressionDirectives(doc.rawSource, doc.format)
+      : [];
+
+  if (inlineDirectives.length > 0) {
+    const scopedDirectives = inlineDirectives.filter((d) => d.targetRules.length > 0);
+    if (scopedDirectives.length > 0) {
+      const kept = [];
+      for (const item of adjustedItems) {
+        const itemLine = item.line || 0;
+        const bareId = getBareRuleId(item.ruleId);
+        let suppressed = false;
+        for (const dir of scopedDirectives) {
+          const lineMatches =
+            dir.kind === "block"
+              ? itemLine >= dir.line && itemLine <= dir.endLine
+              : itemLine === dir.targetLine || itemLine === dir.line;
+          if (!lineMatches) continue;
+          if (dir.targetRules.some((r) => r === item.ruleId || r === bareId)) {
+            dir.suppressedCount += 1;
+            suppressed = true;
+            break;
+          }
+        }
+        if (!suppressed) kept.push(item);
+      }
+      adjustedItems = kept;
+    }
+
+    if (config.reportUnusedIgnores) {
+      for (const dir of inlineDirectives) {
+        if (dir.targetRules.length > 0) continue;
+        if (!dir.suppressedText || !dir.suppressedText.trim()) {
+          dir.suppressedCount = 0;
+          continue;
+        }
+        try {
+          const miniDoc = parseDocumentText(dir.suppressedText, doc.filePath, doc.format);
+          const miniDet = [
+            ...(await runDeterministicPackChecks(miniDoc, activePacks, {
+              diagnosticLang,
+              cwd,
+            })),
+            ...evaluateDeclarativeRules(
+              miniDoc,
+              effective.relFromProject,
+              config.declarativeRules,
+              resolvedLanguages,
+            ),
+          ];
+          const miniAdjusted = applyRuleConfigOverrides(miniDet, effective.rules);
+          dir.suppressedCount = miniAdjusted.length;
+        } catch {
+          dir.suppressedCount = 0;
+        }
+      }
+    }
+  }
+
+  const unusedDirectives = config.reportUnusedIgnores
+    ? inlineDirectives.filter((d) => d.suppressedCount === 0)
+    : [];
+  for (const dir of unusedDirectives) {
+    adjustedItems.push({
+      kind: "suggestion",
+      pack: "common/core/hygiene",
+      ruleId: "dislop/unused-ignore-directive",
+      targetId: null,
+      line: dir.line,
+      priority: "hint",
+      fixSafety: "manual",
+      actionType: "delete",
+      originalQuote: dir.rawComment,
+      suggestedReplacement: "",
+      reason:
+        diagnosticLang === "zh"
+          ? "\u672a\u751f\u6548\u7684\u5185\u8054\u5ffd\u7565\u6307\u4ee4\uff08\u6291\u5236\u4e86 0 \u6761\u95ee\u9898\uff09\uff0c\u5efa\u8bae\u79fb\u9664\u8fc7\u671f\u8c41\u514d\u6ce8\u91ca\u3002"
+          : "Unused inline suppression directive suppressed 0 findings; remove stale waiver.",
+    });
+  }
 
   const orderedItems = finalizeReportItems(adjustedItems, doc, { level: effective.level || "all" });
   const summary = computeSummaryCounts(orderedItems);
+
+  const skippedPromptOnlyPacks =
+    engineUsed === "deterministic"
+      ? activePacks.filter((p) => !p.hasScripts && p.hasPrompts).map((p) => p.name)
+      : [];
+
+  const lowCoverageWarning =
+    typeof doc.lowCoverageWarning === "string" && doc.lowCoverageWarning.trim()
+      ? doc.lowCoverageWarning.trim()
+      : doc.lowCoverageWarning && typeof doc.lowCoverageWarning === "object"
+        ? String(doc.lowCoverageWarning.message || doc.lowCoverageWarning.reason || "").trim() || null
+        : doc.lowCoverageWarning === true
+          ? "Low text coverage extracted from large markup document (likely JS-hydrated); static checks may miss runtime-rendered copy."
+          : null;
+
+  const coverageWarnings = [];
+  if (effective.overrideReplacedPacks) {
+    const hasCoreProse = activePacks.some((p) => p.name.endsWith("/core/prose"));
+    const hasCoreArtifactQa = activePacks.some((p) => p.name.endsWith("/core/artifact-qa"));
+    const rawOmittedArtifactQa =
+      Array.isArray(effective.overridePacksRaw) &&
+      !effective.overridePacksRaw.some((spec) => String(spec).includes("artifact-qa"));
+    if (doc.segments.length > 0 && !hasCoreProse) {
+      coverageWarnings.push(
+        "Override 'packs' replaced default packs and omitted core/prose; prose checks did not run.",
+      );
+    }
+    if (!hasCoreArtifactQa || rawOmittedArtifactQa) {
+      coverageWarnings.push(
+        hasCoreArtifactQa
+          ? "Override 'packs' omitted core/artifact-qa (re-injected automatically for safety; consider using 'extraPacks' instead of replacing 'packs')."
+          : "Override 'packs' replaced default packs and omitted core/artifact-qa; artifact QA checks did not run.",
+      );
+    }
+  }
+
   const coverage =
     doc.segments.length > 0
       ? { segmentCount: doc.segments.length, status: "inspected" }
       : {
           segmentCount: 0,
           status: "container-only",
-          notice:
-            "0 inspectable text segments extracted (visual-only or scanned file); container-level checks only.",
+          notice: diagnosticLang === "zh" ? ZERO_SEGMENTS_NOTICE_ZH : ZERO_SEGMENTS_NOTICE_EN,
         };
+  if (skippedPromptOnlyPacks.length > 0) {
+    coverage.skippedPromptOnlyPacks = skippedPromptOnlyPacks;
+  }
+  if (lowCoverageWarning) {
+    coverage.lowCoverageWarning = lowCoverageWarning;
+    if (!coverage.warning) coverage.warning = lowCoverageWarning;
+  }
+  if (coverageWarnings.length > 0) {
+    coverage.warnings = coverageWarnings;
+  }
+  if (unusedDirectives.length > 0) {
+    coverage.unusedIgnores = unusedDirectives.map((d) => ({
+      line: d.line,
+      directive: d.rawComment,
+    }));
+  }
 
   const report = {
     schema: "dislop.report/1",

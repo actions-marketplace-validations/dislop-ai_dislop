@@ -272,6 +272,31 @@ export function extractProtectedFacts(text) {
     }
   }
 
+  // 3b. Semver strings (`v1.2.3`, `1.2.3`, `v2.0.0-rc.1`)
+  const semvers = [];
+  const semverRe =
+    /(?<![A-Za-z0-9._-])v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?(?![A-Za-z0-9._-])/g;
+  while ((m = semverRe.exec(unmasked)) !== null) {
+    semvers.push(m[0]);
+  }
+
+  // 3c. File paths (`src/kernel/fact-gate.mjs`, `./config.json`, `~/docs/spec.md`, `/etc/nginx/nginx.conf`)
+  const filePaths = [];
+  const filePathRe =
+    /(?:^|[\s(\["'])((?:~|\.\.?)\/[A-Za-z0-9._/@+-]+|\/[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+|[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+\.[A-Za-z][A-Za-z0-9]{0,7})(?=[\s)\]"',;:!?]|$)/g;
+  while ((m = filePathRe.exec(unmasked)) !== null) {
+    const cleanPath = m[1].replace(/[.,;:!?]+$/, "");
+    if (cleanPath) filePaths.push(cleanPath);
+  }
+
+  // 3d. camelCase and snake_case code identifiers (`verifyBaselineFacts`, `dislop_check`, `max_retries`)
+  const codeIdentifiers = [];
+  const codeIdRe =
+    /(?<![A-Za-z0-9_])(?:[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*|[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+)(?![A-Za-z0-9_])/g;
+  while ((m = codeIdRe.exec(unmasked)) !== null) {
+    codeIdentifiers.push(m[0]);
+  }
+
   // 4. Proper nouns: always protect ALL-CAPS/mixed-case/alphanumeric tokens (excluding generic badges like 'AI'),
   // and protect plain TitleCase words only when they appear mid-clause (never solely at sentence/heading/label starts)
   const properNouns = [];
@@ -325,8 +350,20 @@ export function extractProtectedFacts(text) {
     units,
     urls,
     codeSpans,
+    semvers: Array.from(new Set(semvers)),
+    filePaths: Array.from(new Set(filePaths)),
+    codeIdentifiers: Array.from(new Set(codeIdentifiers)),
     properNouns: Array.from(new Set(properNouns)),
   };
+}
+
+function computeRetentionRatio(beforeText, afterText) {
+  const beforeClean = stripMarkupForFacts(beforeText).replace(/\s+/g, "");
+  const afterClean = stripMarkupForFacts(afterText).replace(/\s+/g, "");
+  if (beforeClean.length === 0) {
+    return afterClean.length === 0 ? 1 : 0;
+  }
+  return Number((afterClean.length / beforeClean.length).toFixed(4));
 }
 
 function setMissing(expectedList, actualList) {
@@ -392,7 +429,31 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
     reasons.push(`dropped inline code: ${missingCode.map((c) => `\`${c}\``).join(", ")}`);
   }
 
-  const missingNouns = missingProperNouns(orig.properNouns, cand.properNouns, candRaw);
+  const missingSemvers = orig.semvers.filter(
+    (sv) => !cand.semvers.includes(sv) && !candRaw.includes(sv),
+  );
+  if (missingSemvers.length > 0) {
+    reasons.push(`dropped semver(s): ${missingSemvers.join(", ")}`);
+  }
+
+  const missingPaths = orig.filePaths.filter(
+    (fp) => !cand.filePaths.includes(fp) && !candRaw.includes(fp),
+  );
+  if (missingPaths.length > 0) {
+    reasons.push(`dropped file path(s): ${missingPaths.join(", ")}`);
+  }
+
+  const missingIdentifiers = orig.codeIdentifiers.filter(
+    (id) => !cand.codeIdentifiers.includes(id) && !candRaw.includes(id),
+  );
+  if (missingIdentifiers.length > 0) {
+    reasons.push(`dropped code identifier(s): ${missingIdentifiers.join(", ")}`);
+  }
+
+  const missingIdSet = new Set(missingIdentifiers);
+  const missingNouns = missingProperNouns(orig.properNouns, cand.properNouns, candRaw).filter(
+    (n) => !missingIdSet.has(n),
+  );
   if (missingNouns.length > 0) {
     reasons.push(`dropped proper noun/entity: ${missingNouns.join(", ")}`);
   }
@@ -421,6 +482,7 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
     ok: reasons.length === 0,
     reasons,
     summary: reasons.join("; "),
+    retentionRatio: computeRetentionRatio(originalText, candidateText),
   };
 }
 
@@ -771,5 +833,6 @@ export function verifyDocumentRevision(beforeText, afterText) {
     ok,
     droppedFacts: factCheck.reasons,
     regressions: secondOrderSlopHits,
+    retentionRatio: factCheck.retentionRatio,
   };
 }

@@ -116,8 +116,10 @@ test("Multi-axis CLI selectors (--doc-lang, --report-lang, --modality, --genre) 
     assert.ok(mdxReport.mountedPacks.includes("en/modality/web-ui"));
     assert.ok(mdxReport.items.some((i) => i.ruleId === "en/modality/web-ui/prompt-echo-copy"));
 
-    // 4. Legacy `--lang` and invalid selector values exit 2
-    assert.equal(await runCli(["check", cleanEn, "--lang", "en", "--no-llm"], makeIo({ cwd: root, cfgDir })), 2);
+    // 4. Deprecated `--lang` alias stays backwards-compatible (stderr warning, exit 0) while invalid selector values exit 2
+    const ioLegacyLang = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", cleanEn, "--lang", "en", "--no-llm"], ioLegacyLang), 0);
+    assert.match(ioLegacyLang.getStderr(), /--lang.*deprecated/i);
     assert.equal(await runCli(["check", cleanEn, "--report-lang", "fr", "--no-llm"], makeIo({ cwd: root, cfgDir })), 2);
     assert.equal(await runCli(["check", cleanEn, "--modality", "markup", "--no-llm"], makeIo({ cwd: root, cfgDir })), 2);
     assert.equal(await runCli(["check", cleanEn, "--doc-lang", "auto,en", "--no-llm"], makeIo({ cwd: root, cfgDir })), 2);
