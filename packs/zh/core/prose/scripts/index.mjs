@@ -2,6 +2,7 @@ import { definePackScripts, maskInlineCode } from "dislop/sdk";
 
 const PURE_FILLER_ZH_SENTENCES = [
   /^在当今[^，。！？\n]{2,20}的(?:时代)?(?:浪潮|背景|时代|大背景|趋势)下[，,]\s*(?:这一举措|这|它)?(?:无疑)?具有[^。！？\n]{2,24}[。！？]$/,
+  /^在(?:当今)?[^，。！？\n]{2,22}(?:浪潮席卷[^，。！？\n]{1,12}的今天|的?(?:时代|历史)?浪潮下)[，,]\s*[^。！？\n]{2,48}(?:具有[^。！？\n]{2,20}|已成(?:为)?[^。！？\n]{2,24}(?:命题|趋势|必然|共识|课题)|至关重要|绕不开的[^。！？\n]{2,16})[。！？]$/,
   /^随着[^，。！？\n]{2,18}的(?:不断深入|飞速发展|持续演进|日益普及)[，,]\s*[^。！？\n]{2,24}已成(?:为)?必然趋势[。！？]$/,
   /^展望未来[，,]\s*我们将继续[^。！？\n]{2,30}[。！？]$/,
   /^总而言之[，,]\s*这不仅标志着新的起点[，,]\s*更为未来[^。！？\n]{2,24}[。！？]$/,
@@ -26,6 +27,15 @@ const FOUR_CHAR_TRIAD_RE =
 const ZH_MORALIZING_CLOSER_RE =
   /^(?:这或许就是[^。！？\n]{2,24}在[^。！？\n]{2,16}时代真正的意义所在|归根结底[，,]\s*[^，。！？\n]{2,18}从来不是[^，。！？\n]{2,18}[，,]\s*而是[^。！？\n]{2,24})[。！？]$/;
 
+const ZH_GRAND_CONTRAST_SHELL_RE =
+  /(?:这|它|此次[^，。；\n]{0,12})不仅是一(?:次|场|种|个)[^，,；\n]{2,22}[，,]\s*更是一(?:次|场|种|个)[^。！？\n]{2,32}[。！？]?/;
+
+const ZH_CONCLUSION_COLON_RE =
+  /(?:^|[，,；;]\s*)(?:(?:最)?核心(?:的问题|原因|结论)?是|残酷的现实是|真相是|一句话总结|说白了就是|本质上讲)[：:]\s*(?=\S)/;
+
+const ZH_READER_FLATTERY_RE =
+  /(?:懂行的人都知道|真正的高手都明白|真正懂行的人都清楚|资深(?:工程师|从业者|玩家|读者)一定(?:知道|明白)|作为资深的[^，。！？\n]{1,12}[，,]?\s*(?:你|您)一定(?:知道|明白))/;
+
 const ZH_BUZZWORD_POOL = [
   "抓手",
   "赋能",
@@ -48,14 +58,28 @@ function maskInlineAndUrls(text) {
   return maskInlineCode(text).replace(/https?:\/\/[^\s)>\]"']+/gi, (m) => " ".repeat(m.length));
 }
 
+function maskInlineAndQuotedSpecimens(text) {
+  return maskInlineCode(text)
+    .replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length))
+    .replace(/「[^」\n]{1,40}」/g, (m) => " ".repeat(m.length));
+}
+
 export default definePackScripts({
   check(doc, ctx) {
     let consecutiveBoldListItems = 0;
     let boldWallAnchorSeg = null;
+    const codeStyleSegIds = new Set();
 
     for (const seg of doc.segments) {
+      if (seg.meta?.isCodeStyle) {
+        codeStyleSegIds.add(seg.id);
+        consecutiveBoldListItems = 0;
+        boldWallAnchorSeg = null;
+        continue;
+      }
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
+      const maskedUnquoted = maskInlineAndQuotedSpecimens(text);
       const isHeading = seg.blockKind === "heading";
 
       if (!isHeading && PURE_FILLER_ZH_SENTENCES.some((re) => re.test(masked))) {
@@ -178,6 +202,56 @@ export default definePackScripts({
         }
       }
 
+      if (!isHeading) {
+        const grandMatch = maskedUnquoted.match(ZH_GRAND_CONTRAST_SHELL_RE);
+        if (grandMatch) {
+          const hitQuote = text.slice(grandMatch.index, grandMatch.index + grandMatch[0].length);
+          ctx.reportSuggestion({
+            ruleId: "grand-contrast-shell",
+            priority: "strong",
+            fixSafety: "manual",
+            actionType: "prompt",
+            targetId: seg.id,
+            line: seg.line,
+            originalQuote: hitQuote,
+            reason: "“这不仅是一次/一场…更是一次/一场…”属于典型宏大拔高排比壳，建议改为具体事实陈述。",
+            rewritePrompt: "删去“不仅是一次…更是一场…”宏大对比句壳，直接写出实际变化和可验证结果。",
+          });
+        }
+
+        const colonMatch = maskedUnquoted.match(ZH_CONCLUSION_COLON_RE);
+        if (colonMatch) {
+          const hitQuote = text.slice(colonMatch.index, colonMatch.index + colonMatch[0].length).trim();
+          ctx.reportSuggestion({
+            ruleId: "conclusion-announcing-colon",
+            priority: "moderate",
+            fixSafety: "manual",
+            actionType: "prompt",
+            targetId: seg.id,
+            line: seg.line,
+            originalQuote: hitQuote,
+            reason: "“核心是：/真相是：/一句话总结：”等结论提示冒号壳带有明显模型腔，直接写出核心判断更利落。",
+            rewritePrompt: "去掉冒号前的结论宣告铺垫词，直接以具体主语和结论起句。",
+          });
+        }
+
+        const flatteryMatch = maskedUnquoted.match(ZH_READER_FLATTERY_RE);
+        if (flatteryMatch) {
+          const hitQuote = text.slice(flatteryMatch.index, flatteryMatch.index + flatteryMatch[0].length);
+          ctx.reportSuggestion({
+            ruleId: "reader-flattery",
+            priority: "moderate",
+            fixSafety: "manual",
+            actionType: "prompt",
+            targetId: seg.id,
+            line: seg.line,
+            originalQuote: hitQuote,
+            reason: "“懂行的人都知道 / 真正的高手都明白”属于无信息增量的迎合读者套话，建议删去直接陈述事实。",
+            rewritePrompt: "删去贴标签式恭维前提，直接给出具体依据或判断。",
+          });
+        }
+      }
+
       if (!isHeading && ZH_MORALIZING_CLOSER_RE.test(masked)) {
         ctx.reportSuggestion({
           ruleId: "moralizing-closer",
@@ -271,6 +345,10 @@ export default definePackScripts({
     }
 
     for (const para of doc.paragraphs || []) {
+      const segIds = para.segmentIds || [];
+      if (segIds.length > 0 && segIds.every((id) => codeStyleSegIds.has(id))) {
+        continue;
+      }
       // Mask inline code and quoted specimen spans ("..." / 「...」) so citing negative examples never fires
       const unquotedPara = maskInlineCode(para.text)
         .replace(/“[^”\n]{1,40}”/g, " ")

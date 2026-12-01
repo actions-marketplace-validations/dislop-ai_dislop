@@ -1,0 +1,9 @@
+{
+  "name": "zh/genre/wechat-im",
+  "version": "1.0.0",
+  "category": "genre",
+  "description": "中文微信工作消息、客户沟通与即时短消息规则包：识别客服套话包装、公文式要点封装、客套收尾、过度装饰标点与营销表情堆砌。",
+  "languages": ["zh"],
+  "genres": ["wechat-im"],
+  "formats": ["md", "mdx", "txt", "html", "docx"]
+}

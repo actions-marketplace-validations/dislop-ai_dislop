@@ -18,6 +18,9 @@ const ZH_CHATBOT_WRAPPER_SENTENCES = [
 const ZH_CUTOFF_OR_REFUSAL_RE =
   /(?:截至我的知识截止(?:日期|时间)|很抱歉[，,]作为一(?:名|个)人工智能|我无法满足该请求)/;
 
+const ZH_DOCX_BROKEN_FIELD_REF_RE =
+  /错误[！!]\s*(?:未找到引用源|未定义书签|书签自引用无效)[。.]?/;
+
 const ZH_WRAPPER_REGRESSION_RE =
   /^(?:好的[，,！!]|以下是为您|希望以上内容对您)/;
 
@@ -73,6 +76,30 @@ export default definePackScripts({
           reason: "正文中遗留了大模型知识截止说明或拒答套话。",
           rewritePrompt: "删除粘贴进文稿的模型免责声明，并补入经核实的最新事实。",
         });
+      }
+    }
+
+    const ooxml = doc.ooxmlSignals || doc.artifacts?.ooxmlSignals;
+    if (doc.format === "docx" && !(ooxml?.brokenFieldRefs?.length > 0)) {
+      const refSources =
+        (doc.paragraphs || []).length > 0 ? doc.paragraphs : doc.segments || [];
+      for (const unit of refSources) {
+        const text = String(unit.text || "").trim();
+        const proseOnly = maskInlineCode(text);
+        const refMatch = proseOnly.match(ZH_DOCX_BROKEN_FIELD_REF_RE);
+        if (refMatch) {
+          ctx.reportDefect({
+            ruleId: "docx-broken-field-ref",
+            severity: "error",
+            targetId: unit.segmentIds?.[0] || unit.id || null,
+            line: unit.line,
+            originalQuote: text.slice(refMatch.index, refMatch.index + refMatch[0].length),
+            fixSafety: "manual",
+            actionType: "prompt",
+            reason: "Word 文档正文中出现未解析成功的交叉引用或书签报错。",
+            rewritePrompt: "修复或删去失效的 Word 交叉引用与书签域，并在导出前更新全部域。",
+          });
+        }
       }
     }
   },
