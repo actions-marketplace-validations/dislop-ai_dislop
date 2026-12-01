@@ -31,6 +31,12 @@ const MORALIZING_CLOSER_EN_RE =
 
 const STACCATO_SHORT_SENT_RE = /^[A-Z][a-z]{1,14}(?:\s+[a-z]{2,12}){1,2}[.!]$/;
 
+const META_NARRATION_RE =
+  /\b(?:in this (?:article|post|guide|section|essay|piece),?\s+we(?:'ll| will| are going to|'re going to)?\s+(?:explore|examine|walk through|dive into|break down|cover|discuss|look at)|as we(?:'ve| have) (?:seen|discussed|covered|explored) (?:above|earlier)|to recap what we(?:'ve| have)? covered|let(?:'s| us) (?:break this down|recap what we|take a closer look at|dive into|unpack this))\b/i;
+
+const BOLD_UI_LABEL_EXEMPT_RE =
+  /(?:>|->|\u2192|\u203A|\b(?:Cmd|Ctrl|Shift|Alt)\+|^(?:Note|Tip|Warning|Caution|Important|Info|Prerequisite|Prerequisites|Example|Deprecated):?$)/i;
+
 const SECOND_ORDER_SLOGAN_RE =
   /\b(?:isn't|is not) (?:just|merely|simply)\b[\s\S]{1,50}\bit(?:'s| is)\b|\b(?:game-changer|testament to)\b/i;
 
@@ -44,6 +50,7 @@ export default definePackScripts({
     let consecutiveBoldListItems = 0;
     let boldWallAnchorSeg = null;
     let staccatoRun = [];
+    const metaNarrationHits = [];
 
     const flushStaccatoRun = () => {
       if (staccatoRun.length >= 3) {
@@ -64,9 +71,25 @@ export default definePackScripts({
     };
 
     for (const seg of doc.segments) {
+      if (seg.meta?.isCodeStyle) {
+        flushStaccatoRun();
+        consecutiveBoldListItems = 0;
+        boldWallAnchorSeg = null;
+        continue;
+      }
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
       const isHeading = seg.blockKind === "heading";
+
+      if (!isHeading) {
+        const metaMatch = masked.match(META_NARRATION_RE);
+        if (metaMatch) {
+          metaNarrationHits.push({
+            seg,
+            quote: text.slice(metaMatch.index, metaMatch.index + metaMatch[0].length),
+          });
+        }
+      }
 
       if (!isHeading && staccatoRun.length > 0 && staccatoRun[0].paragraphId !== seg.paragraphId) {
         flushStaccatoRun();
@@ -252,7 +275,13 @@ export default definePackScripts({
 
       if (seg.id.endsWith("-S1") && (seg.blockKind === "list-item" || !seg.blockKind)) {
         const boldLabel = text.match(/^\*\*([^*\n]{2,40})\*\*\s*[:\u2014-]/);
-        if (boldLabel && !/`|--/.test(boldLabel[1])) {
+        const labelInner = boldLabel ? boldLabel[1].trim() : "";
+        const isExemptUiLabel =
+          !boldLabel ||
+          /`|--/.test(labelInner) ||
+          BOLD_UI_LABEL_EXEMPT_RE.test(labelInner) ||
+          /^(?:click|select|open|press|choose|tap|toggle)\s+\*\*/i.test(text);
+        if (boldLabel && !isExemptUiLabel) {
           consecutiveBoldListItems += 1;
           if (consecutiveBoldListItems === 1) boldWallAnchorSeg = seg;
           if (consecutiveBoldListItems === 4 && boldWallAnchorSeg) {
@@ -280,6 +309,22 @@ export default definePackScripts({
       }
     }
     flushStaccatoRun();
+
+    if (metaNarrationHits.length >= 2) {
+      const first = metaNarrationHits[0];
+      ctx.reportSuggestion({
+        ruleId: "meta-narration",
+        priority: "moderate",
+        fixSafety: "manual",
+        actionType: "prompt",
+        targetId: first.seg.id,
+        line: first.seg.line,
+        originalQuote: first.quote,
+        reason: `Document repeats ${metaNarrationHits.length} self-narrating meta-commentary transitions announcing document mechanics instead of stating content.`,
+        rewritePrompt:
+          "Cut the self-narrating roadmap/recap phrases and let headings and direct claims carry the structure.",
+      });
+    }
   },
 
   verifyFix(_issue, candidateText) {

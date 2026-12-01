@@ -11,10 +11,13 @@ const EN_CHATBOT_WRAPPER_SENTENCES = [
   /^(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)\s*(?:(?:Here(?:'s| is| it is)\b|Below is\b|I(?:'ve| have)\b)[\s\S]*)?$/i,
   /^Here(?:'s| is) (?:a|the|your) (?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[\s\S]*[:.]$/i,
   /^As an AI(?: language model| assistant)?\b[\s\S]*$/i,
-  /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?[Ll]et me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)[\s\S]*)$/i,
+  /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)[\s\S]*|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[\s\S]*)$/i,
   /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[\s\S]*$/i,
   /^Would you like me to (?:expand on|refine|adjust|tailor) [\s\S]*\?$/i,
 ];
+
+const EN_PLAIN_INFORMAL_LMK_RE =
+  /^(?:please\s+)?(?:let me know|lmk)(?:\s+(?:what you think|if\s+(?:that|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|today)\b[^!]*|when\s+[^!]*))?[.!?]?$/i;
 
 const EN_REFUSAL_OR_CUTOFF_RE =
   /\b(?:As of my (?:last )?knowledge cutoff|I cannot fulfill this request|I'm sorry, but as an AI)\b/i;
@@ -47,7 +50,10 @@ export default definePackScripts({
         }
       }
 
-      if (EN_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))) {
+      if (
+        !EN_PLAIN_INFORMAL_LMK_RE.test(proseOnly) &&
+        EN_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))
+      ) {
         ctx.reportDefect({
           ruleId: "chatbot-artifact",
           severity: "error",

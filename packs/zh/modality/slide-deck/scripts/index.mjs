@@ -3,6 +3,9 @@ import { definePackScripts, maskInlineCode } from "dislop/sdk";
 const ZH_LEAKED_SLIDE_DIRECTIVE_RE =
   /^(?:\[(?:第\s*\d+\s*页|配图(?:建议)?|视觉(?:呈现|建议)|画面描述|图表建议|演讲者?备注)[：:][^\]]*\]|【(?:配图(?:建议)?|视觉建议|此处放[^】]{1,16}|演讲者?备注)[：:]?[^】]*】|演讲者?备注[：:]\s+)/;
 
+const ZH_SPEAKER_NOTE_LEAK_RE =
+  /^(?:以下是(?:本页|第\s*\d+\s*页)?演讲(?:者)?备注[：:]|第\s*\d+\s*页口播稿[：:]|\[(?:停顿|此处停顿|等待观众|切页提示)[^\]]*\]|【(?:停顿|此处停顿|等待观众|切页提示)[^】]*】)/;
+
 const ZH_BUZZWORD_SLIDE_HEADLINE_RE =
   /^(?:顶层设计与生态赋能|多维驱动与闭环抓手|破局立新[，,、]?\s*智赢未来|构建全方位协同矩阵|全面赋能业务高质量发展|三大核心抓手与生态闭环)$/;
 
@@ -17,21 +20,31 @@ export default definePackScripts({
     for (const seg of doc.segments) {
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
+      const isSpeakerNote = seg.meta?.isSpeakerNote === true;
 
-      if (ZH_LEAKED_SLIDE_DIRECTIVE_RE.test(masked)) {
+      if (
+        ZH_LEAKED_SLIDE_DIRECTIVE_RE.test(masked) ||
+        (isSpeakerNote && ZH_SPEAKER_NOTE_LEAK_RE.test(masked))
+      ) {
         ctx.reportDefect({
           ruleId: "leaked-slide-directive",
-          severity: "error",
+          severity: isSpeakerNote ? "warning" : "error",
           targetId: seg.id,
           line: seg.line,
           originalQuote: seg.text,
           fixSafety: "manual",
           actionType: "prompt",
-          reason: "幻灯片画面正文中遗留了 AI 生成时的配图提示指令或演讲者备注标签。",
-          rewritePrompt: "将演讲词移入幻灯片备注栏，并将配图提示替换为真实图表或直接删除。",
+          reason: isSpeakerNote
+            ? "幻灯片演讲者备注中遗留了 AI 生成的口播稿套话或舞台停顿指令。"
+            : "幻灯片画面正文中遗留了 AI 生成时的配图提示指令或演讲者备注标签。",
+          rewritePrompt: isSpeakerNote
+            ? "删除演讲者备注中的 AI 脚本前缀或舞台停顿提示。"
+            : "将演讲词移入幻灯片备注栏，并将配图提示替换为真实图表或直接删除。",
         });
         continue;
       }
+
+      if (isSpeakerNote) continue;
 
       if (ZH_BUZZWORD_SLIDE_HEADLINE_RE.test(masked)) {
         ctx.reportSuggestion({

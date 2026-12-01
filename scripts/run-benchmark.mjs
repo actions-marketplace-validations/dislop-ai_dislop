@@ -323,9 +323,22 @@ async function runActiveMultimodalSuite(dataset, tmpDir) {
   for (let i = 0; i < dataset.samples.length; i++) {
     const sample = dataset.samples[i];
     const filePath = writeSampleFile(tmpDir, sample, i);
+    const hasSampleAxes = Boolean(sample.genre || sample.modality || sample.docLang);
+    const sampleConfig = hasSampleAxes
+      ? await resolveLayeredConfig({
+          cwd: tmpDir,
+          env: {},
+          cliFlags: {
+            noLlm: true,
+            ...(sample.genre ? { genre: sample.genre } : {}),
+            ...(sample.modality ? { modality: sample.modality } : {}),
+            ...(sample.docLang ? { docLang: sample.docLang } : {}),
+          },
+        })
+      : baseConfig;
     const result = await runDocumentPipeline({
       filePath,
-      config: baseConfig,
+      config: sampleConfig,
       route: null,
       voiceProfile: null,
       cwd: tmpDir,

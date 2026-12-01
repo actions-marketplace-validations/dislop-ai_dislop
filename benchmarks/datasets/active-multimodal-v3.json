@@ -2,7 +2,7 @@
   "schema": "dislop.bench-multimodal/3",
   "version": "1.0.0",
   "license": "CC0-1.0",
-  "description": "86 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), and PNG testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
+  "description": "115 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX/TSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), PNG, and genre packs (tech-doc, essay, wechat-im) testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
   "samples": [
     {
       "id": "a1-pos-en-chatbot-lead",
@@ -963,6 +963,319 @@
       "expected": "clean",
       "expectedKind": "none",
       "content": "- **定义**：确定流程、负责人与 3 项硬验收标准。\n- **采样**：「核心延迟」按每 5 秒抓 1 次 p95 统计。\n- **限额**：单节点连接池上限控制在 64 个。\n- **回滚**：超阈值是否触发「自动降级」？"
+    },
+    {
+      "id": "a1-pos-html-local-path-leak",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "html",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/core/artifact-qa/local-path-leak"],
+      "content": "<section><a href=\"file:///Users/demo/project/guide.html\">Read deployment guide</a></section>"
+    },
+    {
+      "id": "a1-pos-jsx-dead-link-and-placeholder",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "jsx",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/core/artifact-qa/placeholder-dead-link", "en/modality/web-ui/placeholder-ui-copy"],
+      "content": "export function PromoCard() {\n  return (\n    <section className=\"card\">\n      <h3>Card Title</h3>\n      <p>Short description goes here.</p>\n      <a href=\"#\">Read full security report</a>\n    </section>\n  );\n}"
+    },
+    {
+      "id": "a1-pos-tsx-unexplained-disabled-btn",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "tsx",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/modality/web-ui/unexplained-disabled-button"],
+      "content": "export function TicketActions(): JSX.Element {\n  return <button type=\"button\" className=\"btn-primary\" disabled>Create repair ticket</button>;\n}"
+    },
+    {
+      "id": "a1-pos-en-chatbot-anything-else",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["en/core/artifact-qa/chatbot-artifact"],
+      "content": "Backup snapshots run daily at 03:00 UTC.\n\nLet me know if you need anything else!"
+    },
+    {
+      "id": "a1-pos-en-allcaps-slot-placeholder",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/core/artifact-qa/unfilled-placeholder"],
+      "content": "Prepared for [YOUR_NAME] using endpoint [INSERT_URL]."
+    },
+    {
+      "id": "a1-pos-docx-broken-field-ref",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "docx",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/core/artifact-qa/docx-broken-field-ref"],
+      "ooxml": {
+        "word/document.xml": "<?xml version=\"1.0\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>See section Error! Reference source not found. for billing thresholds.</w:t></w:r></w:p></w:body></w:document>"
+      }
+    },
+    {
+      "id": "a1-pos-docx-raw-markdown-table",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "docx",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["common/core/artifact-qa/raw-markdown-leak"],
+      "ooxml": {
+        "word/document.xml": "<?xml version=\"1.0\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>| Service | Latency |</w:t></w:r></w:p><w:p><w:r><w:t>| --- | --- |</w:t></w:r></w:p><w:p><w:r><w:t>| Gateway | 18ms |</w:t></w:r></w:p></w:body></w:document>"
+      }
+    },
+    {
+      "id": "a1-pos-zh-docx-broken-field-ref",
+      "track": "A1-defect",
+      "lang": "zh",
+      "format": "docx",
+      "expected": "slop",
+      "expectedKind": "defect",
+      "expectedRuleIds": ["zh/core/artifact-qa/docx-broken-field-ref", "common/core/artifact-qa/docx-broken-field-ref"],
+      "ooxml": {
+        "word/document.xml": "<?xml version=\"1.0\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>详见附录 错误！未找到引用源。 中的限流配置。</w:t></w:r></w:p></w:body></w:document>"
+      }
+    },
+    {
+      "id": "a1-clean-en-domain-acronym-brackets",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "[INFO] [HTTP] [GET] /v1/health returned [OK] with [JSON] payload per [RFC] 9110 for [API] and [SQL] health checks after [POST] sync."
+    },
+    {
+      "id": "a1-clean-en-informal-lmk",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "I pushed the staging migration to branch release-42.\n\nLet me know if Tuesday works.\n\nLmk what you think."
+    },
+    {
+      "id": "a1-clean-html-hydrated-anchor-exempt-buttons",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "html",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "<section><a class=\"mono\" id=\"release-version-link\" href=\"#\"></a><button type=\"button\" id=\"modal-submit\" hidden disabled>Submit</button><button type=\"button\" data-allow-disabled=\"in-flight\" disabled>Saving</button><button type=\"button\" aria-disabled=\"true\" title=\"Attach a photo first\">Upload</button></section>"
+    },
+    {
+      "id": "a1-clean-tsx-component",
+      "track": "A1-defect",
+      "lang": "en",
+      "format": "tsx",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "export function StatusCard(): JSX.Element {\n  return (\n    <section className=\"border border-slate-200 p-4\">\n      <h2>Queue Depth</h2>\n      <p>Worker p95 latency stayed at 14ms across 4 nodes.</p>\n      <button type=\"button\">Refresh</button>\n    </section>\n  );\n}"
+    },
+    {
+      "id": "a2-pos-en-meta-narration",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["en/core/prose/meta-narration"],
+      "content": "In this article we'll explore how WAL replication recovers after primary failover.\n\nRead replicas replay committed frames in under 400ms.\n\nTo recap what we covered, quorum commits prevent split-brain writes."
+    },
+    {
+      "id": "a2-pos-en-essay-closing-verdict",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "essay",
+      "docLang": "en",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["en/genre/essay/closing-verdict-restatement"],
+      "content": "The station bell rang twice before the 06:10 local pulled away from platform four.\n\nOverall, this shows that daily routines quietly anchor commuter towns."
+    },
+    {
+      "id": "a2-pos-en-techdoc-multiplier",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "tech-doc",
+      "docLang": "en",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["en/genre/tech-doc/unanchored-multiplier"],
+      "content": "The rewritten scheduler runs 5x faster and never fails under load."
+    },
+    {
+      "id": "a2-pos-zh-techdoc-multiplier",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "tech-doc",
+      "docLang": "zh",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/genre/tech-doc/unanchored-multiplier"],
+      "content": "新调度器性能提升 5 倍，能够永不宕机。"
+    },
+    {
+      "id": "a2-pos-zh-essay-gongzhonghao",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "essay",
+      "docLang": "zh",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/core/prose/hollow-transition", "zh/core/prose/grand-contrast-shell", "zh/genre/essay/forced-philosophical-ending", "zh/genre/essay/engagement-bait-closer"],
+      "content": "在数字化浪潮席卷全球的今天，如何打破数据孤岛已成为每个团队绕不开的核心命题。这不仅是一次工具升级，更是一场组织认知的深度重塑。综上所述，唯有拥抱变化，方能行稳致远。你怎么看？欢迎在评论区留言讨论！"
+    },
+    {
+      "id": "a2-pos-zh-conclusion-colon",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/core/prose/conclusion-announcing-colon"],
+      "content": "核心是：把超时重试和幂等校验拆到两个独立队列里执行。"
+    },
+    {
+      "id": "a2-pos-zh-reader-flattery",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/core/prose/reader-flattery"],
+      "content": "懂行的人都知道，联合索引顺序直接决定慢查询比例。"
+    },
+    {
+      "id": "a2-pos-zh-wechat-business",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "wechat-im",
+      "docLang": "zh",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/genre/wechat-im/im-service-wrapper", "zh/genre/wechat-im/im-decorative-punctuation"],
+      "content": "收到，关于行情接口的联调情况，我这边已完成初步实测，核心结论如下：① 旧测试账号已于月底过期（报错码 -1010）；② 标准「基础行情 API」并不包含「历史复权正文」——若需接入，烦请您那边拉群对接商务。有任何问题随时发我，多谢。"
+    },
+    {
+      "id": "a2-pos-zh-wechat-ecommerce",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "wechat-im",
+      "docLang": "zh",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/genre/wechat-im/im-service-wrapper", "zh/genre/wechat-im/im-emoji-cluster"],
+      "content": "亲，您好！✨非常感谢您对本店的关注与支持！📦这款商品品相绝佳，现货秒发，绝对物超所值～有任何问题随时联系小店，祝您使用愉快，期待您的宝贵好评哦！🙏"
+    },
+    {
+      "id": "a2-pos-zh-pptx-word-wall-heavy",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "pptx",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["common/modality/slide-deck/slide-word-wall"],
+      "ooxml": {
+        "ppt/presentation.xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>",
+        "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
+        "ppt/slides/slide1.xml": "<p:sld xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>三季度支付网关压测详细记录</a:t></a:r></a:p><a:p><a:r><a:t>支付结算核心服务在九月大促峰值期间保持稳定运行，全链路可用率维持在百分之九十九点九八，单集群平均处理耗时由去年的四百二十毫秒下降至一百六十五毫秒，核心数据库主从同步延迟全程控制在五十毫秒以内，未发生超时重试雪崩或订单积压。异步对账队列完成分区改造后，每日凌晨批处理任务总耗时从四十二分钟缩短至十一分钟，单机内存峰值占用下降三成以上，运维告警工单数量较上季度减少一半，人工介入排查频率显著下降。第四季度重点推进跨区容灾演练与灰度回滚自动化脚本覆盖，计划在十月中旬完成双活切换压测，十月底前补齐账单核对异常自动补偿机制，确保年底结算高峰平稳度过。</a:t></a:r></a:p><a:p><a:r><a:t>在边缘网关侧，开发团队补充了请求签名校验缓存与上游限流熔断配置，将高峰期外部依赖抖动带来的失败率压低到千分之零点三以下，同时把单条异常日志的追踪编号串联到了结算对账台账中。后续两个月还会把分库路由表迁移至只读配置中心，并在每周二凌晨安排一次低流量窗口下的灾备演练，逐项核对故障切换耗时、连接池回收速度、账单回补准确率以及监控告警触达延迟，把每一次演练发现的超时参数与重试间隔记录到项目运维手册中供值班同学直接查阅。全部改动均已通过四轮集成测试，测试报告与回滚检查表保存在项目仓库的发布目录下。</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+      }
+    },
+    {
+      "id": "a2-clean-en-bold-ui-labels",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "- **Settings > Privacy**: Toggle crash reporting off.\n- **File -> Export**: Choose CSV output.\n- **Note**: Restart the worker after changing ports.\n- **Warning**: Do not remove active WAL files."
+    },
+    {
+      "id": "a2-clean-en-single-meta-narration",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "Let's break this down by latency bucket: p50 stayed at 6ms, p95 stayed at 18ms, and p99 stayed at 41ms."
+    },
+    {
+      "id": "a2-clean-en-techdoc-anchored",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "tech-doc",
+      "docLang": "en",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "Measured p95 query latency dropped from 140ms to 28ms (5x faster) in staging benchmarks across 4 read replicas."
+    },
+    {
+      "id": "a2-clean-zh-essay-factual-negation",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "essay",
+      "docLang": "zh",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "我们把夜间批处理从单机脚本迁到队列调度后，平均失败重试次数从 11 次降到 1 次。这不只是换了调度器，而是把超时重试和幂等键拆成了两个独立步骤。下周会补上导出对账脚本的耗时统计。"
+    },
+    {
+      "id": "a2-clean-zh-wechat-business",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "wechat-im",
+      "docLang": "zh",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "行情接口我刚拿旧测试号试了下已经过期了 报错 -1010 另外标准基础包里没有历史复权正文\n\n拉群后主要跟对方确认这两件事：\n- 给个新的机构版测试号和接口文档\n- 确认历史复权正文和展示授权怎么计费"
+    },
+    {
+      "id": "a2-clean-zh-wechat-ecommerce",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "genre": "wechat-im",
+      "docLang": "zh",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "还在的 成色跟图里一样 没有拆过 今天五点前拍下能发顺丰"
+    },
+    {
+      "id": "a2-clean-zh-pptx-read-ahead-briefing",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "pptx",
+      "expected": "clean",
+      "expectedKind": "none",
+      "ooxml": {
+        "ppt/presentation.xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>",
+        "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
+        "ppt/slides/slide1.xml": "<p:sld xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>三季度结算链路稳定性与吞吐复盘</a:t></a:r></a:p><a:p><a:r><a:t>支付结算核心服务在九月大促峰值期间保持稳定运行，全链路可用率维持在百分之九十九点九八，单集群平均处理耗时由去年的四百二十毫秒下降至一百六十五毫秒，核心数据库主从同步延迟全程控制在五十毫秒以内，未发生超时重试雪崩或订单积压。</a:t></a:r></a:p><a:p><a:r><a:t>异步对账队列完成分区改造后，每日凌晨批处理任务总耗时从四十二分钟缩短至十一分钟，单机内存峰值占用下降三成以上，运维告警工单数量较上季度减少一半，人工介入排查频率显著下降。</a:t></a:r></a:p><a:p><a:r><a:t>第四季度重点推进跨区容灾演练与灰度回滚自动化脚本覆盖，计划在十月中旬完成双活切换压测，十月底前补齐账单核对异常自动补偿机制，确保年底结算高峰平稳度过，同时补齐值班演练手册与回滚检查清单。</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+      }
     }
   ]
 }

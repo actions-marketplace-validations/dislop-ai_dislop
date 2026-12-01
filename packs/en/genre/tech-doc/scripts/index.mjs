@@ -15,7 +15,7 @@ const UNSOURCED_ATTRIBUTION_RE =
 export default definePackScripts({
   check(doc, ctx) {
     for (const seg of doc.segments) {
-      if (seg.blockKind === "heading") continue;
+      if (seg.blockKind === "heading" || seg.meta?.isCodeStyle) continue;
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
 

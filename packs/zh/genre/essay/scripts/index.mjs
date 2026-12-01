@@ -4,12 +4,15 @@ const ZH_SEMICOLON_TRICOLON_RE =
   /^[^；;\n]{6,45}[；;]\s*[^；;\n]{6,45}[；;]\s*[^；;\n]{6,45}[。！？]?$/;
 
 const ZH_FORCED_ELEVATION_RE =
-  /^(?:这或许就是|或许，这正是|也许这正是)[^。！？\n]{4,60}(?:真正的意义所在|最动人的地方|最珍贵的底色|留住的本心)[。！]?$/;
+  /^(?:(?:这或许就是|或许，这正是|也许这正是)[^。！？\n]{4,60}(?:真正的意义所在|最动人的地方|最珍贵的底色|留住的本心)|(?:综上所述|总而言之|归根结底)[，,]\s*唯有[^。！？\n]{2,36}[，,]\s*(?:方能|才能)(?:行稳致远|立于不败之地|赢得未来|破浪前行))[。！]?$/;
+
+const ZH_ENGAGEMENT_BAIT_CLOSER_RE =
+  /(?:欢迎在评论区(?:留言|聊聊|分享|讨论|说说你的看法)|(?:你|您)怎么看[？?]\s*欢迎(?:在评论区)?(?:留言|讨论|分享)|如果觉得(?:有用|有收获|写得不错)[，,]?\s*(?:别忘了|欢迎|请)?(?:点赞|在看|转发|收藏|一键三连))/;
 
 export default definePackScripts({
   check(doc, ctx) {
     for (const seg of doc.segments) {
-      if (seg.blockKind === "heading") continue;
+      if (seg.blockKind === "heading" || seg.meta?.isCodeStyle) continue;
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
 
@@ -23,7 +26,22 @@ export default definePackScripts({
           line: seg.line,
           originalQuote: seg.text,
           suggestedReplacement: "",
-          reason: "结尾强行抽象升华，削弱现场感；停在最后一个具体动作或原话更自然。",
+          reason: "结尾强行抽象升华或套用“综上所述，唯有…方能行稳致远”口号，削弱现场感；停在最后一个具体动作或事实更自然。",
+        });
+        continue;
+      }
+
+      if (ZH_ENGAGEMENT_BAIT_CLOSER_RE.test(masked)) {
+        ctx.reportSuggestion({
+          ruleId: "engagement-bait-closer",
+          priority: "moderate",
+          fixSafety: "review",
+          actionType: "delete",
+          targetId: seg.id,
+          line: seg.line,
+          originalQuote: seg.text,
+          suggestedReplacement: "",
+          reason: "文末套用公众号互动引导话术（如“欢迎在评论区留言”），与正文叙述脱节，删去更干净。",
         });
         continue;
       }

@@ -2,7 +2,7 @@ import { definePackScripts } from "dislop/sdk";
 
 export default definePackScripts({
   check(doc, ctx) {
-    const deck = doc.artifacts.deckSignals;
+    const deck = doc.artifacts?.deckSignals;
     if (deck?.slides) {
       for (const slide of deck.slides) {
         if (slide.autofitFontScale < 80) {
@@ -18,16 +18,19 @@ export default definePackScripts({
           });
         }
 
-        if (slide.wordCount > 120 || slide.cjkCount > 280) {
+        const isEnWall = slide.wordCount > 120;
+        const isStrongCjkWall = slide.cjkCount > 540;
+        const isModerateCjkWall = !isEnWall && !isStrongCjkWall && slide.cjkCount > 380;
+        if (isEnWall || isStrongCjkWall || isModerateCjkWall) {
           ctx.reportSuggestion({
             ruleId: "slide-word-wall",
-            priority: "strong",
+            priority: isEnWall || isStrongCjkWall ? "strong" : "moderate",
             fixSafety: "manual",
             actionType: "prompt",
             targetId: slide.firstSegmentId,
             originalQuote: slide.title || `Slide ${slide.index}`,
-            reason: `Slide ${slide.index} packs ${slide.wordCount} words (${slide.cjkCount} CJK chars), creating an unreadable slide wall.`,
-            rewritePrompt: `Distill Slide ${slide.index} to key takeaways and move dense prose to speaker notes.`,
+            reason: `Slide ${slide.index} packs ${slide.wordCount} words (${slide.cjkCount} CJK chars), creating a dense slide wall.`,
+            rewritePrompt: `Distill Slide ${slide.index} to key takeaways or split dense prose across two slides.`,
           });
         }
 
@@ -46,7 +49,43 @@ export default definePackScripts({
       }
     }
 
-    const media = doc.artifacts.mediaSignals;
+    const ooxml = doc.ooxmlSignals || doc.artifacts?.ooxmlSignals;
+    if (ooxml) {
+      for (const ph of ooxml.unreplacedPlaceholders || []) {
+        if (!ph?.text) continue;
+        const slideLabel = ph.slideIndex ? `Slide ${ph.slideIndex}` : ph.location || "slide";
+        ctx.reportDefect({
+          ruleId: "pptx-unreplaced-placeholder",
+          severity: "error",
+          targetId: null,
+          ...(ph.slideIndex ? { line: ph.slideIndex } : {}),
+          originalQuote: String(ph.text).slice(0, 120),
+          fixSafety: "manual",
+          actionType: "prompt",
+          reason: `Default slide placeholder ('${ph.text}') left unreplaced on ${slideLabel}.`,
+          rewritePrompt: `Replace '${ph.text}' on ${slideLabel} with real content or remove the unused placeholder frame.`,
+        });
+      }
+
+      for (const ov of ooxml.shapeOverflows || []) {
+        if (!ov) continue;
+        const slideLabel = ov.slideIndex ? `Slide ${ov.slideIndex}` : "slide";
+        ctx.reportDefect({
+          ruleId: "pptx-shape-bounds-overflow",
+          severity: "warning",
+          targetId: null,
+          ...(ov.slideIndex ? { line: ov.slideIndex } : {}),
+          originalQuote: String(ov.text || slideLabel).slice(0, 120),
+          fixSafety: "manual",
+          actionType: "prompt",
+          reason:
+            ov.reason || `Text shape on ${slideLabel} extends outside the slide canvas bounds.`,
+          rewritePrompt: `Adjust shape coordinates or size on ${slideLabel} so text remains inside the slide frame.`,
+        });
+      }
+    }
+
+    const media = doc.artifacts?.mediaSignals;
     if (media?.aiWorkflowResidue) {
       ctx.reportDefect({
         ruleId: "image-ai-workflow-residue",
