@@ -193,7 +193,7 @@ export default definePackScripts({
             /\b(?:id|data-[a-z0-9-]+)\s*=/i.test(rawLinkStr));
         const isInteractiveControl =
           link.isInteractiveAnchor === true ||
-          /\bon[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
+          /(?<![A-Za-z0-9_-])on[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
             rawLinkStr,
           );
         if (isEmptyHydrated || isInteractiveControl) {

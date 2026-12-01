@@ -64,8 +64,12 @@ export function readZipArchive(buffer) {
 
   const cdSize = buffer.readUInt32LE(eocdOffset + 12);
   const cdOffset = buffer.readUInt32LE(eocdOffset + 16);
-  if (cdOffset + cdSize > buffer.length) {
+  const cdEnd = cdOffset + cdSize;
+  if (cdEnd > buffer.length) {
     throw new Error("Truncated ZIP central directory");
+  }
+  if (totalEntries === 0 && cdSize > 0) {
+    throw new Error("Corrupted ZIP central directory: zero entries declared with non-empty directory");
   }
 
   const entries = [];
@@ -73,7 +77,7 @@ export function readZipArchive(buffer) {
   let totalUncompressed = 0;
   let ptr = cdOffset;
 
-  for (let i = 0; i < totalEntries && ptr + 46 <= cdOffset + cdSize; i += 1) {
+  for (let i = 0; i < totalEntries && ptr + 46 <= cdEnd; i += 1) {
     if (buffer.readUInt32LE(ptr) !== 0x02014b50) {
       throw new Error("Corrupted ZIP central directory entry signature");
     }
@@ -91,9 +95,13 @@ export function readZipArchive(buffer) {
     const externalAttrs = buffer.readUInt32LE(ptr + 38);
     const localHeaderOffset = buffer.readUInt32LE(ptr + 42);
 
+    const entryEnd = ptr + 46 + nameLen + extraLen + commentLen;
+    if (entryEnd > cdEnd) {
+      throw new Error("Truncated ZIP central directory entry");
+    }
     const name = buffer.subarray(ptr + 46, ptr + 46 + nameLen).toString("utf8");
     assertSafeEntryName(name);
-    ptr += 46 + nameLen + extraLen + commentLen;
+    ptr = entryEnd;
 
     if ((flags & 0x01) !== 0) {
       throw new Error("Encrypted OOXML archives are not supported");
@@ -839,9 +847,6 @@ function extractPdfObjects(buffer) {
         }
       }
       if (sEnd >= sStart) streamBytes = buffer.subarray(sStart, sEnd);
-      if (indirectLenMatch) {
-        indirectLengthStreams.push({ objNum, sStart, lenObjNum: Number(indirectLenMatch[1]) });
-      }
     } else {
       const realEndObj = hasDict ? latin.indexOf("endobj", afterDictPos) : endObjIdx;
       const finalEnd = realEndObj !== -1 ? realEndObj : endObjIdx;
@@ -849,13 +854,23 @@ function extractPdfObjects(buffer) {
       nextPos = finalEnd + 6;
     }
 
-    objects.set(objNum, { objNum, dictRaw: dictPart, streamBytes });
+    const objRec = { objNum, dictRaw: dictPart, streamBytes, offset: m.index };
+    objects.set(objNum, objRec);
+    if (streamMatch) {
+      const lenMatch = dictPart.match(/\/Length\s+(\d+)\b(?!\s+\d+\s+R)/);
+      const indirectLenMatch = !lenMatch ? dictPart.match(/\/Length\s+(\d+)\s+\d+\s+R\b/) : null;
+      if (indirectLenMatch) {
+        const sStart = afterDictPos + streamMatch[0].length;
+        indirectLengthStreams.push({ objRef: objRec, objNum, sStart, lenObjNum: Number(indirectLenMatch[1]) });
+      }
+    }
     objRe.lastIndex = nextPos;
   }
 
-  // Second pass: resolve indirect `/Length N 0 R` streams accurately (prevents early truncation on embedded `endstream` bytes)
+  // Second pass: resolve indirect `/Length N 0 R` ONLY if this object record is still the latest active one for `objNum`
   for (const item of indirectLengthStreams) {
     const streamObj = objects.get(item.objNum);
+    if (streamObj !== item.objRef) continue;
     const lenObj = objects.get(item.lenObjNum);
     if (!streamObj || !lenObj) continue;
     const numMatch = String(lenObj.dictRaw || "").trim().match(/^(\d+)$/);
@@ -1727,25 +1742,23 @@ export function inspectPdfBuffer(buffer) {
   }
 
   const { latin, objects } = extractPdfObjects(buffer);
-  const trailerDicts = [];
+  const rootCandidates = [];
   const trailerRe = /\btrailer\s*<</g;
   let trM;
   while ((trM = trailerRe.exec(latin)) !== null) {
     const dictStart = trM.index + trM[0].length - 2;
     const res = readPdfDictAt(latin, dictStart);
     if (res.endIdx > dictStart) {
-      trailerDicts.push(latin.slice(dictStart, res.endIdx));
+      rootCandidates.push({ offset: trM.index, dict: latin.slice(dictStart, res.endIdx) });
     }
   }
-  const xrefDicts = [];
   for (const obj of objects.values()) {
     if (/\/Type\s*\/XRef\b/.test(obj.dictRaw || "")) {
-      xrefDicts.push(obj.dictRaw);
+      rootCandidates.push({ offset: obj.offset ?? -1, dict: obj.dictRaw });
     }
   }
-  const isEncryptedPdf =
-    trailerDicts.some((d) => /\/Encrypt\b/.test(d)) ||
-    xrefDicts.some((d) => /\/Encrypt\b/.test(d));
+  rootCandidates.sort((a, b) => a.offset - b.offset);
+  const isEncryptedPdf = rootCandidates.some((c) => /\/Encrypt\b/.test(c.dict));
   if (isEncryptedPdf) {
     return {
       encrypted: true,
@@ -1802,20 +1815,11 @@ export function inspectPdfBuffer(buffer) {
   }
 
   let rootObjNum = null;
-  for (let idx = trailerDicts.length - 1; idx >= 0; idx -= 1) {
-    const rm = trailerDicts[idx].match(/\/Root\s+(\d+)\s+\d+\s+R\b/);
+  for (let idx = rootCandidates.length - 1; idx >= 0; idx -= 1) {
+    const rm = rootCandidates[idx].dict.match(/\/Root\s+(\d+)\s+\d+\s+R\b/);
     if (rm) {
       rootObjNum = Number(rm[1]);
       break;
-    }
-  }
-  if (rootObjNum === null) {
-    for (let idx = xrefDicts.length - 1; idx >= 0; idx -= 1) {
-      const rm = xrefDicts[idx].match(/\/Root\s+(\d+)\s+\d+\s+R\b/);
-      if (rm) {
-        rootObjNum = Number(rm[1]);
-        break;
-      }
     }
   }
   const catalogObj =
@@ -1947,7 +1951,12 @@ export function inspectPdfBuffer(buffer) {
     const contentRefs = resolvePdfRefArray(pageObj.dictRaw, "Contents", objects);
     const joinedStream = contentRefs
       .map((id) => {
-        const res = decodeObjectStreamDetailed(objects.get(id));
+        const streamObj = objects.get(id);
+        if (!streamObj) {
+          pageStreamDecodeErrors += 1;
+          return "";
+        }
+        const res = decodeObjectStreamDetailed(streamObj);
         if (res.decodeError) pageStreamDecodeErrors += 1;
         return res.text;
       })

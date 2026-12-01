@@ -196,6 +196,14 @@ const GENERIC_NON_ENTITY_CAPS = new Set(["AI", "TODO", "TBD", "FIXME", "XXX", "O
  * - Inline code spans (`` `...` ``)
  * - Mid-clause proper nouns, mixed-case identifiers, and ALL-CAPS / alphanumeric acronyms (`OAuth`, `PostgreSQL`, `GDPR`, `Q3`)
  */
+function applyUtf16Mask(str, mask) {
+  let out = "";
+  for (let i = 0; i < str.length; i += 1) {
+    out += mask[i] ? " " : str[i];
+  }
+  return out;
+}
+
 export function extractProtectedFacts(text) {
   const rawInput = String(text || "");
   const input = stripMarkupForFacts(rawInput);
@@ -239,23 +247,19 @@ export function extractProtectedFacts(text) {
     codeMask.fill(1, m.index, m.index + m[0].length);
   }
 
-  const unmasked = Array.from(input)
-    .map((ch, idx) => (codeMask[idx] ? " " : ch))
-    .join("");
+  const unmasked = applyUtf16Mask(input, codeMask);
 
   // 3b. Semver strings (`v1.2.3`, `^1.2.3-rc.1`, `>=2.0.0+build.5`) — extracted before numbers so `v1.2.0` doesn't emit redundant `2.0`
   const semvers = [];
   const semverMask = new Uint8Array(unmasked.length);
   const semverRe =
-    /(?<![A-Za-z0-9._-])(?:>=|<=|>|<|\^|~)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![A-Za-z0-9_-])/g;
+    /(?<![A-Za-z0-9._^~><=-])(?:>=|<=|>|<|\^|~)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![A-Za-z0-9_+-]|\.\d)/g;
   while ((m = semverRe.exec(unmasked)) !== null) {
     semvers.push(m[0]);
     semverMask.fill(1, m.index, m.index + m[0].length);
   }
 
-  const unmaskedNoSemver = Array.from(unmasked)
-    .map((ch, idx) => (semverMask[idx] ? " " : ch))
-    .join("");
+  const unmaskedNoSemver = applyUtf16Mask(unmasked, semverMask);
 
   // 3. Numbers, signed numeric-unit pairs, and units
   const numbers = [];
@@ -291,12 +295,16 @@ export function extractProtectedFacts(text) {
 
   // CJK numeric units via Unicode escapes so src/ remains strictly English/ASCII
   const cjkUnitRe =
-    /(?:(?<![A-Za-z0-9])-(?=\d))?\d+(?:\.\d+)?\s*(?:\u4e07|\u4ebf|\u500d|\u6beb\u79d2|\u79d2|\u5206\u949f|\u5c0f\u65f6|\u5929|\u5468|\u4e2a\u6708|\u5e74|%|\u4e2a\u767e\u5206\u70b9)/g;
+    /(?:(?<![A-Za-z0-9])-(?=\d))?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(?:\u4e07|\u4ebf|\u500d|\u6beb\u79d2|\u79d2|\u5206\u949f|\u5c0f\u65f6|\u5929|\u5468|\u4e2a\u6708|\u5e74|%|\u4e2a\u767e\u5206\u70b9)/g;
   while ((m = cjkUnitRe.exec(unmaskedNoSemver)) !== null) {
-    const u = m[0].replace(/[-\d.\s]+/g, "");
-    const n = m[0].match(/-?\d+(?:\.\d+)?/);
+    const u = m[0].replace(/[-\d,.\s]+/g, "");
+    const n = m[0].match(/-?\d[\d,]*(?:\.\d+)?/);
     if (u) units.push(u);
-    if (n && u) quantityUnitPairs.push(`${n[0]}${u}`);
+    if (n && u) {
+      const isNeg = n[0].startsWith("-");
+      const normN = (isNeg ? "-" : "") + normalizeNumericToken(isNeg ? n[0].slice(1) : n[0]);
+      quantityUnitPairs.push(`${normN}${u}`);
+    }
   }
 
   // CJK spelled quantities followed by explicit classifiers (2+ always count; standalone "\u4e00" only counts with explicit quantifier or measurement unit)
@@ -309,10 +317,10 @@ export function extractProtectedFacts(text) {
     }
   }
 
-  // 3c. File paths (`src/kernel/fact-gate.mjs`, `./config.json`, `~/docs/spec.md`, `/etc/nginx/nginx.conf`, incl. CJK boundaries)
+  // 3c. File paths (`src/kernel/fact-gate.mjs`, `./config.json`, `~/docs/spec.md`, `/etc/nginx/nginx.conf`, incl. CJK boundaries & trailing sentence dot)
   const filePaths = [];
   const filePathRe =
-    /(?:^|[\s(\["'\u3000-\u303f\uff00-\uffef\u4e00-\u9fff])((?:~|\.\.?)\/[A-Za-z0-9._/@+-]+|\/[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+|[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+\.[A-Za-z][A-Za-z0-9]{0,7})(?=[\s)\]"',;:!?\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]|$)/g;
+    /(?:^|[\s(\["'\u3000-\u303f\uff00-\uffef\u4e00-\u9fff])((?:~|\.\.?)\/[A-Za-z0-9._/@+-]+|\/[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+|[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+\.[A-Za-z][A-Za-z0-9]{0,7})(?=[\s)\]"',.;:!?\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]|$)/g;
   while ((m = filePathRe.exec(unmasked)) !== null) {
     const cleanPath = m[1].replace(/[.,;:!?]+$/, "");
     if (cleanPath) filePaths.push(cleanPath);
@@ -488,7 +496,10 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
     (sv) =>
       !cand.semvers.includes(sv) &&
       !cand.codeSpans.includes(sv) &&
-      !hasBoundedToken(candRaw, sv, "[A-Za-z0-9_-]"),
+      !(
+        hasBoundedToken(candRaw, sv, "[A-Za-z0-9_+^~><=-]") &&
+        !new RegExp(`${escapeRegExp(sv)}\\.\\d`).test(candRaw)
+      ),
   );
   if (missingSemvers.length > 0) {
     reasons.push(`dropped semver(s): ${missingSemvers.join(", ")}`);
@@ -890,7 +901,8 @@ export function verifyDocumentRevision(beforeText, afterText) {
   // Dropped Chinese negation (`\u672a` / `\u6ca1\u6709` / `\u4e0d\u4f1a` / `\u4e0d\u518d` / `\u4e0d\u5f97` / `\u7981\u6b62` / `\u65e0\u6cd5` / `\u4e0d`) before a preserved verb
   const zhNegRe =
     /(\u672a|\u6ca1\u6709|\u4e0d\u4f1a|\u4e0d\u518d|\u4e0d\u5f97|\u7981\u6b62|\u65e0\u6cd5|\u4e0d)([\u4e00-\u9fff]{2,4})/g;
-  const zhAnyNegPrefixRe = /(?:\u672a|\u6ca1\u6709|\u4e0d\u4f1a|\u4e0d\u518d|\u4e0d\u5f97|\u7981\u6b62|\u65e0\u6cd5|\u4e0d|\u5e76\u975e|\u975e)$/;
+  const zhAnyNegPrefixRe =
+    /(?:\u672a|\u6ca1\u6709|\u4e0d\u4f1a|\u4e0d\u518d|\u4e0d\u5f97|\u7981\u6b62|\u4e25\u7981|\u62d2\u7edd|\u52ff|\u65e0\u6cd5|\u4e0d|\u5e76\u975e|\u975e)$/;
   const zhRhetoricalNegExclusions = new Set([
     "\u4e0d\u662f",
     "\u4e0d\u4ec5",
@@ -900,6 +912,7 @@ export function verifyDocumentRevision(beforeText, afterText) {
     "\u4e0d\u8d85",
     "\u4e0d\u5c11",
     "\u4e0d\u4fdd",
+    "\u672a\u6765",
   ]);
   let znm;
   while ((znm = zhNegRe.exec(beforeText)) !== null) {

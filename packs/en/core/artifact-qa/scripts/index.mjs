@@ -8,12 +8,12 @@ const EN_PLACEHOLDER_PATTERNS = [
 ];
 
 const EN_CHATBOT_WRAPPER_SENTENCES = [
-  /^(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)\s*(?:(?:Here(?:'s| is| it is)\b|Below is\b|I(?:'ve| have)\b)[\s\S]*)?$/i,
-  /^Here(?:'s| is) (?:a|the|your) (?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[\s\S]*[:.]$/i,
-  /^As an AI(?: language model| assistant)?\b[\s\S]*$/i,
+  /^(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)(?:\s+(?:(?:Here(?:'s| is| it is)\b|Below is\b)[^.!?:]*[.!?:]|I(?:'ve| have)\s+(?:revised|rewritten|polished|drafted|generated|prepared|summarized|cleaned up)\s+(?:the|your|this|a)\s+(?:draft|version|copy|text|post|summary|report|postmortem|outline|email|message|response)\b[^.!?:]*[.!?:]))?$/i,
+  /^Here(?:'s| is) (?:a|the|your) (?:(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\s+(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,3})?(?:draft|version|copy|text|summary|postmortem|rewrite|response)\b[^.!?:]*[:.]|(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[^.!?:]*:)$/i,
+  /^As an AI (?:language model|assistant)\b[\s\S]*$|^As an AI,\s*I\s+(?:cannot|can't|do not|don't|am unable|have no|lack)\b[\s\S]*$/i,
   /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)(?:\s+to\s+(?:this|it|the\s+draft))?[.!?]?|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[.!?]?)$/i,
   /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[.!?]?$/i,
-  /^Would you like me to (?:expand on|refine|adjust|tailor) [\s\S]*\?$/i,
+  /^Would you like me to (?:expand on|refine|adjust|tailor) (?:the tone|the style|any section|this draft|the draft|this response|this further|any of these|the length|the format)\b[^?\n]*\?$/i,
 ];
 
 const EN_PLAIN_INFORMAL_LMK_RE =

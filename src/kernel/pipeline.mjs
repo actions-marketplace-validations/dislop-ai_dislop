@@ -134,7 +134,18 @@ export function finalizeReportItems(rawItems, doc, { level = "all" } = {}) {
     if (isCorePack(item.pack)) {
       const k = `${item.kind}::${targetKey}::${getBareRuleId(item.ruleId)}`;
       const genreMatches = genreByKey.get(k);
-      if (genreMatches && genreMatches.some((g) => quotesOverlap(item.originalQuote, g.originalQuote))) {
+      if (
+        genreMatches &&
+        genreMatches.some((g) => {
+          if (!quotesOverlap(item.originalQuote, g.originalQuote)) return false;
+          if (item.kind === "defect") {
+            const coreRank = DEFECT_SEVERITY_RANK[item.severity] ?? 9;
+            const genreRank = DEFECT_SEVERITY_RANK[g.severity] ?? 9;
+            if (genreRank > coreRank) return false;
+          }
+          return true;
+        })
+      ) {
         continue;
       }
     }

@@ -163,7 +163,10 @@ function patchSingleOoxmlParagraphXmlDetailed(pXml, nsPrefix, charEdits) {
   const rPrTagRe = nsPrefix === "w" ? /<w:rPr\b[\s\S]*?<\/w:rPr>/ : /<a:rPr\b[\s\S]*?(?:\/>|<\/a:rPr>)/;
   const tTagRe = nsPrefix === "w" ? /<w:t(?:\s+[^>]*)?>([\s\S]*?)<\/w:t>/g : /<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>/g;
 
-  const hasProtectedNodes = /<(?:w:hyperlink|a:hlinkClick|w:fldSimple|w:instrText)\b/.test(pXml);
+  const hasProtectedNodes =
+    /<(?:w:hyperlink|a:hlinkClick|w:fldSimple|w:fldChar|w:instrText|w:bookmarkStart|w:bookmarkEnd|w:commentRangeStart|w:commentRangeEnd|w:drawing|w:pict|w:footnoteReference|w:endnoteReference)\b/.test(
+      pXml,
+    );
   const runMatches = Array.from(pXml.matchAll(rTagRe));
   const distinctRPr = new Set(
     runMatches.map((rm) => {

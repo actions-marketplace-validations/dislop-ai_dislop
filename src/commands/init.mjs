@@ -108,11 +108,14 @@ function mergeHookConfigNonDestructive(existing, template, hookPath = "hook conf
         } else if (Array.isArray(cur.hooks) && Array.isArray(tplEntry.hooks) && tplEntry.hooks[0]) {
           currentList[existingIdx] = {
             ...cur,
-            hooks: cur.hooks.map((h) =>
-              h && typeof h.command === "string" && h.command.includes("dislop hook")
-                ? { ...tplEntry.hooks[0] }
-                : h,
-            ),
+            hooks: cur.hooks.map((h) => {
+              if (h && typeof h.command === "string" && h.command.includes("dislop hook")) {
+                const updated = { ...h, command: tplEntry.hooks[0].command };
+                delete updated.async;
+                return updated;
+              }
+              return h;
+            }),
           };
         }
       }

@@ -67,15 +67,21 @@ function extractPatchFilePaths(patchText) {
 function isLikelyReadOnlyBashCommand(commandText) {
   const trimmed = String(commandText || "").trim();
   if (!trimmed) return true;
-  // Any shell redirection or write pipeline disqualifies read-only classification
-  if (/(?:^|[^0-9])>{1,2}|\btee\b|\bsed\s+-i\b|\bcp\b|\bmv\b|\brm\b|\btouch\b|\bmkdir\b/i.test(trimmed)) {
+  // Strip harmless fd-to-fd duplications (`2>&1`, `1>&2`) before checking for output redirection
+  const withoutFdDup = trimmed.replace(/\b[0-2]>&[0-2]\b/g, "");
+  // Any remaining shell redirection or write-capable flag/utility disqualifies read-only classification
+  if (
+    />{1,2}|\btee\b|(?:^|\s)(?:--output(?:=|\s|$)|-o\s)|\bsed\s+-i\b|\bperl\s+-[a-z]*i|\bcp\b|\bmv\b|\brm\b|\btouch\b|\bmkdir\b|\bnode\b|\bpython3?\b|\bruby\b|\bawk\b|\bcurl\b|\bwget\b/i.test(
+      withoutFdDup,
+    )
+  ) {
     return false;
   }
   // Split simple command chains (`&&`, `;`, `|`) and check that EVERY segment starts with a known read-only command
-  const parts = trimmed.split(/\s*(?:&&|\|\||;|\|)\s*/).filter(Boolean);
+  const parts = withoutFdDup.split(/\s*(?:&&|\|\||;|\|)\s*/).filter(Boolean);
   if (parts.length === 0) return true;
   const readOnlyRe =
-    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|node\s+--version|npm\s+--version)\b/;
+    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|npm\s+--version)\b/;
   return parts.every((seg) => readOnlyRe.test(seg.trim()));
 }
 
@@ -83,7 +89,7 @@ function extractCommandDeliverablePaths(commandText, cwd) {
   const found = [];
   const raw = String(commandText || "");
   const tokenRe =
-    /(?:"([^"\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))"|'([^'\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))'|((?:[^\s"'`<>|;&\\]|\\.)+\.(?:md|mdx|html|docx|pptx|pdf|txt)))/gi;
+    /(?:"([^"\r\n]+\.(?:md|mdx|html|jsx|tsx|docx|pptx|pdf|txt))"|'([^'\r\n]+\.(?:md|mdx|html|jsx|tsx|docx|pptx|pdf|txt))'|((?:[^\s"'`<>|;&\\]|\\.)+\.(?:md|mdx|html|jsx|tsx|docx|pptx|pdf|txt)))/gi;
   let m;
   while ((m = tokenRe.exec(raw)) !== null) {
     const rawCandidate = (m[1] || m[2] || m[3] || "").trim();

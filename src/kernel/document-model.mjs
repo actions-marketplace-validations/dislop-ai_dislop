@@ -107,7 +107,9 @@ export function offsetToLine(lineStarts, offset) {
 
 export function decodeXmlEntities(str) {
   const safeFromCodePoint = (cp) =>
-    Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "\uFFFD";
+    Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff && (cp < 0xd800 || cp > 0xdfff)
+      ? String.fromCodePoint(cp)
+      : "\uFFFD";
   return String(str || "")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -116,6 +118,105 @@ export function decodeXmlEntities(str) {
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => safeFromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, dec) => safeFromCodePoint(parseInt(dec, 10)))
     .replace(/&amp;/g, "&");
+}
+
+function applyMaskToUtf16(str, mask, baseOffset = 0, preserveNewlines = false) {
+  const n = str.length;
+  const out = new Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const ch = str[i];
+    out[i] = mask[baseOffset + i] ? (preserveNewlines && (ch === "\n" || ch === "\r") ? ch : " ") : ch;
+  }
+  return out.join("");
+}
+
+/**
+ * Parse real HTML/JSX tag attributes into `[{ name, lowerName, value, hasValue }]`,
+ * properly skipping quoted values and JSX `{...}` expressions so values like `alt="src=''"`
+ * or `title="data-dislop-ignore"` are never mistaken for attribute names.
+ */
+function parseHtmlAttributes(attrStr) {
+  const attrs = [];
+  const src = String(attrStr || "");
+  const len = src.length;
+  let i = 0;
+  while (i < len) {
+    while (i < len && /[\s/]/.test(src[i])) i += 1;
+    if (i >= len) break;
+    if (src[i] === "{") {
+      // Skip JSX spread attribute `{...props}`
+      let depth = 1;
+      i += 1;
+      let q = null;
+      while (i < len && depth > 0) {
+        const c = src[i];
+        if (q) {
+          if (c === "\\") { i += 2; continue; }
+          if (c === q) q = null;
+        } else if (c === "'" || c === '"' || c === "`") {
+          q = c;
+        } else if (c === "{") {
+          depth += 1;
+        } else if (c === "}") {
+          depth -= 1;
+        }
+        i += 1;
+      }
+      continue;
+    }
+    const nameStart = i;
+    while (i < len && !/[\s=/>"']/.test(src[i])) i += 1;
+    if (i === nameStart) {
+      i += 1;
+      continue;
+    }
+    const name = src.slice(nameStart, i);
+    const lowerName = name.toLowerCase();
+    while (i < len && /\s/.test(src[i])) i += 1;
+    if (i < len && src[i] === "=") {
+      i += 1;
+      while (i < len && /\s/.test(src[i])) i += 1;
+      let value = "";
+      let isJsxExpr = false;
+      if (i < len && (src[i] === '"' || src[i] === "'")) {
+        const quote = src[i];
+        i += 1;
+        const vStart = i;
+        while (i < len && src[i] !== quote) i += 1;
+        value = src.slice(vStart, i);
+        if (i < len && src[i] === quote) i += 1;
+      } else if (i < len && src[i] === "{") {
+        isJsxExpr = true;
+        let depth = 1;
+        i += 1;
+        const vStart = i;
+        let q = null;
+        while (i < len && depth > 0) {
+          const c = src[i];
+          if (q) {
+            if (c === "\\") { i += 2; continue; }
+            if (c === q) q = null;
+          } else if (c === "'" || c === '"' || c === "`") {
+            q = c;
+          } else if (c === "{") {
+            depth += 1;
+          } else if (c === "}") {
+            depth -= 1;
+          }
+          i += 1;
+        }
+        value = src.slice(vStart, Math.max(vStart, i - 1));
+      } else {
+        const vStart = i;
+        while (i < len && !/[\s/>]/.test(src[i])) i += 1;
+        value = src.slice(vStart, i);
+      }
+      attrs.push({ name, lowerName, value, hasValue: true, isJsxExpr });
+    } else {
+      attrs.push({ name, lowerName, value: "", hasValue: false, isJsxExpr: false });
+    }
+  }
+  return attrs;
 }
 
 /**
@@ -252,20 +353,23 @@ function detectRawMarkdownLeaksInRun(text, segmentId, line, locator) {
   return leaks;
 }
 
-function applySuppressionDirectives(rawText, masked) {
+function applySuppressionDirectives(rawText, masked, excludeMask = null) {
   let m;
   const blockDirectiveRe =
-    /<!--\s*dislop-(?:ignore|quote|disable)-start\s*-->[\s\S]*?<!--\s*dislop-(?:ignore|quote|disable)-end\s*-->/gi;
+    /<!--\s*dislop-(?:ignore|quote|disable)-start(?:\s+--[^>\r\n]*)?\s*-->[\s\S]*?<!--\s*dislop-(?:ignore|quote|disable)-end\s*-->/gi;
   while ((m = blockDirectiveRe.exec(rawText)) !== null) {
+    if (excludeMask && excludeMask[m.index]) continue;
     masked.fill(1, m.index, m.index + m[0].length);
   }
   const explicitNextLineRe =
-    /<!--\s*dislop-(?:ignore|disable)-next-line\s*-->[ \t]*\r?\n[^\r\n]*/gi;
+    /<!--\s*dislop-(?:ignore|disable)-next-line(?:\s+--[^>\r\n]*)?\s*-->[ \t]*\r?\n[^\r\n]*/gi;
   while ((m = explicitNextLineRe.exec(rawText)) !== null) {
+    if (excludeMask && excludeMask[m.index]) continue;
     masked.fill(1, m.index, m.index + m[0].length);
   }
-  const bareDirectiveRe = /<!--\s*dislop-(?:ignore|disable)\s*-->/gi;
+  const bareDirectiveRe = /<!--\s*dislop-(?:ignore|disable)(?:\s+--[^>\r\n]*)?\s*-->/gi;
   while ((m = bareDirectiveRe.exec(rawText)) !== null) {
+    if (excludeMask && excludeMask[m.index]) continue;
     const lineStart = rawText.lastIndexOf("\n", m.index - 1) + 1;
     const nlAfter = rawText.indexOf("\n", m.index + m[0].length);
     const lineEnd = nlAfter === -1 ? rawText.length : nlAfter;
@@ -355,11 +459,21 @@ function parseMarkdownOrText(rawText, filePath, format) {
       });
     }
 
-    applySuppressionDirectives(rawText, masked);
+    const directiveExcludeMask = new Uint8Array(masked);
+    const inlineCodeRe = /`+[^`\r\n]+`+/g;
+    while ((m = inlineCodeRe.exec(rawText)) !== null) {
+      if (!directiveExcludeMask[m.index]) {
+        directiveExcludeMask.fill(1, m.index, m.index + m[0].length);
+      }
+    }
+
+    applySuppressionDirectives(rawText, masked, directiveExcludeMask);
 
     const commentRe = /<!--[\s\S]*?-->/g;
     while ((m = commentRe.exec(rawText)) !== null) {
-      masked.fill(1, m.index, m.index + m[0].length);
+      if (!directiveExcludeMask[m.index]) {
+        masked.fill(1, m.index, m.index + m[0].length);
+      }
     }
   }
 
@@ -1107,12 +1221,12 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     if (!hasRealNetworkOrAction && hasPreventDefault && hasStaticSuccessCopy) {
       for (const t of tags) {
         if (t.isClose || t.tag !== "form") continue;
-        const attrs = t.attrs;
-        const actionMatch = attrs.match(/(?<![A-Za-z0-9_-])action\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/i);
-        const actionVal = actionMatch ? (actionMatch[1] ?? actionMatch[2] ?? actionMatch[3] ?? "").trim() : "";
+        const parsedAttrs = parseHtmlAttributes(t.attrs);
+        const actionAttr = parsedAttrs.find((a) => a.lowerName === "action");
+        const actionVal = actionAttr ? actionAttr.value.trim() : "";
         if (actionVal && actionVal !== "#") continue;
         const hasSubmitBinding =
-          /\bonSubmit\s*=|\bonsubmit\s*=/i.test(attrs) ||
+          parsedAttrs.some((a) => a.lowerName === "onsubmit") ||
           /addEventListener\s*\(\s*["']submit["']/i.test(combinedSrc);
         if (hasSubmitBinding) {
           fakeFormSubmits.push({
@@ -1129,10 +1243,10 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     const unsplashCounts = new Map();
     for (const t of tags) {
       if (t.isClose || t.tag !== "img") continue;
-      const attrs = t.attrs;
-      const srcMatch = attrs.match(/(?<![A-Za-z0-9_-])src\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-      if (!srcMatch) continue;
-      const srcVal = (srcMatch[1] ?? srcMatch[2] ?? "").trim();
+      const parsedAttrs = parseHtmlAttributes(t.attrs);
+      const srcAttr = parsedAttrs.find((a) => a.lowerName === "src" && a.hasValue && !a.isJsxExpr);
+      if (!srcAttr) continue;
+      const srcVal = srcAttr.value.trim();
       const rawTag = rawSource.slice(t.start, t.end);
       const line = offsetToLine(ls, t.start);
       if (srcVal === "") {
@@ -1155,10 +1269,21 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
       }
       if (/^data:image\/svg\+xml/i.test(srcVal)) {
         let decodedSvg = srcVal;
-        try {
-          decodedSvg = decodeURIComponent(srcVal);
-        } catch {
-          // keep raw
+        const commaIdx = srcVal.indexOf(",");
+        const headerPart = commaIdx !== -1 ? srcVal.slice(0, commaIdx) : "";
+        const payloadPart = commaIdx !== -1 ? srcVal.slice(commaIdx + 1) : "";
+        if (/;base64/i.test(headerPart)) {
+          try {
+            decodedSvg = Buffer.from(payloadPart.replace(/\s+/g, ""), "base64").toString("utf8");
+          } catch {
+            decodedSvg = payloadPart;
+          }
+        } else {
+          try {
+            decodedSvg = decodeURIComponent(payloadPart || srcVal);
+          } catch {
+            decodedSvg = payloadPart || srcVal;
+          }
         }
         const hasRealArt = /<(?:path|circle|polygon|polyline|ellipse|line|image|rect|text|use)\b/i.test(decodedSvg);
         const isBlankPlaceholder =
@@ -1218,8 +1343,9 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
 
     // Eyebrow kickers directly preceding <h1>/<h2>/<h3> (exempting hidden containers, <time>/<figcaption>/<th>/<label>, non-Latin text, and metadata)
     const hiddenMask = new Uint8Array(rawSource.length);
-    maskElementsByAttr(rawSource, hiddenMask, /\bhidden(?:\s*=\s*["'](?:hidden|true|)["'])?(?=[\s>/]|$)/i, {
+    maskElementsByAttr(rawSource, hiddenMask, /^hidden$/i, {
       jsx: isJsx,
+      valuePredicate: (v, hasValue) => !hasValue || /^(?:hidden|true|)$/i.test(v.trim()),
     });
     const exemptKickerRanges = buildTagBodyRanges(rawSource, ["td", "th", "figcaption", "label", "time"]);
     const eyebrowRe = /<(span|p|div)\b([^>]*)>([^<]{1,60})<\/\1>\s*(?=<h[1-3]\b)/gi;
@@ -1432,15 +1558,22 @@ function scanMarkupTags(rawText, { jsx = false } = {}) {
   return tags;
 }
 
-function maskElementsByAttr(rawText, masked, attrRe, { jsx = false } = {}) {
+function maskElementsByAttr(rawText, masked, attrNameRe, { jsx = false, valuePredicate = null } = {}) {
   const tags = scanMarkupTags(rawText, { jsx });
   const ignoreStack = [];
+  const matchesAttr = (rawAttrs) => {
+    const parsed = parseHtmlAttributes(rawAttrs);
+    return parsed.some((a) => {
+      if (!attrNameRe.test(a.lowerName)) return false;
+      return valuePredicate ? valuePredicate(a.value, a.hasValue) : true;
+    });
+  };
   for (const t of tags) {
     if (!t.isClose) {
       if (t.selfClose) {
-        if (attrRe.test(t.attrs)) masked.fill(1, t.start, t.end);
+        if (matchesAttr(t.attrs)) masked.fill(1, t.start, t.end);
       } else {
-        ignoreStack.push({ tag: t.tag, start: t.start, ignored: attrRe.test(t.attrs) });
+        ignoreStack.push({ tag: t.tag, start: t.start, ignored: matchesAttr(t.attrs) });
       }
     } else {
       for (let i = ignoreStack.length - 1; i >= 0; i -= 1) {
@@ -1520,10 +1653,8 @@ function collectHtmlProseBlocks(rawText, proseMask, { jsx = false } = {}) {
         const rawInner = rawText.slice(popped.innerStart, innerEnd);
         if (!rawInner.trim()) break;
 
-        // Evaluate nested-block check on masked inner HTML so commented tags like <!-- <div> --> never hide prose
-        const maskedInner = Array.from(rawInner)
-          .map((ch, idx) => (proseMask[popped.innerStart + idx] ? " " : ch))
-          .join("");
+        // Evaluate nested-block check on masked inner HTML (UTF-16 index safe!)
+        const maskedInner = applyMaskToUtf16(rawInner, proseMask, popped.innerStart, false);
         const hasNestedBlock =
           /<(?:div|section|article|main|header|footer|nav|aside|ul|ol|dl|table|thead|tbody|tr|p|h[1-6]|li|blockquote|pre|figure|figcaption|form|svg)\b/i.test(
             maskedInner,
@@ -1532,16 +1663,17 @@ function collectHtmlProseBlocks(rawText, proseMask, { jsx = false } = {}) {
         const hasNestedInlineSpanOrA = /<(?:span|a)\b/i.test(maskedInner);
 
         if (hasNestedBlock) {
-          // Extract direct text slices around nested block children inside <section>/<div>
-          if ((t.tag === "section" || t.tag === "div") && popped.childBlockSpans.length > 0) {
+          // Extract direct text slices around nested block children inside <section>/<div>/<main>/<article>
+          if (
+            (t.tag === "section" || t.tag === "div" || t.tag === "main" || t.tag === "article") &&
+            popped.childBlockSpans.length > 0
+          ) {
             const spans = [...popped.childBlockSpans].sort((a, b) => a.start - b.start);
             let cur = popped.innerStart;
             const emitDirectSlice = (s, e) => {
               if (e <= s) return;
               const slice = rawText.slice(s, e);
-              const unmasked = Array.from(slice)
-                .map((ch, idx) => (proseMask[s + idx] ? " " : ch))
-                .join("");
+              const unmasked = applyMaskToUtf16(slice, proseMask, s, false);
               const plain = unmasked.replace(/<[^>]+>/g, "").trim();
               if (!plain) return;
               if (/<(?:td|th|dt|dd|summary|button|label|text)\b/i.test(unmasked)) return;
@@ -1803,7 +1935,17 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   }
   const scriptText = scriptBodies.join("\n");
 
-  applySuppressionDirectives(rawText, nonUiMask);
+  const codeOrScriptMask = new Uint8Array(len);
+  maskRegexOn(codeOrScriptMask, /<script\b[^>]*>[\s\S]*?<\/script>/gi);
+  maskRegexOn(codeOrScriptMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
+  maskRegexOn(codeOrScriptMask, /<pre\b[^>]*>[\s\S]*?<\/pre>/gi);
+  maskRegexOn(codeOrScriptMask, /<code\b[^>]*>[\s\S]*?<\/code>/gi);
+  maskRegexOn(codeOrScriptMask, /<samp\b[^>]*>[\s\S]*?<\/samp>/gi);
+  maskRegexOn(codeOrScriptMask, /<kbd\b[^>]*>[\s\S]*?<\/kbd>/gi);
+  maskRegexOn(codeOrScriptMask, /<template\b[^>]*>[\s\S]*?<\/template>/gi);
+  maskRegexOn(codeOrScriptMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
+
+  applySuppressionDirectives(rawText, nonUiMask, codeOrScriptMask);
   maskRegexOn(nonUiMask, /<!--[\s\S]*?-->/g);
   maskRegexOn(nonUiMask, /\{\/\*[\s\S]*?\*\/\}/g);
   maskRegexOn(nonUiMask, /<script\b[^>]*>[\s\S]*?<\/script>/gi);
@@ -1815,11 +1957,9 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(nonUiMask, /<template\b[^>]*>[\s\S]*?<\/template>/gi);
   maskRegexOn(nonUiMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
   const isJsx = format === "jsx" || format === "tsx";
-  maskElementsByAttr(rawText, nonUiMask, /\bdata-dislop-ignore\b/i, { jsx: isJsx });
+  maskElementsByAttr(rawText, nonUiMask, /^data-dislop-ignore$/i, { jsx: isJsx });
 
-  let maskedUiSource = Array.from(rawText)
-    .map((ch, idx) => (nonUiMask[idx] ? (ch === "\n" ? "\n" : " ") : ch))
-    .join("");
+  let maskedUiSource = applyMaskToUtf16(rawText, nonUiMask, 0, true);
   maskedUiSource = maskedUiSource.replace(
     /<style\b([^>]*)>([\s\S]*?)<\/style>/gi,
     (_all, attrs, body) => `<style${attrs}>${stripCssComments(body)}</style>`,
@@ -1831,10 +1971,10 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
 
   // Mask for JSON script suppression (does NOT mask <script> tags themselves)
   const jsonSuppressionMask = new Uint8Array(len);
-  applySuppressionDirectives(rawText, jsonSuppressionMask);
+  applySuppressionDirectives(rawText, jsonSuppressionMask, codeOrScriptMask);
   maskRegexOn(jsonSuppressionMask, /<!--[\s\S]*?-->/g);
   maskRegexOn(jsonSuppressionMask, /\{\/\*[\s\S]*?\*\/\}/g);
-  maskElementsByAttr(rawText, jsonSuppressionMask, /\bdata-dislop-ignore\b/i, { jsx: isJsx });
+  maskElementsByAttr(rawText, jsonSuppressionMask, /^data-dislop-ignore$/i, { jsx: isJsx });
 
   // Separate mask for nested inline exclusions inside prose blocks (masks <script>/<style> too, without masking <code>)
   const inlineIgnoreMask = new Uint8Array(jsonSuppressionMask);
@@ -1842,7 +1982,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(inlineIgnoreMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
   maskRegexOn(inlineIgnoreMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
 
-  // Extract <a ... href="..."> links outside masked regions using quote/brace-aware tag scanner
+  // Extract <a ... href="..."> links outside masked regions using quote/brace-aware tag + attribute parser
   const allMarkupTags = scanMarkupTags(rawText, { jsx: isJsx });
   const openAnchors = [];
   for (const t of allMarkupTags) {
@@ -1851,18 +1991,30 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
       openAnchors.push(t);
     } else if (t.isClose && t.tag === "a" && openAnchors.length > 0) {
       const openA = openAnchors.pop();
-      const attrs = openA.attrs || "";
-      const hrefMatch = attrs.match(/(?<![A-Za-z0-9_-])href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-      if (hrefMatch) {
-        const url = hrefMatch[1] ?? hrefMatch[2] ?? "";
+      const parsedAttrs = parseHtmlAttributes(openA.attrs);
+      const hrefAttr = parsedAttrs.find((a) => a.lowerName === "href" && a.hasValue);
+      if (hrefAttr) {
+        let url = hrefAttr.value;
+        if (hrefAttr.isJsxExpr) {
+          const strLit = url.trim().match(/^["']([^"']*)["']$/);
+          if (!strLit) continue;
+          url = strLit[1];
+        }
         const rawAnchor = rawText.slice(openA.start, t.end);
         const label = rawText.slice(openA.end, t.start).replace(/<[^>]+>/g, "").trim();
-        const hasHydrationAttr = /\b(?:id|data-[a-z0-9_-]+)\s*=/i.test(attrs);
+        const hasHydrationAttr = parsedAttrs.some(
+          (a) => a.lowerName === "id" || a.lowerName.startsWith("data-"),
+        );
         const isEmptyHydratedAnchor = url.trim() === "#" && label === "" && hasHydrationAttr;
-        const isInteractiveAnchor =
-          /\bon[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
-            attrs,
-          );
+        const isInteractiveAnchor = parsedAttrs.some(
+          (a) =>
+            a.lowerName === "onclick" ||
+            (a.lowerName === "role" && a.value.trim().toLowerCase() === "button") ||
+            a.lowerName === "data-bs-toggle" ||
+            a.lowerName === "data-toggle" ||
+            a.lowerName === "aria-controls" ||
+            a.lowerName === "aria-expanded",
+        );
         links.push({
           url,
           label,
@@ -1880,9 +2032,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   let bCounter = 0;
 
   for (const blk of blocks) {
-    const strippedInner = Array.from(blk.rawInner)
-      .map((ch, idx) => (inlineIgnoreMask[blk.innerStart + idx] ? (ch === "\n" ? "\n" : " ") : ch))
-      .join("");
+    const strippedInner = applyMaskToUtf16(blk.rawInner, inlineIgnoreMask, blk.innerStart, true);
     const pieces = normalizeHtmlInnerToPieces(strippedInner, blk.innerStart);
     if (pieces.length === 0) continue;
 

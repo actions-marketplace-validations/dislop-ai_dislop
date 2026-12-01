@@ -83,6 +83,10 @@ function toSarifArtifactUri(filePath) {
   const raw = String(filePath || "stdin");
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)) return raw;
   const normalized = raw.replace(/\\/g, "/");
+  if (normalized.startsWith("//")) {
+    const rest = normalized.slice(2).split("/").map((seg) => encodeURIComponent(seg));
+    return `file://${rest.join("/")}`;
+  }
   if (/^[a-zA-Z]:\//.test(normalized)) {
     const parts = normalized.split("/").map((seg, idx) => (idx === 0 ? seg : encodeURIComponent(seg)));
     return `file:///${parts.join("/")}`;

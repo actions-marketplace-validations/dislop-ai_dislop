@@ -32,7 +32,7 @@ const CORNER_QUOTE_RE = /「[^」\n]{1,32}」/g;
 const EM_DASH_ZH_RE = /——/;
 const TRAILING_TILDE_RE = /～(?=\s|$|[！!。，,？?])|[\u4e00-\u9fff]～/;
 const RANGE_TILDE_RE =
-  /(?:(?:星期|周|礼拜)[一二三四五六日天末]\s*～\s*(?:星期|周|礼拜)?[一二三四五六日天末]|[\d一二三四五六七八九十百千万两]+(?:[点时分月日号周年岁天次倍%元块万亿])?\s*～\s*[\d一二三四五六七八九十百千万两]+|[A-Za-z0-9]\s*～\s*[A-Za-z0-9])/g;
+  /(?:(?:星期|周|礼拜)[一二三四五六日天末](?:上午|下午|晚上|早|晚)?\s*～\s*(?:星期|周|礼拜)?[一二三四五六日天末](?:上午|下午|晚上|早|晚)?|[\d一二三四五六七八九十百千万两]+(?:[点时分月日号周年岁天次倍%元块万亿])?\s*～\s*[\d一二三四五六七八九十百千万两]+|[A-Za-z0-9]\s*～\s*[A-Za-z0-9])/g;
 const EMOJI_RE = /\p{Extended_Pictographic}/gu;
 
 function maskInlineAndQuotes(text) {
