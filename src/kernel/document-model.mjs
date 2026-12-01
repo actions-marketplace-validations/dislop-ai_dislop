@@ -230,6 +230,10 @@ function detectRawMarkdownLeaksInRun(text, segmentId, line, locator) {
       pattern: "code-fence",
       re: /(?:^|\n)[ \t]*```[a-zA-Z0-9_+-]*[ \t]*(?:\r?\n|$)|```[a-zA-Z0-9_+-]*\r?\n[\s\S]*?```/g,
     },
+    {
+      pattern: "markdown-table-sep",
+      re: /(?:^|\n)[ \t]*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?[ \t]*(?=\r?\n|$)/g,
+    },
   ];
   for (const { pattern, re } of rules) {
     let m;
@@ -572,8 +576,10 @@ function parseMarkdownOrText(rawText, filePath, format) {
     format,
     modality: FORMAT_TO_MODALITY[format] || "prose",
     language: detectDocumentLanguage(proseCorpus),
+    rawSource: rawText,
     segments,
     paragraphs,
+    links,
     artifacts: {
       links,
       codeBlocks,
@@ -801,18 +807,31 @@ function extractEnclosingOpeningTag(source, offset) {
   };
 }
 
-function collectUiSignals(rawSource, format, scriptText = "") {
+const KICKER_META_TEXT_RE =
+  /^(?:\d{4}[-/.]\d{1,2}(?:[-/.]\d{1,2})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:,?\s+\d{4})?|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|q[1-4]\s+\d{4}|\d{4}\s+q[1-4]|updated\b|published\b|\d+\s+min\s+read)$/i;
+
+const KICKER_DOC_NUMBERING_RE =
+  /^(?:(?:section|part|chapter|step|appendix|fig(?:ure)?|table|module|unit|phase|stage|act)\s+[a-z0-9IVXivx.-]+|\d+(?:\.\d+)*\.?|#\d+|v\d+(?:\.\d+)+)$/i;
+
+function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null) {
+  const ls = lineStarts || buildLineTable(rawSource);
   const purplePinkGradients = [];
   const glowBlobs = [];
   const pillBadges = [];
   const disabledButtonsWithoutTitle = [];
+  const disabledButtons = [];
+  const fakeFormSubmits = [];
+  const placeholderMedia = [];
+  const gradientHeadlines = [];
+  const eyebrowKickers = [];
   let missingSvgViewBox = false;
+  let missingSvgViewBoxLine = null;
 
   const twGradRe =
     /(?:from-(?:purple|indigo|violet)-\d{2,3}[^\n"']{0,60}(?:via|to)-(?:pink|fuchsia|cyan)-\d{2,3}|from-fuchsia-\d{2,3}[^\n"']{0,60}(?:via|to)-(?:indigo|purple|cyan)-\d{2,3})/gi;
   let m;
   while ((m = twGradRe.exec(rawSource)) !== null) {
-    purplePinkGradients.push({ text: m[0], offset: m.index });
+    purplePinkGradients.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
   }
 
   const cssGradRe = /(?:linear|radial)-gradient\([^)]*\)/gi;
@@ -820,7 +839,7 @@ function collectUiSignals(rawSource, format, scriptText = "") {
   const contrastNeonRe = /#(?:ec4899|d946ef|f43f5e|06b6d4|22d3ee)\b|\b(?:pink|magenta|fuchsia|cyan)\b/i;
   while ((m = cssGradRe.exec(rawSource)) !== null) {
     if (purpleHueRe.test(m[0]) && contrastNeonRe.test(m[0])) {
-      purplePinkGradients.push({ text: m[0], offset: m.index });
+      purplePinkGradients.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
     }
   }
 
@@ -831,13 +850,13 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     const hasPurpleStop = /#(?:8b5cf6|a855f7|6366f1|7c3aed)\b/i.test(block);
     const hasPinkOrCyanStop = /#(?:ec4899|d946ef|f43f5e|06b6d4)\b/i.test(block);
     if (hasPurpleStop && hasPinkOrCyanStop) {
-      purplePinkGradients.push({ text: block.slice(0, 120), offset: m.index });
+      purplePinkGradients.push({ text: block.slice(0, 120), offset: m.index, line: offsetToLine(ls, m.index) });
     }
   }
 
   const blobRe = /\bblur-3xl\b[^\n"']{0,80}\b(?:opacity-(?:20|30|40)|animate-pulse|rounded-full)\b/gi;
   while ((m = blobRe.exec(rawSource)) !== null) {
-    glowBlobs.push({ text: m[0], offset: m.index });
+    glowBlobs.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
   }
 
   const cssBlurRe = /filter\s*:\s*blur\(\s*(?:[4-9]\d|\d{3,})px\s*\)/gi;
@@ -846,13 +865,13 @@ function collectUiSignals(rawSource, format, scriptText = "") {
   while ((m = cssBlurRe.exec(rawSource)) !== null) {
     const ctx = extractCssRuleContext(rawSource, m.index);
     if (cssOrbCooccurRe.test(ctx.block)) {
-      glowBlobs.push({ text: m[0], offset: m.index });
+      glowBlobs.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
     }
   }
 
   const svgBlurRe = /<feGaussianBlur\b[^>]*\bstdDeviation\s*=\s*["']?(?:1[2-9]|[2-9]\d|\d{3,})\b[^>]*>/gi;
   while ((m = svgBlurRe.exec(rawSource)) !== null) {
-    glowBlobs.push({ text: m[0], offset: m.index });
+    glowBlobs.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
   }
 
   const tableCellRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["td", "th"]);
@@ -875,23 +894,62 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     if (!inner || isSquareAvatar || /^[A-Z]{1,2}$/.test(inner)) {
       continue;
     }
-    pillBadges.push({ text: m[0], offset: m.index });
+    pillBadges.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
   }
 
   for (const btn of extractButtonElements(rawSource)) {
     const attrList = parseButtonAttributes(btn.attrs);
-    if (
-      attrList.some(
-        (a) => a.lowerName === "title" || a.lowerName === "aria-label" || a.lowerName === "aria-describedby",
-      )
-    ) {
+    const hasTitle = attrList.some(
+      (a) => a.lowerName === "title" || a.lowerName === "aria-label" || a.lowerName === "aria-describedby",
+    );
+    const disabledAttr = attrList.find((a) => a.lowerName === "disabled");
+    const ariaDisabledAttr = attrList.find((a) => a.lowerName === "aria-disabled");
+    const isAriaDisabled = Boolean(
+      ariaDisabledAttr && unquoteAttrValue(ariaDisabledAttr.rawValue).toLowerCase() === "true",
+    );
+    const hasAriaDisabledWithTitle = isAriaDisabled && hasTitle;
+    const isHidden = attrList.some(
+      (a) =>
+        a.lowerName === "hidden" ||
+        (a.lowerName === "type" && unquoteAttrValue(a.rawValue).toLowerCase() === "hidden"),
+    );
+    const allowDisabled = attrList.some((a) => a.lowerName === "data-allow-disabled");
+    const btnLine = offsetToLine(ls, btn.offset);
+
+    if (!disabledAttr) {
+      if (hasAriaDisabledWithTitle) {
+        disabledButtons.push({
+          text: btn.fullText,
+          offset: btn.offset,
+          line: btnLine,
+          isHidden,
+          allowDisabled,
+          hasAriaDisabledWithTitle: true,
+        });
+      }
       continue;
     }
-    const disabledAttr = attrList.find((a) => a.lowerName === "disabled");
-    if (!disabledAttr) continue;
+
     if (disabledAttr.rawValue && disabledAttr.rawValue.startsWith("{") && disabledAttr.rawValue.endsWith("}")) {
       if (disabledAttr.rawValue.slice(1, -1).trim() !== "true") continue;
     }
+
+    if (hasTitle && !isAriaDisabled) {
+      continue;
+    }
+
+    if (isHidden || allowDisabled || hasAriaDisabledWithTitle) {
+      disabledButtons.push({
+        text: btn.fullText,
+        offset: btn.offset,
+        line: btnLine,
+        isHidden,
+        allowDisabled,
+        hasAriaDisabledWithTitle,
+      });
+      continue;
+    }
+
     if (
       format === "html" &&
       attrList.some((a) => a.lowerName === "onclick" || a.lowerName === "@click" || a.lowerName === "v-on:click")
@@ -920,7 +978,16 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     ) {
       continue;
     }
-    disabledButtonsWithoutTitle.push({ text: btn.fullText, offset: btn.offset });
+    const entry = {
+      text: btn.fullText,
+      offset: btn.offset,
+      line: btnLine,
+      isHidden: false,
+      allowDisabled: false,
+      hasAriaDisabledWithTitle: false,
+    };
+    disabledButtons.push(entry);
+    disabledButtonsWithoutTitle.push(entry);
   }
 
   if (format === "svg" && /<svg\b/i.test(rawSource)) {
@@ -933,6 +1000,7 @@ function collectUiSignals(rawSource, format, scriptText = "") {
       const isSmallIcon = wPx !== null && hPx !== null && wPx <= 48 && hPx <= 48;
       if (!isSmallIcon) {
         missingSvgViewBox = true;
+        missingSvgViewBoxLine = offsetToLine(ls, svgOpen.index ?? 0);
       }
     }
   }
@@ -941,6 +1009,7 @@ function collectUiSignals(rawSource, format, scriptText = "") {
   const backdropBlurRe =
     /\bbackdrop-blur(?:-(?:sm|md|lg|xl|2xl|3xl))?\b|backdrop-filter\s*:\s*blur\(/gi;
   let backdropBlurCount = 0;
+  let backdropBlurLine = null;
   while ((m = backdropBlurRe.exec(rawSource)) !== null) {
     const inCssCtx = format === "css" || isOffsetInRanges(m.index, styleRanges);
     if (inCssCtx) {
@@ -963,7 +1032,158 @@ function collectUiSignals(rawSource, format, scriptText = "") {
         }
       }
     }
+    if (backdropBlurLine === null) backdropBlurLine = offsetToLine(ls, m.index);
     backdropBlurCount += 1;
+  }
+
+  // Fake form submit detection (HTML/JSX/TSX)
+  if (format === "html" || format === "jsx" || format === "tsx") {
+    const combinedSrc = `${rawSource}\n${scriptText}`;
+    const hasRealNetworkOrAction =
+      /\b(?:fetch|axios|XMLHttpRequest|sendBeacon|useActionState|useFormState|trpc|graphql|apollo|supabase|firebase)\b|["']use server["']/i.test(
+        combinedSrc,
+      );
+    const hasPreventDefault = /\bpreventDefault\s*\(/.test(combinedSrc);
+    const hasStaticSuccessCopy =
+      /(?:thank\s+you|thanks\s+for\s+(?:subscribing|signing\s+up|reaching\s+out|contacting)|subscribed!|message\s+sent|you(?:'|&#39;|&apos;)?re\s+on\s+the\s+(?:list|waitlist)|we(?:'|&#39;|&apos;)?ll\s+be\s+in\s+touch|successfully\s+submitted|\u611f\u8c22\u8ba2\u9605|\u63d0\u4ea4\u6210\u529f|\u6d88\u606f\u5df2\u53d1\u9001)/i.test(
+        combinedSrc,
+      );
+    if (!hasRealNetworkOrAction && hasPreventDefault && hasStaticSuccessCopy) {
+      const formRe = /<form\b([^>]*)>/gi;
+      while ((m = formRe.exec(rawSource)) !== null) {
+        const attrs = m[1] || "";
+        const actionMatch = attrs.match(/\baction\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/i);
+        const actionVal = actionMatch ? (actionMatch[1] ?? actionMatch[2] ?? actionMatch[3] ?? "").trim() : "";
+        if (actionVal && actionVal !== "#") continue;
+        const hasSubmitBinding =
+          /\bonSubmit\s*=|\bonsubmit\s*=/i.test(attrs) ||
+          /addEventListener\s*\(\s*["']submit["']/i.test(combinedSrc);
+        if (hasSubmitBinding) {
+          fakeFormSubmits.push({
+            text: m[0].slice(0, 120),
+            offset: m.index,
+            line: offsetToLine(ls, m.index),
+            reason: "Form calls preventDefault() with static confirmation copy and no network/action submission.",
+          });
+        }
+      }
+    }
+
+    // Placeholder media src detection
+    const imgRe = /<img\b([^>]*?)\/?>/gi;
+    const unsplashCounts = new Map();
+    while ((m = imgRe.exec(rawSource)) !== null) {
+      const attrs = m[1] || "";
+      const srcMatch = attrs.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      if (!srcMatch) continue;
+      const srcVal = (srcMatch[1] ?? srcMatch[2] ?? "").trim();
+      const line = offsetToLine(ls, m.index);
+      if (srcVal === "") {
+        placeholderMedia.push({ text: m[0].slice(0, 120), src: "", offset: m.index, line, reason: "empty-src" });
+        continue;
+      }
+      if (
+        /(?:^\/api\/placeholder\/|(?:^https?:\/\/)?(?:via\.placeholder\.com|placehold\.co|placehold\.it|placeholder\.com|dummyimage\.com|picsum\.photos)\b)/i.test(
+          srcVal,
+        )
+      ) {
+        placeholderMedia.push({
+          text: m[0].slice(0, 120),
+          src: srcVal,
+          offset: m.index,
+          line,
+          reason: "placeholder-service",
+        });
+        continue;
+      }
+      if (/^data:image\/svg\+xml/i.test(srcVal)) {
+        let decodedSvg = srcVal;
+        try {
+          decodedSvg = decodeURIComponent(srcVal);
+        } catch {
+          // keep raw
+        }
+        const hasRealArt = /<(?:path|circle|polygon|polyline|ellipse|line|image)\b/i.test(decodedSvg);
+        const isBlankPlaceholder =
+          decodedSvg.length < 400 && (!hasRealArt || /\bplaceholder\b/i.test(decodedSvg));
+        if (isBlankPlaceholder) {
+          placeholderMedia.push({
+            text: m[0].slice(0, 120),
+            src: srcVal.slice(0, 80),
+            offset: m.index,
+            line,
+            reason: "blank-svg-data-uri",
+          });
+          continue;
+        }
+      }
+      if (/unsplash\.com\/photo-[a-zA-Z0-9_-]+/i.test(srcVal)) {
+        const normUrl = srcVal.split("?")[0];
+        const prev = unsplashCounts.get(normUrl);
+        if (prev) {
+          prev.count += 1;
+        } else {
+          unsplashCounts.set(normUrl, { count: 1, text: m[0].slice(0, 120), src: srcVal, offset: m.index, line });
+        }
+      }
+    }
+    for (const info of unsplashCounts.values()) {
+      if (info.count >= 3) {
+        placeholderMedia.push({
+          text: info.text,
+          src: info.src,
+          count: info.count,
+          offset: info.offset,
+          line: info.line,
+          reason: "duplicate-stock-photo",
+        });
+      }
+    }
+
+    // Gradient text headlines (<h1> / <h2> with bg-clip-text + gradient)
+    const gradHeadRe = /<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+    while ((m = gradHeadRe.exec(rawSource)) !== null) {
+      const full = m[0];
+      const hasTwClipGrad =
+        /\bbg-clip-text\b/i.test(full) &&
+        (/\btext-transparent\b/i.test(full) || /\bbg-gradient-to-[a-z]+\b/i.test(full)) &&
+        (/\bbg-gradient-to-[a-z]+\b/i.test(full) || /\bfrom-[a-z]+-\d{2,3}\b/i.test(full));
+      const hasCssClipGrad =
+        /(?:-webkit-)?background-clip\s*:\s*text/i.test(full) && /(?:linear|radial)-gradient\(/i.test(full);
+      if (hasTwClipGrad || hasCssClipGrad) {
+        gradientHeadlines.push({
+          text: full.slice(0, 120),
+          offset: m.index,
+          line: offsetToLine(ls, m.index),
+        });
+      }
+    }
+
+    // Eyebrow kickers directly preceding <h1>/<h2>/<h3> (exempting <time>, <figcaption>, <th>, <label>, and dated/numbered metadata)
+    const exemptKickerRanges = buildTagBodyRanges(rawSource, ["td", "th", "figcaption", "label", "time"]);
+    const eyebrowRe = /<(span|p|div)\b([^>]*)>([^<]{1,60})<\/\1>\s*(?=<h[1-3]\b)/gi;
+    while ((m = eyebrowRe.exec(rawSource)) !== null) {
+      if (isOffsetInRanges(m.index, exemptKickerRanges)) continue;
+      const attrs = m[2] || "";
+      const innerText = decodeXmlEntities(m[3]).trim();
+      if (!innerText) continue;
+      if (KICKER_META_TEXT_RE.test(innerText) || KICKER_DOC_NUMBERING_RE.test(innerText)) continue;
+      const isTwEyebrow =
+        /\buppercase\b/i.test(attrs) &&
+        (/\btracking-(?:wider|widest|\[[^\]]+\])\b/i.test(attrs) || /\btext-(?:xs|\[1[012]px\])\b/i.test(attrs));
+      const isNamedEyebrow = /\bclass(?:Name)?\s*=\s*["'][^"']*\b(?:eyebrow|kicker|section-label|overline)\b[^"']*["']/i.test(
+        attrs,
+      );
+      const isCssEyebrow =
+        /text-transform\s*:\s*uppercase/i.test(attrs) && /letter-spacing\s*:/i.test(attrs);
+      if (isTwEyebrow || isNamedEyebrow || isCssEyebrow) {
+        eyebrowKickers.push({
+          text: innerText,
+          offset: m.index,
+          line: offsetToLine(ls, m.index),
+        });
+      }
+    }
   }
 
   return {
@@ -971,8 +1191,15 @@ function collectUiSignals(rawSource, format, scriptText = "") {
     glowBlobs,
     pillBadges,
     disabledButtonsWithoutTitle,
+    disabledButtons,
+    fakeFormSubmits,
+    placeholderMedia,
+    gradientHeadlines,
+    eyebrowKickers,
     missingSvgViewBox,
+    ...(missingSvgViewBoxLine !== null ? { missingSvgViewBoxLine } : {}),
     backdropBlurCount,
+    ...(backdropBlurLine !== null ? { backdropBlurLine } : {}),
   };
 }
 
@@ -1012,6 +1239,7 @@ const PROSE_ELEMENT_TAGS = new Set([
   "button",
   "label",
   "text",
+  "section",
   "div",
   "span",
   "a",
@@ -1079,11 +1307,12 @@ function collectHtmlProseBlocks(rawText, proseMask) {
           /<(?:div|section|article|main|header|footer|nav|aside|ul|ol|dl|table|thead|tbody|tr|p|h[1-6]|li|blockquote|pre|figure|figcaption|form|svg)\b/i.test(
             rawInner,
           );
-        const hasNestedInlineContainer = /<(?:td|th|dt|dd|summary|button|label|text|span|a)\b/i.test(rawInner);
+        const hasNestedStructOrControl = /<(?:td|th|dt|dd|summary|button|label|text)\b/i.test(rawInner);
+        const hasNestedInlineSpanOrA = /<(?:span|a)\b/i.test(rawInner);
 
-        if (tag === "div" && (hasNestedBlock || hasNestedInlineContainer)) break;
-        if ((tag === "span" || tag === "a") && (hasNestedBlock || hasNestedInlineContainer)) break;
         if (hasNestedBlock) break;
+        if ((tag === "div" || tag === "section") && hasNestedStructOrControl) break;
+        if ((tag === "span" || tag === "a") && (hasNestedStructOrControl || hasNestedInlineSpanOrA)) break;
 
         candidates.push({
           tag,
@@ -1145,6 +1374,135 @@ function normalizeHtmlInnerToPieces(rawInner, innerOffset) {
   return out;
 }
 
+const JSON_SKIP_KEYS = new Set([
+  "id",
+  "uid",
+  "uuid",
+  "key",
+  "slug",
+  "url",
+  "href",
+  "src",
+  "path",
+  "icon",
+  "color",
+  "colour",
+  "class",
+  "classname",
+  "style",
+  "type",
+  "format",
+  "version",
+  "hash",
+  "token",
+  "checksum",
+  "mime",
+  "mimetype",
+  "locale",
+  "lang",
+  "language",
+]);
+
+function isHumanReadableProseString(str) {
+  const t = String(str || "").trim();
+  if (t.length < 4) return false;
+  if (/\[(?:TODO|TBD|FIXME|XXX)(?:[:\s][^\][\n]{0,60})?\]|\u5f85\u8865\u5145|\u5f85\u586b\u5199/i.test(t)) {
+    return true;
+  }
+  if (/^(?:https?:\/\/|mailto:|tel:|data:|\/[A-Za-z0-9._~/-]*$|\.{1,2}\/)/i.test(t)) return false;
+  if (/^#[0-9a-f]{3,8}$/i.test(t)) return false;
+  if (/^[0-9a-f]{6,}$/i.test(t) || /^[0-9a-f-]{32,36}$/i.test(t)) return false;
+  if (/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.test(t)) {
+    return false;
+  }
+  if (/^[+-]?\d+(?:[.,]\d+)?%?(?:\s*(?:ms|s|px|em|rem|kb|mb|gb|tb))?$/i.test(t)) return false;
+  const cjkCount = (t.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (cjkCount >= 2) return true;
+  if (/^[A-Za-z0-9_.:/\\-]+$/.test(t)) return false;
+  const words = t.match(/[A-Za-z]{2,}/g) || [];
+  return words.length >= 2 && /\s/.test(t);
+}
+
+function collectJsonProseEntries(rawText, suppressionMask, lineStarts) {
+  const results = [];
+  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let sm;
+  while ((sm = scriptRe.exec(rawText)) !== null) {
+    if (suppressionMask[sm.index]) continue;
+    const attrs = sm[1] || "";
+    if (!/\btype\s*=\s*(?:"application\/json(?:\s*;[^"]*)?"|'application\/json(?:\s*;[^']*)?')/i.test(attrs)) {
+      continue;
+    }
+    const body = sm[2] || "";
+    const bodyStart = sm.index + sm[0].indexOf(">") + 1;
+    let parsed;
+    try {
+      parsed = JSON.parse(body);
+    } catch {
+      continue;
+    }
+    const maxItems = 2000;
+    const walk = (node, depth, keyName) => {
+      if (depth > 20 || results.length >= maxItems || node === null || node === undefined) return;
+      if (typeof node === "string") {
+        const lowerKey = String(keyName || "").toLowerCase();
+        const hasPlaceholder = /\[(?:TODO|TBD|FIXME|XXX)|\u5f85\u8865\u5145/i.test(node);
+        if (JSON_SKIP_KEYS.has(lowerKey) && !hasPlaceholder) return;
+        if (!isHumanReadableProseString(node)) return;
+        let offset = bodyStart;
+        const encoded = JSON.stringify(node);
+        const foundIdx = body.indexOf(encoded);
+        if (foundIdx !== -1) {
+          offset = bodyStart + foundIdx + 1;
+        } else {
+          const rawIdx = body.indexOf(node.slice(0, 24));
+          if (rawIdx !== -1) offset = bodyStart + rawIdx;
+        }
+        results.push({
+          text: node.trim(),
+          offset,
+          line: offsetToLine(lineStarts, offset),
+          meta: { source: "json" },
+        });
+        return;
+      }
+      if (Array.isArray(node)) {
+        for (const item of node) {
+          walk(item, depth + 1, keyName);
+        }
+        return;
+      }
+      if (typeof node === "object") {
+        for (const [k, v] of Object.entries(node)) {
+          walk(v, depth + 1, k);
+        }
+      }
+    };
+    walk(parsed, 0, "");
+  }
+  return results;
+}
+
+function collectBilingualAttrEntries(rawText, proseMask, lineStarts) {
+  const results = [];
+  const attrRe = /\bdata-(en|zh)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+  let am;
+  while ((am = attrRe.exec(rawText)) !== null) {
+    if (proseMask[am.index]) continue;
+    const langHint = am[1].toLowerCase();
+    const rawVal = am[2] ?? am[3] ?? "";
+    const decoded = decodeXmlEntities(rawVal).trim();
+    if (!isHumanReadableProseString(decoded)) continue;
+    results.push({
+      text: decoded,
+      offset: am.index,
+      line: offsetToLine(lineStarts, am.index),
+      meta: { source: "attr", langHint },
+    });
+  }
+  return results;
+}
+
 function parseMarkupOrStylesheet(rawText, filePath, format) {
   const lineStarts = buildLineTable(rawText);
   const links = [];
@@ -1154,14 +1512,17 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   const paragraphs = [];
 
   if (format === "css") {
-    const uiSignals = collectUiSignals(stripCssComments(rawText), format);
+    const uiSignals = collectUiSignals(stripCssComments(rawText), format, "", lineStarts);
     return {
       filePath,
       format,
       modality: "web-ui",
       language: "en",
+      rawSource: rawText,
       segments,
       paragraphs,
+      links,
+      uiSignals,
       artifacts: {
         links,
         codeBlocks,
@@ -1207,7 +1568,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
     /<style\b([^>]*)>([\s\S]*?)<\/style>/gi,
     (_all, attrs, body) => `<style${attrs}>${stripCssComments(body)}</style>`,
   );
-  const uiSignals = collectUiSignals(maskedUiSource, format, scriptText);
+  const uiSignals = collectUiSignals(maskedUiSource, format, scriptText, lineStarts);
 
   const proseMask = new Uint8Array(nonUiMask);
   maskRegexOn(proseMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
@@ -1225,15 +1586,20 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   let am;
   while ((am = anchorRe.exec(rawText)) !== null) {
     if (nonUiMask[am.index]) continue;
-    const hrefMatch = am[1].match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    const attrs = am[1] || "";
+    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
     if (hrefMatch) {
       const url = hrefMatch[1] ?? hrefMatch[2] ?? "";
+      const label = am[2].replace(/<[^>]+>/g, "").trim();
+      const hasHydrationAttr = /\b(?:id|data-[a-z0-9_-]+)\s*=/i.test(attrs);
+      const isEmptyHydratedAnchor = url.trim() === "#" && label === "" && hasHydrationAttr;
       links.push({
         url,
-        label: am[2].replace(/<[^>]+>/g, "").trim(),
+        label,
         raw: am[0],
         line: offsetToLine(lineStarts, am.index),
         locator: { kind: "html-span", start: am.index, end: am.index + am[0].length },
+        ...(isEmptyHydratedAnchor ? { isEmptyHydratedAnchor: true } : {}),
       });
     }
   }
@@ -1315,14 +1681,76 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
     }
   }
 
+  // Extract human-readable prose from <script type="application/json"> and data-en / data-zh attributes
+  if (format === "html" || format === "jsx" || format === "tsx") {
+    const extraEntries = [
+      ...collectJsonProseEntries(rawText, inlineIgnoreMask, lineStarts),
+      ...collectBilingualAttrEntries(rawText, proseMask, lineStarts),
+    ];
+    for (const entry of extraEntries) {
+      bCounter += 1;
+      const blockId = `B${bCounter}`;
+      const sentenceSpans = splitParagraphIntoSentences(entry.text);
+      if (sentenceSpans.length === 0) continue;
+
+      const segIds = [];
+      let sCounter = 0;
+      for (const sp of sentenceSpans) {
+        sCounter += 1;
+        const id = `${blockId}-S${sCounter}`;
+        const locator = {
+          kind: "html-readonly",
+          start: entry.offset,
+          end: entry.offset + sp.text.length,
+        };
+        segIds.push(id);
+        segments.push({
+          id,
+          paragraphId: blockId,
+          blockKind: "paragraph",
+          line: entry.line,
+          text: sp.text,
+          locator,
+          meta: entry.meta,
+        });
+        const maskedForLeakCheck = sp.text.replace(/`+[^`]+`+/g, (cm) => " ".repeat(cm.length));
+        rawFormattingLeaks.push(...detectRawMarkdownLeaksInRun(maskedForLeakCheck, id, entry.line, locator));
+      }
+
+      paragraphs.push({
+        id: blockId,
+        blockKind: "paragraph",
+        line: entry.line,
+        text: entry.text,
+        segmentIds: segIds,
+        meta: entry.meta,
+        locator: {
+          kind: "html-readonly",
+          start: entry.offset,
+          end: entry.offset + entry.text.length,
+        },
+      });
+    }
+  }
+
+  const extractedProseChars = segments.reduce((sum, s) => sum + s.text.trim().length, 0);
+  const lowCoverageWarning =
+    format === "html" && rawText.length > 20000 && extractedProseChars < 200
+      ? `Low prose coverage: extracted only ${extractedProseChars} characters from ${(rawText.length / 1024).toFixed(1)} KB HTML (content may be JS-rendered or dynamically hydrated).`
+      : null;
+
   const proseCorpus = segments.map((s) => s.text).join("\n");
   return {
     filePath,
     format,
     modality: FORMAT_TO_MODALITY[format] || "web-ui",
     language: proseCorpus ? detectDocumentLanguage(proseCorpus) : "en",
+    rawSource: rawText,
+    ...(lowCoverageWarning ? { lowCoverageWarning } : {}),
     segments,
     paragraphs,
+    links,
+    uiSignals,
     artifacts: {
       links,
       codeBlocks,
@@ -1332,14 +1760,48 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   };
 }
 
-function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart) {
+const DOCX_CODE_STYLE_RE = /^(?:Code|SourceCode|CodeBlock|CodeChar|HTMLPreformatted|VerbatimChar|MacroText)$/i;
+
+const DOCX_BROKEN_FIELD_RE =
+  /(?:Error!\s*(?:Reference source not found|Bookmark not defined|Filename not specified|Hyperlink reference not valid|Not a valid bookmark self-reference|Unknown switch argument)\.?|\u9519\u8bef\uff01\s*(?:\u672a\u627e\u5230\u5f15\u7528\u6e90|\u672a\u5b9a\u4e49\u4e66\u7b7e)\u3002?)/gi;
+
+const DOCX_HF_BRACKET_PLACEHOLDER_RE =
+  /(?:\[(?:Company(?:\s+Name)?|Client(?:\s+Name)?|Date|Confidential|Document\s+Title|Project\s+Name|Author|Version|Subtitle|Header|Footer|TODO|TBD|Insert[^\]]{0,40})\]|(?:\[|\u3010)(?:\u516c\u53f8\u540d\u79f0|\u5ba2\u6237\u540d\u79f0|\u65e5\u671f|\u6587\u6863\u6807\u9898|\u9879\u76ee\u540d\u79f0|\u5f85\u8865\u5145|\u5f85\u586b\u5199)(?:\]|\u3011))/gi;
+
+const DOCX_HF_EXACT_PLACEHOLDER_RE =
+  /^(?:Document Title|Type the document title|Type the document subtitle|Click here to enter text\.?|\[Type here\]|Company Name|\u952e\u5165\u6587\u6863\u6807\u9898|\u5355\u51fb\u6b64\u5904\u8f93\u5165\u6587\u5b57\u3002?)$/i;
+
+const PPTX_UNREPLACED_PLACEHOLDER_RE =
+  /^(?:Click to add title|Click to add subtitle|Click to add text|Click to add notes|Click icon to add picture|Click to edit Master title style|Click to edit Master text styles|\u5355\u51fb\u6b64\u5904\u6dfb\u52a0\u6807\u9898|\u5355\u51fb\u6b64\u5904\u6dfb\u52a0\u526f\u6807\u9898|\u5355\u51fb\u6b64\u5904\u6dfb\u52a0\u6587\u672c|\u5355\u51fb\u6b64\u5904\u6dfb\u52a0\u5907\u6ce8|\u70b9\u51fb\u6b64\u5904\u6dfb\u52a0\u6807\u9898|\u70b9\u51fb\u6b64\u5904\u6dfb\u52a0\u526f\u6807\u9898|\u70b9\u51fb\u6b64\u5904\u6dfb\u52a0\u6587\u672c|\u6309\u4e00\u4e0b\u4ee5\u65b0\u589e\u6a19\u984c|\u6309\u4e00\u4e0b\u4ee5\u65b0\u589e\u526f\u6a19\u984c|\u6309\u4e00\u4e0b\u4ee5\u65b0\u589e\u6587\u5b57)$/i;
+
+function isDocxCodeStyleParagraph(pXml) {
+  const pStyleMatch = pXml.match(/<w:pStyle\b[^>]*\bw:val="([^"]+)"/i);
+  if (pStyleMatch && DOCX_CODE_STYLE_RE.test(pStyleMatch[1].trim())) {
+    return true;
+  }
+  const runs = Array.from(pXml.matchAll(/<w:r\b[^>]*>([\s\S]*?)<\/w:r>/g)).filter((rm) =>
+    /<w:t(?:\s+[^>]*)?>[\s\S]*?<\/w:t>/.test(rm[1]),
+  );
+  if (runs.length === 0) return false;
+  return runs.every((rm) => {
+    const rStyle = rm[1].match(/<w:rStyle\b[^>]*\bw:val="([^"]+)"/i);
+    return Boolean(rStyle && DOCX_CODE_STYLE_RE.test(rStyle[1].trim()));
+  });
+}
+
+function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, options = {}) {
+  const { zone = null, speakerNoteSlideIndex = null } = options;
   const pTagRe = nsPrefix === "w" ? /<w:p\b[^>]*>[\s\S]*?<\/w:p>/g : /<a:p\b[^>]*>[\s\S]*?<\/a:p>/g;
-  const tTagRe = nsPrefix === "w" ? /<w:t(?:\s+[^>]*)?>([\s\S]*?)<\/w:t>/g : /<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>/g;
+  const tokenRe =
+    nsPrefix === "w"
+      ? /<w:t(?:\s+[^>]*)?>([\s\S]*?)<\/w:t>|(<w:(?:br|cr)\b[^>]*\/?>)|(<w:tab\b[^>]*\/?>)/g
+      : /<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>|(<a:br\b[^>]*\/?>)/g;
 
   const segments = [];
   const paragraphs = [];
   const leaks = [];
   let bCounter = bCounterStart;
+  let noteSegCounter = 0;
   let pOrd = 0;
   let pm;
 
@@ -1349,16 +1811,35 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart) {
     pOrd += 1;
 
     const runTexts = [];
+    let hasBreakOrTab = false;
     let tm;
-    tTagRe.lastIndex = 0;
-    while ((tm = tTagRe.exec(pXml)) !== null) {
-      runTexts.push(decodeXmlEntities(tm[1]));
+    tokenRe.lastIndex = 0;
+    while ((tm = tokenRe.exec(pXml)) !== null) {
+      if (tm[1] !== undefined) {
+        runTexts.push(decodeXmlEntities(tm[1]));
+      } else if (tm[2] !== undefined) {
+        runTexts.push("\n");
+        hasBreakOrTab = true;
+      } else if (tm[3] !== undefined) {
+        runTexts.push(" ");
+        hasBreakOrTab = true;
+      }
     }
     const joined = runTexts.join("");
     if (!joined.trim()) continue;
 
+    const isCodeStyle = nsPrefix === "w" ? isDocxCodeStyleParagraph(pXml) : false;
+    const meta = {};
+    if (zone) meta.zone = zone;
+    if (isCodeStyle) meta.isCodeStyle = true;
+    if (speakerNoteSlideIndex !== null) {
+      meta.isSpeakerNote = true;
+      meta.slideIndex = speakerNoteSlideIndex;
+    }
+    const hasMeta = Object.keys(meta).length > 0;
+
     bCounter += 1;
-    const blockId = `B${bCounter}`;
+    const blockId = speakerNoteSlideIndex !== null ? `S${speakerNoteSlideIndex}-NP${pIdx + 1}` : `B${bCounter}`;
     const sentenceSpans = splitParagraphIntoSentences(joined);
     if (sentenceSpans.length === 0) continue;
 
@@ -1366,14 +1847,23 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart) {
     let sCounter = 0;
     for (const sp of sentenceSpans) {
       sCounter += 1;
-      const id = `${blockId}-S${sCounter}`;
+      let id;
+      let displayLocator = null;
+      if (speakerNoteSlideIndex !== null) {
+        noteSegCounter += 1;
+        id = `S${speakerNoteSlideIndex}-N${noteSegCounter}`;
+        displayLocator = `[${id}]`;
+      } else {
+        id = `${blockId}-S${sCounter}`;
+      }
       const locator = {
-        kind: "ooxml-span",
+        kind: hasBreakOrTab ? "ooxml-readonly" : "ooxml-span",
         entryName,
         nsPrefix,
         paragraphOrd: pIdx,
         charStart: sp.relStart,
         charEnd: sp.relEnd,
+        ...(displayLocator ? { display: displayLocator } : {}),
       };
       segIds.push(id);
       segments.push({
@@ -1381,16 +1871,20 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart) {
         paragraphId: blockId,
         text: sp.text,
         locator,
+        ...(hasMeta ? { meta } : {}),
       });
-      leaks.push(...detectRawMarkdownLeaksInRun(sp.text, id, undefined, locator));
+      if (!isCodeStyle) {
+        leaks.push(...detectRawMarkdownLeaksInRun(sp.text, id, undefined, locator));
+      }
     }
 
     paragraphs.push({
       id: blockId,
       text: joined,
       segmentIds: segIds,
+      ...(hasMeta ? { meta } : {}),
       locator: {
-        kind: "ooxml-span",
+        kind: hasBreakOrTab ? "ooxml-readonly" : "ooxml-span",
         entryName,
         nsPrefix,
         paragraphOrd: pIdx,
@@ -1418,6 +1912,101 @@ function parseRelsHyperlinks(relsXml) {
     }
   }
   return links;
+}
+
+function resolvePptxNotesEntry(xmlEntries, slideEntryName, relsXml) {
+  if (relsXml) {
+    const relRe = /<Relationship\b([^>]*?)\/?>/gi;
+    let m;
+    while ((m = relRe.exec(relsXml)) !== null) {
+      const attrs = m[1];
+      if (!/Type="[^"]*\/notesSlide"/i.test(attrs)) continue;
+      const targetMatch = attrs.match(/\bTarget="([^"]+)"/i);
+      if (targetMatch) {
+        const rawTarget = targetMatch[1].trim();
+        const normalized = path.posix.normalize(path.posix.join("ppt/slides", rawTarget)).replace(/^\/+/, "");
+        if (xmlEntries[normalized]) return normalized;
+        const alt = rawTarget.replace(/^\/+/, "");
+        if (xmlEntries[alt]) return alt;
+      }
+    }
+  }
+  const numMatch = slideEntryName.match(/slide(\d+)\.xml$/i);
+  if (numMatch) {
+    const fallback = `ppt/notesSlides/notesSlide${numMatch[1]}.xml`;
+    if (xmlEntries[fallback]) return fallback;
+  }
+  return null;
+}
+
+function stripPptxSlideNumberPlaceholderShapes(notesXml) {
+  return notesXml.replace(/<p:sp\b[\s\S]*?<\/p:sp>/g, (spBlock) => {
+    if (/<p:ph\b[^>]*\btype\s*=\s*["']sldNum["']/i.test(spBlock)) {
+      return "";
+    }
+    return spBlock;
+  });
+}
+
+function parsePptxSlideDimensions(presXml) {
+  if (!presXml) return null;
+  const m = presXml.match(/<p:sldSz\b([^>]*)\/?>/i);
+  if (!m) return null;
+  const cxM = m[1].match(/\bcx="(\d+)"/i);
+  const cyM = m[1].match(/\bcy="(\d+)"/i);
+  if (!cxM || !cyM) return null;
+  const cx = Number(cxM[1]);
+  const cy = Number(cyM[1]);
+  return cx > 0 && cy > 0 ? { cx, cy } : null;
+}
+
+function detectPptxShapeOverflows(slideXml, slideIndex, slideDims) {
+  const overflows = [];
+  if (!slideDims) return overflows;
+  const { cx: slideCx, cy: slideCy } = slideDims;
+  // Ignore grouped shapes (<p:grpSp>) whose child coords are in group-local EMU space
+  const topLevelXml = slideXml.replace(/<p:grpSp\b[\s\S]*?<\/p:grpSp>/g, "");
+  const spRe = /<p:sp\b[\s\S]*?<\/p:sp>/g;
+  let m;
+  while ((m = spRe.exec(topLevelXml)) !== null) {
+    const spXml = m[0];
+    const tMatches = [...spXml.matchAll(/<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>/g)];
+    const shapeText = tMatches.map((tm) => decodeXmlEntities(tm[1])).join("").trim();
+    if (!shapeText) continue;
+
+    const spPrMatch = spXml.match(/<p:spPr\b[^>]*>([\s\S]*?)<\/p:spPr>/);
+    if (!spPrMatch) continue;
+    const xfrmMatch = spPrMatch[1].match(/<a:xfrm\b[^>]*>([\s\S]*?)<\/a:xfrm>/);
+    if (!xfrmMatch) continue;
+    const offMatch = xfrmMatch[1].match(/<a:off\b([^>]*)\/?>/);
+    const extMatch = xfrmMatch[1].match(/<a:ext\b([^>]*)\/?>/);
+    if (!offMatch || !extMatch) continue;
+
+    const xM = offMatch[1].match(/\bx="(-?\d+)"/);
+    const yM = offMatch[1].match(/\by="(-?\d+)"/);
+    const cxM = extMatch[1].match(/\bcx="(\d+)"/);
+    const cyM = extMatch[1].match(/\bcy="(\d+)"/);
+    if (!xM || !yM || !cxM || !cyM) continue;
+
+    const x = Number(xM[1]);
+    const y = Number(yM[1]);
+    const cx = Number(cxM[1]);
+    const cy = Number(cyM[1]);
+
+    const reasons = [];
+    if (x < 0) reasons.push("left edge overflow (x < 0)");
+    if (y < 0) reasons.push("top edge overflow (y < 0)");
+    if (x + cx > slideCx * 1.02) reasons.push("right edge overflow (x + cx > slide width)");
+    if (y + cy > slideCy * 1.02) reasons.push("bottom edge overflow (y + cy > slide height)");
+    if (reasons.length > 0) {
+      overflows.push({
+        slideIndex,
+        text: shapeText.slice(0, 100),
+        reason: reasons.join("; "),
+      });
+    }
+  }
+  return overflows;
 }
 
 function resolvePptxSlideOrder(xmlEntries) {
@@ -1460,6 +2049,12 @@ function parseOoxmlDocument(buffer, filePath, format) {
   const paragraphs = [];
   const rawFormattingLeaks = [];
   const links = [];
+  const ooxmlSignals = {
+    unreplacedPlaceholders: [],
+    shapeOverflows: [],
+    brokenFieldRefs: [],
+    headerFooterPlaceholders: [],
+  };
   let bCounter = 0;
 
   if (format === "docx") {
@@ -1467,11 +2062,78 @@ function parseOoxmlDocument(buffer, filePath, format) {
     if (!docXml) {
       throw new Error("Invalid .docx archive: missing word/document.xml");
     }
-    const res = parseOoxmlParagraphsFromXml(docXml, "word/document.xml", "w", bCounter);
-    segments.push(...res.segments);
-    paragraphs.push(...res.paragraphs);
-    rawFormattingLeaks.push(...res.leaks);
-    links.push(...parseRelsHyperlinks(xmlEntries["word/_rels/document.xml.rels"]));
+
+    const sortXmlByNum = (re) =>
+      Object.keys(xmlEntries)
+        .filter((k) => re.test(k))
+        .sort((a, b) => {
+          const na = parseInt(a.match(/(\d+)\.xml$/i)?.[1] || "0", 10);
+          const nb = parseInt(b.match(/(\d+)\.xml$/i)?.[1] || "0", 10);
+          return na - nb;
+        });
+
+    const docxParts = [
+      { entryName: "word/document.xml", zone: null, relsName: "word/_rels/document.xml.rels" },
+      ...sortXmlByNum(/^word\/header\d*\.xml$/i).map((entryName) => ({
+        entryName,
+        zone: "header",
+        relsName: `word/_rels/${path.basename(entryName)}.rels`,
+      })),
+      ...sortXmlByNum(/^word\/footer\d*\.xml$/i).map((entryName) => ({
+        entryName,
+        zone: "footer",
+        relsName: `word/_rels/${path.basename(entryName)}.rels`,
+      })),
+      ...(xmlEntries["word/footnotes.xml"]
+        ? [{ entryName: "word/footnotes.xml", zone: "footnote", relsName: "word/_rels/footnotes.xml.rels" }]
+        : []),
+    ];
+
+    for (const part of docxParts) {
+      const xml = xmlEntries[part.entryName];
+      if (!xml) continue;
+      const res = parseOoxmlParagraphsFromXml(xml, part.entryName, "w", bCounter, {
+        zone: part.zone,
+      });
+      bCounter = res.nextBCounter;
+      segments.push(...res.segments);
+      paragraphs.push(...res.paragraphs);
+      rawFormattingLeaks.push(...res.leaks);
+      if (part.relsName && xmlEntries[part.relsName]) {
+        links.push(...parseRelsHyperlinks(xmlEntries[part.relsName]));
+      }
+
+      for (const para of res.paragraphs) {
+        const text = para.text;
+        DOCX_BROKEN_FIELD_RE.lastIndex = 0;
+        let fm;
+        while ((fm = DOCX_BROKEN_FIELD_RE.exec(text)) !== null) {
+          ooxmlSignals.brokenFieldRefs.push({
+            text: fm[0].trim(),
+            location: part.entryName,
+          });
+        }
+        if (part.zone === "header" || part.zone === "footer") {
+          const trimmed = text.trim();
+          let matchedBracket = false;
+          DOCX_HF_BRACKET_PLACEHOLDER_RE.lastIndex = 0;
+          let hm;
+          while ((hm = DOCX_HF_BRACKET_PLACEHOLDER_RE.exec(text)) !== null) {
+            matchedBracket = true;
+            ooxmlSignals.headerFooterPlaceholders.push({
+              text: hm[0],
+              location: part.entryName,
+            });
+          }
+          if (!matchedBracket && DOCX_HF_EXACT_PLACEHOLDER_RE.test(trimmed)) {
+            ooxmlSignals.headerFooterPlaceholders.push({
+              text: trimmed,
+              location: part.entryName,
+            });
+          }
+        }
+      }
+    }
 
     const corpus = segments.map((s) => s.text).join("\n");
     return {
@@ -1481,10 +2143,13 @@ function parseOoxmlDocument(buffer, filePath, format) {
       language: detectDocumentLanguage(corpus),
       segments,
       paragraphs,
+      links,
+      ooxmlSignals,
       artifacts: {
         links,
         codeBlocks: [],
         rawFormattingLeaks,
+        ooxmlSignals,
       },
     };
   }
@@ -1495,8 +2160,11 @@ function parseOoxmlDocument(buffer, filePath, format) {
     throw new Error("Invalid .pptx archive: no slide XML entries found");
   }
 
+  const slideDims = parsePptxSlideDimensions(xmlEntries["ppt/presentation.xml"]);
+  const visitedNotesEntries = new Set();
   const slideMetrics = [];
   let visibleSlideCount = 0;
+
   for (let idx = 0; idx < slideNames.length; idx += 1) {
     const entryName = slideNames[idx];
     const xml = xmlEntries[entryName];
@@ -1511,9 +2179,39 @@ function parseOoxmlDocument(buffer, filePath, format) {
     paragraphs.push(...res.paragraphs);
     rawFormattingLeaks.push(...res.leaks);
 
+    for (const para of res.paragraphs) {
+      const trimmed = para.text.trim();
+      if (PPTX_UNREPLACED_PLACEHOLDER_RE.test(trimmed)) {
+        ooxmlSignals.unreplacedPlaceholders.push({
+          slideIndex: visibleSlideCount,
+          text: trimmed,
+          location: entryName,
+        });
+      }
+    }
+
+    ooxmlSignals.shapeOverflows.push(
+      ...detectPptxShapeOverflows(xml, visibleSlideCount, slideDims),
+    );
+
     const slideBasename = path.basename(entryName);
     const relsName = `ppt/slides/_rels/${slideBasename}.rels`;
-    links.push(...parseRelsHyperlinks(xmlEntries[relsName]));
+    const slideRelsXml = xmlEntries[relsName];
+    links.push(...parseRelsHyperlinks(slideRelsXml));
+
+    // Parse PPTX speaker notes if present
+    const notesEntryName = resolvePptxNotesEntry(xmlEntries, entryName, slideRelsXml);
+    if (notesEntryName && !visitedNotesEntries.has(notesEntryName)) {
+      visitedNotesEntries.add(notesEntryName);
+      const cleanedNotesXml = stripPptxSlideNumberPlaceholderShapes(xmlEntries[notesEntryName]);
+      const notesRes = parseOoxmlParagraphsFromXml(cleanedNotesXml, notesEntryName, "a", bCounter, {
+        speakerNoteSlideIndex: visibleSlideCount,
+      });
+      bCounter = notesRes.nextBCounter;
+      segments.push(...notesRes.segments);
+      paragraphs.push(...notesRes.paragraphs);
+      rawFormattingLeaks.push(...notesRes.leaks);
+    }
 
     const slideText = res.paragraphs.map((p) => p.text).join(" ");
     const words = slideText.trim() ? slideText.trim().split(/\s+/).length : 0;
@@ -1544,10 +2242,13 @@ function parseOoxmlDocument(buffer, filePath, format) {
     language: detectDocumentLanguage(corpus),
     segments,
     paragraphs,
+    links,
+    ooxmlSignals,
     artifacts: {
       links,
       codeBlocks: [],
       rawFormattingLeaks,
+      ooxmlSignals,
       deckSignals: {
         slideCount: visibleSlideCount,
         slides: slideMetrics,
@@ -1578,6 +2279,7 @@ export function parseDocumentBuffer(buf, filePath = "untitled.md", explicitForma
       language: "en",
       segments: [],
       paragraphs: [],
+      links: [],
       artifacts: {
         links: [],
         codeBlocks: [],
@@ -1646,23 +2348,96 @@ export function parseDocumentBuffer(buf, filePath = "untitled.md", explicitForma
     const medianWords = wordCounts.length ? wordCounts[Math.floor(wordCounts.length / 2)] : 0;
     const medianCjk = cjkCounts.length ? cjkCounts[Math.floor(cjkCounts.length / 2)] : 0;
     const isSlideDeckPdf =
-      pages.length >= 2 &&
+      pages.length >= 1 &&
       landscapeSlidePages.length >= Math.ceil(pages.length * 0.7) &&
       medianWords <= 180 &&
       medianCjk <= 420;
 
+    // Detect repeated running headers/footers across >=50% of pages (when pageCount >= 3)
+    const repeatedLines = new Set();
+    if (pages.length >= 3) {
+      const linePageFreq = new Map();
+      for (const p of pages) {
+        const uniqueLines = new Set(
+          p.text
+            .split("\n")
+            .map((l) => l.trim())
+            .filter(Boolean),
+        );
+        for (const ln of uniqueLines) {
+          linePageFreq.set(ln, (linePageFreq.get(ln) || 0) + 1);
+        }
+      }
+      const threshold = pages.length * 0.5;
+      for (const [ln, cnt] of linePageFreq.entries()) {
+        if (cnt >= threshold) repeatedLines.add(ln);
+      }
+    }
+
+    const pickSlideTitle = (pageText) => {
+      const nonEmpty = pageText
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const nonRepeated = nonEmpty.find((l) => !repeatedLines.has(l));
+      return (nonRepeated || nonEmpty[0] || "").slice(0, 80);
+    };
+
+    // Trailing orphan page: pageCount >= 2, non-slide-deck, earlier pages have text, last page < 15 words/CJK-tokens
+    let trailingOrphanPage = null;
+    if (pages.length >= 2 && !isSlideDeckPdf) {
+      const earlierHasText = pages.slice(0, -1).some((p) => p.text.trim().length > 0);
+      const lastPage = pages[pages.length - 1];
+      if (earlierHasText && lastPage.text.trim().length > 0) {
+        const nonCjkWords = lastPage.text
+          .replace(/[\u4e00-\u9fff]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
+        const totalTokens = nonCjkWords + lastPage.cjkCount;
+        if (totalTokens > 0 && totalTokens < 15) {
+          trailingOrphanPage = {
+            page: lastPage.index,
+            wordCount: totalTokens,
+            sample: lastPage.text.trim().slice(0, 80),
+          };
+        }
+      }
+    }
+
+    const basePdfSignals = pdfInfo.pdfSignals || {
+      pageCount: pdfInfo.pageCount,
+      isSlideDeck: false,
+      externalActions: [],
+      type3Fonts: [],
+      titleMetadata: null,
+      mojibakePages: [],
+      emptyPages: [],
+      trailingOrphanPage: null,
+    };
+    const pdfSignals = {
+      ...basePdfSignals,
+      pageCount: pdfInfo.pageCount,
+      isSlideDeck: isSlideDeckPdf,
+      trailingOrphanPage,
+    };
+
+    const pdfLinks = pdfInfo.links || [];
     const corpus = segments.map((s) => s.text).join("\n");
     return {
       filePath,
       format: "pdf",
-      modality: "slide-deck",
+      modality: isSlideDeckPdf ? "slide-deck" : "document",
       language: corpus ? detectDocumentLanguage(corpus) : "en",
       segments,
       paragraphs,
+      links: pdfLinks,
+      pdfSignals,
       artifacts: {
-        links: pdfInfo.links || [],
+        links: pdfLinks,
         codeBlocks: [],
         rawFormattingLeaks,
+        pdfSignals,
         ...(isSlideDeckPdf
           ? {
               deckSignals: {
@@ -1670,7 +2445,7 @@ export function parseDocumentBuffer(buf, filePath = "untitled.md", explicitForma
                 slides: pages.map((p) => ({
                   index: p.index,
                   firstSegmentId: segments.find((s) => s.line === p.index)?.id || null,
-                  title: (p.text.split("\n")[0] || "").slice(0, 80),
+                  title: pickSlideTitle(p.text),
                   wordCount: p.wordCount,
                   cjkCount: p.cjkCount,
                   bulletCount: 0,
