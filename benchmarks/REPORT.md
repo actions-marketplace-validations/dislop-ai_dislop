@@ -1,6 +1,6 @@
 # dislop-bench v3 Report
 
-Run date: 2026-12-01T14:51:56.406Z | Runtime: Node.js v24.21.0 | Kernel: v1.1.4 Micro-Kernel
+Run date: 2026-12-01T16:59:28.589Z | Runtime: Node.js v24.21.0 | Kernel: v1.2.0 Micro-Kernel
 
 ## Summary Gates
 
