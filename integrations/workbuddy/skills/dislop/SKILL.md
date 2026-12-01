@@ -7,14 +7,12 @@ description_zh: "审校周报、商业方案、公众号文章、述职 PPT、Wo
 description_en: "Audit docs, articles, slides, Word files, and web UI to remove AI slop, unfilled placeholders, and dead links while keeping every number and link intact."
 examples_zh:
   - "审校这篇公众号草稿，删掉开头的客套寒暄、空泛背景铺垫和升华结尾，保留所有数据和案例"
-  - "检查这份周报和述职 PPT，清理未填的括号占位符、漏进正文的 Markdown 星号和单页字墙"
-  - "把这份商业方案改得平实直接，拆掉「重要抓手」「全面赋能」等套话，核对金额与百分比零丢失"
-  - "排查这个活动落地页和管理后台原型，找出点不动的空链接、未说明原因的禁用按钮和紫粉渐变模板味"
+  - "把这份周报和商业方案改得平实直接，拆掉公文套话与未填占位符，核对金额和百分比零丢失"
+  - "检查这份述职 PPT、Word 报告和落地页原型，清理裸露的 Markdown 星号、单页字墙与空死链"
 examples_en:
-  - "Check my draft for delivery defects and AI scaffolding while keeping every number, unit, and link intact"
-  - "Audit my docs and slides for placeholders, raw Markdown leaks, and word-walls"
-  - "Rewrite this proposal in plain prose and verify all figures and percentages stay intact"
-  - "Review this web page for dead links, unexplained disabled buttons, and neon gradients"
+  - "Audit this article to remove AI filler, grand intros, and pull-quote closers while keeping every fact intact"
+  - "Rewrite this weekly report and proposal in plain prose, clear placeholders, and verify all figures stay intact"
+  - "Check my slides, Word report, and web prototype for raw Markdown leaks, word-walls, and dead links"
 version: 1.1.4
 author: "dislop-ai"
 ---
