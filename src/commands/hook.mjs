@@ -77,11 +77,11 @@ function isLikelyReadOnlyBashCommand(commandText) {
   ) {
     return false;
   }
-  // Split simple command chains (`&&`, `;`, `|`) and check that EVERY segment starts with a known read-only command verb
-  const parts = withoutFdDup.split(/\s*(?:&&|\|\||;|\|)\s*/).filter(Boolean);
+  // Split command lines & pipelines (`\n`, `&&`, `||`, `;`, `|`) and verify EVERY segment starts with a read-only command verb
+  const parts = withoutFdDup.split(/\s*(?:\r?\n|&&|\|\||;|\|)\s*/).filter(Boolean);
   if (parts.length === 0) return true;
   const readOnlyRe =
-    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|node\s+(?:--version|-v)(?:\s|$)|npm\s+(?:--version|-v)(?:\s|$))\b/;
+    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|node\s+(?:--version|-v)(?:\s*$)|npm\s+(?:--version|-v)(?:\s*$))\b|env(?:\s*$))/;
   return parts.every((seg) => readOnlyRe.test(seg.trim()));
 }
 

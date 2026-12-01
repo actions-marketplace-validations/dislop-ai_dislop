@@ -418,3 +418,67 @@ test("Round 5 Final 6 Surgical Fixes: EN/ZH safe-delete, unquoted HTML5 URLs, pa
   assert.ok(corruptFormDoc.pdfSignals.streamDecodeErrors >= 1);
   assert.ok(corruptFormDoc.lowCoverageWarning && corruptFormDoc.lowCoverageWarning.includes("PDF stream decode warning"));
 });
+
+test("Round 5b Final 5 Edge Closures: signed report safe-delete, env/multiline bash hook, comment-aware tag mask, exact backtick runs, and src=/", async () => {
+  // 1. EN safe-delete requires AI-revision adjective or pure draft/note/update noun
+  const signedRep = parseDocumentText("Sure! Here is the signed report for Batch 17.", "batch.md", "md");
+  const signedRepItems = await runDeterministicPackChecks(signedRep, await resolveActivePacks(signedRep));
+  assert.equal(signedRepItems.some((i) => i.fixSafety === "safe" && i.actionType === "delete"), false);
+
+  // 2. Bash hook: `env node build.mjs` and multiline `"node --version\nnode build.mjs"` exit 2; bare `env` exits 0
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-r5b-"));
+  const cfgDir = path.join(root, ".cfg");
+  fs.mkdirSync(cfgDir, { recursive: true });
+  try {
+    fs.writeFileSync(path.join(root, "dirty.md"), "[TODO]\n", "utf8");
+    const ioEnvExec = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({ tool_name: "Bash", tool_input: { command: "env node build.mjs" } }),
+    });
+    assert.equal(await runCli(["hook"], ioEnvExec), 2);
+
+    const ioMultiline = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({ tool_name: "Bash", tool_input: { command: "node --version\nnode build.mjs" } }),
+    });
+    assert.equal(await runCli(["hook"], ioMultiline), 2);
+
+    const ioBareEnv = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({ tool_name: "Bash", tool_input: { command: "env" } }),
+    });
+    assert.equal(await runCli(["hook"], ioBareEnv), 0);
+
+    // 3. Comment containing `<p title="` does NOT swallow real subsequent `<!-- dislop-ignore ... -->`
+    const commentTagHtml = path.join(root, "comment-tag.html");
+    fs.writeFileSync(
+      commentTagHtml,
+      '<!-- Example <p title=" -->\n<!-- dislop-ignore unfilled-placeholder -->\n<p>[TODO] "</p>\n',
+      "utf8",
+    );
+    const ioCT = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", commentTagHtml, "--no-llm", "--json"], ioCT), 0);
+    assert.equal(JSON.parse(ioCT.getStdout()).items.length, 0);
+
+    // 4. Exact CommonMark backtick run boundaries: `[TODO] `` ``` ` <!-- dislop-ignore -- sample note --> `` ` does NOT hide [TODO]
+    const nestedTicks = path.join(root, "nested-ticks.md");
+    fs.writeFileSync(
+      nestedTicks,
+      "[TODO] `` ``` ` <!-- dislop-ignore -- sample note --> ``\n",
+      "utf8",
+    );
+    const ioNT = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", nestedTicks, "--no-llm", "--json"], ioNT), 1);
+    assert.ok(JSON.parse(ioNT.getStdout()).items.some((i) => i.ruleId === "common/core/artifact-qa/unfilled-placeholder"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+
+  // 5. Unquoted `src=/` in `<img alt=Cover src=/>` keeps `src="/"` (0 placeholder-media-src FP)
+  const rootSlashImg = parseDocumentText("<img alt=Cover src=/>", "cover.html", "html");
+  const rootSlashFindings = await runDeterministicPackChecks(rootSlashImg, await resolveActivePacks(rootSlashImg));
+  assert.equal(rootSlashFindings.some((f) => f.ruleId === "common/modality/web-ui/placeholder-media-src"), false);
+});

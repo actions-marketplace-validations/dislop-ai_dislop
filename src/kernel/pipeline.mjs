@@ -1,7 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DislopConfigError } from "./config.mjs";
-import { parseDocumentBuffer, parseDocumentFile, parseDocumentText } from "./document-model.mjs";
+import {
+  parseDocumentBuffer,
+  parseDocumentFile,
+  parseDocumentText,
+  scanMarkupTags,
+} from "./document-model.mjs";
 import { applyDualFactGate } from "./fact-gate.mjs";
 import { compileIgnoreMatchers } from "./file-discovery.mjs";
 import { resolveActivePacks, runDeterministicPackChecks } from "./pack-loader.mjs";
@@ -365,7 +370,7 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
     while ((fm = fenceRe.exec(rawSource)) !== null) {
       masked.fill(1, fm.index, fm.index + fm[0].length);
     }
-    const inlineCodeRe = /(`+)([^\r\n]+?)\1/g;
+    const inlineCodeRe = /(?<!`)(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)/g;
     while ((fm = inlineCodeRe.exec(rawSource)) !== null) {
       if (!masked[fm.index]) masked.fill(1, fm.index, fm.index + fm[0].length);
     }
@@ -375,11 +380,16 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
       /<style\b[^>]*>[\s\S]*?<\/style>/gi,
       /<pre\b[^>]*>[\s\S]*?<\/pre>/gi,
       /<code\b[^>]*>[\s\S]*?<\/code>/gi,
-      /<[a-zA-Z][a-zA-Z0-9:-]*\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g,
     ]) {
       let hm;
       while ((hm = re.exec(rawSource)) !== null) {
         masked.fill(1, hm.index, hm.index + hm[0].length);
+      }
+    }
+    const isJsx = format === "jsx" || format === "tsx";
+    for (const t of scanMarkupTags(rawSource, { jsx: isJsx })) {
+      if (!t.isClose && t.end > t.start) {
+        masked.fill(1, t.start, t.end);
       }
     }
   }

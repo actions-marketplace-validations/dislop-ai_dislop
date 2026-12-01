@@ -211,8 +211,8 @@ function parseHtmlAttributes(attrStr) {
         while (i < len && !/[\s>]/.test(src[i])) i += 1;
         value = src.slice(vStart, i);
         // Per HTML5, unquoted attribute values may contain `/` (e.g. `src=/real.png`, `href=https://example.com/a`);
-        // strip trailing `/` only when it is the self-closing slash at the very end of the tag attribute slice.
-        if (i === len && value.endsWith("/")) {
+        // strip trailing `/` only when it is the self-closing slash at the end of a multi-char value (keep `src=/`).
+        if (i === len && value.length > 1 && value.endsWith("/")) {
           value = value.slice(0, -1);
         }
       }
@@ -465,7 +465,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
     }
 
     const directiveExcludeMask = new Uint8Array(masked);
-    const inlineCodeRe = /(`+)([^\r\n]+?)\1/g;
+    const inlineCodeRe = /(?<!`)(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)/g;
     while ((m = inlineCodeRe.exec(rawText)) !== null) {
       if (!directiveExcludeMask[m.index]) {
         directiveExcludeMask.fill(1, m.index, m.index + m[0].length);
@@ -1444,7 +1444,7 @@ const PROSE_ELEMENT_TAGS = new Set([
  * Quote-, brace-, and template-literal-aware HTML/JSX opening/closing tag scanner.
  * Prevents JSX arrow functions (`=>`), generics, or template literals from breaking tag boundaries.
  */
-function scanMarkupTags(rawText, { jsx = false } = {}) {
+export function scanMarkupTags(rawText, { jsx = false } = {}) {
   const tags = [];
   const len = rawText.length;
   let i = 0;
