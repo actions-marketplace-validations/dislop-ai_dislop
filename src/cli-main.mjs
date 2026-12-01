@@ -1,6 +1,7 @@
 import { parseArgs } from "node:util";
 import { runCheckCommand, runFixCommand } from "./commands/check-fix.mjs";
 import { runDoctorCommand } from "./commands/doctor.mjs";
+import { runHookCommand } from "./commands/hook.mjs";
 import { runInitCommand } from "./commands/init.mjs";
 import { runLoginCommand, runLogoutCommand } from "./commands/login.mjs";
 import { runModelCommand } from "./commands/model.mjs";
@@ -28,7 +29,8 @@ Usage:
   dislop fix <files/globs...> [options]       Interactive hunk review in TTY, or batch safe fixes (--auto)
   dislop verify <before> <after> [--json]     Verify edits preserved facts, units, links, and entities
   dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
-  dislop init [--global] [--voice <glob>]     Initialize .dislop.json or ~/.config/dislop/config.json
+  dislop hook [--fail-on error|warning] [--tool-event <json>]  Run PostToolUse/file-edit agent hook
+  dislop init [--global] [--hooks [claude|codex|cursor]] [--voice <glob>]  Initialize config or agent hooks
   dislop login [--token <dslp_*>]             Save Official Cloud credentials (~/.config/dislop/credentials.json)
   dislop logout                               Remove saved Official Cloud credentials
   dislop voice <extract|show|clear> [files]   Manage personal voice baseline (voice.json)
@@ -41,15 +43,17 @@ Usage:
 Options (check / fix):
   --auto, -y                                  (fix only) Apply verified fixSafety === "safe" items non-interactively
   --json                                      Emit pure dislop.report/1 JSON to stdout (diagnostics to stderr)
-  --format <text|diff|json|agent|sarif>       Output format ('agent' = token-compact feed for AI agents)
+  --format <text|diff|json|agent|sarif|github>  Output format ('agent' = compact feed; 'github' = workflow annotations)
   --stdin-filename <name>                     Filename/extension hint when reading document from stdin ('-')
   --changed                                   Inspect git-modified, staged, and untracked deliverable files
   --since <ref>                               Inspect deliverable files changed since git <ref>
+  --no-ignore                                 Bypass .dislop.json ignore patterns (inspect ignored paths)
+  --report-unused-ignores                     Report inline suppression comments that matched 0 findings as hints
   --fail-on <none|error|warning>              Minimum Defect severity to fail with Exit 1 (default: error; Suggestions always Exit 0)
   --doc-lang <auto|en,zh,...>                 Document language(s) for pack selection (comma-separated; default: auto)
   --report-lang <auto|en|zh>                  Diagnostic report language ('auto' matches primary document language)
   --modality <auto|prose,document,web-ui,slide-deck>  Target modality list for pack selection (comma-separated; default: auto)
-  --genre <auto|tech-doc,essay,...>           Writing genre(s) for genre pack selection (comma-separated; default: auto)
+  --genre <auto|tech-doc,essay,wechat-im,...> Writing genre(s) for genre pack selection (comma-separated; default: auto)
   --pack <names/paths...>                     Mount specific Packs (comma-separated or repeated)
   --no-llm                                    Run deterministic Script Packs (pack.check) only
   --voice <files/globs...>                    Align review with hand-written voice reference files
@@ -96,6 +100,7 @@ const OPTIONS_WITH_VALUE = new Set([
   "--concurrency",
   "--doc-lang",
   "--report-lang",
+  "--lang",
   "--modality",
   "--genre",
   "--category",
@@ -104,6 +109,8 @@ const OPTIONS_WITH_VALUE = new Set([
   "--since",
   "--fail-on",
   "--stdin-filename",
+  "--tool-event",
+  "--hooks",
   "--days",
   "--limit",
   "--command",
@@ -138,7 +145,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
   const stderr = io.stderr || process.stderr;
 
   try {
-    // Handle `--git` with optional ref value cleanly before `util.parseArgs`
+    // Handle `--git` and `--hooks` with optional values cleanly before `util.parseArgs`
     const normalizedArgv = [];
     for (let i = 0; i < argv.length; i += 1) {
       const arg = argv[i];
@@ -151,6 +158,14 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           i += 1;
         } else {
           normalizedArgv.push("--git=HEAD");
+        }
+      } else if (arg === "--hooks") {
+        const next = argv[i + 1];
+        if (next && !next.startsWith("-")) {
+          normalizedArgv.push(`--hooks=${next}`);
+          i += 1;
+        } else {
+          normalizedArgv.push("--hooks=claude");
         }
       } else {
         normalizedArgv.push(arg);
@@ -173,6 +188,8 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           "stdin-filename": { type: "string" },
           changed: { type: "boolean" },
           since: { type: "string" },
+          "no-ignore": { type: "boolean" },
+          "report-unused-ignores": { type: "boolean" },
           "fail-on": { type: "string" },
           patterns: { type: "boolean" },
           ml: { type: "boolean" },
@@ -189,11 +206,14 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           backup: { type: "boolean" },
           "doc-lang": { type: "string", multiple: true },
           "report-lang": { type: "string" },
+          lang: { type: "string", multiple: true },
           modality: { type: "string", multiple: true },
           genre: { type: "string", multiple: true },
           category: { type: "string" },
           global: { type: "boolean" },
           force: { type: "boolean" },
+          hooks: { type: "string" },
+          "tool-event": { type: "string" },
           token: { type: "string" },
           endpoint: { type: "string" },
           git: { type: "string" },
@@ -233,6 +253,25 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
     const subcommand = positionals[0];
     const restPositionals = positionals.slice(1);
 
+    let docLang = values["doc-lang"] ? splitCommaValues(values["doc-lang"]) : null;
+    let reportLang = values["report-lang"] || null;
+
+    if (values.lang && values.lang.length > 0) {
+      const deprecatedLangValues = splitCommaValues(values.lang);
+      stderr.write(
+        "dislop deprecation: '--lang' is deprecated; use '--doc-lang' (and '--report-lang') instead.\n",
+      );
+      if (!docLang && deprecatedLangValues.length > 0) {
+        docLang = deprecatedLangValues;
+      }
+      if (!reportLang && deprecatedLangValues.length === 1) {
+        const single = deprecatedLangValues[0].toLowerCase();
+        if (single === "en" || single === "zh" || single === "auto") {
+          reportLang = single;
+        }
+      }
+    }
+
     const flags = {
       auto: Boolean(values.auto),
       yes: Boolean(values.yes),
@@ -248,17 +287,21 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
       concurrency: values.concurrency || null,
       dryRun: Boolean(values["dry-run"]),
       backup: Boolean(values.backup),
-      docLang: values["doc-lang"] ? splitCommaValues(values["doc-lang"]) : null,
-      reportLang: values["report-lang"] || null,
+      docLang,
+      reportLang,
       modality: values.modality ? splitCommaValues(values.modality) : null,
       genre: values.genre ? splitCommaValues(values.genre) : null,
       category: values.category || null,
       stdinFilename: values["stdin-filename"] || null,
       changed: Boolean(values.changed),
       since: values.since || null,
+      noIgnore: Boolean(values["no-ignore"]),
+      reportUnusedIgnores: Boolean(values["report-unused-ignores"]),
       failOn: values["fail-on"] || null,
       global: Boolean(values.global),
       force: Boolean(values.force),
+      hooks: values.hooks || null,
+      toolEvent: values["tool-event"] !== undefined ? values["tool-event"] : null,
       token: values.token || null,
       endpoint: values.endpoint || null,
       git: values.git,
@@ -275,6 +318,8 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
         return await runFixCommand(restPositionals, flags, io);
       case "verify":
         return await runVerifyCommand(restPositionals, flags, io);
+      case "hook":
+        return await runHookCommand(restPositionals, flags, io);
       case "init":
         return await runInitCommand(restPositionals, flags, io);
       case "login":

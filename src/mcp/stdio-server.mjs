@@ -1,7 +1,4 @@
-import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import crypto from "node:crypto";
 import {
   normalizeDocLangValue,
   normalizeGenreValue,
@@ -63,7 +60,7 @@ export const LOCAL_MCP_TOOLS = [
         },
         genre: {
           type: "string",
-          description: "Optional writing genre list (comma-separated: tech-doc, essay, or 'auto')",
+          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, or 'auto')",
         },
         packs: {
           type: "array",
@@ -93,6 +90,23 @@ export const LOCAL_MCP_TOOLS = [
         filePath: { type: "string" },
         dryRun: { type: "boolean" },
         backup: { type: "boolean" },
+        docLang: {
+          type: "string",
+          description: "Optional document language(s) for pack selection (comma-separated, e.g., 'en', 'zh', 'en,zh', or 'auto')",
+        },
+        reportLang: {
+          type: "string",
+          enum: ["auto", "en", "zh"],
+          description: "Optional diagnostic report language ('auto' matches primary document language)",
+        },
+        modality: {
+          type: "string",
+          description: "Optional target modality list (comma-separated: prose, document, web-ui, slide-deck, or 'auto')",
+        },
+        genre: {
+          type: "string",
+          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, or 'auto')",
+        },
         packs: { type: "array", items: { type: "string" } },
       },
     },
@@ -150,7 +164,7 @@ export const LOCAL_MCP_TOOLS = [
         },
         genre: {
           type: "string",
-          description: "Optional genre filter (comma-separated: tech-doc, essay)",
+          description: "Optional genre filter (comma-separated: tech-doc, essay, wechat-im)",
         },
       },
     },
@@ -405,72 +419,67 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
           throw new Error("Invalid 'format' extension for dislop_check.");
         }
         const startedAt = Date.now();
-        let targetPath = args.filePath !== undefined ? path.resolve(cwd, args.filePath) : null;
-        let tmpFile = null;
-
-        try {
-          if (!targetPath) {
-            if (typeof args.text !== "string") {
-              throw new Error("Provide either 'filePath' or 'text' to dislop_check.");
-            }
-            tmpFile = path.join(
-              os.tmpdir(),
-              `dislop-mcp-${process.pid}-${crypto.randomBytes(4).toString("hex")}.${ext}`,
-            );
-            fs.writeFileSync(tmpFile, args.text, "utf8");
-            targetPath = tmpFile;
-          }
-
-          const config = resolveLayeredConfig({
-            cwd,
-            env,
-            cliFlags: {
-              packs: Array.isArray(args.packs) ? args.packs : null,
-              packOrigin: Array.isArray(args.packs) ? "mcp" : undefined,
-              docLang: args.docLang !== undefined ? [args.docLang] : null,
-              reportLang: args.reportLang || null,
-              modality: args.modality !== undefined ? [args.modality] : null,
-              genre: args.genre !== undefined ? [args.genre] : null,
-              noLlm: args.noLlm !== undefined ? Boolean(args.noLlm) : true,
-              level: args.level || "all",
-            },
-          });
-          const route = await resolveExecutionRoute({ config, isTty: false, env });
-          const docRes = await runDocumentPipeline({ filePath: targetPath, config, route, cwd });
-          if (tmpFile) {
-            docRes.report.file = `inline.${args.format || "md"}`;
-          }
-          const agentText = formatAgentReports([docRes]);
-          const exitCode = (docRes.report.summary?.defects?.error || 0) > 0 ? 1 : 0;
-          recordWorklogEntry(
-            buildCheckOrFixWorklogEntry({
-              source: "mcp",
-              command: "check",
-              mode: tmpFile ? "mcp-inline" : "mcp-file",
-              cwd,
-              config,
-              route,
-              results: [docRes],
-              durationMs: Date.now() - startedAt,
-              exitCode,
-            }),
-            config,
-            env,
-          );
-
-          return {
-            jsonrpc: "2.0",
-            id,
-            result: {
-              content: [{ type: "text", text: agentText }],
-              structuredContent: docRes.report,
-            },
-          };
-        } finally {
-          if (tmpFile && fs.existsSync(tmpFile)) {
-            fs.unlinkSync(tmpFile);
-          }
+        const isInline = args.filePath === undefined;
+        if (isInline && typeof args.text !== "string") {
+          throw new Error("Provide either 'filePath' or 'text' to dislop_check.");
         }
+        const virtualInlineName = `inline.${ext}`;
+        const targetPath = isInline
+          ? path.resolve(cwd, virtualInlineName)
+          : path.resolve(cwd, args.filePath);
+
+        const config = resolveLayeredConfig({
+          cwd,
+          env,
+          cliFlags: {
+            packs: Array.isArray(args.packs) ? args.packs : null,
+            packOrigin: Array.isArray(args.packs) ? "mcp" : undefined,
+            docLang: args.docLang !== undefined ? [args.docLang] : null,
+            reportLang: args.reportLang || null,
+            modality: args.modality !== undefined ? [args.modality] : null,
+            genre: args.genre !== undefined ? [args.genre] : null,
+            noLlm: args.noLlm !== undefined ? Boolean(args.noLlm) : true,
+            noIgnore: isInline,
+            level: args.level || "all",
+          },
+        });
+        const route = await resolveExecutionRoute({ config, isTty: false, env });
+        const docRes = await runDocumentPipeline({
+          filePath: targetPath,
+          textContent: isInline ? args.text : null,
+          config,
+          route,
+          cwd,
+        });
+        if (isInline) {
+          docRes.report.file = virtualInlineName;
+        }
+        const agentText = formatAgentReports([docRes]);
+        const exitCode = (docRes.report.summary?.defects?.error || 0) > 0 ? 1 : 0;
+        recordWorklogEntry(
+          buildCheckOrFixWorklogEntry({
+            source: "mcp",
+            command: "check",
+            mode: isInline ? "mcp-inline" : "mcp-file",
+            cwd,
+            config,
+            route,
+            results: [docRes],
+            durationMs: Date.now() - startedAt,
+            exitCode,
+          }),
+          config,
+          env,
+        );
+
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [{ type: "text", text: agentText }],
+            structuredContent: docRes.report,
+          },
+        };
       }
 
       if (toolName === "dislop_fix_safe") {
@@ -485,6 +494,10 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
           cliFlags: {
             packs: Array.isArray(args.packs) ? args.packs : null,
             packOrigin: Array.isArray(args.packs) ? "mcp" : undefined,
+            docLang: args.docLang !== undefined ? [args.docLang] : null,
+            reportLang: args.reportLang || null,
+            modality: args.modality !== undefined ? [args.modality] : null,
+            genre: args.genre !== undefined ? [args.genre] : null,
             noLlm: true,
           },
         });

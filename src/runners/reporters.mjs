@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { formatDisplayCoordinate } from "../kernel/document-model.mjs";
 import { applyPatchesToText, renderUnifiedDiff } from "../kernel/patcher.mjs";
+import { ZERO_SEGMENTS_NOTICE_EN, ZERO_SEGMENTS_NOTICE_ZH } from "../kernel/pipeline.mjs";
 import { DISLOP_VERSION } from "../kernel/version.mjs";
 
 /**
@@ -35,6 +36,19 @@ export function formatAgentReports(results) {
       lines.push(
         `# notice: ${report.coverage.notice || "0 inspectable text segments extracted; only container checks ran."}`,
       );
+    }
+    if (report.coverage?.skippedPromptOnlyPacks?.length > 0) {
+      lines.push(
+        `# notice: skippedPromptOnlyPacks=${report.coverage.skippedPromptOnlyPacks.join(",")}`,
+      );
+    }
+    if (report.coverage?.lowCoverageWarning) {
+      lines.push(`# warning: ${report.coverage.lowCoverageWarning}`);
+    }
+    if (Array.isArray(report.coverage?.warnings)) {
+      for (const w of report.coverage.warnings) {
+        lines.push(`# warning: ${w}`);
+      }
     }
 
     for (const item of report.items) {
@@ -131,6 +145,49 @@ export function formatSarifReports(results) {
   return `${JSON.stringify(sarif, null, 2)}\n`;
 }
 
+function escapeGithubProperty(value) {
+  return String(value ?? "")
+    .replace(/%/g, "%25")
+    .replace(/\r/g, "%0D")
+    .replace(/\n/g, "%0A")
+    .replace(/:/g, "%3A")
+    .replace(/,/g, "%2C");
+}
+
+function escapeGithubData(value) {
+  return String(value ?? "")
+    .replace(/%/g, "%25")
+    .replace(/\r/g, "%0D")
+    .replace(/\n/g, "%0A");
+}
+
+/**
+ * Render `--format github`: GitHub Actions workflow command annotations (`::error`, `::warning`, `::notice`).
+ */
+export function formatGithubReports(results) {
+  const lines = [];
+
+  for (const { report } of results) {
+    const escapedFile = escapeGithubProperty(report.file || "document");
+    for (const item of report.items || []) {
+      const level =
+        item.kind === "defect"
+          ? item.severity === "error"
+            ? "error"
+            : "warning"
+          : item.priority === "strong"
+            ? "warning"
+            : "notice";
+      const lineNum = Number.isInteger(item.line) && item.line > 0 ? item.line : 1;
+      const body = item.rewritePrompt ? `${item.reason} (${item.rewritePrompt})` : item.reason;
+      const message = `[${item.ruleId}] ${body}`;
+      lines.push(`::${level} file=${escapedFile},line=${lineNum}::${escapeGithubData(message)}`);
+    }
+  }
+
+  return lines.length > 0 ? `${lines.join("\n")}\n` : "";
+}
+
 /**
  * Render `--format diff`: preview unified diff for all `safe` / `review` items without modifying disk.
  */
@@ -153,8 +210,11 @@ export function formatDiffReports(results) {
       continue;
     }
 
-    if (!fs.existsSync(doc.filePath)) continue;
-    const orig = fs.readFileSync(doc.filePath, "utf8");
+    let orig = typeof doc.rawSource === "string" ? doc.rawSource : null;
+    if (orig === null) {
+      if (!doc.filePath || !fs.existsSync(doc.filePath)) continue;
+      orig = fs.readFileSync(doc.filePath, "utf8");
+    }
     const next = applyPatchesToText(
       orig,
       doc,
@@ -194,11 +254,40 @@ export function formatTextReports(results, { lang = "en" } = {}) {
     }
 
     if (report.coverage && report.coverage.segmentCount === 0) {
+      const rawNotice = report.coverage.notice;
+      const localizedNotice =
+        lang === "zh"
+          ? !rawNotice || rawNotice === ZERO_SEGMENTS_NOTICE_EN
+            ? ZERO_SEGMENTS_NOTICE_ZH
+            : rawNotice
+          : rawNotice || ZERO_SEGMENTS_NOTICE_EN;
       lines.push(
         lang === "zh"
-          ? `  \u63d0\u793a: ${report.coverage.notice || "\u672a\u63d0\u53d6\u5230\u53ef\u5ba1\u8ba1\u6587\u672c\u6bb5\u843d\uff08\u53ef\u80fd\u662f\u626b\u63cf\u4ef6\u6216\u7eaf\u56fe\u7247\u5bb9\u5668\uff09\uff0c\u4ec5\u8fd0\u884c\u4e86\u5bb9\u5668\u5c42\u68c0\u67e5\u3002"}`
-          : `  Notice: ${report.coverage.notice || "0 inspectable prose segments extracted (scanned PDF or visual-only container); container-level checks only."}`,
+          ? `  \u63d0\u793a: ${localizedNotice}`
+          : `  Notice: ${localizedNotice}`,
       );
+    }
+    if (report.coverage?.skippedPromptOnlyPacks?.length > 0) {
+      const packList = report.coverage.skippedPromptOnlyPacks.join(", ");
+      lines.push(
+        lang === "zh"
+          ? `  \u63d0\u793a: \u786e\u5b9a\u6027\u6a21\u5f0f\u4e0b\u5df2\u8df3\u8fc7\u4ec5\u63d0\u793a\u8bcd Pack: ${packList}\uff08\u542f\u7528 LLM \u8def\u7531\u540e\u53ef\u8fd0\u884c\uff09\u3002`
+          : `  Notice: Prompt-only pack(s) skipped in deterministic mode: ${packList} (enable an LLM route to run them).`,
+      );
+    }
+    if (report.coverage?.lowCoverageWarning) {
+      lines.push(
+        lang === "zh"
+          ? `  \u8b66\u544a: ${report.coverage.lowCoverageWarning}`
+          : `  Warning: ${report.coverage.lowCoverageWarning}`,
+      );
+    }
+    if (Array.isArray(report.coverage?.warnings)) {
+      for (const w of report.coverage.warnings) {
+        lines.push(
+          lang === "zh" ? `  \u8b66\u544a: ${w}` : `  Warning: ${w}`,
+        );
+      }
     }
 
     if (defects.length === 0 && suggestions.length === 0) {
@@ -266,6 +355,8 @@ export function renderReports(results, format = "text", { lang = "en" } = {}) {
       return formatAgentReports(results);
     case "sarif":
       return formatSarifReports(results);
+    case "github":
+      return formatGithubReports(results);
     case "diff":
       return formatDiffReports(results);
     case "text":

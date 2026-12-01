@@ -10,7 +10,7 @@ import { renderReports } from "../runners/reporters.mjs";
 import { resolveExecutionRoute } from "../runtime/router.mjs";
 import { buildCheckOrFixWorklogEntry, recordWorklogEntry } from "../runtime/worklog.mjs";
 
-const VALID_FORMATS = new Set(["text", "diff", "json", "agent", "sarif"]);
+const VALID_FORMATS = new Set(["text", "diff", "json", "agent", "sarif", "github"]);
 
 async function readStreamBuffer(stream, preloaded = null) {
   if (Buffer.isBuffer(preloaded)) return preloaded;
@@ -58,12 +58,13 @@ export async function runCheckCommand(targets, flags, io = {}) {
   const format = flags.json ? "json" : flags.format || "text";
   if (!VALID_FORMATS.has(format)) {
     throw new DislopConfigError(
-      `Invalid --format '${format}' (expected text, diff, json, agent, or sarif)`,
+      `Invalid --format '${format}' (expected text, diff, json, agent, sarif, or github)`,
     );
   }
 
   const isTty = isInteractiveHumanTty({ stdin, stdout, env });
   const config = resolveLayeredConfig({ cwd, env, cliFlags: flags });
+  const activeIgnorePatterns = config.noIgnore ? [] : config.ignore;
 
   const hasStdinTarget = Array.isArray(targets) && targets.includes("-");
   if (hasStdinTarget && targets.length > 1) {
@@ -72,6 +73,24 @@ export async function runCheckCommand(targets, flags, io = {}) {
   if ((flags.changed || flags.since) && targets && targets.length > 0) {
     throw new DislopConfigError("Cannot combine '--changed' / '--since' with explicit file targets.");
   }
+
+  const explicitTargetMap = new Map();
+  if (!hasStdinTarget && !flags.changed && !flags.since && Array.isArray(targets)) {
+    for (const rawInput of targets) {
+      const trimmed = String(rawInput || "").trim();
+      if (!trimmed || /[*?{}]/.test(trimmed)) continue;
+      const abs = path.resolve(cwd, trimmed);
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+        explicitTargetMap.set(abs, trimmed);
+      }
+    }
+  }
+
+  const warnIgnoredExplicitFile = (displayTarget) => {
+    stderr.write(
+      `Skipping ignored file ${displayTarget} (matched .dislop.json ignore); pass --no-ignore to inspect.\n`,
+    );
+  };
 
   let files = [];
   let stdinBufferContent = null;
@@ -83,14 +102,15 @@ export async function runCheckCommand(targets, flags, io = {}) {
     files = discoverChangedFiles({
       cwd,
       since: flags.since || null,
-      ignorePatterns: config.ignore,
+      ignorePatterns: activeIgnorePatterns,
       projectRoot: config.projectDir || cwd,
     });
   } else {
     files = expandTargetInputs(targets, {
       cwd,
-      ignorePatterns: config.ignore,
+      ignorePatterns: activeIgnorePatterns,
       projectRoot: config.projectDir || cwd,
+      onIgnoredExplicitFile: (input) => warnIgnoredExplicitFile(input),
     });
   }
 
@@ -100,6 +120,10 @@ export async function runCheckCommand(targets, flags, io = {}) {
       : "No matching deliverable files to check.\n";
     if (format === "json") {
       stdout.write("[]\n");
+    } else if (format === "sarif") {
+      stdout.write(renderReports([], "sarif"));
+    } else if (format === "github") {
+      // GitHub Actions annotations emit nothing when 0 files match
     } else {
       stdout.write(emptyMsg);
     }
@@ -129,10 +153,24 @@ export async function runCheckCommand(targets, flags, io = {}) {
       cwd,
     }),
   );
+  rawResults.forEach((res, idx) => {
+    if (res.skippedByIgnore) {
+      const explicitLabel = explicitTargetMap.get(files[idx]);
+      if (explicitLabel) warnIgnoredExplicitFile(explicitLabel);
+    }
+  });
   const results = rawResults.filter((r) => !r.skippedByIgnore);
 
   if (results.length === 0) {
-    stdout.write(format === "json" ? "[]\n" : "No matching deliverable files to check.\n");
+    if (format === "json") {
+      stdout.write("[]\n");
+    } else if (format === "sarif") {
+      stdout.write(renderReports([], "sarif"));
+    } else if (format === "github") {
+      // GitHub Actions annotations emit nothing when 0 files match
+    } else {
+      stdout.write("No matching deliverable files to check.\n");
+    }
     return 0;
   }
 
@@ -208,21 +246,39 @@ export async function runFixCommand(targets, flags, io = {}) {
   }
 
   const config = resolveLayeredConfig({ cwd, env, cliFlags: flags });
+  const activeIgnorePatterns = config.noIgnore ? [] : config.ignore;
   if (Array.isArray(targets) && targets.includes("-")) {
     throw new DislopConfigError("'dislop fix' does not modify '-' (stdin). Pass file paths or run 'dislop check - --format diff'.");
   }
+  const explicitTargetMap = new Map();
+  if (!flags.changed && !flags.since && Array.isArray(targets)) {
+    for (const rawInput of targets) {
+      const trimmed = String(rawInput || "").trim();
+      if (!trimmed || /[*?{}]/.test(trimmed)) continue;
+      const abs = path.resolve(cwd, trimmed);
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+        explicitTargetMap.set(abs, trimmed);
+      }
+    }
+  }
+  const warnIgnoredExplicitFile = (displayTarget) => {
+    stderr.write(
+      `Skipping ignored file ${displayTarget} (matched .dislop.json ignore); pass --no-ignore to inspect.\n`,
+    );
+  };
   const files =
     flags.changed || flags.since
       ? discoverChangedFiles({
           cwd,
           since: flags.since || null,
-          ignorePatterns: config.ignore,
+          ignorePatterns: activeIgnorePatterns,
           projectRoot: config.projectDir || cwd,
         })
       : expandTargetInputs(targets, {
           cwd,
-          ignorePatterns: config.ignore,
+          ignorePatterns: activeIgnorePatterns,
           projectRoot: config.projectDir || cwd,
+          onIgnoredExplicitFile: (input) => warnIgnoredExplicitFile(input),
         });
   if (files.length === 0) {
     stdout.write("No matching deliverable files to fix.\n");
@@ -252,7 +308,11 @@ export async function runFixCommand(targets, flags, io = {}) {
       voiceProfile,
       cwd,
     });
-    if (docRes.skippedByIgnore) continue;
+    if (docRes.skippedByIgnore) {
+      const explicitLabel = explicitTargetMap.get(filePath);
+      if (explicitLabel) warnIgnoredExplicitFile(explicitLabel);
+      continue;
+    }
     if (docRes.routeHint && !emittedHint) {
       stderr.write(`${docRes.routeHint}\n`);
       emittedHint = true;

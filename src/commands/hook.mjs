@@ -1,0 +1,363 @@
+import fs from "node:fs";
+import path from "node:path";
+import { performance } from "node:perf_hooks";
+import {
+  DislopConfigError,
+  normalizeFailOnValue,
+  resolveLayeredConfig,
+} from "../kernel/config.mjs";
+import { detectFormatFromPath } from "../kernel/document-model.mjs";
+import { compileIgnoreMatchers } from "../kernel/file-discovery.mjs";
+import { arbitrateExitCode, runDocumentPipeline } from "../kernel/pipeline.mjs";
+import { formatAgentReports } from "../runners/reporters.mjs";
+
+const BASH_SCAN_EXTS = new Set([".md", ".html", ".docx", ".pptx", ".pdf"]);
+const BASH_SCAN_MAX_MS = 15;
+const BASH_SCAN_MAX_ENTRIES = 1000;
+const BASH_SCAN_MAX_AGE_MS = 60_000;
+const HOOK_MAX_FILES = 16;
+
+const HOOK_SKIP_DIRS = new Set([
+  ".git",
+  ".dislop",
+  "node_modules",
+  "dist",
+  "build",
+  ".next",
+  "coverage",
+  "__pycache__",
+  ".venv",
+  "venv",
+]);
+
+async function readHookInputText(stdin, preloaded = undefined) {
+  if (typeof preloaded === "string") return preloaded;
+  if (Buffer.isBuffer(preloaded)) return preloaded.toString("utf8");
+  if (!stdin || stdin.isTTY) return "";
+  const chunks = [];
+  for await (const chunk of stdin) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), "utf8"));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+function resolveComparablePath(targetPath) {
+  const abs = path.resolve(targetPath);
+  if (fs.existsSync(abs)) {
+    try {
+      return fs.realpathSync(abs);
+    } catch {
+      return abs;
+    }
+  }
+  return abs;
+}
+
+function extractPatchFilePaths(patchText) {
+  const paths = [];
+  const re = /^\*\*\*\s+(?:Update|Add)\s+File:\s+(.+)$/gm;
+  let m;
+  while ((m = re.exec(String(patchText || ""))) !== null) {
+    const p = m[1].trim();
+    if (p) paths.push(p);
+  }
+  return paths;
+}
+
+function extractCommandDeliverablePaths(commandText, cwd) {
+  const found = [];
+  const raw = String(commandText || "");
+  const tokenRe =
+    /(?:"([^"\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))"|'([^'\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))'|([^\s"'`<>|;&]+\.(?:md|mdx|html|docx|pptx|pdf|txt)))/gi;
+  let m;
+  while ((m = tokenRe.exec(raw)) !== null) {
+    const candidate = (m[1] || m[2] || m[3] || "").trim();
+    if (!candidate) continue;
+    const abs = path.resolve(cwd, candidate);
+    if (fs.existsSync(abs)) {
+      try {
+        if (fs.statSync(abs).isFile()) {
+          found.push(abs);
+        }
+      } catch {
+        // Ignore transient stat failures
+      }
+    }
+  }
+  return found;
+}
+
+/**
+ * Bounded BFS scan for recently modified (`mtime < 60s`) deliverable files
+ * (`.md`, `.html`, `.docx`, `.pptx`, `.pdf`) with strict time (`<= 15ms`),
+ * entry (`<= 1000`), and output (`<= 16`) caps.
+ */
+export function scanRecentBashDeliverables(
+  rootDir,
+  {
+    ignorePatterns = [],
+    projectRoot = null,
+    nowMs = Date.now(),
+    maxMs = BASH_SCAN_MAX_MS,
+    maxEntries = BASH_SCAN_MAX_ENTRIES,
+    maxAgeMs = BASH_SCAN_MAX_AGE_MS,
+    maxFiles = HOOK_MAX_FILES,
+  } = {},
+) {
+  const startMs = performance.now();
+  const ignoreRoot = resolveComparablePath(projectRoot || rootDir);
+  const isIgnored = compileIgnoreMatchers(ignorePatterns);
+  const queue = [path.resolve(rootDir)];
+  const hits = [];
+  let visited = 0;
+
+  while (queue.length > 0 && visited < maxEntries) {
+    if (performance.now() - startMs >= maxMs) break;
+    const dir = queue.shift();
+    let entries;
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    for (const entry of entries) {
+      visited += 1;
+      if (visited > maxEntries || performance.now() - startMs >= maxMs) break;
+
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(ignoreRoot, full).replace(/\\/g, "/");
+
+      if (entry.isDirectory()) {
+        if (HOOK_SKIP_DIRS.has(entry.name) || isIgnored(rel, true)) continue;
+        queue.push(full);
+      } else if (entry.isFile()) {
+        const ext = path.extname(entry.name).toLowerCase();
+        if (!BASH_SCAN_EXTS.has(ext)) continue;
+        if (isIgnored(rel, false)) continue;
+        let stat;
+        try {
+          stat = fs.statSync(full);
+        } catch {
+          continue;
+        }
+        const ageMs = nowMs - stat.mtimeMs;
+        if (ageMs >= -5_000 && ageMs < maxAgeMs) {
+          hits.push({ filePath: full, mtimeMs: stat.mtimeMs });
+        }
+      }
+    }
+  }
+
+  hits.sort((a, b) => b.mtimeMs - a.mtimeMs || a.filePath.localeCompare(b.filePath));
+  return hits.slice(0, maxFiles).map((h) => h.filePath);
+}
+
+function extractDirectPathsFromEvent(payload, cwd) {
+  const rawPaths = [];
+  const toolInput =
+    (payload.tool_input && typeof payload.tool_input === "object" && payload.tool_input) ||
+    (payload.toolInput && typeof payload.toolInput === "object" && payload.toolInput) ||
+    (payload.input && typeof payload.input === "object" && payload.input) ||
+    {};
+
+  for (const key of ["file_path", "filePath", "path", "target_file", "notebook_path"]) {
+    if (typeof toolInput[key] === "string" && toolInput[key].trim()) {
+      rawPaths.push(toolInput[key].trim());
+    }
+    if (typeof payload[key] === "string" && payload[key].trim()) {
+      rawPaths.push(payload[key].trim());
+    }
+  }
+
+  for (const list of [toolInput.files, payload.files, toolInput.edits]) {
+    if (!Array.isArray(list)) continue;
+    for (const entry of list) {
+      if (typeof entry === "string" && entry.trim()) {
+        rawPaths.push(entry.trim());
+      } else if (entry && typeof entry === "object") {
+        const p = entry.file_path || entry.filePath || entry.path;
+        if (typeof p === "string" && p.trim()) rawPaths.push(p.trim());
+      }
+    }
+  }
+
+  const toolName = String(payload.tool_name || payload.toolName || payload.tool || "").trim();
+  if (
+    toolName.toLowerCase() === "apply_patch" ||
+    typeof toolInput.patch === "string" ||
+    (toolName.toLowerCase() === "apply_patch" && typeof toolInput.input === "string")
+  ) {
+    rawPaths.push(...extractPatchFilePaths(toolInput.patch || toolInput.input));
+  }
+
+  return Array.from(new Set(rawPaths.map((p) => path.resolve(cwd, p))));
+}
+
+/**
+ * `dislop hook [--fail-on error|warning] [--tool-event <json>]`
+ * Zero-dependency PostToolUse / file-edit hook for Claude Code, Codex, Cursor, and Antigravity.
+ * Runs deterministic `--no-llm --format agent` checks and exits `2` ONLY when findings meet `--fail-on`, `0` otherwise.
+ */
+export async function runHookCommand(positionals, flags, io = {}) {
+  const {
+    cwd = process.cwd(),
+    env = process.env,
+    stdin = process.stdin,
+    stderr = process.stderr,
+  } = io;
+
+  const failOn = flags.failOn ? normalizeFailOnValue(flags.failOn, "--fail-on") : "error";
+
+  let rawEventText = "";
+  if (flags.toolEvent !== undefined && flags.toolEvent !== null) {
+    rawEventText = String(flags.toolEvent);
+  } else {
+    rawEventText = await readHookInputText(stdin, io.stdinText);
+  }
+
+  let payload = {};
+  if (rawEventText.trim()) {
+    try {
+      const parsed = JSON.parse(rawEventText);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        payload = parsed;
+      }
+    } catch (err) {
+      if (flags.toolEvent !== undefined && flags.toolEvent !== null) {
+        throw new DislopConfigError(`Invalid JSON in --tool-event: ${err.message}`);
+      }
+      return 0;
+    }
+  }
+
+  const effectiveCwd =
+    typeof payload.cwd === "string" && payload.cwd.trim() && fs.existsSync(payload.cwd)
+      ? path.resolve(payload.cwd)
+      : path.resolve(cwd);
+
+  const config = resolveLayeredConfig({
+    cwd: effectiveCwd,
+    env,
+    cliFlags: {
+      ...flags,
+      noLlm: true,
+      failOn,
+    },
+  });
+
+  const ignorePatterns = config.noIgnore ? [] : config.ignore;
+  const ignoreRoot = resolveComparablePath(config.projectDir || effectiveCwd);
+  const isIgnored = compileIgnoreMatchers(ignorePatterns);
+
+  const toolName = String(payload.tool_name || payload.toolName || payload.tool || "").trim();
+  const toolNameLower = toolName.toLowerCase();
+  const toolInput =
+    (payload.tool_input && typeof payload.tool_input === "object" && payload.tool_input) ||
+    (payload.toolInput && typeof payload.toolInput === "object" && payload.toolInput) ||
+    {};
+
+  const candidatePaths = new Set();
+
+  // Explicit positional paths (if user/harness passes file paths directly to `dislop hook <file>`)
+  for (const pos of positionals || []) {
+    if (typeof pos === "string" && pos.trim()) {
+      candidatePaths.add(path.resolve(effectiveCwd, pos.trim()));
+    }
+  }
+
+  // Direct Write/Edit/MultiEdit/apply_patch paths from hook JSON
+  for (const p of extractDirectPathsFromEvent(payload, effectiveCwd)) {
+    candidatePaths.add(p);
+  }
+
+  // Bash / shell write guard: command-named deliverables + bounded <=15ms / <=1000-entry mtime<60s scan
+  const isBashEvent =
+    toolNameLower === "bash" ||
+    toolNameLower === "shell" ||
+    toolNameLower === "run_command" ||
+    typeof toolInput.command === "string";
+
+  if (isBashEvent) {
+    if (typeof toolInput.command === "string") {
+      for (const p of extractCommandDeliverablePaths(toolInput.command, effectiveCwd)) {
+        candidatePaths.add(p);
+      }
+    }
+    const recentFiles = scanRecentBashDeliverables(effectiveCwd, {
+      ignorePatterns,
+      projectRoot: config.projectDir || effectiveCwd,
+      maxFiles: HOOK_MAX_FILES,
+    });
+    for (const p of recentFiles) {
+      candidatePaths.add(p);
+    }
+  }
+
+  const targets = [];
+  for (const abs of candidatePaths) {
+    if (targets.length >= HOOK_MAX_FILES) break;
+    if (!fs.existsSync(abs)) continue;
+    let stat;
+    try {
+      stat = fs.statSync(abs);
+    } catch {
+      continue;
+    }
+    if (!stat.isFile()) continue;
+    if (!detectFormatFromPath(abs)) continue;
+    const rel = path.relative(ignoreRoot, resolveComparablePath(abs)).replace(/\\/g, "/");
+    if (isIgnored(rel, false)) continue;
+    targets.push(abs);
+  }
+
+  if (targets.length === 0) {
+    return 0;
+  }
+
+  const results = [];
+  for (const filePath of targets) {
+    try {
+      const res = await runDocumentPipeline({
+        filePath,
+        config,
+        route: null,
+        voiceProfile: null,
+        cwd: effectiveCwd,
+      });
+      if (!res.skippedByIgnore) {
+        results.push(res);
+      }
+    } catch {
+      // Never block an agent session on transient parse/IO errors during hook scans
+    }
+  }
+
+  if (results.length === 0) {
+    return 0;
+  }
+
+  const failed =
+    arbitrateExitCode(results, {
+      failOn: config.failOn,
+      explicitFailOn: true,
+    }) === 1;
+
+  if (!failed) {
+    return 0;
+  }
+
+  const failingResults = results.filter((entry) => {
+    const d = entry?.report?.summary?.defects || {};
+    if (config.failOn === "warning") {
+      return (d.error || 0) > 0 || (d.warning || 0) > 0;
+    }
+    return (d.error || 0) > 0;
+  });
+
+  const agentOutput = formatAgentReports(failingResults.length > 0 ? failingResults : results);
+  if (agentOutput) {
+    stderr.write(agentOutput);
+  }
+  return 2;
+}
