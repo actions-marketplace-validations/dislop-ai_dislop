@@ -11,8 +11,8 @@ const EN_CHATBOT_WRAPPER_SENTENCES = [
   /^(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)\s*(?:(?:Here(?:'s| is| it is)\b|Below is\b|I(?:'ve| have)\b)[\s\S]*)?$/i,
   /^Here(?:'s| is) (?:a|the|your) (?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[\s\S]*[:.]$/i,
   /^As an AI(?: language model| assistant)?\b[\s\S]*$/i,
-  /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)[\s\S]*|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[\s\S]*)$/i,
-  /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[\s\S]*$/i,
+  /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)(?:\s+to\s+(?:this|it|the\s+draft))?[.!?]?|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[.!?]?)$/i,
+  /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[.!?]?$/i,
   /^Would you like me to (?:expand on|refine|adjust|tailor) [\s\S]*\?$/i,
 ];
 

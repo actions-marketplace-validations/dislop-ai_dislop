@@ -30,11 +30,15 @@ const ZH_IM_WRAPPER_PATTERNS = [
 const CIRCLED_NUMERAL_RE = /[\u2460-\u2469]/g;
 const CORNER_QUOTE_RE = /「[^」\n]{1,32}」/g;
 const EM_DASH_ZH_RE = /——/;
-const TRAILING_TILDE_RE = /～(?=\s|$|[！!。，,]|[^\u4e00-\u9fffA-Za-z0-9])|[\u4e00-\u9fff]～/;
+const TRAILING_TILDE_RE = /～(?=\s|$|[！!。，,？?])|[\u4e00-\u9fff]～/;
+const RANGE_TILDE_RE =
+  /(?:(?:星期|周|礼拜)[一二三四五六日天末]\s*～\s*(?:星期|周|礼拜)?[一二三四五六日天末]|[\d一二三四五六七八九十百千万两]+(?:[点时分月日号周年岁天次倍%元块万亿])?\s*～\s*[\d一二三四五六七八九十百千万两]+|[A-Za-z0-9]\s*～\s*[A-Za-z0-9])/g;
 const EMOJI_RE = /\p{Extended_Pictographic}/gu;
 
 function maskInlineAndQuotes(text) {
-  return maskInlineCode(text).replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length));
+  return maskInlineCode(text)
+    .replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length))
+    .replace(RANGE_TILDE_RE, (m) => " ".repeat(m.length));
 }
 
 export default definePackScripts({

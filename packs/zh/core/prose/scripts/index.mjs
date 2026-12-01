@@ -2,11 +2,13 @@ import { definePackScripts, maskInlineCode } from "dislop/sdk";
 
 const PURE_FILLER_ZH_SENTENCES = [
   /^在当今[^，。！？\n]{2,20}的(?:时代)?(?:浪潮|背景|时代|大背景|趋势)下[，,]\s*(?:这一举措|这|它)?(?:无疑)?具有[^。！？\n]{2,24}[。！？]$/,
-  /^在(?:当今)?[^，。！？\n]{2,22}(?:浪潮席卷[^，。！？\n]{1,12}的今天|的?(?:时代|历史)?浪潮下)[，,]\s*[^。！？\n]{2,48}(?:具有[^。！？\n]{2,20}|已成(?:为)?[^。！？\n]{2,24}(?:命题|趋势|必然|共识|课题)|至关重要|绕不开的[^。！？\n]{2,16})[。！？]$/,
   /^随着[^，。！？\n]{2,18}的(?:不断深入|飞速发展|持续演进|日益普及)[，,]\s*[^。！？\n]{2,24}已成(?:为)?必然趋势[。！？]$/,
   /^展望未来[，,]\s*我们将继续[^。！？\n]{2,30}[。！？]$/,
   /^总而言之[，,]\s*这不仅标志着新的起点[，,]\s*更为未来[^。！？\n]{2,24}[。！？]$/,
 ];
+
+const MANUAL_MACRO_WAVE_ZH_RE =
+  /^在(?:当今)?[^，。！？\n]{2,22}浪潮席卷[^，。！？\n]{1,12}的今天[，,]\s*[^。！？\n]{2,48}(?:已成(?:为)?[^。！？\n]{2,24}(?:命题|趋势|必然|共识|课题)|绕不开的[^。！？\n]{2,16})[。！？]$/;
 
 const THROAT_CLEARING_ZH_PREFIXES = [
   /^(?:值得注意的是[，,]\s*|需要指出的是[，,]\s*|毋庸置疑[，,]\s*|众所周知[，,]\s*)/,
@@ -61,7 +63,8 @@ function maskInlineAndUrls(text) {
 function maskInlineAndQuotedSpecimens(text) {
   return maskInlineCode(text)
     .replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length))
-    .replace(/「[^」\n]{1,40}」/g, (m) => " ".repeat(m.length));
+    .replace(/「[^」\n]{1,40}」/g, (m) => " ".repeat(m.length))
+    .replace(/'[^'\n]{1,40}'/g, (m) => " ".repeat(m.length));
 }
 
 export default definePackScripts({
@@ -93,6 +96,21 @@ export default definePackScripts({
           originalQuote: seg.text,
           suggestedReplacement: "",
           reason: "零信息增量的宏大叙事套话，执行破坏性删除测试后不影响上下文事实与因果推进。",
+        });
+        continue;
+      }
+
+      if (!isHeading && MANUAL_MACRO_WAVE_ZH_RE.test(masked)) {
+        ctx.reportSuggestion({
+          ruleId: "hollow-transition",
+          priority: "strong",
+          fixSafety: "manual",
+          actionType: "prompt",
+          targetId: seg.id,
+          line: seg.line,
+          originalQuote: seg.text,
+          reason: "以“在…浪潮席卷…的今天”宏大背景套话起句并落入空泛命题，建议删去前半句铺垫、直述具体问题。",
+          rewritePrompt: "删去“在…浪潮席卷…的今天”宏大开场，保留实际要讨论的具体问题或事实。",
         });
         continue;
       }
@@ -184,7 +202,7 @@ export default definePackScripts({
           reason: "移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。",
         });
       } else {
-        const aphorismPivot = masked.match(
+        const aphorismPivot = maskedUnquoted.match(
           /[^，。；\n]{2,28}(?:不是|并非|绝非)[^，,；\n]{2,18}[，,]\s*而是[^。！？\n]*(?:跃迁|重塑|重构|革命|范式|新纪元|蜕变|升华|真正的意义|岁月里的尊严)[^。！？\n]*[。！？]?$/,
         );
         if (aphorismPivot) {
@@ -266,7 +284,7 @@ export default definePackScripts({
         });
       }
 
-      const triadMatch = masked.match(FOUR_CHAR_TRIAD_RE);
+      const triadMatch = maskedUnquoted.match(FOUR_CHAR_TRIAD_RE);
       if (triadMatch) {
         const hitQuote = text.slice(triadMatch.index, triadMatch.index + triadMatch[0].length);
         ctx.reportSuggestion({

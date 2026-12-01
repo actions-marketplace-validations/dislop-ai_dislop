@@ -36,7 +36,25 @@ const CITATION_ARTIFACT_RE =
   /(?::contentReference\[oaicite:\d+\](?:\{[^}]*\})?|\[(?:oaicite|turn\d+search\d+|citation):\s*[^\]]+\])/i;
 
 const LOCAL_HOME_PATH_RE =
-  /(?:file:\/\/\/(?:Users|home|private\/var|[A-Za-z]:)[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*|\/(?:Users|home)\/[A-Za-z0-9._-]+\/[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*|[A-Za-z]:\\+Users\\[A-Za-z0-9._-]+\\+[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*)/;
+  /(?:file:\/\/\/(?:Users|home|private\/var|[A-Za-z]:)[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*|(?<![A-Za-z0-9:/._-])\/(?:Users|home)\/[A-Za-z0-9._-]+\/[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*|[A-Za-z]:\\+Users\\[A-Za-z0-9._-]+\\+[^\s)"'<>`\uFF0C\u3002\u3001\uFF09\uFF1B\uFF1A\u3011\u300D\u300F]*)/;
+
+const PLACEHOLDER_LOCAL_USERNAMES = new Set([
+  "alice",
+  "bob",
+  "user",
+  "username",
+  "me",
+  "yourname",
+  "demo",
+]);
+
+function isPlaceholderLocalPath(candidate) {
+  const str = String(candidate || "");
+  if (/^file:\/\//i.test(str)) return false;
+  const m = str.match(/(?:\/(?:Users|home)\/|[A-Za-z]:\\+Users\\+)([A-Za-z0-9._-]+)(?:\/|\\)/);
+  if (!m) return false;
+  return PLACEHOLDER_LOCAL_USERNAMES.has(m[1].toLowerCase());
+}
 
 const TRAILING_PATH_PUNCT = new Set([
   ".", ",", ";", ":", "!", "?", "*", "]", "}",
@@ -166,13 +184,19 @@ export default definePackScripts({
       }
 
       if (url === "#" || /^javascript:\s*(?:void\(0\)|;)?$/i.test(url)) {
+        const rawLinkStr = String(link.raw || "");
         const isEmptyHydrated =
           link.isEmptyHydratedAnchor === true ||
           (url === "#" &&
             typeof link.label === "string" &&
             link.label.trim() === "" &&
-            /\b(?:id|data-[a-z0-9-]+)\s*=/i.test(String(link.raw || "")));
-        if (isEmptyHydrated) {
+            /\b(?:id|data-[a-z0-9-]+)\s*=/i.test(rawLinkStr));
+        const isInteractiveControl =
+          link.isInteractiveAnchor === true ||
+          /\bon[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
+            rawLinkStr,
+          );
+        if (isEmptyHydrated || isInteractiveControl) {
           continue;
         }
         const isMarkupFormat = ["html", "jsx", "tsx"].includes(doc.format);
@@ -220,7 +244,7 @@ export default definePackScripts({
         }
       }
 
-      if (LOCAL_HOME_PATH_RE.test(url)) {
+      if (!/^https?:\/\//i.test(url) && LOCAL_HOME_PATH_RE.test(url) && !isPlaceholderLocalPath(url)) {
         const leakKey = `${link.segmentId || "doc"}:${url}`;
         if (!reportedLeaks.has(leakKey)) {
           reportedLeaks.add(leakKey);
@@ -243,9 +267,13 @@ export default definePackScripts({
 
     const globalLeakRe = new RegExp(LOCAL_HOME_PATH_RE.source, "g");
     for (const seg of doc.segments || []) {
-      for (const m of seg.text.matchAll(globalLeakRe)) {
+      const scanText = maskInlineCode(String(seg.text || "")).replace(
+        /https?:\/\/[^\s)>\]"'`]+/gi,
+        (um) => " ".repeat(um.length),
+      );
+      for (const m of scanText.matchAll(globalLeakRe)) {
         const leakedPath = trimTrailingPathPunct(m[0]);
-        if (!leakedPath) continue;
+        if (!leakedPath || isPlaceholderLocalPath(leakedPath)) continue;
         const leakKey = `${seg.id}:${leakedPath}`;
         const alreadyFromLink = reportedPaths.has(leakedPath) || reportedLeaks.has(`${seg.id}:${leakedPath}`);
         if (alreadyFromLink || reportedLeaks.has(leakKey)) continue;
@@ -436,6 +464,13 @@ export default definePackScripts({
           const text = String(unit.text || "");
           const refMatch = text.match(DOCX_BROKEN_FIELD_REF_RE);
           if (refMatch) {
+            const hasFieldXml = Boolean(unit.meta?.hasFieldXml);
+            const idx = refMatch.index ?? 0;
+            const prevCh = idx > 0 ? text[idx - 1] : "";
+            const nextCh = text[idx + refMatch[0].length] || "";
+            const isQuotedMention =
+              /["'\u201c\u2018\u300c`]/.test(prevCh) || /["'\u201d\u2019\u300d`]/.test(nextCh);
+            if (!hasFieldXml && isQuotedMention) continue;
             ctx.reportDefect({
               ruleId: "docx-broken-field-ref",
               severity: "error",
@@ -453,6 +488,7 @@ export default definePackScripts({
       }
 
       for (const seg of doc.segments || []) {
+        if (seg.meta?.isCodeStyle) continue;
         const text = String(seg.text || "");
         const tableMatch = text.match(DOCX_RAW_TABLE_SEP_RE);
         if (

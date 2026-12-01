@@ -410,7 +410,7 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
     const badDoc = path.join(root, "report.md");
     fs.writeFileSync(badDoc, "Ship [TODO: add table] tomorrow.\n", "utf8");
     const warnDoc = path.join(root, "warn.md");
-    fs.writeFileSync(warnDoc, "Read /Users/alice/dev/notes.md before merging.\n", "utf8");
+    fs.writeFileSync(warnDoc, "Read /Users/jchen/dev/notes.md before merging.\n", "utf8");
     const cleanDoc = path.join(root, "clean.md");
     fs.writeFileSync(cleanDoc, "It is worth noting that latency stayed at 12ms.\n", "utf8");
 

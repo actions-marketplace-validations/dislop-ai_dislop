@@ -79,6 +79,24 @@ export function formatAgentReports(results) {
   return `${blocks.join("\n\n")}\n`;
 }
 
+function toSarifArtifactUri(filePath) {
+  const raw = String(filePath || "stdin");
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)) return raw;
+  const normalized = raw.replace(/\\/g, "/");
+  if (/^[a-zA-Z]:\//.test(normalized)) {
+    const parts = normalized.split("/").map((seg, idx) => (idx === 0 ? seg : encodeURIComponent(seg)));
+    return `file:///${parts.join("/")}`;
+  }
+  if (normalized.startsWith("/")) {
+    const parts = normalized.split("/").map((seg) => encodeURIComponent(seg));
+    return `file://${parts.join("/")}`;
+  }
+  return normalized
+    .split("/")
+    .map((seg) => (seg === "." || seg === ".." ? seg : encodeURIComponent(seg)))
+    .join("/");
+}
+
 /**
  * Render `--format sarif` (SARIF 2.1.0).
  * Maps `Suggestion` items strictly to `"note"` so IDE/GitHub integrations NEVER display red errors for prose.
@@ -112,9 +130,9 @@ export function formatSarifReports(results) {
         locations: [
           {
             physicalLocation: {
-              artifactLocation: { uri: report.file },
+              artifactLocation: { uri: toSarifArtifactUri(report.file) },
               region: {
-                startLine: item.line || 1,
+                startLine: Number.isInteger(item.line) && item.line > 0 ? item.line : 1,
                 snippet: { text: item.originalQuote },
               },
             },

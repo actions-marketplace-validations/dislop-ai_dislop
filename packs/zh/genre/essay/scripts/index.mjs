@@ -47,10 +47,19 @@ export default definePackScripts({
       }
 
       if (ZH_SEMICOLON_TRICOLON_RE.test(masked)) {
-        const parts = masked.split(/[；;]/).map((p) => p.replace(/\s+/g, "").length);
+        const rawParts = masked.split(/[；;]/).map((p) => p.trim());
+        const parts = rawParts.map((p) => p.replace(/\s+/g, "").length);
         const minLen = Math.min(...parts);
         const maxLen = Math.max(...parts);
-        if (minLen >= 6 && maxLen <= 24 && maxLen - minLen <= 4) {
+        const isOrderedTemplateTricolon =
+          rawParts.length === 3 &&
+          /^(?:首先|第一)[，,]?/.test(rawParts[0]) &&
+          /^(?:其次|第二)[，,]?/.test(rawParts[1]) &&
+          /^(?:最后|第三)[，,]?/.test(rawParts[2]);
+        const withinLengthSymmetry = isOrderedTemplateTricolon
+          ? minLen >= 6 && maxLen <= 28 && maxLen - minLen <= 8
+          : minLen >= 6 && maxLen <= 24 && maxLen - minLen <= 4;
+        if (withinLengthSymmetry) {
           ctx.reportSuggestion({
             ruleId: "semicolon-tricolon",
             priority: "hint",

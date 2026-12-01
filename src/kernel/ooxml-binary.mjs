@@ -115,17 +115,37 @@ export function readZipArchive(buffer) {
     let text = null;
 
     if (isXml) {
-      totalUncompressed += uncompSize;
+      if (uncompSize > MAX_UNCOMPRESSED_BYTES || totalUncompressed + uncompSize > MAX_UNCOMPRESSED_BYTES) {
+        throw new Error("OOXML uncompressed XML payload exceeds 120 MB safety ceiling");
+      }
+      const remainingBudget = Math.max(0, MAX_UNCOMPRESSED_BYTES - totalUncompressed);
+      let uncompBuf;
+      if (method === 0) {
+        if (compressedSlice.length > remainingBudget) {
+          throw new Error("OOXML uncompressed XML payload exceeds 120 MB safety ceiling");
+        }
+        uncompBuf = compressedSlice;
+      } else if (method === 8) {
+        try {
+          uncompBuf = inflateRawSync(compressedSlice, { maxOutputLength: remainingBudget });
+        } catch (err) {
+          if (err && err.code === "ERR_BUFFER_TOO_LARGE") {
+            throw new Error("OOXML uncompressed XML payload exceeds 120 MB safety ceiling");
+          }
+          throw err;
+        }
+      } else {
+        throw new Error(`Unsupported ZIP compression method ${method} in '${name}'`);
+      }
+      totalUncompressed += uncompBuf.length;
       if (totalUncompressed > MAX_UNCOMPRESSED_BYTES) {
         throw new Error("OOXML uncompressed XML payload exceeds 120 MB safety ceiling");
       }
-      let uncompBuf;
-      if (method === 0) {
-        uncompBuf = compressedSlice;
-      } else if (method === 8) {
-        uncompBuf = inflateRawSync(compressedSlice, { maxOutputLength: MAX_UNCOMPRESSED_BYTES });
-      } else {
-        throw new Error(`Unsupported ZIP compression method ${method} in '${name}'`);
+      if (uncompBuf.length !== uncompSize) {
+        throw new Error(`Uncompressed length mismatch for ZIP entry '${name}'`);
+      }
+      if (crc32Buffer(uncompBuf) !== (crc32 >>> 0)) {
+        throw new Error(`CRC32 checksum mismatch for ZIP entry '${name}'`);
       }
       text = uncompBuf.toString("utf8");
       if (/<!DOCTYPE\b/i.test(text) || /<!ENTITY\b/i.test(text)) {
@@ -148,6 +168,10 @@ export function readZipArchive(buffer) {
       compressedData: compressedSlice,
       text,
     });
+  }
+
+  if (entries.length !== totalEntries) {
+    throw new Error("Truncated ZIP central directory");
   }
 
   return { entries, xmlEntries };
@@ -725,8 +749,8 @@ function extractPdfFilterList(dictRaw) {
   return singleM ? [singleM[1]] : [];
 }
 
-function decodeObjectStream(obj) {
-  if (!obj || !obj.streamBytes) return "";
+function decodeObjectStreamDetailed(obj) {
+  if (!obj || !obj.streamBytes) return { text: "", decodeError: null };
   let bytes = obj.streamBytes;
   const filters = extractPdfFilterList(obj.dictRaw || "");
   for (const fName of filters) {
@@ -740,20 +764,25 @@ function decodeObjectStream(obj) {
       } catch {
         try {
           bytes = inflateRawSync(bytes, { maxOutputLength: MAX_STREAM_UNCOMPRESSED_BYTES });
-        } catch {
-          return "";
+        } catch (err) {
+          return { text: "", decodeError: err?.message || "FlateDecode failure" };
         }
       }
     } else {
-      return "";
+      return { text: "", decodeError: `Unsupported PDF stream filter: ${fName}` };
     }
   }
-  return bytes.toString("latin1");
+  return { text: bytes.toString("latin1"), decodeError: null };
+}
+
+function decodeObjectStream(obj) {
+  return decodeObjectStreamDetailed(obj).text;
 }
 
 function extractPdfObjects(buffer) {
   const latin = buffer.toString("latin1");
   const objects = new Map();
+  const indirectLengthStreams = [];
   const objRe = /(\d+)\s+(\d+)\s+obj\b/g;
   let m;
 
@@ -788,6 +817,7 @@ function extractPdfObjects(buffer) {
       const sStart = afterDictPos + streamMatch[0].length;
 
       const lenMatch = dictPart.match(/\/Length\s+(\d+)\b(?!\s+\d+\s+R)/);
+      const indirectLenMatch = !lenMatch ? dictPart.match(/\/Length\s+(\d+)\s+\d+\s+R\b/) : null;
       let sEnd = -1;
       if (lenMatch) {
         const candEnd = sStart + Number(lenMatch[1]);
@@ -809,6 +839,9 @@ function extractPdfObjects(buffer) {
         }
       }
       if (sEnd >= sStart) streamBytes = buffer.subarray(sStart, sEnd);
+      if (indirectLenMatch) {
+        indirectLengthStreams.push({ objNum, sStart, lenObjNum: Number(indirectLenMatch[1]) });
+      }
     } else {
       const realEndObj = hasDict ? latin.indexOf("endobj", afterDictPos) : endObjIdx;
       const finalEnd = realEndObj !== -1 ? realEndObj : endObjIdx;
@@ -818,6 +851,19 @@ function extractPdfObjects(buffer) {
 
     objects.set(objNum, { objNum, dictRaw: dictPart, streamBytes });
     objRe.lastIndex = nextPos;
+  }
+
+  // Second pass: resolve indirect `/Length N 0 R` streams accurately (prevents early truncation on embedded `endstream` bytes)
+  for (const item of indirectLengthStreams) {
+    const streamObj = objects.get(item.objNum);
+    const lenObj = objects.get(item.lenObjNum);
+    if (!streamObj || !lenObj) continue;
+    const numMatch = String(lenObj.dictRaw || "").trim().match(/^(\d+)$/);
+    if (!numMatch) continue;
+    const resolvedLen = Number(numMatch[1]);
+    if (Number.isFinite(resolvedLen) && resolvedLen >= 0 && item.sStart + resolvedLen <= buffer.length) {
+      streamObj.streamBytes = buffer.subarray(item.sStart, item.sStart + resolvedLen);
+    }
   }
 
   for (const obj of Array.from(objects.values())) {
@@ -1132,22 +1178,62 @@ function normalizePdfGlyphLine(line) {
     (_, inner) => `[${inner.replace(/\s+/g, "")}]`,
   );
 
-  // 4. Collapse 4+ space-separated single digits ("2 0 2 6" -> "2026")
-  out = out.replace(/(?<![A-Za-z0-9])\d(?: \d){3,}(?![A-Za-z0-9])/g, (m) => m.replace(/ /g, ""));
+  // 4. Collapse 4+ space-separated single digits ("2 0 2 6" -> "2026"), preserving arithmetic sequences ("1 2 3 4 5")
+  out = out.replace(/(?<![A-Za-z0-9])\d(?: \d){3,}(?![A-Za-z0-9])/g, (m) => {
+    const nums = m.split(" ").map(Number);
+    let isSequential = true;
+    for (let idx = 1; idx < nums.length; idx += 1) {
+      if (nums[idx] - nums[idx - 1] !== 1) {
+        isSequential = false;
+        break;
+      }
+    }
+    return isSequential ? m : m.replace(/ /g, "");
+  });
 
   // 5. Collapse mixed 1-2 char kerning runs ("A G E N TI C" -> "AGENTIC", "P le a s e" -> "Please")
+  //    while preserving real English short-word phrases ("x in a or b", "I am a B C student").
+  const SHORT_EN_WORDS = new Set([
+    "a", "i", "am", "an", "as", "at", "be", "by", "do", "go", "he", "if",
+    "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
+  ]);
   out = out.replace(/(?<![A-Za-z0-9])(?:[A-Za-z]{1,2} ){3,}[A-Za-z]{1,2}(?![A-Za-z0-9])/g, (m) => {
     const toks = m.split(" ");
     const ones = toks.filter((t) => t.length === 1).length;
-    return ones >= 3 && ones >= Math.ceil(toks.length * 0.6) ? toks.join("") : m;
+    if (ones < 3 || ones < Math.ceil(toks.length * 0.6)) return m;
+    if (ones === toks.length) {
+      let isAlphaSeq = true;
+      for (let idx = 1; idx < toks.length; idx += 1) {
+        if (toks[idx].toLowerCase().charCodeAt(0) - toks[idx - 1].toLowerCase().charCodeAt(0) !== 1) {
+          isAlphaSeq = false;
+          break;
+        }
+      }
+      if (isAlphaSeq) return m;
+    }
+    const realWords = toks.filter((t) => SHORT_EN_WORDS.has(t.toLowerCase())).length;
+    if (realWords >= 2 && realWords / toks.length >= 0.4) return m;
+    return toks.join("");
   });
 
-  // 6. Collapse standalone >=4 single-letter runs ("P l e a s e" -> "Please")
-  out = out.replace(/(?<![A-Za-z0-9])([A-Za-z](?: [A-Za-z]){3,})(?![A-Za-z0-9])/g, (m) =>
-    m.replace(/ /g, ""),
-  );
+  // 6. Collapse standalone >=4 single-letter runs ("P l e a s e" -> "Please"), preserving alphabetic enumerations ("a b c d")
+  out = out.replace(/(?<![A-Za-z0-9])([A-Za-z](?: [A-Za-z]){3,})(?![A-Za-z0-9])/g, (m) => {
+    const chars = m.split(" ");
+    let isAlphaSeq = true;
+    for (let idx = 1; idx < chars.length; idx += 1) {
+      if (chars[idx].toLowerCase().charCodeAt(0) - chars[idx - 1].toLowerCase().charCodeAt(0) !== 1) {
+        isAlphaSeq = false;
+        break;
+      }
+    }
+    if (isAlphaSeq) return m;
+    const realWords = chars.filter((t) => t.toLowerCase() === "a" || t === "I").length;
+    if (realWords >= 2 && realWords / chars.length >= 0.4) return m;
+    return m.replace(/ /g, "");
+  });
 
-  // 7. When CJK inter-glyph spacing was detected on this line, clean adjacent spaced numbers/acronyms
+  // 7. Clean residual Chrome kerning splits (em-dash pair, digit-run splits, and CJK-adjacent numbers/acronyms)
+  out = out.replace(/\u2014 \u2014/g, "\u2014\u2014");
   if (hadCjkCollapse) {
     out = out.replace(
       /(?<![A-Za-z0-9])(\d(?: \d){1,2})(?= ?[\u3400-\u9fff\uf900-\ufaff])/g,
@@ -1255,7 +1341,7 @@ function parsePdfContentStream(
     if (refEndX === null) return;
     const gap = newX - refEndX;
     const prevCh = currentLine[currentLine.length - 1] || "";
-    const minGap = PDF_CJK_CHAR_RE.test(prevCh) ? effFs * 0.45 : effFs * 0.24;
+    const minGap = PDF_CJK_CHAR_RE.test(prevCh) ? effFs * 0.45 : effFs * 0.30;
     if (gap > minGap) {
       emitChunk(" ");
     }
@@ -1339,7 +1425,7 @@ function parsePdfContentStream(
           const kv = Number(curNumStr);
           if (Number.isFinite(kv) && seg.length > 0 && !/\s$/.test(seg)) {
             const lastCh = seg[seg.length - 1];
-            const threshold = PDF_CJK_CHAR_RE.test(lastCh) ? -500 : -260;
+            const threshold = PDF_CJK_CHAR_RE.test(lastCh) ? -500 : -220;
             if (kv <= threshold) {
               pendingSpace = true;
             }
@@ -1434,6 +1520,9 @@ function parsePdfContentStream(
       } else if (tok === "BT") {
         tm = [1, 0, 0, 1, 0, 0];
       } else if (tok === "T*") {
+        const step = leading || getLineHeight();
+        tm[5] -= step;
+        curY = tm[5];
         flushLine();
       } else if (tok === "Td" || tok === "TD") {
         const tx = numStack.length >= 2 ? numStack[numStack.length - 2] : 0;
@@ -1638,8 +1727,26 @@ export function inspectPdfBuffer(buffer) {
   }
 
   const { latin, objects } = extractPdfObjects(buffer);
-  const trailerMatch = latin.match(/trailer\s*<<[\s\S]*?>>/);
-  if (trailerMatch && /\/Encrypt\b/.test(trailerMatch[0])) {
+  const trailerDicts = [];
+  const trailerRe = /\btrailer\s*<</g;
+  let trM;
+  while ((trM = trailerRe.exec(latin)) !== null) {
+    const dictStart = trM.index + trM[0].length - 2;
+    const res = readPdfDictAt(latin, dictStart);
+    if (res.endIdx > dictStart) {
+      trailerDicts.push(latin.slice(dictStart, res.endIdx));
+    }
+  }
+  const xrefDicts = [];
+  for (const obj of objects.values()) {
+    if (/\/Type\s*\/XRef\b/.test(obj.dictRaw || "")) {
+      xrefDicts.push(obj.dictRaw);
+    }
+  }
+  const isEncryptedPdf =
+    trailerDicts.some((d) => /\/Encrypt\b/.test(d)) ||
+    xrefDicts.some((d) => /\/Encrypt\b/.test(d));
+  if (isEncryptedPdf) {
     return {
       encrypted: true,
       pageCount: 0,
@@ -1654,28 +1761,9 @@ export function inspectPdfBuffer(buffer) {
         mojibakePages: [],
         emptyPages: [],
         trailingOrphanPage: null,
+        streamDecodeErrors: 0,
       },
     };
-  }
-  for (const obj of objects.values()) {
-    if (!obj.streamBytes && /\/Encrypt\b/.test(obj.dictRaw)) {
-      return {
-        encrypted: true,
-        pageCount: 0,
-        pages: [],
-        extractedText: "",
-        pdfSignals: {
-          pageCount: 0,
-          isSlideDeck: false,
-          externalActions: [],
-          type3Fonts: [],
-          titleMetadata: null,
-          mojibakePages: [],
-          emptyPages: [],
-          trailingOrphanPage: null,
-        },
-      };
-    }
   }
 
   function extractOwnRes(dictRaw) {
@@ -1713,7 +1801,26 @@ export function inspectPdfBuffer(buffer) {
     }
   }
 
-  const catalogObj = Array.from(objects.values()).find((o) => /\/Type\s*\/Catalog\b/.test(o.dictRaw));
+  let rootObjNum = null;
+  for (let idx = trailerDicts.length - 1; idx >= 0; idx -= 1) {
+    const rm = trailerDicts[idx].match(/\/Root\s+(\d+)\s+\d+\s+R\b/);
+    if (rm) {
+      rootObjNum = Number(rm[1]);
+      break;
+    }
+  }
+  if (rootObjNum === null) {
+    for (let idx = xrefDicts.length - 1; idx >= 0; idx -= 1) {
+      const rm = xrefDicts[idx].match(/\/Root\s+(\d+)\s+\d+\s+R\b/);
+      if (rm) {
+        rootObjNum = Number(rm[1]);
+        break;
+      }
+    }
+  }
+  const catalogObj =
+    (rootObjNum !== null ? objects.get(rootObjNum) : null) ||
+    Array.from(objects.values()).find((o) => /\/Type\s*\/Catalog\b/.test(o.dictRaw));
   if (catalogObj) {
     const pagesRef = catalogObj.dictRaw.match(/\/Pages\s+(\d+)\s+\d+\s+R/);
     if (pagesRef) walkPagesTreeIterative(Number(pagesRef[1]));
@@ -1836,8 +1943,15 @@ export function inspectPdfBuffer(buffer) {
       }
     }
 
+    let pageStreamDecodeErrors = 0;
     const contentRefs = resolvePdfRefArray(pageObj.dictRaw, "Contents", objects);
-    const joinedStream = contentRefs.map((id) => decodeObjectStream(objects.get(id))).join("\n");
+    const joinedStream = contentRefs
+      .map((id) => {
+        const res = decodeObjectStreamDetailed(objects.get(id));
+        if (res.decodeError) pageStreamDecodeErrors += 1;
+        return res.text;
+      })
+      .join("\n");
     const parsed = parsePdfContentStream(joinedStream, fontMap, {
       xObjectMap,
       objects,
@@ -1856,6 +1970,7 @@ export function inspectPdfBuffer(buffer) {
       nonMonoText: parsed.nonMonoText,
       wordCount,
       cjkCount,
+      streamDecodeErrors: pageStreamDecodeErrors,
     };
   });
 
@@ -1891,6 +2006,7 @@ export function inspectPdfBuffer(buffer) {
 
   const titleMetadata = extractPdfTitleMetadata(latin, objects);
   const fallbackPageCount = pages.length || (latin.match(/\/Type\s*\/Page\b/g) || []).length || 1;
+  const streamDecodeErrors = pages.reduce((acc, p) => acc + (p.streamDecodeErrors || 0), 0);
 
   return {
     encrypted: false,
@@ -1907,6 +2023,7 @@ export function inspectPdfBuffer(buffer) {
       mojibakePages,
       emptyPages,
       trailingOrphanPage: null,
+      streamDecodeErrors,
     },
   };
 }

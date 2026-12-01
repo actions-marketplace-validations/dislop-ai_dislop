@@ -11,6 +11,7 @@ import { resolveActivePacks } from "../src/kernel/pack-loader.mjs";
 import { validatePackPath } from "../src/kernel/pack-validator.mjs";
 import { patchDocumentOnDisk } from "../src/kernel/patcher.mjs";
 import { parseDocumentFile } from "../src/kernel/document-model.mjs";
+import { crc32Buffer } from "../src/kernel/ooxml-binary.mjs";
 import { runDocumentPipeline } from "../src/kernel/pipeline.mjs";
 import { assemblePromptPayload, normalizeLlmResponseItems } from "../src/kernel/prompt-assembler.mjs";
 import { resolveExecutionRoute } from "../src/runtime/router.mjs";
@@ -46,11 +47,13 @@ function createZipBuffer(entries) {
   for (const { name, data } of entries) {
     const nameBuf = Buffer.from(name, "utf8");
     const dataBuf = Buffer.isBuffer(data) ? data : Buffer.from(data, "utf8");
+    const crc = crc32Buffer(dataBuf);
     const lh = Buffer.alloc(30 + nameBuf.length);
     lh.writeUInt32LE(0x04034b50, 0);
     lh.writeUInt16LE(20, 4);
     lh.writeUInt16LE(0, 6);
     lh.writeUInt16LE(0, 8);
+    lh.writeUInt32LE(crc >>> 0, 14);
     lh.writeUInt32LE(dataBuf.length, 18);
     lh.writeUInt32LE(dataBuf.length, 22);
     lh.writeUInt16LE(nameBuf.length, 26);
@@ -63,6 +66,7 @@ function createZipBuffer(entries) {
     ch.writeUInt16LE(20, 6);
     ch.writeUInt16LE(0, 8);
     ch.writeUInt16LE(0, 10);
+    ch.writeUInt32LE(crc >>> 0, 16);
     ch.writeUInt32LE(dataBuf.length, 20);
     ch.writeUInt32LE(dataBuf.length, 24);
     ch.writeUInt16LE(nameBuf.length, 28);
@@ -413,20 +417,20 @@ test("Linter CLI: stdin `-`, --changed/--since, overrides, declarative rules.jso
 test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), OOXML hyperlink safety & Fact Gate v1.1 guards", async () => {
   const { root, cfgDir } = makeWorkspace();
   try {
-    // 1. Minimal PDF with /URI (/Users/alice/secret.pdf) and nested parens /URI (https://example.com/c(v2)/end)
+    // 1. Minimal PDF with /URI (/Users/jchen/secret.pdf) and nested parens /URI (https://example.com/c(v2)/end)
     const pdfStr =
       "%PDF-1.4\n" +
       "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n" +
       "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n" +
       "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Annots [4 0 R 6 0 R] /Contents 5 0 R >> endobj\n" +
-      "4 0 obj << /Type /Annot /Subtype /Link /A << /S /URI /URI (/Users/alice/secret.pdf) >> >> endobj\n" +
+      "4 0 obj << /Type /Annot /Subtype /Link /A << /S /URI /URI (/Users/jchen/secret.pdf) >> >> endobj\n" +
       "6 0 obj << /Type /Annot /Subtype /Link /A << /S /URI /URI (https://example.com/c(v2)/end) >> >> endobj\n" +
       "5 0 obj << /Length 44 >> stream\nBT /F1 12 Tf 72 720 Td (Hello PDF!) Tj ET\nendstream endobj\n" +
       "%%EOF\n";
     const pdfPath = path.join(root, "deck.pdf");
     fs.writeFileSync(pdfPath, Buffer.from(pdfStr, "latin1"));
     const parsedPdf = parseDocumentFile(pdfPath);
-    assert.ok(parsedPdf.artifacts.links.some((l) => l.url === "/Users/alice/secret.pdf"));
+    assert.ok(parsedPdf.artifacts.links.some((l) => l.url === "/Users/jchen/secret.pdf"));
     assert.ok(parsedPdf.artifacts.links.some((l) => l.url === "https://example.com/c(v2)/end"));
 
     const ioPdf = makeIo({ cwd: root, cfgDir });
@@ -434,7 +438,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     const pdfRep = JSON.parse(ioPdf.getStdout());
     assert.ok(pdfRep.items.some((i) => i.ruleId === "common/core/artifact-qa/local-path-leak" && i.severity === "error"));
 
-    // Markdown `~/` & `/Users/<name>/` & `100%.md` should not crash or FP; Windows C:\Users\alice\ & SVG leak error cleanly
+    // Markdown `~/` & `/Users/<name>/` & `100%.md` should not crash or FP; Windows C:\Users\jchen\ & SVG leak error cleanly
     const mdPath = path.join(root, "guide.md");
     fs.writeFileSync(
       mdPath,
@@ -448,7 +452,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     assert.ok(mdRep.items.some((i) => i.ruleId === "common/core/artifact-qa/broken-local-link"));
 
     const svgPath = path.join(root, "card.svg");
-    fs.writeFileSync(svgPath, '<svg xmlns="http://www.w3.org/2000/svg"><text>C:\\Users\\alice\\out.png</text></svg>\n', "utf8");
+    fs.writeFileSync(svgPath, '<svg xmlns="http://www.w3.org/2000/svg"><text>C:\\Users\\jchen\\out.png</text></svg>\n', "utf8");
     const ioSvg = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["check", "card.svg", "--no-llm", "--json"], ioSvg), 1);
     assert.ok(
@@ -458,7 +462,7 @@ test("PDF /URI extraction, local-path-leak (with ~/ & /Users/<name>/ immunity), 
     );
 
     const mdLeakPath = path.join(root, "leak.md");
-    fs.writeFileSync(mdLeakPath, "Open /Users/alice/dev/notes.txt locally.\n", "utf8");
+    fs.writeFileSync(mdLeakPath, "Open /Users/jchen/dev/notes.txt locally.\n", "utf8");
     const ioMdLeak = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["check", "leak.md", "--no-llm", "--fail-on", "error", "--json"], ioMdLeak), 0);
     assert.ok(
@@ -859,11 +863,11 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
       true,
     );
 
-    // 5. `local-path-leak` stops cleanly before backticks/CJK punctuation & uses exact-path dedupe (doesn't swallow prefix leaks)
+    // 5. `local-path-leak` stops cleanly before CJK punctuation & uses exact-path dedupe (doesn't swallow prefix leaks)
     const leakQuotePath = path.join(root, "leak-quote.md");
     fs.writeFileSync(
       leakQuotePath,
-      "Check `/Users/alice/work/app/`\uff0c\u7136\u540e\u7ee7\u7eed /Users/bob/docs/spec.md\u3002\n\n[Full](/home/alice/report-2026.pdf) and /home/alice/report.\n",
+      "Check /Users/jchen/work/app/\uff0c\u7136\u540e\u7ee7\u7eed /Users/mlee/docs/spec.md\u3002\n\n[Full](/home/jchen/report-2026.pdf) and /home/jchen/report.\n",
       "utf8",
     );
     const ioLeakQuote = makeIo({ cwd: root, cfgDir });
@@ -872,8 +876,8 @@ test("v1.1.2 precision fixes: override artifact-qa parity, .dislop skip, attribu
       (i) => i.ruleId === "common/core/artifact-qa/local-path-leak",
     );
     assert.equal(leakQuotes.length, 4);
-    assert.equal(leakQuotes[0].originalQuote, "/Users/alice/work/app/");
-    assert.ok(leakQuotes.some((i) => i.originalQuote === "/home/alice/report"));
+    assert.equal(leakQuotes[0].originalQuote, "/Users/jchen/work/app/");
+    assert.ok(leakQuotes.some((i) => i.originalQuote === "/home/jchen/report"));
 
     // Doctor text output sanitizes C0 and C1 control characters in extraPacks
     const ctrlDir = path.join(root, "ctrl-proj");

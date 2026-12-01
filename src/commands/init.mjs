@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   DislopConfigError,
   getDislopHomeDir,
+  normalizeFailOnValue,
   readJsonFileStrict,
   writeJsonFileSecure,
 } from "../kernel/config.mjs";
@@ -21,7 +22,7 @@ function buildHookConfigTemplate(target, command = "dislop hook") {
           },
           {
             matcher: "Bash",
-            hooks: [{ type: "command", command, async: true }],
+            hooks: [{ type: "command", command }],
           },
         ],
       },
@@ -67,32 +68,53 @@ function entryHasDislopHook(entry) {
   return false;
 }
 
-function mergeHookConfigNonDestructive(existing, template) {
-  const merged = existing && typeof existing === "object" && !Array.isArray(existing)
-    ? structuredClone(existing)
-    : {};
+function mergeHookConfigNonDestructive(existing, template, hookPath = "hook config") {
+  if (existing !== null && existing !== undefined) {
+    if (typeof existing !== "object" || Array.isArray(existing)) {
+      throw new DislopConfigError(`Existing hook config at '${hookPath}' must be a JSON object`);
+    }
+    if (existing.hooks !== undefined && (typeof existing.hooks !== "object" || existing.hooks === null || Array.isArray(existing.hooks))) {
+      throw new DislopConfigError(`'hooks' in '${hookPath}' must be a JSON object`);
+    }
+  }
+  const merged = existing ? structuredClone(existing) : {};
   if (template.version !== undefined && merged.version === undefined) {
     merged.version = template.version;
   }
-  const existingHooks =
-    merged.hooks && typeof merged.hooks === "object" && !Array.isArray(merged.hooks)
-      ? { ...merged.hooks }
-      : {};
+  const existingHooks = merged.hooks ? { ...merged.hooks } : {};
 
   for (const [eventName, templateEntries] of Object.entries(template.hooks || {})) {
+    if (existingHooks[eventName] !== undefined && !Array.isArray(existingHooks[eventName])) {
+      throw new DislopConfigError(`'hooks.${eventName}' in '${hookPath}' must be an array`);
+    }
     const currentList = Array.isArray(existingHooks[eventName])
       ? [...existingHooks[eventName]]
       : [];
     for (const tplEntry of templateEntries) {
-      const alreadyPresent = currentList.some((cur) => {
+      const existingIdx = currentList.findIndex((cur) => {
         if (!entryHasDislopHook(cur)) return false;
         if (tplEntry.matcher !== undefined) {
           return cur.matcher === tplEntry.matcher;
         }
         return true;
       });
-      if (!alreadyPresent) {
+      if (existingIdx === -1) {
         currentList.push(tplEntry);
+      } else {
+        // Update dislop hook command in place when --fail-on or template flags change
+        const cur = currentList[existingIdx];
+        if (typeof cur.command === "string" && typeof tplEntry.command === "string") {
+          currentList[existingIdx] = { ...cur, command: tplEntry.command };
+        } else if (Array.isArray(cur.hooks) && Array.isArray(tplEntry.hooks) && tplEntry.hooks[0]) {
+          currentList[existingIdx] = {
+            ...cur,
+            hooks: cur.hooks.map((h) =>
+              h && typeof h.command === "string" && h.command.includes("dislop hook")
+                ? { ...tplEntry.hooks[0] }
+                : h,
+            ),
+          };
+        }
       }
     }
     existingHooks[eventName] = currentList;
@@ -120,7 +142,10 @@ export async function runInitCommand(positionals, flags, io = {}) {
       );
     }
 
-    const hookCmd = flags.failOn ? `dislop hook --fail-on ${flags.failOn}` : "dislop hook";
+    const validatedFailOn = flags.failOn
+      ? normalizeFailOnValue(flags.failOn, "--fail-on")
+      : null;
+    const hookCmd = validatedFailOn ? `dislop hook --fail-on ${validatedFailOn}` : "dislop hook";
     const template = buildHookConfigTemplate(target, hookCmd);
     const hookPath = getHookConfigPath(target, { cwd, env, global: Boolean(flags.global) });
 
@@ -130,9 +155,11 @@ export async function runInitCommand(positionals, flags, io = {}) {
     }
 
     const existing = fs.existsSync(hookPath) ? readJsonFileStrict(hookPath) : null;
-    const merged = mergeHookConfigNonDestructive(existing, template);
+    const merged = mergeHookConfigNonDestructive(existing, template, hookPath);
     fs.mkdirSync(path.dirname(hookPath), { recursive: true });
-    fs.writeFileSync(hookPath, `${JSON.stringify(merged, null, 2)}\n`, "utf8");
+    const tmpPath = `${hookPath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpPath, `${JSON.stringify(merged, null, 2)}\n`, "utf8");
+    fs.renameSync(tmpPath, hookPath);
     stdout.write(
       `${existing ? "Updated" : "Initialized"} ${target} dislop hook config at ${hookPath}\n`,
     );

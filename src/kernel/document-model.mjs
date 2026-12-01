@@ -106,13 +106,15 @@ export function offsetToLine(lineStarts, offset) {
 }
 
 export function decodeXmlEntities(str) {
+  const safeFromCodePoint = (cp) =>
+    Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "\uFFFD";
   return String(str || "")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => safeFromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => safeFromCodePoint(parseInt(dec, 10)))
     .replace(/&amp;/g, "&");
 }
 
@@ -257,10 +259,29 @@ function applySuppressionDirectives(rawText, masked) {
   while ((m = blockDirectiveRe.exec(rawText)) !== null) {
     masked.fill(1, m.index, m.index + m[0].length);
   }
-  const nextLineDirectiveRe =
-    /<!--\s*dislop-(?:ignore|disable)(?:-next-line)?\s*-->[ \t]*\r?\n[^\r\n]*/gi;
-  while ((m = nextLineDirectiveRe.exec(rawText)) !== null) {
+  const explicitNextLineRe =
+    /<!--\s*dislop-(?:ignore|disable)-next-line\s*-->[ \t]*\r?\n[^\r\n]*/gi;
+  while ((m = explicitNextLineRe.exec(rawText)) !== null) {
     masked.fill(1, m.index, m.index + m[0].length);
+  }
+  const bareDirectiveRe = /<!--\s*dislop-(?:ignore|disable)\s*-->/gi;
+  while ((m = bareDirectiveRe.exec(rawText)) !== null) {
+    const lineStart = rawText.lastIndexOf("\n", m.index - 1) + 1;
+    const nlAfter = rawText.indexOf("\n", m.index + m[0].length);
+    const lineEnd = nlAfter === -1 ? rawText.length : nlAfter;
+    const before = rawText.slice(lineStart, m.index).trim();
+    const after = rawText.slice(m.index + m[0].length, lineEnd).trim();
+    if (before.length > 0 || after.length > 0) {
+      // Same-line unscoped waiver suppresses the current line
+      masked.fill(1, lineStart, lineEnd);
+    } else if (nlAfter !== -1) {
+      // Standalone unscoped waiver suppresses the following line
+      const nextNl = rawText.indexOf("\n", nlAfter + 1);
+      const nextEnd = nextNl === -1 ? rawText.length : nextNl;
+      masked.fill(1, m.index, nextEnd);
+    } else {
+      masked.fill(1, m.index, m.index + m[0].length);
+    }
   }
 }
 
@@ -308,11 +329,16 @@ function parseMarkdownOrText(rawText, filePath, format) {
   const links = [];
   const rawFormattingLeaks = [];
 
-  // 1. Mask YAML frontmatter at byte 0
+  // 1. Mask leading UTF-8 BOM and YAML frontmatter at byte 0
+  const bomLen = rawText.startsWith("\uFEFF") ? 1 : 0;
+  if (bomLen > 0) {
+    masked[0] = 1;
+  }
   if (format === "md" || format === "mdx") {
-    const fmMatch = rawText.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
+    const fmSource = bomLen > 0 ? rawText.slice(bomLen) : rawText;
+    const fmMatch = fmSource.match(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/);
     if (fmMatch) {
-      masked.fill(1, 0, fmMatch[0].length);
+      masked.fill(1, 0, bomLen + fmMatch[0].length);
     }
   }
 
@@ -373,18 +399,46 @@ function parseMarkdownOrText(rawText, filePath, format) {
     currentLines = [];
   };
 
+  let sliceSource = rawText;
+  let hasAnyMaskedChar = false;
+  for (let i = 0; i < len; i += 1) {
+    if (masked[i]) {
+      hasAnyMaskedChar = true;
+      break;
+    }
+  }
+  if (hasAnyMaskedChar) {
+    const chars = new Array(len);
+    for (let i = 0; i < len; i += 1) {
+      const ch = rawText[i];
+      chars[i] = masked[i] ? (ch === "\n" || ch === "\r" ? ch : " ") : ch;
+    }
+    sliceSource = chars.join("");
+  }
+
   for (const ln of lines) {
-    if (ln.start < len && masked[ln.start]) {
+    let allMaskedOrWs = true;
+    let hasMaskedInLine = false;
+    for (let k = ln.start; k < ln.end; k += 1) {
+      if (masked[k]) {
+        hasMaskedInLine = true;
+      } else if (!/\s/.test(rawText[k])) {
+        allMaskedOrWs = false;
+      }
+    }
+    if (ln.start < len && allMaskedOrWs) {
       flushCurrent();
       continue;
     }
-    const trimmed = ln.text.trim();
+    const lineText = hasMaskedInLine ? sliceSource.slice(ln.start, ln.end) : ln.text;
+    const effLine = hasMaskedInLine ? { ...ln, text: lineText } : ln;
+    const trimmed = effLine.text.trim();
     if (!trimmed) {
       flushCurrent();
       continue;
     }
     // Mask Markdown blockquotes (> ...) so quoted external copy never triggers author-prose warnings
-    if ((format === "md" || format === "mdx") && /^\s*>/.test(ln.text)) {
+    if ((format === "md" || format === "mdx") && /^\s*>/.test(effLine.text)) {
       flushCurrent();
       masked.fill(1, ln.start, ln.rawEnd);
       continue;
@@ -395,9 +449,9 @@ function parseMarkdownOrText(rawText, filePath, format) {
       continue;
     }
     // Pipe table rows | a | b |
-    if ((format === "md" || format === "mdx") && /^\s*\|.*\|\s*$/.test(ln.text)) {
+    if ((format === "md" || format === "mdx") && /^\s*\|.*\|\s*$/.test(effLine.text)) {
       flushCurrent();
-      rawBlocks.push({ kind: "table-row", lines: [ln] });
+      rawBlocks.push({ kind: "table-row", lines: [effLine] });
       continue;
     }
     // Horizontal rules
@@ -406,17 +460,17 @@ function parseMarkdownOrText(rawText, filePath, format) {
       continue;
     }
     // Headings & list items each form clean standalone addressable blocks
-    if ((format === "md" || format === "mdx") && /^\s*#{1,6}\s+/.test(ln.text)) {
+    if ((format === "md" || format === "mdx") && /^\s*#{1,6}\s+/.test(effLine.text)) {
       flushCurrent();
-      rawBlocks.push({ kind: "heading", lines: [ln] });
+      rawBlocks.push({ kind: "heading", lines: [effLine] });
       continue;
     }
-    if ((format === "md" || format === "mdx") && /^\s*(?:[-*+]|\d+\.|[\u2460-\u2473])\s+/.test(ln.text)) {
+    if ((format === "md" || format === "mdx") && /^\s*(?:[-*+]|\d+\.|[\u2460-\u2473])\s+/.test(effLine.text)) {
       flushCurrent();
-      rawBlocks.push({ kind: "list-item", lines: [ln] });
+      rawBlocks.push({ kind: "list-item", lines: [effLine] });
       continue;
     }
-    currentLines.push(ln);
+    currentLines.push(effLine);
   }
   flushCurrent();
 
@@ -490,7 +544,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
       bodyStart += prefix.length;
     }
 
-    const slice = rawText.slice(bodyStart, blkEnd);
+    const slice = sliceSource.slice(bodyStart, blkEnd);
     if (!slice.trim()) continue;
 
     pCounter += 1;
@@ -1038,6 +1092,8 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
 
   // Fake form submit detection (HTML/JSX/TSX)
   if (format === "html" || format === "jsx" || format === "tsx") {
+    const isJsx = format === "jsx" || format === "tsx";
+    const tags = scanMarkupTags(rawSource, { jsx: isJsx });
     const combinedSrc = `${rawSource}\n${scriptText}`;
     const hasRealNetworkOrAction =
       /\b(?:fetch|axios|XMLHttpRequest|sendBeacon|useActionState|useFormState|trpc|graphql|apollo|supabase|firebase)\b|["']use server["']/i.test(
@@ -1049,10 +1105,10 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
         combinedSrc,
       );
     if (!hasRealNetworkOrAction && hasPreventDefault && hasStaticSuccessCopy) {
-      const formRe = /<form\b([^>]*)>/gi;
-      while ((m = formRe.exec(rawSource)) !== null) {
-        const attrs = m[1] || "";
-        const actionMatch = attrs.match(/\baction\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/i);
+      for (const t of tags) {
+        if (t.isClose || t.tag !== "form") continue;
+        const attrs = t.attrs;
+        const actionMatch = attrs.match(/(?<![A-Za-z0-9_-])action\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/i);
         const actionVal = actionMatch ? (actionMatch[1] ?? actionMatch[2] ?? actionMatch[3] ?? "").trim() : "";
         if (actionVal && actionVal !== "#") continue;
         const hasSubmitBinding =
@@ -1060,9 +1116,9 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
           /addEventListener\s*\(\s*["']submit["']/i.test(combinedSrc);
         if (hasSubmitBinding) {
           fakeFormSubmits.push({
-            text: m[0].slice(0, 120),
-            offset: m.index,
-            line: offsetToLine(ls, m.index),
+            text: rawSource.slice(t.start, t.end).slice(0, 120),
+            offset: t.start,
+            line: offsetToLine(ls, t.start),
             reason: "Form calls preventDefault() with static confirmation copy and no network/action submission.",
           });
         }
@@ -1070,16 +1126,17 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     }
 
     // Placeholder media src detection
-    const imgRe = /<img\b([^>]*?)\/?>/gi;
     const unsplashCounts = new Map();
-    while ((m = imgRe.exec(rawSource)) !== null) {
-      const attrs = m[1] || "";
-      const srcMatch = attrs.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    for (const t of tags) {
+      if (t.isClose || t.tag !== "img") continue;
+      const attrs = t.attrs;
+      const srcMatch = attrs.match(/(?<![A-Za-z0-9_-])src\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
       if (!srcMatch) continue;
       const srcVal = (srcMatch[1] ?? srcMatch[2] ?? "").trim();
-      const line = offsetToLine(ls, m.index);
+      const rawTag = rawSource.slice(t.start, t.end);
+      const line = offsetToLine(ls, t.start);
       if (srcVal === "") {
-        placeholderMedia.push({ text: m[0].slice(0, 120), src: "", offset: m.index, line, reason: "empty-src" });
+        placeholderMedia.push({ text: rawTag.slice(0, 120), src: "", offset: t.start, line, reason: "empty-src" });
         continue;
       }
       if (
@@ -1088,9 +1145,9 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
         )
       ) {
         placeholderMedia.push({
-          text: m[0].slice(0, 120),
+          text: rawTag.slice(0, 120),
           src: srcVal,
-          offset: m.index,
+          offset: t.start,
           line,
           reason: "placeholder-service",
         });
@@ -1103,14 +1160,14 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
         } catch {
           // keep raw
         }
-        const hasRealArt = /<(?:path|circle|polygon|polyline|ellipse|line|image)\b/i.test(decodedSvg);
+        const hasRealArt = /<(?:path|circle|polygon|polyline|ellipse|line|image|rect|text|use)\b/i.test(decodedSvg);
         const isBlankPlaceholder =
           decodedSvg.length < 400 && (!hasRealArt || /\bplaceholder\b/i.test(decodedSvg));
         if (isBlankPlaceholder) {
           placeholderMedia.push({
-            text: m[0].slice(0, 120),
+            text: rawTag.slice(0, 120),
             src: srcVal.slice(0, 80),
-            offset: m.index,
+            offset: t.start,
             line,
             reason: "blank-svg-data-uri",
           });
@@ -1123,7 +1180,7 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
         if (prev) {
           prev.count += 1;
         } else {
-          unsplashCounts.set(normUrl, { count: 1, text: m[0].slice(0, 120), src: srcVal, offset: m.index, line });
+          unsplashCounts.set(normUrl, { count: 1, text: rawTag.slice(0, 120), src: srcVal, offset: t.start, line });
         }
       }
     }
@@ -1159,14 +1216,21 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
       }
     }
 
-    // Eyebrow kickers directly preceding <h1>/<h2>/<h3> (exempting <time>, <figcaption>, <th>, <label>, and dated/numbered metadata)
+    // Eyebrow kickers directly preceding <h1>/<h2>/<h3> (exempting hidden containers, <time>/<figcaption>/<th>/<label>, non-Latin text, and metadata)
+    const hiddenMask = new Uint8Array(rawSource.length);
+    maskElementsByAttr(rawSource, hiddenMask, /\bhidden(?:\s*=\s*["'](?:hidden|true|)["'])?(?=[\s>/]|$)/i, {
+      jsx: isJsx,
+    });
     const exemptKickerRanges = buildTagBodyRanges(rawSource, ["td", "th", "figcaption", "label", "time"]);
     const eyebrowRe = /<(span|p|div)\b([^>]*)>([^<]{1,60})<\/\1>\s*(?=<h[1-3]\b)/gi;
     while ((m = eyebrowRe.exec(rawSource)) !== null) {
-      if (isOffsetInRanges(m.index, exemptKickerRanges)) continue;
+      if (hiddenMask[m.index] || isOffsetInRanges(m.index, exemptKickerRanges)) continue;
       const attrs = m[2] || "";
       const innerText = decodeXmlEntities(m[3]).trim();
       if (!innerText) continue;
+      if (!/[A-Z]{2,}/.test(innerText) && !(/\buppercase\b/i.test(attrs) && /[a-zA-Z]{2,}/.test(innerText))) {
+        continue;
+      }
       if (KICKER_META_TEXT_RE.test(innerText) || KICKER_DOC_NUMBERING_RE.test(innerText)) continue;
       const isTwEyebrow =
         /\buppercase\b/i.test(attrs) &&
@@ -1245,28 +1309,145 @@ const PROSE_ELEMENT_TAGS = new Set([
   "a",
 ]);
 
-function maskElementsByAttr(rawText, masked, attrRe) {
-  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)([^>]*)>/g;
-  const ignoreStack = [];
-  let m;
-  while ((m = tagRe.exec(rawText)) !== null) {
-    const isClose = m[1] === "/";
-    const tag = m[2].toLowerCase();
-    const attrs = m[3] || "";
-    const selfClose = /\/\s*$/.test(attrs) || HTML_VOID_TAGS.has(tag);
+/**
+ * Quote-, brace-, and template-literal-aware HTML/JSX opening/closing tag scanner.
+ * Prevents JSX arrow functions (`=>`), generics, or template literals from breaking tag boundaries.
+ */
+function scanMarkupTags(rawText, { jsx = false } = {}) {
+  const tags = [];
+  const len = rawText.length;
+  let i = 0;
 
-    if (!isClose) {
-      if (selfClose) {
-        if (attrRe.test(attrs)) masked.fill(1, m.index, m.index + m[0].length);
+  while (i < len) {
+    const ch = rawText[i];
+    // Skip JS template literals and line/block comments outside tags in JSX/TSX
+    if (jsx) {
+      if (ch === "`") {
+        i += 1;
+        while (i < len) {
+          if (rawText[i] === "\\") {
+            i += 2;
+            continue;
+          }
+          if (rawText[i] === "`") {
+            i += 1;
+            break;
+          }
+          i += 1;
+        }
+        continue;
+      }
+    }
+    if (ch !== "<") {
+      i += 1;
+      continue;
+    }
+    // Skip HTML comments <!-- ... -->
+    if (rawText.startsWith("<!--", i)) {
+      const endC = rawText.indexOf("-->", i + 4);
+      i = endC === -1 ? len : endC + 3;
+      continue;
+    }
+    const next = rawText[i + 1];
+    const isClose = next === "/";
+    const nameStart = isClose ? i + 2 : i + 1;
+    if (nameStart >= len || !/[a-zA-Z]/.test(rawText[nameStart])) {
+      i += 1;
+      continue;
+    }
+    let nameEnd = nameStart + 1;
+    while (nameEnd < len && /[a-zA-Z0-9:-]/.test(rawText[nameEnd])) {
+      nameEnd += 1;
+    }
+    const afterName = rawText[nameEnd];
+    if (afterName !== undefined && !/[\s/>]/.test(afterName)) {
+      i += 1;
+      continue;
+    }
+    const tag = rawText.slice(nameStart, nameEnd).toLowerCase();
+    // Scan attributes respecting quotes and balanced JSX `{...}` expressions
+    let j = nameEnd;
+    let quote = null;
+    let braceDepth = 0;
+    let foundClose = false;
+    while (j < len) {
+      const cj = rawText[j];
+      if (quote) {
+        if (cj === "\\" && quote !== "'" && quote !== '"') {
+          j += 2;
+          continue;
+        }
+        if (cj === "\\" && jsx) {
+          j += 2;
+          continue;
+        }
+        if (cj === quote) quote = null;
+        j += 1;
+        continue;
+      }
+      if (braceDepth > 0) {
+        if (cj === "'" || cj === '"' || cj === "`") {
+          quote = cj;
+        } else if (cj === "{") {
+          braceDepth += 1;
+        } else if (cj === "}") {
+          braceDepth -= 1;
+        }
+        j += 1;
+        continue;
+      }
+      if (cj === "'" || cj === '"') {
+        quote = cj;
+        j += 1;
+        continue;
+      }
+      if (jsx && cj === "{") {
+        braceDepth = 1;
+        j += 1;
+        continue;
+      }
+      if (cj === ">") {
+        foundClose = true;
+        break;
+      }
+      j += 1;
+    }
+    if (!foundClose) {
+      i += 1;
+      continue;
+    }
+    const attrs = rawText.slice(nameEnd, j);
+    const selfClose = !isClose && (/\/\s*$/.test(attrs) || HTML_VOID_TAGS.has(tag));
+    tags.push({
+      isClose,
+      tag,
+      attrs,
+      selfClose,
+      start: i,
+      end: j + 1,
+    });
+    i = j + 1;
+  }
+
+  return tags;
+}
+
+function maskElementsByAttr(rawText, masked, attrRe, { jsx = false } = {}) {
+  const tags = scanMarkupTags(rawText, { jsx });
+  const ignoreStack = [];
+  for (const t of tags) {
+    if (!t.isClose) {
+      if (t.selfClose) {
+        if (attrRe.test(t.attrs)) masked.fill(1, t.start, t.end);
       } else {
-        ignoreStack.push({ tag, start: m.index, ignored: attrRe.test(attrs) });
+        ignoreStack.push({ tag: t.tag, start: t.start, ignored: attrRe.test(t.attrs) });
       }
     } else {
       for (let i = ignoreStack.length - 1; i >= 0; i -= 1) {
-        if (ignoreStack[i].tag === tag) {
+        if (ignoreStack[i].tag === t.tag) {
           const popped = ignoreStack.splice(i, ignoreStack.length - i)[0];
           if (popped.ignored) {
-            masked.fill(1, popped.start, m.index + m[0].length);
+            masked.fill(1, popped.start, t.end);
           }
           break;
         }
@@ -1275,47 +1456,117 @@ function maskElementsByAttr(rawText, masked, attrRe) {
   }
 }
 
-function collectHtmlProseBlocks(rawText, proseMask) {
-  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)([^>]*)>/g;
+const HTML_BLOCK_CHILD_TAGS = new Set([
+  "div",
+  "section",
+  "article",
+  "main",
+  "header",
+  "footer",
+  "nav",
+  "aside",
+  "ul",
+  "ol",
+  "dl",
+  "table",
+  "thead",
+  "tbody",
+  "tr",
+  "p",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "li",
+  "blockquote",
+  "pre",
+  "figure",
+  "figcaption",
+  "form",
+  "svg",
+]);
+
+function collectHtmlProseBlocks(rawText, proseMask, { jsx = false } = {}) {
+  const tags = scanMarkupTags(rawText, { jsx });
   const stack = [];
   const candidates = [];
-  let m;
 
-  while ((m = tagRe.exec(rawText)) !== null) {
-    if (proseMask[m.index]) continue;
-    const isClose = m[1] === "/";
-    const tag = m[2].toLowerCase();
-    const attrs = m[3] || "";
-    const selfClose = /\/\s*$/.test(attrs) || HTML_VOID_TAGS.has(tag);
+  for (const t of tags) {
+    if (proseMask[t.start]) continue;
 
-    if (!isClose) {
-      if (!selfClose) {
-        stack.push({ tag, openStart: m.index, innerStart: m.index + m[0].length });
+    if (!t.isClose) {
+      if (!t.selfClose) {
+        stack.push({
+          tag: t.tag,
+          openStart: t.start,
+          innerStart: t.end,
+          childBlockSpans: [],
+        });
       }
       continue;
     }
 
     for (let i = stack.length - 1; i >= 0; i -= 1) {
-      if (stack[i].tag === tag) {
+      if (stack[i].tag === t.tag) {
         const popped = stack.splice(i, stack.length - i)[0];
-        if (!PROSE_ELEMENT_TAGS.has(tag)) break;
-        const innerEnd = m.index;
+        const parentTop = stack[stack.length - 1];
+        if (parentTop && HTML_BLOCK_CHILD_TAGS.has(t.tag)) {
+          parentTop.childBlockSpans.push({ start: popped.openStart, end: t.end });
+        }
+        if (!PROSE_ELEMENT_TAGS.has(t.tag)) break;
+        const innerEnd = t.start;
         const rawInner = rawText.slice(popped.innerStart, innerEnd);
         if (!rawInner.trim()) break;
 
+        // Evaluate nested-block check on masked inner HTML so commented tags like <!-- <div> --> never hide prose
+        const maskedInner = Array.from(rawInner)
+          .map((ch, idx) => (proseMask[popped.innerStart + idx] ? " " : ch))
+          .join("");
         const hasNestedBlock =
           /<(?:div|section|article|main|header|footer|nav|aside|ul|ol|dl|table|thead|tbody|tr|p|h[1-6]|li|blockquote|pre|figure|figcaption|form|svg)\b/i.test(
-            rawInner,
+            maskedInner,
           );
-        const hasNestedStructOrControl = /<(?:td|th|dt|dd|summary|button|label|text)\b/i.test(rawInner);
-        const hasNestedInlineSpanOrA = /<(?:span|a)\b/i.test(rawInner);
+        const hasNestedStructOrControl = /<(?:td|th|dt|dd|summary|button|label|text)\b/i.test(maskedInner);
+        const hasNestedInlineSpanOrA = /<(?:span|a)\b/i.test(maskedInner);
 
-        if (hasNestedBlock) break;
-        if ((tag === "div" || tag === "section") && hasNestedStructOrControl) break;
-        if ((tag === "span" || tag === "a") && (hasNestedStructOrControl || hasNestedInlineSpanOrA)) break;
+        if (hasNestedBlock) {
+          // Extract direct text slices around nested block children inside <section>/<div>
+          if ((t.tag === "section" || t.tag === "div") && popped.childBlockSpans.length > 0) {
+            const spans = [...popped.childBlockSpans].sort((a, b) => a.start - b.start);
+            let cur = popped.innerStart;
+            const emitDirectSlice = (s, e) => {
+              if (e <= s) return;
+              const slice = rawText.slice(s, e);
+              const unmasked = Array.from(slice)
+                .map((ch, idx) => (proseMask[s + idx] ? " " : ch))
+                .join("");
+              const plain = unmasked.replace(/<[^>]+>/g, "").trim();
+              if (!plain) return;
+              if (/<(?:td|th|dt|dd|summary|button|label|text)\b/i.test(unmasked)) return;
+              candidates.push({
+                tag: t.tag,
+                openStart: s,
+                innerStart: s,
+                innerEnd: e,
+                rawInner: slice,
+                inTableCell: stack.some((st) => st.tag === "td" || st.tag === "th"),
+              });
+            };
+            for (const cs of spans) {
+              if (cs.start > cur) emitDirectSlice(cur, cs.start);
+              if (cs.end > cur) cur = cs.end;
+            }
+            if (innerEnd > cur) emitDirectSlice(cur, innerEnd);
+          }
+          break;
+        }
+        if ((t.tag === "div" || t.tag === "section") && hasNestedStructOrControl) break;
+        if ((t.tag === "span" || t.tag === "a") && (hasNestedStructOrControl || hasNestedInlineSpanOrA)) break;
 
         candidates.push({
-          tag,
+          tag: t.tag,
           openStart: popped.openStart,
           innerStart: popped.innerStart,
           innerEnd,
@@ -1430,7 +1681,11 @@ function collectJsonProseEntries(rawText, suppressionMask, lineStarts) {
   while ((sm = scriptRe.exec(rawText)) !== null) {
     if (suppressionMask[sm.index]) continue;
     const attrs = sm[1] || "";
-    if (!/\btype\s*=\s*(?:"application\/json(?:\s*;[^"]*)?"|'application\/json(?:\s*;[^']*)?')/i.test(attrs)) {
+    if (
+      !/\btype\s*=\s*(?:"application\/json(?:\s*;[^"]*)?"|'application\/json(?:\s*;[^']*)?'|application\/json(?=[\s>/]|$))/i.test(
+        attrs,
+      )
+    ) {
       continue;
     }
     const body = sm[2] || "";
@@ -1559,7 +1814,8 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(nonUiMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
   maskRegexOn(nonUiMask, /<template\b[^>]*>[\s\S]*?<\/template>/gi);
   maskRegexOn(nonUiMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
-  maskElementsByAttr(rawText, nonUiMask, /\bdata-dislop-ignore\b/i);
+  const isJsx = format === "jsx" || format === "tsx";
+  maskElementsByAttr(rawText, nonUiMask, /\bdata-dislop-ignore\b/i, { jsx: isJsx });
 
   let maskedUiSource = Array.from(rawText)
     .map((ch, idx) => (nonUiMask[idx] ? (ch === "\n" ? "\n" : " ") : ch))
@@ -1573,38 +1829,54 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   const proseMask = new Uint8Array(nonUiMask);
   maskRegexOn(proseMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
 
-  // Separate mask for nested inline exclusions inside prose blocks (without masking <code>)
-  const inlineIgnoreMask = new Uint8Array(len);
-  applySuppressionDirectives(rawText, inlineIgnoreMask);
-  maskRegexOn(inlineIgnoreMask, /<!--[\s\S]*?-->/g);
-  maskRegexOn(inlineIgnoreMask, /\{\/\*[\s\S]*?\*\/\}/g);
-  maskRegexOn(inlineIgnoreMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
-  maskElementsByAttr(rawText, inlineIgnoreMask, /\bdata-dislop-ignore\b/i);
+  // Mask for JSON script suppression (does NOT mask <script> tags themselves)
+  const jsonSuppressionMask = new Uint8Array(len);
+  applySuppressionDirectives(rawText, jsonSuppressionMask);
+  maskRegexOn(jsonSuppressionMask, /<!--[\s\S]*?-->/g);
+  maskRegexOn(jsonSuppressionMask, /\{\/\*[\s\S]*?\*\/\}/g);
+  maskElementsByAttr(rawText, jsonSuppressionMask, /\bdata-dislop-ignore\b/i, { jsx: isJsx });
 
-  // Extract <a ... href="..."> links outside masked regions
-  const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
-  let am;
-  while ((am = anchorRe.exec(rawText)) !== null) {
-    if (nonUiMask[am.index]) continue;
-    const attrs = am[1] || "";
-    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-    if (hrefMatch) {
-      const url = hrefMatch[1] ?? hrefMatch[2] ?? "";
-      const label = am[2].replace(/<[^>]+>/g, "").trim();
-      const hasHydrationAttr = /\b(?:id|data-[a-z0-9_-]+)\s*=/i.test(attrs);
-      const isEmptyHydratedAnchor = url.trim() === "#" && label === "" && hasHydrationAttr;
-      links.push({
-        url,
-        label,
-        raw: am[0],
-        line: offsetToLine(lineStarts, am.index),
-        locator: { kind: "html-span", start: am.index, end: am.index + am[0].length },
-        ...(isEmptyHydratedAnchor ? { isEmptyHydratedAnchor: true } : {}),
-      });
+  // Separate mask for nested inline exclusions inside prose blocks (masks <script>/<style> too, without masking <code>)
+  const inlineIgnoreMask = new Uint8Array(jsonSuppressionMask);
+  maskRegexOn(inlineIgnoreMask, /<script\b[^>]*>[\s\S]*?<\/script>/gi);
+  maskRegexOn(inlineIgnoreMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
+  maskRegexOn(inlineIgnoreMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
+
+  // Extract <a ... href="..."> links outside masked regions using quote/brace-aware tag scanner
+  const allMarkupTags = scanMarkupTags(rawText, { jsx: isJsx });
+  const openAnchors = [];
+  for (const t of allMarkupTags) {
+    if (nonUiMask[t.start]) continue;
+    if (!t.isClose && t.tag === "a" && !t.selfClose) {
+      openAnchors.push(t);
+    } else if (t.isClose && t.tag === "a" && openAnchors.length > 0) {
+      const openA = openAnchors.pop();
+      const attrs = openA.attrs || "";
+      const hrefMatch = attrs.match(/(?<![A-Za-z0-9_-])href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      if (hrefMatch) {
+        const url = hrefMatch[1] ?? hrefMatch[2] ?? "";
+        const rawAnchor = rawText.slice(openA.start, t.end);
+        const label = rawText.slice(openA.end, t.start).replace(/<[^>]+>/g, "").trim();
+        const hasHydrationAttr = /\b(?:id|data-[a-z0-9_-]+)\s*=/i.test(attrs);
+        const isEmptyHydratedAnchor = url.trim() === "#" && label === "" && hasHydrationAttr;
+        const isInteractiveAnchor =
+          /\bon[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
+            attrs,
+          );
+        links.push({
+          url,
+          label,
+          raw: rawAnchor,
+          line: offsetToLine(lineStarts, openA.start),
+          locator: { kind: "html-span", start: openA.start, end: t.end },
+          ...(isEmptyHydratedAnchor ? { isEmptyHydratedAnchor: true } : {}),
+          ...(isInteractiveAnchor ? { isInteractiveAnchor: true } : {}),
+        });
+      }
     }
   }
 
-  const blocks = collectHtmlProseBlocks(rawText, proseMask);
+  const blocks = collectHtmlProseBlocks(rawText, proseMask, { jsx: isJsx });
   let bCounter = 0;
 
   for (const blk of blocks) {
@@ -1684,7 +1956,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   // Extract human-readable prose from <script type="application/json"> and data-en / data-zh attributes
   if (format === "html" || format === "jsx" || format === "tsx") {
     const extraEntries = [
-      ...collectJsonProseEntries(rawText, inlineIgnoreMask, lineStarts),
+      ...collectJsonProseEntries(rawText, jsonSuppressionMask, lineStarts),
       ...collectBilingualAttrEntries(rawText, proseMask, lineStarts),
     ];
     for (const entry of extraEntries) {
@@ -1713,8 +1985,10 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
           locator,
           meta: entry.meta,
         });
-        const maskedForLeakCheck = sp.text.replace(/`+[^`]+`+/g, (cm) => " ".repeat(cm.length));
-        rawFormattingLeaks.push(...detectRawMarkdownLeaksInRun(maskedForLeakCheck, id, entry.line, locator));
+        if (entry.meta?.source !== "json") {
+          const maskedForLeakCheck = sp.text.replace(/`+[^`]+`+/g, (cm) => " ".repeat(cm.length));
+          rawFormattingLeaks.push(...detectRawMarkdownLeaksInRun(maskedForLeakCheck, id, entry.line, locator));
+        }
       }
 
       paragraphs.push({
@@ -1740,11 +2014,35 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
       : null;
 
   const proseCorpus = segments.map((s) => s.text).join("\n");
+  const primaryLang = proseCorpus ? detectDocumentLanguage(proseCorpus) : "en";
+  let detectedLanguages = [primaryLang];
+  if (format === "html" || format === "jsx" || format === "tsx") {
+    let enHintWords = 0;
+    let zhHintChars = 0;
+    for (const seg of segments) {
+      if (seg.meta?.langHint === "en") {
+        enHintWords += (seg.text.match(/[A-Za-z]{2,}/g) || []).length;
+      } else if (seg.meta?.langHint === "zh") {
+        zhHintChars += (seg.text.match(/[\u4e00-\u9fff]/g) || []).length;
+      } else if (!/[\u4e00-\u9fff]/.test(seg.text)) {
+        const words = (seg.text.match(/[A-Za-z]{2,}/g) || []).length;
+        if (words >= 4) enHintWords += words;
+      }
+    }
+    const totalZhChars = (proseCorpus.match(/[\u4e00-\u9fff]/g) || []).length;
+    if (primaryLang === "zh" && enHintWords >= 8) {
+      detectedLanguages = ["zh", "en"];
+    } else if (primaryLang === "en" && (zhHintChars >= 8 || totalZhChars >= 24)) {
+      detectedLanguages = ["en", "zh"];
+    }
+  }
+
   return {
     filePath,
     format,
     modality: FORMAT_TO_MODALITY[format] || "web-ui",
-    language: proseCorpus ? detectDocumentLanguage(proseCorpus) : "en",
+    language: primaryLang,
+    languages: detectedLanguages,
     rawSource: rawText,
     ...(lowCoverageWarning ? { lowCoverageWarning } : {}),
     segments,
@@ -1790,12 +2088,23 @@ function isDocxCodeStyleParagraph(pXml) {
 }
 
 function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, options = {}) {
-  const { zone = null, speakerNoteSlideIndex = null } = options;
+  const { zone = null, speakerNoteSlideIndex = null, skipSldNumShapes = false } = options;
   const pTagRe = nsPrefix === "w" ? /<w:p\b[^>]*>[\s\S]*?<\/w:p>/g : /<a:p\b[^>]*>[\s\S]*?<\/a:p>/g;
   const tokenRe =
     nsPrefix === "w"
       ? /<w:t(?:\s+[^>]*)?>([\s\S]*?)<\/w:t>|(<w:(?:br|cr)\b[^>]*\/?>)|(<w:tab\b[^>]*\/?>)/g
       : /<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>|(<a:br\b[^>]*\/?>)/g;
+
+  const sldNumRanges = [];
+  if (skipSldNumShapes) {
+    const spRe = /<p:sp\b[\s\S]*?<\/p:sp>/g;
+    let spm;
+    while ((spm = spRe.exec(xml)) !== null) {
+      if (/<p:ph\b[^>]*\btype\s*=\s*["']sldNum["']/i.test(spm[0])) {
+        sldNumRanges.push([spm.index, spm.index + spm[0].length]);
+      }
+    }
+  }
 
   const segments = [];
   const paragraphs = [];
@@ -1809,6 +2118,13 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, op
     const pXml = pm[0];
     const pIdx = pOrd;
     pOrd += 1;
+
+    if (
+      sldNumRanges.length > 0 &&
+      sldNumRanges.some(([s, e]) => pm.index >= s && pm.index < e)
+    ) {
+      continue;
+    }
 
     const runTexts = [];
     let hasBreakOrTab = false;
@@ -1829,9 +2145,11 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, op
     if (!joined.trim()) continue;
 
     const isCodeStyle = nsPrefix === "w" ? isDocxCodeStyleParagraph(pXml) : false;
+    const hasFieldXml = nsPrefix === "w" ? /<w:(?:fldChar|fldSimple|instrText)\b/i.test(pXml) : false;
     const meta = {};
     if (zone) meta.zone = zone;
     if (isCodeStyle) meta.isCodeStyle = true;
+    if (hasFieldXml) meta.hasFieldXml = true;
     if (speakerNoteSlideIndex !== null) {
       meta.isSpeakerNote = true;
       meta.slideIndex = speakerNoteSlideIndex;
@@ -1960,12 +2278,54 @@ function parsePptxSlideDimensions(presXml) {
   return cx > 0 && cy > 0 ? { cx, cy } : null;
 }
 
+function stripBalancedXmlTag(xml, tagName) {
+  const openRe = new RegExp(`<${tagName}\\b[^>]*>`, "g");
+  const closeTag = `</${tagName}>`;
+  let out = "";
+  let cursor = 0;
+  while (cursor < xml.length) {
+    openRe.lastIndex = cursor;
+    const m = openRe.exec(xml);
+    if (!m) {
+      out += xml.slice(cursor);
+      break;
+    }
+    out += xml.slice(cursor, m.index);
+    if (/\/\s*>$/.test(m[0])) {
+      cursor = m.index + m[0].length;
+      continue;
+    }
+    let depth = 1;
+    let pos = m.index + m[0].length;
+    while (pos < xml.length && depth > 0) {
+      openRe.lastIndex = pos;
+      const nextOpen = openRe.exec(xml);
+      const nextClose = xml.indexOf(closeTag, pos);
+      if (nextClose === -1) {
+        pos = xml.length;
+        break;
+      }
+      if (nextOpen && nextOpen.index < nextClose) {
+        if (!/\/\s*>$/.test(nextOpen[0])) {
+          depth += 1;
+        }
+        pos = nextOpen.index + nextOpen[0].length;
+      } else {
+        depth -= 1;
+        pos = nextClose + closeTag.length;
+      }
+    }
+    cursor = pos;
+  }
+  return out;
+}
+
 function detectPptxShapeOverflows(slideXml, slideIndex, slideDims) {
   const overflows = [];
   if (!slideDims) return overflows;
   const { cx: slideCx, cy: slideCy } = slideDims;
-  // Ignore grouped shapes (<p:grpSp>) whose child coords are in group-local EMU space
-  const topLevelXml = slideXml.replace(/<p:grpSp\b[\s\S]*?<\/p:grpSp>/g, "");
+  // Ignore grouped shapes (<p:grpSp>, including nested groups) whose child coords are in group-local EMU space
+  const topLevelXml = stripBalancedXmlTag(slideXml, "p:grpSp");
   const spRe = /<p:sp\b[\s\S]*?<\/p:sp>/g;
   let m;
   while ((m = spRe.exec(topLevelXml)) !== null) {
@@ -1976,10 +2336,12 @@ function detectPptxShapeOverflows(slideXml, slideIndex, slideDims) {
 
     const spPrMatch = spXml.match(/<p:spPr\b[^>]*>([\s\S]*?)<\/p:spPr>/);
     if (!spPrMatch) continue;
-    const xfrmMatch = spPrMatch[1].match(/<a:xfrm\b[^>]*>([\s\S]*?)<\/a:xfrm>/);
+    const xfrmMatch = spPrMatch[1].match(/<a:xfrm\b([^>]*)>([\s\S]*?)<\/a:xfrm>/);
     if (!xfrmMatch) continue;
-    const offMatch = xfrmMatch[1].match(/<a:off\b([^>]*)\/?>/);
-    const extMatch = xfrmMatch[1].match(/<a:ext\b([^>]*)\/?>/);
+    const xfrmAttrs = xfrmMatch[1] || "";
+    const xfrmBody = xfrmMatch[2] || "";
+    const offMatch = xfrmBody.match(/<a:off\b([^>]*)\/?>/);
+    const extMatch = xfrmBody.match(/<a:ext\b([^>]*)\/?>/);
     if (!offMatch || !extMatch) continue;
 
     const xM = offMatch[1].match(/\bx="(-?\d+)"/);
@@ -1993,11 +2355,34 @@ function detectPptxShapeOverflows(slideXml, slideIndex, slideDims) {
     const cx = Number(cxM[1]);
     const cy = Number(cyM[1]);
 
+    // Compute rotated axis-aligned bounding box when `<a:xfrm rot="...">` (60,000ths of a degree) is present
+    let minX = x;
+    let maxX = x + cx;
+    let minY = y;
+    let maxY = y + cy;
+    const rotM = xfrmAttrs.match(/\brot="(-?\d+)"/);
+    if (rotM) {
+      const deg = Number(rotM[1]) / 60000;
+      const rad = (deg * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+      const effW = cx * cos + cy * sin;
+      const effH = cx * sin + cy * cos;
+      const centerX = x + cx / 2;
+      const centerY = y + cy / 2;
+      minX = centerX - effW / 2;
+      maxX = centerX + effW / 2;
+      minY = centerY - effH / 2;
+      maxY = centerY + effH / 2;
+    }
+
+    const tolX = slideCx * 0.02;
+    const tolY = slideCy * 0.02;
     const reasons = [];
-    if (x < 0) reasons.push("left edge overflow (x < 0)");
-    if (y < 0) reasons.push("top edge overflow (y < 0)");
-    if (x + cx > slideCx * 1.02) reasons.push("right edge overflow (x + cx > slide width)");
-    if (y + cy > slideCy * 1.02) reasons.push("bottom edge overflow (y + cy > slide height)");
+    if (minX < -tolX) reasons.push("left edge overflow (x < 0)");
+    if (minY < -tolY) reasons.push("top edge overflow (y < 0)");
+    if (maxX > slideCx + tolX) reasons.push("right edge overflow (x + cx > slide width)");
+    if (maxY > slideCy + tolY) reasons.push("bottom edge overflow (y + cy > slide height)");
     if (reasons.length > 0) {
       overflows.push({
         slideIndex,
@@ -2105,9 +2490,15 @@ function parseOoxmlDocument(buffer, filePath, format) {
 
       for (const para of res.paragraphs) {
         const text = para.text;
+        const hasFieldXml = Boolean(para.meta?.hasFieldXml);
         DOCX_BROKEN_FIELD_RE.lastIndex = 0;
         let fm;
         while ((fm = DOCX_BROKEN_FIELD_RE.exec(text)) !== null) {
+          const prevCh = fm.index > 0 ? text[fm.index - 1] : "";
+          const nextCh = text[fm.index + fm[0].length] || "";
+          const isQuotedMention =
+            /["'\u201c\u2018\u300c`]/.test(prevCh) || /["'\u201d\u2019\u300d`]/.test(nextCh);
+          if (!hasFieldXml && isQuotedMention) continue;
           ooxmlSignals.brokenFieldRefs.push({
             text: fm[0].trim(),
             location: part.entryName,
@@ -2199,13 +2590,13 @@ function parseOoxmlDocument(buffer, filePath, format) {
     const slideRelsXml = xmlEntries[relsName];
     links.push(...parseRelsHyperlinks(slideRelsXml));
 
-    // Parse PPTX speaker notes if present
+    // Parse PPTX speaker notes if present (preserve original <a:p> ordinals while skipping sldNum placeholder shapes)
     const notesEntryName = resolvePptxNotesEntry(xmlEntries, entryName, slideRelsXml);
     if (notesEntryName && !visitedNotesEntries.has(notesEntryName)) {
       visitedNotesEntries.add(notesEntryName);
-      const cleanedNotesXml = stripPptxSlideNumberPlaceholderShapes(xmlEntries[notesEntryName]);
-      const notesRes = parseOoxmlParagraphsFromXml(cleanedNotesXml, notesEntryName, "a", bCounter, {
+      const notesRes = parseOoxmlParagraphsFromXml(xmlEntries[notesEntryName], notesEntryName, "a", bCounter, {
         speakerNoteSlideIndex: visibleSlideCount,
+        skipSldNumShapes: true,
       });
       bCounter = notesRes.nextBCounter;
       segments.push(...notesRes.segments);
@@ -2424,11 +2815,16 @@ export function parseDocumentBuffer(buf, filePath = "untitled.md", explicitForma
 
     const pdfLinks = pdfInfo.links || [];
     const corpus = segments.map((s) => s.text).join("\n");
+    const pdfDecodeWarning =
+      (pdfSignals.streamDecodeErrors || 0) > 0
+        ? `PDF stream decode warning: ${pdfSignals.streamDecodeErrors} content stream(s) could not be decompressed; text inspection may be incomplete.`
+        : null;
     return {
       filePath,
       format: "pdf",
       modality: isSlideDeckPdf ? "slide-deck" : "document",
       language: corpus ? detectDocumentLanguage(corpus) : "en",
+      ...(pdfDecodeWarning ? { lowCoverageWarning: pdfDecodeWarning } : {}),
       segments,
       paragraphs,
       links: pdfLinks,

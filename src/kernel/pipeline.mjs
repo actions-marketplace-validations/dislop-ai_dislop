@@ -96,18 +96,33 @@ export function finalizeReportItems(rawItems, doc, { level = "all" } = {}) {
       if (item._source === "llm" && item.targetId && deterministicTargetRules.has(`${item.targetId}::${item.ruleId}`)) {
         continue;
       }
-      const pRank = SUGGESTION_PRIORITY_RANK[item.priority] ?? 2;
-      if (pRank > maxSuggestionRank) continue;
+      if (item.ruleId !== "dislop/unused-ignore-directive") {
+        const pRank = SUGGESTION_PRIORITY_RANK[item.priority] ?? 2;
+        if (pRank > maxSuggestionRank) continue;
+      }
     }
     candidates.push(item);
   }
 
-  // Prefer more specific `genre` findings over `core` findings when both emit the same bare rule on the same target/span.
-  const genreBareKeys = new Set();
+  // Prefer more specific `genre` findings over `core` findings ONLY when both share the same `kind`
+  // (never let a non-blocking Suggestion suppress a blocking Defect), bare rule ID, target/line, and overlapping quotes.
+  const quotesOverlap = (aQuote, bQuote) => {
+    const a = String(aQuote || "").trim();
+    const b = String(bQuote || "").trim();
+    if (!a || !b) return true;
+    return a === b || a.includes(b) || b.includes(a);
+  };
+  const genreByKey = new Map();
   for (const item of candidates) {
     if (isGenrePack(item.pack)) {
       const targetKey = item.targetId || `line:${item.line || 0}`;
-      genreBareKeys.add(`${targetKey}::${getBareRuleId(item.ruleId)}`);
+      const k = `${item.kind}::${targetKey}::${getBareRuleId(item.ruleId)}`;
+      let arr = genreByKey.get(k);
+      if (!arr) {
+        arr = [];
+        genreByKey.set(k, arr);
+      }
+      arr.push(item);
     }
   }
 
@@ -116,8 +131,12 @@ export function finalizeReportItems(rawItems, doc, { level = "all" } = {}) {
 
   for (const item of candidates) {
     const targetKey = item.targetId || `line:${item.line || 0}`;
-    if (isCorePack(item.pack) && genreBareKeys.has(`${targetKey}::${getBareRuleId(item.ruleId)}`)) {
-      continue;
+    if (isCorePack(item.pack)) {
+      const k = `${item.kind}::${targetKey}::${getBareRuleId(item.ruleId)}`;
+      const genreMatches = genreByKey.get(k);
+      if (genreMatches && genreMatches.some((g) => quotesOverlap(item.originalQuote, g.originalQuote))) {
+        continue;
+      }
     }
 
     const dedupeKey = `${targetKey}::${item.ruleId}::${item.originalQuote || ""}`;
@@ -313,15 +332,16 @@ function offsetToLineNum(lineStarts, offset) {
 
 function parseDirectiveRuleList(rawArgs) {
   if (!rawArgs || !rawArgs.trim()) return [];
-  return rawArgs
+  const beforeComment = rawArgs.trim().split(/(?:^|\s+)--(?:\s|$)/)[0];
+  return beforeComment
     .split(/[,\s]+/)
     .map((s) => s.trim())
     .filter((s) => s && !s.startsWith("--"));
 }
 
 /**
- * Scan raw text/markup outside fenced code blocks for inline `<!-- dislop-disable ... -->`
- * and `<!-- dislop-ignore ... -->` suppression directives.
+ * Scan raw text/markup outside fenced code blocks and `<script>`/`<style>`/`<code>`
+ * for inline `<!-- dislop-disable ... -->` and `<!-- dislop-ignore ... -->` suppression directives.
  */
 export function extractInlineSuppressionDirectives(rawSource, format = "md") {
   if (typeof rawSource !== "string" || !rawSource.includes("dislop-")) return [];
@@ -333,6 +353,22 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
     let fm;
     while ((fm = fenceRe.exec(rawSource)) !== null) {
       masked.fill(1, fm.index, fm.index + fm[0].length);
+    }
+    const inlineCodeRe = /`+[^`\r\n]+`+/g;
+    while ((fm = inlineCodeRe.exec(rawSource)) !== null) {
+      if (!masked[fm.index]) masked.fill(1, fm.index, fm.index + fm[0].length);
+    }
+  } else if (format === "html" || format === "jsx" || format === "tsx" || format === "svg") {
+    for (const re of [
+      /<script\b[^>]*>[\s\S]*?<\/script>/gi,
+      /<style\b[^>]*>[\s\S]*?<\/style>/gi,
+      /<pre\b[^>]*>[\s\S]*?<\/pre>/gi,
+      /<code\b[^>]*>[\s\S]*?<\/code>/gi,
+    ]) {
+      let hm;
+      while ((hm = re.exec(rawSource)) !== null) {
+        masked.fill(1, hm.index, hm.index + hm[0].length);
+      }
     }
   }
 
@@ -359,10 +395,11 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
   }
 
   const singleRe =
-    /<!--\s*dislop-(?:ignore|disable)(?:-next-line)?(?:\s+([^>\r\n]+?))?\s*-->/gi;
+    /<!--\s*dislop-(?:ignore|disable)(-next-line)?(?:\s+([^>\r\n]+?))?\s*-->/gi;
   while ((m = singleRe.exec(rawSource)) !== null) {
     if (masked[m.index]) continue;
     if (/dislop-(?:ignore|quote|disable)-(?:start|end)\b/i.test(m[0])) continue;
+    const isExplicitNextLine = Boolean(m[1]);
     const line = offsetToLineNum(lineStarts, m.index);
     const lineStart = lineStarts[line - 1] ?? 0;
     const nextNl = rawSource.indexOf("\n", m.index + m[0].length);
@@ -373,7 +410,7 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
 
     let targetLine = line;
     let suppressedText = sameLineWithoutComment;
-    if (!sameLineWithoutComment) {
+    if (isExplicitNextLine || !sameLineWithoutComment) {
       targetLine = line + 1;
       if (nextNl !== -1 && nextNl + 1 < rawSource.length) {
         const afterNextNl = rawSource.indexOf("\n", nextNl + 1);
@@ -386,12 +423,12 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
     }
 
     directives.push({
-      kind: "next-line",
+      kind: targetLine === line ? "same-line" : "next-line",
       line,
       endLine: targetLine,
       targetLine,
       rawComment: m[0].trim(),
-      targetRules: parseDirectiveRuleList(m[1]),
+      targetRules: parseDirectiveRuleList(m[2]),
       suppressedText,
       suppressedCount: 0,
     });
@@ -558,7 +595,9 @@ export async function runDocumentPipeline({
   const resolvedLanguages =
     Array.isArray(effective.docLang) && effective.docLang.length > 0
       ? effective.docLang
-      : [doc.language];
+      : Array.isArray(doc.languages) && doc.languages.length > 0
+        ? doc.languages
+        : [doc.language];
   const explicitModalities = Array.isArray(effective.modality) && effective.modality.length > 0;
   const resolvedModalities = explicitModalities ? effective.modality : [doc.modality];
   const resolvedGenres =
@@ -705,7 +744,7 @@ export async function runDocumentPipeline({
           const lineMatches =
             dir.kind === "block"
               ? itemLine >= dir.line && itemLine <= dir.endLine
-              : itemLine === dir.targetLine || itemLine === dir.line;
+              : itemLine === dir.targetLine;
           if (!lineMatches) continue;
           if (dir.targetRules.some((r) => r === item.ruleId || r === bareId)) {
             dir.suppressedCount += 1;
@@ -727,8 +766,25 @@ export async function runDocumentPipeline({
         }
         try {
           const miniDoc = parseDocumentText(dir.suppressedText, doc.filePath, doc.format);
+          const miniPacks =
+            doc.segments.length > 0
+              ? activePacks
+              : await resolveActivePacks(miniDoc, {
+                  packSpecifiers: effective.packs,
+                  extraPackSpecifiers: effective.extraPackSpecs,
+                  languages:
+                    Array.isArray(effective.docLang) && effective.docLang.length > 0
+                      ? effective.docLang
+                      : [miniDoc.language],
+                  modalities: resolvedModalities,
+                  genres: resolvedGenres,
+                  explicitModalities,
+                  cwd,
+                  packOrigin: effective.packOrigin,
+                  projectDir: config.projectDir || cwd,
+                });
           const miniDet = [
-            ...(await runDeterministicPackChecks(miniDoc, activePacks, {
+            ...(await runDeterministicPackChecks(miniDoc, miniPacks, {
               diagnosticLang,
               cwd,
             })),
@@ -773,10 +829,28 @@ export async function runDocumentPipeline({
   const orderedItems = finalizeReportItems(adjustedItems, doc, { level: effective.level || "all" });
   const summary = computeSummaryCounts(orderedItems);
 
-  const skippedPromptOnlyPacks =
+  const skippedPromptOnlySet = new Set(
     engineUsed === "deterministic"
       ? activePacks.filter((p) => !p.hasScripts && p.hasPrompts).map((p) => p.name)
-      : [];
+      : [],
+  );
+  if (engineUsed === "deterministic" && Array.isArray(effective.extraPackSpecs)) {
+    const baseDir = config.projectDir || cwd;
+    for (const ep of effective.extraPackSpecs) {
+      const spec = typeof ep === "string" ? ep : ep?.spec;
+      if (typeof spec === "string" && /\.pack\.md$/i.test(spec.trim())) {
+        const trimmedSpec = spec.trim();
+        const absSpec = resolveComparablePath(path.resolve(baseDir, trimmedSpec));
+        const matchedActive = activePacks.some(
+          (p) => p.sourcePath && resolveComparablePath(p.sourcePath) === absSpec,
+        );
+        if (!matchedActive && !skippedPromptOnlySet.has(trimmedSpec)) {
+          skippedPromptOnlySet.add(trimmedSpec);
+        }
+      }
+    }
+  }
+  const skippedPromptOnlyPacks = Array.from(skippedPromptOnlySet);
 
   const lowCoverageWarning =
     typeof doc.lowCoverageWarning === "string" && doc.lowCoverageWarning.trim()

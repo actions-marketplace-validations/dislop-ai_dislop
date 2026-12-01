@@ -64,14 +64,30 @@ function extractPatchFilePaths(patchText) {
   return paths;
 }
 
+function isLikelyReadOnlyBashCommand(commandText) {
+  const trimmed = String(commandText || "").trim();
+  if (!trimmed) return true;
+  // Any shell redirection or write pipeline disqualifies read-only classification
+  if (/(?:^|[^0-9])>{1,2}|\btee\b|\bsed\s+-i\b|\bcp\b|\bmv\b|\brm\b|\btouch\b|\bmkdir\b/i.test(trimmed)) {
+    return false;
+  }
+  // Split simple command chains (`&&`, `;`, `|`) and check that EVERY segment starts with a known read-only command
+  const parts = trimmed.split(/\s*(?:&&|\|\||;|\|)\s*/).filter(Boolean);
+  if (parts.length === 0) return true;
+  const readOnlyRe =
+    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|node\s+--version|npm\s+--version)\b/;
+  return parts.every((seg) => readOnlyRe.test(seg.trim()));
+}
+
 function extractCommandDeliverablePaths(commandText, cwd) {
   const found = [];
   const raw = String(commandText || "");
   const tokenRe =
-    /(?:"([^"\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))"|'([^'\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))'|([^\s"'`<>|;&]+\.(?:md|mdx|html|docx|pptx|pdf|txt)))/gi;
+    /(?:"([^"\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))"|'([^'\r\n]+\.(?:md|mdx|html|docx|pptx|pdf|txt))'|((?:[^\s"'`<>|;&\\]|\\.)+\.(?:md|mdx|html|docx|pptx|pdf|txt)))/gi;
   let m;
   while ((m = tokenRe.exec(raw)) !== null) {
-    const candidate = (m[1] || m[2] || m[3] || "").trim();
+    const rawCandidate = (m[1] || m[2] || m[3] || "").trim();
+    const candidate = m[3] ? rawCandidate.replace(/\\(.)/g, "$1") : rawCandidate;
     if (!candidate) continue;
     const abs = path.resolve(cwd, candidate);
     if (fs.existsSync(abs)) {
@@ -107,7 +123,7 @@ export function scanRecentBashDeliverables(
   const startMs = performance.now();
   const ignoreRoot = resolveComparablePath(projectRoot || rootDir);
   const isIgnored = compileIgnoreMatchers(ignorePatterns);
-  const queue = [path.resolve(rootDir)];
+  const queue = [resolveComparablePath(rootDir)];
   const hits = [];
   let visited = 0;
 
@@ -255,6 +271,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
   const toolInput =
     (payload.tool_input && typeof payload.tool_input === "object" && payload.tool_input) ||
     (payload.toolInput && typeof payload.toolInput === "object" && payload.toolInput) ||
+    (payload.input && typeof payload.input === "object" && payload.input) ||
     {};
 
   const candidatePaths = new Set();
@@ -271,7 +288,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
     candidatePaths.add(p);
   }
 
-  // Bash / shell write guard: command-named deliverables + bounded <=15ms / <=1000-entry mtime<60s scan
+  // Bash / shell write guard: skip read-only inspection commands; otherwise scan command-named deliverables + bounded mtime<60s BFS
   const isBashEvent =
     toolNameLower === "bash" ||
     toolNameLower === "shell" ||
@@ -279,18 +296,21 @@ export async function runHookCommand(positionals, flags, io = {}) {
     typeof toolInput.command === "string";
 
   if (isBashEvent) {
-    if (typeof toolInput.command === "string") {
-      for (const p of extractCommandDeliverablePaths(toolInput.command, effectiveCwd)) {
+    const cmdStr = typeof toolInput.command === "string" ? toolInput.command : "";
+    if (!cmdStr || !isLikelyReadOnlyBashCommand(cmdStr)) {
+      if (cmdStr) {
+        for (const p of extractCommandDeliverablePaths(cmdStr, effectiveCwd)) {
+          candidatePaths.add(p);
+        }
+      }
+      const recentFiles = scanRecentBashDeliverables(effectiveCwd, {
+        ignorePatterns,
+        projectRoot: config.projectDir || effectiveCwd,
+        maxFiles: HOOK_MAX_FILES,
+      });
+      for (const p of recentFiles) {
         candidatePaths.add(p);
       }
-    }
-    const recentFiles = scanRecentBashDeliverables(effectiveCwd, {
-      ignorePatterns,
-      projectRoot: config.projectDir || effectiveCwd,
-      maxFiles: HOOK_MAX_FILES,
-    });
-    for (const p of recentFiles) {
-      candidatePaths.add(p);
     }
   }
 
@@ -307,6 +327,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
     if (!stat.isFile()) continue;
     if (!detectFormatFromPath(abs)) continue;
     const rel = path.relative(ignoreRoot, resolveComparablePath(abs)).replace(/\\/g, "/");
+    if (isBashEvent && (rel.startsWith("..") || path.isAbsolute(rel))) continue;
     if (isIgnored(rel, false)) continue;
     targets.push(abs);
   }

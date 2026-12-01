@@ -451,26 +451,45 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
           route,
           cwd,
         });
+        if (docRes.skippedByIgnore || !docRes.report) {
+          const skippedPayload = {
+            skippedByIgnore: true,
+            file: isInline ? virtualInlineName : args.filePath,
+            message: `File '${args.filePath}' matched an ignore pattern and was skipped.`,
+          };
+          return {
+            jsonrpc: "2.0",
+            id,
+            result: {
+              content: [{ type: "text", text: skippedPayload.message }],
+              structuredContent: skippedPayload,
+            },
+          };
+        }
         if (isInline) {
           docRes.report.file = virtualInlineName;
         }
         const agentText = formatAgentReports([docRes]);
         const exitCode = (docRes.report.summary?.defects?.error || 0) > 0 ? 1 : 0;
-        recordWorklogEntry(
-          buildCheckOrFixWorklogEntry({
-            source: "mcp",
-            command: "check",
-            mode: isInline ? "mcp-inline" : "mcp-file",
-            cwd,
+        try {
+          recordWorklogEntry(
+            buildCheckOrFixWorklogEntry({
+              source: "mcp",
+              command: "check",
+              mode: isInline ? "mcp-inline" : "mcp-file",
+              cwd,
+              config,
+              route,
+              results: [docRes],
+              durationMs: Date.now() - startedAt,
+              exitCode,
+            }),
             config,
-            route,
-            results: [docRes],
-            durationMs: Date.now() - startedAt,
-            exitCode,
-          }),
-          config,
-          env,
-        );
+            env,
+          );
+        } catch {
+          // Never fail MCP check responses on unwritable worklog paths
+        }
 
         return {
           jsonrpc: "2.0",
@@ -503,33 +522,54 @@ export async function handleMcpJsonRpcRequest(msg, { cwd = process.cwd(), env = 
         });
         const route = await resolveExecutionRoute({ config, isTty: false, env });
         const docRes = await runDocumentPipeline({ filePath: targetPath, config, route, cwd });
+        if (docRes.skippedByIgnore || !docRes.report) {
+          const skippedPayload = {
+            skippedByIgnore: true,
+            file: args.filePath,
+            appliedCount: 0,
+            changed: false,
+            message: `File '${args.filePath}' matched an ignore pattern and was skipped.`,
+          };
+          return {
+            jsonrpc: "2.0",
+            id,
+            result: {
+              content: [{ type: "text", text: skippedPayload.message }],
+              structuredContent: skippedPayload,
+            },
+          };
+        }
         const fixRes = runAutoFixOnDocumentResult(docRes, {
           dryRun: Boolean(args.dryRun),
           backup: Boolean(args.backup),
         });
         const exitCode = (fixRes.report.summary?.defects?.error || 0) > 0 ? 1 : 0;
-        recordWorklogEntry(
-          buildCheckOrFixWorklogEntry({
-            source: "mcp",
-            command: "fix",
-            mode: args.dryRun ? "mcp-fix-dry-run" : "mcp-fix-auto",
-            cwd,
+        try {
+          recordWorklogEntry(
+            buildCheckOrFixWorklogEntry({
+              source: "mcp",
+              command: "fix",
+              mode: args.dryRun ? "mcp-fix-dry-run" : "mcp-fix-auto",
+              cwd,
+              config,
+              route,
+              results: [docRes],
+              decisionsByFile: [
+                {
+                  decisions: fixRes.decisions || {},
+                  undoCount: 0,
+                  aborted: false,
+                },
+              ],
+              durationMs: Date.now() - startedAt,
+              exitCode,
+            }),
             config,
-            route,
-            results: [docRes],
-            decisionsByFile: [
-              {
-                decisions: fixRes.decisions || {},
-                undoCount: 0,
-                aborted: false,
-              },
-            ],
-            durationMs: Date.now() - startedAt,
-            exitCode,
-          }),
-          config,
-          env,
-        );
+            env,
+          );
+        } catch {
+          // Never fail MCP fix responses on unwritable worklog paths
+        }
 
         return {
           jsonrpc: "2.0",

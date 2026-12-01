@@ -197,7 +197,21 @@ const GENERIC_NON_ENTITY_CAPS = new Set(["AI", "TODO", "TBD", "FIXME", "XXX", "O
  * - Mid-clause proper nouns, mixed-case identifiers, and ALL-CAPS / alphanumeric acronyms (`OAuth`, `PostgreSQL`, `GDPR`, `Q3`)
  */
 export function extractProtectedFacts(text) {
-  const input = stripMarkupForFacts(text);
+  const rawInput = String(text || "");
+  const input = stripMarkupForFacts(rawInput);
+
+  // 0. Extract href/src URLs from HTML/JSX attributes before tags are stripped
+  const urls = [];
+  if (/<[a-zA-Z][^>]*>/.test(rawInput)) {
+    const attrUrlRe = /\b(?:href|src)\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
+    let am;
+    while ((am = attrUrlRe.exec(rawInput)) !== null) {
+      const candidate = (am[1] ?? am[2] ?? "").trim();
+      if (/^(?:https?:\/\/|mailto:)/i.test(candidate)) {
+        urls.push(candidate.replace(/[.,;:!?]+$/, ""));
+      }
+    }
+  }
 
   // 1. Inline code spans
   const codeSpans = [];
@@ -209,13 +223,12 @@ export function extractProtectedFacts(text) {
     codeMask.fill(1, m.index, m.index + m[0].length);
   }
 
-  // 2. URLs
-  const urls = [];
-  const urlRe = /\bhttps?:\/\/[^\s)>\]"']+/gi;
+  // 2. URLs (http://, https://, mailto:)
+  const urlRe = /\b(?:https?:\/\/|mailto:)[^\s)>\]"']+/gi;
   while ((m = urlRe.exec(input)) !== null) {
     if (codeMask[m.index]) continue;
     const cleanUrl = m[0].replace(/[.,;:!?]+$/, "");
-    urls.push(cleanUrl);
+    if (!urls.includes(cleanUrl)) urls.push(cleanUrl);
     codeMask.fill(1, m.index, m.index + cleanUrl.length);
   }
 
@@ -230,60 +243,76 @@ export function extractProtectedFacts(text) {
     .map((ch, idx) => (codeMask[idx] ? " " : ch))
     .join("");
 
-  // 3. Numbers & numeric-unit compounds
+  // 3b. Semver strings (`v1.2.3`, `^1.2.3-rc.1`, `>=2.0.0+build.5`) — extracted before numbers so `v1.2.0` doesn't emit redundant `2.0`
+  const semvers = [];
+  const semverMask = new Uint8Array(unmasked.length);
+  const semverRe =
+    /(?<![A-Za-z0-9._-])(?:>=|<=|>|<|\^|~)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![A-Za-z0-9_-])/g;
+  while ((m = semverRe.exec(unmasked)) !== null) {
+    semvers.push(m[0]);
+    semverMask.fill(1, m.index, m.index + m[0].length);
+  }
+
+  const unmaskedNoSemver = Array.from(unmasked)
+    .map((ch, idx) => (semverMask[idx] ? " " : ch))
+    .join("");
+
+  // 3. Numbers, signed numeric-unit pairs, and units
   const numbers = [];
   const units = [];
+  const quantityUnitPairs = [];
   const numUnitRe =
-    /(?:[$€£¥]\s*)?\b\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:\s*(?:%|ms|s|sec|mins?|hrs?|hours?|days?|weeks?|months?|years?|kb|mb|gb|tb|bps|kbps|mbps|gbps|hz|khz|mhz|ghz|px|pt|x))?\b|(?:[$€£¥]\s*)?\b\d+(?:\.\d+)?(?:\s*(?:%|ms|s|sec|mins?|hrs?|hours?|days?|weeks?|months?|years?|kb|mb|gb|tb|bps|kbps|mbps|gbps|hz|khz|mhz|ghz|px|pt|x))?(?![A-Za-z0-9_])/gi;
+    /(?:[$€£¥]\s*)?(?:(?<![A-Za-z0-9])-(?=\d))?\b\d{1,3}(?:,\d{3})+(?:\.\d+)?(?:\s*(?:%|ms|s|sec|mins?|hrs?|hours?|days?|weeks?|months?|years?|kb|mb|gb|tb|bps|kbps|mbps|gbps|hz|khz|mhz|ghz|px|pt|x))?\b|(?:[$€£¥]\s*)?(?:(?<![A-Za-z0-9])-(?=\d))?\b\d+(?:\.\d+)?(?:\s*(?:%|ms|s|sec|mins?|hrs?|hours?|days?|weeks?|months?|years?|kb|mb|gb|tb|bps|kbps|mbps|gbps|hz|khz|mhz|ghz|px|pt|x))?(?![A-Za-z0-9_])/gi;
 
-  while ((m = numUnitRe.exec(unmasked)) !== null) {
+  while ((m = numUnitRe.exec(unmaskedNoSemver)) !== null) {
     const token = m[0].trim();
+    const isNeg = /(?:^|[$€£¥]\s*)-\d/.test(token);
     const numPart = token.match(/\d[\d,]*(?:\.\d+)?/);
+    let normNum = null;
     if (numPart) {
-      numbers.push(normalizeNumericToken(numPart[0]));
+      normNum = (isNeg ? "-" : "") + normalizeNumericToken(numPart[0]);
+      numbers.push(normNum);
     }
     const unitPart = token.match(
       /(?:[$€£¥]|%|ms|s|sec|mins?|hrs?|hours?|days?|weeks?|months?|years?|kb|mb|gb|tb|bps|kbps|mbps|gbps|hz|khz|mhz|ghz|px|pt|x)$/i,
     );
-    if (unitPart) {
-      units.push(unitPart[0].toLowerCase());
+    const normUnit = unitPart ? unitPart[0].toLowerCase() : null;
+    if (normUnit) {
+      units.push(normUnit);
     }
     const prefixCurrency = token.match(/^[$€£¥]/);
     if (prefixCurrency) {
       units.push(prefixCurrency[0]);
     }
+    if (normNum && (normUnit || prefixCurrency)) {
+      quantityUnitPairs.push(`${normNum}${normUnit || prefixCurrency[0]}`);
+    }
   }
 
   // CJK numeric units via Unicode escapes so src/ remains strictly English/ASCII
   const cjkUnitRe =
-    /\d+(?:\.\d+)?\s*(?:\u4e07|\u4ebf|\u500d|\u6beb\u79d2|\u79d2|\u5206\u949f|\u5c0f\u65f6|\u5929|\u5468|\u4e2a\u6708|\u5e74|%|\u4e2a\u767e\u5206\u70b9)/g;
-  while ((m = cjkUnitRe.exec(unmasked)) !== null) {
-    const u = m[0].replace(/[\d.\s]+/g, "");
+    /(?:(?<![A-Za-z0-9])-(?=\d))?\d+(?:\.\d+)?\s*(?:\u4e07|\u4ebf|\u500d|\u6beb\u79d2|\u79d2|\u5206\u949f|\u5c0f\u65f6|\u5929|\u5468|\u4e2a\u6708|\u5e74|%|\u4e2a\u767e\u5206\u70b9)/g;
+  while ((m = cjkUnitRe.exec(unmaskedNoSemver)) !== null) {
+    const u = m[0].replace(/[-\d.\s]+/g, "");
+    const n = m[0].match(/-?\d+(?:\.\d+)?/);
     if (u) units.push(u);
+    if (n && u) quantityUnitPairs.push(`${n[0]}${u}`);
   }
 
   // CJK spelled quantities followed by explicit classifiers (2+ always count; standalone "\u4e00" only counts with explicit quantifier or measurement unit)
   const cjkQtyRe =
     /(?:[\u4e8c\u4e24\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341\u767e]{1,4}\s*(?=\u4e2a|\u6b21|\u6761|\u9879|\u6a21\u5757|\u53f0|\u5957|\u5f20|\u4efd|\u9875|\u5468|\u5929|\u5c0f\u65f6|\u5206\u949f|\u79d2|\u500d|\u6735|\u679a|\u5bb6|\u4eba|\u5904|\u5c42|\u9636\u6bb5)|(?<=\u5171|\u4ec5|\u53ea\u6709|\u81f3\u5c11|\u6700\u591a|\u7b2c)\u4e00\s*(?=\u4e2a|\u6b21|\u6761|\u9879|\u6a21\u5757|\u53f0|\u5957|\u5f20|\u4efd|\u9875|\u5468|\u5929|\u5c0f\u65f6|\u5206\u949f|\u79d2|\u500d|\u6735|\u679a|\u5bb6|\u4eba|\u5904|\u5c42|\u9636\u6bb5)|\u4e00(?=\s*(?:\u5c0f\u65f6|\u5206\u949f|\u79d2|\u5468|\u5929|\u500d)))/g;
-  while ((m = cjkQtyRe.exec(unmasked)) !== null) {
+  while ((m = cjkQtyRe.exec(unmaskedNoSemver)) !== null) {
     const val = parseChineseNumeral(m[0]);
     if (val !== null) {
       numbers.push(String(val));
     }
   }
 
-  // 3b. Semver strings (`v1.2.3`, `1.2.3`, `v2.0.0-rc.1`)
-  const semvers = [];
-  const semverRe =
-    /(?<![A-Za-z0-9._-])v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?(?![A-Za-z0-9._-])/g;
-  while ((m = semverRe.exec(unmasked)) !== null) {
-    semvers.push(m[0]);
-  }
-
-  // 3c. File paths (`src/kernel/fact-gate.mjs`, `./config.json`, `~/docs/spec.md`, `/etc/nginx/nginx.conf`)
+  // 3c. File paths (`src/kernel/fact-gate.mjs`, `./config.json`, `~/docs/spec.md`, `/etc/nginx/nginx.conf`, incl. CJK boundaries)
   const filePaths = [];
   const filePathRe =
-    /(?:^|[\s(\["'])((?:~|\.\.?)\/[A-Za-z0-9._/@+-]+|\/[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+|[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+\.[A-Za-z][A-Za-z0-9]{0,7})(?=[\s)\]"',;:!?]|$)/g;
+    /(?:^|[\s(\["'\u3000-\u303f\uff00-\uffef\u4e00-\u9fff])((?:~|\.\.?)\/[A-Za-z0-9._/@+-]+|\/[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+|[A-Za-z0-9._@+-]+(?:\/[A-Za-z0-9._@+-]+)+\.[A-Za-z][A-Za-z0-9]{0,7})(?=[\s)\]"',;:!?\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]|$)/g;
   while ((m = filePathRe.exec(unmasked)) !== null) {
     const cleanPath = m[1].replace(/[.,;:!?]+$/, "");
     if (cleanPath) filePaths.push(cleanPath);
@@ -295,6 +324,13 @@ export function extractProtectedFacts(text) {
     /(?<![A-Za-z0-9_])(?:[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*|[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+)(?![A-Za-z0-9_])/g;
   while ((m = codeIdRe.exec(unmasked)) !== null) {
     codeIdentifiers.push(m[0]);
+  }
+
+  // 3e. CLI long flags (`--dry-run`, `--fail-on`, `--no-llm`)
+  const cliFlags = [];
+  const cliFlagRe = /(?<![A-Za-z0-9_-])--[a-z][a-z0-9-]{1,32}(?![A-Za-z0-9_-])/g;
+  while ((m = cliFlagRe.exec(unmasked)) !== null) {
+    cliFlags.push(m[0]);
   }
 
   // 4. Proper nouns: always protect ALL-CAPS/mixed-case/alphanumeric tokens (excluding generic badges like 'AI'),
@@ -351,10 +387,22 @@ export function extractProtectedFacts(text) {
     urls,
     codeSpans,
     semvers: Array.from(new Set(semvers)),
+    quantityUnitPairs: Array.from(new Set(quantityUnitPairs)),
     filePaths: Array.from(new Set(filePaths)),
     codeIdentifiers: Array.from(new Set(codeIdentifiers)),
+    cliFlags: Array.from(new Set(cliFlags)),
     properNouns: Array.from(new Set(properNouns)),
   };
+}
+
+function escapeRegExp(str) {
+  return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasBoundedToken(haystack, token, charClass) {
+  if (!token) return false;
+  const re = new RegExp(`(?<!${charClass})${escapeRegExp(token)}(?!${charClass})`);
+  return re.test(haystack);
 }
 
 function computeRetentionRatio(beforeText, afterText) {
@@ -417,7 +465,14 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
     reasons.push(`dropped unit/symbol(s): ${missingUnits.join(", ")}`);
   }
 
-  const missingUrls = orig.urls.filter((u) => !cand.urls.includes(u) && !candRaw.includes(u));
+  const missingPairs = setMissing(orig.quantityUnitPairs || [], cand.quantityUnitPairs || []);
+  if (missingPairs.length > 0 && missingNums.length === 0 && missingUnits.length === 0) {
+    reasons.push(`changed quantity-unit pairing(s): ${missingPairs.join(", ")}`);
+  }
+
+  const missingUrls = orig.urls.filter(
+    (u) => !cand.urls.includes(u) && !hasBoundedToken(candRaw, u, "[A-Za-z0-9_./:?&#%=-]"),
+  );
   if (missingUrls.length > 0) {
     reasons.push(`dropped URL(s): ${missingUrls.join(", ")}`);
   }
@@ -430,24 +485,43 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
   }
 
   const missingSemvers = orig.semvers.filter(
-    (sv) => !cand.semvers.includes(sv) && !candRaw.includes(sv),
+    (sv) =>
+      !cand.semvers.includes(sv) &&
+      !cand.codeSpans.includes(sv) &&
+      !hasBoundedToken(candRaw, sv, "[A-Za-z0-9_-]"),
   );
   if (missingSemvers.length > 0) {
     reasons.push(`dropped semver(s): ${missingSemvers.join(", ")}`);
   }
 
   const missingPaths = orig.filePaths.filter(
-    (fp) => !cand.filePaths.includes(fp) && !candRaw.includes(fp),
+    (fp) =>
+      !cand.filePaths.includes(fp) &&
+      !cand.codeSpans.includes(fp) &&
+      !hasBoundedToken(candRaw, fp, "[A-Za-z0-9._/@+-]"),
   );
   if (missingPaths.length > 0) {
     reasons.push(`dropped file path(s): ${missingPaths.join(", ")}`);
   }
 
   const missingIdentifiers = orig.codeIdentifiers.filter(
-    (id) => !cand.codeIdentifiers.includes(id) && !candRaw.includes(id),
+    (id) =>
+      !cand.codeIdentifiers.includes(id) &&
+      !cand.codeSpans.includes(id) &&
+      !hasBoundedToken(candRaw, id, "[A-Za-z0-9_]"),
   );
   if (missingIdentifiers.length > 0) {
     reasons.push(`dropped code identifier(s): ${missingIdentifiers.join(", ")}`);
+  }
+
+  const missingFlags = (orig.cliFlags || []).filter(
+    (flag) =>
+      !(cand.cliFlags || []).includes(flag) &&
+      !cand.codeSpans.includes(flag) &&
+      !hasBoundedToken(candRaw, flag, "[A-Za-z0-9_-]"),
+  );
+  if (missingFlags.length > 0) {
+    reasons.push(`dropped CLI flag(s): ${missingFlags.join(", ")}`);
   }
 
   const missingIdSet = new Set(missingIdentifiers);
@@ -714,10 +788,15 @@ export function verifyDocumentRevision(beforeText, afterText) {
       map.get(subj).add(dir);
     }
     const zhTrendRe =
-      /([\u4E00-\u9FFF]{2,12})(?:\u5927\u5e45|\u6301\u7eed|\u660e\u663e)?(\u4e0a\u5347|\u589e\u957f|\u589e\u52a0|\u4e0b\u964d|\u51cf\u5c11|\u964d\u4f4e)/g;
+      /([\u4E00-\u9FFF]{2,12})(?:\u5927\u5e45|\u6301\u7eed|\u660e\u663e|\u6700\u591a|\u81f3\u5c11)?(\u4e0a\u5347|\u589e\u957f|\u589e\u52a0|\u5347\u9ad8|\u63d0\u5347|\u4e0a\u6da8|\u98d9\u5347|\u66b4\u6da8|\u4e0b\u964d|\u51cf\u5c11|\u964d\u4f4e|\u7f29\u51cf|\u7f29\u77ed|\u66b4\u8dcc|\u56de\u843d)/g;
     while ((tm = zhTrendRe.exec(text)) !== null) {
       const subj = tm[1];
-      const dir = /^(?:\u4e0a\u5347|\u589e\u957f|\u589e\u52a0)$/.test(tm[2]) ? "up" : "down";
+      const dir =
+        /^(?:\u4e0a\u5347|\u589e\u957f|\u589e\u52a0|\u5347\u9ad8|\u63d0\u5347|\u4e0a\u6da8|\u98d9\u5347|\u66b4\u6da8)$/.test(
+          tm[2],
+        )
+          ? "up"
+          : "down";
       if (!map.has(subj)) map.set(subj, new Set());
       map.get(subj).add(dir);
     }
@@ -789,6 +868,67 @@ export function verifyDocumentRevision(beforeText, afterText) {
     }
   }
 
+  // Dropped Chinese bound qualifiers (`\u6700\u591a` / `\u81f3\u5c11` / `\u4e0d\u8d85\u8fc7` / `\u4e0d\u5c11\u4e8e`) before preserved numeric figures
+  const zhBoundRe =
+    /(\u6700\u591a|\u81f3\u5c11|\u4e0d\u8d85\u8fc7|\u4e0d\u5c11\u4e8e)([\u4e00-\u9fff]{0,4}\s*\d[\d.,]*(?:\s*(?:%|\u500d|\u4e07|\u4ebf|\u6beb\u79d2|\u79d2|\u5206\u949f|\u5c0f\u65f6|\u5929|ms|s|x))?)/g;
+  while ((bm = zhBoundRe.exec(beforeText)) !== null) {
+    const numMatch = bm[2].match(/\d[\d.,]*/);
+    if (!numMatch) continue;
+    const escapedNum = escapeRegExp(numMatch[0]);
+    const origNumPresent = new RegExp(escapedNum).test(afterText);
+    const qualStillPresent = new RegExp(
+      `${escapeRegExp(bm[1])}[\\u4e00-\\u9fff]{0,6}\\s*${escapedNum}`,
+    ).test(afterText);
+    if (origNumPresent && !qualStillPresent) {
+      secondOrderSlopHits.push({
+        id: "bound-zh-qualifier-dropped",
+        message: `Dropped Chinese bound qualifier '${bm[1]}' before '${bm[2].trim()}' in revised text.`,
+      });
+    }
+  }
+
+  // Dropped Chinese negation (`\u672a` / `\u6ca1\u6709` / `\u4e0d\u4f1a` / `\u4e0d\u518d` / `\u4e0d\u5f97` / `\u7981\u6b62` / `\u65e0\u6cd5` / `\u4e0d`) before a preserved verb
+  const zhNegRe =
+    /(\u672a|\u6ca1\u6709|\u4e0d\u4f1a|\u4e0d\u518d|\u4e0d\u5f97|\u7981\u6b62|\u65e0\u6cd5|\u4e0d)([\u4e00-\u9fff]{2,4})/g;
+  const zhAnyNegPrefixRe = /(?:\u672a|\u6ca1\u6709|\u4e0d\u4f1a|\u4e0d\u518d|\u4e0d\u5f97|\u7981\u6b62|\u65e0\u6cd5|\u4e0d|\u5e76\u975e|\u975e)$/;
+  const zhRhetoricalNegExclusions = new Set([
+    "\u4e0d\u662f",
+    "\u4e0d\u4ec5",
+    "\u4e0d\u53ea",
+    "\u4e0d\u4f46",
+    "\u4e0d\u8fc7",
+    "\u4e0d\u8d85",
+    "\u4e0d\u5c11",
+    "\u4e0d\u4fdd",
+  ]);
+  let znm;
+  while ((znm = zhNegRe.exec(beforeText)) !== null) {
+    const neg = znm[1];
+    const verb = znm[2];
+    const pair2 = (neg + verb).slice(0, 2);
+    if (zhRhetoricalNegExclusions.has(pair2)) continue;
+    const stem = verb.slice(0, 2);
+    const stemRe = new RegExp(escapeRegExp(stem), "g");
+    let foundUnnegated = false;
+    let foundNegated = false;
+    let am;
+    while ((am = stemRe.exec(afterText)) !== null) {
+      const prefix = afterText.slice(Math.max(0, am.index - 4), am.index);
+      if (zhAnyNegPrefixRe.test(prefix)) {
+        foundNegated = true;
+      } else {
+        foundUnnegated = true;
+      }
+    }
+    if (foundUnnegated && !foundNegated) {
+      secondOrderSlopHits.push({
+        id: "polarity-zh-negation-dropped",
+        message: `Dropped Chinese negation '${neg}' before '${stem}' in revised text.`,
+      });
+      break;
+    }
+  }
+
   // Currency or percentage fabrication check in revised copy
   const moneyOrPctRe = /(?:[$€¥£]\s*\d[\d.,]*|\bHK\$\s*\d[\d.,]*|\b\d+(?:\.\d+)?%)/gi;
   const beforeMoneyOrPct = new Set(
@@ -826,6 +966,14 @@ export function verifyDocumentRevision(beforeText, afterText) {
         message: `Metric value for '${pm[1].trim()}' changed from '${Array.from(expected).join("/")}' to '${pm[2]}'.`,
       });
     }
+  }
+
+  const beforeCleanLen = stripMarkupForFacts(beforeText).replace(/\s+/g, "").length;
+  if (beforeCleanLen >= 400 && factCheck.retentionRatio < 0.25) {
+    secondOrderSlopHits.push({
+      id: "severe-prose-truncation",
+      message: `Revised document retained only ${(factCheck.retentionRatio * 100).toFixed(1)}% of original text (${beforeCleanLen} chars).`,
+    });
   }
 
   const ok = factCheck.ok && secondOrderSlopHits.length === 0;

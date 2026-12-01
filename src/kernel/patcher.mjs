@@ -207,6 +207,11 @@ function patchSingleOoxmlParagraphXmlDetailed(pXml, nsPrefix, charEdits) {
       let s = ed.charStart - node.textStart;
       let e = ed.charEnd - node.textStart;
       let curStr = nodeTexts[targetIdx];
+      const expectedQuote = typeof ed.originalQuote === "string" ? ed.originalQuote.trim() : "";
+      if (expectedQuote) {
+        const actualSlice = curStr.slice(s, e).trim();
+        if (actualSlice !== expectedQuote) continue;
+      }
       if (ed.replacement === "") {
         if (e < curStr.length && curStr[e] === " ") e += 1;
         else if (s > 0 && curStr[s - 1] === " ") s -= 1;
@@ -254,6 +259,11 @@ function patchSingleOoxmlParagraphXmlDetailed(pXml, nsPrefix, charEdits) {
     if (ed.charEnd > minStart) continue;
     let s = ed.charStart;
     let e = ed.charEnd;
+    const expectedQuote = typeof ed.originalQuote === "string" ? ed.originalQuote.trim() : "";
+    if (expectedQuote) {
+      const actualSlice = fullText.slice(s, e).trim();
+      if (actualSlice !== expectedQuote) continue;
+    }
     if (ed.replacement === "") {
       if (e < fullText.length && fullText[e] === " ") e += 1;
       else if (s > 0 && fullText[s - 1] === " ") s -= 1;
@@ -261,6 +271,10 @@ function patchSingleOoxmlParagraphXmlDetailed(pXml, nsPrefix, charEdits) {
     fullText = fullText.slice(0, s) + ed.replacement + fullText.slice(e);
     minStart = s;
     if (ed.patchIndex !== undefined) appliedIndices.add(ed.patchIndex);
+  }
+
+  if (appliedIndices.size === 0) {
+    return { xml: pXml, appliedIndices };
   }
 
   const pPrRe = nsPrefix === "w" ? /<w:pPr\b[\s\S]*?<\/w:pPr>/ : /<a:pPr\b[\s\S]*?(?:\/>|<\/a:pPr>)/;
@@ -314,6 +328,7 @@ export function applyPatchesToOoxmlBufferDetailed(originalBuffer, doc, patches) 
     paraEdits.push({
       charStart: loc.charStart,
       charEnd: loc.charEnd,
+      originalQuote: patch.originalQuote ?? "",
       replacement: String(patch.replacement ?? ""),
       patchIndex: patchIdx,
     });
