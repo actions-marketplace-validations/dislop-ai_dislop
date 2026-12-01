@@ -73,6 +73,21 @@ export default definePackScripts({
 
     for (const media of ui.placeholderMedia || []) {
       if (!media) continue;
+      const srcStr = String(media.src || "");
+      let mediaReason;
+      if (media.reason === "empty-src") {
+        mediaReason = "Image has an empty src attribute.";
+      } else if (media.reason === "placeholder-service") {
+        mediaReason = `Image uses a placeholder media service URL ('${srcStr}').`;
+      } else if (media.reason === "blank-svg-data-uri") {
+        mediaReason = "Image uses a blank or placeholder SVG data URI.";
+      } else if (media.reason === "duplicate-stock-photo") {
+        mediaReason = `Stock photo URL ('${srcStr}') is repeated ${media.count || "3+"} times across the page.`;
+      } else {
+        mediaReason =
+          media.reason ||
+          `Image uses a placeholder or empty media source ('${srcStr}').`;
+      }
       ctx.reportDefect({
         ruleId: "placeholder-media-src",
         severity: "error",
@@ -80,9 +95,7 @@ export default definePackScripts({
         originalQuote: String(media.text || media.src || "<img>").slice(0, 100),
         fixSafety: "manual",
         actionType: "prompt",
-        reason:
-          media.reason ||
-          `Image uses a placeholder or empty media source ('${String(media.src || "")}').`,
+        reason: mediaReason,
         rewritePrompt:
           "Replace placeholder image URLs or empty src attributes with real bundled or hosted assets.",
       });

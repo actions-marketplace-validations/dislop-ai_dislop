@@ -528,8 +528,65 @@ test("v1.2.0 real DOCX ZIP integration: broken field refs and raw Markdown table
     const findings = await runDeterministicPackChecks(doc, packs);
     const rules = findings.map((f) => f.ruleId);
     assert.ok(rules.includes("common/core/artifact-qa/docx-broken-field-ref"));
-    assert.ok(rules.includes("common/core/artifact-qa/raw-markdown-leak"));
+    assert.equal(
+      rules.filter((r) => r === "common/core/artifact-qa/raw-markdown-leak").length,
+      1,
+      "DOCX raw Markdown table separator should emit exactly 1 raw-markdown-leak finding (no duplicate)",
+    );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("v1.2.0 cross-track HTML integration: WeChat sections, JSON HTML, exempt controls, exact lines, and readable placeholder-media reasons", async () => {
+  const html = [
+    "<!doctype html><html><body>",
+    "<section>Draft note [TODO: confirm date]</section>",
+    '<script type="application/json">{"html":"<section>Appendix [TODO: add metric]</section>"}</script>',
+    "<button hidden disabled>Hidden Action</button>",
+    '<a id="anchor-hook" href="#"></a>',
+    "<button disabled>Submit Order</button>",
+    '<span class="eyebrow">ARCHITECTURE</span><h2>Overview</h2>',
+    '<span class="eyebrow">BENCHMARKS</span><h2>Results</h2>',
+    '<span class="eyebrow">SECURITY</span><h2>Trust Model</h2>',
+    '<h1 class="bg-gradient-to-r bg-clip-text text-transparent">Ship Faster</h1>',
+    '<img src="https://via.placeholder.com/600x400" alt="hero" />',
+    '<form onsubmit="event.preventDefault(); this.innerHTML=\'Thank you for subscribing!\'"><button type="submit">Join</button></form>',
+    "</body></html>",
+    "",
+  ].join("\n");
+
+  const doc = parseDocumentText(html, "landing.html", "html");
+  const packs = await resolveActivePacks(doc);
+  const findings = await runDeterministicPackChecks(doc, packs);
+
+  const todos = findings.filter((f) => f.ruleId === "common/core/artifact-qa/unfilled-placeholder");
+  assert.equal(todos.length, 2, "Should catch [TODO] in both <section> and JSON-embedded HTML");
+  assert.equal(
+    findings.filter((f) => f.ruleId === "common/core/artifact-qa/placeholder-dead-link").length,
+    0,
+    "Empty hydrated anchor with id should not trigger placeholder-dead-link",
+  );
+
+  const disabledBtns = findings.filter((f) => f.ruleId === "common/modality/web-ui/unexplained-disabled-button");
+  assert.equal(disabledBtns.length, 1, "Hidden disabled button must be exempt while visible button is flagged");
+  assert.equal(disabledBtns[0].line, 6);
+
+  const media = findings.find((f) => f.ruleId === "common/modality/web-ui/placeholder-media-src");
+  assert.ok(media);
+  assert.equal(media.line, 11);
+  assert.match(media.reason, /placeholder media service URL/i);
+  assert.notEqual(media.reason, "placeholder-service");
+
+  const fakeForm = findings.find((f) => f.ruleId === "common/modality/web-ui/fake-form-submit");
+  assert.ok(fakeForm);
+  assert.equal(fakeForm.line, 12);
+
+  const grad = findings.find((f) => f.ruleId === "common/modality/web-ui/gradient-text-headline");
+  assert.ok(grad);
+  assert.equal(grad.line, 10);
+
+  const eyebrow = findings.find((f) => f.ruleId === "common/modality/web-ui/eyebrow-kicker-spam");
+  assert.ok(eyebrow);
+  assert.equal(eyebrow.line, 7);
 });

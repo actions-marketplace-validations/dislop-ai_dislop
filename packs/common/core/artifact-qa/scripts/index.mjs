@@ -455,8 +455,13 @@ export default definePackScripts({
       for (const seg of doc.segments || []) {
         const text = String(seg.text || "");
         const tableMatch = text.match(DOCX_RAW_TABLE_SEP_RE);
-        if (tableMatch && !reportedRawLeakSegPatterns.has(`${seg.id}:markdown-table`)) {
+        if (
+          tableMatch &&
+          !reportedRawLeakSegPatterns.has(`${seg.id}:markdown-table`) &&
+          !reportedRawLeakSegPatterns.has(`${seg.id}:markdown-table-sep`)
+        ) {
           reportedRawLeakSegPatterns.add(`${seg.id}:markdown-table`);
+          reportedRawLeakSegPatterns.add(`${seg.id}:markdown-table-sep`);
           ctx.reportDefect({
             ruleId: "raw-markdown-leak",
             severity: "error",
