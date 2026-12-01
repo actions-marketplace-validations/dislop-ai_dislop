@@ -23,17 +23,17 @@ For kernel internals, prompt-injection guards, and config trust boundaries, see 
 
 Many anti-slop tools flag ordinary words ("leverage", "robust", "crucial") or punish steady sentence length with mechanical burstiness scores. Human engineers and writers used those words long before LLMs, and rigid word blacklists produce false alarms that make people turn linters off.
 
-`dislop` keeps **0.0% Clean FPR** on pre-AI and clean human benchmarks by design:
+On our offline human-control benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), scored with `dislop`'s own rules), default packs currently report **0 false positives**:
 
 - Default prose packs only flag zero-information filler that can be deleted safely or self-contained AI syntactic shells.
 - Grounded domain claims are left alone, even when they contain abstract verbs.
-- Genre-specific checks (`--genre tech-doc`, `--genre essay`, `--genre wechat-im`) stay opt-in so a technical spec is never graded like a personal essay.
+- Genre-specific checks (`--genre tech-doc`, `--genre essay`, and `--genre wechat-im` for Chinese IM) stay opt-in so a technical spec is never graded like a personal essay.
 
 ## Quick Start
 
 ```bash
-# 1. Read-only check (local by default, zero network upload)
-npx --yes dislop check README.md
+# 1. Read-only check on the English sample (local by default, zero network upload)
+npx --yes dislop check slop-samples/en.md
 
 # 2. Compact output for coding and writing agents, with opt-in genre pack
 npx --yes dislop check docs/ --genre tech-doc --format agent
@@ -154,16 +154,7 @@ dislop check slop-samples/en.md --no-llm --format agent
   prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
 ```
 
-### Tier 1: Official Cloud (`--engine cloud`)
-
-```bash
-dislop login --token dslp_...
-dislop check slop-samples/en.md --engine cloud --format agent
-```
-
-> **Status:** Official Cloud backend support for the `dislop.report/1` contract is under construction. Sample output will be added once the hosted endpoint is live.
-
-### Tier 2: BYOK / OpenAI-Compatible Endpoint (`--engine byok`)
+### BYOK / OpenAI-Compatible Endpoint (`--engine byok`)
 
 Adds semantic `SUGGESTION` analysis on top of deterministic `DEFECT` checks. It catches unchosen `Option A / Option B` branches (`[P10-S1|L16]`), disguised prose placeholders (`[P10-S3|L16]`), and implicit assistant handoffs (`[P3-S2|L5]`):
 
@@ -172,7 +163,7 @@ dislop check slop-samples/en.md --engine byok --provider gemini --format agent
 ```
 
 <details>
-<summary>Show full Tier 2 BYOK output (8 defects, 9 suggestions)</summary>
+<summary>Show full BYOK output (8 defects, 9 suggestions)</summary>
 
 ```text
 # dislop file=slop-samples/en.md engine=byok:gemini-3.8-flash defects=8 suggestions=9
@@ -248,7 +239,7 @@ dislop check slop-samples/en.md --engine byok --provider gemini --format agent
 
 </details>
 
-### Tier 3: Managed Local Small Model (`--engine local`)
+### Local Model via Ollama (`--engine local`)
 
 > **Prerequisite ([Ollama](https://ollama.com)):** Local LLM mode (`--engine local` with a pulled model and `dislop model pull`) requires Ollama running at `http://127.0.0.1:11434/v1`. If Ollama is missing or stopped, `dislop` falls back to offline deterministic rules and prints setup steps.
 
@@ -259,13 +250,13 @@ Runs completely on-device with zero external network traffic. Even when a tiny 1
 brew install ollama
 ollama serve &
 
-# Pull and register a Tier 3 model, then run local checks
+# Pull and register a local Ollama model, then run local checks
 dislop model pull qwen2.5-1.5b-instruct
 dislop check slop-samples/en.md --engine local --format agent
 ```
 
 <details>
-<summary>Show raw Tier 3 local 1.5B stdout output (8 defects, 20 suggestions)</summary>
+<summary>Show raw local 1.5B stdout output (8 defects, 20 suggestions)</summary>
 
 ```text
 # dislop file=slop-samples/en.md engine=local:qwen2.5:1.5b defects=8 suggestions=20
@@ -385,6 +376,8 @@ dislop check slop-samples/en.md --engine local --format agent
 
 </details>
 
+Hosted `--engine cloud` for `dislop.report/1` is still in progress; use `--engine byok` or `--engine local` today.
+
 ## CLI Reference
 
 ```text
@@ -397,9 +390,9 @@ dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor]  Initializ
 dislop login [--token <dslp_*>]             Save Official Cloud credentials
 dislop logout                               Remove Official Cloud credentials
 dislop voice <extract|show|clear> [files]   Manage personal voice profile (voice.json)
-dislop model <list|pull|rm> [name]          Manage Tier 3 local models (requires Ollama)
+dislop model <list|pull|rm> [name]          Manage local Ollama models
 dislop packs [list|show <id|path>|lint <path>] [--json]  List, inspect, or lint built-in and custom Packs
-dislop doctor [--json]                      Diagnose active routing tier, Ollama status, auth, config, and Packs
+dislop doctor [--json]                      Diagnose active routing, Ollama status, auth, config, and Packs
 dislop worklog <status|list|show|stats|reflect|clear>  Inspect local dev worklog and reflection summaries
 dislop mcp                                  Start local stdio MCP server (also `dislop-mcp`)
 ```

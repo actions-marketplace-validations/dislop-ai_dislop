@@ -12,18 +12,18 @@ npx --yes dislop check slop-samples/zh-CN.md
 
 ## 它怎么工作
 
-- 遗留的 AI 客套寒暄、`[公司名称]` / `[TODO]` 占位符、`[oaicite:1]` 引用残片、空链接/死链、漏进 Word/PPT 的裸 Markdown 归为 `Defect`（`error | warning`），未解决时返回退出码 `1`。宏大空话、句首铺垫、“不是……而是……”等文风提醒归为 `Suggestion`（`strong | moderate | hint`），在任何场景下都返回退出码 `0`，不会因为文风打断 CI。
+- 遗留的 AI 客套寒暄、`[公司名称]` / `[TODO]` 占位符、`[oaicite:1]` 引用残片、空链接/死链、漏进 Word/PPT 的裸 Markdown 归为硬伤 `Defect`（未解决返回退出码 `1`）。宏大空话、句首铺垫、“不是……而是……”等文风提醒归为文风建议 `Suggestion`（始终返回退出码 `0`，不打断 CI）。
 - 16 套内置规则包放在 `packs/<语言或通用域>/<core|modality|genre>/<名称>` 下（覆盖 `common/*`、`zh/*`、`en/*`）。基础包（`artifact-qa`、`prose`）、格式包（`web-ui`、`slide-deck`）以及按需开启的体裁包（`tech-doc`、`essay`，以及面向中文微信与即时沟通文案的 `wechat-im`）按当前文件按需加载。
 - 默认 `--engine local` 毫秒级跑完离线规则，零外网上传；装了 [Ollama](https://ollama.com) 还可以拉取本地小模型（`dislop model pull`）。需要更深层语义排查时，再按需切到 `--engine byok`（OpenAI 兼容接口、Anthropic、Gemini、本地代理）或 `--engine cloud`（`dislop login`），首次外发域名会先弹确认。
 - `dislop verify` 把修改后的稿子和原稿或 `git HEAD` 逐项比对，确认数字、单位、百分比、网址、行内代码、专有名词以及增减方向没有被改丢或改反。
 
-内部内核生命周期、防提示词注入约束与配置信任边界见 [docs/architecture.md](./docs/architecture.md)；自定义规则包开发见 [CONTRIBUTING.md](./CONTRIBUTING.md)；仓库里的中英文测试样本在 [slop-samples/](./slop-samples/)（[`zh-CN.md`](./slop-samples/zh-CN.md)、[`en.md`](./slop-samples/en.md)）。
+架构原理、提示词安全与配置隔离细节见 [docs/architecture.md](./docs/architecture.md)；自定义规则包开发见 [CONTRIBUTING.md](./CONTRIBUTING.md)；仓库里的中英文测试样本在 [slop-samples/](./slop-samples/)（[`zh-CN.md`](./slop-samples/zh-CN.md)、[`en.md`](./slop-samples/en.md)）。
 
 ## `dislop` 明确不查什么（避免误杀正常人写的话）
 
 不少去 AI 味工具靠禁用词表（比如见“赋能”“显著”“核心”就报错）或机械的句长方差指标卡稿。真人工程师和编辑在 AI 出现之前本来就会用这些词，误报一多，大家很快就会把检查工具关掉。
 
-`dislop` 在干净的人类样本集上保持 **0.0% 误报率（Clean FPR）**：
+在仓库自带的离线人工干净样本集（[benchmarks/REPORT.md](./benchmarks/REPORT.md)，用 `dislop` 自身规则跑分）上，默认规则目前为 **0 误报**：
 
 - 默认正文规则只标“删掉也不丢任何事实的空话”和“结构固定的 AI 套话壳”。
 - 只要句子落在了具体事实或业务动作上，不会因为出现某个抽象动词就误报。
@@ -157,7 +157,7 @@ dislop check slop-samples/zh-CN.md --no-llm --format agent
 
 ### 用例 2：一键安全剥离寒暄壳与零信息空话（`fix --auto --dry-run`）
 
-`dislop fix --auto` 只自动处理 `fixSafety === "safe"` 的确定性清理项（移除首尾助手寒暄、`[oaicite:1]`、宏大背景空话、文末口号与“值得注意的是，”前缀），完整保留 `142ms`、`18ms`、`64%`、`{{cluster_region}}` 等技术参数，并将 `[公司名称]`、`[TODO: 确认故障负责人]` 与空链接留给人工补齐：
+`dislop fix --auto` 只自动清理标记为 `safe` 的确定性问题（移除首尾助手寒暄、`[oaicite:1]`、宏大背景空话、文末口号与“值得注意的是，”前缀），完整保留 `142ms`、`18ms`、`64%`、`{{cluster_region}}` 等技术参数，并将 `[公司名称]`、`[TODO: 确认故障负责人]` 与空链接留给人工补齐：
 
 ```bash
 dislop fix slop-samples/zh-CN.md --auto --dry-run --no-llm
@@ -205,16 +205,7 @@ dislop fix slop-samples/zh-CN.md --auto --dry-run --no-llm
 
 </details>
 
-### 用例 3：Tier 1 官方云端引擎（`--engine cloud`）
-
-```bash
-dislop login --token dslp_...
-dislop check slop-samples/zh-CN.md --engine cloud --format agent
-```
-
-> **当前状态：** 适配新版 `dislop.report/1` 协议的官方云端接口正在建设中，上线后将补充实测输出。
-
-### 用例 4：Tier 2 自有密钥 / OpenAI 兼容网关语义审校（`--engine byok`）
+### 用例 3：自有密钥语义审校（`--engine byok`）
 
 在确定性规则基础上叠加模型语义排查，补抓绕过固定规则的隐性问题：交差过渡句（`根据您提供的会议纪要…` `[P3-S2|L5]`）、合作方占位假名（`某某科技` `[P3-S2|L5]`）、未二选一的方案草稿（`方案 A … / 方案 B …` `[P7-S2|L13]`）以及作者自留备忘（`[P7-S3|L13]`）：
 
@@ -223,7 +214,7 @@ dislop check slop-samples/zh-CN.md --engine byok --provider gemini --format agen
 ```
 
 <details>
-<summary>展开完整 Tier 2 BYOK 输出（8 处硬伤，10 条建议）</summary>
+<summary>展开完整 BYOK 输出（8 处硬伤，10 条建议）</summary>
 
 ```text
 # dislop file=slop-samples/zh-CN.md engine=byok:gemini-3.8-flash defects=8 suggestions=10
@@ -307,7 +298,7 @@ dislop check slop-samples/zh-CN.md --engine byok --provider gemini --format agen
 
 </details>
 
-### 用例 5：Tier 3 本地小模型离线语义审校（`--engine local`）
+### 用例 4：本地 Ollama 小模型离线审校（`--engine local`）
 
 > **前置依赖（[Ollama](https://ollama.com)）：** 本地小模型语义检查（`--engine local` 大模型模式及 `dislop model pull`）依赖本机运行的 Ollama（默认监听 `http://127.0.0.1:11434/v1`）。本机未装或未启动 Ollama 时，CLI 会自动回退到离线确定性规则并提示安装步骤。
 
@@ -318,13 +309,13 @@ dislop check slop-samples/zh-CN.md --engine byok --provider gemini --format agen
 brew install ollama
 ollama serve &
 
-# 拉取并注册 Tier 3 本地模型后执行检查
+# 拉取并注册本地 Ollama 模型后执行检查
 dislop model pull qwen2.5-1.5b-instruct
 dislop check slop-samples/zh-CN.md --engine local --format agent
 ```
 
 <details>
-<summary>展开 Tier 3 本地 1.5B 原始输出（8 处硬伤，16 条建议）</summary>
+<summary>展开本地 1.5B 原始输出（8 处硬伤，16 条建议）</summary>
 
 ```text
 # dislop file=slop-samples/zh-CN.md engine=local:qwen2.5:1.5b defects=8 suggestions=16
@@ -428,6 +419,8 @@ dislop check slop-samples/zh-CN.md --engine local --format agent
 
 </details>
 
+适配 `dislop.report/1` 的官方云端引擎（`--engine cloud`）仍在建设中，目前可直接使用 `--engine byok` 或 `--engine local`。
+
 ## CLI 命令参考
 
 ```text
@@ -440,9 +433,9 @@ dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor]  初始化
 dislop login [--token <dslp_*>]             保存官方云端访问凭据
 dislop logout                               清除本机保存的官方云端凭据
 dislop voice <extract|show|clear> [files]   提取并管理个人写作风格基线（voice.json）
-dislop model <list|pull|rm> [name]          管理 Tier 3 本地小模型（依赖 Ollama）
+dislop model <list|pull|rm> [name]          管理本地 Ollama 小模型
 dislop packs [list|show <id|path>|lint <path>] [--json]  查看、展开详情或校验内置与外部规则包
-dislop doctor [--json]                      诊断当前路由层级、Ollama 状态、鉴权与规则包配置
+dislop doctor [--json]                      诊断当前路由、Ollama 状态、鉴权与规则包配置
 dislop worklog <status|list|show|stats|reflect|clear>  查看本地工作记录与反思摘要
 dislop mcp                                  启动本地 stdio MCP 服务（亦可直接运行 `dislop-mcp`）
 ```
@@ -458,7 +451,7 @@ dislop mcp                                  启动本地 stdio MCP 服务（亦�
 
 ## 分层配置边界（`~/.config/dislop/config.json` 与 `.dislop.json`）
 
-共享仓库内的 `.dislop.json` 按不可信配置隔离：`routing` 只允许 `"local"` 或 `"off"`，支持按路径 `overrides`、`docLang`、`reportLang`、`modality`、`genre`、`extraPacks`、`rules`、`failOn`、`ignore` 与项目内 `.dislop/rules.json`。大模型供应商与本地凭据只能写在 `~/.config/dislop/config.json` 或未跟踪的 `.dislop.local.json` 中：
+仓库里共享的 `.dislop.json` 默认按受限权限运行：`routing` 只允许 `"local"` 或 `"off"`，支持按路径 `overrides`、`docLang`、`reportLang`、`modality`、`genre`、`extraPacks`、`rules`、`failOn`、`ignore` 与项目内 `.dislop/rules.json`。大模型供应商与本地凭据只能写在 `~/.config/dislop/config.json` 或未跟踪的 `.dislop.local.json` 中：
 
 ```json
 {

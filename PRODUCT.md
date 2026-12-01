@@ -19,7 +19,7 @@ Cutting AI slop is real productivity.
 3. **Local-First Default with Optional Semantic Tiers**:
    - Runs locally with zero network uploads by default (`--engine local`), while prompting users and agents toward Tier 1 Official Cloud (`dislop login`), Tier 2 BYOK/Loopback (`--engine byok`), or Tier 3 Managed Local Models (`dislop model pull`) for deeper semantic review.
 4. **High-Restraint Editorial Discipline & Strict Single-Language Purity**:
-   - Built-in prose packs flag only zero-information scaffolding and self-contained syntactic AI tics (0.0% Clean FPR on human controls), never nagging authors over ordinary abstract verbs or mechanical burstiness scores.
+   - Built-in prose packs flag only zero-information scaffolding and self-contained syntactic AI tics (0.0% Clean FPR on the offline human-control suite in `benchmarks/REPORT.md`), never nagging authors over ordinary abstract verbs or mechanical burstiness scores.
    - English and Chinese packs, prompts, and documentation stay strictly separated into single-language files and directory levels.
 
 ## Product Surfaces
