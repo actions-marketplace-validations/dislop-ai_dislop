@@ -173,7 +173,7 @@
     ]
   },
   "verificationBinding": {
-    "extendsNegativePacks": ["common/artifact-qa", "en/prose", "zh/prose"],
+    "extendsNegativePacks": ["common/core/artifact-qa", "en/core/prose", "zh/core/prose"],
     "requireFactLockVerify": true,
     "rejectOnDisplacementFamilies": [
       "frame/negation-pivot",

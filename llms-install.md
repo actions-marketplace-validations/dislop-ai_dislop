@@ -70,9 +70,19 @@ Focused workflow skills in `dislop-ai/dislop`:
 - `deslop-web-ui`: HTML, CSS, JSX, TSX, and SVG web interfaces
 - `deslop-verify`: Fact preservation, direction-reversal, polarity, and anti-degradation checks against original text or git `HEAD`
 
-## 5. Verify Installation
+## 5. Post-Edit Agent Hooks (Optional, Zero Dependencies)
 
-Run a local CLI check against any Markdown file:
+Generate a ready-to-use hook configuration for Claude Code, Codex, or Cursor so `dislop hook` runs offline deterministic checks right after agent file edits:
+
+```bash
+npx --yes dislop init --hooks claude
+```
+
+`dislop hook --fail-on error` reads the tool event from stdin (or `--tool-event <json>`), checks edited `.md`/`.html`/`.docx`/`.pptx`/`.pdf` deliverables with `--no-llm --format agent`, and exits `2` only when items meet `--fail-on`.
+
+## 6. Verify Installation
+
+Run a local CLI check against any Markdown file (add `--genre tech-doc|essay|wechat-im` when matching a specific genre):
 
 ```bash
 npx --yes dislop check README.md --no-llm --format agent

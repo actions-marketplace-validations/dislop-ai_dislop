@@ -19,7 +19,7 @@ Pick the single reference card matching the **language of the text you are writi
 
 ## 2. Drafting New Text
 
-1. Open directly on a concrete fact, file, metric, or action from the notes; let sentence length follow the thought naturally.
+1. Open directly on a concrete subject, verifiable number, file, or action from the notes; keep one claim per sentence and let sentence length vary naturally.
 2. Every clause must trace to the notes or workspace files. Never invent unstated causes, downstream effects, wider scope, or stronger modality (`projected` -> `cuts`).
 3. Keep source qualifiers (`measured`, `projected`, `about`, `up to`) intact. Omit missing metadata fields without leaving `[TODO]` or `[insert ...]` placeholders; list open questions separately if needed.
 
@@ -33,8 +33,8 @@ Pick the single reference card matching the **language of the text you are writi
 ## 4. Check & Verify
 
 Run a check when a callable `dislop` tool is active in your session:
-1. Call `dislop_check` first (0 credits), apply `dislop_review` on drafts that will reach people, revise in project context, and verify with `dislop_verify`.
-2. If the local `dislop` CLI is already installed on the machine (see https://dislop.com for setup instructions), run `dislop check <path> --format agent` and finish with `dislop verify --git HEAD <path>`.
+1. Call `dislop_check` first (0 credits, passing `genre: "tech-doc" | "essay" | "wechat-im"` when applicable), apply `dislop_review` on drafts that will reach people, revise in project context, and verify with `dislop_verify`.
+2. If the local `dislop` CLI is already installed on the machine (see https://dislop.com for setup instructions), run `dislop check <path> --genre tech-doc|essay|wechat-im --format agent` (or configure post-edit `dislop hook` via `dislop init --hooks claude`) and finish with `dislop verify --git HEAD <path>`.
 3. For `.pdf` or visual deliverables needing both copy and graphic layout review: check text and link defects first, inspect rendered pages for typography, contrast, and layout hierarchy (or call `dislop_visual_review`), then re-export from source and run `dislop_verify`.
 4. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
 

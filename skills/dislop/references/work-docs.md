@@ -1,7 +1,7 @@
 # Work Docs, Technical Specs & Regulated Comms
 
 Scope: READMEs, PRDs, RFCs, PR descriptions, postmortems, release notes, CLI help and error copy, emails, and regulated notices.
-CLI check: `dislop check <path> --format agent` (verify edits via `dislop verify --git HEAD <path>`).
+CLI check: `dislop check <path> --genre tech-doc --format agent` (verify edits via `dislop verify --git HEAD <path>`).
 
 ## Rules & Fixes
 
