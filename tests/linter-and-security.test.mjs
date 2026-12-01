@@ -1062,23 +1062,32 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
   const mcpJson = readJson("mcp.json");
   const dotMcpJson = readJson(".mcp.json");
   const agyMcpJson = readJson("mcp_config.json");
-  const skillMd = fs.readFileSync(path.join(repoRoot, "skills/dislop/SKILL.md"), "utf8");
-  const skillVer = (skillMd.match(/^version:\s*"?([^\s"]+)"?/m) || [])[1];
+  const readSkillVer = (rel) => {
+    const raw = fs.readFileSync(path.join(repoRoot, rel), "utf8");
+    return (raw.match(/^version:\s*"?([^\s"]+)"?/m) || [])[1];
+  };
+  const skillVer = readSkillVer("skills/dislop/SKILL.md");
+  const claudeSkillVer = readSkillVer("integrations/claude/skills/dislop/SKILL.md");
+  const workbuddySkillVer = readSkillVer("integrations/workbuddy/skills/dislop/SKILL.md");
 
   for (const [label, ver] of [
     ["plugin.json", rootPlugin.version],
     [".antigravity-plugin/plugin.json", agyPlugin.version],
     [".claude-plugin/plugin.json", claudePlugin.version],
     ["integrations/claude/.claude-plugin/plugin.json", claudeSubPlugin.version],
-    [".claude-plugin/marketplace.json", claudeMarket?.plugins?.[0]?.version],
+    [".claude-plugin/marketplace.json (metadata.version)", claudeMarket?.metadata?.version],
+    [".claude-plugin/marketplace.json (plugins[0].version)", claudeMarket?.plugins?.[0]?.version],
     [".codex-plugin/plugin.json", codexPlugin.version],
     [".codebuddy-plugin/plugin.json", codebuddyPlugin.version],
     ["integrations/workbuddy/.codebuddy-plugin/plugin.json", codebuddySubPlugin.version],
-    [".codebuddy-plugin/marketplace.json", codebuddyMarket?.plugins?.[0]?.version],
+    [".codebuddy-plugin/marketplace.json (version)", codebuddyMarket?.version],
+    [".codebuddy-plugin/marketplace.json (plugins[0].version)", codebuddyMarket?.plugins?.[0]?.version],
     [".cursor-plugin/plugin.json", cursorPlugin.version],
     ["gemini-extension.json", geminiExt.version],
     ["server.json", serverJson.version],
     ["skills/dislop/SKILL.md", skillVer],
+    ["integrations/claude/skills/dislop/SKILL.md", claudeSkillVer],
+    ["integrations/workbuddy/skills/dislop/SKILL.md", workbuddySkillVer],
   ]) {
     assert.equal(ver, expectedVer, `Version drift in ${label}`);
   }
