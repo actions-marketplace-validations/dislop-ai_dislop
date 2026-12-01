@@ -1,25 +1,25 @@
 {
   "name": "dislop",
   "version": "1.1.4",
-  "description": "Cutting AI slop is real productivity. Pluggable editorial and artifact linter (11 modular Packs across docs, web UI, slides, and Office) via pure-doc Skill, offline CLI, local stdio MCP, and Official Cloud MCP.",
+  "description": "审校周报、商业方案、公众号文章、述职 PPT、Word 与网页原型：清除 AI 寒暄壳、未填占位符、公文套话与死链，严守数字、单位与链接零丢失。",
+  "description_en": "Pluggable editorial and artifact linter across docs, web UI, slides, and Office files with Agent Skills and OAuth 2.1 MCP.",
   "author": {
     "name": "dislop-ai",
     "email": "hello@dislop.com",
-    "url": "https://dislop.com"
+    "url": "https://dislop.com/zh/"
   },
-  "homepage": "https://dislop.com",
+  "homepage": "https://dislop.com/zh/",
   "repository": "https://github.com/dislop-ai/dislop",
   "license": "Apache-2.0",
   "keywords": [
+    "去AI味",
+    "文稿审校",
+    "公众号",
+    "PPT",
+    "Word",
     "anti-slop",
-    "de-slop",
-    "ai-slop",
     "writing",
-    "linter",
-    "proofreading",
     "mcp",
-    "skill",
-    "docx",
-    "pptx"
+    "skill"
   ]
 }

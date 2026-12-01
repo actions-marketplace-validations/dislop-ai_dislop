@@ -47,6 +47,7 @@ jobs:
             const marketVer = market?.plugins?.[0]?.version;
             const codexVer = JSON.parse(fs.readFileSync(".codex-plugin/plugin.json", "utf8")).version;
             const codebuddyVer = JSON.parse(fs.readFileSync(".codebuddy-plugin/plugin.json", "utf8")).version;
+            const codebuddySubVer = JSON.parse(fs.readFileSync("integrations/workbuddy/.codebuddy-plugin/plugin.json", "utf8")).version;
             const codebuddyMarketVer = JSON.parse(fs.readFileSync(".codebuddy-plugin/marketplace.json", "utf8"))?.plugins?.[0]?.version;
             const cursorVer = JSON.parse(fs.readFileSync(".cursor-plugin/plugin.json", "utf8")).version;
             const skillMd = fs.readFileSync("skills/dislop/SKILL.md", "utf8");
@@ -68,6 +69,7 @@ jobs:
               [".claude-plugin/marketplace.json", marketVer],
               [".codex-plugin/plugin.json", codexVer],
               [".codebuddy-plugin/plugin.json", codebuddyVer],
+              ["integrations/workbuddy/.codebuddy-plugin/plugin.json", codebuddySubVer],
               [".codebuddy-plugin/marketplace.json", codebuddyMarketVer],
               [".cursor-plugin/plugin.json", cursorVer],
               ["skills/dislop/SKILL.md", skillVer],
