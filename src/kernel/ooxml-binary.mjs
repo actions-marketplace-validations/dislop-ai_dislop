@@ -1307,6 +1307,8 @@ function parsePdfContentStream(
     return Math.max(4, Math.abs(activeFontSize * scale));
   };
 
+  let streamDecodeErrors = 0;
+
   const getLineHeight = () => {
     if (Math.abs(leading) > 0) {
       const scaleY = Math.hypot(tm[2], tm[3]) || 1;
@@ -1581,7 +1583,11 @@ function parsePdfContentStream(
             const formObj = objects.get(xObjNum);
             if (formObj && /\/Subtype\s*\/Form\b/.test(formObj.dictRaw || "")) {
               flushLine();
-              const formStream = decodeObjectStream(formObj);
+              const formDecoded = decodeObjectStreamDetailed(formObj);
+              if (formDecoded.decodeError) {
+                streamDecodeErrors += 1;
+              }
+              const formStream = formDecoded.text;
               if (formStream) {
                 const formResText = extractOwnResourcesText(formObj.dictRaw, objects);
                 const ownFonts = resolvePageFontMap(formResText, objects, fontCache);
@@ -1599,6 +1605,7 @@ function parsePdfContentStream(
                 });
                 if (nested.text) textParts.push(nested.text);
                 if (nested.nonMonoText) nonMonoParts.push(nested.nonMonoText);
+                streamDecodeErrors += nested.streamDecodeErrors || 0;
               }
             }
           }
@@ -1627,6 +1634,7 @@ function parsePdfContentStream(
   return {
     text: normalizePdfGlyphSpacing(textParts.join("\n")),
     nonMonoText: normalizePdfGlyphSpacing(nonMonoParts.join("\n")),
+    streamDecodeErrors,
   };
 }
 
@@ -1968,6 +1976,7 @@ export function inspectPdfBuffer(buffer) {
       visitedForms: new Set(),
       depth: 0,
     });
+    pageStreamDecodeErrors += parsed.streamDecodeErrors || 0;
     const wordCount = parsed.text.trim() ? parsed.text.trim().split(/\s+/).length : 0;
     const cjkCount = (parsed.text.match(/[\u4e00-\u9fff]/g) || []).length;
 

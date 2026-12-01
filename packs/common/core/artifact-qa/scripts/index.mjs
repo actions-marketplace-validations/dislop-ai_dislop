@@ -192,10 +192,11 @@ export default definePackScripts({
             link.label.trim() === "" &&
             /\b(?:id|data-[a-z0-9-]+)\s*=/i.test(rawLinkStr));
         const isInteractiveControl =
-          link.isInteractiveAnchor === true ||
-          /(?<![A-Za-z0-9_-])on[cC]lick\s*=|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=|\baria-(?:controls|expanded)\s*=/i.test(
-            rawLinkStr,
-          );
+          typeof link.isInteractiveAnchor === "boolean"
+            ? link.isInteractiveAnchor
+            : /(?<![A-Za-z0-9_-])on[cC]lick\s*=\s*(?:"[^"\s][^"]*"|'[^'\s][^']*'|\{[^}]+\})|\brole\s*=\s*["']button["']|\bdata-(?:bs-)?toggle\s*=\s*["'][^"']+["']|\baria-(?:controls|expanded)\s*=\s*["'][^"']+["']/i.test(
+                rawLinkStr,
+              );
         if (isEmptyHydrated || isInteractiveControl) {
           continue;
         }

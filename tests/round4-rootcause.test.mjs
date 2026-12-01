@@ -315,3 +315,106 @@ test("P1-R4-06..10 & P2 Hygiene: Severity dedup, semver/path boundaries, hybrid 
     0,
   );
 });
+
+test("Round 5 Final 6 Surgical Fixes: EN/ZH safe-delete, unquoted HTML5 URLs, package=v1.2.3, empty/title onclick, cat node.md/node --version, attr-escaped waivers & Form XObject decode errors", async () => {
+  // 1. P0: Substantive EN & ZH sentences never auto-deleted
+  for (const enKeep of [
+    "Sure! Here is the signed invoice.",
+    "Absolutely! Below is the evacuation schedule.",
+  ]) {
+    const d = parseDocumentText(enKeep, "en.md", "md");
+    const items = await runDeterministicPackChecks(d, await resolveActivePacks(d));
+    assert.equal(items.some((i) => i.fixSafety === "safe" && i.actionType === "delete"), false, enKeep);
+  }
+  const zhLong = parseDocumentText(
+    "展望未来，我们将继续为急救中心稳定供应药品，携手共进并完善全区医疗应急物资配送机制。",
+    "zh.md",
+    "md",
+  );
+  const zhLongItems = await runDeterministicPackChecks(zhLong, await resolveActivePacks(zhLong));
+  assert.equal(zhLongItems.some((i) => i.fixSafety === "safe" && i.actionType === "delete"), false);
+
+  // 2. P1: Unquoted HTML5 URLs work cleanly (no empty-link-target / placeholder-media-src FP)
+  const unquotedHtml = parseDocumentText(
+    "<img src=/real.png alt=Icon><a href=/guide>Guide</a><a href=https://example.com/guide>Docs</a>",
+    "unquoted.html",
+    "html",
+  );
+  assert.deepEqual(
+    unquotedHtml.links.map((l) => l.url),
+    ["/guide", "https://example.com/guide"],
+  );
+  const unqFindings = await runDeterministicPackChecks(unquotedHtml, await resolveActivePacks(unquotedHtml));
+  assert.equal(unqFindings.some((f) => f.ruleId === "common/core/artifact-qa/empty-link-target"), false);
+  assert.equal(unqFindings.some((f) => f.ruleId === "common/modality/web-ui/placeholder-media-src"), false);
+
+  // 3. P1: Fact Gate catches major version bump after `=` (`package=v1.2.3` -> `package=v2.2.3`)
+  assert.equal(verifyBaselineFacts("Set package=v1.2.3 now.", "Set package=v2.2.3 now.").ok, false);
+  assert.equal(verifyBaselineFacts("Require >=1.2.3.", "Require <=1.2.3.").ok, false);
+
+  // 4. P1: Empty boolean `onclick` and `title="Example onclick=sample"` still flag dead `href="#"`
+  const deadClickHtml = parseDocumentText(
+    '<a href="#" onclick>Dead link</a><a href="#" title="Example onclick=sample">Dead link 2</a>',
+    "deadclick.html",
+    "html",
+  );
+  const deadClickItems = await runDeterministicPackChecks(deadClickHtml, await resolveActivePacks(deadClickHtml));
+  assert.equal(
+    deadClickItems.filter((f) => f.ruleId === "common/core/artifact-qa/placeholder-dead-link").length,
+    2,
+  );
+
+  // 5 & 6. P1: Bash `cat node.md` / `node --version` exit 0, attr-escaped `<!-- dislop-ignore -->` & multi-backtick code do NOT hide [TODO]
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-r5-"));
+  const cfgDir = path.join(root, ".cfg");
+  fs.mkdirSync(cfgDir, { recursive: true });
+  try {
+    fs.writeFileSync(path.join(root, "dirty.md"), "[TODO]\n", "utf8");
+    const ioCatNode = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({ tool_name: "Bash", tool_input: { command: "cat node.md" } }),
+    });
+    assert.equal(await runCli(["hook"], ioCatNode), 0);
+
+    const ioNodeVer = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({ tool_name: "Bash", tool_input: { command: "node --version" } }),
+    });
+    assert.equal(await runCli(["hook"], ioNodeVer), 0);
+
+    const attrWaiverHtml = path.join(root, "attr-waiver.html");
+    fs.writeFileSync(
+      attrWaiverHtml,
+      '<p title="Example <!-- dislop-ignore -- sample note -->">[TODO]</p>\n',
+      "utf8",
+    );
+    const ioAttrW = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", attrWaiverHtml, "--no-llm", "--json"], ioAttrW), 1);
+    assert.ok(JSON.parse(ioAttrW.getStdout()).items.some((i) => i.ruleId === "common/core/artifact-qa/unfilled-placeholder"));
+
+    const dblTickMd = path.join(root, "dbltick.md");
+    fs.writeFileSync(dblTickMd, "[TODO] `` ` <!-- dislop-ignore -- note --> ``\n", "utf8");
+    const ioDbl = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", dblTickMd, "--no-llm", "--json"], ioDbl), 1);
+    assert.ok(JSON.parse(ioDbl.getStdout()).items.some((i) => i.ruleId === "common/core/artifact-qa/unfilled-placeholder"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+
+  // 6b. P1-R4-08 polish: Corrupt Form XObject Flate stream propagates streamDecodeErrors -> lowCoverageWarning
+  const corruptFormPdf = Buffer.from(
+    "%PDF-1.4\n" +
+      "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n" +
+      "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n" +
+      "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Fm1 5 0 R >> >> /Contents 4 0 R >> endobj\n" +
+      "4 0 obj << /Length 7 >> stream\n/Fm1 Do\nendstream endobj\n" +
+      "5 0 obj << /Type /XObject /Subtype /Form /Filter /FlateDecode /Length 8 >> stream\nnotflate\nendstream endobj\n" +
+      "trailer << /Root 1 0 R >>\n%%EOF\n",
+    "latin1",
+  );
+  const corruptFormDoc = parseDocumentBuffer(corruptFormPdf, "form.pdf", "pdf");
+  assert.ok(corruptFormDoc.pdfSignals.streamDecodeErrors >= 1);
+  assert.ok(corruptFormDoc.lowCoverageWarning && corruptFormDoc.lowCoverageWarning.includes("PDF stream decode warning"));
+});

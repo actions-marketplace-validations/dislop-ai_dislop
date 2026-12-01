@@ -208,8 +208,13 @@ function parseHtmlAttributes(attrStr) {
         value = src.slice(vStart, Math.max(vStart, i - 1));
       } else {
         const vStart = i;
-        while (i < len && !/[\s/>]/.test(src[i])) i += 1;
+        while (i < len && !/[\s>]/.test(src[i])) i += 1;
         value = src.slice(vStart, i);
+        // Per HTML5, unquoted attribute values may contain `/` (e.g. `src=/real.png`, `href=https://example.com/a`);
+        // strip trailing `/` only when it is the self-closing slash at the very end of the tag attribute slice.
+        if (i === len && value.endsWith("/")) {
+          value = value.slice(0, -1);
+        }
       }
       attrs.push({ name, lowerName, value, hasValue: true, isJsxExpr });
     } else {
@@ -460,7 +465,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
     }
 
     const directiveExcludeMask = new Uint8Array(masked);
-    const inlineCodeRe = /`+[^`\r\n]+`+/g;
+    const inlineCodeRe = /(`+)([^\r\n]+?)\1/g;
     while ((m = inlineCodeRe.exec(rawText)) !== null) {
       if (!directiveExcludeMask[m.index]) {
         directiveExcludeMask.fill(1, m.index, m.index + m[0].length);
@@ -1935,6 +1940,9 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   }
   const scriptText = scriptBodies.join("\n");
 
+  const isJsx = format === "jsx" || format === "tsx";
+  const allMarkupTags = scanMarkupTags(rawText, { jsx: isJsx });
+
   const codeOrScriptMask = new Uint8Array(len);
   maskRegexOn(codeOrScriptMask, /<script\b[^>]*>[\s\S]*?<\/script>/gi);
   maskRegexOn(codeOrScriptMask, /<style\b[^>]*>[\s\S]*?<\/style>/gi);
@@ -1944,6 +1952,12 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(codeOrScriptMask, /<kbd\b[^>]*>[\s\S]*?<\/kbd>/gi);
   maskRegexOn(codeOrScriptMask, /<template\b[^>]*>[\s\S]*?<\/template>/gi);
   maskRegexOn(codeOrScriptMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
+  // Mask opening tag attribute spans so `title="... <!-- dislop-ignore ... -->"` never activates directives
+  for (const t of allMarkupTags) {
+    if (!t.isClose && t.end > t.start) {
+      codeOrScriptMask.fill(1, t.start, t.end);
+    }
+  }
 
   applySuppressionDirectives(rawText, nonUiMask, codeOrScriptMask);
   maskRegexOn(nonUiMask, /<!--[\s\S]*?-->/g);
@@ -1956,7 +1970,6 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(nonUiMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
   maskRegexOn(nonUiMask, /<template\b[^>]*>[\s\S]*?<\/template>/gi);
   maskRegexOn(nonUiMask, /<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi);
-  const isJsx = format === "jsx" || format === "tsx";
   maskElementsByAttr(rawText, nonUiMask, /^data-dislop-ignore$/i, { jsx: isJsx });
 
   let maskedUiSource = applyMaskToUtf16(rawText, nonUiMask, 0, true);
@@ -1983,7 +1996,6 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
   maskRegexOn(inlineIgnoreMask, /<del\b[^>]*>[\s\S]*?<\/del>/gi);
 
   // Extract <a ... href="..."> links outside masked regions using quote/brace-aware tag + attribute parser
-  const allMarkupTags = scanMarkupTags(rawText, { jsx: isJsx });
   const openAnchors = [];
   for (const t of allMarkupTags) {
     if (nonUiMask[t.start]) continue;
@@ -2008,12 +2020,12 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
         const isEmptyHydratedAnchor = url.trim() === "#" && label === "" && hasHydrationAttr;
         const isInteractiveAnchor = parsedAttrs.some(
           (a) =>
-            a.lowerName === "onclick" ||
+            (a.lowerName === "onclick" && a.hasValue && a.value.trim().length > 0) ||
             (a.lowerName === "role" && a.value.trim().toLowerCase() === "button") ||
-            a.lowerName === "data-bs-toggle" ||
-            a.lowerName === "data-toggle" ||
-            a.lowerName === "aria-controls" ||
-            a.lowerName === "aria-expanded",
+            (a.lowerName === "data-bs-toggle" && a.hasValue && a.value.trim().length > 0) ||
+            (a.lowerName === "data-toggle" && a.hasValue && a.value.trim().length > 0) ||
+            (a.lowerName === "aria-controls" && a.hasValue && a.value.trim().length > 0) ||
+            (a.lowerName === "aria-expanded" && a.hasValue && a.value.trim().length > 0),
         );
         links.push({
           url,
@@ -2022,7 +2034,7 @@ function parseMarkupOrStylesheet(rawText, filePath, format) {
           line: offsetToLine(lineStarts, openA.start),
           locator: { kind: "html-span", start: openA.start, end: t.end },
           ...(isEmptyHydratedAnchor ? { isEmptyHydratedAnchor: true } : {}),
-          ...(isInteractiveAnchor ? { isInteractiveAnchor: true } : {}),
+          isInteractiveAnchor,
         });
       }
     }

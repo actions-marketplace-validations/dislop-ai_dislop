@@ -365,7 +365,7 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
     while ((fm = fenceRe.exec(rawSource)) !== null) {
       masked.fill(1, fm.index, fm.index + fm[0].length);
     }
-    const inlineCodeRe = /`+[^`\r\n]+`+/g;
+    const inlineCodeRe = /(`+)([^\r\n]+?)\1/g;
     while ((fm = inlineCodeRe.exec(rawSource)) !== null) {
       if (!masked[fm.index]) masked.fill(1, fm.index, fm.index + fm[0].length);
     }
@@ -375,6 +375,7 @@ export function extractInlineSuppressionDirectives(rawSource, format = "md") {
       /<style\b[^>]*>[\s\S]*?<\/style>/gi,
       /<pre\b[^>]*>[\s\S]*?<\/pre>/gi,
       /<code\b[^>]*>[\s\S]*?<\/code>/gi,
+      /<[a-zA-Z][a-zA-Z0-9:-]*\b(?:"[^"]*"|'[^']*'|[^>"'])*>/g,
     ]) {
       let hm;
       while ((hm = re.exec(rawSource)) !== null) {

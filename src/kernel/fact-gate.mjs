@@ -253,7 +253,7 @@ export function extractProtectedFacts(text) {
   const semvers = [];
   const semverMask = new Uint8Array(unmasked.length);
   const semverRe =
-    /(?<![A-Za-z0-9._^~><=-])(?:>=|<=|>|<|\^|~)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![A-Za-z0-9_+-]|\.\d)/g;
+    /(?<![A-Za-z0-9._^~><-])(?<!>=)(?<!<=)(?:>=|<=|>|<|\^|~)?v?\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![A-Za-z0-9_+-]|\.\d)/g;
   while ((m = semverRe.exec(unmasked)) !== null) {
     semvers.push(m[0]);
     semverMask.fill(1, m.index, m.index + m[0].length);
@@ -497,7 +497,8 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
       !cand.semvers.includes(sv) &&
       !cand.codeSpans.includes(sv) &&
       !(
-        hasBoundedToken(candRaw, sv, "[A-Za-z0-9_+^~><=-]") &&
+        hasBoundedToken(candRaw, sv, "[A-Za-z0-9_+^~><-]") &&
+        !new RegExp(`(?:>=|<=)${escapeRegExp(sv)}`).test(candRaw) &&
         !new RegExp(`${escapeRegExp(sv)}\\.\\d`).test(candRaw)
       ),
   );

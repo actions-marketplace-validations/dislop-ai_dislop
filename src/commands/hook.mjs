@@ -11,7 +11,7 @@ import { compileIgnoreMatchers } from "../kernel/file-discovery.mjs";
 import { arbitrateExitCode, runDocumentPipeline } from "../kernel/pipeline.mjs";
 import { formatAgentReports } from "../runners/reporters.mjs";
 
-const BASH_SCAN_EXTS = new Set([".md", ".html", ".docx", ".pptx", ".pdf"]);
+const BASH_SCAN_EXTS = new Set([".md", ".html", ".jsx", ".tsx", ".docx", ".pptx", ".pdf"]);
 const BASH_SCAN_MAX_MS = 15;
 const BASH_SCAN_MAX_ENTRIES = 1000;
 const BASH_SCAN_MAX_AGE_MS = 60_000;
@@ -71,17 +71,17 @@ function isLikelyReadOnlyBashCommand(commandText) {
   const withoutFdDup = trimmed.replace(/\b[0-2]>&[0-2]\b/g, "");
   // Any remaining shell redirection or write-capable flag/utility disqualifies read-only classification
   if (
-    />{1,2}|\btee\b|(?:^|\s)(?:--output(?:=|\s|$)|-o\s)|\bsed\s+-i\b|\bperl\s+-[a-z]*i|\bcp\b|\bmv\b|\brm\b|\btouch\b|\bmkdir\b|\bnode\b|\bpython3?\b|\bruby\b|\bawk\b|\bcurl\b|\bwget\b/i.test(
+    />{1,2}|\btee\b|(?:^|\s)(?:--output(?:=|\s|$)|-o\s)|\bsed\s+-i\b|\bperl\s+-[a-z]*i|\bcp\b|\bmv\b|\brm\b|\btouch\b|\bmkdir\b/i.test(
       withoutFdDup,
     )
   ) {
     return false;
   }
-  // Split simple command chains (`&&`, `;`, `|`) and check that EVERY segment starts with a known read-only command
+  // Split simple command chains (`&&`, `;`, `|`) and check that EVERY segment starts with a known read-only command verb
   const parts = withoutFdDup.split(/\s*(?:&&|\|\||;|\|)\s*/).filter(Boolean);
   if (parts.length === 0) return true;
   const readOnlyRe =
-    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|npm\s+--version)\b/;
+    /^(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)*)(?:ls|ll|la|cat|head|tail|pwd|echo|printf|rg|grep|egrep|fgrep|find|fd|wc|stat|file|which|type|env|printenv|date|uname|whoami|id|git\s+(?:status|diff|log|show|branch|rev-parse|ls-files|describe|tag\s+-l)|node\s+(?:--version|-v)(?:\s|$)|npm\s+(?:--version|-v)(?:\s|$))\b/;
   return parts.every((seg) => readOnlyRe.test(seg.trim()));
 }
 
