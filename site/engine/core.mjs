@@ -420,6 +420,32 @@ export function sliceCodepoints(str, maxCp) {
   return s.slice(0, i);
 }
 
+export function snapLenToWordBoundary(text, start, rawLen, maxEnd = text.length) {
+  const s = String(text || "");
+  const limit = Math.min(s.length, Math.max(start, maxEnd));
+  let end = Math.min(limit, start + Math.max(1, rawLen));
+  if (end <= start) return Math.min(1, Math.max(0, limit - start));
+  if (end < limit && /[A-Za-z0-9]/.test(s[end - 1]) && /[A-Za-z0-9]/.test(s[end])) {
+    let fwd = end;
+    while (fwd < limit && fwd - end <= 24 && /[A-Za-z0-9_'’-]/.test(s[fwd])) {
+      fwd += 1;
+    }
+    if (fwd - end <= 24 && (fwd === limit || !/[A-Za-z0-9]/.test(s[fwd]))) {
+      end = fwd;
+    } else {
+      let back = end;
+      while (back > start && /[A-Za-z0-9_'’-]/.test(s[back - 1])) back -= 1;
+      if (back > start) end = back;
+    }
+  }
+  if (end < limit) {
+    while (end > start + 1 && /[\s—–\-:;,]/.test(s[end - 1])) {
+      end -= 1;
+    }
+  }
+  return Math.max(1, end - start);
+}
+
 export function isLongFormHtmlDocument(rawHtml) {
   const raw = String(rawHtml || "");
   if (!raw.trim()) return false;
@@ -1174,7 +1200,8 @@ function probeEmDashDensity(proseText, maxPer300 = 4) {
     const density = (dashes / units) * 300;
     if (density > maxPer300) {
       const firstDash = para.indexOf("—");
-      hits.push({ index: pm.index + Math.max(0, firstDash), length: Math.min(para.length, 48) });
+      const hitStart = pm.index + Math.max(0, firstDash);
+      hits.push({ index: hitStart, length: snapLenToWordBoundary(proseText, hitStart, Math.min(para.length, 48), pm.index + para.length) });
     }
   }
   return hits;
@@ -1493,7 +1520,7 @@ function probeCooccurrenceSlopCluster(proseText, rawText) {
       const spans = Array.from(found.values()).sort((a, b) => a.start - b.start);
       const first = spans[0].start;
       const last = spans[spans.length - 1].end;
-      hits.push({ index: first, length: Math.min(140, Math.max(1, last - first)) });
+      hits.push({ index: first, length: snapLenToWordBoundary(proseText, first, Math.min(140, Math.max(1, last - first)), last) });
     }
   }
   return hits;
@@ -1570,7 +1597,7 @@ function probeSemicolonTricolon(proseText, rawText) {
         continue;
       }
       if (cv < 0.28 || (cv < 0.40 && iso)) {
-        hits.push({ index: s.start, length: Math.min(140, s.text.length) });
+        hits.push({ index: s.start, length: snapLenToWordBoundary(proseText, s.start, Math.min(140, s.text.length), s.start + s.text.length) });
       }
     }
   }
@@ -1637,7 +1664,7 @@ function probeCommaChainRunon(proseText, rawText) {
         if (cjk >= 6 || enWords >= 4 || (enWords >= 3 && hasGerundOrVerb)) clauseParts += 1;
       }
       if (clauseParts < 5) continue;
-      hits.push({ index: s.start, length: Math.min(140, s.text.length) });
+      hits.push({ index: s.start, length: snapLenToWordBoundary(proseText, s.start, Math.min(140, s.text.length), s.start + s.text.length) });
     }
   }
   return hits;
@@ -1685,9 +1712,10 @@ function probeNarrativeSandwichFrame(proseText, rawText) {
     discHits.sort((a, b) => a.index - b.index);
     const first = discHits[0];
     const third = discHits[2];
+    const spanEnd = Math.max(first.index + first.length, third.index + third.length);
     hits.push({
       index: first.index,
-      length: Math.min(140, Math.max(first.length, third.index + third.length - first.index)),
+      length: snapLenToWordBoundary(proseText, first.index, Math.min(140, spanEnd - first.index), spanEnd),
     });
   }
   return hits;
@@ -1760,7 +1788,10 @@ function probeTemplateSkeletonEcho(proseText, rawText) {
         ) {
           continue;
         }
-        hits.push({ index: matched[0].start, length: Math.min(120, matched[0].text.length) });
+        hits.push({
+          index: matched[0].start,
+          length: snapLenToWordBoundary(proseText, matched[0].start, Math.min(120, matched[0].text.length), matched[0].start + matched[0].text.length),
+        });
         return true;
       }
     }
@@ -1810,7 +1841,7 @@ function probeLowBurstinessVapor(proseText, rawText) {
   const totalAnchors = paras.reduce((acc, p) => acc + countConcretenessAnchors(p.rawSlice), 0);
   const concreteness = (totalAnchors * 1000) / totalTenths;
   if (cv < 0.24 && concreteness < 1.5) {
-    return [{ index: paras[0].start, length: Math.min(80, paras[0].trimmed.length) }];
+    return [{ index: paras[0].start, length: snapLenToWordBoundary(proseText, paras[0].start, Math.min(80, paras[0].trimmed.length), paras[0].start + paras[0].trimmed.length) }];
   }
   return [];
 }
@@ -1893,7 +1924,7 @@ function probeZhDevJargon(proseText, rawText) {
       activeSpans.sort((a, b) => a.start - b.start);
       const first = activeSpans[0].start;
       const last = activeSpans[activeSpans.length - 1].end;
-      hits.push({ index: first, length: Math.min(140, Math.max(1, last - first)) });
+      hits.push({ index: first, length: snapLenToWordBoundary(proseText, first, Math.min(140, Math.max(1, last - first)), last) });
     }
   }
   return hits;
@@ -1947,12 +1978,12 @@ function probeZhMegaSentence(proseText, rawText) {
       const sCjk = (s.text.match(/[\u4e00-\u9fff]/gu) || []).length;
       const visibleCompactedLen = codePointLength(s.text.replace(/[ \t]{2,}/g, " ").trim());
       if (sCjk > 180 || (sCjk >= 120 && visibleCompactedLen > 180)) {
-        hits.push({ index: s.start, length: Math.min(140, s.text.length) });
+        hits.push({ index: s.start, length: snapLenToWordBoundary(proseText, s.start, Math.min(140, s.text.length), s.start + s.text.length) });
         sentHit = true;
       }
     }
     if (!sentHit && paraCjk > 600 && paraSemis >= 3) {
-      hits.push({ index: para.start, length: Math.min(140, para.trimmed.length) });
+      hits.push({ index: para.start, length: snapLenToWordBoundary(proseText, para.start, Math.min(140, para.trimmed.length), para.start + para.trimmed.length) });
     }
   }
   return hits;
@@ -3658,8 +3689,9 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         }
       }
 
-      // Run text/invariant rules on slide text (hidden slides keep only core error checks)
-      const sub = auditText(fullSlideText, { filename, modality: "markdown", pack, config, register });
+      // Run text/invariant rules on slide text (preserve paragraph boundaries so openers/clusters match DOCX parity)
+      const slideProseText = slideParagraphs.join("\n\n");
+      const sub = auditText(slideProseText, { filename, modality: "markdown", pack, config, register });
       for (const f of sub.findings) {
         if (isHidden && f.severity !== "error") continue;
         findings.push({ ...f, modality: "pptx", location: `slide ${slideNum}`, line: slideNum });

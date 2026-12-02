@@ -14,6 +14,7 @@ import {
   offsetToLineCol,
   parseSuppressions,
   sliceCodepoints,
+  snapLenToWordBoundary,
   stripParentheticals,
 } from "./core.mjs";
 
@@ -199,7 +200,7 @@ function probeSentenceLengthMonotony(proseText, cfg) {
     if (cv < (cfg.maxCv || 0.16)) {
       hits.push({
         index: para.index,
-        length: Math.min(para.trimmed.length, 100),
+        length: snapLenToWordBoundary(proseText, para.index, Math.min(para.trimmed.length, 100), para.index + para.trimmed.length),
         metric: `lang=${lang}, sentences=${lengths.length}, mean=${mean.toFixed(1)}, cv=${cv.toFixed(3)}`,
       });
     }
@@ -256,7 +257,7 @@ function probeOpenerAnaphora(proseText, cfg) {
           const last = sentences[i - 1];
           hits.push({
             index: first.start,
-            length: Math.min(120, last.end - first.start),
+            length: snapLenToWordBoundary(proseText, first.start, Math.min(120, last.end - first.start), last.end),
             metric: `opener="${runKey}", consecutive=${runLen}`,
           });
         }
@@ -298,7 +299,7 @@ function probeInlineBoldSaturation(proseText, rawText, cfg) {
     if (ratio <= maxPerBold) {
       hits.push({
         index: boldMatches[0].index,
-        length: Math.min(100, para.trimmed.length),
+        length: snapLenToWordBoundary(rawText, boldMatches[0].index, Math.min(100, para.trimmed.length), para.blockStart + para.raw.length),
         metric: `lang=${lang}, boldSpans=${boldMatches.length}, unitsPerBold=${ratio.toFixed(1)}`,
       });
     }
@@ -319,10 +320,11 @@ function probeParagraphLengthUniformity(proseText, cfg) {
   const variance = scored.reduce((acc, x) => acc + (x.units - mean) ** 2, 0) / scored.length;
   const cv = Math.sqrt(variance) / mean;
   if (cv < (cfg.maxCv || 0.13)) {
+    const p0 = scored[0].para;
     return [
       {
-        index: scored[0].para.index,
-        length: Math.min(100, scored[0].para.trimmed.length),
+        index: p0.index,
+        length: snapLenToWordBoundary(proseText, p0.index, Math.min(100, p0.trimmed.length), p0.index + p0.trimmed.length),
         metric: `lang=${lang}, paragraphs=${scored.length}, mean=${mean.toFixed(1)}, cv=${cv.toFixed(3)}`,
       },
     ];
@@ -360,7 +362,7 @@ function probeDiscourseMarkerCluster(proseText, cfg) {
         const first = paras[runStart];
         hits.push({
           index: first.index,
-          length: Math.min(80, first.trimmed.length),
+          length: snapLenToWordBoundary(proseText, first.index, Math.min(80, first.trimmed.length), first.index + first.trimmed.length),
           metric: `consecutiveMarkedParagraphs=${runCount}`,
         });
       }
@@ -377,7 +379,7 @@ function probeDiscourseMarkerCluster(proseText, cfg) {
     if (total >= minInPara && !hits.some((h) => h.index === p.index)) {
       hits.push({
         index: p.index,
-        length: Math.min(80, p.trimmed.length),
+        length: snapLenToWordBoundary(proseText, p.index, Math.min(80, p.trimmed.length), p.index + p.trimmed.length),
         metric: `markersInParagraph=${total}`,
       });
     }
@@ -403,22 +405,30 @@ function probeLexicalCluster(proseText, cfg) {
     let score = 0;
     let firstIdx = -1;
     let firstLen = 0;
+    let lastEnd = -1;
     for (const sig of compiled) {
       const m = sig.re.exec(para.raw);
       if (m) {
         matched.push(sig.id);
         score += sig.weight;
         const absIdx = para.blockStart + m.index;
+        const absEnd = absIdx + m[0].length;
         if (firstIdx === -1 || absIdx < firstIdx) {
           firstIdx = absIdx;
           firstLen = m[0].length;
         }
+        if (absEnd > lastEnd) {
+          lastEnd = absEnd;
+        }
       }
     }
     if (matched.length >= minDistinct && score >= minScore && firstIdx !== -1) {
+      const paraEnd = para.index + para.trimmed.length;
+      const clusterSpan = lastEnd > firstIdx ? lastEnd - firstIdx : firstLen;
+      const cappedLen = Math.max(firstLen, Math.min(120, clusterSpan));
       hits.push({
         index: firstIdx,
-        length: Math.max(firstLen, Math.min(100, para.trimmed.length)),
+        length: snapLenToWordBoundary(proseText, firstIdx, cappedLen, Math.min(paraEnd, Math.max(lastEnd, firstIdx + firstLen))),
         metric: `signals=${matched.length}, score=${score.toFixed(1)}, ids=${matched.slice(0, 4).join("+")}`,
       });
     }
@@ -677,7 +687,7 @@ function probeCompositeMultiSignal(proseText, rawText, banks, existingFindings) 
     if (activeDims.length >= minDims) {
       hits.push({
         index: para.index,
-        length: Math.min(110, para.trimmed.length),
+        length: snapLenToWordBoundary(proseText, para.index, Math.min(110, para.trimmed.length), para.index + para.trimmed.length),
         metric: `dims=${activeDims.length} [${activeDims.join("+")}], facts=${factCount}`,
       });
     }

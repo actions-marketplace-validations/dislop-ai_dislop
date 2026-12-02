@@ -1213,12 +1213,12 @@ html[lang^="zh"] .lead-sub {
 .workbench-scenario-hint {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 4px 14px;
   align-items: baseline;
-  padding: 8px 24px 10px;
+  padding: 6px 24px 7px;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.79rem;
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 
@@ -1397,8 +1397,8 @@ html[lang^="zh"] .lead-sub {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 6px 8px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--rule);
   background-color: var(--sheet);
 }
@@ -1407,6 +1407,17 @@ html[lang^="zh"] .lead-sub {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.galley-bar .quick-actions {
+  gap: 5px;
+}
+
+.galley-bar .quick-actions .ctrl-btn {
+  padding: 4px 9px;
+  min-height: 29px;
+  font-size: 0.77rem;
+  white-space: nowrap;
 }
 
 .mode-tabs {
@@ -1874,6 +1885,34 @@ html[lang^="zh"] .proof-line {
   color: var(--ink-2);
 }
 
+.ai-binary-notice {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background-color: var(--stage);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--mark-warn);
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+
+.ai-binary-notice[hidden],
+#ai-quota-label[hidden],
+#ai-token-link[hidden],
+.voice-auth-notice[hidden] {
+  display: none;
+}
+
+.voice-auth-notice {
+  margin-bottom: 8px;
+}
+
+.auth-otp-hint {
+  margin-top: 6px;
+}
+
 .ai-result-panel {
   border-top: 1px solid var(--rule);
   background-color: var(--stage);
@@ -2276,6 +2315,11 @@ html[lang^="zh"] .proof-line {
   gap: 8px;
 }
 
+.cloud-alt-row-top {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
 .cloud-legacy-fold {
   margin-top: 10px;
   font-size: 0.78rem;
@@ -2627,6 +2671,16 @@ html[lang^="zh"] .proof-line {
   margin-bottom: 6px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
+}
+
+.note-head > :first-child {
+  min-width: 0;
+}
+
+.note-loc {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ink-3);
 }
 
 .sev-tag {
@@ -4480,8 +4534,9 @@ html[lang^="zh"] .case-step {
   .quick-actions {
     gap: 6px;
   }
-  .quick-actions .ctrl-btn {
-    min-height: 34px;
+  .quick-actions .ctrl-btn,
+  .galley-bar .quick-actions .ctrl-btn {
+    min-height: 36px;
     padding: 5px 10px;
     font-size: 0.78rem;
   }
@@ -4556,14 +4611,20 @@ html[lang^="zh"] .case-step {
     overflow-x: auto;
     scrollbar-width: none;
     margin: 0 -16px;
-    padding: 4px 16px 6px;
+    padding: 0 12px;
     width: calc(100% + 32px);
     border-top: 1px solid var(--rule);
-    gap: 22px;
+    gap: 6px;
   }
   .nav-links a {
-    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    min-width: 42px;
+    padding: 8px 8px;
     font-size: 0.86rem;
+    flex-shrink: 0;
   }
   .nav-links a[aria-current="page"]::after {
     bottom: 0;
@@ -4840,11 +4901,23 @@ html[lang^="zh"] .case-step {
   }
   .nav-links {
     justify-content: space-between;
-    gap: 10px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .nav-links a {
+    min-height: 42px;
+    min-width: 42px;
+    padding: 8px 6px;
   }
   .top-controls .ctrl-btn {
-    padding: 5px 8px;
-    font-size: 0.75rem;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 6px 8px;
+    font-size: 0.76rem;
+    justify-content: center;
+  }
+  .gh-ctrl {
+    gap: 0;
   }
   .brand-lockup {
     gap: 8px;

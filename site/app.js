@@ -10,6 +10,7 @@ import {
   getScenarioStrategy,
   resolveEffectivePack,
   resolveRegister,
+  snapLenToWordBoundary,
 } from "./engine/core.mjs";
 import { auditPatterns } from "./engine/pattern-engine.mjs";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
@@ -130,7 +131,7 @@ const I18N = {
     "reg.marketing": "宣传推广",
     "wb.openFile": "打开本地文件",
     "wb.specimensTitle": "示例",
-    "wb.privacyNote": "本地检查在当前标签页完成。点下方云端按钮（审校、改写、提炼文风）并登录后，才会经我们的服务端发给付费版 Google Gemini 接口；Google 不拿它训练，我们不存草稿。",
+    "wb.privacyNote": "本地检查在当前标签页完成。点云端按钮（审校、改写、提炼文风）并登录后，才会经我们的服务端发给付费版 Google Gemini 接口；Google 不拿它训练，我们不存草稿。",
     "wb.jumpNotes": "看批注详情 ↓",
     "wb.offlinePill": "当前标签页离线运行 · 0 上传",
     "wb.editHint": "直接粘贴或修改原文，右侧批注会实时更新；按 ⌘/Ctrl+Enter 或切回「标出问题」查看划线。",
@@ -156,7 +157,7 @@ const I18N = {
     "wb.reset": "还原",
     "wb.voiceTitle": "5 轴节奏与细节体检",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
-    "wb.nudgeCloud": "验证码登录 · 30 免费额度",
+    "wb.nudgeCloud": "免费登录 · 30 免费额度",
     "wb.nudgeInstall": "装开源 Skill / CLI ↓",
     "wb.nudgeCopy": "复制发给 Agent",
     "wb.nudgeStar": "GitHub ★",
@@ -195,12 +196,12 @@ const I18N = {
     "price.t1Cta": "安装 Skill / CLI ↑",
     "price.t2Name": "云端免费版（远程 MCP）",
     "price.t2Price": "$0 · 30 额度 / 月",
-    "price.t2Sub": "邮箱验证码登录，免密码免绑卡，立即在网页工作台或远程 MCP 使用。",
+    "price.t2Sub": "支持邮箱验证码、GitHub 或 Google 一键登录，免密码免绑卡，立即在网页工作台或远程 MCP 使用。",
     "price.t2F1": "直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）",
     "price.t2F2": "云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法",
     "price.t2F3": "云增强改写（2 额度）：自动改写后复检，核对原稿数字与限定词",
     "price.t2F4": "Word/PPT 原排版去味与个人文风（2–3 额度）：保留样式与修订，云端文风同步给远程 MCP",
-    "price.t2Cta": "下方 10 秒验证码登录 ↓",
+    "price.t2Cta": "下方免费登录 ↓",
     "price.t3Name": "Pro · 按量包 · Team",
     "price.t3Price": "$12/月 · $10 按量",
     "price.t3Sub": "经常写选 Pro，每额度比按量省 36%；偶尔用买按量包，额度不过期。",
@@ -211,7 +212,7 @@ const I18N = {
     "price.t3Cta": "预约开通通知 ↓",
 
     "cloud.tokenTitle": "登录领取每月 30 免费额度 · 管理远程 MCP",
-    "cloud.tokenDesc": "输入邮箱接收 6 位验证码或一键登录链接，免密码免绑卡。登录后可在工作台审校与改写 Word/PPT，并管理订阅额度、MCP 密钥、已连应用与云端文风（不存草稿，详见底部隐私说明）。",
+    "cloud.tokenDesc": "支持邮箱 6 位验证码、GitHub 或 Google 登录，免密码免绑卡。登录后可在工作台审校与改写 Word/PPT，并管理订阅额度、MCP 密钥、已连应用与云端文风（不存草稿，详见底部隐私说明）。",
     "cloud.tokenBtn": "发验证码",
     "cloud.otpVerifyBtn": "验证并登录",
     "cloud.otpChangeBtn": "换个邮箱",
@@ -506,7 +507,7 @@ const I18N = {
     "price.t1Cta": "Install Skill / CLI ↑",
     "price.t2Name": "Cloud Free (Remote MCP)",
     "price.t2Price": "$0 · 30 credits / mo",
-    "price.t2Sub": "Sign in with a 6-digit email code—no password or card—for the web workbench and Remote MCP.",
+    "price.t2Sub": "Sign in with Google, GitHub, or a 6-digit email code—no password or card—for the web workbench and Remote MCP.",
     "price.t2F1": "Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)",
     "price.t2F2": "Cloud Review (1 credit): catches pitch cadence, filler, and clichés with concrete edits",
     "price.t2F3": "Cloud Rewrite (2 credits): plain rewrite that re-checks rules, numbers, and qualifiers",
@@ -522,7 +523,7 @@ const I18N = {
     "price.t3Cta": "Join waitlist ↓",
 
     "cloud.tokenTitle": "Sign in for 30 free credits/mo & Remote MCP",
-    "cloud.tokenDesc": "Sign in with a 6-digit email code or 1-click link—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).",
+    "cloud.tokenDesc": "Sign in with Google, GitHub, or a 6-digit email code—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).",
     "cloud.tokenBtn": "Send code",
     "cloud.otpVerifyBtn": "Verify & sign in",
     "cloud.otpChangeBtn": "Change email",
@@ -629,7 +630,7 @@ const I18N = {
     "status.partialVoice": "Live offline & cloud",
     "status.notYet": "Not shipped (prototype)",
 
-    "rules.title": "Built-in rules across 7 scenario packs",
+    "rules.title": "Built-in rules across 16 modular packs",
     "rules.desc": "You don't need to memorize rules—just hand dislop to your agent or paste into the workbench. Expand the table below whenever you want exact rule details or to test a single rule.",
     "rules.readCases": "Single-file rule digest (llms-full.txt) →",
     "rules.foldTitle": "Expand built-in rules and filter online",
@@ -1584,6 +1585,20 @@ function resolveWorkbenchPack(packSelection, text, modality) {
   return { packId: defaultPackForModality(modality || "markdown"), source: "auto-default" };
 }
 
+function resolveOoxmlAuditPack(modality, basePack) {
+  if (modality !== "pptx" || !basePack) return basePack;
+  const prosePack = resolveEffectivePack("business-brief", PACKS_BY_ID);
+  const existingIds = new Set((basePack.rules || []).map((r) => r.id));
+  const extraProseRules = (prosePack?.rules || []).filter(
+    (r) => !existingIds.has(r.id) && Array.isArray(r.modalities) && r.modalities.includes("pptx")
+  );
+  if (extraProseRules.length === 0) return basePack;
+  return {
+    ...basePack,
+    rules: [...(basePack.rules || []), ...extraProseRules],
+  };
+}
+
 function collectUnifiedOfflineAudit(text, { filename, modality, packId, pack, register = null }) {
   const baseRes = auditText(text, { filename, modality, pack, register });
   const rawFindings = withUtf16Spans(text, [...(baseRes.findings || [])]);
@@ -1758,6 +1773,37 @@ function withUtf16Spans(text, rawFindings) {
   );
 }
 
+function snapLineHighlightRange(lineText, start, end) {
+  let s = Math.max(0, Math.min(lineText.length, start));
+  let e = Math.max(s, Math.min(lineText.length, end));
+  if (s >= e) return { start: s, end: e };
+  // Never slice a Latin/alphanumeric word in half on proof-sheet highlights
+  if (e < lineText.length && /[A-Za-z0-9]/.test(lineText[e - 1]) && /[A-Za-z0-9]/.test(lineText[e])) {
+    let fwd = e;
+    while (fwd < lineText.length && fwd - e <= 24 && /[A-Za-z0-9_'’-]/.test(lineText[fwd])) {
+      fwd += 1;
+    }
+    if (fwd - e <= 24 && (fwd === lineText.length || !/[A-Za-z0-9]/.test(lineText[fwd]))) {
+      e = fwd;
+    } else {
+      let back = e;
+      while (back > s && /[A-Za-z0-9_'’-]/.test(lineText[back - 1])) back -= 1;
+      if (back > s) e = back;
+      while (e > s + 1 && /[\s—–\-:;,]/.test(lineText[e - 1])) e -= 1;
+    }
+  }
+  if (s > 0 && /[A-Za-z0-9]/.test(lineText[s - 1]) && /[A-Za-z0-9]/.test(lineText[s])) {
+    let back = s;
+    while (back > 0 && s - back <= 24 && /[A-Za-z0-9_'’-]/.test(lineText[back - 1])) {
+      back -= 1;
+    }
+    if (s - back <= 24 && (back === 0 || !/[A-Za-z0-9]/.test(lineText[back - 1]))) {
+      s = back;
+    }
+  }
+  return { start: s, end: e };
+}
+
 function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = focusedFindingIdx) {
   const lineEnd = lineGlobalStart + lineText.length;
   const tokens = [];
@@ -1767,9 +1813,10 @@ function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = foc
     const s = Math.max(lineGlobalStart, f.span.start);
     const e = Math.min(lineEnd, f.span.end);
     if (s < e) {
+      const snapped = snapLineHighlightRange(lineText, s - lineGlobalStart, e - lineGlobalStart);
       tokens.push({
-        start: s - lineGlobalStart,
-        end: e - lineGlobalStart,
+        start: snapped.start,
+        end: snapped.end,
         cls: f.severity === "error" ? "mark-span mark-error" : "mark-span mark-warn",
         findingIdx: idx,
         title: getRuleUiTitle(f.ruleId, currentLang),
@@ -1998,8 +2045,8 @@ function resolveUtf16SpanFromLineColMatch(text, lineNum, colNum, matchStr) {
   const candidates = [];
   if (rawMatch) {
     candidates.push(rawMatch);
-    if (rawMatch.length > 48) candidates.push(rawMatch.slice(0, 48));
-    if (rawMatch.length > 24) candidates.push(rawMatch.slice(0, 24));
+    if (rawMatch.length > 48) candidates.push(rawMatch.slice(0, snapLenToWordBoundary(rawMatch, 0, 48)));
+    if (rawMatch.length > 24) candidates.push(rawMatch.slice(0, snapLenToWordBoundary(rawMatch, 0, 24)));
   }
 
   const colHint = Math.max(0, (Number(colNum) || 1) - 1);
@@ -2007,7 +2054,8 @@ function resolveUtf16SpanFromLineColMatch(text, lineNum, colNum, matchStr) {
     let pos = text.indexOf(probe, Math.min(text.length, lineStart + Math.max(0, colHint - 2)));
     if (pos === -1) pos = text.indexOf(probe, lineStart);
     if (pos !== -1) {
-      return { start: pos, end: pos + probe.length };
+      const cleanLen = snapLenToWordBoundary(text, pos, probe.length, lineEnd);
+      return { start: pos, end: pos + cleanLen };
     }
   }
 
@@ -2430,7 +2478,9 @@ function renderBinarySummaryCard(binRes) {
     rows.push([isZh ? "XML 部件" : "XML parts", String(meta.xmlCount ?? 0)]);
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "合并段落、未渲染 Markdown 符号与正文套话（按段落定位）" : "Merged runs, raw Markdown asterisks, prose clichés (by paragraph)"]);
   } else if (meta.modality === "pdf") {
-    rows.push([isZh ? "页数 / 状态" : "Pages / Status", meta.encrypted ? (isZh ? "已加密（跳过未查）" : "Encrypted (skipped)") : `${meta.pageCount ?? 0} ${isZh ? "页" : "pages"}`]);
+    const pgCount = meta.pageCount ?? 0;
+    const pgLabel = isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
+    rows.push([isZh ? "页数 / 状态" : "Pages / Status", meta.encrypted ? (isZh ? "已加密（跳过未查）" : "Encrypted (skipped)") : pgLabel]);
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "横版幻灯片字墙、纯图页面、字号阶梯与紫粉填充；加密 PDF 跳过" : "Landscape slide word-walls, raster pages, flat type scale, purple fills"]);
   } else if (meta.modality === "image") {
     rows.push([isZh ? "图片尺寸" : "Dimensions", meta.width && meta.height ? `${meta.width} × ${meta.height} px (${String(meta.format || "").toUpperCase()})` : "—"]);
@@ -3842,16 +3892,42 @@ function syncAiButtonsForBinary() {
   const revBtn = document.getElementById("btn-ai-review");
   const desBtn = document.getElementById("btn-ai-deslop");
   const tcWrap = document.getElementById("office-track-changes-wrap");
+  const quotaEl = document.getElementById("ai-quota-label");
+  const tokenLinkEl = document.getElementById("ai-token-link");
+  const upgradeLinkEl = document.getElementById("ai-upgrade-link");
+  const assistBar = document.getElementById("ai-assist-bar");
   const isZh = currentLang === "zh";
   const dict = I18N[currentLang] || I18N.zh;
   const isBin = Boolean(binaryAuditResult);
   const isOffice = Boolean(isBin && (currentModality === "docx" || currentModality === "pptx") && lastUploadedBinaryBuffer);
+  const isOfflineOnlyBin = isBin && !isOffice;
   if (tcWrap) {
     tcWrap.hidden = !(isOffice && currentModality === "docx");
+  }
+  if (assistBar) {
+    assistBar.classList.toggle("is-offline-binary", isOfflineOnlyBin);
+  }
+
+  let noticeEl = document.getElementById("ai-binary-notice");
+  if (!noticeEl && assistBar) {
+    const metaEl = assistBar.querySelector(".ai-assist-meta");
+    if (metaEl) {
+      noticeEl = document.createElement("span");
+      noticeEl.id = "ai-binary-notice";
+      noticeEl.className = "ai-binary-notice";
+      noticeEl.hidden = true;
+      metaEl.prepend(noticeEl);
+    }
   }
 
   if (isOffice) {
     const kindLabel = currentModality === "pptx" ? "PPT" : "Word";
+    if (noticeEl) {
+      noticeEl.hidden = true;
+      noticeEl.textContent = "";
+    }
+    if (quotaEl) quotaEl.hidden = false;
+    if (tokenLinkEl) tokenLinkEl.hidden = false;
     if (revBtn) {
       if (!cloudBusy) revBtn.disabled = false;
       revBtn.removeAttribute("title");
@@ -3869,17 +3945,35 @@ function syncAiButtonsForBinary() {
   if (desBtn) desBtn.textContent = dict["ai.deslopBtn"] || (isZh ? "云端改写（2 额度）" : "Cloud Rewrite (2 credits)");
 
   const tip = isZh
-    ? "PDF / 图片仅在当前浏览器内存离线检查；上传 .docx / .pptx 或切回文本/HTML 可用云端 AI。"
-    : "PDF and image files run offline only; open a .docx / .pptx or text/HTML draft to use Cloud AI.";
+    ? "PDF 和图片仅在当前浏览器标签页离线检查；上传 .docx / .pptx 或粘贴文字即可使用云端审校与改写。"
+    : "PDF and image files run offline only. Upload a .docx or .pptx file, or paste text, to use Cloud AI.";
   for (const btn of [revBtn, desBtn]) {
     if (!btn) continue;
-    if (isBin) {
+    if (isOfflineOnlyBin) {
       btn.disabled = true;
-      btn.title = tip;
+      btn.setAttribute("aria-describedby", "ai-binary-notice");
+      btn.removeAttribute("title");
     } else if (!cloudBusy) {
       btn.disabled = false;
+      btn.removeAttribute("aria-describedby");
       btn.removeAttribute("title");
     }
+  }
+  if (isOfflineOnlyBin) {
+    if (noticeEl) {
+      noticeEl.textContent = tip;
+      noticeEl.hidden = false;
+    }
+    if (quotaEl) quotaEl.hidden = true;
+    if (tokenLinkEl) tokenLinkEl.hidden = true;
+    if (upgradeLinkEl) upgradeLinkEl.hidden = true;
+  } else {
+    if (noticeEl) {
+      noticeEl.hidden = true;
+      noticeEl.textContent = "";
+    }
+    if (quotaEl) quotaEl.hidden = false;
+    if (tokenLinkEl) tokenLinkEl.hidden = false;
   }
 }
 
@@ -4034,10 +4128,27 @@ function renderSavedVoiceState(forceRefreshText = false) {
   }
 }
 
+function getVoiceAuthNoticeEl() {
+  let notice = document.getElementById("voice-auth-notice");
+  if (!notice) {
+    const outBox = document.getElementById("voice-output-box");
+    if (outBox?.parentElement) {
+      notice = document.createElement("div");
+      notice.id = "voice-auth-notice";
+      notice.className = "cloud-output-box voice-auth-notice";
+      notice.hidden = true;
+      outBox.parentElement.insertBefore(notice, outBox);
+    }
+  }
+  return notice;
+}
+
 function handleVoiceOfflineClick() {
   const isZh = currentLang === "zh";
   const outBox = document.getElementById("voice-output-box");
   if (!outBox) return;
+  const authNotice = document.getElementById("voice-auth-notice");
+  if (authNotice) authNotice.hidden = true;
   const raw = String(document.getElementById("voice-samples-input")?.value || "").trim();
   const samples = raw.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
   if (samples.length === 0) {
@@ -4056,7 +4167,7 @@ function handleVoiceOfflineClick() {
     <div style="margin-top:4px;font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-2);">${
       isZh
         ? `统计样稿 ${st.sampleCount} 段 / ${st.sentenceCount} 句 · 平均句长 ${st.meanLength} · 细节密度 ${st.concretenessPer100}`
-        : `${st.sampleCount} sample(s) / ${st.sentenceCount} sentences · avg length ${st.meanLength} · detail density ${st.concretenessPer100}`
+        : `${st.sampleCount} ${st.sampleCount === 1 ? "sample" : "samples"} / ${st.sentenceCount} ${st.sentenceCount === 1 ? "sentence" : "sentences"} · avg length ${st.meanLength} · detail density ${st.concretenessPer100}`
     }</div>`;
   renderSavedVoiceState();
 }
@@ -4070,11 +4181,14 @@ async function handleVoiceExtractClick() {
 
   if (!active) {
     pendingCloudAction = "voice_extract";
-    outBox.hidden = false;
-    outBox.innerHTML = `<p class="ai-error-msg" style="margin:0 0 8px;">${
-      isZh ? "云端 AI 提炼需要先用邮箱验证码登录（也可直接点旁边「本地统计文风」0 联网提取）。" : "Sign in with a 6-digit email code for Cloud AI extraction, or click 'Local style stats' right beside it."
+    const notice = getVoiceAuthNoticeEl() || outBox;
+    notice.hidden = false;
+    notice.innerHTML = `<p class="ai-error-msg" style="margin:0 0 8px;">${
+      isZh
+        ? "云端提炼文风需要免费登录（支持邮箱验证码、GitHub 或 Google）；旁边的「本地统计文风」离线可用，不上传稿件。"
+        : "Cloud AI extraction requires a free sign-in (Google, GitHub, or 6-digit email code). Local style stats right beside it run offline with 0 uploads."
     }</p><button type="button" id="btn-voice-open-signin" class="btn-primary" style="min-height:30px;padding:5px 12px;font-size:0.8rem;">${
-      isZh ? "立即验证码登录" : "Sign in now"
+      isZh ? "免费登录" : "Sign in"
     }</button>`;
     document.getElementById("btn-voice-open-signin")?.addEventListener("click", () => {
       openAuthModal({
@@ -4086,6 +4200,9 @@ async function handleVoiceExtractClick() {
     });
     return;
   }
+
+  const authNotice = document.getElementById("voice-auth-notice");
+  if (authNotice) authNotice.hidden = true;
 
   const raw = String(document.getElementById("voice-samples-input")?.value || "").trim();
   const samples = raw.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
@@ -4822,7 +4939,7 @@ function renderCloudAccountState() {
     }
     const nudgeCloudBtn = document.getElementById("wb-nudge-cloud-btn");
     if (nudgeCloudBtn) {
-      nudgeCloudBtn.textContent = I18N[currentLang]?.["wb.nudgeCloud"] || (isZh ? "验证码登录 · 30 免费额度" : "Sign in · 30 free credits");
+      nudgeCloudBtn.textContent = I18N[currentLang]?.["wb.nudgeCloud"] || (isZh ? "免费登录 · 30 免费额度" : "Sign in · 30 free credits");
     }
     if (upgradeLinkEl) upgradeLinkEl.hidden = true;
     if (authPanelEl) authPanelEl.hidden = false;
@@ -4836,6 +4953,7 @@ function renderCloudAccountState() {
       hubEl.innerHTML = "";
     }
   }
+  syncAiButtonsForBinary();
 }
 
 function updateCreditsFromBilling(billing) {
@@ -5790,6 +5908,9 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
         }</button>
         <button type="button" id="auth-modal-change-email" class="ctrl-btn ctrl-btn-sm">${isZh ? "换邮箱" : "Change"}</button>
       </div>
+      <div id="auth-modal-feedback" class="ai-result-meta auth-otp-hint" aria-live="polite">${
+        isZh ? "支持直接粘贴 6 位数字验证码自动登录。" : "Paste your 6-digit code to sign in automatically."
+      }</div>
     </form>`;
 
   const binaryNoteHtml =
@@ -5823,15 +5944,13 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
           <input type="text" id="auth-modal-key-input" class="cloud-input" required placeholder="dslp_..." autocomplete="off">
           <button type="submit" id="auth-modal-key-btn" class="ctrl-btn ctrl-btn-sm">${isZh ? "绑定" : "Bind"}</button>
         </form>
+        <div id="auth-modal-key-feedback" class="ai-result-meta" aria-live="polite"></div>
       </details>`;
 
   bodyEl.innerHTML = `
     ${reasonHtml}
     ${binaryNoteHtml}
     ${providersSection}
-    <div id="auth-modal-feedback" class="ai-result-meta" aria-live="polite">${
-      isZh ? "支持直接粘贴 6 位数字验证码自动登录。" : "Paste your 6-digit code to sign in automatically."
-    }</div>
     ${legacyFoldHtml}`;
 
   backdrop.hidden = false;
@@ -6001,14 +6120,15 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
     ev.preventDefault();
     const rawKey = String(document.getElementById("auth-modal-key-input")?.value || "").trim();
     const btn = document.getElementById("auth-modal-key-btn");
-    if (!rawKey || !fb) return;
+    const keyFb = document.getElementById("auth-modal-key-feedback") || fb;
+    if (!rawKey || !keyFb) return;
     if (btn) btn.disabled = true;
-    fb.textContent = isZh ? "正在校验密钥…" : "Verifying key...";
+    keyFb.textContent = isZh ? "正在校验密钥…" : "Verifying key...";
     try {
       const resp = await fetch("/api/v1/account/me", { headers: { Authorization: `Bearer ${rawKey}` } });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.account) {
-        fb.innerHTML = `<span class="ai-error-msg">${escapeHtmlSafe(data.message || (isZh ? "密钥无效或已失效" : "Invalid or expired key"))}</span>`;
+        keyFb.innerHTML = `<span class="ai-error-msg">${escapeHtmlSafe(data.message || (isZh ? "密钥无效或已失效" : "Invalid or expired key"))}</span>`;
         return;
       }
       saveCloudAccount({
@@ -6024,7 +6144,7 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
         startPendingCloudContinuation();
       }
     } catch (err) {
-      fb.innerHTML = `<span class="ai-error-msg">${escapeHtmlSafe(err.message || "Network error")}</span>`;
+      keyFb.innerHTML = `<span class="ai-error-msg">${escapeHtmlSafe(err.message || "Network error")}</span>`;
     } finally {
       if (btn) btn.disabled = false;
     }
@@ -7393,7 +7513,8 @@ function init() {
           );
         }
         const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
-        const res = auditOoxmlEntries(entries, { filename: file.name, modality: mod, pack, register: regOverride });
+        const ooxmlPack = resolveOoxmlAuditPack(mod, pack);
+        const res = auditOoxmlEntries(entries, { filename: file.name, modality: mod, pack: ooxmlPack, register: regOverride });
         const slideCount = Object.keys(entries).filter((k) => /^ppt\/slides\/slide\d+\.xml$/i.test(k)).length;
         nextBinaryResult = {
           ...res,

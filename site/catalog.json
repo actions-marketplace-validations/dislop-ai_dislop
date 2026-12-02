@@ -1006,14 +1006,14 @@
         "zh"
       ],
       "packs": [],
-      "bytes": 2641,
-      "approxTokens": 660,
+      "bytes": 2857,
+      "approxTokens": 714,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "227ade838d4d3373d94be2f695abbb0dc6e8b15f8cd161cb2c296a8a75d85c72"
+      "sha256": "72a10d207088ee5c1d4083079bc7b400dd9ae2a9c87a4b86673d02dac51bdca0"
     },
     {
       "id": "pack-core",

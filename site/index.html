@@ -807,7 +807,7 @@ Dislop this PDF — both copy and visual layout.
     <section id="rules" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="rules.title">Built-in rules across 7 scenario packs</h2>
+          <h2 class="section-title" data-i18n="rules.title">Built-in rules across 16 modular packs</h2>
           <p class="section-desc" data-i18n="rules.desc">
             You don't need to memorize rules—just hand dislop to your agent or paste into the workbench. Expand the table below whenever you want exact rule details or to test a single rule.
           </p>
@@ -1736,7 +1736,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
             <h3 data-i18n="price.t2Name">Cloud Free (Remote MCP)</h3>
             <span class="pricing-amount" data-i18n="price.t2Price">$0 · 30 credits / mo</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t2Sub">Sign in with a 6-digit email code—no password or card—for the web workbench and Remote MCP.</p>
+          <p class="pricing-sub" data-i18n="price.t2Sub">Sign in with Google, GitHub, or a 6-digit email code—no password or card—for the web workbench and Remote MCP.</p>
           <ul class="pricing-list">
             <li data-i18n="price.t2F1">Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)</li>
             <li data-i18n="price.t2F2">Cloud Review (1 credit): catches pitch cadence, filler, and clichés with concrete edits</li>
@@ -1770,10 +1770,14 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
         <div class="cloud-form-pane" id="cloud-token-box">
           <h3 class="sub-heading" style="margin:0 0 6px;" data-i18n="cloud.tokenTitle">Sign in for 30 free credits/mo &amp; Remote MCP</h3>
           <p class="cloud-form-desc" data-i18n="cloud.tokenDesc">
-            Sign in with a 6-digit email code or 1-click link—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).
+            Sign in with Google, GitHub, or a 6-digit email code—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).
           </p>
           <div id="cloud-account-status" class="cloud-status-bar" hidden></div>
           <div id="cloud-auth-panel">
+            <div id="cloud-google-row" class="cloud-alt-row cloud-alt-row-top" hidden>
+              <a id="cloud-google-btn" href="/api/v1/auth/google/start?return=%2F%23cloud-token-box" class="ctrl-btn ctrl-btn-sm" hidden data-i18n="cloud.googleBtn">Continue with Google</a>
+              <a id="cloud-github-btn" href="/api/v1/auth/github/start?return=%2F%23cloud-token-box" class="ctrl-btn ctrl-btn-sm" hidden data-i18n="cloud.githubBtn">Continue with GitHub</a>
+            </div>
             <form id="free-token-form" class="cloud-stack-form">
               <div class="cloud-inline-form">
                 <input type="email" id="token-email-input" class="cloud-input" required autocomplete="email" placeholder="Enter your email, e.g. you@company.com" aria-label="Email address">
@@ -1785,10 +1789,6 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
                 <button type="button" id="token-otp-change-btn" class="ctrl-btn ctrl-btn-sm" data-i18n="cloud.otpChangeBtn">Change email</button>
               </div>
             </form>
-            <div id="cloud-google-row" class="cloud-alt-row" hidden>
-              <a id="cloud-github-btn" href="/api/v1/auth/github/start?return=%2F%23cloud-token-box" class="ctrl-btn ctrl-btn-sm" hidden data-i18n="cloud.githubBtn">Continue with GitHub</a>
-              <a id="cloud-google-btn" href="/api/v1/auth/google/start?return=%2F%23cloud-token-box" class="ctrl-btn ctrl-btn-sm" hidden data-i18n="cloud.googleBtn">Continue with Google</a>
-            </div>
             <details id="cloud-legacy-key-fold" class="cloud-legacy-fold">
               <summary data-i18n="cloud.legacyKeySummary">Already have a dslp_... key? Bind it here</summary>
               <form id="legacy-key-bind-form" class="cloud-inline-form" style="margin-top:8px;">
