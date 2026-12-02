@@ -1073,6 +1073,16 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
   const skillVer = readSkillVer("skills/dislop/SKILL.md");
   const claudeSkillVer = readSkillVer("integrations/claude/skills/dislop/SKILL.md");
   const workbuddySkillVer = readSkillVer("integrations/workbuddy/skills/dislop/SKILL.md");
+  const pypiTomlVer = (
+    fs.readFileSync(path.join(repoRoot, "packaging/pypi/pyproject.toml"), "utf8").match(
+      /^version\s*=\s*"([^"]+)"/m,
+    ) || []
+  )[1];
+  const pypiInitVer = (
+    fs.readFileSync(path.join(repoRoot, "packaging/pypi/src/dislop/__init__.py"), "utf8").match(
+      /^__version__\s*=\s*"([^"]+)"/m,
+    ) || []
+  )[1];
 
   for (const [label, ver] of [
     ["plugin.json", rootPlugin.version],
@@ -1092,6 +1102,9 @@ test("Multi-platform plugin & MCP manifests stay version-locked and point to OAu
     ["skills/dislop/SKILL.md", skillVer],
     ["integrations/claude/skills/dislop/SKILL.md", claudeSkillVer],
     ["integrations/workbuddy/skills/dislop/SKILL.md", workbuddySkillVer],
+    ["packaging/pypi/pyproject.toml", pypiTomlVer],
+    ["packaging/pypi/src/dislop/__init__.py", pypiInitVer],
+    ["src/kernel/version.mjs", DISLOP_VERSION],
   ]) {
     assert.equal(ver, expectedVer, `Version drift in ${label}`);
   }
