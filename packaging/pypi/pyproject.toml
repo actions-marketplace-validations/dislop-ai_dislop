@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dislop"
+version = "1.2.0"
+description = "Thin Python launcher for dislop — delegates to the Node.js >= 20 CLI and MCP server."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [
+  { name = "dislop contributors" }
+]
+keywords = [
+  "anti-slop",
+  "de-slop",
+  "ai-slop",
+  "linter",
+  "editorial",
+  "proofreading",
+  "markdown",
+  "docx",
+  "pptx",
+  "mcp",
+  "agent-skill",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://dislop.com"
+Repository = "https://github.com/dislop-ai/dislop"
+Issues = "https://github.com/dislop-ai/dislop/issues"
+
+[project.scripts]
+dislop = "dislop.cli:main"
+dislop-mcp = "dislop.cli:main_mcp"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "pyproject.toml",
+  "README.md",
+  "src/dislop/**",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dislop"]
