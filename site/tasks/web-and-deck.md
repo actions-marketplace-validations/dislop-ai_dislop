@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: web-and-deck
-version: 1.2.1
+version: 1.3.0
 ---
 
 # Task Bundle: Web UI, SVG & Slide Decks

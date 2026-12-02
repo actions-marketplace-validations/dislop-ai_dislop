@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.2.1
+version: 1.3.0
 snapshot: 2026-12-02
 ---
 
@@ -46,7 +46,7 @@ For scripts or CLI wrappers, sign in at https://dislop.com/#cloud-token-box via 
 
 ## Step 5 — Offline Local Alternative (Zero Network)
 
-Run all 16 built-in modular Packs (5 core, 6 modality, 5 genre) and the Fact Gate locally with no sign-in or uploads:
+Run all 16 built-in modular Packs (5 core, 6 modality, 6 genre) and the Fact Gate locally with no sign-in or uploads:
 
 ```bash
 npx --yes dislop check . --no-llm --format agent

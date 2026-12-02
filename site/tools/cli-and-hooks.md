@@ -1,9 +1,9 @@
 ---
 content-type: reference-data
-version: 1.2.1
+version: 1.3.0
 ---
 
-# CLI, Git Diff, Hooks & CI (`v1.2.1`)
+# CLI, Git Diff, Hooks & CI (`v1.3.0`)
 
 ## Node.js 20+ Micro-Kernel (Shipped, Zero Dependencies)
 
@@ -11,7 +11,7 @@ version: 1.2.1
 # Check a folder offline (Exits 1 on unresolved Defect: error; Suggestions Exit 0)
 npx --yes dislop check .
 
-# Deterministic check only, treating Defect: warning as CI blocking (optional --genre tech-doc|essay|wechat-im)
+# Deterministic check only, treating Defect: warning as CI blocking (optional --genre tech-doc|essay|social-post|wechat-im)
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
 # Check only modified git lines or changed files since origin/main
@@ -26,7 +26,7 @@ npx --yes dislop fix draft.md --auto
 npx --yes dislop verify before.md after.md
 npx --yes dislop verify --git HEAD draft.md
 
-# Inspect all 16 built-in Packs (5 core, 6 modality, 5 genre), lint custom .pack.md, and check routing
+# Inspect all 17 built-in Packs (5 core, 6 modality, 6 genre), lint custom .pack.md, and check routing
 npx --yes dislop packs list
 npx --yes dislop packs show en/genre/tech-doc
 npx --yes dislop packs lint ./my-pack.pack.md

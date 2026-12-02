@@ -10,7 +10,7 @@ Use when drafting, cleaning, or checking Markdown documentation, technical RFCs,
 ## Workflow
 
 1. When drafting, lead with a concrete subject, verifiable numbers, and one claim per sentence rather than relying on negative word blocklists.
-2. Run a compact read-only check before rewriting (add `--genre tech-doc`, `--genre essay`, or `--genre wechat-im` for Chinese IM copy when relevant):
+2. Run a compact read-only check before rewriting (add `--genre tech-doc`, `--genre essay`, `--genre social-post`, or `--genre wechat-im` for Chinese IM copy when relevant):
    ```bash
    npx --yes dislop check <path> --genre tech-doc --format agent
    ```

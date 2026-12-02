@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.2.1
+version: 1.3.0
 snapshot: 2026-12-02
 ---
 
@@ -8,18 +8,18 @@ snapshot: 2026-12-02
 
 [English](./roadmap.md) · [产品定义](./methodology/product-brief.md)
 
-最后更新：`2026-12-02` · 当前基线：`v1.2.1`（Node.js 微内核 Linter · `dislop.com` 已上线）
+最后更新：`2026-12-02` · 当前基线：`v1.3.0`（Node.js 微内核 Linter · `dislop.com` 已上线）
 
 这份路线图记录 `dislop` 目前已经交付的能力、从编码 Agent / CI 向办公 Agent 与日常写作者扩展的节奏，以及欢迎一起在 [GitHub Discussions](https://github.com/dislop-ai/dislop/discussions) 或 [Issue](https://github.com/dislop-ai/dislop/issues) 讨论的开放问题。
 
 ---
 
-## 1. 当前进度（`v1.2.1` 已落地）
+## 1. 当前进度（`v1.3.0` 已落地）
 
 | 模块 | 现已实现 | 核心目录 |
 |---|---|---|
 | 微内核与 `dislop/sdk` | Node.js（`>= 20.0.0`，ESM）零外部依赖 7 步微内核，支持项目与全局 `.dislop.json` 分层、`overrides` 分目录覆盖、`.dislop/rules.json` 自定义规则、双轨退出码仲裁（`Defect` vs `Suggestion`）、交互式 hunk 审核（`dislop fix`）、双端事实闸门（`dislop verify`）、规则安全体检（`dislop packs lint`）与可选本地开发工作日志（`dislop worklog`） | `src/kernel/`、`src/runtime/`、`src/commands/`、`src/sdk/` |
-| 16 套模块化规则包 | 中英文与通用规则按三层目录隔离（`5 core` / `6 modality` / `5 genre`，含 `tech-doc`、`essay`、`zh/genre/wechat-im`），确定性脚本（`scripts/*.mjs`）与按需提示词（`prompts/*.md`）分离 | `packs/`、`scripts/verify-packs-security.mjs` |
+| 17 套模块化规则包 | 中英文与通用规则按三层目录隔离（`5 core` / `6 modality` / `6 genre`，含 `tech-doc`、`essay`、`en/genre/social-post`、`zh/genre/wechat-im`），确定性脚本（`scripts/*.mjs`）与按需提示词（`prompts/*.md`）分离 | `packs/`、`scripts/verify-packs-security.mjs` |
 | 支持格式与无损写回 | `.md`、`.mdx`、`.txt`、`.html`、`.css`、`.jsx`、`.tsx`、`.svg`、`.docx`、`.pptx`、`.pdf`（支持 `FlateDecode` / `ASCII85Decode` / `ASCIIHexDecode`、`/ObjStm`、`/ToUnicode`、XObject 递归展开与 `/URI` 链接提取）以及 `.png`/`.jpg`/`.webp` | `src/document/`、`src/fact-gate/` |
 | 3 档本地优先路由与 MCP | 默认纯本地确定性检查（支持可选 Ollama 本地小模型 `dislop model pull`）、Tier 2 自备密钥（`--engine byok`）、Tier 1 官方云端（`dislop login`）与本地 stdio MCP（`dislop mcp` / `dislop-mcp`） | `src/runtime/router.mjs`、`src/runtime/providers/`、`src/mcp/` |
 | 官网与在线工作台 | 单域名 `dislop.com/` 默认纯英文（`x-default`）与 `/zh/` 原生中文子路径（旧路径 `/en/*` 保留 `301` 跳转）、浏览器本地离线工作台、双语指南、规则图鉴与 `/llms.txt` 端点 | `site/` |
@@ -78,7 +78,7 @@ snapshot: 2026-12-02
 
 - **开源部分（`dislop-ai/dislop`，Apache-2.0）**：
   - 纯文档 `SKILL.md` 与 `./references/*.md`
-  - 零依赖 Node.js CLI、SDK、本地 stdio MCP、`dislop hook` 与 `16` 套模块化规则包（`5 core` / `6 modality` / `5 genre`）
+  - 零依赖 Node.js CLI、SDK、本地 stdio MCP、`dislop hook` 与 `16` 套模块化规则包（`5 core` / `6 modality` / `6 genre`）
   - 浏览器基础工作台、`Awesome Anti-Slop` 与 `dislop-bench v3`（`115` 份多模态样本）
 - **闭源部分（`dislop-cloud`）**：官方云端 MCP（`https://dislop.com/mcp`）、多模型流水线与 Word/PPT 保排版处理。
 
