@@ -1,9 +1,9 @@
 ---
 content-type: reference-data
-version: 1.2.0
+version: 1.2.1
 ---
 
-# CLI, Git Diff, Hooks & CI (`v1.2.0`)
+# CLI, Git Diff, Hooks & CI (`v1.2.1`)
 
 ## Node.js 20+ Micro-Kernel (Shipped, Zero Dependencies)
 
@@ -46,15 +46,14 @@ npx --yes dislop voice extract sample1.md sample2.md
 
 `dislop` does not install per-edit hooks by default, since blocking every `Write` or `Edit` call interrupts mid-draft editing. Most teams run `dislop check` via `SKILL.md` before final delivery or in CI (`--format github` / `.pre-commit-hooks.yaml`).
 
-If you want an opt-in end-of-turn check in Claude Code, Codex, or Cursor, `dislop init --hooks` defaults to `--mode stop` and merges non-destructively into the host config:
+If you want an opt-in end-of-turn check in Claude Code, Codex, or Cursor, `dislop init --hooks` defaults to `--mode stop` and merges an `npx --yes dislop hook` entry non-destructively into the host config (no global install required):
 
 ```bash
-npm install -g dislop
-dislop init --hooks claude                  # default: --mode stop (end-of-turn Stop hook only)
-dislop init --hooks claude --mode post-tool # opt-in: strict per-edit PostToolUse blocking
+npx --yes dislop init --hooks claude                  # default: --mode stop (end-of-turn Stop hook only)
+npx --yes dislop init --hooks claude --mode post-tool # opt-in: strict per-edit PostToolUse blocking
 ```
 
-On `Stop` events, `dislop hook` exits `0` immediately when `stop_hook_active` is `true` (preventing retry loops), scans only deliverables modified in the last 60 seconds (bounded to `<= 15ms` and `<= 1000` entries while respecting `.dislop.json` `ignore`), and returns exit `2` with compact `--format agent` feedback only when unresolved `Defect`s meet `--fail-on`:
+On `Stop` events, `dislop hook` exits `0` immediately when `stop_hook_active` is `true` (preventing retry loops), scans only deliverables modified in the last 60 seconds (bounded to `<= 15ms` and `<= 1000` entries while respecting `.dislop.json` `ignore`), and returns compact `--format agent` feedback only when unresolved `Defect`s meet `--fail-on` (exit `2` + `stderr` for Claude Code/Codex; JSON `{"followup_message": "..."}` on `stdout` with exit `0` for Cursor `stop`):
 
 ```json
 {
@@ -64,7 +63,7 @@ On `Stop` events, `dislop hook` exits `0` immediately when `stop_hook_active` is
         "hooks": [
           {
             "type": "command",
-            "command": "dislop hook --fail-on error"
+            "command": "npx --yes dislop hook --fail-on error"
           }
         ]
       }

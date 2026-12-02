@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-11-23
-version: 1.2.0
+version: 1.2.1
 ---
 
 # AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026

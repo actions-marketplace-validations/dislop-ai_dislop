@@ -58,6 +58,13 @@ test("PyPI packaging manifests stay version-locked to package.json and wired int
   assert.equal(pyVersion, PKG_VERSION, "packaging/pypi/src/dislop/__init__.py must match package.json");
   assert.match(pyproject, /dislop\s*=\s*"dislop\.cli:main"/);
   assert.match(pyproject, /dislop-mcp\s*=\s*"dislop\.cli:main_mcp"/);
+  assert.match(pyproject, /license-files\s*=\s*\["LICENSE"\]/);
+  assert.match(pyproject, /"LICENSE"/);
+  assert.equal(
+    fs.readFileSync(path.join(PYPI_DIR, "LICENSE"), "utf8"),
+    fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8"),
+    "packaging/pypi/LICENSE must match root Apache-2.0 LICENSE",
+  );
 
   assert.match(releaseYml, /packaging\/pypi\/pyproject\.toml/);
   assert.match(releaseYml, /packaging\/pypi\/src\/dislop\/__init__\.py/);
@@ -66,6 +73,8 @@ test("PyPI packaging manifests stay version-locked to package.json and wired int
   assert.match(releaseYml, /name:\s*pypi/);
   assert.match(releaseYml, /id-token:\s*write/);
   assert.match(releaseYml, /pypa\/gh-action-pypi-publish@release\/v1/);
+  assert.match(releaseYml, /skip-existing:\s*true/);
+  assert.equal(releaseYml.includes("pypi-check"), false, "publish-pypi must rely on skip-existing rather than coarse HTTP 200 pre-check");
 });
 
 test("packaging/pypi/README.md passes dislop check --no-llm --fail-on warning with 0/0", () => {
@@ -147,7 +156,8 @@ const stdin = fs.readFileSync(0, "utf8");
 const payload = {
   argv: process.argv.slice(2),
   stdin,
-  guard: process.env.DISLOP_PYPI_LAUNCHER_ACTIVE || "",
+  pid: process.pid,
+  ppid: process.ppid,
 };
 process.stdout.write(JSON.stringify(payload) + "\\n");
 if (process.argv.includes("--fail-code")) {
@@ -166,7 +176,10 @@ if (process.argv.includes("--fail-code")) {
     const cliOut = JSON.parse(cliRes.stdout);
     assert.deepEqual(cliOut.argv, ["--yes", `dislop@${PKG_VERSION}`, "check", "README.md", "--no-llm", "--fail-code"]);
     assert.equal(cliOut.stdin, "sample stdin payload");
-    assert.equal(cliOut.guard, "1");
+    if (process.platform !== "win32") {
+      // POSIX os.execvpe replaces the Python launcher process directly (child ppid === test runner pid).
+      assert.equal(cliOut.ppid, process.pid);
+    }
 
     const verRes = runLauncher(["--version"], { env: { PATH: tmpDir }, input: "" });
     assert.equal(verRes.status, 0);
@@ -182,21 +195,30 @@ if (process.argv.includes("--fail-code")) {
     const mcpOut = JSON.parse(mcpRes.stdout);
     assert.deepEqual(mcpOut.argv, ["--yes", "--package", `dislop@${PKG_VERSION}`, "dislop-mcp", "--stdio"]);
     assert.equal(mcpOut.stdin, '{"jsonrpc":"2.0"}\n');
-    assert.equal(mcpOut.guard, "1");
+    if (process.platform !== "win32") {
+      assert.equal(mcpOut.ppid, process.pid);
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
-test("PyPI launcher skips Python dislop on PATH (no recursion) and uses native Node dislop when present", () => {
+test("PyPI launcher skips Python wrappers and pyenv-style bash shims (no recursion) and uses verified Node dislop when present", () => {
   const pyDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-pypi-self-"));
+  const shimDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-pypi-shim-"));
   const npxDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-pypi-npx2-"));
   const nativeDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-pypi-native-"));
   try {
-    // Fake Python dislop launcher on PATH must be skipped rather than recursing.
+    // 1. Fake Python dislop launcher on PATH must be skipped rather than recursing.
+    const fakePyBin = path.join(pyDir, "dislop");
     makeExecutable(
-      path.join(pyDir, "dislop"),
+      fakePyBin,
       "#!/usr/bin/env python3\nfrom dislop.cli import main\nraise SystemExit(main())\n",
+    );
+    // 2. pyenv/asdf/mise-style bash shim wrapping the Python launcher must ALSO be skipped -> fallback to npx!
+    makeExecutable(
+      path.join(shimDir, "dislop"),
+      `#!/usr/bin/env bash\nset -e\nexec "${fakePyBin}" "$@"\n`,
     );
     makeExecutable(path.join(npxDir, "node"), "#!/bin/sh\necho v22.14.0\n");
     makeExecutable(
@@ -207,12 +229,12 @@ process.stdout.write("via-npx:" + process.argv.slice(2).join(" ") + "\\n");
     );
 
     const skippedPy = runLauncher(["check", "doc.md"], {
-      env: { PATH: `${pyDir}${path.delimiter}${npxDir}` },
+      env: { PATH: `${shimDir}${path.delimiter}${pyDir}${path.delimiter}${npxDir}` },
     });
     assert.equal(skippedPy.status, 0, skippedPy.stderr);
     assert.equal(skippedPy.stdout.trim(), `via-npx:--yes dislop@${PKG_VERSION} check doc.md`);
 
-    // Native Node dislop on PATH takes precedence over npx.
+    // 3. Verified native Node dislop on PATH takes precedence over npx.
     makeExecutable(
       path.join(nativeDir, "dislop"),
       `#!${process.execPath}
@@ -220,19 +242,23 @@ process.stdout.write("via-native:" + process.argv.slice(2).join(" ") + "\\n");
 `,
     );
     const usedNative = runLauncher(["check", "doc.md"], {
-      env: { PATH: `${pyDir}${path.delimiter}${nativeDir}${path.delimiter}${npxDir}` },
+      env: { PATH: `${shimDir}${path.delimiter}${pyDir}${path.delimiter}${nativeDir}${path.delimiter}${npxDir}` },
     });
     assert.equal(usedNative.status, 0, usedNative.stderr);
     assert.equal(usedNative.stdout.trim(), "via-native:check doc.md");
 
-    // Recursion env guard aborts cleanly with exit code 2.
-    const guarded = runLauncher(["check", "doc.md"], {
-      env: { PATH: `${nativeDir}${path.delimiter}${npxDir}`, DISLOP_PYPI_LAUNCHER_ACTIVE: "1" },
+    // 4. Nested python -m dislop call succeeds cleanly (no broad inherited recursion env lock).
+    const nested = runLauncher(["check", "nested.md"], {
+      env: {
+        PATH: `${shimDir}${path.delimiter}${pyDir}${path.delimiter}${npxDir}`,
+        DISLOP_PYPI_LAUNCHER_ACTIVE: "1",
+      },
     });
-    assert.equal(guarded.status, 2);
-    assert.match(guarded.stderr, /recursion/);
+    assert.equal(nested.status, 0, nested.stderr);
+    assert.equal(nested.stdout.trim(), `via-npx:--yes dislop@${PKG_VERSION} check nested.md`);
   } finally {
     fs.rmSync(pyDir, { recursive: true, force: true });
+    fs.rmSync(shimDir, { recursive: true, force: true });
     fs.rmSync(npxDir, { recursive: true, force: true });
     fs.rmSync(nativeDir, { recursive: true, force: true });
   }

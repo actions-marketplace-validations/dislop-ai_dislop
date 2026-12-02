@@ -1,10 +1,10 @@
 ---
 content-type: reference-data
-version: 1.2.0
+version: 1.2.1
 snapshot: 2026-12-02
 ---
 
-# dislop — Curated Single-Fetch De-Slop Reference (`v1.2.0`)
+# dislop — Curated Single-Fetch De-Slop Reference (`v1.2.1`)
 
 > Cutting AI slop is real productivity. Pluggable Editorial & Artifact Linter (Node.js 20+ Micro-Kernel, 16 modular Packs across 5 core / 6 modality / 5 genre incl. `tech-doc`, `essay`, `zh/genre/wechat-im`, offline PDF/HTML/OOXML checks) — offline static linter & 3-Tier semantic router for Markdown, HTML/CSS/JSX/SVG, PDF, Word (.docx), and PowerPoint (.pptx).
 

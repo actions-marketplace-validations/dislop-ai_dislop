@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Cross-Modality Anti-Pattern Map
 
-`dislop` (`v1.2.0`) runs `16` stage-gated modular Packs in a 3-level hierarchy (`packs/<scope-or-lang>/<core|modality|genre>/<name>` — `5 core`, `6 modality`, `5 genre`), separating deterministic `Defect` guards (`scripts/*.mjs`, CI blocking) from high-restraint editorial `Suggestion` probes and prompts (`prompts/*.md`, never fail CI).
+`dislop` (`v1.2.1`) runs `16` stage-gated modular Packs in a 3-level hierarchy (`packs/<scope-or-lang>/<core|modality|genre>/<name>` — `5 core`, `6 modality`, `5 genre`), separating deterministic `Defect` guards (`scripts/*.mjs`, CI blocking) from high-restraint editorial `Suggestion` probes and prompts (`prompts/*.md`, never fail CI).
 
-| Category | What It Covers | Shipped `v1.2.0` Offline Coverage |
+| Category | What It Covers | Shipped `v1.2.1` Offline Coverage |
 |---|---|---|
 | **Core Artifact QA (`common/core/artifact-qa`, `en/core/artifact-qa`, `zh/core/artifact-qa`)** | Objective delivery defects (`Defect: error | warning`) | Unfilled placeholders, stray chatbot wrappers & AI search citation tokens, local user home paths, unrendered Markdown syntax in `.docx`/`.pptx`/`.html`, dead `href="#"` controls, and shrunk OOXML `normAutofit` fonts |
 | **Core Prose (`en/core/prose`, `zh/core/prose`)** | Zero-information filler & syntactic AI shells (`Suggestion`) | Throat-clearing preambles, stock cliché lexicons, `"Not X, but Y"` contrast pivots, balanced three-clause semicolon pitches, rhetorical Q&A hooks, macro-trend openers, moralizing endings, and custom `.dislop/rules.json` term guards |

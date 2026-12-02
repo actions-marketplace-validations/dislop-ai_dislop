@@ -25,7 +25,7 @@ function normalizeHookMode(rawMode) {
   return normalized;
 }
 
-function buildHookConfigTemplate(target, command = "dislop hook", mode = "stop") {
+function buildHookConfigTemplate(target, command = "npx --yes dislop hook", mode = "stop") {
   if (mode === "stop") {
     if (target === "claude" || target === "codex") {
       return {
@@ -183,7 +183,9 @@ export async function runInitCommand(positionals, flags, io = {}) {
     const validatedFailOn = flags.failOn
       ? normalizeFailOnValue(flags.failOn, "--fail-on")
       : null;
-    const hookCmd = validatedFailOn ? `dislop hook --fail-on ${validatedFailOn}` : "dislop hook";
+    const hookCmd = validatedFailOn
+      ? `npx --yes dislop hook --fail-on ${validatedFailOn}`
+      : "npx --yes dislop hook";
     const template = buildHookConfigTemplate(target, hookCmd, mode);
     const hookPath = getHookConfigPath(target, { cwd, env, global: Boolean(flags.global) });
 

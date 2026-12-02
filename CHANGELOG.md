@@ -4,6 +4,15 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-02
+
+### Changed
+- **End-of-Turn `Stop` Hook Default & Opt-In Positioning (`src/commands/init.mjs`, `src/commands/hook.mjs`, `src/cli-main.mjs`)**: Changed `dislop init --hooks [claude|codex|cursor]` to default to `--mode stop` (`Stop` for Claude Code and Codex, `stop` for Cursor) instead of per-edit `PostToolUse` hooks, keeping `--mode post-tool` as an explicit opt-in and validating `--mode` strictly against `stop|post-tool`. Generated hook configs now invoke `npx --yes dislop hook` so hosts without a global install never exit `127`. Moved hooks out of Quick Start in `README.md`, `README.zh-CN.md`, `SKILL.md`, and `site/`, keeping standard workflows focused on `dislop check`, `SKILL.md`, and CI.
+- **Cursor `stop` Contract & Loop Protection (`src/commands/hook.mjs`)**: Added `Stop` / `stop` event scanning bounded to recently modified deliverables (`mtime < 60s`, `<= 15ms`, `<= 1000` entries, respecting `.dislop.json` `ignore` via `fs.realpathSync`), immediate exit `0` loop guards (`stop_hook_active === true`, `loop_count > 0`, `status: "aborted"`), and Cursor `stop` JSON `{"followup_message": "..."}` output on `stdout` (`exit 0`) while keeping Claude Code and Codex `Stop` feedback on `stderr` (`exit 2`). Preserved backwards compatibility for `PostToolUse` invocations.
+
+### Added
+- **PyPI Thin Node.js Launcher & OIDC Release Job (`packaging/pypi/`, `.github/workflows/release.yml`)**: Added a zero-dependency pure-Python (`>= 3.9`) PyPI package (`dislop` and `dislop-mcp`) that verifies Node.js `>= 20`, uses positive Node.js binary detection (skipping Python wrappers and `pyenv`/`asdf`/`mise` shims cleanly), delegates via POSIX `os.execvpe` (preventing orphaned `dislop-mcp` processes on `SIGTERM`) or direct Node/JS invocation on Windows, bundles the Apache-2.0 `LICENSE` in both wheel and sdist, and publishes automatically via PyPI OIDC Trusted Publishing (`skip-existing: true`) in `release.yml`.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

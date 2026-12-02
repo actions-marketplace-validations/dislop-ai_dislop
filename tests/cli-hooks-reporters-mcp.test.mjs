@@ -544,6 +544,7 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
     assert.equal(ioStopLoopGuard.getStderr(), "");
 
     // Cursor `stop` event with `workspace_roots`, `loop_count`, and `status: "aborted"`
+    // Cursor's stop continuation contract expects stdout JSON `{"followup_message": "..."}` with exit `0`.
     const ioCursorStop = makeIo({
       cwd: root,
       cfgDir,
@@ -554,8 +555,11 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
         workspace_roots: [stopDir],
       }),
     });
-    assert.equal(await runCli(["hook"], ioCursorStop), 2);
-    assert.match(ioCursorStop.getStderr(), /final\.md/);
+    assert.equal(await runCli(["hook"], ioCursorStop), 0);
+    assert.equal(ioCursorStop.getStderr(), "");
+    const cursorOut = JSON.parse(ioCursorStop.getStdout());
+    assert.match(cursorOut.followup_message, /final\.md/);
+    assert.match(cursorOut.followup_message, /unfilled-placeholder/);
 
     const ioCursorLoop = makeIo({
       cwd: root,
@@ -568,6 +572,7 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
       }),
     });
     assert.equal(await runCli(["hook"], ioCursorLoop), 0);
+    assert.equal(ioCursorLoop.getStdout(), "");
 
     const ioCursorAborted = makeIo({
       cwd: root,
@@ -580,20 +585,26 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
       }),
     });
     assert.equal(await runCli(["hook"], ioCursorAborted), 0);
+    assert.equal(ioCursorAborted.getStdout(), "");
 
     // 5. `dislop init --hooks [claude|codex|cursor]` defaults to `--mode stop`, supports explicit `--mode post-tool`, rejects invalid `--mode`, and merges cleanly
     const ioDryCursorStop = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["init", "--hooks", "cursor", "--dry-run"], ioDryCursorStop), 0);
     const cursorStopTpl = JSON.parse(ioDryCursorStop.getStdout());
     assert.equal(cursorStopTpl.version, 1);
-    assert.equal(cursorStopTpl.hooks.stop[0].command, "dislop hook");
+    assert.equal(cursorStopTpl.hooks.stop[0].command, "npx --yes dislop hook");
     assert.equal(cursorStopTpl.hooks.afterFileEdit, undefined);
 
     const ioDryCursorPost = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["init", "--hooks", "cursor", "--mode", "post-tool", "--dry-run"], ioDryCursorPost), 0);
     const cursorPostTpl = JSON.parse(ioDryCursorPost.getStdout());
     assert.equal(cursorPostTpl.version, 1);
-    assert.equal(cursorPostTpl.hooks.afterFileEdit[0].command, "dislop hook");
+    assert.equal(cursorPostTpl.hooks.afterFileEdit[0].command, "npx --yes dislop hook");
+
+    const ioDryWarn = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "claude", "--fail-on", "warning", "--dry-run"], ioDryWarn), 0);
+    const claudeWarnTpl = JSON.parse(ioDryWarn.getStdout());
+    assert.equal(claudeWarnTpl.hooks.Stop[0].hooks[0].command, "npx --yes dislop hook --fail-on warning");
 
     // Invalid --mode rejected cleanly with exit 2
     const ioBadMode = makeIo({ cwd: root, cfgDir });
@@ -632,7 +643,7 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
     assert.deepEqual(merged1.permissions, { allow: ["Read"] });
     assert.equal(merged1.hooks.PreToolUse.length, 1);
     assert.equal(merged1.hooks.Stop.length, 1);
-    assert.equal(merged1.hooks.Stop[0].hooks[0].command, "dislop hook");
+    assert.equal(merged1.hooks.Stop[0].hooks[0].command, "npx --yes dislop hook");
     assert.equal(merged1.hooks.PostToolUse, undefined);
 
     // Idempotent second invocation does not duplicate Stop entries
@@ -655,7 +666,7 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
     assert.equal(await runCli(["init", "--hooks", "codex"], ioInitCodex), 0);
     const codexStopCfg = JSON.parse(fs.readFileSync(path.join(root, ".codex", "hooks.json"), "utf8"));
     assert.equal(codexStopCfg.hooks.Stop.length, 1);
-    assert.equal(codexStopCfg.hooks.Stop[0].hooks[0].command, "dislop hook");
+    assert.equal(codexStopCfg.hooks.Stop[0].hooks[0].command, "npx --yes dislop hook");
     assert.equal(codexStopCfg.hooks.PostToolUse, undefined);
 
     assert.equal(

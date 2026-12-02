@@ -189,25 +189,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check whether version is already published on PyPI
-        id: pypi-check
-        run: |
-          PKG_VER="$(python3 -c 'import tomllib; print(tomllib.load(open("packaging/pypi/pyproject.toml", "rb"))["project"]["version"])')"
-          if curl -sf "https://pypi.org/pypi/dislop/${PKG_VER}/json" >/dev/null 2>&1; then
-            echo "dislop ${PKG_VER} is already published on PyPI; skipping duplicate publish."
-            echo "already_published=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "already_published=false" >> "${GITHUB_OUTPUT}"
-          fi
-
       - name: Build Python wheel and sdist
-        if: steps.pypi-check.outputs.already_published != 'true'
         run: |
           python3 -m pip install --upgrade build
           python3 -m build packaging/pypi --outdir dist
 
       - name: Publish to PyPI via OIDC Trusted Publishing
-        if: steps.pypi-check.outputs.already_published != 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/

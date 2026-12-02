@@ -228,6 +228,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
     cwd = process.cwd(),
     env = process.env,
     stdin = process.stdin,
+    stdout = process.stdout,
     stderr = process.stderr,
   } = io;
 
@@ -280,6 +281,16 @@ export async function runHookCommand(positionals, flags, io = {}) {
     eventNameLower === "agent_stop" ||
     eventNameLower === "turn_stop" ||
     (!toolName && ("stop_hook_active" in payload || "stopHookActive" in payload));
+
+  const isCursorStopEvent =
+    isStopEvent &&
+    (eventNameRaw === "stop" ||
+      Array.isArray(payload.workspace_roots) ||
+      Array.isArray(payload.workspaceRoots) ||
+      typeof payload.loop_count === "number" ||
+      typeof payload.loopCount === "number" ||
+      typeof payload.conversation_id === "string" ||
+      typeof payload.generation_id === "string");
 
   if (isStopEvent) {
     const loopCount =
@@ -440,6 +451,10 @@ export async function runHookCommand(positionals, flags, io = {}) {
   });
 
   const agentOutput = formatAgentReports(failingResults.length > 0 ? failingResults : results);
+  if (isCursorStopEvent) {
+    stdout.write(`${JSON.stringify({ followup_message: agentOutput.trim() })}\n`);
+    return 0;
+  }
   if (agentOutput) {
     stderr.write(agentOutput);
   }

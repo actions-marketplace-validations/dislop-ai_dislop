@@ -12,8 +12,11 @@ from typing import Sequence
 from . import __version__
 
 MIN_NODE_MAJOR = 20
-LAUNCHER_ENV_GUARD = "DISLOP_PYPI_LAUNCHER_ACTIVE"
 _NODE_VERSION_RE = re.compile(r"^v?(\d+)(?:\.\d+)*")
+_WINDOWS_JS_REF_RE = re.compile(
+    r"""(?:"([^"\r\n]*?(?:dislop(?:-mcp)?\.mjs|npx-cli\.js))"|'([^'\r\n]*?(?:dislop(?:-mcp)?\.mjs|npx-cli\.js))'|([^\s"'`]+?(?:dislop(?:-mcp)?\.mjs|npx-cli\.js)))""",
+    re.IGNORECASE,
+)
 
 
 def _launcher_version_line() -> str:
@@ -27,12 +30,12 @@ def _parse_node_major(raw_version: str) -> int | None:
     return int(match.group(1))
 
 
-def _detect_node(path_env: str | None) -> tuple[str | None, int | None]:
+def _detect_node(path_env: str | None) -> tuple[str | None, str | None, int | None]:
     if not path_env:
-        return (None, None)
+        return (None, None, None)
     node_bin = shutil.which("node", path=path_env)
     if not node_bin:
-        return (None, None)
+        return (None, None, None)
     try:
         proc = subprocess.run(
             [node_bin, "--version"],
@@ -41,112 +44,134 @@ def _detect_node(path_env: str | None) -> tuple[str | None, int | None]:
             timeout=5,
             check=False,
         )
-    except OSError:
-        return (None, None)
-    except subprocess.TimeoutExpired:
-        return (None, None)
+    except (OSError, subprocess.TimeoutExpired):
+        return (node_bin, None, None)
     if proc.returncode != 0:
-        return (None, None)
+        return (node_bin, None, None)
     raw = proc.stdout.strip()
-    return (raw, _parse_node_major(raw))
+    return (node_bin, raw, _parse_node_major(raw))
 
 
-def _is_self_or_python_launcher(candidate: str) -> bool:
+def _resolve_windows_shim_js(shim_path: str, expected_script: str) -> str | None:
+    try:
+        with open(shim_path, "rb") as handle:
+            content = handle.read(4096).decode("utf-8", errors="ignore")
+    except OSError:
+        return None
+
+    shim_dir = os.path.dirname(os.path.abspath(shim_path))
+    for match in _WINDOWS_JS_REF_RE.finditer(content):
+        raw_ref = (match.group(1) or match.group(2) or match.group(3) or "").strip()
+        if not raw_ref:
+            continue
+        cleaned = re.sub(r"^%dp0%[\\/]*", "", raw_ref, flags=re.IGNORECASE)
+        cleaned = re.sub(r"^\$basedir[\\/]*", "", cleaned, flags=re.IGNORECASE)
+        cleaned = cleaned.replace("/", os.sep).replace("\\", os.sep)
+        if not cleaned.lower().endswith(expected_script.lower()):
+            continue
+        resolved = cleaned if os.path.isabs(cleaned) else os.path.normpath(os.path.join(shim_dir, cleaned))
+        if os.path.isfile(resolved):
+            return resolved
+    return None
+
+
+def _is_verified_node_posix_binary(candidate: str) -> bool:
     try:
         real_candidate = os.path.realpath(candidate)
     except OSError:
-        return True
+        return False
 
-    if sys.argv and sys.argv[0]:
-        try:
-            if os.path.exists(sys.argv[0]) and real_candidate == os.path.realpath(sys.argv[0]):
-                return True
-        except OSError:
-            pass
+    if not os.path.isfile(real_candidate) or not os.access(candidate, os.X_OK):
+        return False
 
     try:
         with open(real_candidate, "rb") as handle:
             head = handle.read(512)
     except OSError:
-        return True
+        return False
 
     if head.startswith(b"#!"):
         first_line = head.splitlines()[0].lower()
-        if b"node" in first_line:
-            return False
-        if b"python" in first_line:
-            return True
+        return b"node" in first_line
 
-    if b"dislop.cli" in head or b"from dislop" in head or b"import dislop" in head:
-        return True
-
-    if os.name == "nt" and head.startswith(b"MZ"):
-        try:
-            if os.path.dirname(real_candidate) == os.path.dirname(os.path.realpath(sys.executable)):
-                return True
-        except OSError:
-            pass
-
-    return False
+    return real_candidate.lower().endswith((".mjs", ".js", ".cjs"))
 
 
-def _candidate_names(binary_name: str) -> list[str]:
-    if os.name != "nt":
-        return [binary_name]
-    pathext = os.environ.get("PATHEXT", ".CMD;.BAT;.EXE")
-    exts = [ext.strip() for ext in pathext.split(os.pathsep) if ext.strip()]
-    names: list[str] = []
-    for ext in exts:
-        names.append(f"{binary_name}{ext.lower()}")
-        names.append(f"{binary_name}{ext.upper()}")
-    names.append(binary_name)
-    return names
-
-
-def _find_native_binary(binary_name: str, path_env: str | None) -> str | None:
-    if not path_env or os.environ.get(LAUNCHER_ENV_GUARD) == "1":
+def _find_native_command(
+    binary_name: str, path_env: str | None, node_bin: str
+) -> list[str] | None:
+    if not path_env:
         return None
-    names = _candidate_names(binary_name)
+
+    expected_script = "dislop-mcp.mjs" if binary_name == "dislop-mcp" else "dislop.mjs"
+
+    if os.name == "nt":
+        # Positive Windows detection: accept only npm .cmd/.bat/.ps1 shims pointing to Node dislop(.mjs)
+        # and invoke [node_bin, entry_js] directly so cmd.exe never parses user args (e.g. `&`).
+        # Never accept unverified PE `.exe` launchers (pip/uv tool/pipx Python shims).
+        shim_names = [f"{binary_name}.cmd", f"{binary_name}.bat", f"{binary_name}.ps1"]
+        for directory in path_env.split(os.pathsep):
+            if not directory:
+                continue
+            for name in shim_names:
+                candidate = os.path.join(directory, name)
+                if not os.path.isfile(candidate):
+                    continue
+                entry_js = _resolve_windows_shim_js(candidate, expected_script)
+                if entry_js:
+                    return [node_bin, entry_js]
+        return None
+
     for directory in path_env.split(os.pathsep):
         if not directory:
             continue
-        for name in names:
-            candidate = os.path.join(directory, name)
-            if not os.path.isfile(candidate):
-                continue
-            if os.name != "nt" and not os.access(candidate, os.X_OK):
-                continue
-            if _is_self_or_python_launcher(candidate):
-                continue
-            return candidate
+        candidate = os.path.join(directory, binary_name)
+        if not os.path.isfile(candidate):
+            continue
+        if _is_verified_node_posix_binary(candidate):
+            return [candidate]
     return None
+
+
+def _resolve_npx_prefix(path_env: str | None, node_bin: str) -> list[str] | None:
+    npx_bin = shutil.which("npx", path=path_env)
+    if not npx_bin:
+        return None
+
+    if os.name == "nt" and npx_bin.lower().endswith((".cmd", ".bat")):
+        npx_dir = os.path.dirname(os.path.abspath(npx_bin))
+        direct_cli = os.path.join(npx_dir, "node_modules", "npm", "bin", "npx-cli.js")
+        if os.path.isfile(direct_cli):
+            return [node_bin, direct_cli]
+        resolved = _resolve_windows_shim_js(npx_bin, "npx-cli.js")
+        if resolved:
+            return [node_bin, resolved]
+
+    return [npx_bin]
 
 
 def _build_command(
     binary_name: str, args: list[str], path_env: str | None
 ) -> tuple[list[str] | None, str | None]:
-    if os.environ.get(LAUNCHER_ENV_GUARD) == "1":
-        return (None, "could not resolve native dislop or npx without recursion")
-
-    raw_ver, major = _detect_node(path_env)
-    if major is None:
+    node_bin, raw_ver, major = _detect_node(path_env)
+    if major is None or not node_bin:
         detail = f"unrecognized node version: {raw_ver}" if raw_ver else "node was not found on PATH"
         return (None, detail)
     if major < MIN_NODE_MAJOR:
         return (None, f"found node {raw_ver}")
 
-    native_bin = _find_native_binary(binary_name, path_env)
-    if native_bin:
-        return ([native_bin, *args], None)
+    native_cmd = _find_native_command(binary_name, path_env, node_bin)
+    if native_cmd:
+        return ([*native_cmd, *args], None)
 
-    npx_bin = shutil.which("npx", path=path_env)
-    if not npx_bin:
+    npx_prefix = _resolve_npx_prefix(path_env, node_bin)
+    if not npx_prefix:
         return (None, "npx was not found on PATH")
 
     package_spec = f"dislop@{__version__}"
     if binary_name == "dislop-mcp":
-        return ([npx_bin, "--yes", "--package", package_spec, "dislop-mcp", *args], None)
-    return ([npx_bin, "--yes", package_spec, *args], None)
+        return ([*npx_prefix, "--yes", "--package", package_spec, "dislop-mcp", *args], None)
+    return ([*npx_prefix, "--yes", package_spec, *args], None)
 
 
 def _print_missing_runtime_error(reason: str, binary_name: str) -> None:
@@ -179,10 +204,17 @@ def _delegate(binary_name: str, argv: Sequence[str] | None = None) -> int:
         )
         return 2
 
-    child_env = os.environ.copy()
-    child_env[LAUNCHER_ENV_GUARD] = "1"
+    if os.name == "posix":
+        sys.stdout.flush()
+        sys.stderr.flush()
+        try:
+            os.execvpe(cmd[0], cmd, os.environ.copy())
+        except OSError as exc:
+            _print_missing_runtime_error(str(exc), binary_name)
+            return 2
+
     try:
-        proc = subprocess.run(cmd, env=child_env, check=False)
+        proc = subprocess.run(cmd, env=os.environ.copy(), check=False)
     except KeyboardInterrupt:
         return 130
     except OSError as exc:

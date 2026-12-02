@@ -13,7 +13,7 @@ examples_en:
   - "Audit this article to remove AI filler, grand intros, and pull-quote closers while keeping every fact intact"
   - "Rewrite this weekly report and proposal in plain prose, clear placeholders, and verify all figures stay intact"
   - "Check my slides, Word report, and web prototype for raw Markdown leaks, word-walls, and dead links"
-version: 1.2.0
+version: 1.2.1
 author: "dislop-ai"
 ---
 
