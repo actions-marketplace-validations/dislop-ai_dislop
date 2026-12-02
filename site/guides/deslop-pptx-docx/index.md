@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-11-23
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)
@@ -46,7 +46,7 @@ Keep confidential quarterly decks and internal memos on your machine using the z
 npx --yes dislop check proposal.docx board-deck.pptx summary.pdf
 
 # Check PowerPoint slides with explicit slide-deck packs and warning gate
-npx --yes dislop check board-deck.pptx --pack common/slide-deck,en/slide-deck --no-llm --fail-on warning
+npx --yes dislop check board-deck.pptx --pack common/modality/slide-deck,en/modality/slide-deck --no-llm --fail-on warning
 ```
 
 If an archive is corrupted, password-locked, or exported as an unreadable scan with zero selectable text, `dislop` prints `[SKIP]` or a coverage warning (exiting `2` on single-file runs) instead of pretending the file passed with `0` issues.

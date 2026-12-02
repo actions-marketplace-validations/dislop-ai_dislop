@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Deletion Test & Anti-Slop Editing Loop

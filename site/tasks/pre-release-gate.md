@@ -1,14 +1,14 @@
 ---
 content-type: reference-data
 task: pre-release-gate
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Task Bundle: Pre-Release Objective Gate & CI
 
 Use this bundle when gating pull requests, release docs, or agent-produced Office/PDF deliverables with zero subjective style noise.
 
-## 1. Objective Invariants (`common/artifact-qa`, `en/artifact-qa`, `zh/artifact-qa`)
+## 1. Objective Invariants (`common/core/artifact-qa`, `en/core/artifact-qa`, `zh/core/artifact-qa`)
 
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.

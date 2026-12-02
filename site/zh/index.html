@@ -73,17 +73,17 @@
       "name": "dislop",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows, Web",
-      "softwareVersion": "1.1.3",
+      "softwareVersion": "1.2.0",
       "url": "https://dislop.com/zh/",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "installUrl": "https://www.npmjs.com/package/dislop",
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/llms.txt",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "可插拔的内容与交付物检查器（Node.js 零依赖微内核），内置 11 套模块化规则包与 90 条核验工具清单，支持双轨 CI 门禁与本地离线检查。",
+      "description": "可插拔的内容与交付物检查器（Node.js 零依赖微内核），内置 16 套模块化规则包（5 core、6 modality、5 genre）与 90 条核验工具清单，支持双轨 CI 门禁、dislop hook 与本地离线检查。",
       "featureList": [
-        "Node.js 零外部依赖微内核，内置 11 套规则包覆盖 Markdown、网页界面、Word、PPT 和 PDF",
-        "双轨退出码机制区分 CI 阻塞硬伤（Defect）与非阻塞散文建议（Suggestion）",
+        "Node.js 零外部依赖微内核，内置 16 套规则包（含 tech-doc、essay 与 zh/genre/wechat-im）离线覆盖 Markdown、HTML、Word、PPT 和 PDF",
+        "双轨退出码机制区分 CI 阻塞硬伤（Defect）与非阻塞散文建议（Suggestion），支持 dislop hook 自动复核",
         "改后核验保留数字、单位、链接、代码块与实体，防篡改",
         "支持本地 CLI、纯 Markdown Skill、本地 stdio MCP 及远程 MCP"
       ],
@@ -162,7 +162,7 @@
       <a class="brand-lockup" href="#top">
         <img src="../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI 味检查</span> · <span class="brand-ver">v1.1.3</span></span>
+        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI 味检查</span> · <span class="brand-ver">v1.2.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -437,7 +437,7 @@
             </li>
             <li>
               <h3 data-i18n="surf.w2Title">开源本地 CLI 与插件</h3>
-              <p data-i18n="surf.w2Desc">Node.js 20+ 零外部依赖微内核，内置 11 套模块化规则包，支持 .dislop.json 分目录覆盖与 .dislop/rules.json 自定义规则。断网也能查文档、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。</p>
+              <p data-i18n="surf.w2Desc">Node.js 20+ 零外部依赖微内核，内置 16 套模块化规则包（5 core、6 modality、5 genre，含 tech-doc、essay、zh/genre/wechat-im），支持 dislop hook、.dislop.json 分目录覆盖与 .dislop/rules.json 自定义规则。断网也能查文档、HTML、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">官方云端 MCP 与网页工作台</h3>
@@ -1732,8 +1732,8 @@
           <p class="pricing-sub" data-i18n="price.t1Sub">适合稿子不能上传的场景，比如内网和私有仓库。代码和规则都开源。</p>
           <ul class="pricing-list">
             <li data-i18n="price.t1F1">纯文档 Agent Skill（不含脚本）、Node.js 零依赖 CLI 与本地 stdio MCP（Apache-2.0）</li>
-            <li data-i18n="price.t1F2">全量内置 11 套模块化规则包，离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF</li>
-            <li data-i18n="price.t1F3">双轨 CI 门禁（Defect vs Suggestion）、.dislop.json 分目录覆盖、事实核验（verify）与本地 Ollama / 个人文风</li>
+            <li data-i18n="price.t1F2">全量内置 16 套模块化规则包（5 core、6 modality、5 genre），离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF</li>
+            <li data-i18n="price.t1F3">双轨 CI 门禁（Defect vs Suggestion）、dislop hook、.dislop.json 分目录覆盖、事实核验（verify）与本地 Ollama / 个人文风</li>
             <li data-i18n="price.t1F4">零联网零上传；开发者也可配自有密钥（BYOK）或通过 dislop/sdk 自定义插件包</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">

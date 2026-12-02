@@ -125,7 +125,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.1.3</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.2.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -220,7 +220,7 @@ good: ## Q3 Net Retention Rose from 88% to 94%</code></pre>
 npx --yes dislop check proposal.docx board-deck.pptx summary.pdf
 
 # Check PowerPoint slides with explicit slide-deck packs and warning gate
-npx --yes dislop check board-deck.pptx --pack common/slide-deck,en/slide-deck --no-llm --fail-on warning</code></pre>
+npx --yes dislop check board-deck.pptx --pack common/modality/slide-deck,en/modality/slide-deck --no-llm --fail-on warning</code></pre>
 
 <p>If an archive is corrupted, password-locked, or exported as an unreadable scan with zero selectable text, <code>dislop</code> prints <code>[SKIP]</code> or a coverage warning (exiting <code>2</code> on single-file runs) instead of pretending the file passed with <code>0</code> issues.</p>
 

@@ -1,25 +1,25 @@
 ---
 content-type: reference-data
-version: 1.1.3
-snapshot: 2026-11-26
+version: 1.2.0
+snapshot: 2026-12-02
 ---
 
 # Roadmap
 
 [简体中文](./roadmap.zh-CN.md) · [Product Brief](./methodology/product-brief.md)
 
-Last updated: `2026-11-26` · Current baseline: `v1.1.3` (Node.js Micro-Kernel Linter · `dislop.com` live)
+Last updated: `2026-12-02` · Current baseline: `v1.2.0` (Node.js Micro-Kernel Linter · `dislop.com` live)
 
 This roadmap tracks what `dislop` ships today, how we expand from coding agents and CI pipelines to office agents and human writers, and the open design questions we decide together in [GitHub Discussions](https://github.com/dislop-ai/dislop/discussions) or [Issues](https://github.com/dislop-ai/dislop/issues).
 
 ---
 
-## 1. Where We Are (`v1.1.3` Shipped)
+## 1. Where We Are (`v1.2.0` Shipped)
 
 | Area | Shipped today | Key files |
 |---|---|---|
 | Micro-Kernel & SDK (`dislop/sdk`) | Zero-dependency Node.js (`>= 20.0.0`, ESM) 7-step linter kernel with walk-up `.dislop.json` `overrides`, declarative `.dislop/rules.json` rules, `extraPacks`, Dual-Track exit arbitration (`Defect` vs `Suggestion`), interactive hunk `dislop fix`, `dislop verify` Dual Fact Gate, `dislop packs lint` security validator, and opt-in local dev `dislop worklog` | `src/kernel/`, `src/runtime/`, `src/commands/`, `src/sdk/` |
-| 11 Modular Packs | Strictly single-language separated stage-gated Packs (`common`, `en`, `zh` × `artifact-qa`, `prose`, `web-ui`, `slide-deck`) combining deterministic `scripts/*.mjs` checks and lazy-loaded `prompts/*.md` rules | `packs/`, `scripts/verify-packs-security.mjs` |
+| 16 Modular Packs | Strictly single-language separated 3-level stage-gated Packs (`5 core`, `6 modality`, `5 genre` incl. `tech-doc`, `essay`, `zh/genre/wechat-im`) combining deterministic `scripts/*.mjs` checks and lazy-loaded `prompts/*.md` rules | `packs/`, `scripts/verify-packs-security.mjs` |
 | Formats & Patching | `.md`, `.mdx`, `.txt`, `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.docx`, `.pptx`, `.pdf` (incl. `FlateDecode`, `ASCII85Decode`, `ASCIIHexDecode`, `/ObjStm`, `/ToUnicode`, XObject form recursion, `/URI` links), and `.png`/`.jpg`/`.webp` (incl. lossless OOXML patching) | `src/document/`, `src/fact-gate/` |
 | 3-Tier Local-First Routing | Offline deterministic checks + Tier 3 local Ollama (`dislop model pull`), Tier 2 BYOK (`--engine byok --provider openai\|anthropic\|gemini`), Tier 1 Official Cloud (`dislop login`), and local stdio MCP (`dislop mcp` / `dislop-mcp`) | `src/runtime/router.mjs`, `src/runtime/providers/`, `src/mcp/` |
 | Website & Workbench | Single-domain `dislop.com/` native English root (`x-default`) + `/zh/` native Chinese subpath (`301` on legacy `/en/*`), offline tab workbench, bilingual guides, rule encyclopedia, and `/llms.txt` discovery | `site/` |
@@ -78,8 +78,8 @@ Goal: keep the 90-entry directory accurate, neutral, and easy to filter in both 
 
 - **Open source (`dislop-ai/dislop`, Apache-2.0)**:
   - Markdown `SKILL.md` and `./references/*.md`
-  - Zero-dependency Node.js CLI, SDK, local stdio MCP, and `11` stage-gated Packs (`common/*`, `en/*`, `zh/*`)
-  - Offline workbench, `Awesome Anti-Slop`, and `dislop-bench v3`
+  - Zero-dependency Node.js CLI, SDK, local stdio MCP, `dislop hook`, and `16` stage-gated Packs (`5 core`, `6 modality`, `5 genre`)
+  - Offline workbench, `Awesome Anti-Slop`, and `dislop-bench v3` (`115` multimodal samples)
 - **Closed source (`dislop-cloud`)**: Official Cloud MCP (`https://dislop.com/mcp`), multi-model pipelines, and format-preserving cloud `.docx` / `.pptx` workflows.
 
 - [x] **Phase 0 (Live Hosted Cloud, Account Hub & Sign-In)**: `dislop-cloud` live at `https://dislop.com/mcp` and `/api/v1/*` with 30 free monthly credits and OAuth / OTP sign-in.

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-11-23
-version: 1.1.3
+version: 1.2.0
 ---
 
 # 把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.1.3
+      - uses: dislop-ai/dislop@v1.2.0
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error
@@ -82,7 +82,7 @@ jobs:
 针对特定目录或场景，也可在 `.dislop.json` 里按目录配 `overrides`，或显式传入本地规则包：
 
 ```bash
-npx --yes dislop check docs/ postmortems/ --pack common/artifact-qa,zh/prose --no-llm --fail-on warning
+npx --yes dislop check docs/ postmortems/ --pack common/core/artifact-qa,zh/core/prose --no-llm --fail-on warning
 ```
 
 ![dislop CLI 本地离线检查：原稿退出码 1 与清理后退出码 0](demo:cli-check)

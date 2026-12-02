@@ -1,34 +1,34 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "skills": [
     {
       "name": "dislop",
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:6875695221f2d928297844e42e54cc2d5fc9264506fa13923c6ecfe6eaa1eec3",
+      "digest": "sha256:209ab35b0e1fc51132c82ca51ab15a9d59e95f18101af613fa4a8c654660b7c0",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
           "name": "work-docs",
           "url": "https://dislop.com/tools/references/work-docs.md",
-          "digest": "sha256:fa6d5a4b76906696e8599539437fda9998c49c13becce9b9f749fa5adc542e5e"
+          "digest": "sha256:79105653c4220dcbcd4dfd57df6a5189e6732f464cc5973650cb727c9b9b9edc"
         },
         {
           "name": "work-docs.zh-CN",
           "url": "https://dislop.com/tools/references/work-docs.zh-CN.md",
-          "digest": "sha256:9d77aea0b3cf1aa814274e54735f6ba59e47e381790c67dbc31dfe4d1330b0b6"
+          "digest": "sha256:af42033deaedaa0de7517a1d8b0f1cb59946489689ed36424272aff0c0787ddf"
         },
         {
           "name": "essay",
           "url": "https://dislop.com/tools/references/essay.md",
-          "digest": "sha256:4d67cc30248dd912d825b840a194bf380c50ebf454365b083226c4ab384e49d6"
+          "digest": "sha256:39c559500091b311eb859d74aad25e882ab901e99c304fd0e805e095d9971d76"
         },
         {
           "name": "essay.zh-CN",
           "url": "https://dislop.com/tools/references/essay.zh-CN.md",
-          "digest": "sha256:25b7eef66e3888676d86f23897d0b9dd85ead4a36998608408d256c9b2c08822"
+          "digest": "sha256:c7094603d71292638fc76e16a9abccc80c0b2703d7690eb421abe7068bd46678"
         },
         {
           "name": "office",
@@ -43,12 +43,12 @@
         {
           "name": "web-ui",
           "url": "https://dislop.com/tools/references/web-ui.md",
-          "digest": "sha256:719e1ac46d2bd264631d57eb4dffdabe6b132cecf1f17576f6d6b59b7f7a3de0"
+          "digest": "sha256:970f616ce7dac7ea87e391adba54709d438f3a27c86d43a7cda5696aaecef709"
         },
         {
           "name": "web-ui.zh-CN",
           "url": "https://dislop.com/tools/references/web-ui.zh-CN.md",
-          "digest": "sha256:4cc0755958beda5a35f1eaeddb2a173fa70f87993edc924bc044cca6ff365f79"
+          "digest": "sha256:f916381937ad4a24f0d6a57b6db3854dbd7e12def5e1fb86cba1f24abbcd7152"
         }
       ]
     },
@@ -57,7 +57,7 @@
       "type": "skill-md",
       "description": "Audit Markdown docs, READMEs, RFCs, and release notes for delivery Defects and editorial anti-slop Suggestions using dislop.",
       "url": "https://dislop.com/tools/skills/deslop-docs.md",
-      "digest": "sha256:4d7aa3b8a2e7095d09de9ebe8a925c976a72d7e5621c0cd30781a69d676199d8",
+      "digest": "sha256:64bcd0e561c19b12e135618977c8442fac9730f69b9d8735d39e05836cfab7c8",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-docs"
     },
     {
@@ -73,7 +73,7 @@
       "type": "skill-md",
       "description": "Inspect HTML, CSS, JSX, TSX, and SVG files for dead placeholder links, unexplained disabled buttons, pill-badge soup, and stock neon gradients.",
       "url": "https://dislop.com/tools/skills/deslop-web-ui.md",
-      "digest": "sha256:ae16982a50cd1be1abf112fb3d5bfaa4e6385d15dc5fc4ec3de7009a2d234878",
+      "digest": "sha256:f75019bf391833f4ee2afb700305eca96a26f7d5382d924016934cb1c4f11fe6",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-web-ui"
     },
     {

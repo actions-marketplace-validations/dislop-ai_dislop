@@ -1,12 +1,12 @@
 ---
 content-type: reference-data
-version: 1.1.3
-snapshot: 2026-11-26
+version: 1.2.0
+snapshot: 2026-12-02
 ---
 
 # dislop — Cutting AI slop is real productivity.
 
-A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>= 20`) micro-kernel. It pairs `11` modular stage-gated Packs with Dual-Track CI enforcement (`Defect` vs. `Suggestion`), Dual Fact Gate verification (`dislop verify`), 3-Tier local-first routing (`local` / `byok` / `cloud`), and 90 curated anti-slop tools across docs, web UI, PDF, `.docx`, `.pptx`, and images.
+A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>= 20`) micro-kernel. It pairs `16` modular stage-gated Packs (`5 core`, `6 modality`, `5 genre` including `tech-doc`, `essay`, and `zh/genre/wechat-im`) with Dual-Track CI enforcement (`Defect` vs. `Suggestion`), `dislop hook` post-edit checks, Dual Fact Gate verification (`dislop verify`), 3-Tier local-first routing (`local` / `byok` / `cloud`), and 90 curated anti-slop tools across docs, web UI, PDF, `.docx`, `.pptx`, and images.
 
 - Product brief (EN/ZH): https://dislop.com/methodology/product-brief.md
 - Runtime dependencies: 0 (pure-Markdown Skill and offline deterministic CLI run with zero uploads)
@@ -22,17 +22,17 @@ A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>
 
 | Target | Formats / Scope | Status |
 |---|---|---|
-| Writing, Specs, RFCs & Copy | `.md`, `.mdx`, `.txt` (`common/artifact-qa`, `en/prose`, `zh/prose`, custom `.dislop/rules.json`) | LIVE `v1.1.3` |
-| Word, PowerPoint & Slides | `.docx`, `.pptx`, landscape `.pdf` (OOXML lossless patching, XObject PDF expansion, layout monotony & type scale) | LIVE `v1.1.3` |
-| Web UI, SVG & Images | `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.png`, `.jpg`, `.webp` (`data-dislop-ignore`, dead controls, workflow residue) | LIVE `v1.1.3` |
-| Config, Overrides & Fact Gate | Walk-up `.dislop.json` `overrides`, `dislop fix`, `dislop verify`, `dislop packs lint` | LIVE `v1.1.3` |
-| Local & Semantic Routing | 3-Tier `local` (Ollama `dislop model pull`), `byok`, `cloud` (`dislop login`), plus `dislop voice` | LIVE `v1.1.3` |
+| Writing, Specs, RFCs & Copy | `.md`, `.mdx`, `.txt` (`common/core/artifact-qa`, `en/core/prose`, `zh/core/prose`, opt-in `genre`: `tech-doc`, `essay`, `zh/genre/wechat-im`, custom `.dislop/rules.json`) | LIVE `v1.2.0` |
+| Word, PowerPoint & Slides | `.docx`, `.pptx`, portrait & landscape `.pdf` (OOXML headers/footers/notes & lossless patching, Chrome/Playwright PDF glyph de-spacing, XObject PDF expansion, layout monotony & type scale) | LIVE `v1.2.0` |
+| Web UI, SVG & Images | `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.png`, `.jpg`, `.webp` (`data-dislop-ignore`, dead controls, zero-browser UI guards, workflow residue) | LIVE `v1.2.0` |
+| Config, Hooks & Fact Gate | Walk-up `.dislop.json` `overrides`, `dislop hook` (`init --hooks`), `dislop fix`, `dislop verify`, `dislop packs lint` | LIVE `v1.2.0` |
+| Local & Semantic Routing | 3-Tier `local` (Ollama `dislop model pull`), `byok`, `cloud` (`dislop login`), plus `dislop voice` | LIVE `v1.2.0` |
 | Git Diffs & PRs | `--changed`, `--since <ref>`, `action.yml`, & SARIF 2.1.0 | LIVE (diff check) · Roadmap (code AST) |
 
 ## Rule Layers
 
 1. **`Defect` (`error` / `warning`, `Exit Code 1`)**: Deterministic checks in `scripts/*.mjs` flagging leftover chatbot wrappers, unfilled placeholders, local user paths, raw Markdown pasted into `.docx`/`.pptx`, dead `href="#"` controls, and shrunk OOXML autofit text.
-2. **`Suggestion` (`strong` / `moderate` / `hint`, `Exit Code 0`)**: High-restraint editorial probes and lazy-loaded prompts (`en/prose`, `zh/prose`, `en/slide-deck`, `zh/slide-deck`, `common/web-ui`) that never break CI builds while surfacing hollow framing and template chrome.
+2. **`Suggestion` (`strong` / `moderate` / `hint`, `Exit Code 0`)**: High-restraint editorial probes and lazy-loaded prompts (`en/core/prose`, `zh/core/prose`, `en/modality/slide-deck`, `zh/modality/slide-deck`, `common/modality/web-ui`) that never break CI builds while surfacing hollow framing and template chrome.
 
 ## Resource Pillars
 

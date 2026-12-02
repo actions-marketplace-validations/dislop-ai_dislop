@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: business-doc
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Task Bundle: Business Brief & Technical Proposal

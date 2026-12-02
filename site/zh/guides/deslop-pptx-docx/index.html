@@ -128,7 +128,7 @@
       <a class="brand-lockup" href="../../../zh/">
         <img src="../../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.1.3</span></span>
+        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.2.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -223,7 +223,7 @@ good: ## 三季度新客首周流失率从 34% 降至 19%</code></pre>
 npx --yes dislop check report.docx deck.pptx slides.pdf
 
 # 显式启用幻灯片规则包并开启 warning 阻断
-npx --yes dislop check deck.pptx --pack common/slide-deck,zh/slide-deck --no-llm --fail-on warning</code></pre>
+npx --yes dislop check deck.pptx --pack common/modality/slide-deck,zh/modality/slide-deck --no-llm --fail-on warning</code></pre>
 
 <p>如果文件本身已损坏、加密或扫描 PDF 完全没有可选文字，<code>dislop</code> 会如实输出 <code>[SKIP]</code> 或覆盖率警告（单文件返回退出码 <code>2</code>），不会假装报成“0 处问题”。</p>
 
