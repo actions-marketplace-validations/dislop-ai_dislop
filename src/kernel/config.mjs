@@ -93,7 +93,7 @@ const VALID_FAIL_ON_MODES = new Set(["none", "error", "warning"]);
 const VALID_RULE_SEVERITIES = new Set(["off", "error", "warning", "strong", "moderate", "hint"]);
 const VALID_REPORT_LANGS = new Set(["auto", "en", "zh"]);
 const VALID_MODALITY_SET = new Set(VALID_MODALITIES);
-export const BUILTIN_GENRES = Object.freeze(["tech-doc", "essay", "wechat-im"]);
+export const BUILTIN_GENRES = Object.freeze(["tech-doc", "essay", "wechat-im", "social-post"]);
 const LANG_TOKEN_RE = /^[a-z]{2,8}(?:-[a-z0-9]{2,8})*$/;
 const GENRE_TOKEN_RE = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 
@@ -282,7 +282,7 @@ export function normalizeGenreValue(raw, label = "genre") {
   for (const tok of tokens) {
     if (!GENRE_TOKEN_RE.test(tok)) {
       throw new DislopConfigError(
-        `Invalid ${label} token '${tok}' (expected 'auto' or alphanumeric/hyphen genre names like 'tech-doc', 'essay', 'wechat-im')`,
+        `Invalid ${label} token '${tok}' (expected 'auto' or alphanumeric/hyphen genre names like 'tech-doc', 'essay', 'wechat-im', 'social-post')`,
       );
     }
   }

@@ -13,7 +13,7 @@ npx --yes dislop check slop-samples/zh-CN.md
 ## 它怎么工作
 
 - 遗留的 AI 客套寒暄、`[公司名称]` / `[TODO]` 占位符、`[oaicite:1]` 引用残片、空链接/死链、漏进 Word/PPT 的裸 Markdown 归为硬伤 `Defect`（未解决返回退出码 `1`）。宏大空话、句首铺垫、“不是……而是……”等文风提醒归为文风建议 `Suggestion`（始终返回退出码 `0`，不打断 CI）。
-- 16 套内置规则包放在 `packs/<语言或通用域>/<core|modality|genre>/<名称>` 下（覆盖 `common/*`、`zh/*`、`en/*`）。基础包（`artifact-qa`、`prose`）、格式包（`web-ui`、`slide-deck`）以及按需开启的体裁包（`tech-doc`、`essay`，以及面向中文微信与即时沟通文案的 `wechat-im`）按当前文件按需加载。
+- 17 套内置规则包放在 `packs/<语言或通用域>/<core|modality|genre>/<名称>` 下（覆盖 `common/*`、`zh/*`、`en/*`）。基础包（`artifact-qa`、`prose`）、格式包（`web-ui`、`slide-deck`）以及按需开启的体裁包（`tech-doc`、`essay`、英文社媒短帖包 `social-post`，以及中文微信与即时沟通包 `wechat-im`）按当前文件按需加载。
 - 默认 `--engine local` 毫秒级跑完离线规则，零外网上传；装了 [Ollama](https://ollama.com) 还可以拉取本地小模型（`dislop model pull`）。需要更深层语义排查时，再按需切到 `--engine byok`（OpenAI 兼容接口、Anthropic、Gemini、本地代理）或 `--engine cloud`（`dislop login`），首次外发域名会先弹确认。
 - `dislop verify` 把修改后的稿子和原稿或 `git HEAD` 逐项比对，确认数字、单位、百分比、网址、行内代码、专有名词以及增减方向没有被改丢或改反。
 
@@ -27,7 +27,7 @@ npx --yes dislop check slop-samples/zh-CN.md
 
 - 默认正文规则只标“删掉也不丢任何事实的空话”和“结构固定的 AI 套话壳”。
 - 只要句子落在了具体事实或业务动作上，不会因为出现某个抽象动词就误报。
-- 体裁规则（`--genre tech-doc`、`--genre essay`、`--genre wechat-im`）默认不强开，技术方案不会按散文标准来审，群聊短消息也不会按长文来判。
+- 体裁规则（`--genre tech-doc`、`--genre essay`、`--genre social-post`、`--genre wechat-im`）默认不强开，技术方案不会按散文或短帖标准来审，群聊短消息也不会按长文来判。
 
 ## 快速上手
 
@@ -440,7 +440,7 @@ dislop mcp                                  启动本地 stdio MCP 服务（亦�
 常用参数：
 
 - `--fail-on <none|error|warning>` 控制确定性 `Defect` 的 CI 退出码阈值（`Suggestion` 始终返回 `0`）。
-- `--doc-lang <auto|en,zh,...>`、`--report-lang <auto|en|zh>`、`--modality <auto|prose,document,web-ui,slide-deck>` 与 `--genre <auto|tech-doc,essay,wechat-im>` 按维度选择规则包（支持逗号分隔）。旧参数 `--lang <val>` 保留为向后兼容别名，自动映射到 `--doc-lang`（以及 `en`/`zh` 的 `--report-lang`）并在 `stderr` 打印一行弃用提示。
+- `--doc-lang <auto|en,zh,...>`、`--report-lang <auto|en|zh>`、`--modality <auto|prose,document,web-ui,slide-deck>` 与 `--genre <auto|tech-doc,essay,social-post,wechat-im>` 按维度选择规则包（支持逗号分隔）。旧参数 `--lang <val>` 保留为向后兼容别名，自动映射到 `--doc-lang`（以及 `en`/`zh` 的 `--report-lang`）并在 `stderr` 打印一行弃用提示。
 - `--format <text|diff|json|agent|sarif|github>` 指定输出格式（`github` 输出 GitHub Actions 的 `::error` / `::warning` 行内标注）。
 - `--report-unused-ignores` 标出行内未命中任何问题的 `<!-- dislop-disable ... -->` 忽略注释。
 - `--no-ignore` 强制检查被 `.dislop.json` 的 `ignore` 排除的指定文件（若未加该参数且显式传入被忽略文件，会在 `stderr` 给出提示，不再静默跳过）。

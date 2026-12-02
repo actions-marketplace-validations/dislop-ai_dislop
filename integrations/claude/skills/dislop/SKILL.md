@@ -1,6 +1,6 @@
 ---
 name: dislop
-version: 1.2.1
+version: 1.3.0
 description: "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts."
 ---
 
@@ -33,8 +33,8 @@ Pick the single reference card matching the **language of the text you are writi
 ## 4. Check & Verify
 
 Run a check when a callable `dislop` tool is active in your session:
-1. Call `dislop_check` first (0 credits, passing `genre: "tech-doc" | "essay" | "wechat-im"` when applicable), apply `dislop_review` on drafts that will reach people, revise in project context, and verify with `dislop_verify`.
-2. If the local `dislop` CLI is already installed on the machine (see https://dislop.com for setup instructions), run `dislop check <path> --genre tech-doc|essay|wechat-im --format agent` before final delivery and finish with `dislop verify --git HEAD <path>`.
+1. Call `dislop_check` first (0 credits, passing `genre: "tech-doc" | "essay" | "social-post" | "wechat-im"` when applicable), apply `dislop_review` on drafts that will reach people, revise in project context, and verify with `dislop_verify`.
+2. If the local `dislop` CLI is already installed on the machine (see https://dislop.com for setup instructions), run `dislop check <path> --genre tech-doc|essay|social-post|wechat-im --format agent` before final delivery and finish with `dislop verify --git HEAD <path>`.
 3. For `.pdf` or visual deliverables needing both copy and graphic layout review: check text and link defects first, inspect rendered pages for typography, contrast, and layout hierarchy (or call `dislop_visual_review`), then re-export from source and run `dislop_verify`.
 4. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
 

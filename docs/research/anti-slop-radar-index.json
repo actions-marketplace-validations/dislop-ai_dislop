@@ -1409,6 +1409,23 @@
       "summaryEn": "Training-free weight editing for open-weight LLMs to suppress slop and sycophancy (model-level reference)."
     },
     {
+      "id": "poseljacob-inkling-tweet-v5",
+      "section": "contrast-and-detection",
+      "name": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+      "license": "MIT",
+      "modality": "prose",
+      "locale": "en",
+      "stages": [
+        "model-level",
+        "benchmark-policy"
+      ],
+      "format": "benchmark-dataset",
+      "hasDeterministicCheck": true,
+      "summary": "基于 Inkling-2-Mini (3.4B 激活) LoRA + ReST 拒绝采样 + 三架构本地检测器集成 (ModernBERT/DeBERTa-v3/RoBERTa, 92.6% AUC) + 确定性 voice_gate 与逻辑忠实度门禁的短推文去 AI 味实验，开源同题对抗语料 tweet-human-vs-ai-v5（MIT）。",
+      "summaryEn": "MIT-licensed short-form anti-slop experiment combining a 3.4B-active Inkling-2-Mini LoRA trained via ReST rejection sampling with a 3-model local detector ensemble (92.6% AUC), deterministic voice_gate verifier, hard logic/faithfulness gate, and matched-topic tweet-human-vs-ai-v5 dataset."
+    },
+    {
       "id": "turnitout-humanizer",
       "section": "contrast-and-detection",
       "name": "AhmadHassan-BTed/Turnitout-Humanizer",

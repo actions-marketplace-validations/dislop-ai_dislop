@@ -13,7 +13,7 @@ npx --yes dislop check README.md
 ## How It Works
 
 - Objective delivery bugs (`Defect`: stray assistant greetings, `[TODO]` placeholders, `[oaicite:1]` leaks, dead links, raw Markdown in `.docx`/`.pptx`, missing `<svg viewBox>`) return Exit Code `1` when unresolved. Editorial style notes (`Suggestion`: macro filler, throat-clearing, forced `"Not X, but Y"` framing) always return Exit Code `0`, so prose rules never break CI.
-- Rules live in 16 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`). Core packs (`artifact-qa`, `prose`), modality packs (`web-ui`, `slide-deck`), and opt-in genre packs (`tech-doc`, `essay`, plus `wechat-im` for Chinese IM copy) load only the scripts and prompts needed for the file you pass.
+- Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`). Core packs (`artifact-qa`, `prose`), modality packs (`web-ui`, `slide-deck`), and opt-in genre packs (`tech-doc`, `essay`, `social-post` for English social copy, and `wechat-im` for Chinese IM copy) load only the scripts and prompts needed for the file you pass.
 - `--engine local` runs offline deterministic checks in milliseconds and can optionally call a local [Ollama](https://ollama.com) model (`dislop model pull`). You can opt into `--engine byok` (OpenAI-compatible, Anthropic, Gemini, local proxies) or `--engine cloud` (`dislop login`); external hosts require first-run consent.
 - `dislop verify` compares a revised file against the original or `git HEAD` to verify that numbers, units, percentages, URLs, inline code spans, proper nouns, and direction/polarity stayed intact.
 
@@ -27,7 +27,7 @@ On our offline human-control benchmark suite ([benchmarks/REPORT.md](./benchmark
 
 - Default prose packs only flag zero-information filler that can be deleted safely or self-contained AI syntactic shells.
 - Grounded domain claims are left alone, even when they contain abstract verbs.
-- Genre-specific checks (`--genre tech-doc`, `--genre essay`, and `--genre wechat-im` for Chinese IM) stay opt-in so a technical spec is never graded like a personal essay.
+- Genre-specific checks (`--genre tech-doc`, `--genre essay`, `--genre social-post`, and `--genre wechat-im` for Chinese IM) stay opt-in so a technical spec is never graded like a personal essay or social post.
 
 ## Quick Start
 
@@ -397,7 +397,7 @@ dislop mcp                                  Start local stdio MCP server (also `
 Key flags:
 
 - `--fail-on <none|error|warning>` sets the Defect CI exit threshold (`Suggestion` items stay non-blocking at Exit `0`).
-- `--doc-lang <auto|en,zh,...>`, `--report-lang <auto|en|zh>`, `--modality <auto|prose,document,web-ui,slide-deck>`, and `--genre <auto|tech-doc,essay,wechat-im>` select packs by axis (comma-separated lists). Legacy `--lang <val>` remains supported as a deprecated alias mapping to `--doc-lang` (and `--report-lang` for `en`/`zh`) with a single-line notice on `stderr`.
+- `--doc-lang <auto|en,zh,...>`, `--report-lang <auto|en|zh>`, `--modality <auto|prose,document,web-ui,slide-deck>`, and `--genre <auto|tech-doc,essay,social-post,wechat-im>` select packs by axis (comma-separated lists). Legacy `--lang <val>` remains supported as a deprecated alias mapping to `--doc-lang` (and `--report-lang` for `en`/`zh`) with a single-line notice on `stderr`.
 - `--format <text|diff|json|agent|sarif|github>` selects the output reporter (`github` prints `::error` / `::warning` workflow annotations).
 - `--report-unused-ignores` surfaces inline `<!-- dislop-disable ... -->` directives that suppressed 0 items.
 - `--no-ignore` inspects explicitly passed files even if `.dislop.json` `ignore` excludes them (explicitly named ignored files otherwise emit a `stderr` notice instead of failing silently).
@@ -466,9 +466,9 @@ npx --yes dislop init --hooks claude
 npx --yes dislop init --hooks claude --mode post-tool
 ```
 
-## Contributing & Custom Packs
+## Contributing, Candidate Verifier SDK & Custom Packs
 
-To build custom Packs (separated `pack.json` + `scripts/` + `prompts/`, single-file `<name>.pack.md` Markdown Packs, or programmatic `definePack()` plugins), see [CONTRIBUTING.md](./CONTRIBUTING.md).
+To build custom Packs (separated `pack.json` + `scripts/` + `prompts/`, single-file `<name>.pack.md` Markdown Packs, or programmatic `definePack()` plugins), see [CONTRIBUTING.md](./CONTRIBUTING.md). For Best-of-N reranking or ReST/RLVR rejection sampling, import `evaluateCandidate` and `selectBestCandidate` from `dislop/sdk`.
 
 ## License
 

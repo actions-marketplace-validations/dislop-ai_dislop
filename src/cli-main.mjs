@@ -53,7 +53,7 @@ Options (check / fix):
   --doc-lang <auto|en,zh,...>                 Document language(s) for pack selection (comma-separated; default: auto)
   --report-lang <auto|en|zh>                  Diagnostic report language ('auto' matches primary document language)
   --modality <auto|prose,document,web-ui,slide-deck>  Target modality list for pack selection (comma-separated; default: auto)
-  --genre <auto|tech-doc,essay,wechat-im,...> Writing genre(s) for genre pack selection (comma-separated; default: auto)
+  --genre <auto|tech-doc,essay,wechat-im,social-post,...> Writing genre(s) for genre pack selection (comma-separated; default: auto)
   --pack <names/paths...>                     Mount specific Packs (comma-separated or repeated)
   --no-llm                                    Run deterministic Script Packs (pack.check) only
   --voice <files/globs...>                    Align review with hand-written voice reference files

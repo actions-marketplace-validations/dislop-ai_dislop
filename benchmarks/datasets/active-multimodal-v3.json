@@ -2,7 +2,7 @@
   "schema": "dislop.bench-multimodal/3",
   "version": "1.0.0",
   "license": "CC0-1.0",
-  "description": "115 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX/TSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), PNG, and genre packs (tech-doc, essay, wechat-im) testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
+  "description": "119 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX/TSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), PNG, and genre packs (tech-doc, essay, wechat-im, social-post) testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
   "samples": [
     {
       "id": "a1-pos-en-chatbot-lead",
@@ -1263,6 +1263,60 @@
       "expected": "clean",
       "expectedKind": "none",
       "content": "还在的 成色跟图里一样 没有拆过 今天五点前拍下能发顺丰"
+    },
+    {
+      "id": "a2-hit-en-social-post-staccato-and-labels",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "social-post",
+      "docLang": "en",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": [
+        "en/genre/social-post/label-colon-line",
+        "en/genre/social-post/no-just-staccato",
+        "en/genre/social-post/brochure-hook-closer"
+      ],
+      "content": "We shipped v2 of the sync engine. Training data: 619 real posts from 64 accounts.\n\nNo new-user bait. Just perks for the people who stuck around.\n\nMore products should work like this."
+    },
+    {
+      "id": "a2-hit-en-social-post-arrow-and-antithesis",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "social-post",
+      "docLang": "en",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": [
+        "en/genre/social-post/two-sentence-antithesis",
+        "en/genre/social-post/arrow-bullet-pitch",
+        "en/genre/social-post/staccato-punch-pair"
+      ],
+      "content": "The proxy doesn't just cache HTTP responses. It deduplicates concurrent upstream calls.\n\n\u2192 Configure rules once\n\u2192 Share limits across workers\n\u2192 Zero manual restarts\n\nShort-term savings. Lifetime cost."
+    },
+    {
+      "id": "a2-clean-en-social-post-founder",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "social-post",
+      "docLang": "en",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "We wanted to do more for long-term subscribers. With v5.2, longer tenure gives you more monthly quota resets."
+    },
+    {
+      "id": "a2-clean-en-social-post-lowercase-founder",
+      "track": "A2-suggestion",
+      "lang": "en",
+      "format": "md",
+      "genre": "social-post",
+      "docLang": "en",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "built a lightweight browser view on top of the local daemon.\n\ni could not get used to typing commands on my phone, so i wired a small ui over lunch. tldr: same local backend, fewer taps."
     },
     {
       "id": "a2-clean-zh-pptx-read-ahead-briefing",

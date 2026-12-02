@@ -205,10 +205,10 @@ test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and
   assert.ok(zhEssayRules.includes("zh/genre/essay/semicolon-tricolon"));
   assert.ok(zhEssayRules.includes("zh/genre/essay/forced-philosophical-ending"));
 
-  // Security & single-language scanner passes across all 16 built-in packs
+  // Security & single-language scanner passes across all 17 built-in packs
   const sec = validateBuiltinPacks(path.resolve("packs"));
   assert.equal(sec.ok, true, JSON.stringify(sec.violations));
-  assert.equal(sec.packCount, 16);
+  assert.equal(sec.packCount, 17);
 });
 
 test("Config overrides support docLang, reportLang, modality, and genre per directory", async () => {
@@ -273,7 +273,7 @@ test("dislop packs list filters, dislop packs show, and MCP dislop_packs / dislo
     const listJson = JSON.parse(ioList.getStdout());
     assert.deepEqual(
       listJson.packs.map((p) => p.name),
-      ["en/genre/essay", "en/genre/tech-doc"],
+      ["en/genre/essay", "en/genre/social-post", "en/genre/tech-doc"],
     );
 
     // 2. Grouped text output for `dislop packs list`

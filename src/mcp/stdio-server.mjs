@@ -60,7 +60,7 @@ export const LOCAL_MCP_TOOLS = [
         },
         genre: {
           type: "string",
-          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, or 'auto')",
+          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, social-post, or 'auto')",
         },
         packs: {
           type: "array",
@@ -105,7 +105,7 @@ export const LOCAL_MCP_TOOLS = [
         },
         genre: {
           type: "string",
-          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, or 'auto')",
+          description: "Optional writing genre list (comma-separated: tech-doc, essay, wechat-im, social-post, or 'auto')",
         },
         packs: { type: "array", items: { type: "string" } },
       },
@@ -164,7 +164,7 @@ export const LOCAL_MCP_TOOLS = [
         },
         genre: {
           type: "string",
-          description: "Optional genre filter (comma-separated: tech-doc, essay, wechat-im)",
+          description: "Optional genre filter (comma-separated: tech-doc, essay, wechat-im, social-post)",
         },
       },
     },

@@ -42,10 +42,19 @@ export async function extractVoiceProfile(referenceFiles, { route = null } = {})
   const fingerprint = computeFilesFingerprint(existingFiles);
   const allSentences = [];
   let zhCount = 0;
+  let totalParagraphs = 0;
+  let singleSentenceParagraphs = 0;
 
   for (const fp of existingFiles) {
     const doc = parseDocumentFile(fp);
     if (doc.language === "zh") zhCount += 1;
+    for (const para of doc.paragraphs || []) {
+      const segIds = para.segmentIds || [];
+      if (segIds.length > 0) {
+        totalParagraphs += 1;
+        if (segIds.length === 1) singleSentenceParagraphs += 1;
+      }
+    }
     for (const seg of doc.segments) {
       if (seg.text.trim().length >= 4) {
         allSentences.push(seg.text.trim());
@@ -54,6 +63,13 @@ export async function extractVoiceProfile(referenceFiles, { route = null } = {})
   }
 
   const primaryLang = zhCount > existingFiles.length / 2 ? "zh" : "en";
+  const alphaSentences = allSentences.filter((s) => /^[A-Za-z]/.test(s));
+  const lowercaseStartRatio =
+    alphaSentences.length > 0
+      ? Number((alphaSentences.filter((s) => /^[a-z]/.test(s)).length / alphaSentences.length).toFixed(3))
+      : 0;
+  const multilineBreakRatio =
+    totalParagraphs > 0 ? Number((singleSentenceParagraphs / totalParagraphs).toFixed(3)) : 0;
   const lengths = allSentences.map((s) =>
     primaryLang === "zh" ? s.replace(/\s+/g, "").length : s.split(/\s+/).filter(Boolean).length,
   );
@@ -87,6 +103,9 @@ export async function extractVoiceProfile(referenceFiles, { route = null } = {})
   const voiceAnchors = [];
   if (firstPersonCount >= 2) {
     voiceAnchors.push("Preserve direct first-person voice");
+  }
+  if (primaryLang === "en" && alphaSentences.length >= 4 && lowercaseStartRatio >= 0.6) {
+    voiceAnchors.push("Preserve author's deliberate lowercase sentence openings");
   }
   if (stdLen > meanLen * 0.45 && lengths.length >= 3) {
     voiceAnchors.push(
@@ -135,6 +154,8 @@ export async function extractVoiceProfile(referenceFiles, { route = null } = {})
       count: allSentences.length,
       meanLength: meanLen,
       stdDev: stdLen,
+      lowercaseStartRatio,
+      multilineBreakRatio,
     },
     summary,
     voiceAnchors: Array.from(new Set(voiceAnchors)),

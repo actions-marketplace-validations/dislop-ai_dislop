@@ -1,5 +1,8 @@
+import { verifyDocumentRevision } from "../kernel/fact-gate.mjs";
+
 /**
- * Public Pack SDK for `dislop` (`import { definePack, definePackScripts, maskInlineCode } from 'dislop/sdk'`).
+ * Public Pack & Verifier SDK for `dislop`
+ * (`import { definePack, definePackScripts, maskInlineCode, evaluateCandidate, selectBestCandidate, verifyDocumentRevision } from 'dislop/sdk'`).
  *
  * @typedef {'md' | 'mdx' | 'txt' | 'html' | 'css' | 'jsx' | 'tsx' | 'svg' | 'docx' | 'pptx' | 'pdf' | 'png' | 'jpg' | 'jpeg' | 'webp' | 'gif' | string} DocumentFormat
  * @typedef {'prose' | 'document' | 'web-ui' | 'slide-deck' | string} DocumentModality
@@ -8,6 +11,8 @@
  * @typedef {'safe' | 'review' | 'manual'} FixSafety
  * @typedef {'replace' | 'delete' | 'prompt'} ActionType
  */
+
+export { verifyDocumentRevision };
 
 export const SUPPORTED_FORMATS = Object.freeze([
   "md",
@@ -144,4 +149,22 @@ export function definePack(definition) {
     resolvePrompt: definition.resolvePrompt || null,
     verifyFix: definition.verifyFix || null,
   });
+}
+
+/**
+ * Evaluate a single candidate draft through deterministic Pack checks and
+ * optional revision Fact/Polarity/Second-Order-Slop verification (`beforeText`).
+ */
+export async function evaluateCandidate(candidateText, options = {}) {
+  const { evaluateCandidate: impl } = await import("../kernel/candidate-verifier.mjs");
+  return impl(candidateText, options);
+}
+
+/**
+ * Evaluate and deterministically rank N candidate drafts for Best-of-N reranking
+ * or ReST / RLVR rejection sampling.
+ */
+export async function selectBestCandidate(candidates, options = {}) {
+  const { selectBestCandidate: impl } = await import("../kernel/candidate-verifier.mjs");
+  return impl(candidates, options);
 }

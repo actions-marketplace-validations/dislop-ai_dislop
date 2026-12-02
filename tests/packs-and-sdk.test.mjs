@@ -24,7 +24,7 @@ import { definePack, definePackScripts } from "dislop/sdk";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 
-test("definePack & definePackScripts validate inputs and all 16 separated 3-level Packs resolve cleanly", async () => {
+test("definePack & definePackScripts validate inputs and all 17 separated 3-level Packs resolve cleanly", async () => {
   assert.throws(() => definePack(null), TypeError);
   assert.throws(() => definePack({ name: "" }), TypeError);
   assert.throws(() => definePackScripts(null), TypeError);
@@ -37,6 +37,7 @@ test("definePack & definePackScripts validate inputs and all 16 separated 3-leve
     "en/core/artifact-qa",
     "en/core/prose",
     "en/genre/essay",
+    "en/genre/social-post",
     "en/genre/tech-doc",
     "en/modality/slide-deck",
     "en/modality/web-ui",

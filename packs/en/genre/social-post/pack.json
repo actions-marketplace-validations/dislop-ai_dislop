@@ -1,0 +1,8 @@
+{
+  "name": "en/genre/social-post",
+  "version": "1.0.0",
+  "description": "English social post pack (X, LinkedIn, Threads): catches short-form AI copywriter crutches (No-X/Just-Y staccato, arrow bullet pitches, choppy slogan pairs, two-sentence antithesis pivots, colon-label lines, brochure hooks/closers) with 0% false positives on real human posts.",
+  "languages": ["en"],
+  "genres": ["social-post"],
+  "formats": ["md", "mdx", "txt"]
+}

@@ -4,6 +4,14 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-02
+
+### Added
+- **English Short-Form Social Post Genre Pack (`packs/en/genre/social-post`, 17th built-in pack)**: Added opt-in `--genre social-post` for X, LinkedIn, and Threads copy. Deterministic rules (`no-just-staccato`, `arrow-bullet-pitch`, `staccato-punch-pair`, `two-sentence-antithesis`, `label-colon-line`, and `brochure-hook-closer`) were stress-tested offline against 690 real human posts across 74 accounts (`0/690` false positives) while raising deterministic recall on short-form AI drafts from `0.84%` to `19.50%`. Semantic prompt rules add `performative-casual-overcorrection`, `engagement-bait-hook`, and `corporate-hype-wrapper`.
+- **Deterministic Candidate Verifier & Best-of-N Gate Reranker (`dislop/sdk`, `src/kernel/candidate-verifier.mjs`)**: Exported `evaluateCandidate`, `selectBestCandidate`, and `verifyDocumentRevision` from `dislop/sdk` so coding/writing agents, cloud workbenches, and ReST/RLVR post-training pipelines can score and rank multiple candidate drafts against deterministic Pack checks plus the Fact/Polarity/Second-Order-Slop Gate with zero external dependencies.
+- **Voice Stylometric Anchors (`src/kernel/voice-profile.mjs`)**: Added deterministic `lowercaseStartRatio` and `multilineBreakRatio` metrics to `dislop.voice/1` (`sentenceStats`) so `dislop voice` preserves an author's genuine lowercase style while helping semantic rules distinguish authentic lowercase voice from synthetic casual over-correction.
+- **Benchmark & Research Radar Expansion (`benchmarks/`, `docs/research/anti-slop-radar-index.json`)**: Added English `social-post` slop and clean human controls (including a lowercase founder post control) to `active-multimodal-v3.json` (119 samples, 0.0% Clean FPR) and indexed `poseljacob/Inkling-2-Mini-tweet-v5` in the anti-slop research radar.
+
 ## [1.2.1] - 2026-12-02
 
 ### Changed
