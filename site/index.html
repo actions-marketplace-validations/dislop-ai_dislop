@@ -80,10 +80,10 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/llms.txt",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Pluggable editorial and artifact linter for docs, web UI, PDF, Word, and PowerPoint (16 modular Packs across 5 core, 6 modality, and 5 genre packs, Dual-Track CI gates, dislop hook, 90 curated anti-slop tools, 7 guides).",
+      "description": "Pluggable editorial and artifact linter for docs, web UI, PDF, Word, and PowerPoint (16 modular Packs across 5 core, 6 modality, and 5 genre packs, Dual-Track CI gates, Fact Gate, 90 curated anti-slop tools, 7 guides).",
       "featureList": [
         "Zero-dependency Node.js Micro-Kernel linter with 16 modular Packs (5 core, 6 modality, 5 genre incl. tech-doc, essay, zh/genre/wechat-im) across Markdown, HTML, CSS, JSX, SVG, Word (.docx), PowerPoint (.pptx), and PDF",
-        "Dual-Track enforcement separating CI-blocking Defects from non-blocking editorial Suggestions plus dislop hook post-tool checks",
+        "Dual-Track enforcement separating CI-blocking Defects from non-blocking editorial Suggestions, with GitHub Actions annotations and SARIF output",
         "Dual Fact Gate (dislop verify) checking numbers, units, URLs, code spans, and entities against the original draft",
         "Offline CLI, local stdio MCP, pure-Markdown Agent Skills, and hosted Streamable HTTP MCP at https://dislop.com/mcp"
       ],
@@ -441,7 +441,7 @@
             </li>
             <li>
               <h3 data-i18n="surf.w2Title">Open-source local CLI, SDK, and plugins</h3>
-              <p data-i18n="surf.w2Desc">Zero-dependency Node.js 20+ Micro-Kernel with 16 modular Packs built in (5 core, 6 modality, 5 genre incl. tech-doc, essay, and zh/genre/wechat-im), dislop hook agent hooks, walk-up .dislop.json overrides, and custom .dislop/rules.json. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.</p>
+              <p data-i18n="surf.w2Desc">Zero-dependency Node.js 20+ Micro-Kernel with 16 modular Packs built in (5 core, 6 modality, 5 genre incl. tech-doc, essay, and zh/genre/wechat-im), walk-up .dislop.json overrides, custom .dislop/rules.json, and optional end-of-turn Stop hooks (off by default). Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">Official Cloud MCP &amp; web workbench</h3>
@@ -1723,7 +1723,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
           <ul class="pricing-list">
             <li data-i18n="price.t1F1">Pure-Markdown Agent Skill, zero-dep Node.js CLI &amp; local stdio MCP (Apache-2.0)</li>
             <li data-i18n="price.t1F2">All 16 modular Packs (5 core, 6 modality, 5 genre) bundled offline for Markdown, HTML/CSS/JSX/SVG, images, DOCX, PPTX &amp; PDF</li>
-            <li data-i18n="price.t1F3">Dual-Track CI gates (Defect vs. Suggestion), dislop hook, .dislop.json overrides, Fact Gate (verify), Ollama &amp; dislop voice</li>
+            <li data-i18n="price.t1F3">Dual-Track CI gates (Defect vs. Suggestion), .dislop.json overrides, Fact Gate (verify), Ollama &amp; dislop voice (opt-in Stop hooks off by default)</li>
             <li data-i18n="price.t1F4">Zero network by default; bring your own key (BYOK) or build custom Packs via dislop/sdk</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">

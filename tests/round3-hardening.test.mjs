@@ -449,12 +449,20 @@ test("P1-12/13/14 & init --hooks: macOS /var symlink ignore safety, read-only Ba
     });
     assert.equal(await runCli(["hook"], ioRoBash), 0);
 
-    // P2-08 & P2-09: `init --hooks` rejects invalid `--fail-on` and emits synchronous Claude Bash hook
+    // P2-08 & P2-09: `init --hooks` rejects invalid `--fail-on` / `--mode`, defaults to synchronous Stop hook, and emits synchronous Claude Bash hook under `--mode post-tool`
     const ioBadInit = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["init", "--hooks", "claude", "--fail-on", "bogus; echo pwned", "--dry-run"], ioBadInit), 2);
-    const ioGoodInit = makeIo({ cwd: root, cfgDir });
-    assert.equal(await runCli(["init", "--hooks", "claude", "--dry-run"], ioGoodInit), 0);
-    const claudeTpl = JSON.parse(ioGoodInit.getStdout());
+    const ioBadMode = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "claude", "--mode", "bogus", "--dry-run"], ioBadMode), 2);
+    const ioGoodStop = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "claude", "--dry-run"], ioGoodStop), 0);
+    const claudeStopTpl = JSON.parse(ioGoodStop.getStdout());
+    assert.equal(claudeStopTpl.hooks.Stop.length, 1);
+    assert.equal(claudeStopTpl.hooks.PostToolUse, undefined);
+    assert.equal(claudeStopTpl.hooks.Stop[0].hooks[0].async, undefined);
+    const ioGoodPostTool = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "claude", "--mode", "post-tool", "--dry-run"], ioGoodPostTool), 0);
+    const claudeTpl = JSON.parse(ioGoodPostTool.getStdout());
     const bashHook = claudeTpl.hooks.PostToolUse.find((e) => e.matcher === "Bash");
     assert.equal(bashHook.hooks[0].async, undefined);
 

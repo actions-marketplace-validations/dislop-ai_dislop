@@ -170,7 +170,7 @@ const I18N = {
     "surf.w1Title": "纯文档 Agent Skill",
     "surf.w1Desc": "按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完后先跑本地 CLI 扫硬伤与链接、PDF 逐页看图审平面设计，再用 dislop verify 锁死数字无丢失。",
     "surf.w2Title": "开源本地 CLI 与插件",
-    "surf.w2Desc": "Node.js 20+ 零外部依赖微内核，内置 16 套模块化规则包（5 core、6 modality、5 genre，含 tech-doc、essay、zh/genre/wechat-im），支持 dislop hook、.dislop.json 分目录覆盖与 .dislop/rules.json 自定义规则。断网也能查文档、HTML、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。",
+    "surf.w2Desc": "Node.js 20+ 零外部依赖微内核，内置 16 套模块化规则包（5 core、6 modality、5 genre，含 tech-doc、essay、zh/genre/wechat-im），支持 .dislop.json 分目录覆盖、.dislop/rules.json 自定义规则，以及按需开启的回合结束 Stop 钩子（默认关闭）。断网也能查文档、HTML、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。",
     "surf.w3Title": "官方云端 MCP 与网页工作台",
     "surf.w3Desc": "在 WorkBuddy、千问、Claude Cowork 或编辑器里直连，登录后每月 30 免费额度，按文体做多模型审校并返回改法。",
     "surf.w4Title": "一句话让 Agent 自己接管",
@@ -190,7 +190,7 @@ const I18N = {
     "price.t1Sub": "适合稿子不能上传的场景，比如内网和私有仓库。代码和规则都开源。",
     "price.t1F1": "纯文档 Agent Skill（不含脚本）、Node.js 零依赖 CLI 与本地 stdio MCP（Apache-2.0）",
     "price.t1F2": "全量内置 16 套模块化规则包（5 core、6 modality、5 genre），离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF",
-    "price.t1F3": "双轨 CI 门禁（Defect vs Suggestion）、dislop hook、.dislop.json 分目录覆盖、事实核验（verify）与本地 Ollama / 个人文风",
+    "price.t1F3": "双轨 CI 门禁（Defect vs Suggestion）、.dislop.json 分目录覆盖、事实核验（verify）、本地 Ollama 与个人文风（回合结束钩子默认关闭）",
     "price.t1F4": "零联网零上传；开发者也可配自有密钥（BYOK）或通过 dislop/sdk 自定义插件包",
     "price.t1Cta": "安装 Skill / CLI ↑",
     "price.t2Name": "云端免费版（远程 MCP）",
@@ -481,7 +481,7 @@ const I18N = {
     "surf.w1Title": "Markdown-only Agent Skill",
     "surf.w1Desc": "Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting, runs the local CLI + rendered-page checks, and locks facts with dislop verify.",
     "surf.w2Title": "Open-source local CLI, SDK, and plugins",
-    "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel with 16 modular Packs built in (5 core, 6 modality, 5 genre incl. tech-doc, essay, and zh/genre/wechat-im), dislop hook agent hooks, walk-up .dislop.json overrides, and custom .dislop/rules.json. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.",
+    "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel with 16 modular Packs built in (5 core, 6 modality, 5 genre incl. tech-doc, essay, and zh/genre/wechat-im), walk-up .dislop.json overrides, custom .dislop/rules.json, and optional end-of-turn Stop hooks (off by default). Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.",
     "surf.w3Title": "Official Cloud MCP & web workbench",
     "surf.w3Desc": "Connect from Claude Cowork, WorkBuddy, Qwen, or your editor. Sign in for 30 free credits a month and get multi-model review by genre with concrete edits.",
     "surf.w4Title": "Let your agent set it up",
@@ -501,7 +501,7 @@ const I18N = {
     "price.t1Sub": "For drafts that can't leave your machine: offline setups, private repos, and internal docs. All code and rules are open source.",
     "price.t1F1": "Pure-Markdown Agent Skill, zero-dep Node.js CLI & local stdio MCP (Apache-2.0)",
     "price.t1F2": "All 16 modular Packs (5 core, 6 modality, 5 genre) bundled offline for Markdown, HTML/CSS/JSX/SVG, images, DOCX, PPTX & PDF",
-    "price.t1F3": "Dual-Track CI gates (Defect vs. Suggestion), dislop hook, .dislop.json overrides, Fact Gate (verify), Ollama & dislop voice",
+    "price.t1F3": "Dual-Track CI gates (Defect vs. Suggestion), .dislop.json overrides, Fact Gate (verify), Ollama & dislop voice (opt-in Stop hooks off by default)",
     "price.t1F4": "Zero network by default; bring your own key (BYOK) or build custom Packs via dislop/sdk",
     "price.t1Cta": "Install Skill / CLI ↑",
     "price.t2Name": "Cloud Free (Remote MCP)",
@@ -1346,8 +1346,8 @@ npx --yes dislop check .
 # 仅跑确定性规则包，可按需叠加文体包（tech-doc / essay / wechat-im）并在 warning 时阻断 CI
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
-# 为 Claude Code / Codex / Cursor 一键写入 dislop hook 改后自动复核
-npx --yes dislop init --hooks claude
+# 仅检查 Git 改动文件并输出 GitHub Actions 行内标注与失效忽略注释审计
+npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
 
 # 仅写回通过安全检验的确定性修复（交互式 hunks 去掉 --auto）
 npx --yes dislop fix draft.md --auto
@@ -1428,8 +1428,8 @@ npx --yes dislop check .
 # Deterministic CI check with opt-in genre pack (tech-doc | essay | wechat-im)
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
-# Install post-edit dislop hook into Claude Code, Codex, or Cursor settings
-npx --yes dislop init --hooks claude
+# Gate only Git-changed deliverables with GitHub Actions annotations and unused-ignore audit
+npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
 
 # Batch-apply verified safe cleanups (omit --auto for interactive hunks)
 npx --yes dislop fix draft.md --auto

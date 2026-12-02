@@ -909,9 +909,9 @@
       ],
       "format": "cli-linter",
       "hasDeterministicCheck": true,
-      "summary": "开源零依赖可插拔去 AI 味 Linter：内置 16 套模块化规则包（5 core、6 modality、5 genre）、dislop hook、双轨 CI 门禁、改稿事实核验与 .dislop.json 分目录配置，离线检查中英文稿、网页组件、PDF、Word 与 PPT，附本地浏览器工作台、Skill 与 MCP。",
+      "summary": "开源零依赖可插拔去 AI 味 Linter：内置 16 套模块化规则包（5 core、6 modality、5 genre）、双轨 CI 门禁、改稿事实核验与 .dislop.json 分目录配置，离线检查中英文稿、网页组件、PDF、Word 与 PPT，附本地浏览器工作台、Skill 与 MCP。",
       "nameEn": "dislop-ai/dislop (this repo)",
-      "summaryEn": "Open-source zero-dependency anti-slop linter: ships 16 modular Packs (5 core, 6 modality, 5 genre), dislop hook, Dual-Track CI gates, Fact Gate (dislop verify), .dislop.json overrides, and 3-Tier local-first routing across EN/ZH prose, HTML/CSS/JSX/SVG, PDF, DOCX, and PPTX, plus an offline browser workbench, Skill, and MCP."
+      "summaryEn": "Open-source zero-dependency anti-slop linter: ships 16 modular Packs (5 core, 6 modality, 5 genre), Dual-Track CI gates, Fact Gate (dislop verify), .dislop.json overrides, and 3-Tier local-first routing across EN/ZH prose, HTML/CSS/JSX/SVG, PDF, DOCX, and PPTX, plus an offline browser workbench, Skill, and MCP."
     },
     {
       "id": "anthropics-skills-frontend-design",

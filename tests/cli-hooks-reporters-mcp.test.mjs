@@ -487,12 +487,127 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
     assert.equal(await runCli(["hook"], ioBashFresh), 2);
     assert.match(ioBashFresh.getStderr(), /generated\.md/);
 
-    // 5. `dislop init --hooks [claude|codex|cursor]` prints JSON on `--dry-run` and merges cleanly without clobbering
-    const ioDry = makeIo({ cwd: root, cfgDir });
-    assert.equal(await runCli(["init", "--hooks", "cursor", "--dry-run"], ioDry), 0);
-    const cursorTpl = JSON.parse(ioDry.getStdout());
-    assert.equal(cursorTpl.version, 1);
-    assert.equal(cursorTpl.hooks.afterFileEdit[0].command, "dislop hook");
+    // 4b. End-of-turn Stop hook: scans fresh (<60s) deliverables, respects ignore & --fail-on, and guards against stop loops
+    const stopDir = path.join(root, "stop-test");
+    fs.mkdirSync(path.join(stopDir, ".private"), { recursive: true });
+    fs.writeFileSync(
+      path.join(stopDir, ".dislop.json"),
+      JSON.stringify({ routing: "local", ignore: [".private/**"] }),
+      "utf8",
+    );
+    // Ignored fresh bad file + stale bad file -> Stop hook exits 0
+    fs.writeFileSync(path.join(stopDir, ".private", "secret.md"), "Secret [TODO: redacted] draft.\n", "utf8");
+    const staleStopBad = path.join(stopDir, "old.md");
+    fs.writeFileSync(staleStopBad, "Old [TODO] draft.\n", "utf8");
+    fs.utimesSync(staleStopBad, oldTime, oldTime);
+    const ioStopClean = makeIo({
+      cwd: stopDir,
+      cfgDir,
+      stdinText: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: false }),
+    });
+    assert.equal(await runCli(["hook"], ioStopClean), 0);
+
+    // Warning-only fresh file -> Stop exits 0 under default --fail-on error, exits 2 under --fail-on warning
+    fs.writeFileSync(path.join(stopDir, "warn.md"), "Read /Users/jchen/dev/notes.md before merging.\n", "utf8");
+    const ioStopWarnDefault = makeIo({
+      cwd: stopDir,
+      cfgDir,
+      stdinText: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: false }),
+    });
+    assert.equal(await runCli(["hook"], ioStopWarnDefault), 0);
+    const ioStopWarnStrict = makeIo({
+      cwd: stopDir,
+      cfgDir,
+      stdinText: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: false }),
+    });
+    assert.equal(await runCli(["hook", "--fail-on", "warning"], ioStopWarnStrict), 2);
+    assert.match(ioStopWarnStrict.getStderr(), /local-path-leak/);
+
+    // Error-level fresh deliverable -> Stop exits 2 with agent report
+    fs.writeFileSync(path.join(stopDir, "final.md"), "Ship [TODO: add benchmarks] today.\n", "utf8");
+    const ioStopFail = makeIo({
+      cwd: stopDir,
+      cfgDir,
+      stdinText: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: false }),
+    });
+    assert.equal(await runCli(["hook"], ioStopFail), 2);
+    assert.match(ioStopFail.getStderr(), /final\.md/);
+    assert.match(ioStopFail.getStderr(), /unfilled-placeholder/);
+
+    // Loop guard: `stop_hook_active: true` immediately exits 0 even with fresh error deliverable
+    const ioStopLoopGuard = makeIo({
+      cwd: stopDir,
+      cfgDir,
+      stdinText: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: true }),
+    });
+    assert.equal(await runCli(["hook"], ioStopLoopGuard), 0);
+    assert.equal(ioStopLoopGuard.getStderr(), "");
+
+    // Cursor `stop` event with `workspace_roots`, `loop_count`, and `status: "aborted"`
+    const ioCursorStop = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({
+        hook_event_name: "stop",
+        status: "completed",
+        loop_count: 0,
+        workspace_roots: [stopDir],
+      }),
+    });
+    assert.equal(await runCli(["hook"], ioCursorStop), 2);
+    assert.match(ioCursorStop.getStderr(), /final\.md/);
+
+    const ioCursorLoop = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({
+        hook_event_name: "stop",
+        status: "completed",
+        loop_count: 1,
+        workspace_roots: [stopDir],
+      }),
+    });
+    assert.equal(await runCli(["hook"], ioCursorLoop), 0);
+
+    const ioCursorAborted = makeIo({
+      cwd: root,
+      cfgDir,
+      stdinText: JSON.stringify({
+        hook_event_name: "stop",
+        status: "aborted",
+        loop_count: 0,
+        workspace_roots: [stopDir],
+      }),
+    });
+    assert.equal(await runCli(["hook"], ioCursorAborted), 0);
+
+    // 5. `dislop init --hooks [claude|codex|cursor]` defaults to `--mode stop`, supports explicit `--mode post-tool`, rejects invalid `--mode`, and merges cleanly
+    const ioDryCursorStop = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "cursor", "--dry-run"], ioDryCursorStop), 0);
+    const cursorStopTpl = JSON.parse(ioDryCursorStop.getStdout());
+    assert.equal(cursorStopTpl.version, 1);
+    assert.equal(cursorStopTpl.hooks.stop[0].command, "dislop hook");
+    assert.equal(cursorStopTpl.hooks.afterFileEdit, undefined);
+
+    const ioDryCursorPost = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "cursor", "--mode", "post-tool", "--dry-run"], ioDryCursorPost), 0);
+    const cursorPostTpl = JSON.parse(ioDryCursorPost.getStdout());
+    assert.equal(cursorPostTpl.version, 1);
+    assert.equal(cursorPostTpl.hooks.afterFileEdit[0].command, "dislop hook");
+
+    // Invalid --mode rejected cleanly with exit 2
+    const ioBadMode = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--hooks", "claude", "--mode", "invalid"], ioBadMode), 2);
+    assert.match(ioBadMode.getStderr(), /Invalid --mode/i);
+
+    const ioModeWithoutHooks = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["init", "--mode", "stop"], ioModeWithoutHooks), 2);
+    assert.match(ioModeWithoutHooks.getStderr(), /--mode requires --hooks/i);
+
+    // Help text labels hooks as opt-in / off by default / Stop hook default
+    const ioHelp = makeIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["--help"], ioHelp), 0);
+    assert.match(ioHelp.getStdout(), /opt-in; off by default; Stop hook default/);
 
     const claudeDir = path.join(root, ".claude");
     fs.mkdirSync(claudeDir, { recursive: true });
@@ -509,24 +624,46 @@ test("dislop hook handles Write/Edit/MultiEdit/Bash events and dislop init --hoo
       "utf8",
     );
 
+    // Default `init --hooks claude` writes Stop hook (not PostToolUse)
     const ioInitClaude = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["init", "--hooks", "claude"], ioInitClaude), 0);
     const merged1 = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
     assert.equal(merged1.model, "claude-sonnet");
     assert.deepEqual(merged1.permissions, { allow: ["Read"] });
     assert.equal(merged1.hooks.PreToolUse.length, 1);
-    assert.equal(merged1.hooks.PostToolUse.length, 2);
+    assert.equal(merged1.hooks.Stop.length, 1);
+    assert.equal(merged1.hooks.Stop[0].hooks[0].command, "dislop hook");
+    assert.equal(merged1.hooks.PostToolUse, undefined);
 
-    // Idempotent second invocation does not duplicate entries
+    // Idempotent second invocation does not duplicate Stop entries
     assert.equal(await runCli(["init", "--hooks", "claude"], makeIo({ cwd: root, cfgDir })), 0);
     const merged2 = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
-    assert.equal(merged2.hooks.PostToolUse.length, 2);
+    assert.equal(merged2.hooks.Stop.length, 1);
 
-    // Codex hook file creation
+    // Explicit `--mode post-tool` merges PostToolUse without clobbering PreToolUse or Stop
+    assert.equal(
+      await runCli(["init", "--hooks", "claude", "--mode", "post-tool"], makeIo({ cwd: root, cfgDir })),
+      0,
+    );
+    const merged3 = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+    assert.equal(merged3.hooks.PreToolUse.length, 1);
+    assert.equal(merged3.hooks.Stop.length, 1);
+    assert.equal(merged3.hooks.PostToolUse.length, 2);
+
+    // Codex hook file creation: default Stop + explicit post-tool
     const ioInitCodex = makeIo({ cwd: root, cfgDir });
     assert.equal(await runCli(["init", "--hooks", "codex"], ioInitCodex), 0);
-    const codexCfg = JSON.parse(fs.readFileSync(path.join(root, ".codex", "hooks.json"), "utf8"));
-    assert.ok(codexCfg.hooks.PostToolUse[0].matcher.includes("apply_patch"));
+    const codexStopCfg = JSON.parse(fs.readFileSync(path.join(root, ".codex", "hooks.json"), "utf8"));
+    assert.equal(codexStopCfg.hooks.Stop.length, 1);
+    assert.equal(codexStopCfg.hooks.Stop[0].hooks[0].command, "dislop hook");
+    assert.equal(codexStopCfg.hooks.PostToolUse, undefined);
+
+    assert.equal(
+      await runCli(["init", "--hooks", "codex", "--mode", "post-tool"], makeIo({ cwd: root, cfgDir })),
+      0,
+    );
+    const codexPostCfg = JSON.parse(fs.readFileSync(path.join(root, ".codex", "hooks.json"), "utf8"));
+    assert.ok(codexPostCfg.hooks.PostToolUse[0].matcher.includes("apply_patch"));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

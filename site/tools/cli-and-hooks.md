@@ -15,11 +15,8 @@ npx --yes dislop check .
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
 # Check only modified git lines or changed files since origin/main
-npx --yes dislop check --changed
+npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
 npx --yes dislop check --since origin/main --no-llm --format sarif > dislop.sarif
-
-# Install native post-edit dislop hook into Claude Code, Codex, or Cursor settings
-npx --yes dislop init --hooks claude
 
 # Interactive git-add-p style hunk review, or auto-apply verified safe fixes
 npx --yes dislop fix draft.md
@@ -45,23 +42,25 @@ npx --yes dislop voice extract sample1.md sample2.md
 - `1`: Unresolved `Defect` met or exceeded `--fail-on`, Fact Gate failure in `dislop verify`, or manifest violation in `dislop packs lint`.
 - `2`: Invalid flags, missing path, auth failure, missing Ollama on `dislop model pull`, or unreadable explicit file.
 
-## Native Agent Hooks (`dislop hook` & `dislop init --hooks`)
+## Optional: End-of-Turn Agent Hooks (Off by Default)
 
-Install once globally (or invoke via `npx --yes dislop hook`) and merge the hook entry non-destructively into Claude Code, Codex, or Cursor settings:
+`dislop` does not install per-edit hooks by default, since blocking every `Write` or `Edit` call interrupts mid-draft editing. Most teams run `dislop check` via `SKILL.md` before final delivery or in CI (`--format github` / `.pre-commit-hooks.yaml`).
+
+If you want an opt-in end-of-turn check in Claude Code, Codex, or Cursor, `dislop init --hooks` defaults to `--mode stop` and merges non-destructively into the host config:
 
 ```bash
 npm install -g dislop
-dislop init --hooks claude
+dislop init --hooks claude                  # default: --mode stop (end-of-turn Stop hook only)
+dislop init --hooks claude --mode post-tool # opt-in: strict per-edit PostToolUse blocking
 ```
 
-`dislop hook` parses `PostToolUse` JSON on stdin (`Write`, `Edit`, `MultiEdit`, or non-read-only `Bash` commands with bounded recent-file scans), runs deterministic offline checks, and returns structured post-write feedback on exit `2` when unresolved `Defect`s appear:
+On `Stop` events, `dislop hook` exits `0` immediately when `stop_hook_active` is `true` (preventing retry loops), scans only deliverables modified in the last 60 seconds (bounded to `<= 15ms` and `<= 1000` entries while respecting `.dislop.json` `ignore`), and returns exit `2` with compact `--format agent` feedback only when unresolved `Defect`s meet `--fail-on`:
 
 ```json
 {
   "hooks": {
-    "PostToolUse": [
+    "Stop": [
       {
-        "matcher": "Write|Edit|MultiEdit|Bash",
         "hooks": [
           {
             "type": "command",

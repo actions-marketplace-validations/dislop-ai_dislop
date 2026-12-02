@@ -34,7 +34,7 @@ Pick the single reference card matching the **language of the text you are writi
 
 Run a check when a callable MCP tool or shell exists in your session:
 1. If `dislop_*` MCP tools are active: call `dislop_check` first (passing `genre: "tech-doc" | "essay" | "wechat-im"` when applicable), revise in project context, and verify with `dislop_verify`.
-2. If you have a shell tool: run `npx --yes dislop check <path> --format agent` (optionally add `--genre tech-doc|essay|wechat-im`, or `dislop fix --auto <path>` for verified `safe` cleanups), and finish with `npx --yes dislop verify --git HEAD <path>` (or `dislop verify <before> <after>`). For automatic post-edit checks inside agent sessions, configure `dislop hook` via `npx --yes dislop init --hooks claude|codex|cursor`.
+2. If you have a shell tool: run `npx --yes dislop check <path> --format agent` before final delivery (optionally add `--genre tech-doc|essay|wechat-im`, or `dislop fix --auto <path>` for verified `safe` cleanups), and finish with `npx --yes dislop verify --git HEAD <path>` (or `dislop verify <before> <after>`).
 3. For `.pdf` or visual deliverables needing both copy and graphic layout review: run `dislop check <file.pdf>` for text, `/URI` link, and density defects first, render pages to PNG to inspect typography, contrast, and layout hierarchy (or call `dislop_visual_review` when Cloud MCP is enabled), then re-export from source and run `dislop verify`.
 4. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
 

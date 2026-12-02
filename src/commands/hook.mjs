@@ -11,7 +11,7 @@ import { compileIgnoreMatchers } from "../kernel/file-discovery.mjs";
 import { arbitrateExitCode, runDocumentPipeline } from "../kernel/pipeline.mjs";
 import { formatAgentReports } from "../runners/reporters.mjs";
 
-const BASH_SCAN_EXTS = new Set([".md", ".html", ".jsx", ".tsx", ".docx", ".pptx", ".pdf"]);
+const BASH_SCAN_EXTS = new Set([".md", ".mdx", ".html", ".jsx", ".tsx", ".docx", ".pptx", ".pdf"]);
 const BASH_SCAN_MAX_MS = 15;
 const BASH_SCAN_MAX_ENTRIES = 1000;
 const BASH_SCAN_MAX_AGE_MS = 60_000;
@@ -218,7 +218,9 @@ function extractDirectPathsFromEvent(payload, cwd) {
 
 /**
  * `dislop hook [--fail-on error|warning] [--tool-event <json>]`
- * Zero-dependency PostToolUse / file-edit hook for Claude Code, Codex, Cursor, and Antigravity.
+ * Zero-dependency opt-in agent hook for Claude Code, Codex, Cursor, and Antigravity.
+ * Handles both end-of-turn `Stop` events (recommended default, bounded recent-file scan with loop guard)
+ * and backwards-compatible `PostToolUse` / file-edit events.
  * Runs deterministic `--no-llm --format agent` checks and exits `2` ONLY when findings meet `--fail-on`, `0` otherwise.
  */
 export async function runHookCommand(positionals, flags, io = {}) {
@@ -253,10 +255,57 @@ export async function runHookCommand(positionals, flags, io = {}) {
     }
   }
 
+  // Infinite-loop guard for end-of-turn Stop hooks (Claude Code / Codex / Cursor)
+  if (payload.stop_hook_active === true || payload.stopHookActive === true) {
+    return 0;
+  }
+
+  const toolName = String(payload.tool_name || payload.toolName || payload.tool || "").trim();
+  const toolNameLower = toolName.toLowerCase();
+
+  const eventNameRaw = String(
+    payload.hook_event_name ||
+      payload.hookEventName ||
+      payload.event_name ||
+      payload.eventName ||
+      payload.event ||
+      payload.type ||
+      "",
+  ).trim();
+  const eventNameLower = eventNameRaw.toLowerCase();
+  const isStopEvent =
+    eventNameLower === "stop" ||
+    eventNameLower === "subagentstop" ||
+    eventNameLower === "subagent_stop" ||
+    eventNameLower === "agent_stop" ||
+    eventNameLower === "turn_stop" ||
+    (!toolName && ("stop_hook_active" in payload || "stopHookActive" in payload));
+
+  if (isStopEvent) {
+    const loopCount =
+      typeof payload.loop_count === "number"
+        ? payload.loop_count
+        : typeof payload.loopCount === "number"
+          ? payload.loopCount
+          : 0;
+    const stopStatus = typeof payload.status === "string" ? payload.status.trim().toLowerCase() : "";
+    if (loopCount > 0 || stopStatus === "aborted" || stopStatus === "cancelled" || stopStatus === "canceled") {
+      return 0;
+    }
+  }
+
+  const rawWorkspaceRoot =
+    Array.isArray(payload.workspace_roots) && typeof payload.workspace_roots[0] === "string"
+      ? payload.workspace_roots[0].trim()
+      : Array.isArray(payload.workspaceRoots) && typeof payload.workspaceRoots[0] === "string"
+        ? payload.workspaceRoots[0].trim()
+        : "";
   const effectiveCwd =
     typeof payload.cwd === "string" && payload.cwd.trim() && fs.existsSync(payload.cwd)
       ? path.resolve(payload.cwd)
-      : path.resolve(cwd);
+      : rawWorkspaceRoot && fs.existsSync(rawWorkspaceRoot)
+        ? path.resolve(rawWorkspaceRoot)
+        : path.resolve(cwd);
 
   const config = resolveLayeredConfig({
     cwd: effectiveCwd,
@@ -272,8 +321,6 @@ export async function runHookCommand(positionals, flags, io = {}) {
   const ignoreRoot = resolveComparablePath(config.projectDir || effectiveCwd);
   const isIgnored = compileIgnoreMatchers(ignorePatterns);
 
-  const toolName = String(payload.tool_name || payload.toolName || payload.tool || "").trim();
-  const toolNameLower = toolName.toLowerCase();
   const toolInput =
     (payload.tool_input && typeof payload.tool_input === "object" && payload.tool_input) ||
     (payload.toolInput && typeof payload.toolInput === "object" && payload.toolInput) ||
@@ -318,6 +365,16 @@ export async function runHookCommand(positionals, flags, io = {}) {
         candidatePaths.add(p);
       }
     }
+  } else if (isStopEvent) {
+    // End-of-turn Stop hook: bounded mtime<60s scan (<=15ms, <=1000 entries, <=16 files) respecting .dislop.json ignore
+    const recentFiles = scanRecentBashDeliverables(effectiveCwd, {
+      ignorePatterns,
+      projectRoot: config.projectDir || effectiveCwd,
+      maxFiles: HOOK_MAX_FILES,
+    });
+    for (const p of recentFiles) {
+      candidatePaths.add(p);
+    }
   }
 
   const targets = [];
@@ -333,7 +390,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
     if (!stat.isFile()) continue;
     if (!detectFormatFromPath(abs)) continue;
     const rel = path.relative(ignoreRoot, resolveComparablePath(abs)).replace(/\\/g, "/");
-    if (isBashEvent && (rel.startsWith("..") || path.isAbsolute(rel))) continue;
+    if ((isBashEvent || isStopEvent) && (rel.startsWith("..") || path.isAbsolute(rel))) continue;
     if (isIgnored(rel, false)) continue;
     targets.push(abs);
   }

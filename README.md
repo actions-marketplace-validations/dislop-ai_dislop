@@ -49,9 +49,6 @@ npx --yes dislop verify --git HEAD draft.md
 
 # 6. GitHub Actions annotations and unused ignore-directive audit
 npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
-
-# 7. Generate post-edit agent hook config (Claude Code, Codex, Cursor)
-npx --yes dislop init --hooks claude
 ```
 
 ### Agent App & CLI Plugin Install
@@ -385,8 +382,8 @@ dislop check <files/globs... | -> [options] Read-only linter (`-` reads stdin wi
 dislop fix <files/globs...> [options]       Interactive TTY hunk review, or batch safe fixes (`--auto`)
 dislop verify <before> <after> [--json]     Verify edits preserved facts, qualifiers, polarity, links, and metrics
 dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
-dislop hook [--fail-on error|warning]       Zero-dep post-edit hook runner for agent tool events (stdin or `--tool-event <json>`)
-dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor]  Initialize config or print agent hook config
+dislop hook [--fail-on error|warning]       Opt-in agent hook runner (off by default; Stop hook default; stdin or `--tool-event <json>`)
+dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor [--mode stop|post-tool]]  Initialize config or opt-in agent hooks
 dislop login [--token <dslp_*>]             Save Official Cloud credentials
 dislop logout                               Remove Official Cloud credentials
 dislop voice <extract|show|clear> [files]   Manage personal voice profile (voice.json)
@@ -453,6 +450,20 @@ User config (`~/.config/dislop/config.json`) holds credentials and providers:
     }
   }
 }
+```
+
+## Optional: End-of-Turn Agent Hooks (Off by Default)
+
+`dislop` never installs per-edit hooks by default, since blocking every intermediate file write disrupts drafting. For most workflows, invoke `dislop check` via `SKILL.md` before final delivery or enforce checks in CI (`--format github` / `.pre-commit-hooks.yaml`).
+
+If you want an opt-in end-of-turn check in Claude Code, Codex, or Cursor, `dislop init --hooks` defaults to `--mode stop` (runs once at turn completion on deliverables modified within the last 60 seconds, with `stop_hook_active` loop protection). Strict per-edit `PostToolUse` blocking stays opt-in via `--mode post-tool`:
+
+```bash
+# Default: end-of-turn Stop hook only (off until you run this)
+npx --yes dislop init --hooks claude
+
+# Opt-in: per-edit PostToolUse / afterFileEdit blocking
+npx --yes dislop init --hooks claude --mode post-tool
 ```
 
 ## Contributing & Custom Packs

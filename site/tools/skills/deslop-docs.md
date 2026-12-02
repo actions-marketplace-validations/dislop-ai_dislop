@@ -16,7 +16,7 @@ Use when drafting, cleaning, or checking Markdown documentation, technical RFCs,
    ```
 3. Fix objective `DEFECT` items first (stray chatbot wrappers, leaked `[oaicite:N]` citations, unfilled `[TODO]` placeholders, broken relative links).
 4. Apply `SUGGESTION` items with restraint: delete zero-information throat-clearing or macro filler, and unwrap unprompted `"Not X, but Y"` framing without inventing facts.
-5. Verify your revision kept every number, unit, URL, inline code span, and proper noun intact (or automate post-edit checks with `dislop hook` via `dislop init --hooks claude|codex|cursor`):
+5. Before final delivery, verify your revision kept every number, unit, URL, inline code span, and proper noun intact:
    ```bash
    npx --yes dislop verify --git HEAD <path>
    ```

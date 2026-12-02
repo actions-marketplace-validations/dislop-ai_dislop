@@ -50,9 +50,6 @@ npx --yes dislop verify --git HEAD draft.md
 
 # 6. 输出 GitHub Actions 行内标注并排查失效的忽略注释
 npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
-
-# 7. 生成 Agent 写后自动检查钩子配置（支持 claude / codex / cursor）
-npx --yes dislop init --hooks claude
 ```
 
 ### Agent 客户端与命令行插件一键安装
@@ -428,8 +425,8 @@ dislop check <files/globs... | -> [options] 只读检查（支持 `-` 管道与 
 dislop fix <files/globs...> [options]       终端交互式逐块修补，或批量安全清理（`--auto`）
 dislop verify <before> <after> [--json]     核对改稿前后数字、单位、极性反转、限定词与链接是否守恒
 dislop verify --git [ref] <file> [--json]   对比 Git 历史版本校验当前工作区改稿安全性
-dislop hook [--fail-on error|warning]       零依赖 Agent 写后钩子运行器（读 stdin 或 `--tool-event <json>`）
-dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor]  初始化配置或输出 Agent 钩子配置
+dislop hook [--fail-on error|warning]       可选 Agent 钩子运行器（默认关闭；默认回合结束 Stop 模式，读 stdin 或 `--tool-event <json>`）
+dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor [--mode stop|post-tool]]  初始化配置或可选 Agent 钩子
 dislop login [--token <dslp_*>]             保存官方云端访问凭据
 dislop logout                               清除本机保存的官方云端凭据
 dislop voice <extract|show|clear> [files]   提取并管理个人写作风格基线（voice.json）
@@ -496,6 +493,20 @@ dislop mcp                                  启动本地 stdio MCP 服务（亦�
     }
   }
 }
+```
+
+## 可选：回合结束 Agent 钩子（默认关闭）
+
+`dislop` 默认不安装每次编辑触发的写后钩子，避免在起草中途打断修改节奏。日常使用推荐配合 `SKILL.md` 在最终交付前运行 `dislop check`，或在 CI（`--format github` / `.pre-commit-hooks.yaml`）里做合入前卡点。
+
+如需在 Claude Code、Codex 或 Cursor 中开启回合结束检查，`dislop init --hooks` 默认使用 `--mode stop`（仅在回合结束时扫描最近 60 秒内修改的交付物，并内置 `stop_hook_active` 防循环保护）。需要严格按次拦截写入的团队，可显式传入 `--mode post-tool`：
+
+```bash
+# 默认：仅在回合结束触发 Stop 钩子（运行前默认关闭）
+npx --yes dislop init --hooks claude
+
+# 按需开启：每次写入触发 PostToolUse / afterFileEdit 拦截
+npx --yes dislop init --hooks claude --mode post-tool
 ```
 
 ## 参与贡献与自定义规则包

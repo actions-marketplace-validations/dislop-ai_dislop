@@ -24,6 +24,6 @@ Cutting AI slop is real productivity.
 
 ## Product Surfaces
 
-1. **Agent Skills (`skills/`)**: Pure-Markdown genre reference cards read before drafting and paired with `dislop check --format agent`, `dislop hook`, and `dislop verify`.
-2. **Node.js CLI, SDK, Hooks & Local MCP (`bin/dislop.mjs`, `bin/dislop-mcp.mjs`, `dislop/sdk`)**: Local-first checker, interactive `git add -p` hunk reviewer (`dislop fix`), batch safe fixer (`dislop fix --auto`), zero-dep post-edit agent hook runner (`dislop hook`, `dislop init --hooks`), standalone Fact Gate verifier (`dislop verify`), and local stdio MCP server.
+1. **Agent Skills (`skills/`)**: Pure-Markdown genre reference cards read before drafting and paired with `dislop check --format agent` and `dislop verify` before final delivery.
+2. **Node.js CLI, SDK & Local MCP (`bin/dislop.mjs`, `bin/dislop-mcp.mjs`, `dislop/sdk`)**: Local-first checker, interactive `git add -p` hunk reviewer (`dislop fix`), batch safe fixer (`dislop fix --auto`), standalone Fact Gate verifier (`dislop verify`), opt-in end-of-turn agent hooks (`dislop init --hooks`, off by default), and local stdio MCP server.
 3. **Official Cloud Service (`dislop.com`)**: Hosted multi-model review and layout-preserving Office workflows (see [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md) for pending static-site extraction and API schema alignment).

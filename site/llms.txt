@@ -1,17 +1,17 @@
 # dislop
 
-> Cutting AI slop is real productivity. Pluggable Editorial & Artifact Linter (`v1.2.0`, Node.js 20+ Micro-Kernel, 16 modular Packs across 5 core / 6 modality / 5 genre incl. `tech-doc`, `essay`, `zh/genre/wechat-im`, `dislop hook`, offline PDF/HTML/OOXML checks, Dual-Track Defect/Suggestion CI gates, Fact Gate, and 90 curated anti-slop tools) for coding agents, office agents, and human writers.
+> Cutting AI slop is real productivity. Pluggable Editorial & Artifact Linter (`v1.2.0`, Node.js 20+ Micro-Kernel, 16 modular Packs across 5 core / 6 modality / 5 genre incl. `tech-doc`, `essay`, `zh/genre/wechat-im`, offline PDF/HTML/OOXML checks, Dual-Track Defect/Suggestion CI gates, Fact Gate, and 90 curated anti-slop tools) for coding agents, office agents, and human writers.
 
 ## Quick Start & Agent Setup
 1. Evaluate: inspect host (Claude Code, Codex, Cursor, Gemini CLI, or web) and deliverables; pick Skill, CLI, or MCP via [Tools & Setup](https://dislop.com/tools/index.md).
-2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies; add `--hooks claude|codex|cursor` for `dislop hook` post-edit checks); Local stdio MCP `npx --yes dislop-mcp`; Remote MCP `https://dislop.com/mcp` (0-credit check, no login).
-3. First check: `npx --yes dislop check <path> --no-llm --format agent` (add `--genre tech-doc|essay|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
+2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies; agent hooks are off by default); Local stdio MCP `npx --yes dislop-mcp`; Remote MCP `https://dislop.com/mcp` (0-credit check, no login).
+3. First check: `npx --yes dislop check <path> --no-llm --format agent` before final delivery (add `--genre tech-doc|essay|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
 
 ## Start by task
 - [Brief](https://dislop.com/tasks/business-doc.md): AI artifacts, `en/core/prose`, and `en/genre/tech-doc` rules.
 - [Web & slides](https://dislop.com/tasks/web-and-deck.md): `common/modality/web-ui` & `common/modality/slide-deck` rules and tokens.
 - [Essay](https://dislop.com/tasks/editorial-writing.md): `en/core/prose` & `en/genre/essay` narrative guardrails and contrasts.
-- [Pre-release gate](https://dislop.com/tasks/pre-release-gate.md): Objective `common/core/artifact-qa` `error` checks, `dislop hook`, and `--since` PR diff gating.
+- [Pre-release gate](https://dislop.com/tasks/pre-release-gate.md): Objective `common/core/artifact-qa` `error` checks, `--format github` / SARIF, `--since` PR diff gating, and opt-in end-of-turn `Stop` hooks (off by default).
 
 ## Browse by topic
 - [Guides (EN & ZH)](https://dislop.com/guides/): 7 tutorials (ZH at `/zh/guides/`).

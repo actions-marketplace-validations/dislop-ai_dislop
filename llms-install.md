@@ -70,15 +70,19 @@ Focused workflow skills in `dislop-ai/dislop`:
 - `deslop-web-ui`: HTML, CSS, JSX, TSX, and SVG web interfaces
 - `deslop-verify`: Fact preservation, direction-reversal, polarity, and anti-degradation checks against original text or git `HEAD`
 
-## 5. Post-Edit Agent Hooks (Optional, Zero Dependencies)
+## 5. End-of-Turn Agent Hooks (Optional; Off by Default)
 
-Generate a ready-to-use hook configuration for Claude Code, Codex, or Cursor so `dislop hook` runs offline deterministic checks right after agent file edits:
+`dislop` does not install per-edit hooks by default. Most teams invoke `dislop check` via `SKILL.md` before final delivery or in CI. If you want an opt-in end-of-turn `Stop` hook for Claude Code, Codex, or Cursor:
 
 ```bash
+# Default: end-of-turn Stop hook only (off until enabled)
 npx --yes dislop init --hooks claude
+
+# Opt-in: strict per-edit PostToolUse / afterFileEdit blocking
+npx --yes dislop init --hooks claude --mode post-tool
 ```
 
-`dislop hook --fail-on error` reads the tool event from stdin (or `--tool-event <json>`), checks edited `.md`/`.html`/`.docx`/`.pptx`/`.pdf` deliverables with `--no-llm --format agent`, and exits `2` only when items meet `--fail-on`.
+`dislop hook --fail-on error` reads the hook event from stdin (or `--tool-event <json>`), checks recently modified `.md`/`.html`/`.docx`/`.pptx`/`.pdf` deliverables with `--no-llm --format agent` (exiting `0` immediately when `stop_hook_active` is `true`), and exits `2` only when findings meet `--fail-on`.
 
 ## 6. Verify Installation
 

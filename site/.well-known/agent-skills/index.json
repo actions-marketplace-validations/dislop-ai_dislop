@@ -7,7 +7,7 @@
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:209ab35b0e1fc51132c82ca51ab15a9d59e95f18101af613fa4a8c654660b7c0",
+      "digest": "sha256:babed72e09da3b1005873cc0e754411eacb6f0c9423e6ca23fdbe94594de4e42",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
@@ -57,7 +57,7 @@
       "type": "skill-md",
       "description": "Audit Markdown docs, READMEs, RFCs, and release notes for delivery Defects and editorial anti-slop Suggestions using dislop.",
       "url": "https://dislop.com/tools/skills/deslop-docs.md",
-      "digest": "sha256:64bcd0e561c19b12e135618977c8442fac9730f69b9d8735d39e05836cfab7c8",
+      "digest": "sha256:c209d866ca8386a9225fca0e1f7f520688f4b37820c99bce1d0643d2bd4b5107",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-docs"
     },
     {

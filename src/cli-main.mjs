@@ -29,8 +29,8 @@ Usage:
   dislop fix <files/globs...> [options]       Interactive hunk review in TTY, or batch safe fixes (--auto)
   dislop verify <before> <after> [--json]     Verify edits preserved facts, units, links, and entities
   dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
-  dislop hook [--fail-on error|warning] [--tool-event <json>]  Run PostToolUse/file-edit agent hook
-  dislop init [--global] [--hooks [claude|codex|cursor]] [--voice <glob>]  Initialize config or agent hooks
+  dislop hook [--fail-on error|warning] [--tool-event <json>]  Run agent hook (opt-in; off by default; Stop hook default)
+  dislop init [--global] [--hooks [claude|codex|cursor]] [--mode stop|post-tool] [--voice <glob>]  Init config or hooks (opt-in; off by default; Stop hook default)
   dislop login [--token <dslp_*>]             Save Official Cloud credentials (~/.config/dislop/credentials.json)
   dislop logout                               Remove saved Official Cloud credentials
   dislop voice <extract|show|clear> [files]   Manage personal voice baseline (voice.json)
@@ -111,6 +111,7 @@ const OPTIONS_WITH_VALUE = new Set([
   "--stdin-filename",
   "--tool-event",
   "--hooks",
+  "--mode",
   "--days",
   "--limit",
   "--command",
@@ -213,6 +214,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           global: { type: "boolean" },
           force: { type: "boolean" },
           hooks: { type: "string" },
+          mode: { type: "string" },
           "tool-event": { type: "string" },
           token: { type: "string" },
           endpoint: { type: "string" },
@@ -301,6 +303,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
       global: Boolean(values.global),
       force: Boolean(values.force),
       hooks: values.hooks || null,
+      mode: values.mode || null,
       toolEvent: values["tool-event"] !== undefined ? values["tool-event"] : null,
       token: values.token || null,
       endpoint: values.endpoint || null,

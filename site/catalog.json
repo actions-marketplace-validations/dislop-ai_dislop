@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3229,
-      "approxTokens": 807
+      "bytes": 3260,
+      "approxTokens": 815
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 37123,
-      "approxTokens": 9280
+      "bytes": 37112,
+      "approxTokens": 9278
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -69,8 +69,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3796,
-      "approxTokens": 949,
+      "bytes": 3763,
+      "approxTokens": 940,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -78,7 +78,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "cf8362e8a7817de5103bf64584f1767c867130a554f3b1a418e48f0b4516e24d"
+      "sha256": "58aa1404c139d6ee1be957f936795e2724bf9b9b9b0c532faaa85103bf06fbfe"
     },
     {
       "id": "methodology-index",
@@ -558,14 +558,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3756,
-      "approxTokens": 939,
+      "bytes": 3643,
+      "approxTokens": 910,
       "relatedTools": [
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "209ab35b0e1fc51132c82ca51ab15a9d59e95f18101af613fa4a8c654660b7c0"
+      "sha256": "babed72e09da3b1005873cc0e754411eacb6f0c9423e6ca23fdbe94594de4e42"
     },
     {
       "id": "tools-skill-ref-work-docs",
@@ -940,12 +940,12 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2646,
-      "approxTokens": 661,
+      "bytes": 3042,
+      "approxTokens": 760,
       "relatedTools": [
         "cli"
       ],
-      "sha256": "f657311a9a7343b6083853bab4c59c99205566adccd585afd25dfe1386045562"
+      "sha256": "4403a0cb445423792f0e78049c373165f21f8eed3907de097a32e4850af151a7"
     },
     {
       "id": "tools-mcp-sdk-api",
@@ -3007,12 +3007,12 @@
         "zh"
       ],
       "packs": [],
-      "bytes": 22427,
-      "approxTokens": 5606,
+      "bytes": 22413,
+      "approxTokens": 5603,
       "relatedTools": [
         "browser-workbench"
       ],
-      "sha256": "bb836516f71969c951a8c7f14f16602f84dcdd17fbc7fe90cda48bd68b1b0e5e"
+      "sha256": "85a72429507e8a1a1c2717b04042af6c5db4e0e6bcca8ab7d37723f056a340b2"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-en",

@@ -10,8 +10,42 @@ import {
 } from "../kernel/config.mjs";
 
 const VALID_HOOK_TARGETS = new Set(["claude", "codex", "cursor"]);
+const VALID_HOOK_MODES = new Set(["stop", "post-tool"]);
 
-function buildHookConfigTemplate(target, command = "dislop hook") {
+function normalizeHookMode(rawMode) {
+  if (rawMode === undefined || rawMode === null || rawMode === "") {
+    return "stop";
+  }
+  const normalized = String(rawMode).trim().toLowerCase();
+  if (!VALID_HOOK_MODES.has(normalized)) {
+    throw new DislopConfigError(
+      `Invalid --mode '${rawMode}' (expected 'stop' or 'post-tool')`,
+    );
+  }
+  return normalized;
+}
+
+function buildHookConfigTemplate(target, command = "dislop hook", mode = "stop") {
+  if (mode === "stop") {
+    if (target === "claude" || target === "codex") {
+      return {
+        hooks: {
+          Stop: [
+            {
+              hooks: [{ type: "command", command }],
+            },
+          ],
+        },
+      };
+    }
+    return {
+      version: 1,
+      hooks: {
+        stop: [{ command }],
+      },
+    };
+  }
+
   if (target === "claude") {
     return {
       hooks: {
@@ -128,7 +162,7 @@ function mergeHookConfigNonDestructive(existing, template, hookPath = "hook conf
 }
 
 /**
- * `dislop init [--global] [--hooks [claude|codex|cursor]] [--voice <glob>] [--force] [--dry-run]`
+ * `dislop init [--global] [--hooks [claude|codex|cursor]] [--mode stop|post-tool] [--voice <glob>] [--force] [--dry-run]`
  */
 export async function runInitCommand(positionals, flags, io = {}) {
   const { cwd = process.cwd(), env = process.env, stdout = process.stdout } = io;
@@ -145,11 +179,12 @@ export async function runInitCommand(positionals, flags, io = {}) {
       );
     }
 
+    const mode = normalizeHookMode(flags.mode);
     const validatedFailOn = flags.failOn
       ? normalizeFailOnValue(flags.failOn, "--fail-on")
       : null;
     const hookCmd = validatedFailOn ? `dislop hook --fail-on ${validatedFailOn}` : "dislop hook";
-    const template = buildHookConfigTemplate(target, hookCmd);
+    const template = buildHookConfigTemplate(target, hookCmd, mode);
     const hookPath = getHookConfigPath(target, { cwd, env, global: Boolean(flags.global) });
 
     if (flags.dryRun || flags.json) {
@@ -164,9 +199,13 @@ export async function runInitCommand(positionals, flags, io = {}) {
     fs.writeFileSync(tmpPath, `${JSON.stringify(merged, null, 2)}\n`, "utf8");
     fs.renameSync(tmpPath, hookPath);
     stdout.write(
-      `${existing ? "Updated" : "Initialized"} ${target} dislop hook config at ${hookPath}\n`,
+      `${existing ? "Updated" : "Initialized"} ${target} dislop ${mode} hook config at ${hookPath}\n`,
     );
     return 0;
+  }
+
+  if (flags.mode !== undefined && flags.mode !== null && flags.mode !== "") {
+    throw new DislopConfigError("--mode requires --hooks [claude|codex|cursor]");
   }
 
   const targetPath = flags.global
