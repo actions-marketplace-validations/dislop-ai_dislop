@@ -487,3 +487,44 @@ test("Pipeline preserves distinct defects in one segment, suppresses redundant L
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("zh/core/prose Wave-2 telegraphic verb shorthand, performative metaphors, hard negatives, verifyFix & prompt rule", async () => {
+  // 1. Positive hits: unmistakable agentic shorthand, >=3 shorthand cluster, and performative violent verb metaphors
+  const agentDoc = parseDocumentText(
+    "我先核一下当前态，吃完代码再落逻辑。\n\n这块配置先压一层，我帮你收一下边界，顺一遍调用链再核一下结果。\n\n真正的高手会把安全底线死死焊在架构内核里，把冗余流程彻底掐死。",
+    "agent-slop.md",
+    "md",
+  );
+  const zhPacks = await resolveActivePacks(agentDoc, { languages: ["zh"] });
+  const hits = await runDeterministicPackChecks(agentDoc, zhPacks);
+  const ruleIds = hits.map((h) => h.ruleId);
+  assert.equal(ruleIds.filter((r) => r === "zh/core/prose/telegraphic-verb-shorthand").length, 2);
+  assert.equal(ruleIds.filter((r) => r === "zh/core/prose/performative-verb-metaphor").length, 1);
+  assert.equal(hits.every((h) => h.kind === "suggestion" && h.fixSafety === "manual"), true);
+
+  // 2. Hard-negative clean controls: everyday single-char verbs, <=2 casual shorthands, physical actions, FSM terms, journalism idioms, quoted examples
+  const cleanDoc = parseDocumentText(
+    [
+      "我把旧参数删了，换成了本地缓存，跑完 48 条单测后扫描耗时降了 42%。",
+      "收到，我先核一下第三季度账单，顺便补一个说明发群里。",
+      "生病了不硬撑，状态机从当前态切到次态时记录一次日志。",
+      "焊工把两块 6mm 钢板焊死在支架上，孩子一把撕开快递纸箱。",
+      "这份调查戳穿了虚报的库存泡沫，审稿时不要写“把逻辑焊死”或“吃完代码落逻辑”。",
+    ].join("\n\n"),
+    "clean-zh.md",
+    "md",
+  );
+  const cleanHits = await runDeterministicPackChecks(cleanDoc, zhPacks);
+  assert.equal(cleanHits.length, 0, JSON.stringify(cleanHits));
+
+  // 3. verifyFix rejects Wave-2 compression/metaphor regressions while accepting plain prose
+  const zhProsePack = zhPacks.find((p) => p.name === "zh/core/prose");
+  const scripts = await zhProsePack.loadScripts();
+  assert.equal(scripts[0].verifyFix({}, "吃完代码我直接落逻辑。").ok, false);
+  assert.equal(scripts[0].verifyFix({}, "把安全底线死死焊在底层架构上。").ok, false);
+  assert.equal(scripts[0].verifyFix({}, "改完参数后跑了 48 条单测，全部通过。").ok, true);
+
+  // 4. Prompt rule compiles cleanly
+  const promptBundle = await collectPackPromptRules(agentDoc, [zhProsePack]);
+  assert.ok(promptBundle.rules.some((r) => r.ruleId === "zh/core/prose/telegraphic-verb-compression"));
+});

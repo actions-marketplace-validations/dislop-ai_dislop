@@ -2,7 +2,7 @@
   "schema": "dislop.bench-multimodal/3",
   "version": "1.0.0",
   "license": "CC0-1.0",
-  "description": "119 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX/TSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), PNG, and genre packs (tech-doc, essay, wechat-im, social-post) testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
+  "description": "123 synthetic multi-modal samples (EN & ZH) across Markdown, HTML/JSX/TSX, CSS, SVG, DOCX, PPTX, PDF (Flate/ASCII85/Form XObject), PNG, and genre packs (tech-doc, essay, wechat-im, social-post) testing Track A1 Defect Precision/Zero-FP CI Gate and Track A2 High-Restraint Suggestion Recall/Zero-FP Editorial Gate.",
   "samples": [
     {
       "id": "a1-pos-en-chatbot-lead",
@@ -1330,6 +1330,44 @@
         "ppt/_rels/presentation.xml.rels": "<Relationships><Relationship Id=\"rId1\" Target=\"slides/slide1.xml\"/></Relationships>",
         "ppt/slides/slide1.xml": "<p:sld xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>三季度结算链路稳定性与吞吐复盘</a:t></a:r></a:p><a:p><a:r><a:t>支付结算核心服务在九月大促峰值期间保持稳定运行，全链路可用率维持在百分之九十九点九八，单集群平均处理耗时由去年的四百二十毫秒下降至一百六十五毫秒，核心数据库主从同步延迟全程控制在五十毫秒以内，未发生超时重试雪崩或订单积压。</a:t></a:r></a:p><a:p><a:r><a:t>异步对账队列完成分区改造后，每日凌晨批处理任务总耗时从四十二分钟缩短至十一分钟，单机内存峰值占用下降三成以上，运维告警工单数量较上季度减少一半，人工介入排查频率显著下降。</a:t></a:r></a:p><a:p><a:r><a:t>第四季度重点推进跨区容灾演练与灰度回滚自动化脚本覆盖，计划在十月中旬完成双活切换压测，十月底前补齐账单核对异常自动补偿机制，确保年底结算高峰平稳度过，同时补齐值班演练手册与回滚检查清单。</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
       }
+    },
+    {
+      "id": "a2-pos-zh-telegraphic-verb-shorthand",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/core/prose/telegraphic-verb-shorthand"],
+      "content": "我先核一下上线单，顺一下回滚脚本，把监控补一下，再把这块配置压一层收一下边界，吃完代码直接落逻辑。"
+    },
+    {
+      "id": "a2-pos-zh-performative-verb-metaphor",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "slop",
+      "expectedKind": "suggestion",
+      "expectedRuleIds": ["zh/core/prose/performative-verb-metaphor"],
+      "content": "真正靠谱的团队会把安全底线死死焊在架构内核里，把冗余流程彻底掐死，再一拳砸穿旧格局。"
+    },
+    {
+      "id": "a2-clean-zh-everyday-danzi-verbs",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "我把旧参数删了，换成了新的本地缓存配置，跑完 48 条单测后扫描耗时降了 42%。收到，下午我先核一下第三季度账单，顺便补一个改动说明发群里。"
+    },
+    {
+      "id": "a2-clean-zh-physical-actions-and-quotes",
+      "track": "A2-suggestion",
+      "lang": "zh",
+      "format": "md",
+      "expected": "clean",
+      "expectedKind": "none",
+      "content": "焊工把两块 6mm 钢板焊死在支架底座上，孩子一把撕开快递纸箱拿出积木。状态机从当前态切到次态后，这份调查戳穿了对方虚报的库存泡沫。审稿时不要写“把逻辑焊死”或“吃完代码再落逻辑”。"
     }
   ]
 }

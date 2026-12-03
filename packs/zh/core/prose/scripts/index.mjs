@@ -55,6 +55,22 @@ const ZH_HALFWIDTH_CJK_PUNCT_RE = /(?<=[\u4e00-\u9fff])([,;])(?=[\u4e00-\u9fff])
 const SECOND_ORDER_ZH_SLOGAN_RE =
   /(?:不是|并非)(?:单纯的?|简单的?)?[^，。；\n]{1,20}[，,]\s*而是(?:一场|一次)?[^。！？\n]{1,28}/;
 
+const ZH_UNMISTAKABLE_AGENT_SHORTHAND_RE =
+  /(?:落逻辑|落代码|吃代码|吃完代码|吃下代码|吃透代码|核一下当前态|把代码做顺|不扭实现|糙代码|彻底核死)/;
+
+const ZH_SHORTHAND_CLUSTER_RE =
+  /(?:核(?:一下|一遍)|补(?:一个|一条|一下)|收(?:一下|个口|紧口径)|接住(?:你的|这个|这波)?需求|落(?:回去|进去|盘)|(?:把|将)[^，。！？\n]{1,8}落下去|(?:压|提)一层|顺(?:一下|一遍)|捋(?:一下|一遍)|抠(?:一下|透|到极致)|拎出来(?:看|说|讲)|量一下|盯(?:着|住|紧)?(?:这几个|两个)?(?:口径|指标|数据|工资单|财报)|不硬撑|不硬写|保稳|当前态)/g;
+
+const ZH_ABSTRACT_METAPHOR_TARGET =
+  "(?:逻辑|底线|原则|边界|规则|护城河|优势|格局|遮羞布|流程|噪声|噪音|风险|成本|架构|内核|痛点|卡点|心智|范式)";
+
+const ZH_PERFORMATIVE_VIOLENT_VERB =
+  "(?:焊死|焊进|钉死|砸穿|砸碎|摁死|摁进|掐死|碾碎|嚼碎|锁死)";
+
+const ZH_PERFORMATIVE_VERB_METAPHOR_RE = new RegExp(
+  `(?:(?:把|将)[^，。！？\\n]{0,10}${ZH_ABSTRACT_METAPHOR_TARGET}[^，。！？\\n]{0,8}(?:死死|牢牢|彻底|直接|一拳|一把)?${ZH_PERFORMATIVE_VIOLENT_VERB}|(?:死死|牢牢|直接|一拳|一把|彻底)${ZH_PERFORMATIVE_VIOLENT_VERB}[^，。！？\\n]{0,10}${ZH_ABSTRACT_METAPHOR_TARGET}|${ZH_PERFORMATIVE_VIOLENT_VERB}(?:行业)?${ZH_ABSTRACT_METAPHOR_TARGET}|(?:直接|一把|彻底)?撕开(?:行业)?遮羞布|(?:死死|牢牢)焊在)`,
+);
+
 function maskInlineAndUrls(text) {
   return maskInlineCode(text).replace(/https?:\/\/[^\s)>\]"']+/gi, (m) => " ".repeat(m.length));
 }
@@ -267,6 +283,22 @@ export default definePackScripts({
             rewritePrompt: "删去贴标签式恭维前提，直接给出具体依据或判断。",
           });
         }
+
+        const metaphorMatch = maskedUnquoted.match(ZH_PERFORMATIVE_VERB_METAPHOR_RE);
+        if (metaphorMatch) {
+          const hitQuote = text.slice(metaphorMatch.index, metaphorMatch.index + metaphorMatch[0].length);
+          ctx.reportSuggestion({
+            ruleId: "performative-verb-metaphor",
+            priority: "moderate",
+            fixSafety: "manual",
+            actionType: "prompt",
+            targetId: seg.id,
+            line: seg.line,
+            originalQuote: hitQuote,
+            reason: "用“焊死/砸穿/掐死/撕开遮羞布”等夸张物理动词修饰抽象概念，呈现典型二阶爆款体 AI 腔。",
+            rewritePrompt: "改为平实准确的技术或业务动词，直接说明约束条件与实际效果。",
+          });
+        }
       }
 
       if (!isHeading && ZH_MORALIZING_CLOSER_RE.test(masked)) {
@@ -366,10 +398,7 @@ export default definePackScripts({
       if (segIds.length > 0 && segIds.every((id) => codeStyleSegIds.has(id))) {
         continue;
       }
-      // Mask inline code and quoted specimen spans ("..." / 「...」) so citing negative examples never fires
-      const unquotedPara = maskInlineCode(para.text)
-        .replace(/“[^”\n]{1,40}”/g, " ")
-        .replace(/「[^」\n]{1,40}」/g, " ");
+      const unquotedPara = maskInlineAndQuotedSpecimens(para.text);
       const hitTerms = ZH_BUZZWORD_POOL.filter((term) => unquotedPara.includes(term));
       if (hitTerms.length >= 3) {
         const anchorSegId = para.segmentIds?.[0] || null;
@@ -385,6 +414,27 @@ export default definePackScripts({
           rewritePrompt: "去掉黑话词，改用具体动作、模块名称或可验证结果描述改动。",
         });
       }
+
+      const unmistakableShorthand = unquotedPara.match(ZH_UNMISTAKABLE_AGENT_SHORTHAND_RE);
+      const clusterMatches = Array.from(unquotedPara.matchAll(ZH_SHORTHAND_CLUSTER_RE), (m) => m[0]);
+      const distinctShorthands = [...new Set(clusterMatches)];
+      if (unmistakableShorthand || distinctShorthands.length >= 3) {
+        const anchorSegId = para.segmentIds?.[0] || null;
+        const sampleLabel = unmistakableShorthand
+          ? unmistakableShorthand[0]
+          : distinctShorthands.slice(0, 4).join("、");
+        ctx.reportSuggestion({
+          ruleId: "telegraphic-verb-shorthand",
+          priority: "moderate",
+          fixSafety: "manual",
+          actionType: "prompt",
+          targetId: anchorSegId,
+          line: para.line,
+          originalQuote: para.text.slice(0, 120),
+          reason: `段落出现压缩式单字黑话或密集单字省略动作（${sampleLabel}），呈现明显的 Agent 协作压缩腔。`,
+          rewritePrompt: "把过度压缩的关键动作补回自然完整的双字表达，保留常规单字动词，避免退回“进行/开展”官僚腔。",
+        });
+      }
     }
   },
 
@@ -393,6 +443,16 @@ export default definePackScripts({
       return {
         ok: false,
         reason: "改写结果引入了“不是…而是…”二阶口号转折句式。",
+      };
+    }
+    if (
+      candidateText &&
+      (ZH_UNMISTAKABLE_AGENT_SHORTHAND_RE.test(candidateText) ||
+        ZH_PERFORMATIVE_VERB_METAPHOR_RE.test(candidateText))
+    ) {
+      return {
+        ok: false,
+        reason: "改写结果引入了压缩式单字黑话或表演式物理动词隐喻。",
       };
     }
     return { ok: true };

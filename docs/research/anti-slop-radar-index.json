@@ -727,6 +727,47 @@
       "summaryEn": "Catalogs 36 Chinese AI writing habits and adds guards against fake-human overcorrections like forced slang or typos."
     },
     {
+      "id": "w568w-stop-slop-cn",
+      "section": "prose-zh",
+      "name": "w568w/stop-slop-cn",
+      "url": "https://github.com/w568w/stop-slop-cn",
+      "repo": "w568w/stop-slop-cn",
+      "stars": 18,
+      "pushedAt": "2026-10-02",
+      "archived": false,
+      "license": "NONE",
+      "modality": "prose",
+      "locale": "zh",
+      "stages": [
+        "midstream-rewrite"
+      ],
+      "format": "agent-skill",
+      "hasDeterministicCheck": false,
+      "summary": "面向新一代模型（Opus 4.7+/GPT 5.2+）的中文去套话技能，专门归纳 Agent 对话中的压缩式单字动词黑话（如“吃代码、落逻辑、核一下当前态”）与无效二元对比。",
+      "summaryEn": "Chinese anti-slop skill targeting newer models (Opus 4.7+/GPT 5.2+), cataloging agentic telegraphic single-character verb shorthand and unprompted binary contrasts."
+    },
+    {
+      "id": "syydaniel-renwei",
+      "section": "prose-zh",
+      "name": "syydaniel/renwei",
+      "url": "https://github.com/syydaniel/renwei",
+      "repo": "syydaniel/renwei",
+      "stars": 10,
+      "pushedAt": "2026-11-30",
+      "archived": false,
+      "license": "MIT",
+      "modality": "prose",
+      "locale": "zh",
+      "stages": [
+        "midstream-rewrite",
+        "downstream-lint"
+      ],
+      "format": "agent-skill",
+      "hasDeterministicCheck": true,
+      "summary": "面向中文知识区口播稿的去 AI 味技能与本地脚本，基于 102 篇真人与模型对照记录单字实义动词在“口语/简短”指令与对话干活场景下的过量飙升，并附规则改过头反效果数据。",
+      "summaryEn": "Chinese spoken-script anti-slop skill and local checker documenting single-character verb spikes under concise/oral prompting and agentic chat across 102 human-vs-model scripts, plus overcorrection data."
+    },
+    {
       "id": "vale-cli",
       "section": "deterministic-prose-linters",
       "name": "vale-cli/vale",
