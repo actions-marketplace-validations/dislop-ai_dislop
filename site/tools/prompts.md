@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.0
+version: 1.3.1
 ---
 
 # Zero-Install Audit Checklists (When Local CLI/MCP Is Unavailable)
