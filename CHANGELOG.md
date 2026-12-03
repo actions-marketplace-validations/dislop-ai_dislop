@@ -4,6 +4,12 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-03
+
+### Added
+- **Chinese Core Prose Wave-2 Compression & Metaphor Checks (`packs/zh/core/prose`)**: Added two high-restraint deterministic `Suggestion` rules in `packs/zh/core/prose/scripts/index.mjs` (`telegraphic-verb-shorthand` for agentic shorthand phrases and `>= 3` distinct compressed-verb clusters per paragraph; `performative-verb-metaphor` for violent physical verbs applied to abstract engineering or business nouns) plus matching second-order regression checks in `verifyFix()`. Added the corresponding semantic rule `telegraphic-verb-compression` in `packs/zh/core/prose/prompts/rules.md`, explicitly protecting ordinary single-character verbs and warning against bureaucratic over-correction.
+- **Benchmark & Research Radar Coverage (`benchmarks/`, `docs/research/anti-slop-radar-index.json`)**: Added 2 Wave-2 Chinese slop samples and 2 hard-negative clean controls (ordinary single-character verbs, physical actions, FSM terminology, and quoted negative specimens) to `active-multimodal-v3.json` (123 samples, `0.0%` Clean FPR, `100%` Track A2 Recall), and indexed `w568w/stop-slop-cn` and `syydaniel/renwei` under `prose-zh` in the anti-slop research radar.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added
