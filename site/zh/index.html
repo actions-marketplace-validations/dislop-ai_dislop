@@ -183,7 +183,7 @@
     </header>
 
     <main id="main-content">
-    <!-- Chapter 1: Hero (dele loop + agent prompt + 3-state proof slip) -->
+    <!-- Chapter 1: Hero (dele loop + proof slip + full-width agent prompt band) -->
     <section id="top" class="band-rule">
       <div class="lead-band">
         <div class="lead-copy">
@@ -191,8 +191,9 @@
             <!-- dislop-quote-start -->
             <div class="hero-strike-wrap" aria-hidden="true">
               <del class="hero-strike" id="hero-strike-text">好的，以下是为您润色后的版本。</del>
-              <svg class="hero-pen-svg" viewBox="0 0 340 40" preserveAspectRatio="none" focusable="false">
-                <path class="hero-pen-path" d="M4 26H314C321.9 26 327.5 20.6 327.5 13.6C327.5 8.4 323.9 5 319.4 5C314.6 5 311.4 8.75 311.4 14.15C311.4 22.85 318.1 31.6 328.3 35.8"/>
+              <span class="hero-pen-line"></span>
+              <svg class="hero-pen-loop" viewBox="306 0 28 40" width="28" height="40" focusable="false">
+                <path class="hero-pen-path" d="M306 26H314C321.9 26 327.5 20.6 327.5 13.6C327.5 8.4 323.9 5 319.4 5C314.6 5 311.4 8.75 311.4 14.15C311.4 22.85 318.1 31.6 328.3 35.8"/>
               </svg>
             </div>
             <!-- dislop-quote-end -->
@@ -204,8 +205,44 @@
             <a href="#workbench" class="btn-primary" data-i18n="lead.cta">在工作台试一段 ↓</a>
             <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">装进 Agent 或编辑器</a>
           </div>
+        </div>
 
-          <div class="hero-cli-inline hero-agent-card ink-stage">
+        <!-- Right column: live before/after proof on a galley slip -->
+        <div class="hero-proof" aria-label="改前与改后对照示例">
+          <div class="hero-slip">
+            <div class="hero-slip-head">
+              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span><span class="hero-slip-sep">·</span><span>business-brief</span></div>
+              <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="切换示例版本">
+                <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">改前</button>
+                <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">改后</button>
+              </div>
+            </div>
+            <div class="hero-slip-body" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad" tabindex="0">
+              <!-- dislop-quote-start -->
+              <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
+                <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
+                本次升级重构了搜索<span class="mark-span mark-warn">底层逻辑</span>，以增量索引把改价和上下架从凌晨 3 点全量重建压到最多 30 秒生效，<span class="mark-span mark-warn">显著提升上新效率、持续优化交互体验</span>，类目调整暂走夜间重建。<span class="mark-span mark-warn">这不是一次简单的提速，而是运营节奏的重塑</span>。详见<span class="mark-span mark-error">【待补充】</span>。
+              </div>
+              <!-- dislop-quote-end -->
+              <div id="hero-proof-feedback">
+                <ul class="hero-proof-notes">
+                  <li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>末尾还留着没填完的占位符，发版前补上链接或直接删掉。</span></li>
+                  <li><span class="hero-note-dot is-warn"></span><span><strong>提醒：</strong>把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-proof-foot">
+            <span id="hero-proof-meta" data-i18n="hp.meta">用同一个检查引擎实时跑的</span>
+            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">在下面工作台打开 ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-agent-band">
+        <div class="hero-cli-inline hero-agent-card ink-stage">
+          <div class="hero-agent-primary">
             <div class="hero-agent-head">
               <svg class="hero-agent-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 14H12.3C16.7 14 19.8 10.9 19.8 7C19.8 4.1 17.8 2.2 15.3 2.2C12.6 2.2 10.8 4.3 10.8 7.3C10.8 12.2 14.6 17.1 20.3 19.4"/></svg>
               <span class="hero-cli-label" data-i18n="lead.promptLabel">发给 Agent · 自动评估与安装</span>
@@ -214,47 +251,16 @@
               <code id="hero-prompt" data-i18n="lead.promptText">请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">复制发给 Agent</button>
             </div>
-            <div class="hero-daily-row">
-              <div class="hero-daily-top">
-                <span class="hero-daily-label" data-i18n="lead.dailyLabel">装好后日常一句</span>
-              </div>
-              <div class="hero-daily-bubble">
-                <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">这个 PDF 要 dislop 一轮，包括文案和平面设计</code>
-                <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">复制</button>
-              </div>
-              <p class="hero-daily-note" data-i18n="lead.dailyNote">离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 锁死数字与链接。</p>
-            </div>
           </div>
-        </div>
-
-        <!-- Right column: live before/after proof on a galley slip -->
-        <div class="hero-proof" aria-label="改前与改后对照示例">
-          <div class="hero-proof-head">
-            <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="切换示例版本">
-              <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">改前</button>
-              <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">改后</button>
+          <div class="hero-daily-row">
+            <div class="hero-daily-top">
+              <span class="hero-daily-label" data-i18n="lead.dailyLabel">装好后日常一句</span>
             </div>
-          </div>
-
-          <div class="hero-slip" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad">
-            <div class="hero-slip-head" aria-hidden="true"><span>release-notes.md</span><span>business-brief</span></div>
-            <!-- dislop-quote-start -->
-            <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
-              <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-              本次升级重构了搜索<span class="mark-span mark-warn">底层逻辑</span>，以增量索引把改价和上下架从凌晨 3 点全量重建压到最多 30 秒生效，<span class="mark-span mark-warn">显著提升上新效率、持续优化交互体验</span>，类目调整暂走夜间重建。<span class="mark-span mark-warn">这不是一次简单的提速，而是运营节奏的重塑</span>。详见<span class="mark-span mark-error">【待补充】</span>。
+            <div class="hero-daily-bubble">
+              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">这个 PDF 要 dislop 一轮，包括文案和平面设计</code>
+              <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">复制</button>
             </div>
-            <!-- dislop-quote-end -->
-            <div id="hero-proof-feedback">
-              <ul class="hero-proof-notes">
-                <li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>末尾还留着没填完的占位符，发版前补上链接或直接删掉。</span></li>
-                <li><span class="hero-note-dot is-warn"></span><span><strong>提醒：</strong>把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="hero-proof-foot">
-            <span id="hero-proof-meta" data-i18n="hp.meta">用同一个检查引擎实时跑的</span>
-            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">在下面工作台打开 ↓</a>
+            <p class="hero-daily-note" data-i18n="lead.dailyNote">离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 核对数字与链接。</p>
           </div>
         </div>
       </div>
@@ -290,13 +296,14 @@
             <option value="marketing" data-i18n="reg.marketing">宣传推广</option>
           </select>
 
+          <button type="button" id="btn-paste-own" class="ctrl-btn" data-i18n="wb.pasteOwn">贴我的稿子</button>
+
           <label class="ctrl-btn file-upload-label">
             <span data-i18n="wb.openFile">打开本地文件</span>
             <input type="file" id="file-picker" accept=".md,.mdx,.txt,.html,.css,.jsx,.tsx,.svg,.docx,.pptx,.pdf,.png,.jpg,.jpeg,.webp">
           </label>
         </div>
       </div>
-      <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
 
       <div class="workbench-grid">
         <!-- Left Specimen Index -->
@@ -313,13 +320,14 @@
               <button type="button" id="mode-proof-btn" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.modeProof">标出问题</button>
               <button type="button" id="mode-edit-btn" class="ctrl-btn" aria-pressed="false" data-i18n="wb.modeEdit">编辑原文</button>
             </div>
-            <div class="quick-actions">
-              <button type="button" id="btn-paste-own" class="ctrl-btn" data-i18n="wb.pasteOwn">贴我的稿子</button>
+            <div class="wb-version-group">
               <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" data-i18n="wb.applyClean">看改好的</button>
               <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" data-i18n="wb.tryTrap">看换了种 AI 味的</button>
+              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" data-i18n="wb.reset">还原</button>
+            </div>
+            <div class="wb-utility-group">
               <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">复制正文</button>
               <button type="button" id="wb-share-link-btn" class="ctrl-btn sheet-btn" data-i18n="wb.shareLink">生成分享链接</button>
-              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" data-i18n="wb.reset">还原</button>
             </div>
           </div>
 
@@ -410,6 +418,10 @@
               <button type="button" id="btn-copy-agent-brief" class="ctrl-btn ctrl-btn-sm" data-i18n="wb.copyAgentBrief">复制给 Agent 改稿</button>
             </div>
           </div>
+          <details class="wb-strategy-fold">
+            <summary>当前场景策略与保护边界</summary>
+            <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
+          </details>
           <div id="notes-container" class="notes-list"></div>
         </aside>
       </div>

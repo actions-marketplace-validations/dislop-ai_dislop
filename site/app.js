@@ -79,7 +79,7 @@ const I18N = {
     "lead.dailyLabel": "装好后日常一句",
     "lead.dailyPrompt": "这个 PDF 要 dislop 一轮，包括文案和平面设计",
     "lead.dailyNote":
-      "离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 锁死数字与链接。",
+      "离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 核对数字与链接。",
     "lead.cta": "在工作台试一段 ↓",
     "lead.installBtn": "装进 Agent 或编辑器",
 
@@ -390,7 +390,7 @@ const I18N = {
     "lead.dailyLabel": "Once installed, just say",
     "lead.dailyPrompt": "Dislop this PDF — both copy and visual layout.",
     "lead.dailyNote":
-      "CLI checks copy, /URI links & density → rendered pages checked for layout → dislop verify locks facts.",
+      "CLI checks copy, /URI links & density → rendered pages checked for layout → dislop verify checks numbers & links.",
     "lead.cta": "Try it in the workbench ↓",
     "lead.installBtn": "Add to your agent or editor",
 
@@ -7666,6 +7666,15 @@ function init() {
   });
 
   document.getElementById("btn-paste-own")?.addEventListener("click", () => {
+    if (activeSpecimen && activeSpecimen.id === "user-draft" && currentText.trim()) {
+      setViewMode("edit");
+      const ta = document.getElementById("edit-textarea");
+      if (ta) {
+        ta.focus();
+        ta.select();
+      }
+      return;
+    }
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
     binaryAuditResult = null;

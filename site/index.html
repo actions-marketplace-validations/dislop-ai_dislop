@@ -183,7 +183,7 @@
     </header>
 
     <main id="main-content">
-    <!-- Chapter 1: Hero (dele loop + agent prompt + 3-state proof slip) -->
+    <!-- Chapter 1: Hero (dele loop + proof slip + full-width agent prompt band) -->
     <section id="top" class="band-rule">
       <div class="lead-band">
         <div class="lead-copy">
@@ -191,8 +191,9 @@
             <!-- dislop-quote-start -->
             <div class="hero-strike-wrap" aria-hidden="true">
               <del class="hero-strike" id="hero-strike-text">Certainly! Here is your polished draft.</del>
-              <svg class="hero-pen-svg" viewBox="0 0 340 40" preserveAspectRatio="none" focusable="false">
-                <path class="hero-pen-path" d="M4 26H314C321.9 26 327.5 20.6 327.5 13.6C327.5 8.4 323.9 5 319.4 5C314.6 5 311.4 8.75 311.4 14.15C311.4 22.85 318.1 31.6 328.3 35.8"/>
+              <span class="hero-pen-line"></span>
+              <svg class="hero-pen-loop" viewBox="306 0 28 40" width="28" height="40" focusable="false">
+                <path class="hero-pen-path" d="M306 26H314C321.9 26 327.5 20.6 327.5 13.6C327.5 8.4 323.9 5 319.4 5C314.6 5 311.4 8.75 311.4 14.15C311.4 22.85 318.1 31.6 328.3 35.8"/>
               </svg>
             </div>
             <!-- dislop-quote-end -->
@@ -204,8 +205,44 @@
             <a href="#workbench" class="btn-primary" data-i18n="lead.cta">Try it in the workbench ↓</a>
             <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">Add to your agent or editor</a>
           </div>
+        </div>
 
-          <div class="hero-cli-inline hero-agent-card ink-stage">
+        <!-- Right column: live before/after proof on a galley slip -->
+        <div class="hero-proof" aria-label="Before and after editing example">
+          <div class="hero-slip">
+            <div class="hero-slip-head">
+              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span><span class="hero-slip-sep">·</span><span>business-brief</span></div>
+              <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
+                <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">Before</button>
+                <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">After</button>
+              </div>
+            </div>
+            <div class="hero-slip-body" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad" tabindex="0">
+              <!-- dislop-quote-start -->
+              <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
+                <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
+                This release <span class="mark-span mark-warn">leverages a robust, seamless pipeline to streamline</span> webhook recovery, retrying failed deliveries up to 8 times over 24 hours with exponential backoff before routing unrecovered events to a 14-day dead-letter queue. <span class="mark-span mark-warn">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error">[insert docs link]</span>
+              </div>
+              <!-- dislop-quote-end -->
+              <div id="hero-proof-feedback">
+                <ul class="hero-proof-notes">
+                  <li><span class="hero-note-dot is-error"></span><span><strong>Hard bug: </strong>Unfilled docs placeholder at the end. Add the link or delete the token.</span></li>
+                  <li><span class="hero-note-dot is-warn"></span><span><strong>Warning: </strong>Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-proof-foot">
+            <span id="hero-proof-meta" data-i18n="hp.meta">Running live on the same linter engine</span>
+            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Open in workbench ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-agent-band">
+        <div class="hero-cli-inline hero-agent-card ink-stage">
+          <div class="hero-agent-primary">
             <div class="hero-agent-head">
               <svg class="hero-agent-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 14H12.3C16.7 14 19.8 10.9 19.8 7C19.8 4.1 17.8 2.2 15.3 2.2C12.6 2.2 10.8 4.3 10.8 7.3C10.8 12.2 14.6 17.1 20.3 19.4"/></svg>
               <span class="hero-cli-label" data-i18n="lead.promptLabel">Agent prompt · auto-setup</span>
@@ -214,47 +251,16 @@
               <code id="hero-prompt" data-i18n="lead.promptText">Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">Copy for agent</button>
             </div>
-            <div class="hero-daily-row">
-              <div class="hero-daily-top">
-                <span class="hero-daily-label" data-i18n="lead.dailyLabel">Once installed, just say</span>
-              </div>
-              <div class="hero-daily-bubble">
-                <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">Dislop this PDF — both copy and visual layout.</code>
-                <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">Copy</button>
-              </div>
-              <p class="hero-daily-note" data-i18n="lead.dailyNote">CLI checks copy, /URI links &amp; density → rendered pages checked for layout → dislop verify locks facts.</p>
-            </div>
           </div>
-        </div>
-
-        <!-- Right column: live before/after proof on a galley slip -->
-        <div class="hero-proof" aria-label="Before and after editing example">
-          <div class="hero-proof-head">
-            <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
-              <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">Before</button>
-              <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">After</button>
+          <div class="hero-daily-row">
+            <div class="hero-daily-top">
+              <span class="hero-daily-label" data-i18n="lead.dailyLabel">Once installed, just say</span>
             </div>
-          </div>
-
-          <div class="hero-slip" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad">
-            <div class="hero-slip-head" aria-hidden="true"><span>release-notes.md</span><span>business-brief</span></div>
-            <!-- dislop-quote-start -->
-            <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
-              <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-              This release <span class="mark-span mark-warn">leverages a robust, seamless pipeline to streamline</span> webhook recovery, retrying failed deliveries up to 8 times over 24 hours with exponential backoff before routing unrecovered events to a 14-day dead-letter queue. <span class="mark-span mark-warn">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error">[insert docs link]</span>
+            <div class="hero-daily-bubble">
+              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">Dislop this PDF — both copy and visual layout.</code>
+              <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">Copy</button>
             </div>
-            <!-- dislop-quote-end -->
-            <div id="hero-proof-feedback">
-              <ul class="hero-proof-notes">
-                <li><span class="hero-note-dot is-error"></span><span><strong>Hard bug: </strong>Unfilled docs placeholder at the end. Add the link or delete the token.</span></li>
-                <li><span class="hero-note-dot is-warn"></span><span><strong>Warning: </strong>Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly.</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="hero-proof-foot">
-            <span id="hero-proof-meta" data-i18n="hp.meta">Running live on the same linter engine</span>
-            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Open in workbench ↓</a>
+            <p class="hero-daily-note" data-i18n="lead.dailyNote">CLI checks copy, /URI links &amp; density → rendered pages checked for layout → dislop verify checks numbers &amp; links.</p>
           </div>
         </div>
       </div>
@@ -290,13 +296,14 @@
             <option value="marketing" data-i18n="reg.marketing">Marketing</option>
           </select>
 
+          <button type="button" id="btn-paste-own" class="ctrl-btn" data-i18n="wb.pasteOwn">Paste my draft</button>
+
           <label class="ctrl-btn file-upload-label">
             <span data-i18n="wb.openFile">Open local file</span>
             <input type="file" id="file-picker" accept=".md,.mdx,.txt,.html,.css,.jsx,.tsx,.svg,.docx,.pptx,.pdf,.png,.jpg,.jpeg,.webp">
           </label>
         </div>
       </div>
-      <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
 
       <div class="workbench-grid">
         <!-- Left Specimen Index -->
@@ -315,13 +322,14 @@
               <button type="button" id="mode-proof-btn" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.modeProof">Highlights</button>
               <button type="button" id="mode-edit-btn" class="ctrl-btn" aria-pressed="false" data-i18n="wb.modeEdit">Edit text</button>
             </div>
-            <div class="quick-actions">
-              <button type="button" id="btn-paste-own" class="ctrl-btn" data-i18n="wb.pasteOwn">Paste my draft</button>
+            <div class="wb-version-group">
               <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" data-i18n="wb.applyClean">Clean version</button>
               <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" data-i18n="wb.tryTrap">Still sounds like AI</button>
+              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" data-i18n="wb.reset">Reset</button>
+            </div>
+            <div class="wb-utility-group">
               <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">Copy text</button>
               <button type="button" id="wb-share-link-btn" class="ctrl-btn sheet-btn" data-i18n="wb.shareLink">Copy share link</button>
-              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" data-i18n="wb.reset">Reset</button>
             </div>
           </div>
 
@@ -414,6 +422,10 @@
               <button type="button" id="btn-copy-agent-brief" class="ctrl-btn ctrl-btn-sm" data-i18n="wb.copyAgentBrief">Copy for Agent</button>
             </div>
           </div>
+          <details class="wb-strategy-fold">
+            <summary>Strategy &amp; guardrails</summary>
+            <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
+          </details>
           <div id="notes-container" class="notes-list"></div>
         </aside>
       </div>

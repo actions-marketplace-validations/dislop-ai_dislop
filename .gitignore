@@ -1,5 +1,6 @@
 # Private & local workspace state
 .private/
+.stitch/
 .claude/
 .codex/
 .agents/*
