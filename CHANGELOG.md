@@ -4,6 +4,13 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.2] - 2026-12-04
+
+### Fixed
+- **Official Cloud CLI Integration & Credential Safety (`src/runtime/providers/cloud.mjs`, `src/commands/login.mjs`, `src/commands/doctor.mjs`, `src/runtime/chunker.mjs`, `src/kernel/pipeline.mjs`)**: Added live `/api/v1/account/me` verification in `dislop login` before overwriting stored credentials (with `--no-verify` for offline setup), enforced HTTPS or loopback-only Cloud endpoints, bound saved tokens to their saved origin (defaulting legacy credentials to `https://dislop.com`), disabled automatic HTTP redirects (`redirect: "error"`) on login and review calls, and updated `dislop doctor` to report unverified offline credentials accurately. Added character-aware chunking (`maxInputChars: 11000`, splitting oversized single paragraphs across sentences), forwarded structured `segments`, `readonlyContext`, `docLang`, `reportLang`, `modality`, `genre`, `packs`, `voiceProfile`, and `globalToneAnchor` in `dislop.review-request/1`, and fixed Cloud/BYOK chunk failure diagnostics so completed chunks are kept without blaming Ollama.
+- **Leading Chatbot Wrapper Prefix Handling (`packs/en/core/artifact-qa`, `packs/zh/core/artifact-qa`)**: Added prefix-only safe-delete detection for leading assistant wrappers followed by real copy, while downgrading fact-bearing prefixes (numbers, dates, units, or URLs) to `fixSafety: "manual"` so `dislop fix --auto` never deletes protected facts.
+- **Cloud Workbench Visual Review, Race Guards & i18n (`site/`)**: Wired uploaded PNG/JPEG/WebP images (`<= 2 MiB`) to Cloud Visual Review (`/api/v1/visual/review`), forwarded active `pack` and `register` on Office Cloud actions, guarded in-flight Cloud/Voice/Hub requests against account switching and logout, prevented nested `mark-error` spans from being hidden inside wider `mark-warn` spans, updated JSON-LD PAYGO offer copy to 800 credits, fixed `"1 lines"` pluralization, and completed Chinese `aria-label`, `placeholder`, meter, and demo `alt` translations on `/zh/`.
+
 ## [1.3.1] - 2026-12-03
 
 ### Added

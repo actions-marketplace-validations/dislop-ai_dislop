@@ -1,6 +1,6 @@
 {
   "name": "dislop",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "审校周报、商业方案、公众号文章、述职 PPT、Word 与网页原型：清除 AI 寒暄壳、未填占位符、公文套话与死链，严守数字、单位与链接零丢失。",
   "description_en": "Pluggable editorial and artifact linter across docs, web UI, slides, and Office files with Agent Skills and OAuth 2.1 MCP.",
   "author": {

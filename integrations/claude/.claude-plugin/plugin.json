@@ -1,6 +1,6 @@
 {
   "name": "dislop",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Cutting AI slop is real productivity. Pluggable editorial and artifact linter (17 modular Packs across core, modality, and genre rules for docs, web UI, slides, and Office) via Agent Skills and Official Cloud MCP.",
   "author": {
     "name": "dislop-ai",
