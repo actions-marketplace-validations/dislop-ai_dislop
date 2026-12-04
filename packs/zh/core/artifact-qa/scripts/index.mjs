@@ -6,9 +6,12 @@ const ZH_PLACEHOLDER_PATTERNS = [
   /(?:单击此处添加(?:标题|副标题|文本|备注)|点击此处输入(?:标题|正文|内容))/,
 ];
 
+const ZH_CHATBOT_WRAPPER_PREFIX_RE =
+  /^(?:(?:好的|当然|当然可以|没问题)[，,！!]?\s*)?(?:以下是|下面是|这是为您|这里为您|我已经为您)[^\n：:。！？]{0,40}[：:]\s*(?=\S)/;
+
 const ZH_CHATBOT_WRAPPER_SENTENCES = [
-  /^(?:好的|当然|当然可以|没问题)[，,！!]?\s*(?:以下是|下面是|这是为您|这里为您|我已经为您)[\s\S]*$/,
-  /^(?:以下是|下面是)(?:为您)?(?:整理|修改|润色|优化|重写|起草)后的?[\s\S]*[：:。]$/,
+  /^(?:好的|当然|当然可以|没问题)[，,！!]?\s*(?:以下是|下面是|这是为您|这里为您|我已经为您)[^\n：:]{0,48}[：:。]?$/,
+  /^(?:以下是|下面是)(?:为您)?(?:整理|修改|润色|优化|重写|起草)后的?[^\n：:]{0,48}[：:。]$/,
   /^作为一(?:名|个)(?:人工智能|大语言模型|语言模型)[\s\S]*$/,
   /^希望(?:以上|这份|这些|上述|这)(?:内容|方案|回答|总结|信息)?对(?:您|你)有(?:所)?帮助[\s\S]*$/,
   /^如果(?:您|你)(?:还有其他问题|需要进一步(?:修改|调整|补充|展开))[\s\S]*(?:告诉我|提问)[。！!]?$/,
@@ -49,7 +52,28 @@ export default definePackScripts({
         }
       }
 
-      if (ZH_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))) {
+      const prefixMatch = proseOnly.match(ZH_CHATBOT_WRAPPER_PREFIX_RE);
+      if (prefixMatch && prefixMatch[0].length < proseOnly.length) {
+        const prefixQuote = text.slice(0, prefixMatch[0].length);
+        const hasProtectedFact = /\d|°[CF]|%|https?:\/\//i.test(prefixQuote);
+        ctx.reportDefect({
+          ruleId: "chatbot-artifact",
+          severity: "error",
+          targetId: seg.id,
+          line: seg.line,
+          originalQuote: prefixQuote,
+          fixSafety: hasProtectedFact ? "manual" : "safe",
+          actionType: hasProtectedFact ? "prompt" : "delete",
+          ...(hasProtectedFact
+            ? {
+                rewritePrompt: `请人工删去“${prefixQuote.trim()}”中的 AI 寒暄壳，并保留其中具体数字、年份或条件。`,
+              }
+            : { suggestedReplacement: "" }),
+          reason: hasProtectedFact
+            ? "正文前遗留了 AI 交稿壳前缀且包含具体数字/标识，请人工确认后删改。"
+            : "正文前遗留了 AI 对话交稿壳前缀，仅安全删除该前缀，保留后续正文。",
+        });
+      } else if (ZH_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))) {
         ctx.reportDefect({
           ruleId: "chatbot-artifact",
           severity: "error",

@@ -22,8 +22,11 @@ const EN_PLAIN_INFORMAL_LMK_RE =
 const EN_REFUSAL_OR_CUTOFF_RE =
   /\b(?:As of my (?:last )?knowledge cutoff|I cannot fulfill this request|I'm sorry, but as an AI)\b/i;
 
+const EN_CHATBOT_PREFIX_RE =
+  /^(?:(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)\s+)?(?:Here(?:'s| is)|Below is)\s+(?:a|the|your)\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|clean|requested|formatted)\s+)?(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,3})?(?:draft|version|copy|text|post|summary|note|memo|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen|RFC)(?:\s+(?:draft|note|memo|summary|update|report))?\s*[:.]\s+(?=\S)/i;
+
 const EN_WRAPPER_REGRESSION_RE =
-  /^(?:Certainly!|Sure!|Here(?:'s| is) the revised|I hope this helps)/i;
+  /^(?:Certainly!|Sure!|Here(?:'s| is) (?:the|your|a) (?:revised|Q[1-4]|release|draft|clean)|I hope this helps)/i;
 
 export default definePackScripts({
   check(doc, ctx) {
@@ -66,6 +69,29 @@ export default definePackScripts({
           reason: "Conversational English assistant wrapper left in the deliverable; safe to delete.",
         });
         continue;
+      }
+
+      const prefixMatch = !EN_PLAIN_INFORMAL_LMK_RE.test(proseOnly) ? proseOnly.match(EN_CHATBOT_PREFIX_RE) : null;
+      if (prefixMatch) {
+        const prefixQuote = text.slice(0, prefixMatch[0].length);
+        const hasProtectedFact = /\d|°[CF]|%|https?:\/\//i.test(prefixQuote);
+        ctx.reportDefect({
+          ruleId: "chatbot-artifact",
+          severity: "error",
+          targetId: seg.id,
+          line: seg.line,
+          originalQuote: prefixQuote,
+          fixSafety: hasProtectedFact ? "manual" : "safe",
+          actionType: hasProtectedFact ? "prompt" : "delete",
+          ...(hasProtectedFact
+            ? {
+                rewritePrompt: `Remove the assistant wrapper prefix while preserving any concrete title or identifier in '${prefixQuote.trim()}'.`,
+              }
+            : { suggestedReplacement: "" }),
+          reason: hasProtectedFact
+            ? "Leading conversational assistant wrapper contains a concrete number/identifier; review before deleting."
+            : "Leading conversational assistant wrapper left before real copy; safe to delete prefix.",
+        });
       }
 
       if (EN_REFUSAL_OR_CUTOFF_RE.test(proseOnly)) {

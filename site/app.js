@@ -1367,7 +1367,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.1
+      - uses: dislop-ai/dislop@v1.3.2
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1449,7 +1449,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.1
+      - uses: dislop-ai/dislop@v1.3.2
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1814,32 +1814,78 @@ function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = foc
     const e = Math.min(lineEnd, f.span.end);
     if (s < e) {
       const snapped = snapLineHighlightRange(lineText, s - lineGlobalStart, e - lineGlobalStart);
-      tokens.push({
-        start: snapped.start,
-        end: snapped.end,
-        cls: f.severity === "error" ? "mark-span mark-error" : "mark-span mark-warn",
-        findingIdx: idx,
-        title: getRuleUiTitle(f.ruleId, currentLang),
-      });
+      if (snapped.start < snapped.end) {
+        tokens.push({
+          start: snapped.start,
+          end: snapped.end,
+          isError: f.severity === "error",
+          cls: f.severity === "error" ? "mark-span mark-error" : "mark-span mark-warn",
+          findingIdx: idx,
+          title: getRuleUiTitle(f.ruleId, currentLang),
+        });
+      }
     }
   });
 
-  tokens.sort((a, b) => a.start - b.start || b.end - a.end);
+  if (tokens.length === 0) {
+    return escapeHtml(lineText) || "&nbsp;";
+  }
+
+  // Sweep atomic intervals so nested higher-severity (`mark-error`) or focused spans
+  // are never swallowed by a wider enclosing `mark-warn` span.
+  const ptsSet = new Set([0, lineText.length]);
+  for (const t of tokens) {
+    ptsSet.add(t.start);
+    ptsSet.add(t.end);
+  }
+  const pts = [...ptsSet].sort((a, b) => a - b);
+
+  const segments = [];
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const segStart = pts[i];
+    const segEnd = pts[i + 1];
+    if (segStart >= segEnd) continue;
+    let best = null;
+    for (const t of tokens) {
+      if (t.start <= segStart && t.end >= segEnd) {
+        if (!best) {
+          best = t;
+          continue;
+        }
+        const tErr = t.isError ? 1 : 0;
+        const bErr = best.isError ? 1 : 0;
+        if (tErr !== bErr) {
+          if (tErr > bErr) best = t;
+          continue;
+        }
+        const tFocus = t.findingIdx === focusIdx ? 1 : 0;
+        const bFocus = best.findingIdx === focusIdx ? 1 : 0;
+        if (tFocus !== bFocus) {
+          if (tFocus > bFocus) best = t;
+          continue;
+        }
+        const tLen = t.end - t.start;
+        const bLen = best.end - best.start;
+        if (tLen < bLen) best = t;
+      }
+    }
+    const prev = segments[segments.length - 1];
+    if (prev && prev.token === best) {
+      prev.end = segEnd;
+    } else {
+      segments.push({ start: segStart, end: segEnd, token: best });
+    }
+  }
 
   let html = "";
-  let cursor = 0;
-  for (const t of tokens) {
-    if (t.start < cursor) continue;
-    if (t.start > cursor) {
-      html += escapeHtml(lineText.slice(cursor, t.start));
+  for (const seg of segments) {
+    const piece = escapeHtml(lineText.slice(seg.start, seg.end));
+    if (!seg.token) {
+      html += piece;
+    } else {
+      const focused = seg.token.findingIdx === focusIdx ? " is-focused" : "";
+      html += `<span class="${seg.token.cls}${focused}" data-finding-idx="${seg.token.findingIdx}" title="${escapeHtml(seg.token.title)}" tabindex="0">${piece}</span>`;
     }
-    const piece = escapeHtml(lineText.slice(t.start, t.end));
-    const focused = t.findingIdx === focusIdx ? " is-focused" : "";
-    html += `<span class="${t.cls}${focused}" data-finding-idx="${t.findingIdx}" title="${escapeHtml(t.title)}" tabindex="0">${piece}</span>`;
-    cursor = t.end;
-  }
-  if (cursor < lineText.length) {
-    html += escapeHtml(lineText.slice(cursor));
   }
   return html || "&nbsp;";
 }
@@ -2614,7 +2660,9 @@ function renderWorkbench() {
       const lineCount = currentText ? currentText.split("\n").length : 0;
       const charCount = currentText.length;
       docStatsEl.textContent =
-        currentLang === "zh" ? `${lineCount} 行 · ${charCount} 字` : `${lineCount} lines · ${charCount} chars`;
+        currentLang === "zh"
+          ? `${lineCount} 行 · ${charCount} 字`
+          : `${lineCount} ${lineCount === 1 ? "line" : "lines"} · ${charCount} ${charCount === 1 ? "char" : "chars"}`;
     }
   }
 
@@ -3900,7 +3948,14 @@ function syncAiButtonsForBinary() {
   const dict = I18N[currentLang] || I18N.zh;
   const isBin = Boolean(binaryAuditResult);
   const isOffice = Boolean(isBin && (currentModality === "docx" || currentModality === "pptx") && lastUploadedBinaryBuffer);
-  const isOfflineOnlyBin = isBin && !isOffice;
+  const imgFmt = String(binaryAuditResult?.binaryMeta?.format || "").toLowerCase();
+  const isVisualImage = Boolean(
+    isBin &&
+      currentModality === "image" &&
+      lastUploadedBinaryBuffer &&
+      (imgFmt === "png" || imgFmt === "jpeg" || imgFmt === "jpg" || imgFmt === "webp")
+  );
+  const isOfflineOnlyBin = isBin && !isOffice && !isVisualImage;
   if (tcWrap) {
     tcWrap.hidden = !(isOffice && currentModality === "docx");
   }
@@ -3930,13 +3985,39 @@ function syncAiButtonsForBinary() {
     if (tokenLinkEl) tokenLinkEl.hidden = false;
     if (revBtn) {
       if (!cloudBusy) revBtn.disabled = false;
+      revBtn.removeAttribute("aria-describedby");
       revBtn.removeAttribute("title");
       revBtn.textContent = isZh ? `云端审校 ${kindLabel}（2 额度）` : `Cloud Review ${kindLabel} (2 credits)`;
     }
     if (desBtn) {
       if (!cloudBusy) desBtn.disabled = false;
+      desBtn.removeAttribute("aria-describedby");
       desBtn.removeAttribute("title");
       desBtn.textContent = isZh ? `原排版改写 ${kindLabel}（3 额度）` : `Layout-safe Rewrite ${kindLabel} (3 credits)`;
+    }
+    return;
+  }
+
+  if (isVisualImage) {
+    if (noticeEl) {
+      noticeEl.textContent = isZh
+        ? "图片支持云端视觉审校（PNG/JPEG/WebP，≤2 MiB，2 额度）；图片改写暂不开放。"
+        : "Images (PNG/JPEG/WebP, <=2 MiB) support Cloud Visual Review (2 credits); image rewriting is not available.";
+      noticeEl.hidden = false;
+    }
+    if (quotaEl) quotaEl.hidden = false;
+    if (tokenLinkEl) tokenLinkEl.hidden = false;
+    if (revBtn) {
+      if (!cloudBusy) revBtn.disabled = false;
+      revBtn.removeAttribute("aria-describedby");
+      revBtn.removeAttribute("title");
+      revBtn.textContent = isZh ? "云端视觉审校（2 额度）" : "Cloud Visual Review (2 credits)";
+    }
+    if (desBtn) {
+      desBtn.disabled = true;
+      desBtn.setAttribute("aria-describedby", "ai-binary-notice");
+      desBtn.removeAttribute("title");
+      desBtn.textContent = isZh ? "图片不支持改写" : "Rewrite N/A for images";
     }
     return;
   }
@@ -3945,8 +4026,8 @@ function syncAiButtonsForBinary() {
   if (desBtn) desBtn.textContent = dict["ai.deslopBtn"] || (isZh ? "云端改写（2 额度）" : "Cloud Rewrite (2 credits)");
 
   const tip = isZh
-    ? "PDF 和图片仅在当前浏览器标签页离线检查；上传 .docx / .pptx 或粘贴文字即可使用云端审校与改写。"
-    : "PDF and image files run offline only. Upload a .docx or .pptx file, or paste text, to use Cloud AI.";
+    ? "PDF 仅在当前浏览器标签页离线检查；上传图片可做云端视觉审校，上传 .docx / .pptx 或粘贴文字可使用云端审校与改写。"
+    : "PDF files run offline only. Upload PNG/JPEG/WebP for Cloud Visual Review, or .docx/.pptx/text for Cloud Review & Rewrite.";
   for (const btn of [revBtn, desBtn]) {
     if (!btn) continue;
     if (isOfflineOnlyBin) {
@@ -4212,6 +4293,7 @@ async function handleVoiceExtractClick() {
     return;
   }
 
+  const reqAcctId = active.id || "";
   if (btn) btn.disabled = true;
   outBox.hidden = false;
   outBox.textContent = isZh ? "正在分析句长习惯与文风特征…" : "Analyzing sentence rhythm and voice profile...";
@@ -4231,6 +4313,9 @@ async function handleVoiceExtractClick() {
       })
     );
     const data = await resp.json().catch(() => ({}));
+    if ((getActiveCloudAccount()?.id || "") !== reqAcctId) {
+      return;
+    }
     if (!resp.ok) {
       if (data.error === "account_changed" || resp.status === 401) {
         resetCachedHubData(null);
@@ -4242,7 +4327,7 @@ async function handleVoiceExtractClick() {
       outBox.innerHTML = `<p class="ai-error-msg" style="margin:0;">${escapeHtmlSafe(data.message || `HTTP ${resp.status}`)}</p>`;
       return;
     }
-    updateCreditsFromBilling(data.billing);
+    updateCreditsFromBilling(data.billing, reqAcctId);
     const savedVoiceId = data.savedVoice?.voiceId || data.savedVoice?.id || null;
     saveVoiceProfile(
       active.mode === "session" && active.id
@@ -4253,9 +4338,11 @@ async function handleVoiceExtractClick() {
           }
         : data.profile
     );
-    cachedHubData.usage = null;
-    cachedHubData.billingHistory = null;
-    if (data.savedVoice) cachedHubData.voices = null;
+    if (!reqAcctId || cachedHubData.accountId === reqAcctId) {
+      cachedHubData.usage = null;
+      cachedHubData.billingHistory = null;
+      if (data.savedVoice) cachedHubData.voices = null;
+    }
     const habitsStr = formatVoiceHabits(data.profile?.sentenceHabits, isZh);
     outBox.hidden = false;
     outBox.innerHTML = `<div><strong>${
@@ -4306,7 +4393,9 @@ function getActiveCloudAccount() {
   }
   const saved = loadSavedCloudAccount();
   if (saved?.token) {
+    const tokenKeyId = saved.id || `token:${String(saved.token).slice(0, 14)}`;
     return {
+      id: tokenKeyId,
       mode: "token",
       token: saved.token,
       email: saved.email || "",
@@ -4391,6 +4480,7 @@ function savePendingWorkbenchIntent(action = pendingCloudAction) {
           isBinary: Boolean(binaryAuditResult),
           isCustom: Boolean(customRuleTitle === "user-draft" || currentText !== baselineText || !lastUploadedFile),
           text: !binaryAuditResult && currentText ? String(currentText).slice(0, 50000) : "",
+          origLen: !binaryAuditResult && currentText ? String(currentText).length : 0,
           voiceSamples:
             action === "voice_extract" ? String(document.getElementById("voice-samples-input")?.value || "").slice(0, 20000) : "",
           ts: Date.now(),
@@ -4477,6 +4567,18 @@ async function consumePendingWorkbenchIntent() {
     updateSpecimenRailSelection();
     renderWorkbench();
     document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (Number(intent.origLen || 0) > intent.text.length) {
+      const panel = document.getElementById("ai-result-panel");
+      if (panel) {
+        panel.hidden = false;
+        const msg =
+          currentLang === "zh"
+            ? `原稿长度 ${Number(intent.origLen).toLocaleString("en-US")} 字超过登录跳转 50,000 字缓存上限，已截断恢复。为避免改写残缺稿件，已暂停自动提交，请重新粘贴完整内容后再点击云端按钮。`
+            : `Your draft (${Number(intent.origLen).toLocaleString("en-US")} chars) exceeded the 50,000-char sign-in restore cap and was truncated. Auto-submit was paused—paste the full draft before running Cloud AI.`;
+        panel.innerHTML = `<p class="ai-error-msg" style="margin:0;">${escapeHtmlSafe(msg)}</p>`;
+      }
+      return true;
+    }
     pendingCloudAction = intent.action;
     startPendingCloudContinuation();
     return true;
@@ -4911,6 +5013,12 @@ function renderCloudAccountState() {
         }
         saveCloudAccount(null);
         resetCachedHubData(null);
+        aiReqSeq += 1;
+        const aiPanel = document.getElementById("ai-result-panel");
+        if (aiPanel) {
+          aiPanel.hidden = true;
+          aiPanel.innerHTML = "";
+        }
         if (out) out.hidden = true;
         renderCloudAccountState();
       });
@@ -4956,8 +5064,17 @@ function renderCloudAccountState() {
   syncAiButtonsForBinary();
 }
 
-function updateCreditsFromBilling(billing) {
+function updateCreditsFromBilling(billing, expectedAccountId = null) {
   if (billing?.mode === "account" && billing.account) {
+    const activeAcct = getActiveCloudAccount();
+    const activeAcctId = activeAcct?.id || "";
+    if (expectedAccountId !== null && activeAcctId !== expectedAccountId) {
+      return;
+    }
+    if (!activeAcct) return;
+    if (billing.account.id && cloudSessionState.account?.id && billing.account.id !== cloudSessionState.account.id) {
+      return;
+    }
     if (cloudSessionState.authenticated && cloudSessionState.account) {
       cloudSessionState.account = {
         ...cloudSessionState.account,
@@ -4966,8 +5083,13 @@ function updateCreditsFromBilling(billing) {
     }
     const saved = loadSavedCloudAccount();
     if (saved) {
+      const savedId = saved.id || `token:${String(saved.token).slice(0, 14)}`;
+      if (expectedAccountId !== null && savedId !== expectedAccountId) {
+        return;
+      }
       saveCloudAccount({
         ...saved,
+        ...(billing.account.id ? { id: billing.account.id } : {}),
         plan: billing.account.plan,
         remaining: billing.account.totalRemaining,
         monthlyQuota: billing.account.monthlyQuota,
@@ -5115,12 +5237,14 @@ async function renderAccountHub() {
     let loadErrMsg = "";
     if (!cachedHubData.usage) {
       const resp = await fetch("/api/v1/account/usage?limit=12", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (isStaleHubRender()) return;
       if (resp?.status === 401) {
         await refreshCloudSession();
         return;
       }
       if (resp && resp.ok) {
         const data = await resp.json().catch(() => ({}));
+        if (isStaleHubRender()) return;
         cachedHubData.usage = Array.isArray(data.items) ? data.items : [];
       } else {
         loadErrMsg = isZh ? "调用明细加载失败，请点上方「刷新额度」重试。" : "Could not load usage history. Click Refresh above to retry.";
@@ -5128,12 +5252,14 @@ async function renderAccountHub() {
     }
     if (!cachedHubData.billingHistory) {
       const bResp = await fetch("/api/v1/billing/history", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (isStaleHubRender()) return;
       if (bResp?.status === 401) {
         await refreshCloudSession();
         return;
       }
       if (bResp && bResp.ok) {
         const bData = await bResp.json().catch(() => ({}));
+        if (isStaleHubRender()) return;
         cachedHubData.billingHistory = Array.isArray(bData.items) ? bData.items : [];
       }
     }
@@ -5317,12 +5443,14 @@ async function renderAccountHub() {
     let keysLoadErr = "";
     if (!cachedHubData.keys) {
       const resp = await fetch("/api/v1/account/keys", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (isStaleHubRender()) return;
       if (resp?.status === 401) {
         await refreshCloudSession();
         return;
       }
       if (resp && resp.ok) {
         const data = await resp.json().catch(() => ({}));
+        if (isStaleHubRender()) return;
         cachedHubData.keys = Array.isArray(data.keys) ? data.keys : [];
       } else {
         keysLoadErr = isZh ? "密钥列表加载失败，请点上方「刷新额度」重试。" : "Could not load API keys. Click Refresh above to retry.";
@@ -5458,8 +5586,9 @@ async function renderAccountHub() {
           });
         }
         const kResp = await fetch("/api/v1/account/keys", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
-        if (kResp && kResp.ok) {
+        if (kResp && kResp.ok && !isStaleHubRender()) {
           const kData = await kResp.json().catch(() => ({}));
+          if (isStaleHubRender()) return;
           cachedHubData.keys = Array.isArray(kData.keys) ? kData.keys : [];
           const listEl = bodyEl.querySelector(".hub-list");
           if (listEl) {
@@ -5479,12 +5608,14 @@ async function renderAccountHub() {
     let appsLoadErr = "";
     if (!cachedHubData.apps) {
       const resp = await fetch("/api/v1/account/apps", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (isStaleHubRender()) return;
       if (resp?.status === 401) {
         await refreshCloudSession();
         return;
       }
       if (resp && resp.ok) {
         const data = await resp.json().catch(() => ({}));
+        if (isStaleHubRender()) return;
         cachedHubData.apps = Array.isArray(data.apps) ? data.apps : [];
       } else {
         appsLoadErr = isZh ? "已连应用列表加载失败，请点上方「刷新额度」重试。" : "Could not load connected apps. Click Refresh above to retry.";
@@ -5549,12 +5680,14 @@ async function renderAccountHub() {
     let voicesLoadErr = "";
     if (!cachedHubData.voices) {
       const resp = await fetch("/api/v1/account/voices", { credentials: "same-origin", cache: "no-store" }).catch(() => null);
+      if (isStaleHubRender()) return;
       if (resp?.status === 401) {
         await refreshCloudSession();
         return;
       }
       if (resp && resp.ok) {
         const data = await resp.json().catch(() => ({}));
+        if (isStaleHubRender()) return;
         cachedHubData.voices = Array.isArray(data.voices) ? data.voices : [];
       } else {
         voicesLoadErr = isZh ? "云端文风列表加载失败，请点上方「刷新额度」重试。" : "Could not load voice cards. Click Refresh above to retry.";
@@ -6457,6 +6590,8 @@ async function runOfficeCloudAction(kind) {
 
   const endpoint = kind === "review" ? "/api/v1/office/review" : "/api/v1/office/deslop";
   const trackChanges = mod === "docx" && Boolean(document.getElementById("office-track-changes")?.checked);
+  const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
+  const reqAcctId = active.id || "";
   const reqId = ++aiReqSeq;
   setAiButtonsBusy(
     true,
@@ -6475,23 +6610,28 @@ async function runOfficeCloudAction(kind) {
           fileBase64: arrayBufferToBase64(lastUploadedBinaryBuffer),
           filename: currentFilename || `draft.${mod}`,
           kind: mod,
+          pack: currentPackId || "auto",
           lang: isZh ? "zh" : "en",
           trackChanges,
           source: getEntrySource(),
+          ...(regOverride ? { register: regOverride } : {}),
           ...(savedVoice ? { voiceProfile: savedVoice } : {}),
         },
       })
     );
     const data = await resp.json().catch(() => ({}));
     if (reqId !== aiReqSeq) return;
+    if ((getActiveCloudAccount()?.id || "") !== reqAcctId) return;
     if (!resp.ok) {
       renderAiError(data.error || "request_failed", data.message || `HTTP ${resp.status}`);
       return;
     }
 
-    updateCreditsFromBilling(data.billing);
-    cachedHubData.usage = null;
-    cachedHubData.billingHistory = null;
+    updateCreditsFromBilling(data.billing, reqAcctId);
+    if (!reqAcctId || cachedHubData.accountId === reqAcctId) {
+      cachedHubData.usage = null;
+      cachedHubData.billingHistory = null;
+    }
     const panel = document.getElementById("ai-result-panel");
     if (!panel) return;
     panel.hidden = false;
@@ -6601,6 +6741,128 @@ async function runOfficeCloudAction(kind) {
   }
 }
 
+async function runVisualCloudAction() {
+  const isZh = currentLang === "zh";
+  if (!lastUploadedBinaryBuffer || lastUploadedBinaryBuffer.byteLength === 0) {
+    renderAiError("empty", isZh ? "请先重新选择本地 PNG/JPEG/WebP 图片。" : "Re-open your local PNG, JPEG, or WebP image first.");
+    return;
+  }
+  if (lastUploadedBinaryBuffer.byteLength > 2 * 1024 * 1024) {
+    renderAiError(
+      "image_too_large",
+      isZh
+        ? "图片超过 2 MiB 云端视觉审校上限；请先压缩到 2 MiB 以内，或使用上方本地离线检查。"
+        : "Image exceeds the 2 MiB Cloud Visual Review limit; compress below 2 MiB or use the offline check above."
+    );
+    return;
+  }
+  const active = getActiveCloudAccount();
+  if (!active) {
+    openAuthModal({ action: "review" });
+    return;
+  }
+
+  const reqAcctId = active.id || "";
+  const reqId = ++aiReqSeq;
+  setAiButtonsBusy(
+    true,
+    "正在调用云端多模态视觉审校（通常 3–6 秒）…",
+    "Running Cloud Visual Review (typically 3-6s)..."
+  );
+
+  try {
+    const resp = await fetch(
+      "/api/v1/visual/review",
+      buildCloudFetchInit({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: {
+          imageBase64: arrayBufferToBase64(lastUploadedBinaryBuffer),
+          targetType: "auto",
+          lang: isZh ? "zh" : "en",
+          source: getEntrySource(),
+        },
+      })
+    );
+    const data = await resp.json().catch(() => ({}));
+    if (reqId !== aiReqSeq) return;
+    if ((getActiveCloudAccount()?.id || "") !== reqAcctId) return;
+    if (!resp.ok) {
+      renderAiError(data.error || "request_failed", data.message || `HTTP ${resp.status}`);
+      return;
+    }
+
+    updateCreditsFromBilling(data.billing, reqAcctId);
+    if (!reqAcctId || cachedHubData.accountId === reqAcctId) {
+      cachedHubData.usage = null;
+      cachedHubData.billingHistory = null;
+    }
+    const panel = document.getElementById("ai-result-panel");
+    if (!panel) return;
+    panel.hidden = false;
+
+    const vr = data.visualReview || {};
+    const score = Number.isFinite(Number(vr.visualSlopScore)) ? Number(vr.visualSlopScore) : 0;
+    const level = vr.level || "low";
+    const verdict = vr.verdict || (isZh ? "已完成多模态视觉审校。" : "Visual review completed.");
+    const findings = Array.isArray(vr.findings) ? vr.findings : [];
+    const itemsHtml = findings.length
+      ? `<ul class="finding-review-list">${findings
+          .map((f) => {
+            const dimLabel = f.dimension || f.category || "visual";
+            const issueText = f.issue || f.evidence || "";
+            return `<li class="finding-review-item">
+              <div class="finding-review-head">
+                <span class="finding-action-tag">${escapeHtmlSafe(dimLabel)}</span>
+                ${f.region ? `<strong>${escapeHtmlSafe(f.region)}</strong>` : ""}
+              </div>
+              <div>${escapeHtmlSafe(issueText)}${f.fix ? ` → <strong>${escapeHtmlSafe(f.fix)}</strong>` : ""}</div>
+            </li>`;
+          })
+          .join("")}</ul>`
+      : `<p class="hub-section-note">${isZh ? "未检出明显的 AI 模板视觉套路或排版硬伤。" : "No obvious AI visual slop or layout defects detected."}</p>`;
+    const briefText = [
+      isZh
+        ? `视觉 AI 味评分：${score}/100（${level}）— ${verdict}`
+        : `Visual Slop Score: ${score}/100 (${level}) — ${verdict}`,
+      ...findings.map(
+        (f, i) =>
+          `${i + 1}. [${f.dimension || f.category || "visual"}${f.region ? ` @ ${f.region}` : ""}] ${f.issue || f.evidence || ""}${
+            f.fix ? ` -> ${f.fix}` : ""
+          }`
+      ),
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    panel.innerHTML = `
+      <div class="ai-result-head">
+        <span class="ai-result-title">${isZh ? `云端视觉审校（AI 模板指数：${score}/100 · ${escapeHtmlSafe(level)}）` : `Cloud Visual Review (slop score: ${score}/100 · ${escapeHtmlSafe(level)})`}</span>
+        <span class="ai-result-meta">${escapeHtmlSafe(data.model || "")} · -${escapeHtmlSafe(data.creditWeight ?? 2)} ${isZh ? "额度" : "cr"}</span>
+      </div>
+      <p style="margin:0 0 8px;">${escapeHtmlSafe(verdict)}</p>
+      ${itemsHtml}
+      <div class="quick-actions">
+        <button type="button" id="btn-ai-copy-review" class="ctrl-btn ctrl-btn-sm">${isZh ? "复制视觉审校清单" : "Copy visual review"}</button>
+        <button type="button" id="btn-ai-close-panel" class="ctrl-btn ctrl-btn-sm">${isZh ? "收起" : "Dismiss"}</button>
+      </div>`;
+    document.getElementById("btn-ai-copy-review")?.addEventListener("click", async (ev) => {
+      await copyTextWithFeedback(ev.currentTarget, briefText);
+    });
+    document.getElementById("btn-ai-close-panel")?.addEventListener("click", () => {
+      panel.hidden = true;
+    });
+  } catch (err) {
+    renderAiError(
+      "network_error",
+      isZh ? `无法连接云端端点：${err.message || "请稍后重试"}` : `Could not reach cloud endpoint: ${err.message || "retry later"}`
+    );
+  } finally {
+    cloudBusy = false;
+    syncAiButtonsForBinary();
+  }
+}
+
 async function runCloudAction(kind) {
   if (cloudBusy) return;
   const isZh = currentLang === "zh";
@@ -6609,11 +6871,24 @@ async function runCloudAction(kind) {
       await runOfficeCloudAction(kind);
       return;
     }
+    if (currentModality === "image") {
+      if (kind === "review") {
+        await runVisualCloudAction();
+        return;
+      }
+      renderAiError(
+        "binary_unsupported",
+        isZh
+          ? "图片仅支持「云端视觉审校」，暂不支持改写。"
+          : "Uploaded images support Cloud Visual Review only; rewriting is not available."
+      );
+      return;
+    }
     renderAiError(
       "binary_unsupported",
       isZh
-        ? "PDF 与图片仅支持上方本地离线检查；文本、Markdown、HTML 与 Word/PPT 可使用云端 AI。"
-        : "PDF and image files run offline above; Cloud AI supports text, Markdown, HTML, Word, and PowerPoint."
+        ? "PDF 仅支持上方本地离线检查；图片可做云端视觉审校，文本、Markdown、HTML 与 Word/PPT 可使用云端审校与改写。"
+        : "PDF files run offline above; upload PNG/JPEG/WebP for Cloud Visual Review, or text/Markdown/HTML/Word/PowerPoint for Cloud AI."
     );
     return;
   }
@@ -6629,6 +6904,7 @@ async function runCloudAction(kind) {
     openAuthModal({ action: kind });
     return;
   }
+  const reqAcctId = active.id || "";
   const reqId = ++aiReqSeq;
   const sourceSnapshot = currentText;
   const localPack = resolveEffectivePack(currentPackId || "business-brief", PACKS_BY_ID);
@@ -6662,14 +6938,17 @@ async function runCloudAction(kind) {
     );
     const data = await resp.json().catch(() => ({}));
     if (reqId !== aiReqSeq) return;
+    if ((getActiveCloudAccount()?.id || "") !== reqAcctId) return;
     if (!resp.ok) {
       renderAiError(data.error || "request_failed", data.message || `HTTP ${resp.status}`);
       return;
     }
 
-    updateCreditsFromBilling(data.billing);
-    cachedHubData.usage = null;
-    cachedHubData.billingHistory = null;
+    updateCreditsFromBilling(data.billing, reqAcctId);
+    if (!reqAcctId || cachedHubData.accountId === reqAcctId) {
+      cachedHubData.usage = null;
+      cachedHubData.billingHistory = null;
+    }
     const panel = document.getElementById("ai-result-panel");
     if (!panel) return;
     panel.hidden = false;
@@ -6760,8 +7039,8 @@ async function runCloudAction(kind) {
       const numNote = !hasNumDiff
         ? ""
         : isZh
-          ? ` · 数字${numDelta === 0 ? " 100% 保留" : `变动 ${numDelta}`}`
-          : ` · Numbers ${numDelta === 0 ? "100% intact" : `delta ${numDelta}`}`;
+          ? ` · 受保护数字${numDelta === 0 ? "完整保留" : `变动 ${numDelta}`}`
+          : ` · Protected numbers ${numDelta === 0 ? "intact" : `delta ${numDelta}`}`;
       const changes = Array.isArray(data.changes) ? data.changes : [];
       const statusMeta = isZh
         ? `原稿 ${localBeforeCount} 处命中 → 改稿 ${localAfterCount} 处命中${numNote}${data.repaired ? " · 已自动二次修复" : ""} · ${data.model || ""}`
@@ -7178,6 +7457,7 @@ function init() {
             modality: currentModality,
             filename: currentFilename,
             text: String(currentText).slice(0, 50000),
+            origLen: String(currentText).length,
             ts: Date.now(),
           })
         );
@@ -7532,6 +7812,7 @@ function init() {
             : `[Inspected local ${mod.toUpperCase()} in browser memory: ${file.name}]\nFindings: ${res.findings.length}`;
       } else if (mod === "image") {
         const buf = await file.arrayBuffer();
+        nextBinaryBuffer = buf;
         const parsedImg = await parseBrowserImageBuffer(buf);
         const res = auditImageDocument(parsedImg, { filename: file.name, pack });
         if (file.size <= 4 * 1024 * 1024) {
@@ -8035,6 +8316,16 @@ function init() {
         if (packSel) packSel.value = currentPackId;
         const regSel = document.getElementById("register-select");
         if (regSel) regSel.value = currentRegister;
+        if (Number(stashed.origLen || 0) > stashed.text.length) {
+          const appliedEl = document.getElementById("wb-applied-banner");
+          if (appliedEl) {
+            appliedEl.hidden = false;
+            appliedEl.textContent =
+              currentLang === "zh"
+                ? `提示：原稿共 ${Number(stashed.origLen).toLocaleString("en-US")} 字，切换语言仅保留前 50,000 字，请重新粘贴完整稿件。`
+                : `Notice: Your ${Number(stashed.origLen).toLocaleString("en-US")}-char draft was truncated to 50,000 chars across language switch. Paste the full draft again before editing.`;
+          }
+        }
       }
     }
   } catch {

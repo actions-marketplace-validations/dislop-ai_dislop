@@ -73,7 +73,7 @@
       "name": "dislop",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows, Web",
-      "softwareVersion": "1.3.1",
+      "softwareVersion": "1.3.2",
       "url": "https://dislop.com/zh/",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "installUrl": "https://www.npmjs.com/package/dislop",
@@ -102,7 +102,7 @@
         },
         {
           "@type": "Offer",
-          "name": "按量加油包（500 额度）",
+          "name": "按量加油包（800 额度）",
           "price": "10",
           "priceCurrency": "USD"
         },
@@ -162,10 +162,10 @@
       <a class="brand-lockup" href="#top">
         <img src="../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI 味检查</span> · <span class="brand-ver">v1.3.1</span></span>
+        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI 味检查</span> · <span class="brand-ver">v1.3.2</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links" aria-label="主导航">
         <a href="#workbench" data-i18n="nav.workbench">工作台</a>
         <a href="#surfaces" data-i18n="nav.surfaces">接入</a>
         <a href="#cases" data-i18n="nav.cases">案例</a>
@@ -230,7 +230,7 @@
         <!-- Right column: live before/after proof on a galley slip -->
         <div class="hero-proof" aria-label="改前与改后对照示例">
           <div class="hero-proof-head">
-            <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
+            <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="切换示例版本">
               <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">改前</button>
               <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">改后</button>
             </div>
@@ -269,7 +269,7 @@
         </div>
         <div class="workbench-toolbar">
           <label for="pack-select" style="font-size:0.82rem;color:var(--ink-2);" data-i18n="wb.packLabel">场景包：</label>
-          <select id="pack-select" class="pack-select" aria-label="Choose scenario pack">
+          <select id="pack-select" class="pack-select" aria-label="选择场景规则包">
             <option value="auto" data-i18n="pack.auto">自动识别</option>
             <option value="business-brief" data-i18n="pack.brief">工作文档</option>
             <option value="engineering-spec" data-i18n="pack.eng">研发文档与复盘</option>
@@ -280,7 +280,7 @@
           </select>
 
           <label for="register-select" style="font-size:0.82rem;color:var(--ink-2);" data-i18n="wb.registerLabel">语体：</label>
-          <select id="register-select" class="pack-select" aria-label="Choose prose register">
+          <select id="register-select" class="pack-select" aria-label="选择文体语域">
             <option value="auto" data-i18n="reg.auto">自动</option>
             <option value="technical" data-i18n="reg.technical">工程技术</option>
             <option value="argumentative" data-i18n="reg.argumentative">商业论证</option>
@@ -300,7 +300,7 @@
 
       <div class="workbench-grid">
         <!-- Left Specimen Index -->
-        <aside class="specimen-rail" id="specimen-list" aria-label="Example list">
+        <aside class="specimen-rail" id="specimen-list" aria-label="示例列表">
           <div class="rail-title" data-i18n="wb.specimensTitle">示例</div>
           <!-- Populated by app.js -->
           <div class="privacy-note" data-i18n="wb.privacyNote">本地检查在当前标签页完成。点云端按钮（审校、改写、提炼文风）并登录后，才会经我们的服务端发给付费版 Google Gemini 接口；Google 不拿它训练，我们不存草稿。</div>
@@ -349,10 +349,10 @@
             <span class="legend-item"><span class="swatch-line swatch-warn"></span> <span data-i18n="legend.warn">蓝虚线：提醒（套话与模板味）</span></span>
           </div>
 
-          <div class="voice-meter" id="voice-meter" aria-label="Rhythm and concreteness stats">
+          <div class="voice-meter" id="voice-meter" aria-label="节奏与具体度统计">
             <div class="voice-meter-head">
               <span class="voice-meter-title" data-i18n="wb.voiceTitle">5 轴节奏与细节体检</span>
-              <span class="voice-meter-sub" id="voice-meter-summary">Computed offline · 0 uploads</span>
+              <span class="voice-meter-sub" id="voice-meter-summary">本地离线计算 · 零上传</span>
             </div>
             <div class="rhythm-grid" id="voice-meter-values"></div>
           </div>
@@ -382,7 +382,7 @@
             </summary>
             <div class="voice-drawer-body">
               <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">贴入 1–3 段你自己写过的干净文字（用空行隔开）。点「本地统计文风」在当前标签页完成；保存的文风会在点「云端改写」时自动套用。</p>
-              <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="Paste 1-3 paragraphs you wrote, separated by blank lines..." aria-label="Personal writing samples"></textarea>
+              <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="贴入 1–3 段你自己写的干净文字，段与段之间空一行…" aria-label="个人写作样本"></textarea>
               <div class="quick-actions" style="margin-top:8px;">
                 <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">本地统计文风（0 额度 · 不联网）</button>
                 <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">云端提炼文风（2 额度）</button>
@@ -455,7 +455,7 @@
         <!-- Copyable snippets on the charcoal ink terminal -->
         <div class="code-panel ink-stage" id="cli-mcp">
           <div class="code-panel-head">
-            <div class="mode-tabs" id="snippet-tabs" role="tablist" aria-label="Setup snippets">
+            <div class="mode-tabs" id="snippet-tabs" role="tablist" aria-label="安装与接入片段">
               <button type="button" id="tab-prompt" role="tab" aria-selected="true" aria-controls="snippet-panel" tabindex="0" class="ctrl-btn is-active" data-snippet="prompt" data-i18n="snip.prompt">发给 Agent</button>
               <button type="button" id="tab-skill" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="skill">Skill</button>
               <button type="button" id="tab-cloud" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="cloud" data-i18n="snip.cloud">云端 MCP</button>
@@ -658,7 +658,7 @@
       </div>
 
       <div class="demo-stage" data-demo-stage>
-        <div class="demo-stage-rail" role="tablist" aria-label="Choose a demo scene" hidden>
+        <div class="demo-stage-rail" role="tablist" aria-label="选择演示场景" hidden>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">命令行门禁</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">网页去模板</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">Word / PPT</span></button>
@@ -672,7 +672,7 @@
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="../assets/demos/cli-check-zh-v2-poster.png" data-demo-poster="cli-check">
                 <source type="image/webp" srcset="../assets/demos/cli-check-zh-v2.webp" data-demo-webp="cli-check">
-                <img src="../assets/demos/cli-check-zh-v2.gif" alt="dislop CLI offline check: exit code 1 on draft and exit code 0 after cleanup" width="920" height="460" loading="lazy" decoding="async" data-demo-gif="cli-check">
+                <img src="../assets/demos/cli-check-zh-v2.gif" alt="dislop CLI 离线检查演示：草稿含硬伤返回退出码 1，改干净后返回退出码 0" width="920" height="460" loading="lazy" decoding="async" data-demo-gif="cli-check">
               </picture>
             </button>
           </div>
@@ -690,7 +690,7 @@
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="../assets/demos/ui-slop-zh-v2-poster.png" data-demo-poster="ui-slop">
                 <source type="image/webp" srcset="../assets/demos/ui-slop-zh-v2.webp" data-demo-webp="ui-slop">
-                <img src="../assets/demos/ui-slop-zh-v2.gif" alt="UI template slop check: flagging AI gradient, pill wall, and dead href='#' control" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
+                <img src="../assets/demos/ui-slop-zh-v2.gif" alt="网页与组件模板去味演示：检出紫粉渐变、满屏胶囊标签和 href='#' 假按钮" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
               </picture>
             </button>
           </div>
@@ -708,7 +708,7 @@
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="../assets/demos/deck-office-zh-v2-poster.png" data-demo-poster="deck-office">
                 <source type="image/webp" srcset="../assets/demos/deck-office-zh-v2.webp" data-demo-webp="deck-office">
-                <img src="../assets/demos/deck-office-zh-v2.gif" alt="dislop auditing quarterly-review.pptx for markdown leaks, word walls, autofit shrink, and process titles" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
+                <img src="../assets/demos/deck-office-zh-v2.gif" alt="dislop 检查 quarterly-review.pptx：揪出未渲染 Markdown 星号、字墙、自动缩字与过程标题" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
               </picture>
             </button>
           </div>
@@ -726,7 +726,7 @@
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="../assets/demos/agent-workflow-zh-v2-poster.png" data-demo-poster="agent-workflow">
                 <source type="image/webp" srcset="../assets/demos/agent-workflow-zh-v2.webp" data-demo-webp="agent-workflow">
-                <img src="../assets/demos/agent-workflow-zh-v2.gif" alt="Agent workflow loop: loading SKILL.md, PR diff gate exit 1, and passing re-check with exit 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="agent-workflow">
+                <img src="../assets/demos/agent-workflow-zh-v2.gif" alt="编码 Agent 工作流闭环：写前读取 SKILL.md，PR 差异门禁返回退出码 1，修复复检返回退出码 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="agent-workflow">
               </picture>
             </button>
           </div>
@@ -751,7 +751,7 @@
         <a href="../index.md" data-i18n="cov.readMd">看纯文本说明（.md）→</a>
       </div>
 
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Supported formats">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="支持格式列表">
         <table class="matrix-table">
           <thead>
             <tr>
@@ -825,7 +825,7 @@
               <option value="docx">docx</option>
               <option value="pptx">pptx</option>
             </select>
-            <select id="rule-severity-filter" class="filter-select" aria-label="Filter by level">
+            <select id="rule-severity-filter" class="filter-select" aria-label="按严重级别筛选">
               <option value="all" data-i18n="rules.sevAll">全部级别</option>
               <option value="error" data-i18n="rules.sevError">硬伤（error）</option>
               <option value="warning" data-i18n="rules.sevWarn">提醒（warning）</option>
@@ -834,7 +834,7 @@
           </div>
 
           <div class="filter-bar">
-            <div class="filter-group" id="rule-filters" role="group" aria-label="Filter by rule pack">
+            <div class="filter-group" id="rule-filters" role="group" aria-label="按规则包筛选">
               <button type="button" class="ctrl-btn sheet-btn is-active" data-pack-filter="all" data-i18n="rules.filterAll">全部</button>
               <button type="button" class="ctrl-btn sheet-btn" data-pack-filter="core" data-i18n="rules.filterCore">交付底线</button>
               <button type="button" class="ctrl-btn sheet-btn" data-pack-filter="business-brief" data-i18n="rules.filterBrief">工作文档</button>
@@ -846,7 +846,7 @@
             </div>
           </div>
 
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Built-in rules table">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="内置规则列表">
             <table class="rules-table">
               <thead>
                 <tr>
@@ -1784,11 +1784,11 @@
           <div id="cloud-auth-panel">
             <form id="free-token-form" class="cloud-stack-form">
               <div class="cloud-inline-form">
-                <input type="email" id="token-email-input" class="cloud-input" required autocomplete="email" placeholder="Enter your email, e.g. you@company.com" aria-label="Email address">
+                <input type="email" id="token-email-input" class="cloud-input" required autocomplete="email" placeholder="输入邮箱，例如 you@company.com" aria-label="电子邮箱地址">
                 <button type="submit" id="token-submit-btn" class="btn-primary" style="min-height:36px;padding:6px 14px;font-size:0.84rem;" data-i18n="cloud.tokenBtn">发验证码</button>
               </div>
               <div id="token-otp-step" class="cloud-inline-form" hidden>
-                <input type="text" id="token-otp-input" class="cloud-input" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Enter 6-digit code from email" aria-label="6-digit verification code">
+                <input type="text" id="token-otp-input" class="cloud-input" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="输入邮件里的 6 位验证码" aria-label="6 位邮箱验证码">
                 <button type="button" id="token-otp-verify-btn" class="btn-primary" style="min-height:36px;padding:6px 14px;font-size:0.84rem;" data-i18n="cloud.otpVerifyBtn">验证并登录</button>
                 <button type="button" id="token-otp-change-btn" class="ctrl-btn ctrl-btn-sm" data-i18n="cloud.otpChangeBtn">换个邮箱</button>
               </div>
@@ -1800,7 +1800,7 @@
             <details id="cloud-legacy-key-fold" class="cloud-legacy-fold">
               <summary data-i18n="cloud.legacyKeySummary">已有 dslp_... 密钥？点此直接绑定</summary>
               <form id="legacy-key-bind-form" class="cloud-inline-form" style="margin-top:8px;">
-                <input type="text" id="legacy-key-input" class="cloud-input" autocomplete="off" placeholder="dslp_..." aria-label="Existing API key">
+                <input type="text" id="legacy-key-input" class="cloud-input" autocomplete="off" placeholder="dslp_..." aria-label="已有 API 密钥">
                 <button type="submit" id="legacy-key-btn" class="ctrl-btn ctrl-btn-sm" data-i18n="cloud.legacyKeyBtn">验证并绑定</button>
               </form>
             </details>
@@ -1815,15 +1815,15 @@
           <div id="cloud-self-serve-strip" class="quick-actions" style="margin-bottom:10px;" hidden></div>
           <form id="waitlist-form" class="cloud-stack-form">
             <div class="cloud-inline-form">
-              <select id="wl-plan-select" class="pack-select" aria-label="Select plan">
+              <select id="wl-plan-select" class="pack-select" aria-label="选择套餐">
                 <option value="pro" data-i18n="cloud.planPro">Pro（$12/月 · 1,500 额度）</option>
                 <option value="credits" data-i18n="cloud.planCredits">按量包（$10 / 800 额度 · 永不过期）</option>
                 <option value="team" data-i18n="cloud.planTeam">Team（$29/席位 · 团队文风）</option>
               </select>
-              <input type="email" id="wl-email-input" class="cloud-input" required placeholder="Work or personal email" aria-label="Waitlist email">
+              <input type="email" id="wl-email-input" class="cloud-input" required placeholder="工作或个人邮箱" aria-label="候补通知邮箱">
             </div>
             <div class="cloud-inline-form">
-              <input type="text" id="wl-note-input" class="cloud-input" maxlength="200" placeholder="Optional: main use case (specs, slides, blog, team docs)" aria-label="Use case note">
+              <input type="text" id="wl-note-input" class="cloud-input" maxlength="200" placeholder="选填：主要场景（技术文档、PPT、博客、团队文档）" aria-label="使用场景备注">
               <button type="submit" id="wl-submit-btn" class="ctrl-btn" style="min-height:36px;padding:6px 14px;" data-i18n="cloud.wlBtn">提交预约</button>
             </div>
           </form>
@@ -1970,7 +1970,7 @@
         <span data-i18n="footer.selfAudit">这个页面自己也跑过 dislop check site/，0 处问题。</span>
         <span data-i18n="footer.agentHint">给 Agent 读的话，从 <a href="../llms.txt">/llms.txt</a> 开始。</span>
       </div>
-      <nav class="colophon-groups" aria-label="Footer">
+      <nav class="colophon-groups" aria-label="页脚导航">
         <div class="colophon-group">
           <span class="colophon-group-title" data-i18n="footer.gResources">资料</span>
           <a href="./guides/" id="footer-guides-link" data-i18n="footer.guides">实用指南</a>

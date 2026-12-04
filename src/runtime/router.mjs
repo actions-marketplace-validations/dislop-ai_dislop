@@ -178,9 +178,10 @@ export async function resolveExecutionRoute({
     return {
       tier: "cloud",
       engineLabel: "cloud:dislop",
-      maxInputTokens: 20000,
-      execute: (payload, doc, promptRules) =>
-        invokeCloudProvider({ credentials: creds, payload, doc, promptRules, fetchImpl, env }),
+      maxInputTokens: 4500,
+      maxInputChars: 11000,
+      execute: (payload, doc, promptRules, meta) =>
+        invokeCloudProvider({ credentials: creds, payload, doc, promptRules, meta, fetchImpl, env }),
     };
   }
 
@@ -216,9 +217,10 @@ export async function resolveExecutionRoute({
       return {
         tier: "cloud",
         engineLabel: "cloud:dislop",
-        maxInputTokens: 20000,
-        execute: (payload, doc, promptRules) =>
-          invokeCloudProvider({ credentials: creds, payload, doc, promptRules, fetchImpl, env }),
+        maxInputTokens: 4500,
+        maxInputChars: 11000,
+        execute: (payload, doc, promptRules, meta) =>
+          invokeCloudProvider({ credentials: creds, payload, doc, promptRules, meta, fetchImpl, env }),
       };
     }
 

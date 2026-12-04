@@ -31,7 +31,7 @@ Usage:
   dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
   dislop hook [--fail-on error|warning] [--tool-event <json>]  Run agent hook (opt-in; off by default; Stop hook default)
   dislop init [--global] [--hooks [claude|codex|cursor]] [--mode stop|post-tool] [--voice <glob>]  Init config or hooks (opt-in; off by default; Stop hook default)
-  dislop login [--token <dslp_*>]             Save Official Cloud credentials (~/.config/dislop/credentials.json)
+  dislop login [--token <dslp_*>] [--no-verify]  Save Official Cloud credentials (~/.config/dislop/credentials.json)
   dislop logout                               Remove saved Official Cloud credentials
   dislop voice <extract|show|clear> [files]   Manage personal voice baseline (voice.json)
   dislop model <list|pull|rm> [name]          Manage Tier 3 local models (requires Ollama)
@@ -218,6 +218,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           "tool-event": { type: "string" },
           token: { type: "string" },
           endpoint: { type: "string" },
+          "no-verify": { type: "boolean" },
           git: { type: "string" },
           days: { type: "string" },
           limit: { type: "string" },
@@ -307,6 +308,7 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
       toolEvent: values["tool-event"] !== undefined ? values["tool-event"] : null,
       token: values.token || null,
       endpoint: values.endpoint || null,
+      noVerify: Boolean(values["no-verify"]),
       git: values.git,
       days: values.days || null,
       limit: values.limit || null,

@@ -690,6 +690,7 @@ export async function runDocumentPipeline({
         engineUsed = fileRoute.engineLabel;
         const chunks = buildSlidingWindowChunks(doc, {
           maxInputTokens: fileRoute.maxInputTokens || 12000,
+          maxInputChars: fileRoute.maxInputChars || 0,
         });
 
         for (const chunk of chunks) {
@@ -711,7 +712,16 @@ export async function runDocumentPipeline({
               filePath: path.basename(doc.filePath || "document"),
               segments: chunk.segments,
             };
-            const rawResponse = await fileRoute.execute(payload, chunkDoc, promptRules);
+            const rawResponse = await fileRoute.execute(payload, chunkDoc, promptRules, {
+              docLang: resolvedLanguages,
+              reportLang: diagnosticLang,
+              modality: resolvedModalities,
+              genre: resolvedGenres,
+              packs: activePacks.map((p) => p.name),
+              voiceProfile,
+              globalToneAnchor: documentToneAnchor || null,
+              readonlyContext: chunk.readonlyContext || [],
+            });
             const normalized = normalizeLlmResponseItems(rawResponse, {
               doc,
               chunkSegments: chunk.segments,
@@ -727,6 +737,18 @@ export async function runDocumentPipeline({
           } catch (err) {
             if (err?.authError || config.explicitEngine) {
               throw new DislopConfigError(err.message);
+            }
+            if (fileRoute.tier === "cloud" || fileRoute.tier === "byok") {
+              const completed = chunk.chunkIndex;
+              routeHint =
+                completed > 0
+                  ? `⚠️ ${fileRoute.engineLabel} failed on chunk ${completed + 1}/${chunks.length} (${err?.message || "request failed"}); kept ${completed} completed chunk(s) plus deterministic checks.`
+                  : `⚠️ ${fileRoute.engineLabel} unavailable (${err?.message || "request failed"}); showing deterministic checks only.`;
+              if (completed === 0) {
+                engineUsed = "deterministic";
+                llmItems = [];
+              }
+              break;
             }
             engineUsed = "deterministic";
             routeHint = err?.ollamaMissing

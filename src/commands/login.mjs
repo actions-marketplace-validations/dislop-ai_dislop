@@ -7,7 +7,10 @@ import {
   isInteractiveHumanTty,
   writeJsonFileSecure,
 } from "../kernel/config.mjs";
-import { DEFAULT_CLOUD_REVIEW_URL } from "../runtime/providers/cloud.mjs";
+import {
+  DEFAULT_CLOUD_REVIEW_URL,
+  validateCloudEndpointUrl,
+} from "../runtime/providers/cloud.mjs";
 
 function promptTokenInteractive({ stdin = process.stdin, stderr = process.stderr } = {}) {
   return new Promise((resolve) => {
@@ -23,7 +26,7 @@ function promptTokenInteractive({ stdin = process.stdin, stderr = process.stderr
 }
 
 /**
- * `dislop login [--token <token>] [--endpoint <url>]`
+ * `dislop login [--token <token>] [--endpoint <url>] [--no-verify]`
  */
 export async function runLoginCommand(_positionals, flags, io = {}) {
   const {
@@ -31,6 +34,7 @@ export async function runLoginCommand(_positionals, flags, io = {}) {
     stdin = process.stdin,
     stdout = process.stdout,
     stderr = process.stderr,
+    fetchImpl = globalThis.fetch,
   } = io;
 
   const homeDir = getDislopHomeDir(env);
@@ -51,17 +55,73 @@ export async function runLoginCommand(_positionals, flags, io = {}) {
   }
 
   const endpoint = flags.endpoint || DEFAULT_CLOUD_REVIEW_URL;
+  let parsedEndpoint;
+  try {
+    parsedEndpoint = validateCloudEndpointUrl(endpoint);
+  } catch (err) {
+    throw new DislopConfigError(err.message);
+  }
+
+  const skipVerify =
+    Boolean(flags.noVerify || flags["no-verify"]) ||
+    ((env.DISLOP_TEST_MODE === "1" ||
+      Boolean(env.NODE_TEST_CONTEXT) ||
+      Boolean(process.env.NODE_TEST_CONTEXT)) &&
+      !io.fetchImpl);
+  let verifiedAccount = null;
+
+  if (!skipVerify && typeof fetchImpl === "function") {
+    const verifyUrl = `${parsedEndpoint.origin}/api/v1/account/me`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const resp = await fetchImpl(verifyUrl, {
+        method: "GET",
+        redirect: "error",
+        headers: { Authorization: `Bearer ${token}` },
+        signal: controller.signal,
+      });
+      if (resp.status === 401 || resp.status === 403) {
+        throw new DislopConfigError(
+          `Official Cloud rejected this token (HTTP ${resp.status}). Existing credentials were not modified.`,
+        );
+      }
+      if (!resp.ok) {
+        throw new DislopConfigError(
+          `Could not verify token at ${verifyUrl} (HTTP ${resp.status}). Retry later or pass --no-verify to save offline.`,
+        );
+      }
+      const data = await resp.json().catch(() => ({}));
+      verifiedAccount = data?.account || null;
+    } catch (err) {
+      if (err instanceof DislopConfigError) throw err;
+      throw new DislopConfigError(
+        `Could not reach ${verifyUrl} to verify token (${err?.message || "network error"}). Pass --no-verify to save offline.`,
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   writeJsonFileSecure(
     credentialsPath,
     {
       accessToken: token,
-      endpoint,
+      endpoint: parsedEndpoint.toString(),
       savedAt: new Date().toISOString(),
     },
     { mode: 0o600 },
   );
 
-  stdout.write(`Saved Official Cloud credentials to ${credentialsPath}\n`);
+  if (verifiedAccount) {
+    const plan = verifiedAccount.plan || "free";
+    const rem = verifiedAccount.totalRemaining ?? verifiedAccount.monthlyRemaining ?? "?";
+    stdout.write(
+      `Verified and saved Official Cloud credentials to ${credentialsPath} (plan: ${plan}, remaining: ${rem} credits)\n`,
+    );
+  } else {
+    stdout.write(`Saved Official Cloud credentials to ${credentialsPath}\n`);
+  }
   return 0;
 }
 

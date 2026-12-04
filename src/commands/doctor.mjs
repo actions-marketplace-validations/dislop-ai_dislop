@@ -106,7 +106,9 @@ export async function runDoctorCommand(_positionals, flags, io = {}) {
   stdout.write(
     `  Config Files     : ${diagnosis.configSources.length > 0 ? diagnosis.configSources.join(", ") : "(defaults only)"}\n`,
   );
-  stdout.write(`  Cloud Tier 1     : ${diagnosis.cloudAuthenticated ? "authenticated" : "not logged in"}\n`);
+  stdout.write(
+    `  Cloud Tier 1     : ${diagnosis.cloudAuthenticated ? "credential present (offline; not verified)" : "not logged in"}\n`,
+  );
   stdout.write(
     `  BYOK Tier 2      : ${
       diagnosis.byokCandidate
