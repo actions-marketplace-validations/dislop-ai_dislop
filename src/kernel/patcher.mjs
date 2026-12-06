@@ -123,6 +123,8 @@ export function applyPatchesToTextDetailed(sourceText, doc, patches) {
     }
     resolved.push({
       patchIdx,
+      rawStart: loc.start,
+      rawEnd: loc.end,
       start: span.start,
       end: span.end,
       replacement,
@@ -136,10 +138,17 @@ export function applyPatchesToTextDetailed(sourceText, doc, patches) {
   let out = sourceText;
   let minAppliedStart = Infinity;
   for (const edit of resolved) {
-    if (edit.end > minAppliedStart) continue; // overlap guard
-    const beforeSlice = out.slice(edit.start, edit.end);
+    let effEnd = edit.end;
+    if (effEnd > minAppliedStart) {
+      if (edit.replacement === "" && edit.rawEnd <= minAppliedStart && edit.start < minAppliedStart) {
+        effEnd = minAppliedStart;
+      } else {
+        continue; // genuine overlap guard
+      }
+    }
+    const beforeSlice = out.slice(edit.start, effEnd);
     if (beforeSlice === edit.replacement) continue;
-    out = out.slice(0, edit.start) + edit.replacement + out.slice(edit.end);
+    out = out.slice(0, edit.start) + edit.replacement + out.slice(effEnd);
     minAppliedStart = edit.start;
     appliedIndices.add(edit.patchIdx);
   }
@@ -379,32 +388,100 @@ export function renderUnifiedDiff(filePath, beforeText, afterText) {
   if (beforeText === afterText) return "";
   const aLines = beforeText.replace(/\r\n/g, "\n").split("\n");
   const bLines = afterText.replace(/\r\n/g, "\n").split("\n");
+  const n = aLines.length;
+  const m = bLines.length;
 
+  // Build line-level edit script via LCS (falling back to prefix/suffix trim on very large files)
+  let prefix = 0;
+  while (prefix < n && prefix < m && aLines[prefix] === bLines[prefix]) prefix += 1;
+  let suffix = 0;
+  while (suffix < n - prefix && suffix < m - prefix && aLines[n - 1 - suffix] === bLines[m - 1 - suffix]) {
+    suffix += 1;
+  }
+
+  const ops = [];
+  for (let i = 0; i < prefix; i += 1) {
+    ops.push({ type: "equal", line: aLines[i], aIdx: i, bIdx: i });
+  }
+
+  const midN = n - prefix - suffix;
+  const midM = m - prefix - suffix;
+  if (midN > 0 || midM > 0) {
+    if (midN * midM <= 250_000) {
+      const dp = Array.from({ length: midN + 1 }, () => new Uint32Array(midM + 1));
+      for (let i = midN - 1; i >= 0; i -= 1) {
+        for (let j = midM - 1; j >= 0; j -= 1) {
+          dp[i][j] =
+            aLines[prefix + i] === bLines[prefix + j]
+              ? dp[i + 1][j + 1] + 1
+              : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      let i = 0;
+      let j = 0;
+      while (i < midN || j < midM) {
+        if (i < midN && j < midM && aLines[prefix + i] === bLines[prefix + j]) {
+          ops.push({ type: "equal", line: aLines[prefix + i], aIdx: prefix + i, bIdx: prefix + j });
+          i += 1;
+          j += 1;
+        } else if (i < midN && (j === midM || dp[i + 1][j] >= dp[i][j + 1])) {
+          ops.push({ type: "del", line: aLines[prefix + i], aIdx: prefix + i });
+          i += 1;
+        } else {
+          ops.push({ type: "ins", line: bLines[prefix + j], bIdx: prefix + j });
+          j += 1;
+        }
+      }
+    } else {
+      for (let i = 0; i < midN; i += 1) ops.push({ type: "del", line: aLines[prefix + i], aIdx: prefix + i });
+      for (let j = 0; j < midM; j += 1) ops.push({ type: "ins", line: bLines[prefix + j], bIdx: prefix + j });
+    }
+  }
+
+  for (let s = 0; s < suffix; s += 1) {
+    ops.push({
+      type: "equal",
+      line: aLines[n - suffix + s],
+      aIdx: n - suffix + s,
+      bIdx: m - suffix + s,
+    });
+  }
+
+  const CONTEXT = 2;
+  const changeRanges = [];
+  for (let idx = 0; idx < ops.length; idx += 1) {
+    if (ops[idx].type === "equal") continue;
+    const hStart = Math.max(0, idx - CONTEXT);
+    let hEnd = idx + 1;
+    while (hEnd < ops.length) {
+      let nextChange = hEnd;
+      while (nextChange < ops.length && ops[nextChange].type === "equal") nextChange += 1;
+      if (nextChange < ops.length && nextChange - hEnd <= CONTEXT * 2) {
+        hEnd = nextChange + 1;
+      } else {
+        break;
+      }
+    }
+    idx = hEnd - 1;
+    changeRanges.push([hStart, Math.min(ops.length, hEnd + CONTEXT)]);
+  }
+
+  if (changeRanges.length === 0) return "";
   const out = [`--- a/${filePath}`, `+++ b/${filePath}`];
-  const maxLen = Math.max(aLines.length, bLines.length);
-  let i = 0;
-  while (i < maxLen) {
-    if (aLines[i] === bLines[i]) {
-      i += 1;
-      continue;
+  for (const [hStart, hEnd] of changeRanges) {
+    const slice = ops.slice(hStart, hEnd);
+    const aCount = slice.filter((o) => o.type !== "ins").length;
+    const bCount = slice.filter((o) => o.type !== "del").length;
+    const firstA = slice.find((o) => o.aIdx !== undefined);
+    const firstB = slice.find((o) => o.bIdx !== undefined);
+    const aStartLine = firstA ? firstA.aIdx + 1 : 1;
+    const bStartLine = firstB ? firstB.bIdx + 1 : 1;
+    out.push(`@@ -${aStartLine},${aCount} +${bStartLine},${bCount} @@`);
+    for (const op of slice) {
+      if (op.type === "equal") out.push(` ${op.line}`);
+      else if (op.type === "del") out.push(`-${op.line}`);
+      else out.push(`+${op.line}`);
     }
-    const start = Math.max(0, i - 1);
-    let endA = i;
-    let endB = i;
-    while (endA < aLines.length || endB < bLines.length) {
-      if (endA < aLines.length && endB < bLines.length && aLines[endA] === bLines[endB]) break;
-      if (endA < aLines.length) endA += 1;
-      if (endB < bLines.length) endB += 1;
-    }
-    out.push(`@@ -${start + 1},${endA - start} +${start + 1},${endB - start} @@`);
-    if (start < i) out.push(` ${aLines[start]}`);
-    for (let k = i; k < endA; k += 1) {
-      if (aLines[k] !== undefined) out.push(`-${aLines[k]}`);
-    }
-    for (let k = i; k < endB; k += 1) {
-      if (bLines[k] !== undefined) out.push(`+${bLines[k]}`);
-    }
-    i = Math.max(endA, endB);
   }
   return out.join("\n");
 }

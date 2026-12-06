@@ -4,6 +4,16 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3] - 2026-12-06
+
+### Added
+- **Zero-Clone Interactive Showcase (`dislop demo`, `src/commands/demo.mjs`, `src/cli-main.mjs`)**: Added `dislop demo [--doc-lang en|zh] [--json]` so users running `npx --yes dislop demo` or `uvx dislop demo` from any empty directory can inspect Dual-Track `Defect` vs. `Suggestion` output, safe auto-fix stripping, and `dislop verify` Fact Gate checks offline without cloning the repository.
+- **Subject-Metric Swap Guard in Local Fact Gate (`src/kernel/fact-gate.mjs`)**: Added clause-level subject-to-number binding verification (`swapped-subject-metric`) to `verifyDocumentRevision`, catching cross-sentence numeric swaps (such as `"Exports allow 8 retries. Imports allow 2 retries."` rewritten as `"Exports allow 2 retries. Imports allow 8 retries."`) while permitting clean multi-clause merges.
+
+### Fixed
+- **Single-Pass Auto-Fix Convergence & Unified Diff Alignment (`src/kernel/patcher.mjs`)**: Fixed a 1-byte horizontal-whitespace boundary overlap when deleting adjacent wrapper sentences on the same line so `dislop fix --auto` removes all safe items in a single pass, and replaced the linear diff stepper in `renderUnifiedDiff` with an LCS hunk builder so `dislop fix --dry-run` preserves unchanged context lines accurately.
+- **Comma- and Colon-Punctuated Chatbot Wrapper Recall (`packs/en/core/artifact-qa`)**: Expanded deterministic `chatbot-artifact` sentence and prefix patterns to match comma- and colon-punctuated assistant handoff wrappers (`Certainly, here is...`, `Sure, here's the updated...`, `Absolutely! Here's...`, `Great question! Let me...`) while requiring an explicit delivery phrase on comma-punctuated leads so ordinary domain claims stay untouched.
+
 ## [1.3.2] - 2026-12-04
 
 ### Fixed

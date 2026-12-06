@@ -1,5 +1,6 @@
 import { parseArgs } from "node:util";
 import { runCheckCommand, runFixCommand } from "./commands/check-fix.mjs";
+import { runDemoCommand } from "./commands/demo.mjs";
 import { runDoctorCommand } from "./commands/doctor.mjs";
 import { runHookCommand } from "./commands/hook.mjs";
 import { runInitCommand } from "./commands/init.mjs";
@@ -29,6 +30,7 @@ Usage:
   dislop fix <files/globs...> [options]       Interactive hunk review in TTY, or batch safe fixes (--auto)
   dislop verify <before> <after> [--json]     Verify edits preserved facts, units, links, and entities
   dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
+  dislop demo [--doc-lang en|zh] [--json]     Run a built-in zero-clone check + Fact Gate showcase
   dislop hook [--fail-on error|warning] [--tool-event <json>]  Run agent hook (opt-in; off by default; Stop hook default)
   dislop init [--global] [--hooks [claude|codex|cursor]] [--mode stop|post-tool] [--voice <glob>]  Init config or hooks (opt-in; off by default; Stop hook default)
   dislop login [--token <dslp_*>] [--no-verify]  Save Official Cloud credentials (~/.config/dislop/credentials.json)
@@ -323,6 +325,8 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
         return await runFixCommand(restPositionals, flags, io);
       case "verify":
         return await runVerifyCommand(restPositionals, flags, io);
+      case "demo":
+        return await runDemoCommand(restPositionals, flags, io);
       case "hook":
         return await runHookCommand(restPositionals, flags, io);
       case "init":

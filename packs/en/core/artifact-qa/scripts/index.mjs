@@ -7,13 +7,19 @@ const EN_PLACEHOLDER_PATTERNS = [
   /(?:Click to add (?:title|subtitle|text|notes))/i,
 ];
 
+const EN_CHATBOT_DELIVERY_TAIL =
+  "(?:(?:Here(?:'s| is)\\s+(?:a|the|your|an)|Below is\\s+(?:a|the|your|an))\\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|clean|requested|formatted)\\s+(?:(?:Q[1-4]\\s+)?(?:[A-Za-z0-9_.-]+\\s+){0,3})?(?:draft|version|copy|text|post|summary|note|notes|memo|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen|RFC)\\b(?:\\s+(?:of|for)\\s+(?:(?:the|your|a|an)\\s+)?(?:(?:Q[1-4]\\s+)?(?:[A-Za-z0-9_.-]+\\s+){0,5}[A-Za-z0-9_.-]+))?[.!?:]|(?:(?:Q[1-4]\\s+)?(?:engineering\\s+|launch\\s+|release\\s+)?(?:draft|rewrite|note|notes|update|summary|checklist|specimen)\\b)[.!?:]|(?:revised|updated|polished|rewritten|concise|cleaned-up|requested|formatted)\\b[^.!?:]*:)|Here it is[:.!]?|Let me\\s+(?:break (?:this|that|it) down|walk you through (?:this|that|it)|summarize (?:this|that|the key points)|outline (?:this|the steps)|draft (?:that|this) for you)\\b[^.!?:]*[.!?:]|I(?:'ve| have)\\s+(?:revised|rewritten|polished|drafted|generated|prepared|summarized|cleaned up)\\s+(?:the|your|this|a)\\s+(?:draft|version|copy|text|post|summary|report|postmortem|outline|email|message|response)\\b[^.!?:]*[.!?:])";
+
 const EN_CHATBOT_WRAPPER_SENTENCES = [
-  /^(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)(?:\s+(?:(?:Here(?:'s| is)\s+(?:a|the|your)|Below is\s+(?:a|the|your))\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|requested|formatted)\s+(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,3})?(?:draft|version|copy|text|post|summary|note|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen)\b(?:\s+(?:of|for)\s+(?:your\s+)?(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,5}[A-Za-z0-9_-]+))?[.!?:]|(?:(?:Q[1-4]\s+)?(?:engineering\s+|launch\s+|release\s+)?(?:draft|rewrite|note|update|summary)\b)[.!?:]|(?:revised|updated|polished|rewritten|concise|cleaned-up|requested|formatted)\b[^.!?:]*:)|Here it is[:.]?|I(?:'ve| have)\s+(?:revised|rewritten|polished|drafted|generated|prepared|summarized|cleaned up)\s+(?:the|your|this|a)\s+(?:draft|version|copy|text|post|summary|report|postmortem|outline|email|message|response)\b[^.!?:]*[.!?:]))?$/i,
-  /^Here(?:'s| is) (?:a|the|your) (?:(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\s+(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,3})?(?:draft|version|copy|text|summary|postmortem|rewrite|response)\b[^.!?:]*[:.]|(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[^.!?:]*:)$/i,
+  new RegExp(
+    `^(?:(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)(?:\\s+${EN_CHATBOT_DELIVERY_TAIL})?|(?:Certainly|Sure|Of course|Absolutely|Great question|Happy to help|Glad to help)[,.:]\\s+${EN_CHATBOT_DELIVERY_TAIL})$`,
+    "i",
+  ),
+  /^Here(?:'s| is) (?:a|the|your|an) (?:(?:revised|updated|draft|polished|rewritten|concise|cleaned-up|clean)\s+(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_.-]+\s+){0,3})?(?:draft|version|copy|text|summary|postmortem|rewrite|response|note|notes|memo|update|report|email|outline|checklist)\b[^.!?:]*[:.]|(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[^.!?:]*:)$/i,
   /^As an AI (?:language model|assistant)\b[\s\S]*$|^As an AI,\s*I\s+(?:cannot|can't|do not|don't|am unable|have no|lack)\b[\s\S]*$/i,
   /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)(?:\s+to\s+(?:this|it|the\s+draft))?[.!?]?|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[.!?]?)$/i,
   /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[.!?]?$/i,
-  /^Would you like me to (?:expand on|refine|adjust|tailor) (?:the tone|the style|any section|this draft|the draft|this response|this further|any of these|the length|the format)\b[^?\n]*\?$/i,
+  /^Would you like me to (?:expand on|refine|adjust|tailor) (?:the tone|the style|any section|this draft|this|the draft|this response|this further|any of these|the length|the format)\b[^?\n]*\?$/i,
 ];
 
 const EN_PLAIN_INFORMAL_LMK_RE =
@@ -23,10 +29,10 @@ const EN_REFUSAL_OR_CUTOFF_RE =
   /\b(?:As of my (?:last )?knowledge cutoff|I cannot fulfill this request|I'm sorry, but as an AI)\b/i;
 
 const EN_CHATBOT_PREFIX_RE =
-  /^(?:(?:Certainly!|Sure!|Of course!|Absolutely!|Great question!|Happy to help!|Glad to help!)\s+)?(?:Here(?:'s| is)|Below is)\s+(?:a|the|your)\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|clean|requested|formatted)\s+)?(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_-]+\s+){0,3})?(?:draft|version|copy|text|post|summary|note|memo|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen|RFC)(?:\s+(?:draft|note|memo|summary|update|report))?\s*[:.]\s+(?=\S)/i;
+  /^(?:(?:Certainly|Sure|Of course|Absolutely|Great question|Happy to help|Glad to help)[!,.:]\s+)?(?:Here(?:'s| is)|Below is)\s+(?:a|the|your|an)\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|clean|requested|formatted)\s+)?(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_.-]+\s+){0,3})?(?:draft|version|copy|text|post|summary|note|notes|memo|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen|RFC)(?:\s+(?:draft|note|memo|summary|update|report))?\s*[:.]\s+(?=\S)/i;
 
 const EN_WRAPPER_REGRESSION_RE =
-  /^(?:Certainly!|Sure!|Here(?:'s| is) (?:the|your|a) (?:revised|Q[1-4]|release|draft|clean)|I hope this helps)/i;
+  /^(?:(?:Certainly|Sure|Absolutely|Great question)[!,]\s+(?:here(?:'s| is)|below is|let me)|Certainly!|Sure!|Here(?:'s| is) (?:the|your|a) (?:revised|updated|polished|Q[1-4]|release|draft|clean)|I hope this helps)/i;
 
 export default definePackScripts({
   check(doc, ctx) {

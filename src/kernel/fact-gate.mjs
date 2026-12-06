@@ -660,6 +660,130 @@ export async function applyDualFactGate(items, doc, activePacks) {
   return gated;
 }
 
+const CLAUSE_STOP_WORDS = new Set([
+  "the", "and", "for", "with", "had", "have", "has", "was", "were", "are", "been", "from", "into",
+  "that", "this", "these", "those", "than", "then", "more", "less", "over", "under", "about",
+  "cases", "case", "count", "total", "pct", "ms", "all", "both", "each", "only", "per",
+  "while", "whereas", "when", "where", "which", "would", "could", "should", "also", "other",
+]);
+
+function extractClauseBindingsForFactGate(rawText) {
+  const withoutUrls = String(rawText || "").replace(
+    /\b(?:https?:\/\/|mailto:)[^\s)>\]"'\uff0c\u3002\uff1b\uff1a\uff01\uff1f\u3001]+/gi,
+    " ",
+  );
+  const blocks = withoutUrls.split(
+    /(?:\r?\n+|[\u3002\uff01\uff1f\uff1b;!?]+|(?<!\b(?:Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|vs|etc|e\.g|i\.e))\.(?=\s+|$))/gi,
+  );
+  const clauses = [];
+  for (const b of blocks) {
+    const trimmed = b.trim();
+    if (!trimmed) continue;
+    const nums = trimmed.match(/\d+(?:[.,]\d+)?%?/g) || [];
+    if (nums.length >= 2 && !trimmed.includes("|")) {
+      const subParts = trimmed.split(
+        /(?:\s*[,\uff0c\u3001]\s*|\s+\b(?:and|while|whereas|but)\b\s+|(?:\u800c|\u5e76\u4e14|\u540c\u65f6|\u4ee5\u53ca))/i,
+      );
+      for (const sp of subParts) {
+        const sTrim = sp.trim();
+        if (sTrim) clauses.push(sTrim);
+      }
+    } else {
+      clauses.push(trimmed);
+    }
+  }
+  return clauses
+    .map((c) => {
+      const nums = new Set((c.match(/\d+(?:[.,]\d+)?%?/g) || []).map((n) => n.replace(/,/g, "")));
+      if (nums.size === 0) return null;
+      const tokens = new Set();
+      for (const m of c.matchAll(/[A-Za-z][A-Za-z0-9_-]{1,}/g)) {
+        const lw = m[0].toLowerCase();
+        if (!CLAUSE_STOP_WORDS.has(lw)) tokens.add(lw);
+      }
+      for (const m of c.matchAll(/[\u4e00-\u9fff]{2,}/g)) {
+        const seg = m[0];
+        if (seg.length <= 6) tokens.add(seg);
+        for (let i = 0; i <= seg.length - 2; i += 1) {
+          tokens.add(seg.slice(i, i + 2));
+        }
+      }
+      return { nums, tokens };
+    })
+    .filter(Boolean);
+}
+
+function detectSubjectBindingSwaps(sourceText, revisedText) {
+  const origClauses = extractClauseBindingsForFactGate(sourceText);
+  if (origClauses.length < 2) return [];
+  const distinctSignatures = new Set(origClauses.map((c) => [...c.nums].sort().join(",")));
+  if (distinctSignatures.size < 2) return [];
+
+  const origByToken = new Map();
+  for (const cl of origClauses) {
+    for (const tok of cl.tokens) {
+      let cur = origByToken.get(tok);
+      if (!cur) {
+        cur = { sigs: new Set(), nums: new Set() };
+        origByToken.set(tok, cur);
+      }
+      cur.sigs.add([...cl.nums].sort().join(","));
+      for (const n of cl.nums) cur.nums.add(n);
+    }
+  }
+
+  const revClauses = extractClauseBindingsForFactGate(revisedText);
+  const revNumsByToken = new Map();
+  for (const cl of revClauses) {
+    for (const tok of cl.tokens) {
+      let s = revNumsByToken.get(tok);
+      if (!s) {
+        s = new Set();
+        revNumsByToken.set(tok, s);
+      }
+      for (const n of cl.nums) s.add(n);
+    }
+  }
+
+  const candidates = [];
+  for (const [tok, info] of origByToken.entries()) {
+    if (info.sigs.size !== 1) continue;
+    const revNums = revNumsByToken.get(tok);
+    if (!revNums || revNums.size === 0) continue;
+    const lost = [...info.nums].filter((n) => !revNums.has(n));
+    const gained = [...revNums].filter((n) => !info.nums.has(n));
+    if (lost.length > 0 && gained.length > 0) {
+      candidates.push({
+        qualifier: tok,
+        lostSet: new Set(lost),
+        gainedSet: new Set(gained),
+        expected: [...info.nums].join("/"),
+        actual: [...revNums].join("/"),
+      });
+    }
+  }
+
+  // Require a reciprocal swap pair (`tokA` lost n1 & gained n2 while `tokB` lost n2 & gained n1)
+  // so legitimate multi-clause merges or bullet splits never false-positive.
+  const swaps = [];
+  for (let i = 0; i < candidates.length; i += 1) {
+    const a = candidates[i];
+    for (let j = i + 1; j < candidates.length; j += 1) {
+      const b = candidates[j];
+      const abMatch = [...a.lostSet].some((n1) => b.gainedSet.has(n1));
+      const baMatch = [...b.lostSet].some((n2) => a.gainedSet.has(n2));
+      if (abMatch && baMatch) {
+        swaps.push({
+          qualifier: `${a.qualifier} <-> ${b.qualifier}`,
+          expected: `${a.qualifier}:${a.expected}, ${b.qualifier}:${b.expected}`,
+          actual: `${a.qualifier}:${a.actual}, ${b.qualifier}:${b.actual}`,
+        });
+      }
+    }
+  }
+  return swaps;
+}
+
 /**
  * Standalone revision verification used by `dislop verify <before> <after>` and local MCP `dislop_verify`.
  */
@@ -980,6 +1104,15 @@ export function verifyDocumentRevision(beforeText, afterText) {
         message: `Metric value for '${pm[1].trim()}' changed from '${Array.from(expected).join("/")}' to '${pm[2]}'.`,
       });
     }
+  }
+
+  const subjectSwaps = detectSubjectBindingSwaps(beforeText, afterText);
+  if (subjectSwaps.length > 0) {
+    const firstSwap = subjectSwaps[0];
+    secondOrderSlopHits.push({
+      id: "swapped-subject-metric",
+      message: `Swapped numeric binding around '${firstSwap.qualifier}' (expected ${firstSwap.expected}, got ${firstSwap.actual}).`,
+    });
   }
 
   const beforeCleanLen = stripMarkupForFacts(beforeText).replace(/\s+/g, "").length;
