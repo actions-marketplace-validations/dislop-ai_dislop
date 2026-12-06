@@ -1,29 +1,63 @@
 # dislop
 
-[English](./README.md) | 简体中文
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-zh-dark.svg">
+    <img src="./assets/banner-zh-light.svg" alt="dislop — 去 AI 味才是真正的生产力！" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <strong>简体中文</strong> ·
+  <a href="https://dislop.com/zh/">在线工作台</a> ·
+  <a href="https://dislop.com/zh/guides/">中文指南</a> ·
+  <a href="https://dislop.com/zh/rules/">规则目录</a> ·
+  <a href="https://dislop.com/zh/awesome/">去 AI 味工具清单</a> ·
+  <a href="https://www.npmjs.com/package/dislop">npm</a> ·
+  <a href="https://pypi.org/project/dislop/">PyPI</a>
+</p>
 
 **去 AI 味才是真正的生产力！**
 
-AI 写完的文档、网页、PPT 和 PDF，经常夹着开头寒暄、空死链、漏进 `.docx`/`.pptx` 的裸 `**星号**`，以及一眼就能看出的固定套话。`dislop` 直接在本地把这些问题标出来（基于 Node.js `>= 20`，零第三方运行时依赖，默认不上传文件）。发稿或提 PR 前，一行命令就能先过一遍：
+AI 写完的文档、网页、PPT 和 PDF，经常夹着开头寒暄、空死链、漏进 `.docx`/`.pptx` 的裸 `**星号**`，以及一眼就能看出的固定套话。`dislop` 直接在本地把这些问题标出来（基于 Node.js `>= 20`，零第三方运行时依赖，默认不上传文件；Python 环境也可直接运行 `uvx dislop`）。无需克隆仓库，直接跑一遍 3 秒本地演示或管道检查：
 
 ```bash
-npx --yes dislop check slop-samples/zh-CN.md
+# 1. 在任意目录运行 3 秒闭环演示（离线检查 -> 自动剥壳 -> 事实闸门核验）
+npx --yes dislop demo --doc-lang zh
+
+# 2. 或直接把两行 AI 草稿经 stdin 喂给检查器（命中寒暄硬伤返回退出码 1）
+printf '好的，以下是为您整理的发版说明。\n值得注意的是，v2.4 部署重试最多 8 次。\n' | npx --yes dislop check - --no-llm
 ```
+
+<p align="center">
+  <img src="./assets/demos/cli-check-zh-v3.gif" alt="dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0" width="960">
+</p>
 
 ## 它怎么工作
 
-- 遗留的 AI 客套寒暄、`[公司名称]` / `[TODO]` 占位符、`[oaicite:1]` 引用残片、空链接/死链、漏进 Word/PPT 的裸 Markdown 归为硬伤 `Defect`（未解决返回退出码 `1`）。宏大空话、句首铺垫、“不是……而是……”等文风提醒归为文风建议 `Suggestion`（始终返回退出码 `0`，不打断 CI）。
+- 遗留的 AI 客套寒暄、`[公司名称]` / `[TODO]` 占位符、`[oaicite:1]` 引用残片、HTML `href="#"` 死链、漏进 Word/PPT 的裸 Markdown 归为硬伤 `Defect`（默认 `Defect: error` 未解决返回退出码 `1`，传入 `--fail-on warning` 时连带拦截 PPT 字号缩至 `68%`、SVG 缺失 `viewBox`、Markdown `[链接](#)` 等 `Defect: warning`）。宏大空话、句首铺垫、“不是……而是……”等文风提醒归为文风建议 `Suggestion`（始终返回退出码 `0`，不打断 CI）。
 - 17 套内置规则包放在 `packs/<语言或通用域>/<core|modality|genre>/<名称>` 下（覆盖 `common/*`、`zh/*`、`en/*`）。基础包（`artifact-qa`、`prose`）、格式包（`web-ui`、`slide-deck`）以及按需开启的体裁包（`tech-doc`、`essay`、英文社媒短帖包 `social-post`，以及中文微信与即时沟通包 `wechat-im`）按当前文件按需加载。
 - 默认 `--engine local` 毫秒级跑完离线规则，零外网上传；装了 [Ollama](https://ollama.com) 还可以拉取本地小模型（`dislop model pull`）。需要更深层语义排查时，再按需切到 `--engine byok`（OpenAI 兼容接口、Anthropic、Gemini、本地代理）或 `--engine cloud`（`dislop login`），首次外发域名会先弹确认。
-- `dislop verify` 把修改后的稿子和原稿或 `git HEAD` 逐项比对，确认数字、单位、百分比、网址、行内代码、专有名词以及增减方向没有被改丢或改反。
+- `dislop fix --auto` 单轮剥离经过安全校验的寒暄壳与空话，`dislop verify` 把修改后的稿子和原稿或 `git HEAD` 逐项比对，确认数字、单位、百分比、网址、行内代码、专有名词、主语指标绑定以及增减方向没有被改丢或改反。
+
+<p align="center">
+  <img src="./assets/demos/fix-verify-zh-v3.gif" alt="dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0" width="960">
+</p>
+
+不想装命令行时，也可直接在浏览器打开免登录工作台 [dislop.com/zh/](https://dislop.com/zh/) 试查文档、HTML、Word、PPT、PDF 和图片：
+
+<p align="center">
+  <img src="./assets/demos/workbench-live-zh-v3.gif" alt="dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异" width="960">
+</p>
 
 架构原理、提示词安全与配置隔离细节见 [docs/architecture.md](./docs/architecture.md)；自定义规则包开发见 [CONTRIBUTING.md](./CONTRIBUTING.md)；仓库里的中英文测试样本在 [slop-samples/](./slop-samples/)（[`zh-CN.md`](./slop-samples/zh-CN.md)、[`en.md`](./slop-samples/en.md)）。
 
-## `dislop` 明确不查什么（避免误杀正常人写的话）
+## `dislop` 明确不查什么（干净对照基准集）
 
 不少去 AI 味工具靠禁用词表（比如见“赋能”“显著”“核心”就报错）或机械的句长方差指标卡稿。真人工程师和编辑在 AI 出现之前本来就会用这些词，误报一多，大家很快就会把检查工具关掉。
 
-在仓库自带的离线人工干净样本集（[benchmarks/REPORT.md](./benchmarks/REPORT.md)，用 `dislop` 自身规则跑分）上，默认规则目前为 **0 误报**：
+在仓库自带的离线多模态干净对照基准集（[benchmarks/REPORT.md](./benchmarks/REPORT.md)，共 123 份样本，用 `dislop` 自身规则跑分）上，默认规则为 **0 误报**（`0/19` 硬伤干净对照误报、`0/34` 建议干净对照误报）：
 
 - 默认正文规则只标“删掉也不丢任何事实的空话”和“结构固定的 AI 套话壳”。
 - 只要句子落在了具体事实或业务动作上，不会因为出现某个抽象动词就误报。
@@ -32,8 +66,8 @@ npx --yes dislop check slop-samples/zh-CN.md
 ## 快速上手
 
 ```bash
-# 1. 只读检查（默认本地运行，零外网上传，自动识别中文文稿挂载 zh/* 规则包）
-npx --yes dislop check slop-samples/zh-CN.md
+# 1. 只读检查当前目录（默认本地运行，零上传；Python 环境可用 uvx dislop check .）
+npx --yes dislop check .
 
 # 2. 按体裁输出面向 Agent 的紧凑结果（支持 tech-doc / essay / wechat-im）
 npx --yes dislop check docs/ --genre tech-doc --format agent
@@ -48,8 +82,8 @@ npx --yes dislop fix draft.md --auto --backup
 # 5. 核对改稿前后所有数字、单位和链接是否守恒
 npx --yes dislop verify --git HEAD draft.md
 
-# 6. 输出 GitHub Actions 行内标注并排查失效的忽略注释
-npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
+# 6. 输出 GitHub Actions PR 增量行内标注并排查失效的忽略注释
+npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
 ```
 
 ### Agent 客户端与命令行插件一键安装
@@ -67,7 +101,7 @@ agy plugin install https://github.com/dislop-ai/dislop
 codex plugin marketplace add https://github.com/dislop-ai/dislop
 codex plugin add dislop@dislop-ai
 
-# 腾讯 WorkBuddy / CodeBuddy
+# Cursor（原生 .cursor-plugin/）与腾讯 WorkBuddy / CodeBuddy
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
 
@@ -91,6 +125,9 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 ```bash
 dislop check slop-samples/zh-CN.md --no-llm --format agent
 ```
+
+<details>
+<summary>展开完整确定性输出（8 处硬伤，6 条建议）</summary>
 
 ```text
 # dislop file=slop-samples/zh-CN.md engine=deterministic defects=8 suggestions=6
@@ -152,55 +189,38 @@ dislop check slop-samples/zh-CN.md --no-llm --format agent
   prompt: 删去四字口号排比串，保留或改写为原文中实际发生的具体改动：[填入具体机制或动作]
 ```
 
+</details>
+
 ### 用例 2：一键安全剥离寒暄壳与零信息空话（`fix --auto --dry-run`）
 
-`dislop fix --auto` 只自动清理标记为 `safe` 的确定性问题（移除首尾助手寒暄、`[oaicite:1]`、宏大背景空话、文末口号与“值得注意的是，”前缀），完整保留 `142ms`、`18ms`、`64%`、`{{cluster_region}}` 等技术参数，并将 `[公司名称]`、`[TODO: 确认故障负责人]` 与空链接留给人工补齐：
+`dislop fix --auto` 只自动清理标记为 `safe` 的确定性问题（单轮移除首尾助手寒暄、`[oaicite:1]`、宏大背景空话、文末口号与“值得注意的是，”前缀），完整保留 `142ms`、`18ms`、`64%`、`{{cluster_region}}` 等技术参数，并将 `[公司名称]`、`[TODO: 确认故障负责人]` 与空链接留给人工补齐：
 
 ```bash
 dislop fix slop-samples/zh-CN.md --auto --dry-run --no-llm
 ```
 
-<details>
-<summary>展开完整 diff 预览</summary>
-
 ```diff
 --- a/slop-samples/zh-CN.md
 +++ b/slop-samples/zh-CN.md
-@@ -1,1 +1,1 @@
+@@ -1,9 +1,7 @@
 -当然可以！以下是为您润色后的第三季度存储集群迁移复盘报告。
-+# 第三季度存储层迁移复盘纪要
-@@ -2,2 +2,2 @@
- 
--# 第三季度存储层迁移复盘纪要
-+根据您提供的会议纪要，我已将 [公司名称]（合作方某某科技）的核心发现梳理如下。
-@@ -4,2 +4,2 @@
+-
+ # 第三季度存储层迁移复盘纪要
  
 -在当今数字化转型加速推进的时代浪潮下，这一举措无疑具有举足轻重的战略意义。根据您提供的会议纪要，我已将 [公司名称]（合作方某某科技）的核心发现梳理如下 [oaicite:1]。
-+PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。为什么这一点如此重要？通过 `--pool-mode=transaction` 启用事务级连接池后，空闲连接内存开销降低了 64%，且未中断任何活跃会话。
-@@ -6,2 +6,2 @@
++根据您提供的会议纪要，我已将 [公司名称]（合作方某某科技）的核心发现梳理如下。
  
 -值得注意的是，PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。为什么这一点如此重要？通过 `--pool-mode=transaction` 启用事务级连接池后，空闲连接内存开销降低了 64%，且未中断任何活跃会话。
-+这不是一次简单的参数微调，而是核心结账链路可靠性基线的重建。请在周五前查阅 [故障时间线](#) 或打开 [值班应急手册]()，并将后续压测核验指派给 [TODO: 确认故障负责人]。
-@@ -8,2 +8,2 @@
++PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。为什么这一点如此重要？通过 `--pool-mode=transaction` 启用事务级连接池后，空闲连接内存开销降低了 64%，且未中断任何活跃会话。
  
--这不是一次简单的参数微调，而是核心结账链路可靠性基线的重建。请在周五前查阅 [故障时间线](#) 或打开 [值班应急手册]()，并将后续压测核验指派给 [TODO: 确认故障负责人]。
-+本次架构升级实现了全面赋能、协同联动、闭环管理，具体收益包括：混沌演练自动主从切换耗时控制在 9 秒以内，工作节点峰值 RSS 内存低于 4.2GB，慢查询日志采样阈值收紧至 50ms。
-@@ -10,2 +10,2 @@
+ 这不是一次简单的参数微调，而是核心结账链路可靠性基线的重建。请在周五前查阅 [故障时间线](#) 或打开 [值班应急手册]()，并将后续压测核验指派给 [TODO: 确认故障负责人]。
+@@ -13,6 +11,3 @@
+ 方案 A：周二将连接池参数灰度至欧洲分片。 / 方案 B：等账单冻结窗口结束后再推欧洲分片。待 SRE 团队签字确认后在此处补上第三季度错误预算消耗率。
  
--本次架构升级实现了全面赋能、协同联动、闭环管理，具体收益包括：混沌演练自动主从切换耗时控制在 9 秒以内，工作节点峰值 RSS 内存低于 4.2GB，慢查询日志采样阈值收紧至 50ms。
-+方案 A：周二将连接池参数灰度至欧洲分片。 / 方案 B：等账单冻结窗口结束后再推欧洲分片。待 SRE 团队签字确认后在此处补上第三季度错误预算消耗率。
-@@ -12,7 +12,2 @@
- 
--方案 A：周二将连接池参数灰度至欧洲分片。 / 方案 B：等账单冻结窗口结束后再推欧洲分片。待 SRE 团队签字确认后在此处补上第三季度错误预算消耗率。
--
 -展望未来，我们将继续砥砺前行，构筑更加稳健的数字底座！
 -
 -希望以上内容对您有所帮助！如果您需要进一步调整，请随时告诉我。
--
-+
 ```
-
-</details>
 
 ### 用例 3：自有密钥语义审校（`--engine byok`）
 
@@ -421,6 +441,7 @@ dislop check slop-samples/zh-CN.md --engine local --format agent
 ## CLI 命令参考
 
 ```text
+dislop demo [--doc-lang en|zh] [--json]     运行零克隆闭环演示（检查 -> 自动修补 -> 事实闸门核验）
 dislop check <files/globs... | -> [options] 只读检查（支持 `-` 管道与 `--stdin-filename`、`--changed` / `--since <ref>`）
 dislop fix <files/globs...> [options]       终端交互式逐块修补，或批量安全清理（`--auto`）
 dislop verify <before> <after> [--json]     核对改稿前后数字、单位、极性反转、限定词与链接是否守恒

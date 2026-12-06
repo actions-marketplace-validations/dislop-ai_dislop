@@ -1,29 +1,57 @@
 # dislop
 
-English | [Chinese (zh-CN)](./README.zh-CN.md)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <img src="./assets/banner-light.svg" alt="dislop — Cutting AI slop is real productivity." width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>English</strong> ·
+  <a href="./README.zh-CN.md">Chinese (zh-CN)</a> ·
+  <a href="https://dislop.com">Workbench</a> ·
+  <a href="https://dislop.com/guides/">Guides</a> ·
+  <a href="https://dislop.com/rules/">Rule Catalog</a> ·
+  <a href="https://dislop.com/awesome/">Awesome Anti-Slop</a> ·
+  <a href="https://www.npmjs.com/package/dislop">npm</a> ·
+  <a href="https://pypi.org/project/dislop/">PyPI</a>
+</p>
 
 **Cutting AI slop is real productivity.**
 
-AI-written docs, HTML pages, slide decks, and PDFs often ship with stray chat wrappers, dead links, raw `**Markdown**` leaked into `.docx` or `.pptx`, and canned phrasing. `dislop` catches those issues locally on Node.js (`>= 20`, zero runtime dependencies) with zero uploads. Run a read-only check on any file or folder in one command:
+AI-written docs, HTML pages, slide decks, and PDFs often ship with stray chat wrappers, dead links, raw `**Markdown**` leaked into `.docx` or `.pptx`, and canned phrasing. `dislop` catches those issues locally on Node.js (`>= 20`, zero runtime dependencies; also callable via `uvx dislop` on PyPI) with zero uploads. Try a 3-second local showcase or pipe a 2-line draft straight from `stdin` without cloning anything:
 
 ```bash
-npx --yes dislop check README.md
+# 1. Run a 3-second showcase (check -> auto-fix -> Fact Gate) in any folder
+npx --yes dislop demo
+
+# 2. Or check a 2-line AI draft from stdin (exits 1 on the chat wrapper)
+printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retries stop after 8 attempts.\n' | npx --yes dislop check - --no-llm
 ```
+
+<p align="center">
+  <img src="./assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960">
+</p>
 
 ## How It Works
 
-- Objective delivery bugs (`Defect`: stray assistant greetings, `[TODO]` placeholders, `[oaicite:1]` leaks, dead links, raw Markdown in `.docx`/`.pptx`, missing `<svg viewBox>`) return Exit Code `1` when unresolved. Editorial style notes (`Suggestion`: macro filler, throat-clearing, forced `"Not X, but Y"` framing) always return Exit Code `0`, so prose rules never break CI.
+- Objective delivery bugs (`Defect`: stray assistant greetings, `[TODO]` placeholders, `[oaicite:1]` leaks, HTML `href="#"` dead links, raw Markdown in `.docx`/`.pptx`) fail CI: `Defect: error` returns Exit Code `1` by default, and `--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text, missing `<svg viewBox>`, or `[link](#)` in Markdown. Editorial style notes (`Suggestion`: macro filler, throat-clearing, forced `"Not X, but Y"` framing) always return Exit Code `0`, so prose rules never break CI.
 - Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`). Core packs (`artifact-qa`, `prose`), modality packs (`web-ui`, `slide-deck`), and opt-in genre packs (`tech-doc`, `essay`, `social-post` for English social copy, and `wechat-im` for Chinese IM copy) load only the scripts and prompts needed for the file you pass.
 - `--engine local` runs offline deterministic checks in milliseconds and can optionally call a local [Ollama](https://ollama.com) model (`dislop model pull`). You can opt into `--engine byok` (OpenAI-compatible, Anthropic, Gemini, local proxies) or `--engine cloud` (`dislop login`); external hosts require first-run consent.
-- `dislop verify` compares a revised file against the original or `git HEAD` to verify that numbers, units, percentages, URLs, inline code spans, proper nouns, and direction/polarity stayed intact.
+- `dislop fix --auto` strips verified safe wrappers in one pass, and `dislop verify` compares a revised file against the original or `git HEAD` to verify that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-metric bindings, and direction/polarity stayed intact.
+
+<p align="center">
+  <img src="./assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960">
+</p>
 
 For kernel internals, prompt-injection guards, and config trust boundaries, see [docs/architecture.md](./docs/architecture.md). For custom pack authoring, see [CONTRIBUTING.md](./CONTRIBUTING.md). Pending repo splits are tracked in [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md).
 
-## What `dislop` Refuses to Flag (Pre-AI Human Control)
+## What `dislop` Refuses to Flag (Clean Control Suite)
 
 Many anti-slop tools flag ordinary words ("leverage", "robust", "crucial") or punish steady sentence length with mechanical burstiness scores. Human engineers and writers used those words long before LLMs, and rigid word blacklists produce false alarms that make people turn linters off.
 
-On our offline human-control benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), scored with `dislop`'s own rules), default packs currently report **0 false positives**:
+On our offline clean-control benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), 123 multimodal samples scored with `dislop`'s own rules), default packs report **0 false positives** (`0/19` Defect clean controls, `0/34` Suggestion clean controls):
 
 - Default prose packs only flag zero-information filler that can be deleted safely or self-contained AI syntactic shells.
 - Grounded domain claims are left alone, even when they contain abstract verbs.
@@ -32,8 +60,8 @@ On our offline human-control benchmark suite ([benchmarks/REPORT.md](./benchmark
 ## Quick Start
 
 ```bash
-# 1. Read-only check on the English sample (local by default, zero network upload)
-npx --yes dislop check slop-samples/en.md
+# 1. Read-only check on a folder (local by default, zero network upload; also via PyPI: uvx dislop check .)
+npx --yes dislop check .
 
 # 2. Compact output for coding and writing agents, with opt-in genre pack
 npx --yes dislop check docs/ --genre tech-doc --format agent
@@ -47,8 +75,8 @@ npx --yes dislop fix draft.md --auto --backup
 # 5. Verify a revised draft preserved all facts against git HEAD
 npx --yes dislop verify --git HEAD draft.md
 
-# 6. GitHub Actions annotations and unused ignore-directive audit
-npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
+# 6. GitHub Actions PR diff check and unused ignore-directive audit
+npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
 ```
 
 ### Agent App & CLI Plugin Install
@@ -66,7 +94,7 @@ agy plugin install https://github.com/dislop-ai/dislop
 codex plugin marketplace add https://github.com/dislop-ai/dislop
 codex plugin add dislop@dislop-ai
 
-# Tencent WorkBuddy / CodeBuddy
+# Cursor (native .cursor-plugin/ manifest) & Tencent WorkBuddy / CodeBuddy
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
 
@@ -90,6 +118,9 @@ Runs only Pack `scripts/` hooks (`prompts/` are not loaded). Catches delivery `D
 ```bash
 dislop check slop-samples/en.md --no-llm --format agent
 ```
+
+<details>
+<summary>Show full deterministic output (8 defects, 6 suggestions)</summary>
 
 ```text
 # dislop file=slop-samples/en.md engine=deterministic defects=8 suggestions=6
@@ -149,6 +180,39 @@ dislop check slop-samples/en.md --no-llm --format agent
   quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
   reason: Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.
   prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
+```
+
+</details>
+
+### Safe Single-Pass Cleanup (`dislop fix --auto --dry-run`)
+
+`dislop fix --auto` deletes verified `safe` wrappers, `[oaicite:1]` leaks, macro filler, and throat-clearing prefixes in a single pass while keeping `142ms`, `18ms`, `64%`, and `{{cluster_region}}` intact and leaving manual placeholders (`[Company Name]`, `[TODO: confirm incident owner]`, empty links) for the author:
+
+```bash
+dislop fix slop-samples/en.md --auto --dry-run --no-llm
+```
+
+```diff
+--- a/slop-samples/en.md
++++ b/slop-samples/en.md
+@@ -1,9 +1,7 @@
+-Certainly! Here is a polished draft of your Q3 database migration postmortem.
+-
+ # Q3 Storage Tier Migration Notes
+ 
+-In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
++Based on the notes you shared, I have organized the key findings for [Company Name] below.
+ 
+-It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
++PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
+ 
+ This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
+@@ -16,6 +14,3 @@
+ Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
+ 
+-Looking ahead, the possibilities are truly endless.
+-
+-I hope this helps! Let me know if you'd like any further adjustments.
 ```
 
 ### BYOK / OpenAI-Compatible Endpoint (`--engine byok`)
@@ -232,6 +296,39 @@ dislop check slop-samples/en.md --engine byok --provider gemini --format agent
   quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
   reason: Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.
   prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
+```
+
+</details>
+
+### Safe Single-Pass Cleanup (`dislop fix --auto --dry-run`)
+
+`dislop fix --auto` deletes verified `safe` wrappers, `[oaicite:1]` leaks, macro filler, and throat-clearing prefixes in a single pass while keeping `142ms`, `18ms`, `64%`, and `{{cluster_region}}` intact and leaving manual placeholders (`[Company Name]`, `[TODO: confirm incident owner]`, empty links) for the author:
+
+```bash
+dislop fix slop-samples/en.md --auto --dry-run --no-llm
+```
+
+```diff
+--- a/slop-samples/en.md
++++ b/slop-samples/en.md
+@@ -1,9 +1,7 @@
+-Certainly! Here is a polished draft of your Q3 database migration postmortem.
+-
+ # Q3 Storage Tier Migration Notes
+ 
+-In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
++Based on the notes you shared, I have organized the key findings for [Company Name] below.
+ 
+-It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
++PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
+ 
+ This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
+@@ -16,6 +14,3 @@
+ Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
+ 
+-Looking ahead, the possibilities are truly endless.
+-
+-I hope this helps! Let me know if you'd like any further adjustments.
 ```
 
 </details>
@@ -378,6 +475,7 @@ Hosted `--engine cloud` (`dislop login`) returns `dislop.report/1` items alongsi
 ## CLI Reference
 
 ```text
+dislop demo [--doc-lang en|zh] [--json]     Run a zero-clone showcase (check -> auto-fix -> Fact Gate)
 dislop check <files/globs... | -> [options] Read-only linter (`-` reads stdin with `--stdin-filename`; `--changed` / `--since <ref>` scans git diffs)
 dislop fix <files/globs...> [options]       Interactive TTY hunk review, or batch safe fixes (`--auto`)
 dislop verify <before> <after> [--json]     Verify edits preserved facts, qualifiers, polarity, links, and metrics

@@ -19,11 +19,11 @@ Cutting AI slop is real productivity.
 3. **Local-First Default with Optional Semantic Tiers**:
    - Runs locally with zero network uploads by default (`--engine local`), while prompting users and agents toward Tier 1 Official Cloud (`dislop login`), Tier 2 BYOK/Loopback (`--engine byok`), or Tier 3 Managed Local Models (`dislop model pull`) for deeper semantic review.
 4. **High-Restraint Editorial Discipline & Strict Single-Language Purity**:
-   - Built-in prose packs flag only zero-information scaffolding and self-contained syntactic AI tics (0.0% Clean FPR on the offline human-control suite in `benchmarks/REPORT.md`), never nagging authors over ordinary abstract verbs or mechanical burstiness scores.
+   - Built-in prose packs flag only zero-information scaffolding and self-contained syntactic AI tics (0.0% Clean FPR on the offline clean-control suite in `benchmarks/REPORT.md`), never nagging authors over ordinary abstract verbs or mechanical burstiness scores.
    - English and Chinese packs, prompts, and documentation stay strictly separated into single-language files and directory levels.
 
 ## Product Surfaces
 
 1. **Agent Skills (`skills/`)**: Pure-Markdown genre reference cards read before drafting and paired with `dislop check --format agent` and `dislop verify` before final delivery.
-2. **Node.js CLI, SDK & Local MCP (`bin/dislop.mjs`, `bin/dislop-mcp.mjs`, `dislop/sdk`)**: Local-first checker, interactive `git add -p` hunk reviewer (`dislop fix`), batch safe fixer (`dislop fix --auto`), standalone Fact Gate verifier (`dislop verify`), opt-in end-of-turn agent hooks (`dislop init --hooks`, off by default), and local stdio MCP server.
+2. **Node.js CLI, PyPI Wrapper, SDK & Local MCP (`bin/dislop.mjs`, `bin/dislop-mcp.mjs`, `dislop/sdk`)**: Zero-clone showcase (`dislop demo`), local-first checker (`dislop check`), interactive `git add -p` hunk reviewer (`dislop fix`), batch safe fixer (`dislop fix --auto`), standalone Fact Gate verifier (`dislop verify`), opt-in end-of-turn agent hooks (`dislop init --hooks`, off by default), and local stdio MCP server.
 3. **Official Cloud Service (`dislop.com`)**: Hosted multi-model review and layout-preserving Office workflows (see [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md) for pending static-site extraction and API schema alignment).

@@ -17,7 +17,7 @@ agy plugin install https://github.com/dislop-ai/dislop
 codex plugin marketplace add https://github.com/dislop-ai/dislop
 codex plugin add dislop@dislop-ai
 
-# Tencent WorkBuddy / CodeBuddy
+# Cursor (native .cursor-plugin/ manifest) & Tencent WorkBuddy / CodeBuddy
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
 
@@ -86,9 +86,10 @@ npx --yes dislop init --hooks claude --mode post-tool
 
 ## 6. Verify Installation
 
-Run a local CLI check against any Markdown file (add `--genre tech-doc|essay|wechat-im` when matching a specific genre):
+Run a zero-clone showcase or a local CLI check against any Markdown file (add `--genre tech-doc|essay|social-post|wechat-im` when matching a specific genre; Python environments can also invoke `uvx dislop` via PyPI):
 
 ```bash
+npx --yes dislop demo
 npx --yes dislop check README.md --no-llm --format agent
 ```
 

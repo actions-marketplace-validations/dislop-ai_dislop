@@ -1,0 +1,2172 @@
+{
+  "schema": "dislop.media-captures/3",
+  "dislopVersion": "1.3.3",
+  "packageVersion": "1.3.3",
+  "gitHead": "3d1836ca1b0e8e8003e90ed399a9b86b8121d039",
+  "env": {
+    "COLUMNS": "80",
+    "NO_COLOR": "1",
+    "DISLOP_TEST_MODE": "1",
+    "HOME": "<sandbox>/home"
+  },
+  "note": "Commands are displayed as `npx --yes dislop ...`; each was executed as `node bin/dislop.mjs ...` from this checkout.",
+  "scenes": {
+    "cli-check": {
+      "en": {
+        "inputs": [
+          {
+            "file": "launch-note.md",
+            "content": "Certainly, here is a polished release note.\nIt is worth noting that v2.4 deploy retries stop after 8 attempts.\n"
+          },
+          {
+            "file": "launch-note.md",
+            "content": "It is worth noting that v2.4 deploy retries stop after 8 attempts.\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "draft",
+            "command": "npx --yes dislop check launch-note.md --no-llm",
+            "argv": [
+              "check",
+              "launch-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts.\"",
+            "stdoutLines": [
+              "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Certainly, here is a polished release note.\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"V2.4 deploy retries stop after 8 attempts.\""
+            ],
+            "files": [
+              "launch-note.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "Certainly, here is a polished release note.",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/throat-clearing",
+                "line": 2,
+                "targetId": "P1-S2",
+                "fixSafety": "safe",
+                "quote": "It is worth noting that v2.4 deploy retries stop after 8 attempts.",
+                "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+                "priority": "strong",
+                "replacement": "V2.4 deploy retries stop after 8 attempts."
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "rerun",
+            "command": "npx --yes dislop check launch-note.md --no-llm",
+            "argv": [
+              "check",
+              "launch-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts.\"",
+            "stdoutLines": [
+              "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"V2.4 deploy retries stop after 8 attempts.\""
+            ],
+            "files": [
+              "launch-note.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/throat-clearing",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "It is worth noting that v2.4 deploy retries stop after 8 attempts.",
+                "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+                "priority": "strong",
+                "replacement": "V2.4 deploy retries stop after 8 attempts."
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "launch-note.md",
+            "content": "好的，以下是为您整理的发版说明。\n值得注意的是，v2.4 部署重试最多 8 次。\n"
+          },
+          {
+            "file": "launch-note.md",
+            "content": "值得注意的是，v2.4 部署重试最多 8 次。\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "draft",
+            "command": "npx --yes dislop check launch-note.md --no-llm",
+            "argv": [
+              "check",
+              "launch-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"好的，以下是为您整理的发版说明。\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P1-S2|L2] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，v2.4 部署重试最多 8 次。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"v2.4 部署重试最多 8 次。\"",
+            "stdoutLines": [
+              "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"好的，以下是为您整理的发版说明。\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P1-S2|L2] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，v2.4 部署重试最多 8 次。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"v2.4 部署重试最多 8 次。\""
+            ],
+            "files": [
+              "launch-note.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "好的，以下是为您整理的发版说明。",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/throat-clearing",
+                "line": 2,
+                "targetId": "P1-S2",
+                "fixSafety": "safe",
+                "quote": "值得注意的是，v2.4 部署重试最多 8 次。",
+                "reason": "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+                "priority": "moderate",
+                "replacement": "v2.4 部署重试最多 8 次。"
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "rerun",
+            "command": "npx --yes dislop check launch-note.md --no-llm",
+            "argv": [
+              "check",
+              "launch-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P1-S1|L1] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，v2.4 部署重试最多 8 次。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"v2.4 部署重试最多 8 次。\"",
+            "stdoutLines": [
+              "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P1-S1|L1] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，v2.4 部署重试最多 8 次。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"v2.4 部署重试最多 8 次。\""
+            ],
+            "files": [
+              "launch-note.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/throat-clearing",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "值得注意的是，v2.4 部署重试最多 8 次。",
+                "reason": "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+                "priority": "moderate",
+                "replacement": "v2.4 部署重试最多 8 次。"
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          }
+        ]
+      }
+    },
+    "fix-verify": {
+      "en": {
+        "inputs": [
+          {
+            "file": "release-note.md",
+            "content": "Certainly, here is the release note.\n\nDeploy retries in v2.4 stop after 8 attempts, and the median retry wait is 42 ms.\n\nLet me know if you need anything else!\n"
+          },
+          {
+            "file": "before.md",
+            "content": "Deploy retries in v2.4 stop after 8 attempts, and the median retry wait is 42 ms.\n"
+          },
+          {
+            "file": "drifted.md",
+            "content": "Deploy retries in v2.4 stop after 3 attempts, and the retry wait is short.\n"
+          },
+          {
+            "file": "clean.md",
+            "content": "In v2.4, deploy retries stop after 8 attempts with a 42 ms median wait.\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "before-fix",
+            "command": "npx --yes dislop check release-note.md --no-llm",
+            "argv": [
+              "check",
+              "release-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is the release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Let me know if you need anything else!\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)",
+            "stdoutLines": [
+              "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Certainly, here is the release note.\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)",
+              "  - ERROR   [P3-S1|L5] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Let me know if you need anything else!\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)"
+            ],
+            "files": [
+              "release-note.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "Certainly, here is the release note.",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 5,
+                "targetId": "P3-S1",
+                "fixSafety": "safe",
+                "quote": "Let me know if you need anything else!",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 2,
+              "defectErrors": 2,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          },
+          {
+            "id": "fix",
+            "command": "npx --yes dislop fix release-note.md --auto --no-llm",
+            "argv": [
+              "fix",
+              "release-note.md",
+              "--auto",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "release-note.md: applied 2 safe fix(es); remaining defects=0, suggestions=0",
+            "stdoutLines": [
+              "release-note.md: applied 2 safe fix(es); remaining defects=0, suggestions=0"
+            ],
+            "after": {
+              "release-note.md": "Deploy retries in v2.4 stop after 8 attempts, and the median retry wait is 42 ms.\n\n"
+            }
+          },
+          {
+            "id": "verify-drifted",
+            "command": "npx --yes dislop verify before.md drifted.md",
+            "argv": [
+              "verify",
+              "before.md",
+              "drifted.md"
+            ],
+            "exitCode": 1,
+            "stdout": "FAIL before.md -> drifted.md:\n  - Fact Gate: dropped number(s): 8, 42\n  - Fact Gate: dropped unit/symbol(s): ms",
+            "stdoutLines": [
+              "FAIL before.md -> drifted.md:",
+              "  - Fact Gate: dropped number(s): 8, 42",
+              "  - Fact Gate: dropped unit/symbol(s): ms"
+            ],
+            "verify": {
+              "ok": false,
+              "droppedFacts": [
+                "dropped number(s): 8, 42",
+                "dropped unit/symbol(s): ms"
+              ],
+              "regressions": []
+            }
+          },
+          {
+            "id": "verify-clean",
+            "command": "npx --yes dislop verify before.md clean.md",
+            "argv": [
+              "verify",
+              "before.md",
+              "clean.md"
+            ],
+            "exitCode": 0,
+            "stdout": "PASS before.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions.",
+            "stdoutLines": [
+              "PASS before.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions."
+            ],
+            "verify": {
+              "ok": true,
+              "droppedFacts": [],
+              "regressions": []
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "release-note.md",
+            "content": "好的，以下是为您整理的发版说明。\n\nv2.4 的部署重试最多 8 次，中位等待 42 ms。\n\n如果您需要进一步调整，请随时告诉我。\n"
+          },
+          {
+            "file": "before.md",
+            "content": "v2.4 的部署重试最多 8 次，中位等待 42 ms。\n"
+          },
+          {
+            "file": "drifted.md",
+            "content": "v2.4 的部署重试最多 3 次，等待时间很短。\n"
+          },
+          {
+            "file": "clean.md",
+            "content": "v2.4 部署最多重试 8 次，中位等待为 42 ms。\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "before-fix",
+            "command": "npx --yes dislop check release-note.md --no-llm",
+            "argv": [
+              "check",
+              "release-note.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"好的，以下是为您整理的发版说明。\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"如果您需要进一步调整，请随时告诉我。\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)",
+            "stdoutLines": [
+              "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"好的，以下是为您整理的发版说明。\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)",
+              "  - ERROR   [P3-S1|L5] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"如果您需要进一步调整，请随时告诉我。\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)"
+            ],
+            "files": [
+              "release-note.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "好的，以下是为您整理的发版说明。",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 5,
+                "targetId": "P3-S1",
+                "fixSafety": "safe",
+                "quote": "如果您需要进一步调整，请随时告诉我。",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 2,
+              "defectErrors": 2,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          },
+          {
+            "id": "fix",
+            "command": "npx --yes dislop fix release-note.md --auto --no-llm",
+            "argv": [
+              "fix",
+              "release-note.md",
+              "--auto",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "release-note.md: applied 2 safe fix(es); remaining defects=0, suggestions=0",
+            "stdoutLines": [
+              "release-note.md: applied 2 safe fix(es); remaining defects=0, suggestions=0"
+            ],
+            "after": {
+              "release-note.md": "v2.4 的部署重试最多 8 次，中位等待 42 ms。\n\n"
+            }
+          },
+          {
+            "id": "verify-drifted",
+            "command": "npx --yes dislop verify before.md drifted.md",
+            "argv": [
+              "verify",
+              "before.md",
+              "drifted.md"
+            ],
+            "exitCode": 1,
+            "stdout": "FAIL before.md -> drifted.md:\n  - Fact Gate: dropped number(s): 8, 42\n  - Fact Gate: dropped unit/symbol(s): ms",
+            "stdoutLines": [
+              "FAIL before.md -> drifted.md:",
+              "  - Fact Gate: dropped number(s): 8, 42",
+              "  - Fact Gate: dropped unit/symbol(s): ms"
+            ],
+            "verify": {
+              "ok": false,
+              "droppedFacts": [
+                "dropped number(s): 8, 42",
+                "dropped unit/symbol(s): ms"
+              ],
+              "regressions": []
+            }
+          },
+          {
+            "id": "verify-clean",
+            "command": "npx --yes dislop verify before.md clean.md",
+            "argv": [
+              "verify",
+              "before.md",
+              "clean.md"
+            ],
+            "exitCode": 0,
+            "stdout": "PASS before.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions.",
+            "stdoutLines": [
+              "PASS before.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions."
+            ],
+            "verify": {
+              "ok": true,
+              "droppedFacts": [],
+              "regressions": []
+            }
+          }
+        ]
+      }
+    },
+    "ui-slop": {
+      "en": {
+        "inputs": [
+          {
+            "file": "hero-card.html",
+            "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Query engine</title>\n<style>\n.hero { background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); color: #fff; padding: 32px; border-radius: 16px; }\n</style>\n</head>\n<body>\n<section class=\"hero\">\n  <span class=\"rounded-full px-3 text-xs\">AI-Powered</span>\n  <h1>Supercharge your workflow with AI</h1>\n  <p>Queries finish in 18 ms across 40M rows.</p>\n  <div class=\"flex gap-2\">\n    <span class=\"rounded-full px-3\">Fast</span>\n    <span class=\"rounded-full px-3\">Secure</span>\n    <span class=\"rounded-full px-3\">Scalable</span>\n    <span class=\"rounded-full px-3\">Smart</span>\n    <span class=\"rounded-full px-3\">Seamless</span>\n    <span class=\"rounded-full px-3\">Modern</span>\n  </div>\n  <a class=\"cta\" href=\"#\">Get started</a>\n</section>\n</body>\n</html>\n"
+          },
+          {
+            "file": "report.html",
+            "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Benchmark report</title>\n</head>\n<body>\n<p>Benchmark report.</p>\n</body>\n</html>\n"
+          },
+          {
+            "file": "hero-card.html",
+            "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Query engine</title>\n<style>\n.card { background: #ffffff; color: #14171a; border: 1px solid #d5d7d2; padding: 24px; }\n</style>\n</head>\n<body>\n<section class=\"card\">\n  <h1>Run SQL on your warehouse from the terminal</h1>\n  <p>Queries finish in 18 ms across 40M rows.</p>\n  <a class=\"cta\" href=\"./report.html\">Read the benchmark report</a>\n</section>\n</body>\n</html>\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "dirty",
+            "command": "npx --yes dislop check hero-card.html --no-llm",
+            "argv": [
+              "check",
+              "hero-card.html",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/web-ui, en/modality/web-ui, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [L23] common/core/artifact-qa/placeholder-dead-link (manual)\n    Quote : \"<a class=\"cta\" href=\"#\">Get started</a>\"\n    Reason: Placeholder non-navigating link target '#'.\n    Action: Wire a real destination URL or use a <button type=\"button\"> control.\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - MODERATE [B1-S1|L12] en/modality/web-ui/prompt-echo-copy (manual)\n    Quote : \"AI-Powered\"\n    Reason: Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.\n    Prompt: State the concrete user task, input/output, or workflow speed-up directly: [specific product capability]\n  - MODERATE [B2-S1|L13] en/modality/web-ui/prompt-echo-copy (manual)\n    Quote : \"Supercharge your workflow with AI\"\n    Reason: Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.\n    Prompt: State the concrete user task, input/output, or workflow speed-up directly: [specific product capability]\n  - MODERATE [L7] common/modality/web-ui/neon-ai-gradient (manual)\n    Quote : \"linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)\"\n    Reason: Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.\n    Prompt: Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.\n  - MODERATE [L12] common/modality/web-ui/pill-badge-soup (manual)\n    Quote : \"<span class=\"rounded-full px-3 text-xs\">AI-Powered</span>\"\n    Reason: Dense cluster of 7 rounded-full pill badges creates visual clutter.\n    Prompt: Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json.",
+            "stdoutLines": [
+              "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/web-ui, en/modality/web-ui, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [L23] common/core/artifact-qa/placeholder-dead-link (manual)",
+              "    Quote : \"<a class=\"cta\" href=\"#\">Get started</a>\"",
+              "    Reason: Placeholder non-navigating link target '#'.",
+              "    Action: Wire a real destination URL or use a <button type=\"button\"> control.",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - MODERATE [B1-S1|L12] en/modality/web-ui/prompt-echo-copy (manual)",
+              "    Quote : \"AI-Powered\"",
+              "    Reason: Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.",
+              "    Prompt: State the concrete user task, input/output, or workflow speed-up directly: [specific product capability]",
+              "  - MODERATE [B2-S1|L13] en/modality/web-ui/prompt-echo-copy (manual)",
+              "    Quote : \"Supercharge your workflow with AI\"",
+              "    Reason: Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.",
+              "    Prompt: State the concrete user task, input/output, or workflow speed-up directly: [specific product capability]",
+              "  - MODERATE [L7] common/modality/web-ui/neon-ai-gradient (manual)",
+              "    Quote : \"linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)\"",
+              "    Reason: Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
+              "    Prompt: Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.",
+              "  - MODERATE [L12] common/modality/web-ui/pill-badge-soup (manual)",
+              "    Quote : \"<span class=\"rounded-full px-3 text-xs\">AI-Powered</span>\"",
+              "    Reason: Dense cluster of 7 rounded-full pill badges creates visual clutter.",
+              "    Prompt: Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json."
+            ],
+            "files": [
+              "hero-card.html"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "common/core/artifact-qa/placeholder-dead-link",
+                "line": 23,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "<a class=\"cta\" href=\"#\">Get started</a>",
+                "reason": "Placeholder non-navigating link target '#'.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/modality/web-ui/prompt-echo-copy",
+                "line": 12,
+                "targetId": "B1-S1",
+                "fixSafety": "manual",
+                "quote": "AI-Powered",
+                "reason": "Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.",
+                "priority": "moderate",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/modality/web-ui/prompt-echo-copy",
+                "line": 13,
+                "targetId": "B2-S1",
+                "fixSafety": "manual",
+                "quote": "Supercharge your workflow with AI",
+                "reason": "Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.",
+                "priority": "moderate",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/web-ui/neon-ai-gradient",
+                "line": 7,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
+                "reason": "Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
+                "priority": "moderate",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/web-ui/pill-badge-soup",
+                "line": 12,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "<span class=\"rounded-full px-3 text-xs\">AI-Powered</span>",
+                "reason": "Dense cluster of 7 rounded-full pill badges creates visual clutter.",
+                "priority": "moderate",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 4
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check hero-card.html --no-llm",
+            "argv": [
+              "check",
+              "hero-card.html",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/web-ui, en/modality/web-ui, en/core/prose)\n  No artifact defects or editorial suggestions found.",
+            "stdoutLines": [
+              "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/web-ui, en/modality/web-ui, en/core/prose)",
+              "  No artifact defects or editorial suggestions found."
+            ],
+            "files": [
+              "hero-card.html"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "hero-card.html",
+            "content": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>查询引擎</title>\n<style>\n.hero { background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); color: #fff; padding: 32px; border-radius: 16px; }\n</style>\n</head>\n<body>\n<section class=\"hero\">\n  <span class=\"rounded-full px-3 text-xs\">AI 驱动</span>\n  <h1>开启智能办公新纪元</h1>\n  <p>40M 行数据，查询 18 ms 完成。</p>\n  <div class=\"flex gap-2\">\n    <span class=\"rounded-full px-3\">极速</span>\n    <span class=\"rounded-full px-3\">安全</span>\n    <span class=\"rounded-full px-3\">弹性</span>\n    <span class=\"rounded-full px-3\">智能</span>\n    <span class=\"rounded-full px-3\">无缝</span>\n    <span class=\"rounded-full px-3\">现代</span>\n  </div>\n  <a class=\"cta\" href=\"#\">立即开始</a>\n</section>\n</body>\n</html>\n"
+          },
+          {
+            "file": "report.html",
+            "content": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>压测报告</title>\n</head>\n<body>\n<p>压测报告。</p>\n</body>\n</html>\n"
+          },
+          {
+            "file": "hero-card.html",
+            "content": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<title>查询引擎</title>\n<style>\n.card { background: #ffffff; color: #14171a; border: 1px solid #d5d7d2; padding: 24px; }\n</style>\n</head>\n<body>\n<section class=\"card\">\n  <h1>在终端里直接查询数据仓库</h1>\n  <p>40M 行数据，查询 18 ms 完成。</p>\n  <a class=\"cta\" href=\"./report.html\">查看压测报告</a>\n</section>\n</body>\n</html>\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "dirty",
+            "command": "npx --yes dislop check hero-card.html --no-llm",
+            "argv": [
+              "check",
+              "hero-card.html",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/web-ui, zh/modality/web-ui, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [L23] common/core/artifact-qa/placeholder-dead-link (manual)\n    Quote : \"<a class=\"cta\" href=\"#\">立即开始</a>\"\n    Reason: Placeholder non-navigating link target '#'.\n    Action: Wire a real destination URL or use a <button type=\"button\"> control.\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [B2-S1|L13] zh/modality/web-ui/prompt-echo-copy (manual)\n    Quote : \"开启智能办公新纪元\"\n    Reason: “开启新纪元 / 全方位重塑 / 一站式赋能”属于典型的生成式落地页空洞口号，无法传达产品具体用途。\n    Prompt: 直接写清产品解决的具体任务、输入输出或实际节省的步骤：[填入具体产品功能与使用场景]\n  - MODERATE [L7] common/modality/web-ui/neon-ai-gradient (manual)\n    Quote : \"linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)\"\n    Reason: Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.\n    Prompt: Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.\n  - MODERATE [L12] common/modality/web-ui/pill-badge-soup (manual)\n    Quote : \"<span class=\"rounded-full px-3 text-xs\">AI 驱动</span>\"\n    Reason: Dense cluster of 7 rounded-full pill badges creates visual clutter.\n    Prompt: Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json.",
+            "stdoutLines": [
+              "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/web-ui, zh/modality/web-ui, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [L23] common/core/artifact-qa/placeholder-dead-link (manual)",
+              "    Quote : \"<a class=\"cta\" href=\"#\">立即开始</a>\"",
+              "    Reason: Placeholder non-navigating link target '#'.",
+              "    Action: Wire a real destination URL or use a <button type=\"button\"> control.",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [B2-S1|L13] zh/modality/web-ui/prompt-echo-copy (manual)",
+              "    Quote : \"开启智能办公新纪元\"",
+              "    Reason: “开启新纪元 / 全方位重塑 / 一站式赋能”属于典型的生成式落地页空洞口号，无法传达产品具体用途。",
+              "    Prompt: 直接写清产品解决的具体任务、输入输出或实际节省的步骤：[填入具体产品功能与使用场景]",
+              "  - MODERATE [L7] common/modality/web-ui/neon-ai-gradient (manual)",
+              "    Quote : \"linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)\"",
+              "    Reason: Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
+              "    Prompt: Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.",
+              "  - MODERATE [L12] common/modality/web-ui/pill-badge-soup (manual)",
+              "    Quote : \"<span class=\"rounded-full px-3 text-xs\">AI 驱动</span>\"",
+              "    Reason: Dense cluster of 7 rounded-full pill badges creates visual clutter.",
+              "    Prompt: Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json."
+            ],
+            "files": [
+              "hero-card.html"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "common/core/artifact-qa/placeholder-dead-link",
+                "line": 23,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "<a class=\"cta\" href=\"#\">立即开始</a>",
+                "reason": "Placeholder non-navigating link target '#'.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/modality/web-ui/prompt-echo-copy",
+                "line": 13,
+                "targetId": "B2-S1",
+                "fixSafety": "manual",
+                "quote": "开启智能办公新纪元",
+                "reason": "“开启新纪元 / 全方位重塑 / 一站式赋能”属于典型的生成式落地页空洞口号，无法传达产品具体用途。",
+                "priority": "moderate",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/web-ui/neon-ai-gradient",
+                "line": 7,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)",
+                "reason": "Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
+                "priority": "moderate",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/web-ui/pill-badge-soup",
+                "line": 12,
+                "targetId": null,
+                "fixSafety": "manual",
+                "quote": "<span class=\"rounded-full px-3 text-xs\">AI 驱动</span>",
+                "reason": "Dense cluster of 7 rounded-full pill badges creates visual clutter.",
+                "priority": "moderate",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 3
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check hero-card.html --no-llm",
+            "argv": [
+              "check",
+              "hero-card.html",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/web-ui, zh/modality/web-ui, zh/core/prose)\n  未发现已知硬伤或去味建议。",
+            "stdoutLines": [
+              "hero-card.html  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/web-ui, zh/modality/web-ui, zh/core/prose)",
+              "  未发现已知硬伤或去味建议。"
+            ],
+            "files": [
+              "hero-card.html"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      }
+    },
+    "deck-office": {
+      "en": {
+        "inputs": [
+          {
+            "file": "quarterly-review.pptx",
+            "slides": [
+              {
+                "title": "Q3 Business Review",
+                "body": [
+                  "October 2026"
+                ]
+              },
+              {
+                "title": "Revenue up 48% year over year",
+                "body": [
+                  "Enterprise renewals drove most of the gain"
+                ]
+              },
+              {
+                "title": "Gross margin reached 31%",
+                "body": [
+                  "Hosting contracts renegotiated in August"
+                ]
+              },
+              {
+                "title": "Analysis of Q3 Performance Trends",
+                "body": [
+                  "**Key Takeaway**: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.",
+                  "Revenue grew 48% year over year, driven by enterprise renewals and a broader partner channel that brought in new regional accounts across three markets. Gross margin reached 31% after we renegotiated hosting contracts and moved nightly batch jobs to reserved capacity, which also reduced the variance in monthly cloud spend. Churn fell from 34% to 19% once onboarding moved to a guided setup flow with a named contact for every account above the mid-market threshold, and support tickets per account dropped over the same period as the new documentation shipped and the in-product checklists went live for admins. We expect these trends to continue into next quarter as the pipeline matures, the partner program adds two more regions, and the pricing change lands in January."
+                ],
+                "fontScale": 68000
+              }
+            ]
+          },
+          {
+            "file": "quarterly-review.pptx",
+            "slides": [
+              {
+                "title": "Q3 Business Review",
+                "body": [
+                  "October 2026"
+                ]
+              },
+              {
+                "title": "Revenue up 48% year over year",
+                "body": [
+                  "Enterprise renewals drove most of the gain"
+                ]
+              },
+              {
+                "title": "Gross margin reached 31%",
+                "body": [
+                  "Hosting contracts renegotiated in August"
+                ]
+              },
+              {
+                "title": "Guided onboarding cut churn from 34% to 19%",
+                "body": [
+                  "Revenue +48% year over year",
+                  "Gross margin 31%",
+                  "Churn 34% -> 19% after guided setup"
+                ]
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "id": "dirty",
+            "command": "npx --yes dislop check quarterly-review.pptx --no-llm",
+            "argv": [
+              "check",
+              "quarterly-review.pptx",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/slide-deck, en/modality/slide-deck, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [B8-S1] common/core/artifact-qa/raw-markdown-leak (safe)\n    Quote : \"**Key Takeaway**: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.\"\n    Reason: Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.\n    Fix   : \"Key Takeaway: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.\"\n  - WARNING [B7-S1] common/modality/slide-deck/slide-autofit-shrink (manual)\n    Quote : \"Analysis of Q3 Performance Trends\"\n    Reason: Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.\n    Action: Trim copy on Slide 4 or split across two slides so text renders at 100% scale.\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [B7-S1] common/modality/slide-deck/slide-word-wall (manual)\n    Quote : \"Analysis of Q3 Performance Trends\"\n    Reason: Slide 4 packs 143 words (0 CJK chars), creating a dense slide wall.\n    Prompt: Distill Slide 4 to key takeaways or split dense prose across two slides.",
+            "stdoutLines": [
+              "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/slide-deck, en/modality/slide-deck, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [B8-S1] common/core/artifact-qa/raw-markdown-leak (safe)",
+              "    Quote : \"**Key Takeaway**: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.\"",
+              "    Reason: Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.",
+              "    Fix   : \"Key Takeaway: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.\"",
+              "  - WARNING [B7-S1] common/modality/slide-deck/slide-autofit-shrink (manual)",
+              "    Quote : \"Analysis of Q3 Performance Trends\"",
+              "    Reason: Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.",
+              "    Action: Trim copy on Slide 4 or split across two slides so text renders at 100% scale.",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [B7-S1] common/modality/slide-deck/slide-word-wall (manual)",
+              "    Quote : \"Analysis of Q3 Performance Trends\"",
+              "    Reason: Slide 4 packs 143 words (0 CJK chars), creating a dense slide wall.",
+              "    Prompt: Distill Slide 4 to key takeaways or split dense prose across two slides."
+            ],
+            "files": [
+              "quarterly-review.pptx"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "common/core/artifact-qa/raw-markdown-leak",
+                "line": null,
+                "targetId": "B8-S1",
+                "fixSafety": "safe",
+                "quote": "**Key Takeaway**: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%.",
+                "reason": "Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.",
+                "severity": "error",
+                "replacement": "Key Takeaway: Revenue grew 48%, margin hit 31%, churn fell 34% -> 19%."
+              },
+              {
+                "kind": "defect",
+                "ruleId": "common/modality/slide-deck/slide-autofit-shrink",
+                "line": null,
+                "targetId": "B7-S1",
+                "fixSafety": "manual",
+                "quote": "Analysis of Q3 Performance Trends",
+                "reason": "Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.",
+                "severity": "warning",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/slide-deck/slide-word-wall",
+                "line": null,
+                "targetId": "B7-S1",
+                "fixSafety": "manual",
+                "quote": "Analysis of Q3 Performance Trends",
+                "reason": "Slide 4 packs 143 words (0 CJK chars), creating a dense slide wall.",
+                "priority": "strong",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 2,
+              "defectErrors": 1,
+              "defectWarnings": 1,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check quarterly-review.pptx --no-llm",
+            "argv": [
+              "check",
+              "quarterly-review.pptx",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/slide-deck, en/modality/slide-deck, en/core/prose)\n  No artifact defects or editorial suggestions found.",
+            "stdoutLines": [
+              "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, common/modality/slide-deck, en/modality/slide-deck, en/core/prose)",
+              "  No artifact defects or editorial suggestions found."
+            ],
+            "files": [
+              "quarterly-review.pptx"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "quarterly-review.pptx",
+            "slides": [
+              {
+                "title": "第三季度经营回顾",
+                "body": [
+                  "2026 年 10 月"
+                ]
+              },
+              {
+                "title": "营收同比增长 48%",
+                "body": [
+                  "主要来自企业客户续约"
+                ]
+              },
+              {
+                "title": "毛利率达到 31%",
+                "body": [
+                  "八月完成托管合同重新谈判"
+                ]
+              },
+              {
+                "title": "关于第三季度业绩趋势的分析",
+                "body": [
+                  "**核心结论**：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。",
+                  "本季度营收同比增长 48%，主要来自企业客户续约和合作伙伴渠道的扩展，三个区域市场都带来了新的客户。在重新谈判托管合同、把夜间批处理任务迁移到预留容量之后，毛利率达到 31%，每月云支出的波动也随之收窄。引导式开通流程上线后，客户流失率从 34% 降到 19%，中型以上客户都配备了专属对接人，同期每个客户的工单数量也有所下降，新版文档和管理员清单陆续上线，一线团队处理重复问题的时间明显减少，续约谈判的准备周期也缩短了一周左右。我们预计下季度这些趋势仍会延续：销售管线逐步成熟，合作伙伴计划新增两个区域，新的定价方案将在一月份正式落地，届时企业版和团队版的价格梯度会重新调整，老客户可以按原价续约十二个月，新客户统一按新价目表签约。此外，客服团队会在下季度完成知识库的全面梳理，把高频问题的标准答复沉淀为模板，并接入工单系统的自动推荐，运营团队也会按月复盘各区域的续约率、扩容率和工单响应时长，确保这些改进能够稳定地体现在后续的经营数据里。"
+                ],
+                "fontScale": 68000
+              }
+            ]
+          },
+          {
+            "file": "quarterly-review.pptx",
+            "slides": [
+              {
+                "title": "第三季度经营回顾",
+                "body": [
+                  "2026 年 10 月"
+                ]
+              },
+              {
+                "title": "营收同比增长 48%",
+                "body": [
+                  "主要来自企业客户续约"
+                ]
+              },
+              {
+                "title": "毛利率达到 31%",
+                "body": [
+                  "八月完成托管合同重新谈判"
+                ]
+              },
+              {
+                "title": "引导式开通把流失率从 34% 降到 19%",
+                "body": [
+                  "营收同比 +48%",
+                  "毛利率 31%",
+                  "流失率 34% -> 19%（引导式开通上线后）"
+                ]
+              }
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "id": "dirty",
+            "command": "npx --yes dislop check quarterly-review.pptx --no-llm",
+            "argv": [
+              "check",
+              "quarterly-review.pptx",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/slide-deck, zh/modality/slide-deck, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [B8-S1] common/core/artifact-qa/raw-markdown-leak (safe)\n    Quote : \"**核心结论**：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。\"\n    Reason: Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.\n    Fix   : \"核心结论：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。\"\n  - WARNING [B7-S1] common/modality/slide-deck/slide-autofit-shrink (manual)\n    Quote : \"关于第三季度业绩趋势的分析\"\n    Reason: Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.\n    Action: Trim copy on Slide 4 or split across two slides so text renders at 100% scale.\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [B7-S1] common/modality/slide-deck/slide-word-wall (manual)\n    Quote : \"关于第三季度业绩趋势的分析\"\n    Reason: Slide 4 packs 13 words (405 CJK chars), creating a dense slide wall.\n    Prompt: Distill Slide 4 to key takeaways or split dense prose across two slides.",
+            "stdoutLines": [
+              "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/slide-deck, zh/modality/slide-deck, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [B8-S1] common/core/artifact-qa/raw-markdown-leak (safe)",
+              "    Quote : \"**核心结论**：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。\"",
+              "    Reason: Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.",
+              "    Fix   : \"核心结论：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。\"",
+              "  - WARNING [B7-S1] common/modality/slide-deck/slide-autofit-shrink (manual)",
+              "    Quote : \"关于第三季度业绩趋势的分析\"",
+              "    Reason: Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.",
+              "    Action: Trim copy on Slide 4 or split across two slides so text renders at 100% scale.",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [B7-S1] common/modality/slide-deck/slide-word-wall (manual)",
+              "    Quote : \"关于第三季度业绩趋势的分析\"",
+              "    Reason: Slide 4 packs 13 words (405 CJK chars), creating a dense slide wall.",
+              "    Prompt: Distill Slide 4 to key takeaways or split dense prose across two slides."
+            ],
+            "files": [
+              "quarterly-review.pptx"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "common/core/artifact-qa/raw-markdown-leak",
+                "line": null,
+                "targetId": "B8-S1",
+                "fixSafety": "safe",
+                "quote": "**核心结论**：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。",
+                "reason": "Unrendered raw Markdown syntax (bold-asterisks) leaked into PPTX content.",
+                "severity": "error",
+                "replacement": "核心结论：营收同比增长 48%，毛利率 31%，流失率 34% -> 19%。"
+              },
+              {
+                "kind": "defect",
+                "ruleId": "common/modality/slide-deck/slide-autofit-shrink",
+                "line": null,
+                "targetId": "B7-S1",
+                "fixSafety": "manual",
+                "quote": "关于第三季度业绩趋势的分析",
+                "reason": "Slide 4 shrinks body text to 68% via normAutofit to force overflowing copy onto one slide.",
+                "severity": "warning",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "common/modality/slide-deck/slide-word-wall",
+                "line": null,
+                "targetId": "B7-S1",
+                "fixSafety": "manual",
+                "quote": "关于第三季度业绩趋势的分析",
+                "reason": "Slide 4 packs 13 words (405 CJK chars), creating a dense slide wall.",
+                "priority": "moderate",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 2,
+              "defectErrors": 1,
+              "defectWarnings": 1,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check quarterly-review.pptx --no-llm",
+            "argv": [
+              "check",
+              "quarterly-review.pptx",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/slide-deck, zh/modality/slide-deck, zh/core/prose)\n  未发现已知硬伤或去味建议。",
+            "stdoutLines": [
+              "quarterly-review.pptx  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, common/modality/slide-deck, zh/modality/slide-deck, zh/core/prose)",
+              "  未发现已知硬伤或去味建议。"
+            ],
+            "files": [
+              "quarterly-review.pptx"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      }
+    },
+    "agent-workflow": {
+      "en": {
+        "inputs": [
+          {
+            "file": "docs/rollout.md",
+            "content": "# Rollout plan\n\nSure, here is the updated rollout note.\n\nCanary: 5% of traffic on 2026-12-09, then 50% after 24 hours.\n\nThe new scheduler makes deploys 3x faster.\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "init",
+            "command": "npx --yes dislop init --hooks claude",
+            "argv": [
+              "init",
+              "--hooks",
+              "claude"
+            ],
+            "exitCode": 0,
+            "stdout": "Initialized claude dislop stop hook config at ~/acme-api/.claude/settings.json",
+            "stdoutLines": [
+              "Initialized claude dislop stop hook config at ~/acme-api/.claude/settings.json"
+            ],
+            "pathNormalization": {
+              "from": "<sandbox>/acme-api",
+              "to": "~/acme-api"
+            }
+          },
+          {
+            "id": "agent-check",
+            "command": "npx --yes dislop check --since origin/main --genre tech-doc --no-llm --format agent",
+            "argv": [
+              "check",
+              "--since",
+              "origin/main",
+              "--genre",
+              "tech-doc",
+              "--no-llm",
+              "--format",
+              "agent"
+            ],
+            "exitCode": 1,
+            "stdout": "# dislop file=docs/rollout.md engine=deterministic defects=1 suggestions=1\n[P2-S1|L3] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact\n  quote: \"Sure, here is the updated rollout note.\"\n  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n  fix: DELETE\n[P4-S1|L7] SUGGESTION(strong,manual) en/genre/tech-doc/unanchored-multiplier\n  quote: \"3x faster\"\n  reason: Bare performance multiplier without a named baseline, workload, or before/after measurement.\n  prompt: Cite the measured before/after baseline and workload for this claim, or remove the multiplier.",
+            "stdoutLines": [
+              "# dislop file=docs/rollout.md engine=deterministic defects=1 suggestions=1",
+              "[P2-S1|L3] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact",
+              "  quote: \"Sure, here is the updated rollout note.\"",
+              "  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "  fix: DELETE",
+              "[P4-S1|L7] SUGGESTION(strong,manual) en/genre/tech-doc/unanchored-multiplier",
+              "  quote: \"3x faster\"",
+              "  reason: Bare performance multiplier without a named baseline, workload, or before/after measurement.",
+              "  prompt: Cite the measured before/after baseline and workload for this claim, or remove the multiplier."
+            ],
+            "files": [
+              "docs/rollout.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 3,
+                "targetId": "P2-S1",
+                "fixSafety": "safe",
+                "quote": "Sure, here is the updated rollout note.",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/genre/tech-doc/unanchored-multiplier",
+                "line": 7,
+                "targetId": "P4-S1",
+                "fixSafety": "manual",
+                "quote": "3x faster",
+                "reason": "Bare performance multiplier without a named baseline, workload, or before/after measurement.",
+                "priority": "strong",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "fix",
+            "command": "npx --yes dislop fix docs/rollout.md --auto",
+            "argv": [
+              "fix",
+              "docs/rollout.md",
+              "--auto"
+            ],
+            "exitCode": 0,
+            "stdout": "docs/rollout.md: applied 1 safe fix(es); remaining defects=0, suggestions=0",
+            "stdoutLines": [
+              "docs/rollout.md: applied 1 safe fix(es); remaining defects=0, suggestions=0"
+            ],
+            "after": {
+              "docs/rollout.md": "# Rollout plan\n\nCanary: 5% of traffic on 2026-12-09, then 50% after 24 hours.\n\nThe new scheduler makes deploys 3x faster.\n"
+            }
+          },
+          {
+            "id": "agent-recheck",
+            "command": "npx --yes dislop check --since origin/main --genre tech-doc --no-llm --format agent",
+            "argv": [
+              "check",
+              "--since",
+              "origin/main",
+              "--genre",
+              "tech-doc",
+              "--no-llm",
+              "--format",
+              "agent"
+            ],
+            "exitCode": 0,
+            "stdout": "# dislop file=docs/rollout.md engine=deterministic defects=0 suggestions=1\n[P3-S1|L5] SUGGESTION(strong,manual) en/genre/tech-doc/unanchored-multiplier\n  quote: \"3x faster\"\n  reason: Bare performance multiplier without a named baseline, workload, or before/after measurement.\n  prompt: Cite the measured before/after baseline and workload for this claim, or remove the multiplier.",
+            "stdoutLines": [
+              "# dislop file=docs/rollout.md engine=deterministic defects=0 suggestions=1",
+              "[P3-S1|L5] SUGGESTION(strong,manual) en/genre/tech-doc/unanchored-multiplier",
+              "  quote: \"3x faster\"",
+              "  reason: Bare performance multiplier without a named baseline, workload, or before/after measurement.",
+              "  prompt: Cite the measured before/after baseline and workload for this claim, or remove the multiplier."
+            ],
+            "files": [
+              "docs/rollout.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "en/genre/tech-doc/unanchored-multiplier",
+                "line": 5,
+                "targetId": "P3-S1",
+                "fixSafety": "manual",
+                "quote": "3x faster",
+                "reason": "Bare performance multiplier without a named baseline, workload, or before/after measurement.",
+                "priority": "strong",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          }
+        ],
+        "git": {
+          "repo": "acme-api",
+          "base": {
+            "docs/rollout.md": "# Rollout plan\n\nCanary details to follow.\n"
+          },
+          "branch": "docs/rollout-plan",
+          "baseRef": "origin/main"
+        }
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "docs/rollout.md",
+            "content": "# 灰度方案\n\n好的，以下是更新后的灰度方案。\n\n12 月 9 日先放 5% 流量，24 小时后扩大到 50%。\n\n新调度器让部署提速 3 倍。\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "init",
+            "command": "npx --yes dislop init --hooks claude",
+            "argv": [
+              "init",
+              "--hooks",
+              "claude"
+            ],
+            "exitCode": 0,
+            "stdout": "Initialized claude dislop stop hook config at ~/acme-api/.claude/settings.json",
+            "stdoutLines": [
+              "Initialized claude dislop stop hook config at ~/acme-api/.claude/settings.json"
+            ],
+            "pathNormalization": {
+              "from": "<sandbox>/acme-api",
+              "to": "~/acme-api"
+            }
+          },
+          {
+            "id": "agent-check",
+            "command": "npx --yes dislop check --since origin/main --genre tech-doc --no-llm --format agent",
+            "argv": [
+              "check",
+              "--since",
+              "origin/main",
+              "--genre",
+              "tech-doc",
+              "--no-llm",
+              "--format",
+              "agent"
+            ],
+            "exitCode": 1,
+            "stdout": "# dislop file=docs/rollout.md engine=deterministic defects=1 suggestions=1\n[P2-S1|L3] DEFECT(error,safe) zh/core/artifact-qa/chatbot-artifact\n  quote: \"好的，以下是更新后的灰度方案。\"\n  reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n  fix: DELETE\n[P4-S1|L7] SUGGESTION(strong,manual) zh/genre/tech-doc/unanchored-multiplier\n  quote: \"提速 3 倍\"\n  reason: 技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。\n  prompt: 补充改造前后的实测指标与负载条件，或删去悬空倍数表述。",
+            "stdoutLines": [
+              "# dislop file=docs/rollout.md engine=deterministic defects=1 suggestions=1",
+              "[P2-S1|L3] DEFECT(error,safe) zh/core/artifact-qa/chatbot-artifact",
+              "  quote: \"好的，以下是更新后的灰度方案。\"",
+              "  reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "  fix: DELETE",
+              "[P4-S1|L7] SUGGESTION(strong,manual) zh/genre/tech-doc/unanchored-multiplier",
+              "  quote: \"提速 3 倍\"",
+              "  reason: 技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。",
+              "  prompt: 补充改造前后的实测指标与负载条件，或删去悬空倍数表述。"
+            ],
+            "files": [
+              "docs/rollout.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 3,
+                "targetId": "P2-S1",
+                "fixSafety": "safe",
+                "quote": "好的，以下是更新后的灰度方案。",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/genre/tech-doc/unanchored-multiplier",
+                "line": 7,
+                "targetId": "P4-S1",
+                "fixSafety": "manual",
+                "quote": "提速 3 倍",
+                "reason": "技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。",
+                "priority": "strong",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "fix",
+            "command": "npx --yes dislop fix docs/rollout.md --auto",
+            "argv": [
+              "fix",
+              "docs/rollout.md",
+              "--auto"
+            ],
+            "exitCode": 0,
+            "stdout": "docs/rollout.md: applied 1 safe fix(es); remaining defects=0, suggestions=0",
+            "stdoutLines": [
+              "docs/rollout.md: applied 1 safe fix(es); remaining defects=0, suggestions=0"
+            ],
+            "after": {
+              "docs/rollout.md": "# 灰度方案\n\n12 月 9 日先放 5% 流量，24 小时后扩大到 50%。\n\n新调度器让部署提速 3 倍。\n"
+            }
+          },
+          {
+            "id": "agent-recheck",
+            "command": "npx --yes dislop check --since origin/main --genre tech-doc --no-llm --format agent",
+            "argv": [
+              "check",
+              "--since",
+              "origin/main",
+              "--genre",
+              "tech-doc",
+              "--no-llm",
+              "--format",
+              "agent"
+            ],
+            "exitCode": 0,
+            "stdout": "# dislop file=docs/rollout.md engine=deterministic defects=0 suggestions=1\n[P3-S1|L5] SUGGESTION(strong,manual) zh/genre/tech-doc/unanchored-multiplier\n  quote: \"提速 3 倍\"\n  reason: 技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。\n  prompt: 补充改造前后的实测指标与负载条件，或删去悬空倍数表述。",
+            "stdoutLines": [
+              "# dislop file=docs/rollout.md engine=deterministic defects=0 suggestions=1",
+              "[P3-S1|L5] SUGGESTION(strong,manual) zh/genre/tech-doc/unanchored-multiplier",
+              "  quote: \"提速 3 倍\"",
+              "  reason: 技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。",
+              "  prompt: 补充改造前后的实测指标与负载条件，或删去悬空倍数表述。"
+            ],
+            "files": [
+              "docs/rollout.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/genre/tech-doc/unanchored-multiplier",
+                "line": 5,
+                "targetId": "P3-S1",
+                "fixSafety": "manual",
+                "quote": "提速 3 倍",
+                "reason": "技术文档中出现无前后基线或压测口径支撑的悬空倍数宣称。",
+                "priority": "strong",
+                "replacement": ""
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          }
+        ],
+        "git": {
+          "repo": "acme-api",
+          "base": {
+            "docs/rollout.md": "# 灰度方案\n\n细节待定。\n"
+          },
+          "branch": "docs/rollout-plan",
+          "baseRef": "origin/main"
+        }
+      }
+    },
+    "workbench-live": {
+      "en": {
+        "inputs": [
+          {
+            "file": "original.md",
+            "content": "Certainly! Here is your revised release note:\n\nIt is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\n"
+          },
+          {
+            "file": "stripped.md",
+            "content": "It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\n"
+          },
+          {
+            "file": "still-ai.md",
+            "content": "CSV exports take up to 12 minutes for workspaces above 500,000 rows. This isn't just an export update — it's peace of mind.\n"
+          },
+          {
+            "file": "clean.md",
+            "content": "CSV exports take up to 12 minutes for workspaces above 500,000 rows.\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "original",
+            "command": "npx --yes dislop check original.md --no-llm",
+            "argv": [
+              "check",
+              "original.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "original.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly! Here is your revised release note:\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"",
+            "stdoutLines": [
+              "original.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Certainly! Here is your revised release note:\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"CSV exports take up to 12 minutes for workspaces above 500,000 rows.\""
+            ],
+            "files": [
+              "original.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "Certainly! Here is your revised release note:",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/throat-clearing",
+                "line": 3,
+                "targetId": "P2-S1",
+                "fixSafety": "safe",
+                "quote": "It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.",
+                "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+                "priority": "strong",
+                "replacement": "CSV exports take up to 12 minutes for workspaces above 500,000 rows."
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "stripped",
+            "command": "npx --yes dislop check stripped.md --no-llm",
+            "argv": [
+              "check",
+              "stripped.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "stripped.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"",
+            "stdoutLines": [
+              "stripped.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"CSV exports take up to 12 minutes for workspaces above 500,000 rows.\""
+            ],
+            "files": [
+              "stripped.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/throat-clearing",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.",
+                "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+                "priority": "strong",
+                "replacement": "CSV exports take up to 12 minutes for workspaces above 500,000 rows."
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "still-ai",
+            "command": "npx --yes dislop check still-ai.md --no-llm",
+            "argv": [
+              "check",
+              "still-ai.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "still-ai.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L1] en/core/prose/unprompted-negation (review)\n    Quote : \"This isn't just an export update — it's peace of mind.\"\n    Reason: Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.\n    Fix   : \"It is peace of mind.\"",
+            "stdoutLines": [
+              "still-ai.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P1-S2|L1] en/core/prose/unprompted-negation (review)",
+              "    Quote : \"This isn't just an export update — it's peace of mind.\"",
+              "    Reason: Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.",
+              "    Fix   : \"It is peace of mind.\""
+            ],
+            "files": [
+              "still-ai.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/unprompted-negation",
+                "line": 1,
+                "targetId": "P1-S2",
+                "fixSafety": "review",
+                "quote": "This isn't just an export update — it's peace of mind.",
+                "reason": "Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.",
+                "priority": "strong",
+                "replacement": "It is peace of mind."
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check clean.md --no-llm",
+            "argv": [
+              "check",
+              "clean.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "clean.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n  No artifact defects or editorial suggestions found.",
+            "stdoutLines": [
+              "clean.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "  No artifact defects or editorial suggestions found."
+            ],
+            "files": [
+              "clean.md"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          },
+          {
+            "id": "verify",
+            "command": "npx --yes dislop verify original.md clean.md",
+            "argv": [
+              "verify",
+              "original.md",
+              "clean.md"
+            ],
+            "exitCode": 0,
+            "stdout": "PASS original.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions.",
+            "stdoutLines": [
+              "PASS original.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions."
+            ],
+            "verify": {
+              "ok": true,
+              "droppedFacts": [],
+              "regressions": []
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "original.md",
+            "content": "好的，以下是为您润色后的发版说明：\n\n值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\n"
+          },
+          {
+            "file": "stripped.md",
+            "content": "值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\n"
+          },
+          {
+            "file": "still-ai.md",
+            "content": "工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。这不是一次普通的导出升级，而是安心感的整体重塑。\n"
+          },
+          {
+            "file": "clean.md",
+            "content": "工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "original",
+            "command": "npx --yes dislop check original.md --no-llm",
+            "argv": [
+              "check",
+              "original.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "original.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"好的，以下是为您润色后的发版说明：\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P2-S1|L3] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"",
+            "stdoutLines": [
+              "original.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"好的，以下是为您润色后的发版说明：\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P2-S1|L3] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\""
+            ],
+            "files": [
+              "original.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "好的，以下是为您润色后的发版说明：",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/throat-clearing",
+                "line": 3,
+                "targetId": "P2-S1",
+                "fixSafety": "safe",
+                "quote": "值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。",
+                "reason": "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+                "priority": "moderate",
+                "replacement": "工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。"
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "stripped",
+            "command": "npx --yes dislop check stripped.md --no-llm",
+            "argv": [
+              "check",
+              "stripped.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "stripped.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P1-S1|L1] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"",
+            "stdoutLines": [
+              "stripped.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P1-S1|L1] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。\""
+            ],
+            "files": [
+              "stripped.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/throat-clearing",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "值得注意的是，工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。",
+                "reason": "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+                "priority": "moderate",
+                "replacement": "工作区超过 500,000 行时，CSV 导出最长需要 12 分钟。"
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "still-ai",
+            "command": "npx --yes dislop check still-ai.md --no-llm",
+            "argv": [
+              "check",
+              "still-ai.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "still-ai.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - STRONG   [P1-S2|L1] zh/core/prose/unprompted-negation (review)\n    Quote : \"这不是一次普通的导出升级，而是安心感的整体重塑。\"\n    Reason: 移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。\n    Fix   : \"这是安心感的整体重塑。\"",
+            "stdoutLines": [
+              "still-ai.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - STRONG   [P1-S2|L1] zh/core/prose/unprompted-negation (review)",
+              "    Quote : \"这不是一次普通的导出升级，而是安心感的整体重塑。\"",
+              "    Reason: 移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。",
+              "    Fix   : \"这是安心感的整体重塑。\""
+            ],
+            "files": [
+              "still-ai.md"
+            ],
+            "items": [
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/unprompted-negation",
+                "line": 1,
+                "targetId": "P1-S2",
+                "fixSafety": "review",
+                "quote": "这不是一次普通的导出升级，而是安心感的整体重塑。",
+                "reason": "移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。",
+                "priority": "strong",
+                "replacement": "这是安心感的整体重塑。"
+              }
+            ],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check clean.md --no-llm",
+            "argv": [
+              "check",
+              "clean.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "clean.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n  未发现已知硬伤或去味建议。",
+            "stdoutLines": [
+              "clean.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "  未发现已知硬伤或去味建议。"
+            ],
+            "files": [
+              "clean.md"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          },
+          {
+            "id": "verify",
+            "command": "npx --yes dislop verify original.md clean.md",
+            "argv": [
+              "verify",
+              "original.md",
+              "clean.md"
+            ],
+            "exitCode": 0,
+            "stdout": "PASS original.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions.",
+            "stdoutLines": [
+              "PASS original.md -> clean.md: anchored tokens & qualifiers preserved; 0 detected slop/polarity regressions."
+            ],
+            "verify": {
+              "ok": true,
+              "droppedFacts": [],
+              "regressions": []
+            }
+          }
+        ]
+      }
+    },
+    "brand-specimen": {
+      "en": {
+        "inputs": [
+          {
+            "file": "draft.md",
+            "content": "Certainly, here is your draft.\nIt is worth noting that p95 latency fell to 14 ms.\n"
+          },
+          {
+            "file": "draft.md",
+            "content": "p95 latency fell to 14 ms.\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "draft",
+            "command": "npx --yes dislop check draft.md --no-llm",
+            "argv": [
+              "check",
+              "draft.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is your draft.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that p95 latency fell to 14 ms.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"P95 latency fell to 14 ms.\"",
+            "stdoutLines": [
+              "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Certainly, here is your draft.\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that p95 latency fell to 14 ms.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"P95 latency fell to 14 ms.\""
+            ],
+            "files": [
+              "draft.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "en/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "Certainly, here is your draft.",
+                "reason": "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "en/core/prose/throat-clearing",
+                "line": 2,
+                "targetId": "P1-S2",
+                "fixSafety": "safe",
+                "quote": "It is worth noting that p95 latency fell to 14 ms.",
+                "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+                "priority": "strong",
+                "replacement": "P95 latency fell to 14 ms."
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check draft.md --no-llm",
+            "argv": [
+              "check",
+              "draft.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n  No artifact defects or editorial suggestions found.",
+            "stdoutLines": [
+              "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "  No artifact defects or editorial suggestions found."
+            ],
+            "files": [
+              "draft.md"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [
+          {
+            "file": "draft.md",
+            "content": "好的，以下是为您整理的草稿。\n值得注意的是，p95 延迟降到了 14 ms。\n"
+          },
+          {
+            "file": "draft.md",
+            "content": "p95 延迟降到了 14 ms。\n"
+          }
+        ],
+        "steps": [
+          {
+            "id": "draft",
+            "command": "npx --yes dislop check draft.md --no-llm",
+            "argv": [
+              "check",
+              "draft.md",
+              "--no-llm"
+            ],
+            "exitCode": 1,
+            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"好的，以下是为您整理的草稿。\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P1-S2|L2] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，p95 延迟降到了 14 ms。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"p95 延迟降到了 14 ms。\"",
+            "stdoutLines": [
+              "draft.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"好的，以下是为您整理的草稿。\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P1-S2|L2] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，p95 延迟降到了 14 ms。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"p95 延迟降到了 14 ms。\""
+            ],
+            "files": [
+              "draft.md"
+            ],
+            "items": [
+              {
+                "kind": "defect",
+                "ruleId": "zh/core/artifact-qa/chatbot-artifact",
+                "line": 1,
+                "targetId": "P1-S1",
+                "fixSafety": "safe",
+                "quote": "好的，以下是为您整理的草稿。",
+                "reason": "正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+                "severity": "error",
+                "replacement": ""
+              },
+              {
+                "kind": "suggestion",
+                "ruleId": "zh/core/prose/throat-clearing",
+                "line": 2,
+                "targetId": "P1-S2",
+                "fixSafety": "safe",
+                "quote": "值得注意的是，p95 延迟降到了 14 ms。",
+                "reason": "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+                "priority": "moderate",
+                "replacement": "p95 延迟降到了 14 ms。"
+              }
+            ],
+            "counts": {
+              "defects": 1,
+              "defectErrors": 1,
+              "defectWarnings": 0,
+              "suggestions": 1
+            }
+          },
+          {
+            "id": "clean",
+            "command": "npx --yes dislop check draft.md --no-llm",
+            "argv": [
+              "check",
+              "draft.md",
+              "--no-llm"
+            ],
+            "exitCode": 0,
+            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n  未发现已知硬伤或去味建议。",
+            "stdoutLines": [
+              "draft.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "  未发现已知硬伤或去味建议。"
+            ],
+            "files": [
+              "draft.md"
+            ],
+            "items": [],
+            "counts": {
+              "defects": 0,
+              "defectErrors": 0,
+              "defectWarnings": 0,
+              "suggestions": 0
+            }
+          }
+        ]
+      }
+    },
+    "demo-command": {
+      "en": {
+        "inputs": [],
+        "steps": [
+          {
+            "id": "demo",
+            "command": "npx --yes dislop demo",
+            "argv": [
+              "demo"
+            ],
+            "exitCode": 0,
+            "stdout": "=== 1. Offline Dual-Track Check (dislop check release-note.md --no-llm) -> exit 1 ===\nrelease-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] common/core/artifact-qa/unfilled-placeholder (manual)\n    Quote : \"[TODO: add upgrade link]\"\n    Reason: Unfilled developer or template token left in deliverable.\n    Action: Replace '[TODO: add upgrade link]' with the real value before publishing, or remove the unfinished sentence.\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n\n=== 2. Fact Gate Verification (dislop verify) ===\n  [Blocks dropped/altered metrics] 8 attempts -> 3 attempts & dropped 42 ms: ok=false (dropped: dropped number(s): 8, 42, dropped unit/symbol(s): ms)\n  [Passes clean factual edit] 42 ms & 8 attempts preserved: ok=true\n\nNext commands to try in your project:\n  npx --yes dislop check . --no-llm\n  npx --yes dislop fix <file> --auto\n  npx --yes dislop verify --git HEAD <file>",
+            "stdoutLines": [
+              "=== 1. Offline Dual-Track Check (dislop check release-note.md --no-llm) -> exit 1 ===",
+              "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
+              "",
+              "  [DEFECTS]",
+              "  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"Certainly, here is a polished release note.\"",
+              "    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.",
+              "    Fix   : (Delete span)",
+              "  - ERROR   [P3-S1|L5] common/core/artifact-qa/unfilled-placeholder (manual)",
+              "    Quote : \"[TODO: add upgrade link]\"",
+              "    Reason: Unfilled developer or template token left in deliverable.",
+              "    Action: Replace '[TODO: add upgrade link]' with the real value before publishing, or remove the unfinished sentence.",
+              "",
+              "  [SUGGESTIONS — non-blocking, exit 0]",
+              "  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)",
+              "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"",
+              "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
+              "    Fix   : \"V2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"",
+              "",
+              "=== 2. Fact Gate Verification (dislop verify) ===",
+              "  [Blocks dropped/altered metrics] 8 attempts -> 3 attempts & dropped 42 ms: ok=false (dropped: dropped number(s): 8, 42, dropped unit/symbol(s): ms)",
+              "  [Passes clean factual edit] 42 ms & 8 attempts preserved: ok=true",
+              "",
+              "Next commands to try in your project:",
+              "  npx --yes dislop check . --no-llm",
+              "  npx --yes dislop fix <file> --auto",
+              "  npx --yes dislop verify --git HEAD <file>"
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "inputs": [],
+        "steps": [
+          {
+            "id": "demo",
+            "command": "npx --yes dislop demo --doc-lang zh",
+            "argv": [
+              "demo",
+              "--doc-lang",
+              "zh"
+            ],
+            "exitCode": 0,
+            "stdout": "=== 1. 离线双轨检查 (dislop check release-note.zh-CN.md --no-llm) -> exit 1 ===\nrelease-note.zh-CN.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)\n\n  [交付硬伤 DEFECTS]\n  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"好的，以下是为您整理的发版说明。\"\n    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] zh/core/artifact-qa/unfilled-placeholder (manual)\n    Quote : \"[待补充：回滚手册链接]\"\n    Reason: 正文中存在未替换的中文模板占位符或默认假文。\n    Action: 发稿前请将“[待补充：回滚手册链接]”替换为真实信息，或直接删去该未完成句。\n\n  [编辑建议 SUGGESTIONS — exit 0]\n  - MODERATE [P2-S1|L3] zh/core/prose/throat-clearing (safe)\n    Quote : \"值得注意的是，v2.4 核心接口 p95 延迟稳定在 42 ms，部署重试最多 8 次。\"\n    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。\n    Fix   : \"v2.4 核心接口 p95 延迟稳定在 42 ms，部署重试最多 8 次。\"\n\n=== 2. 事实守恒门禁 (dislop verify) ===\n  [拦截改丢数字] 8 次 -> 3 次且丢失 42 ms: ok=false (dropped: dropped number(s): 42, 8, dropped unit/symbol(s): ms)\n  [放行合规改稿] 保留 42 ms 与最多 8 次: ok=true\n\n下一步可直接在当前目录运行：\n  npx --yes dislop check . --no-llm\n  npx --yes dislop fix <file> --auto\n  npx --yes dislop verify --git HEAD <file>",
+            "stdoutLines": [
+              "=== 1. 离线双轨检查 (dislop check release-note.zh-CN.md --no-llm) -> exit 1 ===",
+              "release-note.zh-CN.md  (engine: deterministic, packs: common/core/artifact-qa, zh/core/artifact-qa, zh/core/prose)",
+              "",
+              "  [交付硬伤 DEFECTS]",
+              "  - ERROR   [P1-S1|L1] zh/core/artifact-qa/chatbot-artifact (safe)",
+              "    Quote : \"好的，以下是为您整理的发版说明。\"",
+              "    Reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。",
+              "    Fix   : (Delete span)",
+              "  - ERROR   [P3-S1|L5] zh/core/artifact-qa/unfilled-placeholder (manual)",
+              "    Quote : \"[待补充：回滚手册链接]\"",
+              "    Reason: 正文中存在未替换的中文模板占位符或默认假文。",
+              "    Action: 发稿前请将“[待补充：回滚手册链接]”替换为真实信息，或直接删去该未完成句。",
+              "",
+              "  [编辑建议 SUGGESTIONS — exit 0]",
+              "  - MODERATE [P2-S1|L3] zh/core/prose/throat-clearing (safe)",
+              "    Quote : \"值得注意的是，v2.4 核心接口 p95 延迟稳定在 42 ms，部署重试最多 8 次。\"",
+              "    Reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              "    Fix   : \"v2.4 核心接口 p95 延迟稳定在 42 ms，部署重试最多 8 次。\"",
+              "",
+              "=== 2. 事实守恒门禁 (dislop verify) ===",
+              "  [拦截改丢数字] 8 次 -> 3 次且丢失 42 ms: ok=false (dropped: dropped number(s): 42, 8, dropped unit/symbol(s): ms)",
+              "  [放行合规改稿] 保留 42 ms 与最多 8 次: ok=true",
+              "",
+              "下一步可直接在当前目录运行：",
+              "  npx --yes dislop check . --no-llm",
+              "  npx --yes dislop fix <file> --auto",
+              "  npx --yes dislop verify --git HEAD <file>"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

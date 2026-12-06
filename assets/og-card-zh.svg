@@ -1,22 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="dislop — 去 AI 味才是真正的生产力！">
   <title>dislop — 去 AI 味才是真正的生产力！</title>
   <rect width="1200" height="630" fill="#14171A"/>
-  <rect x="60" y="52" width="1080" height="526" rx="0" fill="#FFFFFF"/>
-
-  <g transform="translate(120, 108)">
-    <g transform="scale(0.90625)">
-      <rect width="64" height="64" rx="12" fill="#14171A"/>
-      <line x1="10" y1="38" x2="54" y2="38" stroke="#F4F5F3" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.26"/>
-      <path d="M10 38H34C44.5 38 52 30.8 52 21.5C52 14.5 47.2 10 41.2 10C34.8 10 30.5 15 30.5 22.2C30.5 33.8 39.5 45.5 53 51" stroke="#F04438" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text x="78" y="45" fill="#14171A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">dislop</text>
-  </g>
-  <text x="1080" y="150" text-anchor="end" fill="#474C55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="600">dislop.com/zh</text>
-
-  <rect x="116" y="238" width="610" height="58" rx="0" fill="#FEF3F2"/>
-  <text x="120" y="281" fill="#5E646E" font-family="'Songti SC', 'Noto Serif CJK SC', 'STSong', Georgia, serif" font-size="40" font-weight="700" data-dislop-ignore="true">好的，以下是为您润色后的版本。</text>
-  <path data-dele="true" d="M118 267H714C730 267 742 256 742 243C742 233 735 227 726 227C716 227 710 234 710 244C710 260 724 277 744 284" stroke="#F04438" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <text x="120" y="396" fill="#14171A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="54" font-weight="700">去 AI 味才是真正的生产力！</text>
-  <text x="120" y="470" fill="#474C55" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="500">离线标出文档、网页和 PPT 里的 AI 残留与套话。</text>
+  <rect x="60" y="52" width="1080" height="526" fill="#FFFFFF"/>
+  <g transform="translate(120, 96)"><g transform="scale(0.90625)"><rect width="64" height="64" rx="12" fill="#14171A"/><line x1="10" y1="38" x2="54" y2="38" stroke="#F4F5F3" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.26"/><path d="M10 38H34C44.5 38 52 30.8 52 21.5C52 14.5 47.2 10 41.2 10C34.8 10 30.5 15 30.5 22.2C30.5 33.8 39.5 45.5 53 51" stroke="#F04438" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="79" y="45" fill="#14171A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">dislop</text></g>
+  <text x="1080" y="138" text-anchor="end" fill="#474C55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="600">dislop.com/zh</text>
+  <text x="120" y="206" fill="#474C55" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="20">dislop check  ·  1 处硬伤  ·  1 条建议</text>
+  <rect x="116" y="232" width="512.0" height="48" fill="#FEF3F2"/>
+  <text x="120" y="268" fill="#5E646E" font-family="'Songti SC', 'Noto Serif CJK SC', STSong, Georgia, serif" font-size="36" font-weight="700" data-dislop-ignore="true">好的，以下是为您整理的草稿。</text>
+  <path data-dele="true" d="M118.0 256.0H626.2C637.9 256.0 648.0 247.3 648.0 237.2C648.0 229.9 642.2 225.6 635.0 225.6C627.7 225.6 623.4 231.3 623.4 238.6C623.4 251.7 633.5 263.2 649.5 269.1" stroke="#F04438" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="298" fill="#B42318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">zh/core/artifact-qa/chatbot-artifact</text>
+  <rect x="116" y="320" width="258.0" height="48" fill="#EFF4FF"/>
+  <text x="120" y="356" fill="#14171A" font-family="'Songti SC', 'Noto Serif CJK SC', STSong, Georgia, serif" font-size="36" data-dislop-ignore="true"><tspan>值得注意的是，</tspan><tspan>p95 延迟降到了 14 ms。</tspan></text>
+  <line x1="120" y1="365" x2="372.0" y2="365" stroke="#1B52B0" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="120" y="390" fill="#1B52B0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">zh/core/prose/throat-clearing</text>
+  <text x="120" y="484" fill="#14171A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="0">去 AI 味才是真正的生产力！</text>
+  <text x="120" y="532" fill="#474C55" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif" font-size="22" font-weight="500">离线标出文档、网页和 PPT 里的 AI 残留与套话。</text>
 </svg>

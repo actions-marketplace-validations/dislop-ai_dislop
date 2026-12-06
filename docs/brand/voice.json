@@ -35,8 +35,8 @@
   "terminology": {
     "en": {
       "uiLabels": {
-        "error": "hard bug",
-        "warning": "warning",
+        "error": "Defect",
+        "warning": "Suggestion",
         "pass": "passed",
         "fail": "rejected",
         "directory": "Awesome list",
@@ -53,7 +53,7 @@
     "zh": {
       "uiLabels": {
         "error": "硬伤",
-        "warning": "提醒",
+        "warning": "建议",
         "pass": "通过",
         "fail": "没通过",
         "directory": "工具清单",
