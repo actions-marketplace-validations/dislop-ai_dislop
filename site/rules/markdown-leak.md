@@ -21,7 +21,7 @@ family: hygiene/markdown-leak
 - EN: Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.
 - ZH: 去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN and ZH examples: file check (.docx) · `common/core/artifact-qa/raw-markdown-leak` (Defect, error) · `npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm`
 
 ## Exemplar (Reference Data)

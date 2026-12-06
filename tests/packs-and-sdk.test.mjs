@@ -277,10 +277,23 @@ test("Strict single-language separation across all pack.json, scripts/*.mjs, and
   scanDirNoCjk("packs/common");
   scanDirNoCjk("packs/en");
 
-  for (const topDoc of ["README.md", "CONTRIBUTING.md", "PRODUCT.md", "AGENTS.md", "docs/MIGRATION-TODO.md"]) {
+  for (const topDoc of [
+    "README.md",
+    "CONTRIBUTING.md",
+    "PRODUCT.md",
+    "AGENTS.md",
+    "llms-install.md",
+    "docs/MIGRATION-TODO.md",
+    "docs/brand-and-voice-guide.md",
+    "packaging/pypi/README.md",
+  ]) {
     const content = fs.readFileSync(path.join(REPO_ROOT, topDoc), "utf8");
     assert.equal(cjkRe.test(content), false, `${topDoc} must remain strictly English`);
   }
+
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
+  const readmeEntries = (pkgJson.files || []).filter((f) => /^readme/i.test(f));
+  assert.deepEqual(readmeEntries, ["README.md"], "package.json files must only include README.md so npmjs.com renders the English README");
 
   for (const zhPackId of listBuiltinPackIds().filter((id) => id.startsWith("zh/"))) {
     for (const subFile of ["pack.json", "scripts/index.mjs", "prompts/rules.md"]) {

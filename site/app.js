@@ -95,7 +95,7 @@ const I18N = {
     "cases.readAll": "看全部对照案例（.md）→",
 
     "demos.title": "命令行门禁、自动修补、网页与 PPT 实录",
-    "demos.desc": "基于 v1.3.3 真实引擎离线录制，点击画面可定格查看细节。",
+    "demos.desc": "基于 v1.3.4 真实引擎离线录制，点击画面可定格查看细节。",
     "demos.tab2": "命令行门禁",
     "demos.tab3": "自动修补与守恒",
     "demos.tab4": "网页去模板",
@@ -417,7 +417,7 @@ const I18N = {
     "cases.readAll": "All contrast cases (.md) →",
 
     "demos.title": "Recorded from real files, Fact Gate, HTML, and decks",
-    "demos.desc": "Recorded offline from the v1.3.3 engine. Click any clip to pause on a frame.",
+    "demos.desc": "Recorded offline from the v1.3.4 engine. Click any clip to pause on a frame.",
     "demos.tab2": "CLI gate",
     "demos.tab3": "Fix & Fact Gate",
     "demos.tab4": "Web UI",
@@ -1393,7 +1393,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.3
+      - uses: dislop-ai/dislop@v1.3.4
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1479,7 +1479,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.3
+      - uses: dislop-ai/dislop@v1.3.4
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,

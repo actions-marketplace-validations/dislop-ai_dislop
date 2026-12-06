@@ -21,7 +21,7 @@ family: ui/slop-chrome
 - EN: Delete the `AI-Powered` badge; label the control by the exact task it performs ('Extract invoice totals', 'Check slide word count').
 - ZH: 删去`AI 驱动`装饰标牌，直接用控件完成的实际动作命名（如`核对幻灯片字数`）。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN and ZH examples: deterministic · `en/modality/web-ui/prompt-echo-copy` (Suggestion, moderate) · `npx --yes dislop check page.html --pack en/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)

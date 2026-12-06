@@ -21,7 +21,7 @@ family: ui/slop-chrome
 - EN: Delete decorative blur orbs and colored glow shadows; separate layers with solid surface tokens and crisp 1px borders.
 - ZH: 删掉无功能的光晕球和霓虹发光阴影，改用单调阶梯底色和 1px 实线分隔层次。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN and ZH examples: deterministic · `common/modality/web-ui/glow-blob-backdrop` (Suggestion, hint) · `npx --yes dislop check page.html --pack common/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)

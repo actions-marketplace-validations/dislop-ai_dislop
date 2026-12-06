@@ -21,9 +21,9 @@ family: statistics/monotony
 - EN: Cut abstract summary sentences in half, vary sentence length naturally, and anchor every kept claim with a number, file, date, or concrete failure mode.
 - ZH: 砍掉一半抽象概括句，拉开长短句节奏，并为保留的每条判断补上数字、文件、时间或真实边界。
 
-## CLI status (v1.3.3)
-- EN example: browser workbench only · no v1.3.3 CLI rule (related prompt rule `en/core/prose/stealth-vapor`)
-- ZH example: browser workbench only · no v1.3.3 CLI rule (related prompt rule `zh/core/prose/stealth-vapor`)
+## CLI status (v1.3.4)
+- EN example: browser workbench only · no v1.3.4 CLI rule (related prompt rule `en/core/prose/stealth-vapor`)
+- ZH example: browser workbench only · no v1.3.4 CLI rule (related prompt rule `zh/core/prose/stealth-vapor`)
 
 ## Exemplar (Reference Data)
 

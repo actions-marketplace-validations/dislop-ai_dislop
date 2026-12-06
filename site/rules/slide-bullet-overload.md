@@ -21,7 +21,7 @@ family: deck/density
 - EN: Group related bullets into 2–3 structured columns or split across two slides.
 - ZH: 将零散条目归并为 2–3 组结构化分栏，或拆分为两页演示。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN and ZH examples: file check (.pptx) · `common/modality/slide-deck/slide-bullet-overload` (Suggestion, moderate) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
 
 ## Exemplar (Reference Data)

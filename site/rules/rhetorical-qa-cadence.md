@@ -21,7 +21,7 @@ family: punctuation/rhetorical-qa
 - EN: Delete the staged question and state the cause-and-effect directly in one sentence.
 - ZH: 删掉摆拍式设问，直接在一句话里写出原因与结果。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN example: deterministic · `en/core/prose/rhetorical-self-qa` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/rhetorical-self-qa` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 

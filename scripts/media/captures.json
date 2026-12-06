@@ -1,8 +1,8 @@
 {
   "schema": "dislop.media-captures/3",
-  "dislopVersion": "1.3.3",
-  "packageVersion": "1.3.3",
-  "gitHead": "3d1836ca1b0e8e8003e90ed399a9b86b8121d039",
+  "dislopVersion": "1.3.4",
+  "packageVersion": "1.3.4",
+  "gitHead": "05cefd8a077db2516a1ba0846b67c58808373104",
   "env": {
     "COLUMNS": "80",
     "NO_COLOR": "1",

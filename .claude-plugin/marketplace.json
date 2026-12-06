@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official dislop plugin marketplace: pure-doc Agent Skill and Official Cloud MCP.",
-    "version": "1.3.3"
+    "version": "1.3.4"
   },
   "plugins": [
     {
       "name": "dislop",
       "source": "./",
       "description": "Cutting AI slop is real productivity. Pluggable editorial and artifact linter (17 modular Packs across core, modality, and genre rules for docs, web UI, slides, and Office) via pure-doc Skill, offline CLI, local stdio MCP, and Official Cloud MCP.",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "author": {
         "name": "dislop-ai",
         "url": "https://dislop.com"

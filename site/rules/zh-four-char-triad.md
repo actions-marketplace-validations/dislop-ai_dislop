@@ -21,7 +21,7 @@ family: frame/triad
 - EN: Delete all three adjectives; keep only claims backed by a number, failure mode, or configuration option.
 - ZH: 删掉整组四字形容词，只保留有数字、故障边界或配置项支撑的具体事实。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - ZH example: deterministic · `zh/core/prose/four-char-slogan-triad` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

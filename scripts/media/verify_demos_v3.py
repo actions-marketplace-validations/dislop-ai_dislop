@@ -87,12 +87,13 @@ def frames_of(path: Path):
 # ---------------------------------------------------------------------------
 def check_versions(skip_recapture: bool) -> R.Captures:
     pkg = json.loads((ROOT / "package.json").read_text())
-    check(pkg["version"] == "1.3.3", f"package.json version {pkg['version']} != 1.3.3")
+    expected_ver = pkg["version"]
+    check(bool(re.match(r"^\d+\.\d+\.\d+$", expected_ver)), f"invalid package.json version {expected_ver}")
     live = subprocess.run(["node", str(ROOT / "bin" / "dislop.mjs"), "--version"], capture_output=True, text=True).stdout.strip()
-    check(live == "1.3.3", f"bin/dislop.mjs --version -> {live!r}")
+    check(live == expected_ver, f"bin/dislop.mjs --version -> {live!r} != {expected_ver!r}")
     cap = R.Captures()
-    check(cap.data.get("dislopVersion") == "1.3.3", "captures.json dislopVersion != 1.3.3")
-    check(cap.data.get("packageVersion") == "1.3.3", "captures.json packageVersion != 1.3.3")
+    check(cap.data.get("dislopVersion") == expected_ver, f"captures.json dislopVersion != {expected_ver}")
+    check(cap.data.get("packageVersion") == expected_ver, f"captures.json packageVersion != {expected_ver}")
     if not skip_recapture:
         r = subprocess.run(["node", str(MEDIA / "capture_v3_fixtures.mjs"), "--check"], capture_output=True, text=True)
         check(r.returncode == 0, f"captures.json is stale vs live CLI: {r.stderr.strip() or r.stdout.strip()}")

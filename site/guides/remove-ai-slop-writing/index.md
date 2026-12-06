@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.3
+version: 1.3.4
 ---
 
 # How to Remove AI Slop From Writing Without Triggering Second-Order Clichés

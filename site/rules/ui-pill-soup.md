@@ -21,7 +21,7 @@ family: ui/slop-chrome
 - EN: Render metadata as plain tabular text separated by middots (`·`) or hairlines; save one high-contrast label for actionable status.
 - ZH: 将常规元数据改为用间隔号（`·`）或细线分隔的纯文本，仅对需要干预的异常状态保留单枚强调标记。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN and ZH examples: deterministic · `common/modality/web-ui/pill-badge-soup` (Suggestion, moderate) · `npx --yes dislop check page.html --pack common/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)

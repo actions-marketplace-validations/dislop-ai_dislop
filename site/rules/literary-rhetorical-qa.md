@@ -21,7 +21,7 @@ family: punctuation/rhetorical-qa
 - EN: Cut the rhetorical question and describe what actually happened in the scene.
 - ZH: 删掉自问自答的铺陈，直接写现场发生了什么。
 
-## CLI status (v1.3.3)
+## CLI status (v1.3.4)
 - EN example: deterministic · `en/core/prose/rhetorical-self-qa` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/rhetorical-self-qa` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 

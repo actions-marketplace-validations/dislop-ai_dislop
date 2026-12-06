@@ -4,6 +4,11 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.4] - 2026-12-06
+
+### Fixed
+- **npm & PyPI Package README Alignment (`package.json`, `README.md`, `packaging/pypi/README.md`, `tests/packs-and-sdk.test.mjs`)**: Removed `README.zh-CN.md` from `package.json` `files` so `npm publish` sets `readmeFilename` to the English `README.md` on `npmjs.com` instead of overwriting it with the Chinese README, switched `README.md` banner and `v3` demo image URLs to absolute GitHub raw URLs so graphics render cleanly on `npmjs.com`, refreshed `packaging/pypi/README.md` with `uvx dislop demo` and `stdin` quick-start examples, and expanded single-language CI assertions across English documentation.
+
 ## [1.3.3] - 2026-12-06
 
 ### Added

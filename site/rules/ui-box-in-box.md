@@ -21,8 +21,8 @@ family: ui/slop-chrome
 - EN: Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.
 - ZH: 去掉多余的外层描边套盒，改用对齐、留白或单根 1px 分界线组织层级。
 
-## CLI status (v1.3.3)
-- EN and ZH examples: browser workbench only · no v1.3.3 CLI rule
+## CLI status (v1.3.4)
+- EN and ZH examples: browser workbench only · no v1.3.4 CLI rule
 
 ## Exemplar (Reference Data)
 

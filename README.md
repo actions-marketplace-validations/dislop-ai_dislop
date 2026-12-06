@@ -2,14 +2,14 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-    <img src="./assets/banner-light.svg" alt="dislop — Cutting AI slop is real productivity." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="dislop — Cutting AI slop is real productivity." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <strong>English</strong> ·
-  <a href="./README.zh-CN.md">Chinese (zh-CN)</a> ·
+  <a href="https://github.com/dislop-ai/dislop/blob/main/README.zh-CN.md">Chinese (zh-CN)</a> ·
   <a href="https://dislop.com">Workbench</a> ·
   <a href="https://dislop.com/guides/">Guides</a> ·
   <a href="https://dislop.com/rules/">Rule Catalog</a> ·
@@ -31,7 +31,7 @@ printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retr
 ```
 
 <p align="center">
-  <img src="./assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960">
 </p>
 
 ## How It Works
@@ -42,7 +42,7 @@ printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retr
 - `dislop fix --auto` strips verified safe wrappers in one pass, and `dislop verify` compares a revised file against the original or `git HEAD` to verify that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-metric bindings, and direction/polarity stayed intact.
 
 <p align="center">
-  <img src="./assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960">
 </p>
 
 For kernel internals, prompt-injection guards, and config trust boundaries, see [docs/architecture.md](./docs/architecture.md). For custom pack authoring, see [CONTRIBUTING.md](./CONTRIBUTING.md). Pending repo splits are tracked in [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md).
@@ -105,7 +105,7 @@ gemini extensions install https://github.com/dislop-ai/dislop
 npx --yes skills add dislop-ai/dislop --skill dislop
 ```
 
-See [llms-install.md](./llms-install.md) for offline stdio MCP (`dislop-mcp`) and keyless HTTP MCP (`https://dislop.com/mcp`).
+See [llms-install.md](./llms-install.md) for offline stdio MCP (`dislop-mcp`), keyless HTTP MCP (`https://dislop.com/mcp`), and MCP directory listings ([Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dislop) · [Glama Server](https://glama.ai/mcp/servers/dislop-ai/dislop) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.dislop-ai/dislop)).
 
 ## Sample Outputs on `slop-samples/en.md`
 

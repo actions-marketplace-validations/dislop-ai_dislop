@@ -439,9 +439,10 @@ def topbar(lang: str, steps: list[str], windows: list, right_extra: str = "") ->
             parts.append('<span class="sep">·</span>')
         cls = f'on@{a},{b if b is not None else ""}'
         parts.append(f'<span class="st" data-cls="{cls}"><i>{i + 1}</i>{esc(label)}</span>')
+    pkg_ver = json.loads((ROOT / "package.json").read_text())["version"]
     return (
         '<div class="topbar">'
-        f'<div class="brand">{logo_svg()}<span>dislop</span><span class="ver">v1.3.3</span></div>'
+        f'<div class="brand">{logo_svg()}<span>dislop</span><span class="ver">v{esc(pkg_ver)}</span></div>'
         f'<div class="steps">{right_extra}{"".join(parts)}</div>'
         "</div>"
     )
@@ -1694,8 +1695,9 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
 
     cap = Captures()
-    if cap.data.get("dislopVersion") != "1.3.3":
-        print(f"captures.json was taken from {cap.data.get('dislopVersion')}, expected 1.3.3", file=sys.stderr)
+    pkg_ver = json.loads((ROOT / "package.json").read_text())["version"]
+    if cap.data.get("dislopVersion") != pkg_ver:
+        print(f"captures.json was taken from {cap.data.get('dislopVersion')}, expected {pkg_ver}", file=sys.stderr)
         return 1
     only = [s for s in args.only.split(",") if s] or list(SCENES)
     langs = [args.lang] if args.lang else ["en", "zh"]
