@@ -19,6 +19,13 @@ export const LOCAL_MODEL_CATALOG = Object.freeze({
     maxInputTokens: 12000,
     description: "Balanced local model for bilingual EN/ZH editorial suggestions.",
   },
+  "qwen3-4b-instruct-2507": {
+    name: "qwen3-4b-instruct-2507",
+    ollamaTag: "qwen3:4b-instruct-2507-q4_K_M",
+    sizeLabel: "2.5 GB",
+    maxInputTokens: 16000,
+    description: "Apache-2.0 non-thinking 4B local model for higher-precision bilingual checks and rewrites.",
+  },
 });
 
 export const OLLAMA_INSTALL_HINT =

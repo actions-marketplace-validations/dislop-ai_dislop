@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { DislopConfigError, getDislopHomeDir, writeJsonFileSecure } from "../kernel/config.mjs";
+import { extractHostname, isLoopbackHostname } from "../runtime/privacy-gate.mjs";
 import {
   LOCAL_MODEL_CATALOG,
   OLLAMA_INSTALL_HINT,
@@ -71,15 +72,24 @@ export async function runModelCommand(positionals, flags, io = {}) {
 
     const customEndpoint = flags.endpoint || env.DISLOP_LOCAL_MODEL_URL || null;
     const baseUrl = customEndpoint || "http://127.0.0.1:11434/v1";
+    const hostname = extractHostname(baseUrl);
+    if (!hostname || !isLoopbackHostname(hostname)) {
+      throw new DislopConfigError(
+        `Refusing non-loopback endpoint '${baseUrl}' for local model tier. Only localhost/127.0.0.1 are permitted in local mode.`,
+      );
+    }
 
-    // Require Ollama CLI unless running against a custom endpoint or in offline unit test mode
-    if (!env.DISLOP_SKIP_OLLAMA_PULL) {
-      if (!ollama.installed && !customEndpoint) {
+    // Require Ollama CLI unless running against a custom loopback endpoint (e.g. mlx_lm.server / llama-server) or in offline unit test mode
+    if (!env.DISLOP_SKIP_OLLAMA_PULL && !customEndpoint) {
+      if (!ollama.installed) {
         throw new DislopConfigError(
           `Ollama is missing on this machine (required by 'dislop model pull'). ${OLLAMA_INSTALL_HINT}`,
         );
       }
-      if (ollama.installed) {
+      const localShow = spawnSync(ollama.binaryPath, ["show", catalogEntry.ollamaTag], {
+        stdio: "ignore",
+      });
+      if (localShow.status !== 0) {
         stderr.write(`Pulling '${catalogEntry.ollamaTag}' via local Ollama (${ollama.binaryPath})...\n`);
         const pullRes = spawnSync(ollama.binaryPath, ["pull", catalogEntry.ollamaTag], {
           stdio: "inherit",

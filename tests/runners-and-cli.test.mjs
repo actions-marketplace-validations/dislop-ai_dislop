@@ -236,9 +236,25 @@ test("Subcommands (init, login/logout, voice, model, packs, verify, doctor) and 
     assert.equal(await runCli(["model", "pull", "qwen2.5-1.5b-instruct"], ioModelPullMissing), 2);
     assert.match(ioModelPullMissing.getStderr(), /Ollama is missing on this machine/);
 
+    // Custom loopback OpenAI-compatible endpoints (e.g. mlx_lm.server) register without requiring Ollama, while non-loopback is rejected
+    const ioCustomLoopback = { ...makeMemoryIo({ cwd: root, cfgDir }), env: missingOllamaEnv };
+    assert.equal(
+      await runCli(["model", "pull", "custom-mlx-slm", "--endpoint", "http://127.0.0.1:8080/v1"], ioCustomLoopback),
+      0,
+    );
+    assert.equal(await runCli(["model", "rm", "custom-mlx-slm"], makeMemoryIo({ cwd: root, cfgDir })), 0);
+    const ioCustomRemote = { ...makeMemoryIo({ cwd: root, cfgDir }), env: missingOllamaEnv };
+    assert.equal(
+      await runCli(["model", "pull", "custom-mlx-slm", "--endpoint", "https://api.example.com/v1"], ioCustomRemote),
+      2,
+    );
+
     const ioDoctorMissing = { ...makeMemoryIo({ cwd: root, cfgDir }), env: missingOllamaEnv };
     assert.equal(await runCli(["doctor", "--json"], ioDoctorMissing), 0);
     assert.equal(JSON.parse(ioDoctorMissing.getStdout()).localModels.ollamaInstalled, false);
+    const ioModelListJson = { ...makeMemoryIo({ cwd: root, cfgDir }), env: missingOllamaEnv };
+    assert.equal(await runCli(["model", "list", "--json"], ioModelListJson), 0);
+    assert.ok("qwen3-4b-instruct-2507" in JSON.parse(ioModelListJson.getStdout()).catalog);
 
     assert.equal(await runCli(["model", "rm", "qwen2.5-1.5b-instruct"], makeMemoryIo({ cwd: root, cfgDir })), 0);
 
