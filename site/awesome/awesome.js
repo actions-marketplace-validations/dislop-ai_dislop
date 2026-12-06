@@ -69,7 +69,7 @@ const I18N = {
     "nav.rules": "Rules",
     "nav.github": "GitHub ★",
     "awesome.exportLabel": "For agents and scripts:",
-    "triage.h1": "Catch hard bugs locally or in CI",
+    "triage.h1": "Catch delivery Defects locally or in CI",
     "triage.p1": "Start with deterministic linters (dislop, Vale, textlint) that flag exact lines with zero LLM calls.",
     "triage.a1": "Compare linters vs. skills →",
     "triage.h2": "Steer your agent before it drafts",

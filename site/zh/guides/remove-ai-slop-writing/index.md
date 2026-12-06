@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # 中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话
@@ -45,7 +45,7 @@ trap: 本次网关改造不是一次简单升级，而是稳定性的底气：�
 good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,000 QPS，上游超时 2 秒自动降级。
 ```
 
-![dislop 浏览器工作台离线对照：依次切换原稿、二阶 AI 腔与改干净版本，实时对齐右侧批注](/assets/demos/workbench-live-zh-v2-poster.png)
+![dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异](/assets/demos/workbench-live-zh-v3-poster.png)
 
 ## 3. 长文写作不靠后改，靠先换骨架
 
@@ -58,11 +58,15 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
 | 产品/技术说明 | 能做什么与支持格式 → 明确不做什么 → 常见报错与退出码 → 最小可运行命令 |
 | 随笔/现场笔记 | 具体时间、地点和实物细节 → 当事人原话或观察 → 停在最后一个具体画面上 |
 
-如果想把整套中文规则直接跑在自己手头的 Markdown 或 Word 上，在终端运行：
+如果想把整套中文规则跑在本地文稿上、自动清理安全寒暄壳并核对改后数字，在终端运行：
 
 ```bash
 npx --yes dislop check draft.md --no-llm
+npx --yes dislop fix draft.md --auto --no-llm
+npx --yes dislop verify --git HEAD draft.md
 ```
+
+![dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0](/assets/demos/fix-verify-zh-v3-poster.png)
 
 ## 常见问题
 

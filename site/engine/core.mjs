@@ -509,6 +509,9 @@ export function resolveEffectivePack(packId, packsById, config = {}) {
     Object.assign(mergedThresholds, p.thresholds || {});
     for (const rule of p.rules || []) {
       const override = config?.rules?.[rule.id];
+      if (rule.optInOnly && !override) {
+        continue;
+      }
       if (override === "off" && rule.tier !== "invariant") {
         rulesById.delete(rule.id);
         continue;
@@ -1990,7 +1993,7 @@ function probeZhMegaSentence(proseText, rawText) {
 }
 
 const UNSOURCED_STAT_MEASUREMENT_RE =
-  /(?:从|由)\s*\d[\d.,]*\S{0,8}(?:到|至|降到|降至|升至|压缩至|缩减至)\s*\d|\bfrom\s+\d[\d.,]*\S{0,8}\s+to\s+\d|(?<![A-Za-z0-9_])(?:n\s*=\s*\d+|benchmark|dataset|sample|audit|log|metric|F1|FPR|Recall|Precision|p95|p99|SLA|SLO|RPO|RTO|uptime|availability|contract|CPU|RAM|memory|disk|coverage|confidence|threshold|CI|eval)(?![A-Za-z0-9_])|(?:实测|压测|基准|抽样|样本|日志|监控|报表|账单|测试集|留出集|置信|阈值|覆盖率|分位|召回|误报|命中|耗时|延迟|错误率|成功率|一致率|配额|折扣|比例|占比|权重|可用率|可用性|增长率|合同|协议|条款)/i;
+  /(?:从|由)\s*\d[\d.,]*\S{0,8}(?:到|至|降到|降至|升至|压缩至|缩减至)\s*\d|\bfrom\s+\d[\d.,]*\S{0,8}\s+to\s+\d|(?<![A-Za-z0-9_])(?:n\s*=\s*\d+|benchmark|dataset|sample|audit|log|metric|F1|FPR|Recall|Precision|p95|p99|SLA|SLO|RPO|RTO|uptime|availability|contract|CPU|RAM|memory|disk|coverage|confidence|threshold|CI|eval)(?![A-Za-z0-9_])|(?:同比|环比|实测|压测|基准|抽样|样本|日志|监控|报表|账单|测试集|留出集|置信|阈值|覆盖率|分位|召回|误报|命中|耗时|延迟|错误率|成功率|一致率|配额|折扣|比例|占比|权重|可用率|可用性|增长率|合同|协议|条款)/i;
 
 const UNSOURCED_STAT_DIRECTIVE_RE =
   /^\s*(?:Set|Configure|Keep|Ensure|Allow|Leave|Pass|Use|Pick|Select|Adjust|Limit|Clamp|Require|设置|保持|确保|调整|限制|允许|预留)\b|(?:must|should|need\s+to)\s+be\s+(?:at\s+least|no\s+more\s+than|under|over)\b/i;
@@ -3443,9 +3446,11 @@ export function makeFinding({
     revisionAvoid: rule.revisionAvoid || null,
     fixStrategy,
   });
+  const kind = (rule.kind === "defect" && severity !== "info") || tier === "invariant" || severity === "error" ? "defect" : "suggestion";
   return {
     fingerprint,
     ruleId: rule.id,
+    kind,
     tier,
     severity,
     confidence,

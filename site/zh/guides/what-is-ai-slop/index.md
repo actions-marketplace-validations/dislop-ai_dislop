@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # 什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱
@@ -42,7 +42,7 @@ good: 这次改造给队列分了级，一线运维团队的故障恢复时间�
 
 第二句 `trap` 里把抽象黑话全删掉了，但读起来依然像推广文案，原因就在“这不是……而是……”把正常技术事实硬拔成了空口号。
 
-![dislop 检查上线说明三步对照：标出 AI 寒暄与空话、拦下二阶口号、改干净后退出码 0](/assets/demos/proof-cycle-zh-v2-poster.png)
+![dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异](/assets/demos/workbench-live-zh-v3-poster.png)
 
 ## 3. 先查哪一层最省时间
 

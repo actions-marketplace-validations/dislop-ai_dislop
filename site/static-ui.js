@@ -166,17 +166,39 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 
+  function hydrateStaticDemoCard(card) {
+    if (!card || card.getAttribute("data-demo-hydrated") === "1") return;
+    var poster = card.querySelector("source[data-demo-poster]");
+    var webp = card.querySelector("source[data-demo-webp]");
+    var img = card.querySelector("img[data-demo-gif]");
+    if (poster && poster.getAttribute("data-lazy-srcset")) {
+      poster.srcset = poster.getAttribute("data-lazy-srcset");
+    }
+    if (webp && webp.getAttribute("data-lazy-srcset")) {
+      webp.srcset = webp.getAttribute("data-lazy-srcset");
+    }
+    if (img && img.getAttribute("data-lazy-src")) {
+      img.src = img.getAttribute("data-lazy-src");
+    }
+    card.setAttribute("data-demo-hydrated", "1");
+    var btn = card.querySelector("[data-demo-toggle]");
+    if (prefersReducedMotion && btn) {
+      setStaticDemoPaused(btn, true);
+    }
+  }
+
   function setStaticDemoPaused(btn, paused) {
     var slug = btn.getAttribute("data-demo-toggle");
     var card = btn.closest("[data-demo-card]");
     if (!slug || !card) return;
     var prefix = card.getAttribute("data-demo-prefix") || "./";
     var cardLang = card.getAttribute("data-demo-lang") || lang;
-    var ver = card.getAttribute("data-demo-ver") || "v2";
+    var ver = card.getAttribute("data-demo-ver") || "v3";
     var poster = card.querySelector('source[data-demo-poster="' + slug + '"]');
     var webp = card.querySelector('source[data-demo-webp="' + slug + '"]');
     var img = card.querySelector('img[data-demo-gif="' + slug + '"]');
     var base = prefix + "assets/demos/" + slug + "-" + cardLang + "-" + ver;
+    card.setAttribute("data-demo-hydrated", "1");
     if (poster) poster.media = paused ? "(prefers-reduced-motion: reduce)" : "not all";
     if (webp) webp.srcset = paused ? base + "-poster.png" : base + ".webp";
     if (img) img.src = paused ? base + "-poster.png" : base + ".gif";
@@ -194,7 +216,8 @@
   }
 
   document.querySelectorAll("[data-demo-toggle]").forEach(function (btn) {
-    if (prefersReducedMotion) setStaticDemoPaused(btn, true);
+    var card = btn.closest("[data-demo-card]");
+    if (prefersReducedMotion && (!card || !card.hidden)) setStaticDemoPaused(btn, true);
     btn.addEventListener("click", function () {
       var paused = btn.getAttribute("aria-pressed") === "true";
       setStaticDemoPaused(btn, !paused);
@@ -252,7 +275,10 @@
     });
     var demoTabs = wireTabs(demoRail, "data-demo-select", function (slug) {
       Array.prototype.forEach.call(demoGrid.querySelectorAll("[data-demo-card]"), function (card) {
-        card.classList.toggle("is-active-demo", card.getAttribute("data-demo-card") === slug);
+        var active = card.getAttribute("data-demo-card") === slug;
+        card.hidden = !active;
+        card.classList.toggle("is-active-demo", active);
+        if (active) hydrateStaticDemoCard(card);
       });
     });
     if (demoTabs) {

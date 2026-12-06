@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks
@@ -42,7 +42,7 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.
 
 Notice that `trap` removed every obvious buzzword, yet the added contrast slogan (`This isn't just...`) still reads like generated marketing copy.
 
-![dislop three-state check: flagging chatbot greeting and filler, catching a 2nd-order slogan, and passing with exit code 0](/assets/demos/proof-cycle-en-v2-poster.png)
+![dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff](/assets/demos/workbench-live-en-v3-poster.png)
 
 ## 3. A practical order for cleaning drafts
 

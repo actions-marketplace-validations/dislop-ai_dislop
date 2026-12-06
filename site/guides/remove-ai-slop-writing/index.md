@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # How to Remove AI Slop From Writing Without Triggering Second-Order Clichés
@@ -47,7 +47,7 @@ trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```
 
-![dislop browser workbench checking draft, 2nd-order slop trap, and clean version with 5-axis telemetry](/assets/demos/workbench-live-en-v2-poster.png)
+![dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff](/assets/demos/workbench-live-en-v3-poster.png)
 
 ## 3. Better structures before you draft
 
@@ -60,11 +60,15 @@ If you draft with an agent, pick an explicit structural skeleton upfront instead
 | Technical Spec | capability table → explicit non-goals → failure modes & exit codes → minimal command |
 | Field Note | time, place, and physical detail → direct quote or observation → stop on the last concrete detail |
 
-Run deterministic prose and cadence checks locally before publishing:
+Run deterministic prose checks, strip safe wrappers, and verify that every number and unit stayed intact before publishing:
 
 ```bash
 npx --yes dislop check draft.md --no-llm
+npx --yes dislop fix draft.md --auto --no-llm
+npx --yes dislop verify --git HEAD draft.md
 ```
+
+![dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit](/assets/demos/fix-verify-en-v3-poster.png)
 
 ## FAQ
 

@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: business-doc
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Task Bundle: Business Brief & Technical Proposal
@@ -17,7 +17,7 @@ Use this bundle when auditing or revising PRDs, architecture specs, memos, Word 
 
 ## 2. Active Rules
 
-The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.2 CLI does with its example.
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.3 CLI does with its example.
 
 ### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
@@ -60,6 +60,6 @@ good: 本次改造按问题紧急度拆分工单队列，一线客服首次响�
 npx --yes dislop check brief.md --genre tech-doc --no-llm
 ```
 
-This mounts the v1.3.2 packs `common/core/artifact-qa`, the language-matched `core/artifact-qa` and `core/prose` packs, and `en/genre/tech-doc` or `zh/genre/tech-doc`. Rules marked workbench-only on their cards are checked in the browser workbench instead.
+This mounts the v1.3.3 packs `common/core/artifact-qa`, the language-matched `core/artifact-qa` and `core/prose` packs, and `en/genre/tech-doc` or `zh/genre/tech-doc`. Rules marked workbench-only on their cards are checked in the browser workbench instead.
 
 Deep dives: [Workbench preset `business-brief`](../packs/business-brief.md) · [Deletion Test](../methodology/deletion-test.md) · [Skill](../tools/skill.md)

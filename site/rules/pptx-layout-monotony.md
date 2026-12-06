@@ -21,7 +21,7 @@ family: deck/cadence
 - EN: Convert comparative bullet slides into a structured table, timeline, or metric chart to break monotonous pacing.
 - ZH: 把其中对比或趋势类的要点页改成双栏对照表、流程图或数据图表，打破连页同版式。
 
-## CLI status (v1.3.2)
+## CLI status (v1.3.3)
 - EN and ZH examples: file check (.pptx), semantic, needs a model · prompt rule `common/modality/slide-deck/repetitive-slide-skeleton` · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --engine byok`
 
 ## Exemplar (Reference Data)

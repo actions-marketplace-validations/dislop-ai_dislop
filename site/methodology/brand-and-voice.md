@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Voice, Copy, and Visual Guide
 
-[简体中文](https://github.com/dislop-ai/dislop/blob/main/docs/brand-and-voice-guide.zh-CN.md) · [Product Brief](./product-brief.md)
+[Chinese (zh-CN)](https://github.com/dislop-ai/dislop/blob/main/docs/brand-and-voice-guide.zh-CN.md) · [Product Brief](./product-brief.md)
 
-One rule covers every public word in `dislop`—the website, READMEs, CLI help, and release notes: **write like the person who built the tool talking to a colleague. Plain, relaxed, direct.** Public slogans (`Cutting AI slop is real productivity.` / `去 AI 味才是真正的生产力！`), positioning, target users, selling points, and one-sentence pitch follow [PRODUCT.md](./product-brief.md).
+One rule covers every public word in `dislop`—the website, READMEs, CLI help, and release notes: **write like the person who built the tool talking to a colleague. Plain, relaxed, direct.** Public slogans (`Cutting AI slop is real productivity.` in English; see the [Chinese edition](https://github.com/dislop-ai/dislop/blob/main/docs/brand-and-voice-guide.zh-CN.md) for the localized slogan), positioning, target users, selling points, and one-sentence pitch follow [PRODUCT.md](./product-brief.md).
 
 Do not sound corporate, do not try to impress or please the reader, and do not dress the tool up in a literary persona.
 
@@ -42,7 +42,7 @@ No metaphors, no quotable mic-drop at the end, and no three-way parallel bundle.
 We aim for the plain clarity of **ASD-STE100** (Simplified Technical English) in most sentences while keeping a casual, unpretentious tone. Combined with structural cuts from `stop-slop`, we follow six rules:
 
 1. **One thought per sentence, with uneven lengths.** If a sentence binds two or three claims with semicolons or symmetrical clauses, split it.
-2. **Use the same plain word for the same thing.** Do not rotate synonyms to sound lively. Stick to plain labels across the whole product: `hard bug`, `warning`, `passed`, `rejected`, `Awesome list`.
+2. **Use the same plain word for the same thing.** Do not rotate synonyms to sound lively. Stick to plain Dual-Track labels across the whole product: `Defect`, `Suggestion`, `passed`, `rejected`, `Awesome list`.
 3. **Cut every pull-quote closer and roleplay metaphor.** If a line sounds like a poster slogan or a costumed persona (`Pass for press`, `the pen stays in your hand`, `the sheet is set by machine`), delete it or rewrite it flat.
 4. **Start with something concrete.** Open with an actual draft, file, number, or command instead of throat-clearing background.
 5. **State limits plainly.** Unreadable archives and unshipped work (like code AST linting) are marked as skipped or not built yet.
@@ -77,8 +77,8 @@ Use `--pen` (`#F04438`) on the logo loop and thick drawn strokes in both light a
 
 Two mark styles stay readable without color:
 
-- Red solid underline (`2px solid`, `#FEF3F2` wash): AI delivery artifact (`hard bug` in UI prose, `error` in CLI/JSON badges)
-- Blue dashed underline (`1.5px dashed`, `#EFF4FF` wash): cliché or template warning (`warning` / `info`)
+- Red solid underline (`2px solid`, `#FEF3F2` wash): AI delivery artifact (`Defect` across UI and CLI/JSON, `error | warning`)
+- Blue dashed underline (`1.5px dashed`, `#EFF4FF` wash): cliché or template note (`Suggestion` across UI and CLI/JSON, `strong | moderate | hint`)
 
 ---
 
@@ -88,7 +88,7 @@ When `dislop` publishes automated social cards, benchmark summaries, or release 
 
 Keep automated cards and captions plain:
 
-1. **Show the verbatim text with its marks**: Frame a crisp `0px`-radius white sheet (`#FFFFFF`) on the dark charcoal stage (`#14171A`). Render the real input prose, HTML snippet, or slide XML with live `dislop check` marks (`#F04438` *dele* loop on deletable chat wrappers, solid red underline on other `core` hard bugs, dashed blue underline on style warnings) measured directly to the text span.
+1. **Show the verbatim text with its marks**: Frame a crisp `0px`-radius white sheet (`#FFFFFF`) on the dark charcoal stage (`#14171A`). Render the real input prose, HTML snippet, or slide XML with live `dislop check` marks (`#F04438` *dele* loop on deletable chat wrappers, solid red underline on other `Defect` items, dashed blue underline on `Suggestion` items) measured directly to the text span.
 2. **Keep the dele mark (`₰`) as the only visual signature**: `dislop` never speaks in first person (`"I"`), never uses a mascot, and never scolds the reader. Any dry humor comes from letting verbatim AI leftovers—including `dislop`'s own retired drafts—sit under the *dele* mark without commentary.
 3. **State what went in, what came out, and the command—then stop**: Name the concrete input file, commit, or setup (`30` drafts across `4` upstream `SKILL.md` prompts on `gemini-3.5-flash`). Give the verbatim surviving defect or count (`4/4` standalone runs left dead `href="#"` in HTML). Give the plain reason or reproducible command (`npx --yes dislop check . --no-llm`), and end there without a closing moral.
 4. **Hard bans on outward copy**: No rhetorical-question openers (`?` in line 1), no exclamation hype (outside the official Chinese slogan), no transition glue, an explicit `EXAMPLE` badge on every constructed snippet (live benchmark cards cite commit + task ID instead), and an upfront self-scoring note whenever citing pass rates scored with `dislop`'s own rules.
@@ -103,8 +103,8 @@ Before merging changes to the website, README, CLI help, or release notes:
 2. Did you cram three features into one balanced semicolon or parallel sentence? Split it.
 3. Is there a quotable pull-quote sentence at the end of a paragraph? Cut it.
 4. Is the tool wearing a roleplay costume (`Pass for press`, `the pen stays in your hand`)? Say it plainly.
-5. Does the same concept (`hard bug` / `warning` / `passed`) use the same plain name everywhere on the page?
+5. Does the same concept (`Defect` / `Suggestion` / `passed`) use the same plain name everywhere on the page?
 6. Are English and Chinese strictly separated (no Chinese in EN examples, no English in ZH examples)?
-7. Does `dislop check <file> --no-llm --fail-on warning` pass with 0 findings, and keep body prose free of `!`, emojis, and `finding(s)` (the official Chinese slogan `去 AI 味才是真正的生产力！` keeps its original `！`)?
+7. Does `dislop check <file> --no-llm --fail-on warning` pass with 0 findings, and keep body prose free of `!`, emojis, and `finding(s)` (the official Chinese slogan in `brand-and-voice-guide.zh-CN.md` keeps its original full-width exclamation mark)?
 
 The machine-readable voice config lives at [docs/brand/voice.json](https://github.com/dislop-ai/dislop/blob/main/docs/brand/voice.json) (`dislop.voice/1`, `v1.0.0`).

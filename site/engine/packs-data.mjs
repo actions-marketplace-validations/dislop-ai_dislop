@@ -72,6 +72,7 @@ export const PACKS_BY_ID = {
         "id": "en-cliche-lexicon",
         "tier": "taste",
         "severity": "info",
+        "optInOnly": true,
         "family": "lexicon/cliche",
         "probe": "regex",
         "zones": [
@@ -843,6 +844,7 @@ export const PACKS_BY_ID = {
     "rules": [
       {
         "id": "unfilled-placeholder",
+        "kind": "defect",
         "tier": "invariant",
         "severity": "error",
         "family": "hygiene/placeholder",
@@ -890,6 +892,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "chatbot-artifact",
+        "kind": "defect",
         "tier": "invariant",
         "severity": "error",
         "family": "hygiene/chat-residue",
@@ -945,6 +948,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "markdown-leak",
+        "kind": "defect",
         "tier": "invariant",
         "severity": "error",
         "family": "hygiene/markdown-leak",
@@ -975,6 +979,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "ui-dead-control",
+        "kind": "defect",
         "tier": "invariant",
         "severity": "error",
         "family": "ui/dead-control",
@@ -1096,6 +1101,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "slide-autofit-shrink",
+        "kind": "defect",
         "tier": "taste",
         "severity": "warning",
         "family": "deck/density",
@@ -1373,6 +1379,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "svg-layout-slop",
+        "kind": "defect",
         "tier": "taste",
         "severity": "warning",
         "family": "graphic/svg-structure",
@@ -1401,6 +1408,7 @@ export const PACKS_BY_ID = {
       },
       {
         "id": "image-ai-workflow-residue",
+        "kind": "defect",
         "tier": "taste",
         "severity": "warning",
         "family": "graphic/image-residue",

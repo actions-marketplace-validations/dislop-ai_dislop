@@ -21,8 +21,8 @@ family: lexicon/cliche
 - EN: If you delete this modifier, which concrete mechanism, metric, or trade-off disappears? State that fact directly.
 - ZH: 如果删掉这个修饰语，读者会少知道哪项机制、指标或取舍？直接写出那项事实。
 
-## CLI status (v1.3.2)
-- EN and ZH examples: browser workbench only · no v1.3.2 CLI rule
+## CLI status (v1.3.3)
+- EN and ZH examples: browser workbench opt-in preview only (`#try=en-cliche-lexicon`) · off by default on pasted drafts and no v1.3.3 CLI rule
 
 ## Exemplar (Reference Data)
 

@@ -21,7 +21,7 @@ family: evidence/compliance
 - EN: Replace absolute promises with verifiable scope, encryption/audit standards, or contracted SLA numbers.
 - ZH: 删掉绝对化极限词，改写为具体的加密协议、审计认证编号或合同约定的 SLA 指标。
 
-## CLI status (v1.3.2)
+## CLI status (v1.3.3)
 - EN example: deterministic · `en/genre/tech-doc/unsubstantiated-absolute` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/genre/tech-doc --no-llm`
 - ZH example: deterministic · `zh/genre/tech-doc/unsubstantiated-absolute` (Suggestion, strong) · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --no-llm`
 

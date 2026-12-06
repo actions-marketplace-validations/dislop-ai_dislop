@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮
@@ -45,7 +45,7 @@ good:
 
 对于内联 SVG 图解，还常出现两个漏掉的工程细节：大画布没写 `viewBox`（窄屏直接被截断）、或者两个 `<text>` 坐标挤在一起重叠。检查器会在交付前直接标出具体行号。
 
-![网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式](/assets/demos/ui-slop-zh-v2-poster.png)
+![网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式](/assets/demos/ui-slop-zh-v3-poster.png)
 
 ## 3. 在项目里建立“不靠 AI 模板”的视觉底线
 

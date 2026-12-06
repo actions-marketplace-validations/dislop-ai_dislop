@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions
@@ -55,7 +55,7 @@ Auto-discovery metadata is published at `https://dislop.com/.well-known/mcp/serv
 
 For 30 monthly credits on cloud review and rewrite tools, set `"url": "https://dislop.com/mcp/oauth"` on hosts that support OAuth 2.1, or keep `/mcp` and add `"headers": { "Authorization": "Bearer dslp_..." }` with a free token.
 
-![Coding Agent + CI loop: loading pure-Markdown SKILL.md, gating PR diff with exit 1, and running dislop verify](/assets/demos/agent-workflow-en-v2-poster.png)
+![Agent workflow loop: Stop hook setup, PR diff gate exit 1, auto-fix, and re-check exit 0](/assets/demos/agent-workflow-en-v3-poster.png)
 
 ## 3. Gate pull requests incrementally in GitHub Actions
 
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.2
+      - uses: dislop-ai/dislop@v1.3.3
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error
@@ -86,7 +86,7 @@ npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on wa
 
 To keep this per directory instead of on the command line, set `genre` in a `.dislop.json` `overrides` entry for those paths.
 
-![dislop CLI offline check failing with exit code 1 on draft and passing with exit code 0 after cleanup](/assets/demos/cli-check-en-v2-poster.png)
+![dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup](/assets/demos/cli-check-en-v3-poster.png)
 
 ## FAQ
 

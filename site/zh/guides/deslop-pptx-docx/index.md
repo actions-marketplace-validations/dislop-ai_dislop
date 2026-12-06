@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-11-23
-version: 1.3.2
+version: 1.3.3
 ---
 
 # AI 生成的 PPT 和 Word 怎么去模板味：字墙、自动缩字和伪结论标题排查教程
@@ -35,7 +35,7 @@ good: ## 三季度新客首周流失率从 34% 降至 19%
 
 `trap` 里把过程标签换成了“增长飞轮”这种黑话口号，结果反而把最关键的 `34% -> 19%` 数字弄丢了。
 
-![dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙、68% 缩排和过程标题后改为结论页](/assets/demos/deck-office-zh-v2-poster.png)
+![dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙和 68% 缩排后改为结论页](/assets/demos/deck-office-zh-v3-poster.png)
 
 ## 2. 本地零上传检查 Word、PPT 和 PDF
 

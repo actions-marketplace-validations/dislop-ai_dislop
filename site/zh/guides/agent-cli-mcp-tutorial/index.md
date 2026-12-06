@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # 把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程
@@ -55,7 +55,7 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 
 想每月用 30 额度调用云端审校与改稿工具：支持 OAuth 2.1 的客户端把地址改成 `"url": "https://dislop.com/mcp/oauth"`；其他客户端保留 `/mcp`，再加上 `"headers": { "Authorization": "Bearer dslp_..." }` 填入免费密钥。
 
-![Agent 闭环工作流：加载 SKILL.md、增量门禁退出码 1、修复后 dislop verify 通过](/assets/demos/agent-workflow-zh-v2-poster.png)
+![Agent 闭环工作流：初始化钩子、增量门禁退出码 1、自动修复后复检退出码 0](/assets/demos/agent-workflow-zh-v3-poster.png)
 
 ## 3. 在 Git 钩子与 GitHub Actions 里做增量门禁
 
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.2
+      - uses: dislop-ai/dislop@v1.3.3
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error
@@ -86,7 +86,7 @@ npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on wa
 
 也可以不在命令行里传参，改在 `.dislop.json` 的 `overrides` 里给这些目录配上 `genre`。
 
-![dislop CLI 本地离线检查：原稿退出码 1 与清理后退出码 0](/assets/demos/cli-check-zh-v2-poster.png)
+![dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0](/assets/demos/cli-check-zh-v3-poster.png)
 
 ## 常见问题
 

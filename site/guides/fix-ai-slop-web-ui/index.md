@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons
@@ -45,7 +45,7 @@ good:
 
 For inline `<svg>` diagrams, check two additional failure modes: large canvases missing an explicit `viewBox` (which clip on mobile) and overlapping `<text>` coordinates.
 
-![Web UI audit flagging purple-pink gradients, pill soup, prompt-echo badges, and dead href='#' buttons before switching to a 1px paper sheet](/assets/demos/ui-slop-en-v2-poster.png)
+![Web UI audit flagging purple-pink gradients, pill soup, prompt-echo badges, and dead href='#' buttons before switching to a 1px paper sheet](/assets/demos/ui-slop-en-v3-poster.png)
 
 ## 3. Keep pages grounded without heavy frameworks
 

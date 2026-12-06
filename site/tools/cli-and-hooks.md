@@ -1,13 +1,16 @@
 ---
 content-type: reference-data
-version: 1.3.2
+version: 1.3.3
 ---
 
-# CLI, Git Diff, Hooks & CI (`v1.3.2`)
+# CLI, Git Diff, Hooks & CI (`v1.3.3`)
 
 ## Node.js 20+ Micro-Kernel (Shipped, Zero Dependencies)
 
 ```bash
+# Run a 3-second zero-clone showcase (check -> fix -> Fact Gate)
+npx --yes dislop demo
+
 # Check a folder offline (Exits 1 on unresolved Defect: error; Suggestions Exit 0)
 npx --yes dislop check .
 

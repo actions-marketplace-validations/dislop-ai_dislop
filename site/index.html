@@ -75,7 +75,7 @@
       "name": "dislop",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows, Web",
-      "softwareVersion": "1.3.2",
+      "softwareVersion": "1.3.3",
       "url": "https://dislop.com/",
       "image": "https://dislop.com/assets/og-card.png",
       "installUrl": "https://www.npmjs.com/package/dislop",
@@ -146,7 +146,7 @@
       <a class="brand-lockup" href="#top">
         <img src="./assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop linter</span> · <span class="brand-ver">v1.3.2</span></span>
+        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop linter</span> · <span class="brand-ver">v1.3.3</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -210,8 +210,8 @@
               <!-- dislop-quote-end -->
               <div id="hero-proof-feedback">
                 <ul class="hero-proof-notes">
-                  <li><span class="hero-note-dot is-error"></span><span><strong>Hard bug: </strong>Unfilled docs placeholder at the end. Add the link or delete the token.</span></li>
-                  <li><span class="hero-note-dot is-warn"></span><span><strong>Warning: </strong>Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly.</span></li>
+                  <li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>Unfilled docs placeholder at the end. Add the link or delete the token.</span></li>
+                  <li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly.</span></li>
                 </ul>
               </div>
             </div>
@@ -513,7 +513,7 @@ Dislop this PDF — both copy and visual layout.
               <a class="endpoint-path" href="./llms.txt">/llms.txt</a>
               <div class="endpoint-desc" data-i18n="ep.llms">Entry index for agents</div>
             </div>
-            <span class="endpoint-meta">3.3 KB · ~849 tok</span>
+            <span class="endpoint-meta">3.4 KB · ~864 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
@@ -527,7 +527,7 @@ Dislop this PDF — both copy and visual layout.
               <a class="endpoint-path" href="./.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>
               <div class="endpoint-desc" data-i18n="ep.mcpCard">MCP server discovery card (10 tools)</div>
             </div>
-            <span class="endpoint-meta">1.6 KB · ~418 tok</span>
+            <span class="endpoint-meta">1.7 KB · ~436 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
@@ -590,7 +590,7 @@ Dislop this PDF — both copy and visual layout.
               <a class="endpoint-path" href="./methodology/brand-and-voice.md">/methodology/brand-and-voice.md</a>
               <div class="endpoint-desc" data-i18n="ep.method">Voice &amp; design guide</div>
             </div>
-            <span class="endpoint-meta">10.2 KB · ~2624 tok</span>
+            <span class="endpoint-meta">10.4 KB · ~2670 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
@@ -668,27 +668,27 @@ Dislop this PDF — both copy and visual layout.
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Recorded from real files, HTML, decks, and CI</h2>
-          <p class="section-desc" data-i18n="demos.desc">Recorded offline from the same rule engine. Click any clip to pause on a frame.</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Recorded from real files, Fact Gate, HTML, and decks</h2>
+          <p class="section-desc" data-i18n="demos.desc">Recorded offline from the v1.3.3 engine. Click any clip to pause on a frame.</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="Choose a demo scene" hidden>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">CLI gate</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Fix &amp; Fact Gate</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">Web UI</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">PPTX &amp; DOCX</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-agent-workflow" aria-selected="false" aria-controls="demo-card-agent-workflow" tabindex="-1" data-demo-select="agent-workflow"><span data-i18n="demos.tab6">Agent + CI</span></button>
         </div>
 
         <div class="demos-grid">
-        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check">
+        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check" data-demo-ver="v3" data-demo-hydrated="1">
           <div class="demo-media">
             <button type="button" class="demo-media-surface" data-demo-toggle="cli-check" aria-pressed="false" aria-label="Pause animation">
               <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/cli-check-en-v2-poster.png" data-demo-poster="cli-check">
-                <source type="image/webp" srcset="./assets/demos/cli-check-en-v2.webp" data-demo-webp="cli-check">
-                <img src="./assets/demos/cli-check-en-v2.gif" alt="dislop CLI offline check: exit code 1 on draft and exit code 0 after cleanup" width="920" height="460" loading="lazy" decoding="async" data-demo-gif="cli-check">
+                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/cli-check-en-v3-poster.png" data-demo-poster="cli-check">
+                <source type="image/webp" srcset="./assets/demos/cli-check-en-v3.webp" data-demo-webp="cli-check">
+                <img src="./assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="cli-check">
               </picture>
             </button>
           </div>
@@ -696,17 +696,35 @@ Dislop this PDF — both copy and visual layout.
             <div class="demo-cap-head">
               <strong class="demo-cap-title" data-i18n="demos.c2Title">Offline CLI gate: deterministic Defects block CI</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">Runs dislop check --no-llm locally: objective Defect: error hits exit 1 to block CI, while editorial Suggestions always exit 0.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">Runs dislop check --no-llm locally: objective Defect: error returns exit 1 to block CI, while editorial Suggestions always exit 0.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop">
+        <figure class="demo-card" id="demo-card-fix-verify" data-demo-card="fix-verify" data-demo-ver="v3" hidden>
+          <div class="demo-media">
+            <button type="button" class="demo-media-surface" data-demo-toggle="fix-verify" aria-pressed="false" aria-label="Pause animation">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/fix-verify-en-v3-poster.png" data-demo-poster="fix-verify">
+                <source type="image/webp" data-lazy-srcset="./assets/demos/fix-verify-en-v3.webp" data-demo-webp="fix-verify">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="fix-verify">
+              </picture>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            <div class="demo-cap-head">
+              <strong class="demo-cap-title" data-i18n="demos.c3Title">Safe auto-fix &amp; Fact Gate: strip wrappers, catch dropped metrics</strong>
+            </div>
+            <span class="demo-cap-desc" data-i18n="demos.c3Desc">dislop fix --auto strips safe wrappers in one pass, and dislop verify blocks drifted rewrites with exit 1 whenever a number or unit disappears.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop" data-demo-ver="v3" hidden>
           <div class="demo-media">
             <button type="button" class="demo-media-surface" data-demo-toggle="ui-slop" aria-pressed="false" aria-label="Pause animation">
               <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/ui-slop-en-v2-poster.png" data-demo-poster="ui-slop">
-                <source type="image/webp" srcset="./assets/demos/ui-slop-en-v2.webp" data-demo-webp="ui-slop">
-                <img src="./assets/demos/ui-slop-en-v2.gif" alt="UI template slop check: flagging AI gradient, pill wall, and dead href='#' control" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
+                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/ui-slop-en-v3-poster.png" data-demo-poster="ui-slop">
+                <source type="image/webp" data-lazy-srcset="./assets/demos/ui-slop-en-v3.webp" data-demo-webp="ui-slop">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/ui-slop-en-v3.gif" alt="UI template slop check: flagging AI gradient, pill wall, and dead href='#' control" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
               </picture>
             </button>
           </div>
@@ -714,17 +732,17 @@ Dislop this PDF — both copy and visual layout.
             <div class="demo-cap-head">
               <strong class="demo-cap-title" data-i18n="demos.c4Title">Web UI audit: strip gradients &amp; dead controls</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c4Desc">Flags indigo-purple gradients, prompt-echo badges, pill walls, and dead href='#' buttons before switching to a 1px paper sheet.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c4Desc">Flags purple-pink gradients, prompt-echo badges, pill walls, and dead href='#' links before switching to a 1px paper card.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office">
+        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office" data-demo-ver="v3" hidden>
           <div class="demo-media">
             <button type="button" class="demo-media-surface" data-demo-toggle="deck-office" aria-pressed="false" aria-label="Pause animation">
               <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/deck-office-en-v2-poster.png" data-demo-poster="deck-office">
-                <source type="image/webp" srcset="./assets/demos/deck-office-en-v2.webp" data-demo-webp="deck-office">
-                <img src="./assets/demos/deck-office-en-v2.gif" alt="dislop auditing quarterly-review.pptx for markdown leaks, word walls, autofit shrink, and process titles" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
+                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/deck-office-en-v3-poster.png" data-demo-poster="deck-office">
+                <source type="image/webp" data-lazy-srcset="./assets/demos/deck-office-en-v3.webp" data-demo-webp="deck-office">
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/deck-office-en-v3.gif" alt="dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
               </picture>
             </button>
           </div>
@@ -732,25 +750,7 @@ Dislop this PDF — both copy and visual layout.
             <div class="demo-cap-head">
               <strong class="demo-cap-title" data-i18n="demos.c5Title">PPTX &amp; DOCX audit: catch walls &amp; shrunk text</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c5Desc">Unpacks .pptx slides locally to flag raw Markdown bold syntax, word walls, 68% autofit shrink, and process titles.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="demo-card" id="demo-card-agent-workflow" data-demo-card="agent-workflow">
-          <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="agent-workflow" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/agent-workflow-en-v2-poster.png" data-demo-poster="agent-workflow">
-                <source type="image/webp" srcset="./assets/demos/agent-workflow-en-v2.webp" data-demo-webp="agent-workflow">
-                <img src="./assets/demos/agent-workflow-en-v2.gif" alt="Agent workflow loop: loading SKILL.md, PR diff gate exit 1, and passing re-check with exit 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="agent-workflow">
-              </picture>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c6Title">Coding agent + CI loop: Skill, diff gate &amp; re-check</strong>
-            </div>
-            <span class="demo-cap-desc" data-i18n="demos.c6Desc">Agent reads pure-Markdown SKILL.md, gates changed PR lines with exit 1, and re-checks the clean edit to confirm metrics stay intact.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c5Desc">Unpacks .pptx slides locally to flag raw Markdown bold syntax, word walls, and 68% autofit shrink before rebuilding a takeaway slide.</span>
           </figcaption>
         </figure>
         </div>
@@ -847,9 +847,9 @@ Dislop this PDF — both copy and visual layout.
             </select>
             <select id="rule-severity-filter" class="filter-select" aria-label="Filter by level">
               <option value="all" data-i18n="rules.sevAll">All levels</option>
-              <option value="error" data-i18n="rules.sevError">Hard bug (error)</option>
-              <option value="warning" data-i18n="rules.sevWarn">Warning</option>
-              <option value="info" data-i18n="rules.sevInfo">Info</option>
+              <option value="error" data-i18n="rules.sevError">Defect</option>
+              <option value="warning" data-i18n="rules.sevWarn">Suggestion</option>
+              <option value="info" data-i18n="rules.sevInfo">Hint (Suggestion)</option>
             </select>
           </div>
 
@@ -889,7 +889,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/unfilled-placeholder.md" aria-label="Open unfilled-placeholder Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">hard bug</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>markdown, text, html, jsx, svg, docx, pptx, pdf</code></td>
               <td><div>Unfilled AI template placeholder or dummy copy.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.</div></td>
               <td><div class="ex-stack">
@@ -907,7 +907,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/chatbot-artifact.md" aria-label="Open chatbot-artifact Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">hard bug</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>markdown, text, html, jsx, docx, pptx, pdf</code></td>
               <td><div>Unstripped chatbot wrapper sentence or AI search citation token.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the conversational wrapper or internal citation token completely; start at the actual subject.</div></td>
               <td><div class="ex-stack">
@@ -924,7 +924,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/markdown-leak.md" aria-label="Open markdown-leak Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">hard bug</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>docx, pptx, pdf</code></td>
               <td><div>Raw Markdown syntax (<code>**bold**</code> or <code>## heading</code>) pasted unrendered into Word or PowerPoint.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.</div></td>
               <td><div class="ex-stack">
@@ -942,7 +942,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/ui-dead-control.md" aria-label="Open ui-dead-control Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">hard bug</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Core</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>html, jsx</code></td>
               <td><div>Placeholder <code>href=&quot;#&quot;</code> link, empty button, or unexplained disabled button typical of generated UI mockups.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Wire the control to a real destination, explain why it is disabled via <code>title</code>/<code>aria-describedby</code>, or remove the fake button.</div></td>
               <td><div class="ex-stack">
@@ -960,7 +960,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/en-throat-clearing-opener.md" aria-label="Open en-throat-clearing-opener Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Throat-clearing opener delays the concrete point.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut everything up to 'that' or the comma. Does the remaining clause already state the full observation or constraint?</div></td>
               <td><div class="ex-stack">
@@ -978,7 +978,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/en-cliche-lexicon.md" aria-label="Open en-cliche-lexicon Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Stock promotional phrase where a specific verb or measurement would carry more weight.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>If you delete this modifier, which concrete mechanism, metric, or trade-off disappears? State that fact directly.</div></td>
               <td><div class="ex-stack">
@@ -996,7 +996,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/negation-pivot-frame.md" aria-label="Open negation-pivot-frame Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Second-order 'Not X, but Y' rhetorical pivot elevates an abstract slogan instead of stating a concrete fact.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the negated first half ('Not X,'). If the remaining clause ('Y') holds no measurement, mechanism, or real correction, rewrite or cut the whole sentence.</div></td>
               <td><div class="ex-stack">
@@ -1014,7 +1014,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/staccato-slogan-run.md" aria-label="Open staccato-slogan-run Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Three or more consecutive ultra-short slogan fragments mimic dramatic copywriting cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.</div></td>
               <td><div class="ex-stack">
@@ -1032,7 +1032,7 @@ Dislop this PDF — both copy and visual layout.
                   <a class="rule-md-link" href="./rules/unsourced-attribution.md" aria-label="Open unsourced-attribution Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Vague authority claim (<code>studies show</code>) without a named source, link, or citation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Name the exact dataset, report year, or footnote <code>[n]</code>; if no source exists, delete the claim.</div></td>
               <td><div class="ex-stack">
@@ -1051,7 +1051,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/bold-lead-list-wall.md" aria-label="Open bold-lead-list-wall Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text</code></td>
               <td><div>Run of 4+ <code>- **Label**: description</code> bullets reads like an unedited LLM summary wall.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>If the items argue one thesis, turn them into a short paragraph; keep bulleted bold labels only for true reference tables, CLI flags, or glossaries.</div></td>
               <td><div class="ex-stack">
@@ -1072,7 +1072,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/cooccurrence-slop-cluster.md" aria-label="Open cooccurrence-slop-cluster Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Multiple subtle corporate/AI fluff verbs and modifiers co-occur in one low-evidence paragraph.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.</div></td>
               <td><div class="ex-stack">
@@ -1090,7 +1090,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/semicolon-tricolon.md" aria-label="Open semicolon-tricolon Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Three-part balanced semicolon pitch sentence reads like generated marketing cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.</div></td>
               <td><div class="ex-stack">
@@ -1108,7 +1108,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/rhetorical-qa-cadence.md" aria-label="Open rhetorical-qa-cadence Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Formulaic self-answered rhetorical question ('Why...? Because...' / 'The result?') mimics LLM blog hooks.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the staged question and state the cause-and-effect directly in one sentence.</div></td>
               <td><div class="ex-stack">
@@ -1126,7 +1126,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/comma-chain-runon.md" aria-label="Open comma-chain-runon Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Single sentence chains 5+ comma clauses in breathless LLM cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Split into 2–3 shorter sentences with a clear main verb in each, and drop redundant parallel clauses.</div></td>
               <td><div class="ex-stack">
@@ -1144,7 +1144,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/narrative-sandwich-frame.md" aria-label="Open narrative-sandwich-frame Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Macro-trend opener, future-facing closer, or dense transition-marker cluster ('Furthermore/Moreover/Additionally') follows the stock LLM essay sandwich.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut the opening trend preamble and closing cheerleading; start on the concrete fact or decision and end on the next action or limit.</div></td>
               <td><div class="ex-stack">
@@ -1162,7 +1162,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
                   <a class="rule-md-link" href="./rules/template-skeleton-echo.md" aria-label="Open template-skeleton-echo Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Three or more paragraphs or sentences repeat the exact same syntactic opener skeleton ('By &lt;verb&gt;ing...', 'First/Second/Third/Finally').</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Merge related points into natural prose with varied openings, or use a compact table if you are listing parallel specs.</div></td>
               <td><div class="ex-stack">
@@ -1184,7 +1184,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
                   <a class="rule-md-link" href="./rules/low-burstiness-vapor.md" aria-label="Open low-burstiness-vapor Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text</code></td>
               <td><div>Multi-sentence passage combines robotically uniform sentence lengths (low burstiness CV &lt; 0.24) with near-zero concrete anchors (numbers, dates, files, or verifiable actions).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut abstract summary sentences in half, vary sentence length naturally, and anchor every kept claim with a number, file, date, or concrete failure mode.</div></td>
               <td><div class="ex-stack">
@@ -1202,7 +1202,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
                   <a class="rule-md-link" href="./rules/unsourced-statistic.md" aria-label="Open unsourced-statistic Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Work docs</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Marketing-style percentage claim ('up to X%', 'reduces by X%') lacks a baseline, sample size, metric name, or citation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Add the before -&gt; after baseline, sample size (n=...), or link to the benchmark; otherwise cut the unverified percentage.</div></td>
               <td><div class="ex-stack">
@@ -1221,7 +1221,7 @@ Draft: Switching to the updated triage workflow boosts team efficiency by up to 
                   <a class="rule-md-link" href="./rules/eng-pr-diff-parrot.md" aria-label="Open eng-pr-diff-parrot Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text</code></td>
               <td><div>Generic AI PR summary parrots file changes without stating the concrete bug, constraint, or metric.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.</div></td>
               <td><div class="ex-stack">
@@ -1240,7 +1240,7 @@ Diff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).
                   <a class="rule-md-link" href="./rules/eng-shallow-root-cause.md" aria-label="Open eng-shallow-root-cause Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, docx</code></td>
               <td><div>Postmortem stops at 'human error' instead of identifying the missing system guardrail.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Ask why the tooling allowed a single manual action to cause an outage, and write that missing check as the root cause.</div></td>
               <td><div class="ex-stack">
@@ -1259,7 +1259,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/eng-vague-action-item.md" aria-label="Open eng-vague-action-item Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Engineering</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text, docx</code></td>
               <td><div>Wishful action item lacks a concrete target component, threshold, owner, or due date.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.</div></td>
               <td><div class="ex-stack">
@@ -1278,7 +1278,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/reg-unsubstantiated-superlative.md" aria-label="Open reg-unsubstantiated-superlative Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Regulated</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Regulated</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace absolute promises with verifiable scope, encryption/audit standards, or contracted SLA numbers.</div></td>
               <td><div class="ex-stack">
@@ -1296,7 +1296,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/reg-unanchored-multiplier.md" aria-label="Open reg-unanchored-multiplier Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Regulated</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Regulated</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Floating speedup or efficiency multiplier ('10x faster') omits the before/after baseline.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Either add the exact baseline ('from 18s to 1.8s on 10M rows') or remove the multiplier.</div></td>
               <td><div class="ex-stack">
@@ -1314,7 +1314,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/en-essay-moralizing-ending.md" aria-label="Open en-essay-moralizing-ending Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the concluding reflection; let the preceding image or quote carry the ending.</div></td>
               <td><div class="ex-stack">
@@ -1332,7 +1332,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/literary-negation-pivot.md" aria-label="Open literary-negation-pivot Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Formulaic 'Not X, but Y' aphorism interrupts narrative texture.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the abstract contrast with what the person actually did, said, or noticed.</div></td>
               <td><div class="ex-stack">
@@ -1350,7 +1350,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/excessive-em-dash-density.md" aria-label="Open excessive-em-dash-density Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>High em-dash (<code>—</code> / <code>——</code>) frequency creates breathless LLM parenthetical rhythm.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.</div></td>
               <td><div class="ex-stack">
@@ -1368,7 +1368,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/literary-semicolon-tricolon.md" aria-label="Open literary-semicolon-tricolon Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Balanced three-part semicolon sentence turns scene description into synthetic lyrical cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Break the three-part balance into natural prose sentences and keep the one sensory detail that carries the scene.</div></td>
               <td><div class="ex-stack">
@@ -1386,7 +1386,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/literary-rhetorical-qa.md" aria-label="Open literary-rhetorical-qa Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Staged self-answered rhetorical question ('Why does ...? Because ...') lectures the reader instead of showing the scene.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut the rhetorical question and describe what actually happened in the scene.</div></td>
               <td><div class="ex-stack">
@@ -1404,7 +1404,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/literary-narrative-frame.md" aria-label="Open literary-narrative-frame Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Essays</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Sweeping era opener ('In an era defined by...') or uplifting takeaway closer wraps a personal essay in an LLM template.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the opening era backdrop and the closing takeaway; start directly inside the concrete time, place, or object.</div></td>
               <td><div class="ex-stack">
@@ -1421,7 +1421,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/slide-word-wall.md" aria-label="Open slide-word-wall Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>pptx, pdf</code></td>
               <td><div>Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Move background narrative to speaker notes or an appendix doc; keep one takeaway headline and &lt;= 3 supporting evidence points on the slide.</div></td>
               <td><div class="ex-stack">
@@ -1438,7 +1438,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/slide-bullet-overload.md" aria-label="Open slide-bullet-overload Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>pptx</code></td>
               <td><div>Slide contains more than 6 bullet items (<code>maxSlideBullets</code>), fragmenting visual hierarchy.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Group related bullets into 2–3 structured columns or split across two slides.</div></td>
               <td><div class="ex-stack">
@@ -1455,7 +1455,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/slide-autofit-shrink.md" aria-label="Open slide-autofit-shrink Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>pptx</code></td>
               <td><div>PowerPoint <code>normAutofit</code> shrank text below 80% (<code>fontScale &lt; 80000</code>) because copy overflowed its box.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.</div></td>
               <td><div class="ex-stack">
@@ -1472,7 +1472,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/slide-weak-topic-title.md" aria-label="Open slide-weak-topic-title Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>pptx</code></td>
               <td><div>Content-heavy slide uses a generic topic label (<code>Overview</code>, <code>Background</code>) instead of stating its takeaway.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace <code>Overview</code> with the one-sentence finding the audience should remember from this slide.</div></td>
               <td><div class="ex-stack">
@@ -1490,7 +1490,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-ai-gradient.md" aria-label="Open ui-ai-gradient Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, css, jsx, svg, pdf</code></td>
               <td><div>Default purple/indigo-to-pink generator gradient or gradient-clipped display headline.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace decorative neon gradients with solid surface tokens, crisp 1px rules, and typographic contrast.</div></td>
               <td><div class="ex-stack">
@@ -1508,7 +1508,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-pill-soup.md" aria-label="Open ui-pill-soup Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, jsx</code></td>
               <td><div>Excessive <code>rounded-full</code> / <code>999px</code> text pills (&gt; 6 per view) turn interface metadata into badge soup.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Render metadata as plain tabular text separated by middots (<code>·</code>) or hairlines; save one high-contrast label for actionable status.</div></td>
               <td><div class="ex-stack">
@@ -1526,7 +1526,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-box-in-box.md" aria-label="Open ui-box-in-box Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, jsx</code></td>
               <td><div>Three or more nested bordered/rounded containers wrap the same content (<code>box-in-box-in-box</code>).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.</div></td>
               <td><div class="ex-stack">
@@ -1544,7 +1544,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-prompt-echo-badge.md" aria-label="Open ui-prompt-echo-badge Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, jsx, svg</code></td>
               <td><div>Interface chrome echoes prompt-engineering hype (<code>AI-Powered</code>, <code>Zero Hallucination</code>) instead of naming the function.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the <code>AI-Powered</code> badge; label the control by the exact task it performs ('Extract invoice totals', 'Check slide word count').</div></td>
               <td><div class="ex-stack">
@@ -1562,7 +1562,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-glow-blob-chrome.md" aria-label="Open ui-glow-blob-chrome Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, css, jsx, svg</code></td>
               <td><div>Decorative ambient blur orbs (<code>blur-3xl</code>), neon box-shadows, pulsing <code>animate-ping</code> pill dots, or heavy SVG glow filters.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete decorative blur orbs and colored glow shadows; separate layers with solid surface tokens and crisp 1px borders.</div></td>
               <td><div class="ex-stack">
@@ -1580,7 +1580,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-emoji-icon-chrome.md" aria-label="Open ui-emoji-icon-chrome Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, jsx, svg</code></td>
               <td><div>Three or more decorative AI stock emojis (<code>🚀</code>, <code>✨</code>, <code>⚡</code>, <code>🛡️</code>) used as interface or heading icons.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Strip decorative emojis from headings and controls; use plain typography or a consistent single-stroke SVG icon set.</div></td>
               <td><div class="ex-stack">
@@ -1598,7 +1598,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/ui-template-card-grid.md" aria-label="Open ui-template-card-grid Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>html, jsx</code></td>
               <td><div>Stock generator UI boilerplate: tinted rounded-square icon tiles (&gt;= 3), fake macOS 3-dot window chrome, or sequential <code>01</code>/<code>02</code>/<code>03</code> eyebrow kickers.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.</div></td>
               <td><div class="ex-stack">
@@ -1616,7 +1616,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/svg-layout-slop.md" aria-label="Open svg-layout-slop Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>svg</code></td>
               <td><div>SVG graphic has structural generation defects: missing <code>viewBox</code> on a large canvas, overlapping <code>&lt;text&gt;</code> coordinates, or &gt;= 2 orphaned <code>&lt;defs&gt;</code> entries.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Add an explicit <code>viewBox</code>, separate <code>&lt;text&gt;</code> coordinates cleanly, and delete unused gradients or filters from <code>&lt;defs&gt;</code>.</div></td>
               <td><div class="ex-stack">
@@ -1633,7 +1633,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/image-ai-workflow-residue.md" aria-label="Open image-ai-workflow-residue Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-error" style="font-size:0.75rem;">Defect</span></td>
               <td><code>image</code></td>
               <td><div>Raster image embeds unstripped AI generation prompt/workflow parameters (warning) or explicit synthetic provenance tags (info — retain required legal disclosures).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Strip accidental raw prompt/seed workflow JSON before shipping assets; keep legally required C2PA or IPTC <code>trainedAlgorithmicMedia</code> disclosures intact.</div></td>
               <td><div class="ex-stack">
@@ -1650,7 +1650,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/image-ai-palette-slop.md" aria-label="Open image-ai-palette-slop Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>image</code></td>
               <td><div>PNG pixel profile matches default AI-slop aesthetics: dominant neon purple-indigo-pink palette or hyper-saturated airbrushed plastic sheen.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Review the rendered image for plastic skin/surfaces or generic neon-purple backdrops; re-grade toward natural micro-contrast and restrained accents.</div></td>
               <td><div class="ex-stack">
@@ -1667,7 +1667,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/pdf-visual-layout-slop.md" aria-label="Open pdf-visual-layout-slop Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Slides &amp; UI</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>pdf</code></td>
               <td><div>PDF slide/poster layout exhibits synthetic template defects: multi-page raster-only slides, collapsed font hierarchy, crushed &lt; 9.5pt body copy, or 4+ consecutive identical landscape slide skeletons.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Export slides with selectable vector text, restore a &gt;= 1.2x title-to-body type scale, keep body type &gt;= 11pt, and vary layout structure across slides.</div></td>
               <td><div class="ex-stack">
@@ -1685,7 +1685,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/slide-process-not-finding-title.md" aria-label="Open slide-process-not-finding-title Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Exec decks</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">warning</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Exec decks</span><span class="sev-tag sev-warning" style="font-size:0.75rem;">Suggestion</span></td>
               <td><code>markdown, pptx</code></td>
               <td><div>Topic-label headline names the work done ('Analysis of X') instead of stating the finding.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.</div></td>
               <td><div class="ex-stack">
@@ -1702,7 +1702,7 @@ Root cause: human error.</code></div>
                   <a class="rule-md-link" href="./rules/pptx-layout-monotony.md" aria-label="Open pptx-layout-monotony Markdown rule card">.md</a>
                 </div>
               </td>
-              <td class="rule-pack-cell"><span class="rule-pack-name">Exec decks</span><span class="sev-tag sev-info" style="font-size:0.75rem;">info</span></td>
+              <td class="rule-pack-cell"><span class="rule-pack-name">Exec decks</span><span class="sev-tag sev-info" style="font-size:0.75rem;">Hint</span></td>
               <td><code>pptx</code></td>
               <td><div>Four or more consecutive slides repeat the exact same plain text-box skeleton without tables, charts, or visual variation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert comparative bullet slides into a structured table, timeline, or metric chart to break monotonous pacing.</div></td>
               <td><div class="ex-stack">

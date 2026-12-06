@@ -21,7 +21,7 @@ family: frame/pr-wrapper
 - EN: Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.
 - ZH: 删掉套话壳，直接写出关联问题单、改动前后的具体行为差异及验证方法。
 
-## CLI status (v1.3.2)
+## CLI status (v1.3.3)
 - EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 

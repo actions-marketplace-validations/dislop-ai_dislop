@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-11-23
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)
@@ -35,7 +35,7 @@ good: ## Q3 Net Retention Rose from 88% to 94%
 
 Notice how `trap` dropped the actual numbers (`88% to 94%`) in favor of an empty metaphor (`Retention Flywheel`).
 
-![dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, 68% autofit shrink, and process titles](/assets/demos/deck-office-en-v2-poster.png)
+![dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink](/assets/demos/deck-office-en-v3-poster.png)
 
 ## 2. Check Office and PDF files offline
 

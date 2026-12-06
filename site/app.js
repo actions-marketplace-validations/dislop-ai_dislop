@@ -94,20 +94,23 @@ const I18N = {
       "删掉空话和自嗨黑话之后，模型常换成“不是 A，而是 B”的反转口号，或者写出检查报 0 处问题、读起来仍像推销稿的句子。每组都能在工作台里直接试。",
     "cases.readAll": "看全部对照案例（.md）→",
 
-    "demos.title": "命令行、网页、PPT 与 PR 门禁实录",
-    "demos.desc": "用同一套规则离线录制，点击画面可定格查看细节。",
+    "demos.title": "命令行门禁、自动修补、网页与 PPT 实录",
+    "demos.desc": "基于 v1.3.3 真实引擎离线录制，点击画面可定格查看细节。",
     "demos.tab2": "命令行门禁",
+    "demos.tab3": "自动修补与守恒",
     "demos.tab4": "网页去模板",
     "demos.tab5": "Word / PPT",
     "demos.tab6": "Agent + CI",
     "demos.c2Title": "命令行门禁：确定性硬伤拦 CI，建议不阻塞",
-    "demos.c2Desc": "本地跑 dislop check --no-llm，硬伤（Defect）直接返回退出码 1 卡住 CI，散文建议（Suggestion）只提示不误杀，顺带输出句长起伏统计。",
+    "demos.c2Desc": "本地跑 dislop check --no-llm，硬伤（Defect: error）直接返回退出码 1 卡住 CI，文风建议（Suggestion）始终退出码 0 不误杀。",
+    "demos.c3Title": "自动修补与事实闸门：一键剥壳，漏掉数字立刻报警",
+    "demos.c3Desc": "先用 dislop fix --auto 清掉寒暄壳与空话，再用 dislop verify 比对改稿前后：少掉任何数字或被改错都会直接返回 FAIL（退出码 1）。",
     "demos.c4Title": "网页与组件：清掉默认紫粉模板和死按钮",
     "demos.c4Desc": "直接扫 HTML/CSS/JSX 里的渐变标题、装饰徽章、胶囊堆叠和 href=\"#\" 假按钮，退回干净可用的界面。",
-    "demos.c5Title": "Word / PPT 检查：揪出裸星号、字墙和过程标题",
-    "demos.c5Desc": "直接解包 .pptx 检查未渲染的 **加粗** 符号、单页字墙、68% 自动缩字与空泛标题，改回结论先行的干净页。",
-    "demos.c6Title": "编码 Agent + CI 闭环：写前读 Skill，提交前过门禁",
-    "demos.c6Desc": "Agent 先读取纯文档 SKILL.md，再用 --changed origin/main 拦下 PR 寒暄与复读 diff，修完复检确认数字零丢失。",
+    "demos.c5Title": "Word / PPT 检查：揪出裸星号、字墙与自动缩字",
+    "demos.c5Desc": "直接解包 .pptx 检查未渲染的 Markdown 加粗星号、单页字墙与 68% 自动缩字，再改回结论先行的干净页。",
+    "demos.c6Title": "编码 Agent + CI 闭环：回合结束钩子与增量门禁",
+    "demos.c6Desc": "配置 dislop init --hooks claude 后，用 --since origin/main --genre tech-doc 拦下 PR 寒暄硬伤，自动修补复检退出码 0。",
     "demos.pause": "暂停画面",
     "demos.play": "继续播放",
 
@@ -171,8 +174,8 @@ const I18N = {
     "wb.nudgeInstall": "安装 Skill 或 CLI ↓",
     "wb.nudgeCopy": "复制发给 Agent",
     "wb.nudgeStar": "GitHub ★",
-    "legend.error": "红实线：硬伤",
-    "legend.warn": "蓝虚线：提醒（套话与模板味）",
+    "legend.error": "红实线：硬伤（Defect）",
+    "legend.warn": "蓝虚线：建议（套话与模板味）",
 
     "surf.title": "接入方式：纯文档 Skill、本地 CLI 与云端 MCP",
     "surf.desc":
@@ -333,9 +336,9 @@ const I18N = {
     "rules.foldTitle": "展开查看内置规则明细与在线筛选",
     "rules.modAll": "全部格式",
     "rules.sevAll": "全部级别",
-    "rules.sevError": "硬伤（error）",
-    "rules.sevWarn": "提醒（warning）",
-    "rules.sevInfo": "轻提示（info）",
+    "rules.sevError": "硬伤（Defect）",
+    "rules.sevWarn": "建议（Suggestion）",
+    "rules.sevInfo": "轻提示（Suggestion · hint）",
     "rules.filterAll": "全部",
     "rules.filterCore": "交付底线",
     "rules.filterBrief": "工作文档",
@@ -413,20 +416,23 @@ const I18N = {
       "After the buzzwords go, models often fall back on 'Not X, but Y' slogans or pitch cadence that passes basic checks with 0 issues. Each case loads straight into the workbench.",
     "cases.readAll": "All contrast cases (.md) →",
 
-    "demos.title": "Recorded from real files, HTML, decks, and CI",
-    "demos.desc": "Recorded offline from the same rule engine. Click any clip to pause on a frame.",
+    "demos.title": "Recorded from real files, Fact Gate, HTML, and decks",
+    "demos.desc": "Recorded offline from the v1.3.3 engine. Click any clip to pause on a frame.",
     "demos.tab2": "CLI gate",
+    "demos.tab3": "Fix & Fact Gate",
     "demos.tab4": "Web UI",
     "demos.tab5": "PPTX & DOCX",
     "demos.tab6": "Agent + CI",
     "demos.c2Title": "Offline CLI gate: deterministic Defects block CI",
-    "demos.c2Desc": "Runs dislop check --no-llm locally: objective Defect: error hits exit 1 to block CI, while editorial Suggestions always exit 0.",
+    "demos.c2Desc": "Runs dislop check --no-llm locally: objective Defect: error returns exit 1 to block CI, while editorial Suggestions always exit 0.",
+    "demos.c3Title": "Safe auto-fix & Fact Gate: strip wrappers, catch dropped metrics",
+    "demos.c3Desc": "dislop fix --auto strips safe wrappers in one pass, and dislop verify blocks drifted rewrites with exit 1 whenever a number or unit disappears.",
     "demos.c4Title": "Web UI audit: strip gradients & dead controls",
-    "demos.c4Desc": "Flags indigo-purple gradients, prompt-echo badges, pill walls, and dead href='#' buttons before switching to a 1px paper sheet.",
+    "demos.c4Desc": "Flags purple-pink gradients, prompt-echo badges, pill walls, and dead href='#' links before switching to a 1px paper card.",
     "demos.c5Title": "PPTX & DOCX audit: catch walls & shrunk text",
-    "demos.c5Desc": "Unpacks .pptx slides locally to flag raw **markdown** leaks, word walls, 68% autofit shrink, and process titles.",
-    "demos.c6Title": "Coding agent + CI loop: Skill, diff gate & re-check",
-    "demos.c6Desc": "Agent reads pure-Markdown SKILL.md, gates changed PR lines with exit 1, and re-checks the clean edit to confirm metrics stay intact.",
+    "demos.c5Desc": "Unpacks .pptx slides locally to flag raw Markdown bold syntax, word walls, and 68% autofit shrink before rebuilding a takeaway slide.",
+    "demos.c6Title": "Coding agent + CI loop: Stop hook, diff gate & auto-fix",
+    "demos.c6Desc": "Configures dislop init --hooks claude, gates changed PR files via --since origin/main --genre tech-doc, and passes re-check with exit 0.",
     "demos.pause": "Pause animation",
     "demos.play": "Resume animation",
 
@@ -490,8 +496,8 @@ const I18N = {
     "wb.nudgeInstall": "Install Skill or CLI ↓",
     "wb.nudgeCopy": "Copy for Agent",
     "wb.nudgeStar": "GitHub ★",
-    "legend.error": "Red solid: hard bug",
-    "legend.warn": "Blue dashed: warning (cliché / template)",
+    "legend.error": "Red solid: Defect",
+    "legend.warn": "Blue dashed: Suggestion (cliché / template)",
 
     "surf.title": "Run dislop as a Skill, local CLI, or Cloud MCP",
     "surf.desc":
@@ -652,9 +658,9 @@ const I18N = {
     "rules.foldTitle": "Expand built-in rules and filter online",
     "rules.modAll": "All formats",
     "rules.sevAll": "All levels",
-    "rules.sevError": "Hard bug (error)",
-    "rules.sevWarn": "Warning",
-    "rules.sevInfo": "Info",
+    "rules.sevError": "Defect",
+    "rules.sevWarn": "Suggestion",
+    "rules.sevInfo": "Hint (Suggestion)",
     "rules.filterAll": "All",
     "rules.filterCore": "Core",
     "rules.filterBrief": "Work docs",
@@ -703,7 +709,7 @@ const HERO_PROOF_BY_LANG = {
     good: "商品搜索改成了增量索引：改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建；类目调整仍走夜间重建。",
     badNotes: [
       { kind: "error", label: "硬伤：", text: "末尾还留着没填完的占位符，发版前补上链接或直接删掉。" },
-      { kind: "warn", label: "提醒：", text: "把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。" },
+      { kind: "warn", label: "建议：", text: "把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。" },
     ],
     trapVerdict: "没通过：黑话和占位符删了，却留着“不是……而是……”的反转口号。",
     goodVerdict: "0 处问题。字数砍掉一半，黑话、口号和占位符全清掉，30 秒、凌晨 3 点和例外规则一个没丢。",
@@ -716,8 +722,8 @@ const HERO_PROOF_BY_LANG = {
     trap: "Failed webhook deliveries now retry up to 8 times over 24 hours with exponential backoff, and events that still fail wait in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
     good: "Failed webhook deliveries retry up to 8 times over 24 hours with exponential backoff. If the last attempt fails, they stay in a dead-letter queue for 14 days.",
     badNotes: [
-      { kind: "error", label: "Hard bug: ", text: "Unfilled docs placeholder at the end. Add the link or delete the token." },
-      { kind: "warn", label: "Warning: ", text: "Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly." },
+      { kind: "error", label: "Defect: ", text: "Unfilled docs placeholder at the end. Add the link or delete the token." },
+      { kind: "warn", label: "Suggestion: ", text: "Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly." },
     ],
     trapVerdict: "Rejected: the buzzwords and placeholder are gone, but a 'Not just X — it's Y' slogan took their place.",
     goodVerdict: "0 issues. Cut nearly in half into two plain sentences, with 8 retries, 24 hours, and 14 days intact.",
@@ -1358,7 +1364,10 @@ npx --yes --package dislop dislop-mcp`,
 }
 // 免登录即可调用确定性规则（0 额度；文本经 HTTPS 传至服务端内存即算即弃，不落盘）。
 // 如需多模型审校、改写与云端文风（每月 30 免费额度），在编辑器走 OAuth 登录，或在下方生成 dslp_... 密钥填入 Authorization 头。`,
-    cli: `# 离线检查当前目录（Node.js 20+ 零依赖，内置 17 套模块化规则包，0 联网）
+    cli: `# 无需克隆仓库，3 秒体验离线检查 + 自动修补 + 事实闸门闭环
+npx --yes dislop demo --doc-lang zh
+
+# 离线检查当前目录（Node.js 20+ 零依赖，内置 17 套模块化规则包，0 联网）
 npx --yes dislop check .
 
 # Python 工具链免装 npm 包装器（需本机 Node.js 20+）
@@ -1384,7 +1393,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.2
+      - uses: dislop-ai/dislop@v1.3.3
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1441,7 +1450,10 @@ npx --yes --package dislop dislop-mcp`,
 }
 // Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored).
 // For multi-model review, rewrites, and synced voice profiles (30 free credits/mo), sign in via OAuth or add an Authorization: Bearer dslp_... header.`,
-    cli: `# Check the current folder offline (Node.js 20+ zero dependencies, 17 modular Packs)
+    cli: `# Run a 3-second interactive showcase in any folder (check -> fix -> Fact Gate)
+npx --yes dislop demo
+
+# Check the current folder offline (Node.js 20+ zero dependencies, 17 modular Packs)
 npx --yes dislop check .
 
 # Or invoke from Python toolchains via PyPI wrapper (requires Node.js 20+)
@@ -1467,7 +1479,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.2
+      - uses: dislop-ai/dislop@v1.3.3
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1623,12 +1635,22 @@ function resolveWorkbenchPack(packSelection, text, modality) {
   return { packId: defaultPackForModality(modality || "markdown"), source: "auto-default" };
 }
 
+const PPTX_SKIP_PROSE_RULES = new Set(["unsourced-statistic", "unsourced-attribution"]);
+
+function isDefectFinding(f) {
+  return Boolean(f && (f.kind === "defect" || f.tier === "invariant" || f.severity === "error"));
+}
+
+function isDefectRule(r) {
+  return Boolean(r && (r.kind === "defect" || r.tier === "invariant" || r.severity === "error"));
+}
+
 function resolveOoxmlAuditPack(modality, basePack) {
   if (modality !== "pptx" || !basePack) return basePack;
   const prosePack = resolveEffectivePack("business-brief", PACKS_BY_ID);
   const existingIds = new Set((basePack.rules || []).map((r) => r.id));
   const extraProseRules = (prosePack?.rules || []).filter(
-    (r) => !existingIds.has(r.id) && Array.isArray(r.modalities) && r.modalities.includes("pptx")
+    (r) => !existingIds.has(r.id) && !PPTX_SKIP_PROSE_RULES.has(r.id) && Array.isArray(r.modalities) && r.modalities.includes("pptx")
   );
   if (extraProseRules.length === 0) return basePack;
   return {
@@ -2347,8 +2369,8 @@ function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = foc
         tokens.push({
           start: snapped.start,
           end: snapped.end,
-          isError: f.severity === "error",
-          cls: f.severity === "error" ? "mark-span mark-error" : "mark-span mark-warn",
+          isError: isDefectFinding(f),
+          cls: isDefectFinding(f) ? "mark-span mark-error" : "mark-span mark-warn",
           findingIdx: idx,
           title: getRuleUiTitle(f.ruleId, currentLang),
         });
@@ -2526,7 +2548,8 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
   if (versionCountCache.has(key)) {
     return versionCountCache.get(key);
   }
-  const pack = resolveEffectivePack(effPackId, PACKS_BY_ID);
+  const ruleOverrideCfg = sp.id === "rule-en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
+  const pack = resolveEffectivePack(effPackId, PACKS_BY_ID, ruleOverrideCfg);
   const evalOne = (txt) => {
     if (typeof txt !== "string") return null;
     const res = collectUnifiedOfflineAudit(txt, {
@@ -2537,7 +2560,7 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
       register: regOverride || null,
     });
     const findings = res.findings || [];
-    const errors = findings.filter((f) => f.severity === "error").length;
+    const errors = findings.filter((f) => isDefectFinding(f)).length;
     const warnings = findings.length - errors;
     return { total: findings.length, errors, warnings };
   };
@@ -2567,9 +2590,9 @@ function formatVersionAriaLabel(label, stats, isZh) {
     return isZh ? `${label}：0 处问题` : `${label}: 0 issues`;
   }
   if (isZh) {
-    return `${label}：${stats.errors} 处硬伤，${stats.warnings} 条提醒`;
+    return `${label}：${stats.errors} 处硬伤，${stats.warnings} 条建议`;
   }
-  return `${label}: ${stats.errors} ${stats.errors === 1 ? "hard bug" : "hard bugs"}, ${stats.warnings} ${stats.warnings === 1 ? "warning" : "warnings"}`;
+  return `${label}: ${stats.errors} ${stats.errors === 1 ? "Defect" : "Defects"}, ${stats.warnings} ${stats.warnings === 1 ? "Suggestion" : "Suggestions"}`;
 }
 
 function buildRhythmCellHtml({ label, state, tone, pct, tip }) {
@@ -2968,7 +2991,8 @@ function buildAgentFixBrief() {
   const isZh = currentLang === "zh";
   const packId = lastResolvedPackInfo?.packId || currentPackId || "business-brief";
   const packLabel = PACK_LABELS[currentLang]?.[packId] || packId;
-  const effectiveRules = resolveEffectivePack(packId, PACKS_BY_ID).rules || [];
+  const briefOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
+  const effectiveRules = resolveEffectivePack(packId, PACKS_BY_ID, briefOverrideCfg).rules || [];
   const findings = lastRenderedAudit?.findings || [];
   const coverageWarnings = lastRenderedAudit?.coverageWarnings || [];
   const skipped = lastRenderedAudit?.skipped || [];
@@ -2983,7 +3007,7 @@ function buildAgentFixBrief() {
         const title = getRuleUiTitle(f.ruleId, "zh");
         const locRaw = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
         const loc = localizeFindingLocationForUi(locRaw, "zh");
-        const sev = f.severity === "error" ? "硬伤" : "提醒";
+        const sev = isDefectFinding(f) ? "硬伤" : "建议";
         const ruleDef = effectiveRules.find((r) => r.id === f.ruleId);
         const dt = pickLocalizedField(ruleDef?.deletionTest ?? f.deletionTest, "zh");
         lines.push(`${idx + 1}. [${sev}] ${title} (${f.ruleId}) @ ${loc}`);
@@ -3010,7 +3034,7 @@ function buildAgentFixBrief() {
       findings.forEach((f, idx) => {
         const title = getRuleUiTitle(f.ruleId, "en");
         const loc = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
-        const sev = f.severity === "error" ? "hard bug" : f.severity || "warning";
+        const sev = isDefectFinding(f) ? "Defect" : "Suggestion";
         const ruleDef = effectiveRules.find((r) => r.id === f.ruleId);
         const dt = pickLocalizedField(ruleDef?.deletionTest ?? f.deletionTest, "en");
         lines.push(`${idx + 1}. [${sev}] ${title} (${f.ruleId}) @ ${loc}`);
@@ -3125,7 +3149,8 @@ function renderWorkbench(opts = {}) {
     ? { packId: currentPackId === "auto" ? defaultPackForModality(currentModality) : currentPackId, source: currentPackId === "auto" ? "auto-modality" : "manual" }
     : resolveWorkbenchPack(currentPackId, currentText, currentModality);
   lastResolvedPackInfo = packInfo;
-  const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID);
+  const wbOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
+  const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID, wbOverrideCfg);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
   const regResolved = resolveRegister(binaryAuditResult ? "" : currentText || "", {
     filename: currentFilename || "draft.md",
@@ -3151,8 +3176,8 @@ function renderWorkbench(opts = {}) {
   }
 
   const orderedFindingEntries = [
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity === "error"),
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity !== "error"),
+    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => isDefectFinding(f)),
+    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => !isDefectFinding(f)),
   ];
   if (orderedFindingEntries.length === 0) {
     expandedFindingIdx = -1;
@@ -3298,7 +3323,7 @@ function renderWorkbench(opts = {}) {
   if (prevBtn) prevBtn.disabled = findings.length === 0;
   if (nextBtn) nextBtn.disabled = findings.length === 0;
 
-  const errorsCount = findings.filter((f) => f.severity === "error").length;
+  const errorsCount = findings.filter((f) => isDefectFinding(f)).length;
   const queriesCount = findings.length - errorsCount;
 
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
@@ -3326,8 +3351,8 @@ function renderWorkbench(opts = {}) {
   } else if (findings.length === 0) {
     summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "0 处问题" : "0 issues"}</span>`;
   } else {
-    const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "hard bug" : "hard bugs"}`;
-    const warnText = isZh ? `${queriesCount} 条提醒` : `${queriesCount} ${queriesCount === 1 ? "warning" : "warnings"}`;
+    const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "Defect" : "Defects"}`;
+    const warnText = isZh ? `${queriesCount} 条建议` : `${queriesCount} ${queriesCount === 1 ? "Suggestion" : "Suggestions"}`;
     summaryEl.innerHTML =
       `<span class="wb-count-item"><span class="swatch-line swatch-error"></span>${escapeHtml(errText)}</span>` +
       `<span class="wb-count-sep">·</span>` +
@@ -3470,7 +3495,7 @@ function renderWorkbench(opts = {}) {
   }
 
   orderedFindingEntries.forEach(({ f, idx }) => {
-    const isErr = f.severity === "error";
+    const isErr = isDefectFinding(f);
     const isExpanded = orderedFindingEntries.length === 1 || idx === expandedFindingIdx || idx === focusedFindingIdx;
     const ruleDef = (pack.rules || []).find((r) => r.id === f.ruleId);
     const plainTitle = getRuleUiTitle(f.ruleId, currentLang);
@@ -3866,7 +3891,8 @@ function loadRuleInWorkbench(ruleId) {
         ? "deck-and-ui"
         : "business-brief"
       : packId;
-  const effPack = resolveEffectivePack(targetPack, PACKS_BY_ID);
+  const ruleOverrideCfg = rule.optInOnly ? { rules: { [rule.id]: rule.severity || "info" } } : undefined;
+  const effPack = resolveEffectivePack(targetPack, PACKS_BY_ID, ruleOverrideCfg);
   const sampleFilename = `${rule.id}.${ext}`;
 
   const localizedEx = getLocalizedExemplar(rule, currentLang) || rule.exemplar;
@@ -3988,7 +4014,12 @@ function renderRulesTable() {
       if (!isCrossLangPin) visibleInLangCount += 1;
       if (activeRuleFilter !== "all" && activeRuleFilter !== pid) continue;
       if (activeModalityFilter !== "all" && !(r.modalities || []).includes(activeModalityFilter)) continue;
-      if (activeSeverityFilter !== "all" && r.severity !== activeSeverityFilter) continue;
+      const isDef = isDefectRule(r);
+      if (activeSeverityFilter !== "all") {
+        if (activeSeverityFilter === "error" && !isDef) continue;
+        if (activeSeverityFilter === "warning" && (isDef || r.severity !== "warning")) continue;
+        if (activeSeverityFilter === "info" && (isDef || r.severity !== "info")) continue;
+      }
 
       const ex = getLocalizedExemplar(r, currentLang);
       const title = meta.title?.[currentLang] || r.id;
@@ -4005,19 +4036,19 @@ function renderRulesTable() {
 
       if (isCrossLangPin) crossLangMatchedCount += 1;
       else matchedCount += 1;
-      const sevCls = r.severity === "error" ? "sev-error" : r.severity === "info" ? "sev-info" : "sev-warning";
+      const sevCls = isDef ? "sev-error" : r.severity === "info" ? "sev-info" : "sev-warning";
       const sevLabel =
         currentLang === "zh"
-          ? r.severity === "error"
+          ? isDef
             ? "硬伤"
             : r.severity === "warning"
-              ? "提醒"
+              ? "建议"
               : "轻提示"
-          : r.severity === "error"
-            ? "hard bug"
+          : isDef
+            ? "Defect"
             : r.severity === "warning"
-              ? "warning"
-              : "info";
+              ? "Suggestion"
+              : "Hint";
       const canTry = ex && (r.modalities || []).some((m) => textMods.has(m));
       const hashCls = highlightedRuleId === r.id ? " is-hash-target" : "";
       const packLabel = PACK_LABELS[currentLang]?.[pid] || pid;
@@ -4437,46 +4468,50 @@ function applyI18n(isUserSwitch = false) {
   const strikeEl = document.getElementById("hero-strike-text");
   if (strikeEl) strikeEl.textContent = dict["lead.strike"];
 
-  // Switch demo WebP, GIFs, and reduced-motion posters strictly between ZH and EN assets (v2)
+  // Switch demo WebP, GIFs, and reduced-motion posters strictly between ZH and EN assets (v3)
   const demoAlts = {
     zh: {
-      "proof-cycle": "dislop 检查上线说明：标出 AI 寒暄与空话、拦下二阶口号、改干净后退出码 0",
-      "cli-check": "dislop CLI 本地离线检查：原稿退出码 1，清掉套话后复检退出码 0",
-      "workbench-live": "dislop.com 浏览器离线工作台真实操作：点击切换原稿、二阶 AI 味与改干净版本",
+      "cli-check": "dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0",
+      "fix-verify": "dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0",
+      "workbench-live": "dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异",
       "ui-slop": "网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式",
-      "deck-office": "dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙、缩排和过程标题后改为结论页",
-      "agent-workflow": "Agent 闭环工作流：加载 SKILL.md、增量门禁退出码 1、修复后复检退出码 0",
+      "deck-office": "dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙和 68% 缩排后改为结论页",
+      "agent-workflow": "Agent 闭环工作流：初始化钩子、增量门禁退出码 1、自动修复后复检退出码 0",
     },
     en: {
-      "proof-cycle": "dislop 3-state proof: flagging chatbot artifact, catching 2nd-order slogan, passing with exit 0",
-      "cli-check": "dislop CLI offline check: exit code 1 on draft and exit code 0 after cleanup",
-      "workbench-live": "dislop.com browser workbench capture: checking draft, 2nd-order slop, and clean copy",
+      "cli-check": "dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup",
+      "fix-verify": "dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit",
+      "workbench-live": "dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff",
       "ui-slop": "UI template slop check: flagging AI gradient, pill wall, and dead href='#' control",
-      "deck-office": "dislop auditing quarterly-review.pptx for markdown leaks, word walls, autofit shrink, and process titles",
-      "agent-workflow": "Agent workflow loop: loading SKILL.md, PR diff gate exit 1, and passing re-check with exit 0",
+      "deck-office": "dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink",
+      "agent-workflow": "Agent workflow loop: Stop hook setup, PR diff gate exit 1, auto-fix, and re-check exit 0",
     },
   };
-  document.querySelectorAll("source[data-demo-poster]").forEach((srcEl) => {
-    const slug = srcEl.getAttribute("data-demo-poster");
+  document.querySelectorAll("[data-demo-card]").forEach((card) => {
+    const slug = card.getAttribute("data-demo-card");
     if (!slug) return;
-    srcEl.srcset = siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2-poster.png`);
-  });
-  document.querySelectorAll("source[data-demo-webp]").forEach((srcEl) => {
-    const slug = srcEl.getAttribute("data-demo-webp");
-    if (!slug) return;
+    const ver = card.getAttribute("data-demo-ver") || "v3";
     const isPaused = pausedDemoSlugs.has(slug);
-    srcEl.srcset = isPaused
-      ? siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2-poster.png`)
-      : siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2.webp`);
-  });
-  document.querySelectorAll("img[data-demo-gif]").forEach((imgEl) => {
-    const slug = imgEl.getAttribute("data-demo-gif");
-    if (!slug) return;
-    const isPaused = pausedDemoSlugs.has(slug);
-    imgEl.src = isPaused
-      ? siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2-poster.png`)
-      : siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2.gif`);
-    if (demoAlts[currentLang]?.[slug]) imgEl.alt = demoAlts[currentLang][slug];
+    const isHydrated = !card.hidden || card.getAttribute("data-demo-hydrated") === "1";
+    const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
+    const webpUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
+    const gifUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
+    const posterEl = card.querySelector(`source[data-demo-poster="${slug}"]`);
+    const webpEl = card.querySelector(`source[data-demo-webp="${slug}"]`);
+    const imgEl = card.querySelector(`img[data-demo-gif="${slug}"]`);
+    if (posterEl) {
+      if (isHydrated) posterEl.srcset = posterUrl;
+      else posterEl.setAttribute("data-lazy-srcset", posterUrl);
+    }
+    if (webpEl) {
+      if (isHydrated) webpEl.srcset = webpUrl;
+      else webpEl.setAttribute("data-lazy-srcset", webpUrl);
+    }
+    if (imgEl) {
+      if (isHydrated) imgEl.src = gifUrl;
+      else imgEl.setAttribute("data-lazy-src", gifUrl);
+      if (demoAlts[currentLang]?.[slug]) imgEl.alt = demoAlts[currentLang][slug];
+    }
   });
   document.querySelectorAll("[data-demo-toggle]").forEach((btn) => {
     const slug = btn.getAttribute("data-demo-toggle");
@@ -4827,6 +4862,14 @@ function captureEntrySource() {
         } else if (refHost) {
           if (refHost.includes("github.")) src = "github";
           else if (refHost === "t.co" || refHost === "x.com" || refHost === "twitter.com") src = "x";
+          else if (refHost === "news.ycombinator.com" || refHost.endsWith(".ycombinator.com")) src = "hn";
+          else if (refHost.includes("reddit.com") || refHost === "redd.it") src = "reddit";
+          else if (refHost.includes("v2ex.com")) src = "v2ex";
+          else if (refHost === "linux.do" || refHost.endsWith(".linux.do")) src = "linuxdo";
+          else if (refHost.includes("okjike.com") || refHost.includes("ruguoapp.com")) src = "jike";
+          else if (refHost.includes("xiaohongshu.com") || refHost === "xhslink.com") src = "xhs";
+          else if (refHost.includes("youtube.com") || refHost === "youtu.be") src = "youtube";
+          else if (refHost.includes("producthunt.com")) src = "producthunt";
           else if (refHost.includes("google.")) src = "google";
           else if (refHost.includes("bing.")) src = "bing";
           else src = refHost.slice(0, 32);
@@ -5159,14 +5202,15 @@ function syncCloudOAuthButtons() {
   const hasGh = Boolean(cloudSessionState.methods?.github);
   const hasG = Boolean(cloudSessionState.methods?.google);
   const retParam = encodeURIComponent(buildCurrentPageReturnTo("cloud-token-box"));
+  const srcParam = encodeURIComponent(getEntrySource());
   if (ghBtn) {
     ghBtn.hidden = !hasGh;
-    ghBtn.href = `/api/v1/auth/github/start?return=${retParam}`;
+    ghBtn.href = `/api/v1/auth/github/start?return=${retParam}&source=${srcParam}`;
     ghBtn.style.order = currentLang === "zh" ? "1" : "2";
   }
   if (gBtn) {
     gBtn.hidden = !hasG;
-    gBtn.href = `/api/v1/auth/google/start?return=${retParam}`;
+    gBtn.href = `/api/v1/auth/google/start?return=${retParam}&source=${srcParam}`;
     gBtn.style.order = currentLang === "zh" ? "2" : "1";
   }
   if (oauthRow) {
@@ -7016,15 +7060,16 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
   const modalReturnAnchor = isCheckoutAct ? "cloud-token-box" : "workbench";
   const modalReturnTo = buildCurrentPageReturnTo(modalReturnAnchor);
   const encodedModalReturn = encodeURIComponent(modalReturnTo);
+  const modalSrcParam = encodeURIComponent(getEntrySource());
   const hasGh = Boolean(cloudSessionState.methods?.github);
   const hasG = Boolean(cloudSessionState.methods?.google);
   const githubBtnHtml = hasGh
-    ? `<a href="/api/v1/auth/github/start?return=${encodedModalReturn}" class="auth-provider-btn" data-oauth-provider="github">${githubSvg}<span>${
+    ? `<a href="/api/v1/auth/github/start?return=${encodedModalReturn}&source=${modalSrcParam}" class="auth-provider-btn" data-oauth-provider="github">${githubSvg}<span>${
         isZh ? "使用 GitHub 一键继续" : "Continue with GitHub"
       }</span></a>`
     : "";
   const googleBtnHtml = hasG
-    ? `<a href="/api/v1/auth/google/start?return=${encodedModalReturn}" class="auth-provider-btn" data-oauth-provider="google">${googleSvg}<span>${
+    ? `<a href="/api/v1/auth/google/start?return=${encodedModalReturn}&source=${modalSrcParam}" class="auth-provider-btn" data-oauth-provider="google">${googleSvg}<span>${
         isZh ? "使用 Google 一键继续" : "Continue with Google"
       }</span></a>`
     : "";
@@ -8366,6 +8411,34 @@ function applyTheme(theme) {
 
 // ---------- Dark-room demo stage: one scene at a time (plain grid until this runs) ----------
 
+function hydrateDemoCard(card) {
+  if (!card || card.getAttribute("data-demo-hydrated") === "1") return;
+  const slug = card.getAttribute("data-demo-card");
+  if (!slug) return;
+  const ver = card.getAttribute("data-demo-ver") || "v3";
+  const isPaused = pausedDemoSlugs.has(slug) || prefersReducedMotion;
+  if (prefersReducedMotion) pausedDemoSlugs.add(slug);
+  const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
+  const webpUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
+  const gifUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
+  const posterEl = card.querySelector(`source[data-demo-poster="${slug}"]`);
+  const webpEl = card.querySelector(`source[data-demo-webp="${slug}"]`);
+  const imgEl = card.querySelector(`img[data-demo-gif="${slug}"]`);
+  const btn = card.querySelector(`[data-demo-toggle="${slug}"]`);
+  if (posterEl) {
+    posterEl.media = isPaused ? "(prefers-reduced-motion: reduce)" : "not all";
+    posterEl.srcset = posterUrl;
+  }
+  if (webpEl) webpEl.srcset = webpUrl;
+  if (imgEl) imgEl.src = gifUrl;
+  if (btn) {
+    const dict = I18N[currentLang] || I18N.zh;
+    btn.setAttribute("aria-pressed", String(isPaused));
+    btn.setAttribute("aria-label", isPaused ? dict["demos.play"] : dict["demos.pause"]);
+  }
+  card.setAttribute("data-demo-hydrated", "1");
+}
+
 function initDemoStage() {
   const stage = document.querySelector("[data-demo-stage]");
   const rail = stage?.querySelector('[role="tablist"]');
@@ -8382,7 +8455,10 @@ function initDemoStage() {
       if (active && moveFocus) tab.focus();
     });
     grid.querySelectorAll("[data-demo-card]").forEach((card) => {
-      card.classList.toggle("is-active-demo", card.getAttribute("data-demo-card") === slug);
+      const active = card.getAttribute("data-demo-card") === slug;
+      card.hidden = !active;
+      card.classList.toggle("is-active-demo", active);
+      if (active) hydrateDemoCard(card);
     });
   }
 
@@ -8645,22 +8721,22 @@ function init() {
     const dict = I18N[currentLang] || I18N.zh;
     const card = document.querySelector(`[data-demo-card="${slug}"]`);
     if (!card) return;
+    const ver = card.getAttribute("data-demo-ver") || "v3";
+    card.setAttribute("data-demo-hydrated", "1");
     const poster = card.querySelector(`source[data-demo-poster="${slug}"]`);
     const webp = card.querySelector(`source[data-demo-webp="${slug}"]`);
     const img = card.querySelector(`img[data-demo-gif="${slug}"]`);
     const btn = card.querySelector(`[data-demo-toggle="${slug}"]`);
+    const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
     if (poster) {
       poster.media = paused ? "(prefers-reduced-motion: reduce)" : "not all";
+      poster.srcset = posterUrl;
     }
     if (webp) {
-      webp.srcset = paused
-        ? siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2-poster.png`)
-        : siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2.webp`);
+      webp.srcset = paused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
     }
     if (img) {
-      img.src = paused
-        ? siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2-poster.png`)
-        : siteAssetUrl(`assets/demos/${slug}-${currentLang}-v2.gif`);
+      img.src = paused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
     }
     if (btn) {
       btn.setAttribute("aria-pressed", String(paused));
@@ -8670,7 +8746,8 @@ function init() {
 
   document.querySelectorAll("[data-demo-toggle]").forEach((btn) => {
     const slug = btn.getAttribute("data-demo-toggle");
-    if (prefersReducedMotion && slug) {
+    const card = btn.closest("[data-demo-card]");
+    if (prefersReducedMotion && slug && (!card || !card.hidden)) {
       setDemoCardPaused(slug, true);
     }
     btn.addEventListener("click", () => {
@@ -9369,8 +9446,8 @@ function init() {
     const rawFindings = lastRenderedAudit?.findings || [];
     if (rawFindings.length === 0) return;
     const orderedIdxs = [
-      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity === "error").map(({ idx }) => idx),
-      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity !== "error").map(({ idx }) => idx),
+      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => isDefectFinding(f)).map(({ idx }) => idx),
+      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => !isDefectFinding(f)).map(({ idx }) => idx),
     ];
     const curPos = orderedIdxs.indexOf(focusedFindingIdx);
     let nextPos;

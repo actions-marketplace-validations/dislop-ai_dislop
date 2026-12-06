@@ -21,7 +21,7 @@ family: hygiene/placeholder
 - EN: Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.
 - ZH: 发稿前填入真实信息，或者直接删掉这一句，不要留括号占位。
 
-## CLI status (v1.3.2)
+## CLI status (v1.3.3)
 - EN example: deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`
 - ZH example: deterministic · `zh/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 

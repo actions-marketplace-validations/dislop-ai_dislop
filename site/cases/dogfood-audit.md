@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Repository Self-Dogfooding Audit
