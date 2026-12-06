@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -47,7 +47,7 @@ trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```
 
-![dislop browser workbench checking draft, 2nd-order slop trap, and clean version with 5-axis telemetry](demo:workbench-live)
+![dislop browser workbench checking draft, 2nd-order slop trap, and clean version with 5-axis telemetry](/assets/demos/workbench-live-en-v2-poster.png)
 
 ## 3. Better structures before you draft
 
@@ -63,7 +63,7 @@ If you draft with an agent, pick an explicit structural skeleton upfront instead
 Run deterministic prose and cadence checks locally before publishing:
 
 ```bash
-npx --yes dislop check draft.md --pack business-brief
+npx --yes dislop check draft.md --no-llm
 ```
 
 ## FAQ

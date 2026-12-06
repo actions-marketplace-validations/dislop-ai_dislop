@@ -43,7 +43,7 @@
       "headline": "PDF raster slides or flat typography (pdf-visual-layout-slop)",
       "description": "Export slides with selectable vector text, restore a >= 1.2x title-to-body type scale, keep body type >= 11pt, and vary layout structure across slides.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">PDF raster slides or flat typography</h1>
           <div class="article-meta">
             <span><code>pdf-visual-layout-slop</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>pdf</code></span>
             <a href="../../rules/pdf-visual-layout-slop.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Export slides with selectable vector text, restore a &gt;= 1.2x title-to-body type scale, keep body type &gt;= 11pt, and vary layout structure across slides.</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="workbench"><strong>CLI status (v1.3.2):</strong> file check in the browser workbench only. The v1.3.2 CLI has no matching rule, so this page prints no command. Drop a <code>.pdf</code> file onto the workbench to check it.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators</code></pre>
@@ -156,21 +157,17 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>5-page landscape PDF deck with 28pt assertion headlines, 13pt body copy, and alternating tables and charts</code></pre>
+            <pre><code>4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Portrait prose reports and single-page portfolios are exempt from landscape slide density and monotony rules.</p>
 
-        <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
-
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

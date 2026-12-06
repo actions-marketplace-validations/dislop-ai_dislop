@@ -9,9 +9,9 @@ family: graphic/image-residue
 
 # Rule: `image-ai-workflow-residue`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `image`
-- Human anchor: https://dislop.com/#rule-image-ai-workflow-residue
+- Human page: https://dislop.com/rules/image-ai-workflow-residue/ · Workbench anchor: https://dislop.com/#rule-image-ai-workflow-residue
 
 ## What It Catches
 - EN: Raster image embeds unstripped AI generation prompt/workflow parameters (warning) or explicit synthetic provenance tags (info — retain required legal disclosures).
@@ -20,6 +20,9 @@ family: graphic/image-residue
 ## Deletion Test
 - EN: Strip accidental raw prompt/seed workflow JSON before shipping assets; keep legally required C2PA or IPTC `trainedAlgorithmicMedia` disclosures intact.
 - ZH: 交付前清理意外残留的提示词与工作流 JSON；属于法规要求的 C2PA 或 `trainedAlgorithmicMedia` 标识请勿私自剥除，仅作质感复核。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: file check (.png) · `common/modality/slide-deck/image-ai-workflow-residue` (Defect, warning) · `npx --yes dislop check image.png --pack common/modality/slide-deck --no-llm`
 
 ## Exemplar (Reference Data)
 

@@ -43,7 +43,7 @@
       "headline": "连续 4 页纯文字同版式 PPT (pptx-layout-monotony)",
       "description": "把其中对比或趋势类的要点页改成双栏对照表、流程图或数据图表，打破连页同版式。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">连续 4 页纯文字同版式 PPT</h1>
           <div class="article-meta">
             <span><code>pptx-layout-monotony</code></span>
-            <span>管理汇报 (<code>executive-deck</code>)</span>
+            <span>工作台场景：管理汇报 (<code>executive-deck</code>)</span>
             <span class="sev-tag sev-info">轻提示</span>
             <span><code>pptx</code></span>
             <a href="../../../rules/pptx-layout-monotony.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>把其中对比或趋势类的要点页改成双栏对照表、流程图或数据图表，打破连页同版式。</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="prompt" data-rule-ref="common/modality/slide-deck/repetitive-slide-skeleton"><strong>命令行状态（v1.3.2）：</strong>文件语义检查。离线 <code>--no-llm</code> 不会标出这种问题；配置模型后，提示词规则 <code>common/modality/slide-deck/repetitive-slide-skeleton</code> 会检查 <code>.pptx</code> 文件，把文件拖进浏览器工作台也能检查。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,7 +146,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>第 2 至第 5 页连续使用完全相同的「标题 + 4 条纯文字要点」版式，无一页表格或图表。</code></pre>
@@ -156,15 +157,16 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>第 3 页改为四行区域延迟对照表，第 4 页改为周度错误率折线图。</code></pre>
+            <pre><code>第 2 至第 5 页换用不同版式：保留一页要点列表，其余几页把同样的内容改成表格、图表或示意图。</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 按信息结构选用表格或趋势图，避免整份 PPT 套同一个纯文字框。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/slide-deck,zh/modality/slide-deck --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>对你的 <code>.pptx</code> 文件运行。这条命令会把文件文字发给你配置了密钥的模型服务商（<code>OPENAI_API_KEY</code>、<code>ANTHROPIC_API_KEY</code> 或 <code>GEMINI_API_KEY</code>）：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check deck.pptx --pack common/modality/slide-deck --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
+        <p>不想让文件离开本机，可以改用 <code>--engine local</code>（需要 Ollama）。</p>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -200,7 +202,7 @@ npx --yes dislop check . --pack common/modality/slide-deck,zh/modality/slide-dec
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

@@ -43,7 +43,7 @@
       "headline": "Slide text auto-shrunk too small (slide-autofit-shrink)",
       "description": "Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Slide text auto-shrunk too small</h1>
           <div class="article-meta">
             <span><code>slide-autofit-shrink</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>pptx</code></span>
             <a href="../../rules/slide-autofit-shrink.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/modality/slide-deck/slide-autofit-shrink"><strong>CLI status (v1.3.2):</strong> file check. The offline CLI flags this pattern in <code>.pptx</code> files as <code>common/modality/slide-deck/slide-autofit-shrink</code> (Defect, warning).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -156,21 +157,21 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>&lt;a:noAutofit/&gt; with 42 words set at 18pt and full line spacing</code></pre>
+            <pre><code>&lt;a:noAutofit/&gt; on the body placeholder, with the copy trimmed so it fits at full size and full line spacing</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Autofit below 80% is deterministic proof that text did not fit its layout frame.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <p>Point the command at your <code>.pptx</code> file:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +208,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

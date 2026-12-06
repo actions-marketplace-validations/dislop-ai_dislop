@@ -16,13 +16,17 @@ Use this bundle when building or auditing HTML/CSS/JSX pages, SVG diagrams, or P
 
 ## 2. Active Rules
 
-### Pack `core`
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.2 CLI does with its example.
+
+Thresholds in the rule list are the workbench's. The v1.3.2 CLI flags slides above 380 Chinese characters (the workbench uses 280) and cards with 4 or more `rounded-full` pills.
+
+### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.
 - [`markdown-leak`](../rules/markdown-leak.md) (`error`): Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
 - [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
 
-### Pack `deck-and-ui`
+### Workbench preset `deck-and-ui`
 - [`slide-word-wall`](../rules/slide-word-wall.md) (`warning`): Slide exceeds readable copy budget (> 120 Latin words or > 280 Chinese characters).
 - [`slide-bullet-overload`](../rules/slide-bullet-overload.md) (`warning`): Slide contains more than 6 bullet items (`maxSlideBullets`), fragmenting visual hierarchy.
 - [`slide-autofit-shrink`](../rules/slide-autofit-shrink.md) (`warning`): PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
@@ -50,8 +54,10 @@ good: <h1 class="page-title">Release Notes v2.4</h1>
 ## 4. Deterministic Verification Command
 
 ```bash
-npx --yes dislop check site/ --pack common/modality/web-ui --no-llm --fail-on warning
-npx --yes dislop check deck.pptx --pack common/modality/slide-deck,en/modality/slide-deck --no-llm --fail-on warning
+npx --yes dislop check site/ --no-llm --fail-on warning
+npx --yes dislop check deck.pptx --no-llm --fail-on warning
 ```
 
-Deep dives: [Pack `deck-and-ui`](../packs/deck-and-ui.md) · [Design System](../methodology/design-system.md) · [UI References](../cases/ui-specimens.md)
+Without `--pack`, the CLI mounts `common/core/artifact-qa` (dead links, placeholders) together with the web-ui or slide-deck packs that match each file type.
+
+Deep dives: [Workbench preset `deck-and-ui`](../packs/deck-and-ui.md) · [Design System](../methodology/design-system.md) · [UI References](../cases/ui-specimens.md)

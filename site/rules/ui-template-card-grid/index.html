@@ -43,7 +43,7 @@
       "headline": "Icon-tile grid & fake window dots (ui-template-card-grid)",
       "description": "Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Icon-tile grid &amp; fake window dots</h1>
           <div class="article-meta">
             <span><code>ui-template-card-grid</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>html, jsx</code></span>
             <a href="../../rules/ui-template-card-grid.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.2):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.2 CLI has no matching rule, so this page prints no command.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -162,15 +163,11 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Replacing tinted icon tiles with <code>01</code>/<code>02</code>/<code>03</code> kickers swaps one boilerplate chrome for another.</p>
 
-        <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
-
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/fix-ai-slop-web-ui/">Fix AI Slop in Web UI</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

@@ -9,9 +9,9 @@ family: rhythm/mega-sentence
 
 # Rule: `zh-mega-sentence`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-zh-mega-sentence
+- Human page: https://dislop.com/zh/rules/zh-mega-sentence/ · Workbench anchor: https://dislop.com/zh/#rule-zh-mega-sentence
 
 ## What It Catches
 - EN: Single Chinese prose sentence exceeds 180 CJK characters (or 120+ CJK with 180+ total chars) without breaking.
@@ -20,6 +20,9 @@ family: rhythm/mega-sentence
 ## Deletion Test
 - EN: Split at the natural clause shift using periods so each sentence carries one main subject and action.
 - ZH: 按事件或条件转换处切成句号短句，每句只交代一个主动作或边界条件。
+
+## CLI status (v1.3.2)
+- ZH example: browser workbench only · no v1.3.2 CLI rule
 
 ## Exemplar (Reference Data)
 

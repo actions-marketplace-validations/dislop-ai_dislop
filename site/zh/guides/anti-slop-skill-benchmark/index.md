@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-11-24
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -76,13 +76,13 @@ version: 1.3.2
 
 ```bash
 # 本地离线检查 Markdown、HTML/JSX/SVG、Word 与 PPT（零上传）
-npx --yes dislop check . --no-llm --lang zh --format agent
+npx --yes dislop check . --no-llm --doc-lang zh --format agent
 
 # 改完对照 git HEAD 核对数字和限定词有没有丢失
 npx --yes dislop verify --git HEAD draft.md
 ```
 
-**口径与局限**：本轮测试覆盖单模型（`gemini-3.5-flash`）的 `30` 份样本，按单语 `15` 份计算时 95% 威尔逊置信区间较宽（如 `14/15 = 93.3%` 对应 `[70.2%, 98.8%]`）；外部 `SKILL.md` 均按 `2026-11-23` 公开原版未改提示词实测。完整原始记录见 [ECOSYSTEM-BENCHMARK.zh-CN.md](https://github.com/dislop-ai/dislop/blob/main/benchmarks/ECOSYSTEM-BENCHMARK.zh-CN.md)。
+**口径与局限**：本轮测试覆盖单模型（`gemini-3.5-flash`）的 `30` 份样本，按单语 `15` 份计算时 95% 威尔逊置信区间较宽（如 `14/15 = 93.3%` 对应 `[70.2%, 98.8%]`）；外部 `SKILL.md` 均按 `2026-11-23` 公开原版未改提示词实测。完整原始记录见 [ECOSYSTEM-BENCHMARK.zh-CN.md](https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.zh-CN.md)。
 
 ## 常见问题
 
@@ -96,7 +96,7 @@ npx --yes dislop verify --git HEAD draft.md
 
 ### 这组数据如何在本地复现验证？
 
-在仓库根目录运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。
+在 dislop 仓库检出提交 2c5cb6f（这两个评测脚本不在 main 分支上），再运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。
 
 ## 参考出处
 

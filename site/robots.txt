@@ -4,80 +4,17 @@ Allow: /
 Disallow: /api/
 Disallow: /mcp
 
-User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Bravebot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
 User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Claude-User
-Allow: /
-Disallow: /api/
-Disallow: /mcp
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
+Disallow: /
 
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Perplexity-User
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: Applebot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
+User-agent: Google-Extended
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
-Disallow: /api/
-Disallow: /mcp
-
-User-agent: DuckAssistBot
-Allow: /
-Disallow: /api/
-Disallow: /mcp
+Disallow: /
 
 # Agent index: https://dislop.com/llms.txt
 # MCP server card: https://dislop.com/.well-known/mcp/server-card.json

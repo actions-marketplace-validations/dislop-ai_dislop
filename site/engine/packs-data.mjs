@@ -97,7 +97,7 @@ export const PACKS_BY_ID = {
           "zh": "如果删掉这个修饰语，读者会少知道哪项机制、指标或取舍？直接写出那项事实。"
         },
         "exemplar": {
-          "bad": "Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive.",
+          "bad": "Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.",
           "trap": "This isn't indexing. It's instant recall across 40 million rows.",
           "good": "Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.",
           "note": {
@@ -317,7 +317,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "新版网关具备精准高效、安全可靠、灵活易用的特性，单节点支持 8,000 QPS。",
           "trap": "新版网关不是简单升级，而是 8,000 QPS 的性能飞跃。",
-          "good": "新版网关单节点支持 8,000 QPS，并在上游超时 2 秒后自动熔断。",
+          "good": "新版网关单节点支持 8,000 QPS。",
           "note": {
             "en": "Drop unverified four-character adjectives and state throughput plus circuit-breaker behavior.",
             "zh": "删掉无法证伪的四字套话，保留 8,000 QPS 与熔断阈值。"
@@ -350,9 +350,9 @@ export const PACKS_BY_ID = {
           "zh": "补齐具体报告名称、年份或引用编号 `[n]`；若查无实据则直接删去该判断。"
         },
         "exemplar": {
-          "bad": "Industry research shows that 70% of enterprise decks fail basic accessibility checks.",
+          "bad": "Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.\nDraft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.",
           "trap": "Everyone knows most enterprise decks fail basic accessibility checks.",
-          "good": "In our audit of 48 internal Q3 review decks, 31 contained at least one low-contrast caption (< 4.5:1).",
+          "good": "In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.",
           "note": {
             "en": "Cite an actual sample size and defect definition, or link the external study.",
             "zh": "给出可核查的样本量与口径，或附上外部研究链接。"
@@ -530,7 +530,7 @@ export const PACKS_BY_ID = {
           "zh": "拆成 2 到 3 句主干清晰的短句，顺手删掉凑排比的空分句。"
         },
         "exemplar": {
-          "bad": "通过建立跨部门沟通机制，明确周二评审与周五发版节点，优化内部评审流程，加强文档沉淀管理，完善接口超时预警体系，同步推进自动化落地，我们让团队交付过程更稳。",
+          "bad": "通过建立健全跨部门的常态化沟通协调机制，进一步明确每周二评审与每周五发版两个关键节点，持续优化内部评审流程的各个环节，切实加强各类文档的沉淀与管理工作，不断完善核心接口的超时预警体系，同步推进自动化检查的全面落地，我们最终让整个团队的交付过程变得更加平稳可控。",
           "trap": "建机制。明节点。优评审。强沉淀。",
           "good": "我们固定了周二评审和周五发版两个节点，并补齐了接口超时预警和自动化检查，交付过程稳定多了。",
           "note": {
@@ -697,7 +697,7 @@ export const PACKS_BY_ID = {
           "zh": "把空洞黑话拆成真实机制：写出具体报错码、重试上限、超时秒数或人工处理步骤。"
         },
         "exemplar": {
-          "bad": "本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。",
+          "bad": "发布脚本：合入前运行单测与类型检查，任一失败即以非零状态码退出，并保留上一次构建产物用于回滚。\n发布说明草稿：本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。",
           "trap": "这不只是发布脚本，而是零缺陷交付的工程铁律。",
           "good": "发布脚本在合入前运行单测与类型检查；任一失败直接退出非零状态码，并保留前一次构建产物用于回滚。",
           "note": {
@@ -734,7 +734,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "太棒了！新版工具帮你彻底告别繁琐的人工排查！",
           "trap": "别再手查了！立刻开启自动化新体验！",
-          "good": "新版工具会在提交前自动扫描未填占位符和超长列表，减少人工复核遗漏。",
+          "good": "新版工具能减少繁琐的人工排查。",
           "note": {
             "en": "Short standalone taglines (<20 CJK chars), quoted dialogue, and parenthetical asides remain exempt.",
             "zh": "不超过 20 字的独立短标语、引号对话和括号附注不触发误报。"
@@ -801,9 +801,9 @@ export const PACKS_BY_ID = {
           "zh": "补出改动前后的基准对比、样本量或测评出处；拿不出出处就删掉具体百分比。"
         },
         "exemplar": {
-          "bad": "Switching to the updated triage workflow boosts team efficiency by up to 45%.",
+          "bad": "CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.\nDraft: Switching to the updated triage workflow boosts team efficiency by up to 45%.",
           "trap": "Teams work smarter. Triage moves faster. Quality soars.",
-          "good": "In our 12-repo benchmark (n=112 docs), queue review time dropped from 18 min to 10 min (by 44%, measured on CI logs).",
+          "good": "Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.",
           "note": {
             "en": "Exempts claims backed by from/to baselines, sample counts, metric terms, or citation links nearby.",
             "zh": "同句或紧邻范围出现基线对比、样本数或出处链接时自动豁免。"
@@ -880,7 +880,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].",
           "trap": "Q3 settlement improved dramatically across 14 gateways.",
-          "good": "Q3 settlement ran across 14 gateways (p95 latency pending load-test sign-off).",
+          "good": "Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.",
           "note": {
             "en": "State what is still pending or fill in the measured figure instead of leaving a bracket.",
             "zh": "尚未测出的数据直说待补，或填入实测数值，不要留括号占位。"
@@ -994,7 +994,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "<a href=\"#\" class=\"btn\">Download report</a>",
           "trap": "<button disabled class=\"btn\">Download AI-Powered Insights</button>",
-          "good": "<a href=\"./reports/q3-audit.pdf\" class=\"btn\">Download Q3 audit (PDF)</a>",
+          "good": "<a href=\"./reports/report.pdf\" class=\"btn\">Download report (PDF)</a>",
           "note": {
             "en": "Point links to real targets and drop placeholder buttons that do nothing.",
             "zh": "链接指向真实地址，不要摆放点不动的假按钮。"
@@ -1058,7 +1058,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.",
           "trap": "Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.",
-          "good": "Slide 3 headline: 'Zero-downtime migration cut p99 latency from 420 ms to 95 ms' + 3 short metric rows (54 words total); full runbook linked in notes.",
+          "good": "Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.",
           "note": {
             "en": "State the conclusion in the slide title and move prose paragraphs into speaker notes.",
             "zh": "用结论句做标题，长段落移入备注栏而非缩小字号硬塞。"
@@ -1086,7 +1086,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.",
           "trap": "Slide wraps 9 bullets into 9 tiny pill badges.",
-          "good": "Slide groups commercial terms into 3 columns: Pricing ($49/seat), Onboarding (2 days), SLA (99.95%).",
+          "good": "Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.",
           "note": {
             "en": "Keep all 3 commercial numbers while capping list items per slide at <= 6.",
             "zh": "保留全部商业数字，将单页列表控制在 6 条以内。"
@@ -1114,7 +1114,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "<a:normAutofit fontScale=\"62500\" lnSpcReduction=\"20000\"/> on body placeholder",
           "trap": "Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.",
-          "good": "<a:noAutofit/> with 42 words set at 18pt and full line spacing",
+          "good": "<a:noAutofit/> on the body placeholder, with the copy trimmed so it fits at full size and full line spacing",
           "note": {
             "en": "Autofit below 80% is deterministic proof that text did not fit its layout frame.",
             "zh": "低于 80% 的自动缩排是文案撑破版面的确定性证据。"
@@ -1142,7 +1142,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)",
           "trap": "Title: 'Reimagining Checkout Excellence'",
-          "good": "Title: 'Mobile Safari accounts for 38% of cart abandonment due to 4-step address entry'",
+          "good": "Title: 'Mobile Safari accounts for 38% of cart abandonment'",
           "note": {
             "en": "Section dividers with <= 12 words are exempt; dense content slides benefit from assertion titles.",
             "zh": "少于 12 词的章节过渡页豁免；高信息量内容页建议采用结论式标题。"
@@ -1201,9 +1201,9 @@ export const PACKS_BY_ID = {
           "zh": "将常规元数据改为用间隔号（`·`）或细线分隔的纯文本，仅对需要干预的异常状态保留单枚强调标记。"
         },
         "exemplar": {
-          "bad": "8 adjacent `rounded-full` badges on one card: `Active`, `v2.4`, `US-West`, `SOC2`, `Fast`, `AI`, `Pro`, `Verified`.",
-          "trap": "8 square pastel badges with 8 emoji icons on one card.",
-          "good": "Plain mono metadata line: `v2.4 · us-west-2 · SOC2` + single status word `degraded` when unhealthy.",
+          "bad": "<div class=\"card\"><span class=\"rounded-full px-2\">Active</span><span class=\"rounded-full px-2\">v2.4</span><span class=\"rounded-full px-2\">US-West</span><span class=\"rounded-full px-2\">SOC2</span><span class=\"rounded-full px-2\">Fast</span><span class=\"rounded-full px-2\">AI</span><span class=\"rounded-full px-2\">Pro</span><span class=\"rounded-full px-2\">Verified</span></div>",
+          "trap": "<div class=\"card\"><span class=\"rounded-md\">✅ Active</span><span class=\"rounded-md\">🌎 US-West</span><span class=\"rounded-md\">🔒 SOC2</span><span class=\"rounded-md\">⚡ Fast</span></div>",
+          "good": "<div class=\"card\"><p class=\"meta\">v2.4 · US-West · SOC2</p><span class=\"status\">Active</span></div>",
           "note": {
             "en": "Circular avatars and icon-only buttons are exempt; text-bearing pills are counted.",
             "zh": "圆形头像与纯图标按钮豁免，仅统计带文字的胶囊标签。"
@@ -1236,7 +1236,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "<div class=\"border rounded-xl p-6\"><div class=\"border rounded-lg p-4\"><div class=\"border rounded-md p-3\">99.98% uptime</div></div></div>",
           "trap": "<div class=\"shadow-xl rounded-2xl p-6\"><div class=\"shadow-md rounded-xl p-4\"><div class=\"bg-slate-900 rounded-lg p-3\">99.98% uptime</div></div></div>",
-          "good": "<section class=\"metric-row\"><span>Uptime (90d)</span><strong>99.98%</strong></section>",
+          "good": "<section class=\"metric-row\"><span>Uptime</span><strong>99.98%</strong></section>",
           "note": {
             "en": "One container boundary or hairline rule is enough to group a metric.",
             "zh": "一层边界或一根分隔细线足以建立视觉分组。"
@@ -1334,7 +1334,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "<h3>🚀 Fast</h3><h3>⚡ Sync</h3><h3>🛡️ Safe</h3>",
           "trap": "<h3>🌟 Fast</h3><h3>💎 Sync</h3><h3>🎯 Safe</h3>",
-          "good": "<h3>Sub-50 ms checks</h3><h3>Local sync</h3><h3>Offline by default</h3>",
+          "good": "<h3>Fast</h3><h3>Sync</h3><h3>Safe</h3>",
           "note": {
             "en": "Swapping rockets for sparkles and gems still looks like generated filler; plain concrete headings read faster.",
             "zh": "把火箭换成星星和钻石仍是生成式拼贴味，直接用具体小标题更利落。"
@@ -1389,7 +1389,7 @@ export const PACKS_BY_ID = {
           "zh": "补齐显式 `viewBox`，拉开重叠文字坐标，并清理 `<defs>` 里未被引用的冗余渐变与滤镜。"
         },
         "exemplar": {
-          "bad": "<svg width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">Step 1</text><text x=\"42\" y=\"52\">Overlap</text></svg>",
+          "bad": "<svg width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">Step 1</text><text x=\"42\" y=\"52\">Step 2</text></svg>",
           "trap": "<svg viewBox=\"0 0 640 360\" width=\"640\" height=\"360\"><defs><linearGradient id=\"u1\"/><linearGradient id=\"u2\"/></defs><rect width=\"640\" height=\"360\"/></svg>",
           "good": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">Step 1</text><text x=\"40\" y=\"96\">Step 2</text></svg>",
           "note": {
@@ -1447,7 +1447,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels",
           "trap": "1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients",
-          "good": "1024x1024 PNG on #F6F7F5 paper ground with crisp ink typography and <= 5% single vermilion accent",
+          "good": "1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent",
           "note": {
             "en": "Pixel heuristics are advisory signals; crisp UI screenshots on neutral grounds stay cleanly below thresholds.",
             "zh": "像素分布仅作温和提示，白底或克制暗底的正常 UI 截图不会误报。"
@@ -1475,7 +1475,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators",
           "trap": "4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs",
-          "good": "5-page landscape PDF deck with 28pt assertion headlines, 13pt body copy, and alternating tables and charts",
+          "good": "4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages",
           "note": {
             "en": "Portrait prose reports and single-page portfolios are exempt from landscape slide density and monotony rules.",
             "zh": "竖版长文报告与单页作品集豁免横版幻灯片单调与文字墙检查。"
@@ -1536,9 +1536,9 @@ export const PACKS_BY_ID = {
           "zh": "删掉套话壳，直接写出关联问题单、改动前后的具体行为差异及验证方法。"
         },
         "exemplar": {
-          "bad": "本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。",
+          "bad": "本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。\n改动：重连分支在建立新连接前先关闭旧句柄，修复连接泄漏。",
           "trap": "这不是一次普通的代码重构，而是连接池稳定性的底层重塑。",
-          "good": "修复连接池重连分支未释放旧句柄导致的连接泄漏，避免长运行后连接耗尽。",
+          "good": "修复连接泄漏：连接池重连时先关闭旧句柄，再建立新连接。",
           "note": {
             "en": "Name the concrete leak trigger and consequence instead of generic stability claims.",
             "zh": "点明具体的泄漏触发分支与直接后果，不写空泛的稳定性套话。"
@@ -1573,7 +1573,7 @@ export const PACKS_BY_ID = {
           "zh": "追问“为什么发布或运维工具允许一次手误直接打挂线上”，把缺失的自动拦截写成根因。"
         },
         "exemplar": {
-          "bad": "根本原因：人为失误。",
+          "bad": "事故记录：迁移脚本没有库名白名单和行数上限预检，一条误指向主库的删除语句直接执行。\n根本原因：人为失误。",
           "trap": "根本原因：值班人员风险意识有待进一步强化。",
           "good": "根本原因：生产迁移脚本缺少库名白名单与行数上限预检，未拦截误指向主库的删除语句。",
           "note": {
@@ -1610,9 +1610,9 @@ export const PACKS_BY_ID = {
           "zh": "改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。"
         },
         "exemplar": {
-          "bad": "- [ ] 加强监控与告警。",
+          "bad": "事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。\n- [ ] 加强监控与告警。",
           "trap": "- [ ] 全面排查并持续跟进线上隐患。",
-          "good": "- [ ] 给 `checkout-api` 增加 P99 > 400ms 持续 3 分钟告警并接入值班群（负责人：李工，11 月 30 日前完成）。",
+          "good": "- [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。",
           "note": {
             "en": "Specify service, metric threshold, window, owner, and deadline.",
             "zh": "写清服务名、延迟阈值、持续窗口、负责人与完成日期。"
@@ -1710,7 +1710,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.",
           "trap": "Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.",
-          "good": "Slide 3 presents regional latency in a 4-row table and Slide 4 plots weekly error budget burn.",
+          "good": "Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.",
           "note": {
             "en": "Match slide structure to the data type instead of pouring every page into the same bullet template.",
             "zh": "按信息结构选用表格或趋势图，避免整份 PPT 套同一个纯文字框。"
@@ -1864,9 +1864,9 @@ export const PACKS_BY_ID = {
           }
         },
         "exemplar": {
-          "bad": "老周留下的那把旧刨子不是工具，而是手艺人的尊严。",
+          "bad": "老周退休那天把用了二十年的旧刨子收进樟木箱底。那把刨子不是工具，而是手艺人的尊严。",
           "trap": "一把旧刨子。半生木工活。满手老茧。",
-          "good": "老周退休那天把用了二十年的旧刨子擦净木屑，收进樟木箱底。",
+          "good": "老周退休那天把用了二十年的旧刨子收进了樟木箱底。",
           "note": {
             "en": "Show how the plane was cared for instead of declaring it a symbol.",
             "zh": "写出擦拭收纳旧刨子的动作，不贴“尊严”标签。"
@@ -2104,7 +2104,7 @@ export const PACKS_BY_ID = {
         "exemplar": {
           "bad": "新同城双活备份方案提供绝对安全与永久零故障保障（SLA 99.95%），客户迁移零风险承诺。",
           "trap": "新同城双活备份方案打造坚不可摧的行业标杆级防线（SLA 99.95%）。",
-          "good": "新同城双活备份方案合同承诺月度可用性 99.95%，迁移前支持演练回滚。",
+          "good": "新同城双活备份方案的 SLA 为 99.95%。",
           "note": {
             "en": "State the actual architecture and contracted 99.95% SLA instead of '100% safe' promises.",
             "zh": "保留同城双活与合同约定的 99.95% 可用性，删掉绝对化极限词。"
@@ -2150,6 +2150,7 @@ export const PACKS_BY_ID = {
     ]
   }
 };
+
 export const RULE_UI_META = {
   "unfilled-placeholder": {
     "lang": "both",
@@ -2160,7 +2161,7 @@ export const RULE_UI_META = {
     "zhEx": {
       "bad": "第三季度清分覆盖 14 条通道，p95 延迟见【待补充】。",
       "trap": "第三季度清分在 14 条通道上表现大幅提升。",
-      "good": "第三季度清分覆盖 14 条通道（p95 延迟待压测签字后补齐）。"
+      "good": "第三季度清分覆盖 14 条通道，p95 延迟数据暂缺。"
     }
   },
   "chatbot-artifact": {
@@ -2251,7 +2252,7 @@ export const RULE_UI_META = {
       "en": "Unsourced claim"
     },
     "zhEx": {
-      "bad": "业内普遍认为，超过 70% 的演示文稿存在对比度问题。",
+      "bad": "抽查记录：2026 年 3 月抽查 40 份内部简报，其中 28 份对比度不足。\n草稿：诸多专家指出，超过 70% 的演示文稿存在对比度问题。",
       "trap": "专家指出，大部分演示文稿都看不清。",
       "good": "2026 年 3 月抽查的 40 份内部简报里，有 28 份存在对比度不足。"
     }
@@ -2263,8 +2264,8 @@ export const RULE_UI_META = {
       "en": "Bold-lead bullet wall"
     },
     "zhEx": {
-      "bad": "- **速度**：本地运行很快。\n- **隐私**：不上传文件。\n- **准确**：只看确定规则。\n- **易用**：一行命令开跑。",
-      "good": "全部检查都在本地零依赖完成，不上传文件；终端里一行命令即可直接跑完。"
+      "bad": "- **速度**：本地运行很快。\n- **隐私**：不上传文件。\n- **准确**：只看确定规则。\n- **易用**：一行命令开跑。\n- **稳定**：结果可复现。",
+      "good": "检查在本地运行、不上传文件，只看确定规则，结果可复现，一行命令就能跑完。"
     }
   },
   "zh-essay-moralizing-ending": {
@@ -2288,7 +2289,7 @@ export const RULE_UI_META = {
       "en": "Aphorism \"not X, but Y\""
     },
     "enEx": {
-      "bad": "His grandfather's plane wasn't a tool — it was a quiet testament to patience.",
+      "bad": "His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.",
       "trap": "Wood remembers. Hands speak.",
       "good": "His grandfather's beechwood plane had been sharpened until the iron was half its original length."
     }
@@ -2314,8 +2315,8 @@ export const RULE_UI_META = {
       "en": "Slide word wall"
     },
     "zhEx": {
-      "bad": "第 3 页塞了 340 字完整长段落解释数据迁移方案与回滚步骤。",
-      "good": "拆成 3 条要点（每条不超过 20 字），把详细回滚步骤移到演讲者备注。"
+      "bad": "第 3 页塞了 600 字完整长段落解释数据迁移方案与回滚步骤。",
+      "good": "拆成几条短要点，把详细回滚步骤移到演讲者备注。"
     }
   },
   "slide-bullet-overload": {
@@ -2326,7 +2327,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "同一页 PPT 竖排堆了 9 条并列要点，同时讲定价、排期和风险。",
-      "good": "拆成「定价」和「排期与风险」两页，每页只留 3–4 条。"
+      "good": "拆成「定价」和「排期与风险」各一页，每页只留几条要点。"
     }
   },
   "slide-autofit-shrink": {
@@ -2337,7 +2338,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "文本框触发自动缩排，字号被压缩到原来的 62.5%。",
-      "good": "删减约 40% 冗余文字，恢复原始正文字号。"
+      "good": "删减冗余文字，让正文按原始字号放得下。"
     }
   },
   "slide-weak-topic-title": {
@@ -2348,7 +2349,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "标题只写「项目背景」（下方塞了 65 字讲购物车流失 38%）。",
-      "good": "标题直给结论：「结算页第 3 步造成 38% 购物车流失」。"
+      "good": "标题直给结论：「购物车流失 38%」，正文只留支撑数据。"
     }
   },
   "ui-ai-gradient": {
@@ -2359,7 +2360,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "<h1 class=\"bg-gradient-to-r from-indigo via-purple to-pink bg-clip-text text-transparent\">智能工作流</h1>",
-      "good": "<h1 class=\"page-title\">本地审校工作台</h1>"
+      "good": "<h1 class=\"page-title\">智能工作流</h1>"
     }
   },
   "ui-pill-soup": {
@@ -2369,8 +2370,8 @@ export const RULE_UI_META = {
       "en": "Pill-badge soup"
     },
     "zhEx": {
-      "bad": "一张卡片上连排 8 个圆角胶囊标签：运行中、v2.4、专业版、AI 驱动、已验证、快速、安全、开源。",
-      "good": "只留 1 个状态文字，其余写成一行轻元数据。"
+      "bad": "<div class=\"card\"><span class=\"rounded-full px-2\">运行中</span><span class=\"rounded-full px-2\">v2.4</span><span class=\"rounded-full px-2\">专业版</span><span class=\"rounded-full px-2\">AI 驱动</span><span class=\"rounded-full px-2\">已验证</span><span class=\"rounded-full px-2\">快速</span><span class=\"rounded-full px-2\">安全</span><span class=\"rounded-full px-2\">开源</span></div>",
+      "good": "<div class=\"card\"><p class=\"meta\">v2.4 · 开源 · 专业版</p><span class=\"status\">运行中</span></div>"
     }
   },
   "ui-box-in-box": {
@@ -2380,7 +2381,7 @@ export const RULE_UI_META = {
       "en": "Three-level nested boxes"
     },
     "zhEx": {
-      "bad": "<div class=\"border rounded-xl p-6\"><div class=\"border rounded-lg p-4\"><div class=\"border rounded p-3\">指标</div></div></div>",
+      "bad": "<div class=\"border rounded-xl p-6\"><div class=\"border rounded-lg p-4\"><div class=\"border rounded p-3\">延迟 18 毫秒</div></div></div>",
       "good": "<section class=\"metric-row\"><h3>延迟</h3><p>18 毫秒</p></section>"
     }
   },
@@ -2403,7 +2404,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "<div class=\"blur-3xl rounded-full bg-purple-500/30\"></div><button class=\"shadow-indigo-500/50\">启动</button>",
-      "good": "<section class=\"surface-sheet border\"><button class=\"btn-primary\">运行检查</button></section>"
+      "good": "<section class=\"surface-sheet border\"><button class=\"btn-primary\">启动</button></section>"
     }
   },
   "ui-emoji-icon-chrome": {
@@ -2414,7 +2415,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "<h3>🚀 极速启动</h3><h3>⚡ 智能同步</h3><h3>🛡️ 安全加固</h3>",
-      "good": "<h3>50 毫秒本地检查</h3><h3>增量同步</h3><h3>离线零上传</h3>"
+      "good": "<h3>极速启动</h3><h3>智能同步</h3><h3>安全加固</h3>"
     }
   },
   "ui-template-card-grid": {
@@ -2435,7 +2436,7 @@ export const RULE_UI_META = {
       "en": "SVG missing viewBox or text overlap"
     },
     "zhEx": {
-      "bad": "<svg width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">步骤一</text><text x=\"42\" y=\"52\">重叠字</text></svg>",
+      "bad": "<svg width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">步骤一</text><text x=\"42\" y=\"52\">步骤二</text></svg>",
       "good": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">步骤一</text><text x=\"40\" y=\"96\">步骤二</text></svg>"
     }
   },
@@ -2446,7 +2447,7 @@ export const RULE_UI_META = {
       "en": "Image AI workflow residue & provenance"
     },
     "zhEx": {
-      "bad": "PNG 文本块残留 `Negative prompt: blurry\\nSteps: 28, CFG scale: 7` 生成参数。",
+      "bad": "PNG 文本块残留 `Negative prompt: blurry\\nSteps: 28, Sampler: Euler a, CFG scale: 7` 生成参数。",
       "good": "交付前剥除内部提示词与节点图 JSON，依法保留面向公众的来源声明。"
     }
   },
@@ -2469,7 +2470,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "连续多页横版 PDF 全是整页位图，或把正文缩到 8.5pt 挤满纯字页面。",
-      "good": "保留可选矢量文字，保持 1.2 倍以上标题正文字号阶梯并穿插图表。"
+      "good": "保留可选中的矢量文字，拉开标题与正文的字号差，并在纯文字页之间穿插图表。"
     }
   },
   "cooccurrence-slop-cluster": {
@@ -2479,9 +2480,9 @@ export const RULE_UI_META = {
       "en": "Buzzword cluster in fact-free paragraph"
     },
     "enEx": {
-      "bad": "This workflow upgrade leverages cross-functional alignment to streamline daily operations, fostering robust collaboration across stakeholders.",
+      "bad": "This workflow upgrade splits triage into 3 priority queues, leveraging cross-functional alignment to streamline daily operations and foster robust collaboration across stakeholders while cutting median first-response time from 110s to 42s.",
       "trap": "Workflow upgrades aren't about process — they're about team velocity.",
-      "good": "Splitting triage into 3 priority queues cut median first-response time from 110s to 42s in week one."
+      "good": "Splitting triage into 3 priority queues cut median first-response time from 110s to 42s."
     }
   },
   "semicolon-tricolon": {
@@ -2493,7 +2494,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.",
       "trap": "Validate early. Queue smart. Track live.",
-      "good": "The client validates fields on input, slow jobs run in a separate queue, and requests over 5s trigger an on-call alert."
+      "good": "The client validates fields on input, slow jobs run in a separate queue, and the dashboard shows every timeout as it happens."
     }
   },
   "rhetorical-qa-cadence": {
@@ -2505,7 +2506,7 @@ export const RULE_UI_META = {
     "zhEx": {
       "bad": "为什么很多内部看板上线两周就没人打开？因为上面只有汇总虚荣数字而没有下一步动作。结果呢？业务每周一还是手动导表格。",
       "trap": "看板失灵。数字堆砌。全靠导表。",
-      "good": "内部看板如果只摆汇总数字、不标异常订单，运营每周一还是得手动导出表格排查。"
+      "good": "很多内部看板上线两周就没人打开，因为上面只有汇总虚荣数字、没有下一步动作，业务每周一还是手动导表格。"
     }
   },
   "comma-chain-runon": {
@@ -2517,7 +2518,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "By aligning cross-team priorities, defining milestone gates, refining review checklists, centralizing runbooks, expanding alert coverage, and automating rollbacks, we improved release stability.",
       "trap": "Align teams. Define gates. Automate rollbacks.",
-      "good": "Fixing Tuesday design reviews and wiring HTTP 5xx auto-rollback cut post-release hotfixes by 40% this quarter."
+      "good": "We improved release stability by tightening process and operations. On process, we aligned cross-team priorities, defined milestone gates, and refined review checklists. On operations, we centralized runbooks, expanded alert coverage, and automated rollbacks."
     }
   },
   "narrative-sandwich-frame": {
@@ -2527,9 +2528,9 @@ export const RULE_UI_META = {
       "en": "Macro-trend opener or future-gazing closer"
     },
     "enEx": {
-      "bad": "As organizations navigate rapid digital transformation, CI pipelines face new demands. Furthermore, static checks are growing. Moreover, docs matter. Additionally, workflows evolve. Looking ahead, teams that adapt will thrive.",
+      "bad": "As organizations navigate rapid digital transformation, engineering teams face new demands. Furthermore, in November we added static doc checks to CI. Moreover, configuration typos now get caught before merge. Additionally, 4 more repos join next week. Looking ahead, teams that adapt will thrive.",
       "trap": "Pipelines change. Checks grow. Teams adapt.",
-      "good": "Adding static doc checks to CI in November caught configuration typos 18 minutes earlier per PR; 4 more repos join next week."
+      "good": "In November we added static doc checks to CI, so configuration typos now get caught before merge; 4 more repos join next week."
     }
   },
   "template-skeleton-echo": {
@@ -2541,7 +2542,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "By standardizing log schemas, teams query events faster.\n\nBy automating nightly compaction, storage stays predictable.\n\nBy surfacing error budgets, on-call engineers spot regressions early.",
       "trap": "Standardize logs. Compact nightly. Surface budgets.",
-      "good": "Standardized log schemas speed up ad-hoc queries, nightly compaction caps disk growth, and error-budget alerts catch regressions early."
+      "good": "Standardized log schemas speed up event queries, nightly compaction keeps storage predictable, and error-budget alerts help on-call engineers spot regressions early."
     }
   },
   "low-burstiness-vapor": {
@@ -2553,7 +2554,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "The platform focuses on improving overall developer productivity. System modules maintain clean architectural boundaries. Team workflows follow consistent operational standards. Product releases progress steadily toward core goals. Customer feedback reflects positive adoption trends.",
       "trap": "Productivity rises. Boundaries hold. Releases ship.",
-      "good": "Cutting the home bundle from 420 KB to 145 KB dropped mobile first paint to 0.9s, and 3 backend engineers now rotate weekly via `ops/oncall.yaml`."
+      "good": "This paragraph names no metric, changed file, or owner. Delete the summary sentences and ask the author for measured results and the actual changes."
     }
   },
   "zh-dev-jargon": {
@@ -2584,7 +2585,7 @@ export const RULE_UI_META = {
       "en": "Unsourced percentage claim"
     },
     "zhEx": {
-      "bad": "接入该工作流后，团队交付效率提升 45%，运营成本节省 30%。",
+      "bad": "CI 日志汇总：12 个仓库、112 份样本中，人工复核耗时从 18 分钟降到 10 分钟。\n草稿：接入该工作流后，团队交付效率提升 45%，运营成本节省 30%。",
       "trap": "效率暴涨。成本骤降。交付跃迁。",
       "good": "在 12 个仓库的 112 份样本实测中，人工复核耗时从 18 分钟降到 10 分钟（按 CI 日志统计）。"
     }
@@ -2598,7 +2599,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.",
       "trap": "Fresh beans. Curling steam. Steady morning.",
-      "good": "Boiling water hit the ground beans and sent steam up toward the low kitchen ceiling."
+      "good": "Water hit the freshly ground beans and sent steam curling toward the kitchen ceiling."
     }
   },
   "literary-rhetorical-qa": {
@@ -2610,7 +2611,7 @@ export const RULE_UI_META = {
     "zhEx": {
       "bad": "早上六点半他照例冲了一壶手冲咖啡。为什么手冲咖啡总能让人安静下来？因为缓慢注水的节奏提醒我们停下脚步。",
       "trap": "热水落下。香气升起。脚步放慢。",
-      "good": "早上六点半，他烧开水冲了一壶咖啡。"
+      "good": "早上六点半，他照例冲了一壶手冲咖啡。"
     }
   },
   "literary-narrative-frame": {
@@ -2632,7 +2633,7 @@ export const RULE_UI_META = {
       "en": "Empty AI PR diff summary"
     },
     "enEx": {
-      "bad": "This PR updates the retry middleware to ensure a more seamless and resilient developer experience",
+      "bad": "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.\nDiff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).",
       "trap": "This isn't a minor retry tweak — it's rock-solid resilience.",
       "good": "Fixes #412: cap exponential backoff at 8s when upstream returns HTTP 503."
     }
@@ -2644,9 +2645,9 @@ export const RULE_UI_META = {
       "en": "Stop-thinking 'human error' root cause"
     },
     "enEx": {
-      "bad": "Root cause: human error.",
+      "bad": "Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.\nRoot cause: human error.",
       "trap": "Root cause: engineer oversight during peak traffic.",
-      "good": "Root cause: deploy runner skipped schema validation when `--fast` was passed."
+      "good": "Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production."
     }
   },
   "eng-vague-action-item": {
@@ -2656,9 +2657,9 @@ export const RULE_UI_META = {
       "en": "Unowned wishful action item"
     },
     "enEx": {
-      "bad": "- [ ] Add more monitoring.",
+      "bad": "Incident note: `checkout-api` P99 latency stayed above 400ms and @payments-oncall was never paged.\n- [ ] Add more monitoring.",
       "trap": "- [ ] Proactively strengthen observability across services.",
-      "good": "- [ ] Add P99 > 400ms alert on `checkout-api` (@payments-oncall, due 2026-11-30)."
+      "good": "- [ ] @payments-oncall: add a page when `checkout-api` P99 latency exceeds 400ms."
     }
   },
   "slide-process-not-finding-title": {
@@ -2682,7 +2683,7 @@ export const RULE_UI_META = {
     "zhEx": {
       "bad": "第 2 至第 5 页连续使用完全相同的「标题 + 4 条纯文字要点」版式，无一页表格或图表。",
       "trap": "第 2 至第 5 页保留同样的 4 条纯文字，只给每页贴了四个装饰图标。",
-      "good": "第 3 页改为四行区域延迟对照表，第 4 页改为周度错误率折线图。"
+      "good": "第 2 至第 5 页换用不同版式：保留一页要点列表，其余几页把同样的内容改成表格、图表或示意图。"
     }
   },
   "reg-unsubstantiated-superlative": {
@@ -2694,7 +2695,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "Our AES-256 vault is 100% secure with a zero-risk migration (99.95% monthly SLA).",
       "trap": "Our AES-256 vault is an unbreakable fortress for enterprise data (99.95% monthly SLA).",
-      "good": "Backups use AES-256 encryption at rest and carry a 99.95% monthly uptime SLA."
+      "good": "Our vault uses AES-256 encryption and carries a 99.95% monthly SLA."
     }
   },
   "reg-unanchored-multiplier": {

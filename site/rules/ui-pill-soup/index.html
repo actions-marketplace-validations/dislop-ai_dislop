@@ -43,7 +43,7 @@
       "headline": "Pill-badge soup (ui-pill-soup)",
       "description": "Render metadata as plain tabular text separated by middots (`·`) or hairlines; save one high-contrast label for actionable status.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Pill-badge soup</h1>
           <div class="article-meta">
             <span><code>ui-pill-soup</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>html, jsx</code></span>
             <a href="../../rules/ui-pill-soup.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Render metadata as plain tabular text separated by middots (<code>·</code>) or hairlines; save one high-contrast label for actionable status.</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/pill-badge-soup"><strong>CLI status (v1.3.2):</strong> deterministic. The offline CLI flags the original example below as <code>common/modality/web-ui/pill-badge-soup</code> (Suggestion, moderate).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -148,29 +149,29 @@
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>8 adjacent `rounded-full` badges on one card: `Active`, `v2.4`, `US-West`, `SOC2`, `Fast`, `AI`, `Pro`, `Verified`.</code></pre>
+            <pre><code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Active&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;v2.4&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;US-West&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;SOC2&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Fast&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;AI&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Pro&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Verified&lt;/span&gt;&lt;/div&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">Still sounds like AI</div>
-            <pre><code>8 square pastel badges with 8 emoji icons on one card.</code></pre>
+            <pre><code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-md&quot;&gt;✅ Active&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🌎 US-West&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🔒 SOC2&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;⚡ Fast&lt;/span&gt;&lt;/div&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Plain mono metadata line: `v2.4 · us-west-2 · SOC2` + single status word `degraded` when unhealthy.</code></pre>
+            <pre><code>&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;meta&quot;&gt;v2.4 · US-West · SOC2&lt;/p&gt;&lt;span class=&quot;status&quot;&gt;Active&lt;/span&gt;&lt;/div&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Circular avatars and icon-only buttons are exempt; text-bearing pills are counted.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <p>Save the original example as <code>page.html</code>, then run:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/fix-ai-slop-web-ui/">Fix AI Slop in Web UI</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +208,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

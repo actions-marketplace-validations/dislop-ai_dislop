@@ -53,6 +53,8 @@
         "https://github.com/dislop-ai",
         "https://github.com/dislop-ai/dislop",
         "https://www.npmjs.com/package/dislop",
+        "https://pypi.org/project/dislop/",
+        "https://registry.modelcontextprotocol.io/?q=dislop",
         "https://x.com/dislop_ai",
         "https://glama.ai/mcp/servers/dislop-ai/dislop",
         "https://glama.ai/mcp/connectors/io.github.dislop-ai/dislop"
@@ -99,24 +101,6 @@
           "name": "Cloud Free (30 credits/mo)",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Cloud PAYGO (800 credits)",
-          "price": "10",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Cloud Pro (1,500 credits/mo)",
-          "price": "9",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Cloud Team (5,000 credits/mo)",
-          "price": "29",
-          "priceCurrency": "USD"
         }
       ]
     },
@@ -144,7 +128,7 @@
           "name": "Which coding and office agents can connect to dislop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Claude Code, Codex, Cursor, Windsurf, Antigravity, GitHub Actions, and any client supporting Agent Skills or Streamable HTTP MCP at https://dislop.com/mcp."
+            "text": "Claude Code, Codex, Cursor, Antigravity, Gemini CLI, CodeBuddy, Windsurf, GitHub Actions, Python workflows via uvx dislop, and any client supporting Agent Skills or Streamable HTTP MCP at https://dislop.com/mcp."
           }
         }
       ]
@@ -234,7 +218,7 @@
           </div>
 
           <div class="hero-proof-foot">
-            <span id="hero-proof-meta" data-i18n="hp.meta">Running live on the same linter engine</span>
+            <span id="hero-proof-meta" data-i18n="hp.meta">Interactive browser preview · 0 uploads</span>
             <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Open in workbench ↓</a>
           </div>
         </div>
@@ -469,20 +453,16 @@
           <ol class="setup-ledger">
             <li>
               <h3 data-i18n="surf.w1Title">Markdown-only Agent Skill</h3>
-              <p data-i18n="surf.w1Desc">Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting, runs the local CLI + rendered-page checks, and locks facts with dislop verify.</p>
+              <p data-i18n="surf.w1Desc">Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, Antigravity, Gemini CLI, or CodeBuddy so the agent reads it before drafting, runs local CLI checks, and locks facts with dislop verify.</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w2Title">Open-source local CLI, SDK, and plugins</h3>
-              <p data-i18n="surf.w2Desc">Zero-dependency Node.js 20+ Micro-Kernel with 17 modular Packs built in (5 core, 6 modality, 6 genre incl. tech-doc, essay, en/genre/social-post, and zh/genre/wechat-im), walk-up .dislop.json overrides, custom .dislop/rules.json, and optional end-of-turn Stop hooks (off by default). Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.</p>
+              <h3 data-i18n="surf.w2Title">Open-source CLI, PyPI wrapper, stdio MCP &amp; plugins</h3>
+              <p data-i18n="surf.w2Desc">Zero-dependency Node.js 20+ Micro-Kernel (npx dislop, or uvx dislop / pipx run dislop via PyPI) with 17 modular Packs (5 core, 6 modality, 6 genre), interactive dislop fix, local stdio MCP (npx --yes --package dislop dislop-mcp, Official MCP Registry io.github.dislop-ai/dislop), and .dislop.json overrides. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline.</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">Official Cloud MCP &amp; web workbench</h3>
-              <p data-i18n="surf.w3Desc">Connect from Claude Cowork, WorkBuddy, Qwen, or your editor. Sign in for 30 free credits a month and get multi-model review by genre with concrete edits.</p>
+              <p data-i18n="surf.w3Desc">Connect from Claude Cowork, WorkBuddy, Cursor, or your editor. Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored); sign in for 30 free credits/mo to unlock multi-model review, layout-safe Word/PPT rewrites, and synced voice profiles.</p>
               <span class="setup-ledger-url">https://dislop.com/mcp</span>
-            </li>
-            <li class="is-agent-note">
-              <h3 data-i18n="surf.w4Title">Let your agent set it up</h3>
-              <p data-i18n="surf.w4Desc">Send dislop.com/llms.txt to your agent. It picks the Skill, CLI, or remote MCP, installs it, and runs a first check on your files.</p>
             </li>
           </ol>
           <a href="./tools/index.md" class="surfaces-more" data-i18n="surf.readTools">Full setup guide (.md) →</a>
@@ -533,14 +513,14 @@ Dislop this PDF — both copy and visual layout.
               <a class="endpoint-path" href="./llms.txt">/llms.txt</a>
               <div class="endpoint-desc" data-i18n="ep.llms">Entry index for agents</div>
             </div>
-            <span class="endpoint-meta">2.4 KB · ~622 tok</span>
+            <span class="endpoint-meta">3.3 KB · ~849 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./catalog.json">/catalog.json</a>
               <div class="endpoint-desc" data-i18n="ep.catalog">JSON index of all pages</div>
             </div>
-            <span class="endpoint-meta">78.7 KB · ~20142 tok</span>
+            <span class="endpoint-meta">78.7 KB · ~20154 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
@@ -554,70 +534,70 @@ Dislop this PDF — both copy and visual layout.
               <a class="endpoint-path" href="./.well-known/agent-skills/index.json">/.well-known/agent-skills/index.json</a>
               <div class="endpoint-desc" data-i18n="ep.skillsIdx">Agent Skills index &amp; SHA-256 digests</div>
             </div>
-            <span class="endpoint-meta">4.4 KB · ~1118 tok</span>
+            <span class="endpoint-meta">4.3 KB · ~1103 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./tasks/business-doc.md">/tasks/business-doc.md</a>
               <div class="endpoint-desc" data-i18n="ep.taskBiz">Guide: work docs &amp; specs</div>
             </div>
-            <span class="endpoint-meta">5.4 KB · ~1370 tok</span>
+            <span class="endpoint-meta">5.8 KB · ~1478 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./tasks/web-and-deck.md">/tasks/web-and-deck.md</a>
               <div class="endpoint-desc" data-i18n="ep.taskWeb">Guide: web pages &amp; slides</div>
             </div>
-            <span class="endpoint-meta">4.7 KB · ~1212 tok</span>
+            <span class="endpoint-meta">5.2 KB · ~1344 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./tasks/editorial-writing.md">/tasks/editorial-writing.md</a>
               <div class="endpoint-desc" data-i18n="ep.taskEdit">Guide: essays &amp; longform</div>
             </div>
-            <span class="endpoint-meta">3.4 KB · ~860 tok</span>
+            <span class="endpoint-meta">3.7 KB · ~937 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./tasks/pre-release-gate.md">/tasks/pre-release-gate.md</a>
               <div class="endpoint-desc" data-i18n="ep.taskGate">Guide: pre-release AI artifact checks</div>
             </div>
-            <span class="endpoint-meta">1.3 KB · ~335 tok</span>
+            <span class="endpoint-meta">1.4 KB · ~350 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./tools/skill.md">/tools/skill.md</a>
               <div class="endpoint-desc" data-i18n="ep.skill">Cross-host Agent Skill</div>
             </div>
-            <span class="endpoint-meta">5.6 KB · ~1432 tok</span>
+            <span class="endpoint-meta">3.6 KB · ~918 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./awesome/index.json">/awesome/index.json</a>
               <div class="endpoint-desc" data-i18n="ep.awesome">Raw JSON for 90 anti-slop tools</div>
             </div>
-            <span class="endpoint-meta">68.1 KB · ~17424 tok</span>
+            <span class="endpoint-meta">68.2 KB · ~17469 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./methodology/product-brief.md">/methodology/product-brief.md</a>
               <div class="endpoint-desc" data-i18n="ep.brief">Product brief (positioning &amp; pitch)</div>
             </div>
-            <span class="endpoint-meta">9.1 KB · ~2328 tok</span>
+            <span class="endpoint-meta">2.7 KB · ~698 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./methodology/brand-and-voice.md">/methodology/brand-and-voice.md</a>
               <div class="endpoint-desc" data-i18n="ep.method">Voice &amp; design guide</div>
             </div>
-            <span class="endpoint-meta">10.2 KB · ~2608 tok</span>
+            <span class="endpoint-meta">10.2 KB · ~2624 tok</span>
           </div>
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="./llms-full.txt">/llms-full.txt</a>
               <div class="endpoint-desc" data-i18n="ep.full">Single-file rule digest</div>
             </div>
-            <span class="endpoint-meta">35.6 KB · ~9106 tok</span>
+            <span class="endpoint-meta">54.5 KB · ~13964 tok</span>
           </div>
 <!-- /BUILD:ENDPOINTS -->
             </div>
@@ -915,7 +895,7 @@ Dislop this PDF — both copy and visual layout.
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Q3 settlement improved dramatically across 14 gateways.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Q3 settlement ran across 14 gateways (p95 latency pending load-test sign-off).</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.</code></div>
                </div></td>
             </tr>
             <tr id="rule-chatbot-artifact" class="rule-row" data-rule-lang="both">
@@ -968,7 +948,7 @@ Dislop this PDF — both copy and visual layout.
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Download report&lt;/a&gt;</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;button disabled class=&quot;btn&quot;&gt;Download AI-Powered Insights&lt;/button&gt;</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;a href=&quot;./reports/q3-audit.pdf&quot; class=&quot;btn&quot;&gt;Download Q3 audit (PDF)&lt;/a&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;a href=&quot;./reports/report.pdf&quot; class=&quot;btn&quot;&gt;Download report (PDF)&lt;/a&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-en-throat-clearing-opener" class="rule-row" data-rule-lang="en">
@@ -1002,7 +982,7 @@ Dislop this PDF — both copy and visual layout.
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Stock promotional phrase where a specific verb or measurement would carry more weight.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>If you delete this modifier, which concrete mechanism, metric, or trade-off disappears? State that fact directly.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>This isn't indexing. It's instant recall across 40 million rows.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.</code></div>
                </div></td>
@@ -1056,9 +1036,10 @@ Dislop this PDF — both copy and visual layout.
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Vague authority claim (<code>studies show</code>) without a named source, link, or citation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Name the exact dataset, report year, or footnote <code>[n]</code>; if no source exists, delete the claim.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Industry research shows that 70% of enterprise decks fail basic accessibility checks.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.
+Draft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Everyone knows most enterprise decks fail basic accessibility checks.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>In our audit of 48 internal Q3 review decks, 31 contained at least one low-contrast caption (&lt; 4.5:1).</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.</code></div>
                </div></td>
             </tr>
             <tr id="rule-bold-lead-list-wall" class="rule-row" data-rule-lang="both">
@@ -1095,9 +1076,9 @@ Dislop this PDF — both copy and visual layout.
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Multiple subtle corporate/AI fluff verbs and modifiers co-occur in one low-evidence paragraph.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>This workflow upgrade leverages cross-functional alignment to streamline daily operations, fostering robust collaboration across stakeholders.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>This workflow upgrade splits triage into 3 priority queues, leveraging cross-functional alignment to streamline daily operations and foster robust collaboration across stakeholders while cutting median first-response time from 110s to 42s.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Workflow upgrades aren't about process — they're about team velocity.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Splitting triage into 3 priority queues cut median first-response time from 110s to 42s in week one.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Splitting triage into 3 priority queues cut median first-response time from 110s to 42s.</code></div>
                </div></td>
             </tr>
             <tr id="rule-semicolon-tricolon" class="rule-row" data-rule-lang="both">
@@ -1115,7 +1096,7 @@ Dislop this PDF — both copy and visual layout.
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Validate early. Queue smart. Track live.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>The client validates fields on input, slow jobs run in a separate queue, and requests over 5s trigger an on-call alert.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The client validates fields on input, slow jobs run in a separate queue, and the dashboard shows every timeout as it happens.</code></div>
                </div></td>
             </tr>
             <tr id="rule-rhetorical-qa-cadence" class="rule-row" data-rule-lang="both">
@@ -1151,7 +1132,7 @@ Dislop this PDF — both copy and visual layout.
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>By aligning cross-team priorities, defining milestone gates, refining review checklists, centralizing runbooks, expanding alert coverage, and automating rollbacks, we improved release stability.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Align teams. Define gates. Automate rollbacks.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Fixing Tuesday design reviews and wiring HTTP 5xx auto-rollback cut post-release hotfixes by 40% this quarter.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>We improved release stability by tightening process and operations. On process, we aligned cross-team priorities, defined milestone gates, and refined review checklists. On operations, we centralized runbooks, expanded alert coverage, and automated rollbacks.</code></div>
                </div></td>
             </tr>
             <tr id="rule-narrative-sandwich-frame" class="rule-row" data-rule-lang="both">
@@ -1167,9 +1148,9 @@ Dislop this PDF — both copy and visual layout.
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Macro-trend opener, future-facing closer, or dense transition-marker cluster ('Furthermore/Moreover/Additionally') follows the stock LLM essay sandwich.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut the opening trend preamble and closing cheerleading; start on the concrete fact or decision and end on the next action or limit.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>As organizations navigate rapid digital transformation, CI pipelines face new demands. Furthermore, static checks are growing. Moreover, docs matter. Additionally, workflows evolve. Looking ahead, teams that adapt will thrive.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>As organizations navigate rapid digital transformation, engineering teams face new demands. Furthermore, in November we added static doc checks to CI. Moreover, configuration typos now get caught before merge. Additionally, 4 more repos join next week. Looking ahead, teams that adapt will thrive.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Pipelines change. Checks grow. Teams adapt.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Adding static doc checks to CI in November caught configuration typos 18 minutes earlier per PR; 4 more repos join next week.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>In November we added static doc checks to CI, so configuration typos now get caught before merge; 4 more repos join next week.</code></div>
                </div></td>
             </tr>
             <tr id="rule-template-skeleton-echo" class="rule-row" data-rule-lang="both">
@@ -1191,7 +1172,7 @@ By automating nightly compaction, storage stays predictable.
 
 By surfacing error budgets, on-call engineers spot regressions early.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Standardize logs. Compact nightly. Surface budgets.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Standardized log schemas speed up ad-hoc queries, nightly compaction caps disk growth, and error-budget alerts catch regressions early.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Standardized log schemas speed up event queries, nightly compaction keeps storage predictable, and error-budget alerts help on-call engineers spot regressions early.</code></div>
                </div></td>
             </tr>
             <tr id="rule-low-burstiness-vapor" class="rule-row" data-rule-lang="both">
@@ -1209,7 +1190,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>The platform focuses on improving overall developer productivity. System modules maintain clean architectural boundaries. Team workflows follow consistent operational standards. Product releases progress steadily toward core goals. Customer feedback reflects positive adoption trends.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Productivity rises. Boundaries hold. Releases ship.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Cutting the home bundle from 420 KB to 145 KB dropped mobile first paint to 0.9s, and 3 backend engineers now rotate weekly via `ops/oncall.yaml`.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>This paragraph names no metric, changed file, or owner. Delete the summary sentences and ask the author for measured results and the actual changes.</code></div>
                </div></td>
             </tr>
             <tr id="rule-unsourced-statistic" class="rule-row" data-rule-lang="both">
@@ -1225,9 +1206,10 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Marketing-style percentage claim ('up to X%', 'reduces by X%') lacks a baseline, sample size, metric name, or citation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Add the before -&gt; after baseline, sample size (n=...), or link to the benchmark; otherwise cut the unverified percentage.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Switching to the updated triage workflow boosts team efficiency by up to 45%.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.
+Draft: Switching to the updated triage workflow boosts team efficiency by up to 45%.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Teams work smarter. Triage moves faster. Quality soars.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>In our 12-repo benchmark (n=112 docs), queue review time dropped from 18 min to 10 min (by 44%, measured on CI logs).</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.</code></div>
                </div></td>
             </tr>
             <tr id="rule-eng-pr-diff-parrot" class="rule-row" data-rule-lang="both">
@@ -1243,7 +1225,8 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>markdown, text</code></td>
               <td><div>Generic AI PR summary parrots file changes without stating the concrete bug, constraint, or metric.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>This PR updates the retry middleware to ensure a more seamless and resilient developer experience</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>This PR updates the retry middleware to ensure a more seamless and resilient developer experience.
+Diff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>This isn't a minor retry tweak — it's rock-solid resilience.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Fixes #412: cap exponential backoff at 8s when upstream returns HTTP 503.</code></div>
                </div></td>
@@ -1261,9 +1244,10 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>markdown, text, docx</code></td>
               <td><div>Postmortem stops at 'human error' instead of identifying the missing system guardrail.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Ask why the tooling allowed a single manual action to cause an outage, and write that missing check as the root cause.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Root cause: human error.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.
+Root cause: human error.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Root cause: engineer oversight during peak traffic.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Root cause: deploy runner skipped schema validation when `--fast` was passed.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production.</code></div>
                </div></td>
             </tr>
             <tr id="rule-eng-vague-action-item" class="rule-row" data-rule-lang="both">
@@ -1279,9 +1263,10 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>markdown, text, docx</code></td>
               <td><div>Wishful action item lacks a concrete target component, threshold, owner, or due date.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>- [ ] Add more monitoring.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Incident note: `checkout-api` P99 latency stayed above 400ms and @payments-oncall was never paged.
+- [ ] Add more monitoring.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>- [ ] Proactively strengthen observability across services.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>- [ ] Add P99 &gt; 400ms alert on `checkout-api` (@payments-oncall, due 2026-11-30).</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>- [ ] @payments-oncall: add a page when `checkout-api` P99 latency exceeds 400ms.</code></div>
                </div></td>
             </tr>
             <tr id="rule-reg-unsubstantiated-superlative" class="rule-row" data-rule-lang="both">
@@ -1299,7 +1284,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Our AES-256 vault is 100% secure with a zero-risk migration (99.95% monthly SLA).</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Our AES-256 vault is an unbreakable fortress for enterprise data (99.95% monthly SLA).</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Backups use AES-256 encryption at rest and carry a 99.95% monthly uptime SLA.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Our vault uses AES-256 encryption and carries a 99.95% monthly SLA.</code></div>
                </div></td>
             </tr>
             <tr id="rule-reg-unanchored-multiplier" class="rule-row" data-rule-lang="both">
@@ -1351,7 +1336,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>markdown, text, html, docx</code></td>
               <td><div>Formulaic 'Not X, but Y' aphorism interrupts narrative texture.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the abstract contrast with what the person actually did, said, or noticed.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>His grandfather's plane wasn't a tool — it was a quiet testament to patience.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Wood remembers. Hands speak.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>His grandfather's beechwood plane had been sharpened until the iron was half its original length.</code></div>
                </div></td>
@@ -1389,7 +1374,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Fresh beans. Curling steam. Steady morning.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Boiling water hit the ground beans and sent steam up toward the low kitchen ceiling.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Water hit the freshly ground beans and sent steam curling toward the kitchen ceiling.</code></div>
                </div></td>
             </tr>
             <tr id="rule-literary-rhetorical-qa" class="rule-row" data-rule-lang="both">
@@ -1442,7 +1427,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Slide 3 headline: 'Zero-downtime migration cut p99 latency from 420 ms to 95 ms' + 3 short metric rows (54 words total); full runbook linked in notes.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.</code></div>
                </div></td>
             </tr>
             <tr id="rule-slide-bullet-overload" class="rule-row" data-rule-lang="both">
@@ -1459,7 +1444,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slide wraps 9 bullets into 9 tiny pill badges.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Slide groups commercial terms into 3 columns: Pricing ($49/seat), Onboarding (2 days), SLA (99.95%).</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.</code></div>
                </div></td>
             </tr>
             <tr id="rule-slide-autofit-shrink" class="rule-row" data-rule-lang="both">
@@ -1476,7 +1461,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;a:normAutofit fontScale=&quot;62500&quot; lnSpcReduction=&quot;20000&quot;/&gt; on body placeholder</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;a:noAutofit/&gt; with 42 words set at 18pt and full line spacing</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;a:noAutofit/&gt; on the body placeholder, with the copy trimmed so it fits at full size and full line spacing</code></div>
                </div></td>
             </tr>
             <tr id="rule-slide-weak-topic-title" class="rule-row" data-rule-lang="both">
@@ -1493,7 +1478,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Title: 'Reimagining Checkout Excellence'</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Title: 'Mobile Safari accounts for 38% of cart abandonment due to 4-step address entry'</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Title: 'Mobile Safari accounts for 38% of cart abandonment'</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-ai-gradient" class="rule-row" data-rule-lang="both">
@@ -1527,9 +1512,9 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>html, jsx</code></td>
               <td><div>Excessive <code>rounded-full</code> / <code>999px</code> text pills (&gt; 6 per view) turn interface metadata into badge soup.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Render metadata as plain tabular text separated by middots (<code>·</code>) or hairlines; save one high-contrast label for actionable status.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>8 adjacent `rounded-full` badges on one card: `Active`, `v2.4`, `US-West`, `SOC2`, `Fast`, `AI`, `Pro`, `Verified`.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>8 square pastel badges with 8 emoji icons on one card.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Plain mono metadata line: `v2.4 · us-west-2 · SOC2` + single status word `degraded` when unhealthy.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Active&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;v2.4&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;US-West&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;SOC2&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Fast&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;AI&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Pro&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Verified&lt;/span&gt;&lt;/div&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-md&quot;&gt;✅ Active&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🌎 US-West&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🔒 SOC2&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;⚡ Fast&lt;/span&gt;&lt;/div&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;meta&quot;&gt;v2.4 · US-West · SOC2&lt;/p&gt;&lt;span class=&quot;status&quot;&gt;Active&lt;/span&gt;&lt;/div&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-box-in-box" class="rule-row" data-rule-lang="both">
@@ -1547,7 +1532,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;border rounded-xl p-6&quot;&gt;&lt;div class=&quot;border rounded-lg p-4&quot;&gt;&lt;div class=&quot;border rounded-md p-3&quot;&gt;99.98% uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div class=&quot;shadow-xl rounded-2xl p-6&quot;&gt;&lt;div class=&quot;shadow-md rounded-xl p-4&quot;&gt;&lt;div class=&quot;bg-slate-900 rounded-lg p-3&quot;&gt;99.98% uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;section class=&quot;metric-row&quot;&gt;&lt;span&gt;Uptime (90d)&lt;/span&gt;&lt;strong&gt;99.98%&lt;/strong&gt;&lt;/section&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;section class=&quot;metric-row&quot;&gt;&lt;span&gt;Uptime&lt;/span&gt;&lt;strong&gt;99.98%&lt;/strong&gt;&lt;/section&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-prompt-echo-badge" class="rule-row" data-rule-lang="both">
@@ -1601,7 +1586,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;h3&gt;🚀 Fast&lt;/h3&gt;&lt;h3&gt;⚡ Sync&lt;/h3&gt;&lt;h3&gt;🛡️ Safe&lt;/h3&gt;</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;h3&gt;🌟 Fast&lt;/h3&gt;&lt;h3&gt;💎 Sync&lt;/h3&gt;&lt;h3&gt;🎯 Safe&lt;/h3&gt;</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;h3&gt;Sub-50 ms checks&lt;/h3&gt;&lt;h3&gt;Local sync&lt;/h3&gt;&lt;h3&gt;Offline by default&lt;/h3&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;h3&gt;Fast&lt;/h3&gt;&lt;h3&gt;Sync&lt;/h3&gt;&lt;h3&gt;Safe&lt;/h3&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-template-card-grid" class="rule-row" data-rule-lang="both">
@@ -1635,7 +1620,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><code>svg</code></td>
               <td><div>SVG graphic has structural generation defects: missing <code>viewBox</code> on a large canvas, overlapping <code>&lt;text&gt;</code> coordinates, or &gt;= 2 orphaned <code>&lt;defs&gt;</code> entries.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Add an explicit <code>viewBox</code>, separate <code>&lt;text&gt;</code> coordinates cleanly, and delete unused gradients or filters from <code>&lt;defs&gt;</code>.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Overlap&lt;/text&gt;&lt;/svg&gt;</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;u1&quot;/&gt;&lt;linearGradient id=&quot;u2&quot;/&gt;&lt;/defs&gt;&lt;rect width=&quot;640&quot; height=&quot;360&quot;/&gt;&lt;/svg&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></div>
                </div></td>
@@ -1671,7 +1656,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>1024x1024 PNG on #F6F7F5 paper ground with crisp ink typography and &lt;= 5% single vermilion accent</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent</code></div>
                </div></td>
             </tr>
             <tr id="rule-pdf-visual-layout-slop" class="rule-row" data-rule-lang="both">
@@ -1688,7 +1673,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>5-page landscape PDF deck with 28pt assertion headlines, 13pt body copy, and alternating tables and charts</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages</code></div>
                </div></td>
             </tr>
             <tr id="rule-slide-process-not-finding-title" class="rule-row" data-rule-lang="both">
@@ -1723,7 +1708,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Slide 3 presents regional latency in a 4-row table and Slide 4 plots weekly error budget burn.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.</code></div>
                </div></td>
             </tr>
 <!-- /BUILD:RULES_TABLE -->
@@ -1742,7 +1727,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
           <h2 class="section-title" id="pricing-heading" data-i18n="price.title">Local tools stay free; cloud review uses credits</h2>
           <p class="section-desc" data-i18n="price.desc">The Skill, CLI, and rules are Apache-2.0 and run offline. Cloud review, rewrites, and remote MCP need a sign-in: 30 free credits a month, and the paid model API does not train on your text.</p>
         </div>
-        <a href="https://github.com/dislop-ai/dislop/blob/main/benchmarks/MODEL-COMPARISON.md" target="_blank" rel="noopener" data-i18n="price.benchLink">Read 5-model benchmark →</a>
+        <a href="./guides/anti-slop-skill-benchmark/" id="pricing-bench-link" data-i18n="price.benchLink">Read 30-draft benchmark →</a>
       </div>
 
       <div class="pricing-grid">
@@ -1783,7 +1768,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
         <div class="pricing-col">
           <div class="pricing-head">
             <h3 data-i18n="price.t3Name">Pro · Credit Packs · Team</h3>
-            <span class="pricing-amount" data-i18n="price.t3Price">$12/mo · $10 PAYGO</span>
+            <span class="pricing-amount" id="pricing-t3-amount" data-i18n="price.t3Price">$12/mo · Waitlist</span>
           </div>
           <p class="pricing-sub" data-i18n="price.t3Sub">If you write often, Pro costs 36% less per credit. If you only need it now and then, credit packs never expire.</p>
           <ul class="pricing-list">
@@ -1891,22 +1876,6 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
             <a href="./awesome/index.json" class="ctrl-btn sheet-btn">index.json</a>
           </div>
         </div>
-
-        <div class="radar-split-col">
-          <h3 class="sub-heading" data-i18n="awesome.posTitle">Typography and layout references outside AI templates</h3>
-          <p style="margin:0;font-size:0.86rem;color:var(--ink-2);" data-i18n="awesome.posDesc">Print, type foundry, and independent publishing sites to study before you lay out a page.</p>
-<!-- BUILD:POSITIVE_REFS -->
-          <ul class="ref-list">
-            <li><a href="https://www.norm.to" target="_blank" rel="noopener">Norm (Zurich)</a><span class="ref-note" data-i18n="pos.norm-zurich">Strict modular graphic systems, micro-typographic rules, and structural restraint.</span></li>
-            <li><a href="https://www.stiftung-buchkunst.de" target="_blank" rel="noopener">Stiftung Buchkunst (Best Book Design from all over the World)</a><span class="ref-note" data-i18n="pos.stiftung-buchkunst">Book proportions, margins, and pacing you can reuse in reports, PDFs, and slide decks.</span></li>
-            <li><a href="https://fontsinuse.com" target="_blank" rel="noopener">Fonts In Use</a><span class="ref-note" data-i18n="pos.fonts-in-use">Real-world typography pairings across books, posters, and interfaces.</span></li>
-            <li><a href="https://abcdinamo.com" target="_blank" rel="noopener">Dinamo</a><span class="ref-note" data-i18n="pos.dinamo">Independent Swiss foundry demonstrating typographic scale, variable axes, and clean utility UI.</span></li>
-            <li><a href="https://www.thetype.com" target="_blank" rel="noopener">The Type</a><span class="ref-note" data-i18n="pos.the-type">Chinese and multilingual typography critique, CJK punctuation mechanics, and editorial layout standards.</span></li>
-            <li><a href="https://www.are.na" target="_blank" rel="noopener">Are.na</a><span class="ref-note" data-i18n="pos.arena">Research-oriented visual channels for archival print, editorial systems, and signage.</span></li>
-          </ul>
-<!-- /BUILD:POSITIVE_REFS -->
-          <p style="margin:12px 0 0;font-size:0.8rem;"><a href="./cases/ui-specimens.md" data-i18n="awesome.posAll">All references (.md) →</a></p>
-        </div>
       </div>
     </section>
 
@@ -1986,7 +1955,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
           <p data-i18n="share.c3Desc">Send a classic AI-slop sample or a tool we missed through a GitHub issue.</p>
           <div class="quick-actions">
             <a href="https://github.com/dislop-ai/dislop/issues" target="_blank" rel="noopener" class="ctrl-btn" data-i18n="share.issueCta">Submit case / tool</a>
-            <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener" class="ctrl-btn sheet-btn" id="share-roadmap-link" data-i18n="share.roadmapCta">View Roadmap →</a>
+            <a href="./roadmap.md" class="ctrl-btn sheet-btn" id="share-roadmap-link" data-i18n="share.roadmapCta">View Roadmap →</a>
           </div>
         </div>
       </div>
@@ -2010,7 +1979,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title" data-i18n="footer.gProject">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener" id="footer-roadmap-link" data-i18n="footer.roadmap">Roadmap</a>
+          <a href="./roadmap.md" id="footer-roadmap-link" data-i18n="footer.roadmap">Roadmap</a>
           <a href="./methodology/brand-and-voice.md" data-i18n="footer.brand">Voice guide</a>
           <a href="./methodology/design-system.md" data-i18n="footer.design">Design tokens</a>
           <a href="./privacy.md" data-i18n="footer.privacy">Privacy</a>
@@ -2019,6 +1988,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
           <span class="colophon-group-title" data-i18n="footer.gElsewhere">Elsewhere</span>
           <a href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub (Apache-2.0)</a>
           <a href="https://www.npmjs.com/package/dislop" target="_blank" rel="noopener">npm</a>
+          <a href="https://pypi.org/project/dislop/" target="_blank" rel="noopener">PyPI</a>
           <a href="https://x.com/dislop_ai" target="_blank" rel="noopener">X (@dislop_ai)</a>
         </div>
       </nav>

@@ -9,9 +9,9 @@ family: hygiene/chat-residue
 
 # Rule: `chatbot-artifact`
 
-- Pack: [`core`](../packs/core.md) · Tier: `invariant` · Severity: `error`
+- Workbench preset: [`core`](/packs/core.md) · Tier: `invariant` · Severity: `error`
 - Modalities: `markdown, text, html, jsx, docx, pptx, pdf`
-- Human anchor: https://dislop.com/#rule-chatbot-artifact
+- Human page: https://dislop.com/rules/chatbot-artifact/ · Workbench anchor: https://dislop.com/#rule-chatbot-artifact
 
 ## What It Catches
 - EN: Unstripped chatbot wrapper sentence or AI search citation token.
@@ -20,6 +20,10 @@ family: hygiene/chat-residue
 ## Deletion Test
 - EN: Delete the conversational wrapper or internal citation token completely; start at the actual subject.
 - ZH: 直接删掉对话寒暄句或内部引用残迹，正文从实际内容开始。
+
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`
+- ZH example: deterministic · `zh/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 
 ## Exemplar (Reference Data)
 

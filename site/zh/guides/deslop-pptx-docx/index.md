@@ -35,7 +35,7 @@ good: ## 三季度新客首周流失率从 34% 降至 19%
 
 `trap` 里把过程标签换成了“增长飞轮”这种黑话口号，结果反而把最关键的 `34% -> 19%` 数字弄丢了。
 
-![dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙、68% 缩排和过程标题后改为结论页](demo:deck-office)
+![dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙、68% 缩排和过程标题后改为结论页](/assets/demos/deck-office-zh-v2-poster.png)
 
 ## 2. 本地零上传检查 Word、PPT 和 PDF
 

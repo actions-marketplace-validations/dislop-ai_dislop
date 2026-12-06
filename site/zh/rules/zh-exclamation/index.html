@@ -42,7 +42,7 @@
       "headline": "中文正文鸡血感叹号 (zh-exclamation)",
       "description": "把句末感叹号改回句号，删去“重磅/太棒了/彻底告别”等鼓动字眼。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -128,7 +128,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">中文正文鸡血感叹号</h1>
           <div class="article-meta">
             <span><code>zh-exclamation</code></span>
-            <span>工作文档 (<code>business-brief</code>)</span>
+            <span>工作台场景：工作文档 (<code>business-brief</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>markdown, text, html, docx, pptx</code></span>
             <a href="../../../rules/zh-exclamation.md">Markdown 规则卡</a>
@@ -137,6 +137,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>把句末感叹号改回句号，删去“重磅/太棒了/彻底告别”等鼓动字眼。</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>命令行状态（v1.3.2）：</strong>仅工作台。浏览器工作台会把这种写法作为启发式提示标出；v1.3.2 命令行没有对应规则，所以本页不给命令。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -144,7 +145,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>太棒了！新版工具帮你彻底告别繁琐的人工排查！</code></pre>
@@ -155,17 +156,12 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>新版工具会在提交前自动扫描未填占位符和超长列表，减少人工复核遗漏。</code></pre>
+            <pre><code>新版工具能减少繁琐的人工排查。</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 不超过 20 字的独立短标语、引号对话和括号附注不触发误报。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
-
-        
         <h2>同场景其他规则（business-brief）</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-throat-clearing-opener/"><code>en-throat-clearing-opener</code> · 英文铺垫开场白</a>
@@ -203,7 +199,7 @@ npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

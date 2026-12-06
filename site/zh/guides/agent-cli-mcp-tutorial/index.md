@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -40,27 +40,26 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 
 ### 接进远程 MCP（Cursor / Claude Code / Codex）
 
-服务端自动发现描述位于 `https://dislop.com/.well-known/mcp/server-card.json`。其中 `dislop_check`、`dislop_verify` 与 `dislop_rules` 免登录 0 额度可用；通过 OAuth 2.1 授权或填入免费 Bearer 密钥后，每月可用 30 额度调用多模型审校与改稿工具。
+服务端自动发现描述位于 `https://dislop.com/.well-known/mcp/server-card.json`。其中 `dislop_check`、`dislop_verify` 与 `dislop_rules` 免登录 0 额度可用，所以最简配置不用填密钥。托管调用会把提交的文字发到 dislop.com，0 额度的检查也一样；涉密文件请留在本机 CLI 上查。
 
 ```json
 {
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_YOUR_FREE_TOKEN"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
 }
 ```
 
-![Agent 闭环工作流：加载 SKILL.md、增量门禁退出码 1、修复后 dislop verify 通过](demo:agent-workflow)
+想每月用 30 额度调用云端审校与改稿工具：支持 OAuth 2.1 的客户端把地址改成 `"url": "https://dislop.com/mcp/oauth"`；其他客户端保留 `/mcp`，再加上 `"headers": { "Authorization": "Bearer dslp_..." }` 填入免费密钥。
+
+![Agent 闭环工作流：加载 SKILL.md、增量门禁退出码 1、修复后 dislop verify 通过](/assets/demos/agent-workflow-zh-v2-poster.png)
 
 ## 3. 在 Git 钩子与 GitHub Actions 里做增量门禁
 
-在团队仓库里，推荐先把硬伤（`packs/core`，`severity: error`）设为阻塞项，把风格提醒留给作者自决，避免误伤老文件：
+在团队仓库里，推荐先把硬伤（`common/core/artifact-qa` 与 `zh/core/artifact-qa` 报出的 `error`）设为阻塞项，把风格提醒留给作者自决，避免误伤老文件：
 
 ```yaml
 name: dislop-gate
@@ -79,13 +78,15 @@ jobs:
           format: sarif
 ```
 
-针对特定目录或场景，也可在 `.dislop.json` 里按目录配 `overrides`，或显式传入本地规则包：
+研发文档、方案评审和故障复盘可以加上 `--genre tech-doc`。离线状态下，这个文体包会标出无出处背书、悬空倍数和绝对安全承诺；复读 diff 的变更说明、把根因归咎于“人为失误”的复盘和没有负责人的改进项属于同一个包里的提示词规则，需要配置模型（`--engine byok` 或 `--engine local`）：
 
 ```bash
-npx --yes dislop check docs/ postmortems/ --pack common/core/artifact-qa,zh/core/prose --no-llm --fail-on warning
+npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning
 ```
 
-![dislop CLI 本地离线检查：原稿退出码 1 与清理后退出码 0](demo:cli-check)
+也可以不在命令行里传参，改在 `.dislop.json` 的 `overrides` 里给这些目录配上 `genre`。
+
+![dislop CLI 本地离线检查：原稿退出码 1 与清理后退出码 0](/assets/demos/cli-check-zh-v2-poster.png)
 
 ## 常见问题
 
@@ -95,7 +96,7 @@ Skill 是纯 Markdown 参考卡，不含可执行代码，负责在 Agent 动笔
 
 ### 在 CI 里跑全仓库检查会不会把老文档全报一遍？
 
-不会。用 dislop check --changed origin/main --fail-on error 可以只检查本次 PR 改过的行，既能拦住新混进来的寒暄、空链接和未填占位符，又不打扰存量历史文档。
+不会。用 dislop check --since origin/main --fail-on error 只检查本次 PR 改过的文件，而且只在寒暄、空链接和未填占位符这类硬伤上报错，不打扰存量历史文档。
 
 ### 如果我在离线内网环境或处理涉密代码，能接远程 MCP 吗？
 

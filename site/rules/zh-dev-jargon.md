@@ -9,9 +9,9 @@ family: lexicon/dev-jargon
 
 # Rule: `zh-dev-jargon`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-zh-dev-jargon
+- Human page: https://dislop.com/zh/rules/zh-dev-jargon/ · Workbench anchor: https://dislop.com/zh/#rule-zh-dev-jargon
 
 ## What It Catches
 - EN: Paragraph concentrates hollow AI-generated corporate/engineering buzzwords ('全闭环', '深度赋能', '范式跃迁', '零误差', '…化') rather than grounded technical mechanisms.
@@ -21,10 +21,14 @@ family: lexicon/dev-jargon
 - EN: Replace each abstract buzzword with the concrete retry count, queue limit, or exit code.
 - ZH: 把空洞黑话拆成真实机制：写出具体报错码、重试上限、超时秒数或人工处理步骤。
 
+## CLI status (v1.3.2)
+- ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/bureaucratic-tech-padding` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
+
 ## Exemplar (Reference Data)
 
 ```text
-bad:  本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。
+bad:  发布脚本：合入前运行单测与类型检查，任一失败即以非零状态码退出，并保留上一次构建产物用于回滚。
+发布说明草稿：本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。
 trap: 这不只是发布脚本，而是零缺陷交付的工程铁律。
 good: 发布脚本在合入前运行单测与类型检查；任一失败直接退出非零状态码，并保留前一次构建产物用于回滚。
 ```

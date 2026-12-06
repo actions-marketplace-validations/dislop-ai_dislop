@@ -43,7 +43,7 @@
       "headline": "SVG missing viewBox or text overlap (svg-layout-slop)",
       "description": "Add an explicit `viewBox`, separate `\u003ctext>` coordinates cleanly, and delete unused gradients or filters from `\u003cdefs>`.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">SVG missing viewBox or text overlap</h1>
           <div class="article-meta">
             <span><code>svg-layout-slop</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>svg</code></span>
             <a href="../../rules/svg-layout-slop.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Add an explicit <code>viewBox</code>, separate <code>&lt;text&gt;</code> coordinates cleanly, and delete unused gradients or filters from <code>&lt;defs&gt;</code>.</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox"><strong>CLI status (v1.3.2):</strong> deterministic. The offline CLI flags the original example below as <code>common/modality/web-ui/svg-missing-viewbox</code> (Defect, warning). The CLI reports the missing <code>viewBox</code>; overlapping labels are checked in the browser workbench only.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -148,7 +149,7 @@
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Overlap&lt;/text&gt;&lt;/svg&gt;</code></pre>
+            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">Still sounds like AI</div>
@@ -163,14 +164,14 @@
 <p class="rule-note"><strong>Edit note:</strong> Non-icon SVGs need a responsive <code>viewBox</code>, non-overlapping text coordinates, and zero orphaned <code>&lt;defs&gt;</code> bloat.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <p>Save the original example as <code>figure.svg</code>, then run:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/fix-ai-slop-web-ui/">Fix AI Slop in Web UI</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +208,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

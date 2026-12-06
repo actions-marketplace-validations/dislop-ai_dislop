@@ -43,7 +43,7 @@
       "description": "Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.",
       "inLanguage": "en",
       "datePublished": "2026-11-24",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -110,7 +110,7 @@
           "name": "How can I reproduce or verify these numbers locally?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clone the dislop repository and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline."
+            "text": "Check out commit 2c5cb6f of the dislop repository (the benchmark scripts are not on main) and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline."
           }
         }
       ]
@@ -157,7 +157,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)</h1>
           <div class="article-meta">
             <span>Selection &amp; Benchmarks</span>
-            <span>Updated 2026-11-24</span>
+            <span>Updated 2026-12-06</span>
             <span>7 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -244,7 +244,7 @@ npx --yes dislop check . --no-llm --format agent
 # 2. Verify numbers, bounds, and qualifiers against git HEAD
 npx --yes dislop verify --git HEAD draft.md</code></pre>
 
-<p><strong>Caveats</strong>: This run tests <code>30</code> tasks (<code>15</code> EN + <code>15</code> ZH) on a single model (<code>gemini-3.5-flash</code>). At <code>n = 15</code> per language, Wilson 95% confidence intervals are wide (<code>14/15 = 93.3%</code> spans <code>[70.2%, 98.8%]</code>). Upstream <code>SKILL.md</code> prompts were evaluated unmodified as published on 2026-11-23. See <a href="https://github.com/dislop-ai/dislop/blob/main/benchmarks/ECOSYSTEM-BENCHMARK.md" target="_blank" rel="noopener">ECOSYSTEM-BENCHMARK.md</a> for the raw run log.</p>
+<p><strong>Caveats</strong>: This run tests <code>30</code> tasks (<code>15</code> EN + <code>15</code> ZH) on a single model (<code>gemini-3.5-flash</code>). At <code>n = 15</code> per language, Wilson 95% confidence intervals are wide (<code>14/15 = 93.3%</code> spans <code>[70.2%, 98.8%]</code>). Upstream <code>SKILL.md</code> prompts were evaluated unmodified as published on 2026-11-23. See <a href="https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.md" target="_blank" rel="noopener">ECOSYSTEM-BENCHMARK.md</a> for the raw run log.</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -257,7 +257,7 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
           </div>
           <div class="faq-item">
             <h3>How can I reproduce or verify these numbers locally?</h3>
-            <p>Clone the dislop repository and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline.</p>
+            <p>Check out commit 2c5cb6f of the dislop repository (the benchmark scripts are not on main) and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline.</p>
           </div>
         </div>
 <h2 id="related-rules">Matching deterministic rules</h2>
@@ -282,8 +282,11 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
           <li><a href="https://arxiv.org/abs/2510.22954" target="_blank" rel="noopener">Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)</a> — Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.</li>
           <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">GEO: Generative Engine Optimization (Aggarwal et al., ACM KDD 2024)</a> — Adding verifiable statistics, primary quotations, and clear inline citations raised generative-engine visibility by up to 40%, while keyword stuffing hurt.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try the workbench →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">Copy</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try in workbench →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)](https://dislop.com/guides/anti-slop-skill-benchmark/) — Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
@@ -319,7 +322,7 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

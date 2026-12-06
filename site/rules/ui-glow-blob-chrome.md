@@ -9,9 +9,9 @@ family: ui/slop-chrome
 
 # Rule: `ui-glow-blob-chrome`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `html, css, jsx, svg`
-- Human anchor: https://dislop.com/#rule-ui-glow-blob-chrome
+- Human page: https://dislop.com/rules/ui-glow-blob-chrome/ · Workbench anchor: https://dislop.com/#rule-ui-glow-blob-chrome
 
 ## What It Catches
 - EN: Decorative ambient blur orbs (`blur-3xl`), neon box-shadows, pulsing `animate-ping` pill dots, or heavy SVG glow filters.
@@ -20,6 +20,9 @@ family: ui/slop-chrome
 ## Deletion Test
 - EN: Delete decorative blur orbs and colored glow shadows; separate layers with solid surface tokens and crisp 1px borders.
 - ZH: 删掉无功能的光晕球和霓虹发光阴影，改用单调阶梯底色和 1px 实线分隔层次。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `common/modality/web-ui/glow-blob-backdrop` (Suggestion, hint) · `npx --yes dislop check page.html --pack common/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)
 

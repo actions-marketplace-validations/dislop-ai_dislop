@@ -43,7 +43,7 @@
       "headline": "随笔自问自答抒情腔 (literary-rhetorical-qa)",
       "description": "删掉自问自答的铺陈，直接写现场发生了什么。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">随笔自问自答抒情腔</h1>
           <div class="article-meta">
             <span><code>literary-rhetorical-qa</code></span>
-            <span>随笔长文 (<code>literary-essay</code>)</span>
+            <span>工作台场景：随笔长文 (<code>literary-essay</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>markdown, text, html, docx</code></span>
             <a href="../../../rules/literary-rhetorical-qa.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>删掉自问自答的铺陈，直接写现场发生了什么。</p>
           </div>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="zh/core/prose/rhetorical-self-qa"><strong>命令行状态（v1.3.2）：</strong>语义检查。离线 <code>--no-llm</code> 不会标出这个例子；配置模型后，提示词规则 <code>zh/core/prose/rhetorical-self-qa</code> 会检查它。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,7 +146,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>早上六点半他照例冲了一壶手冲咖啡。为什么手冲咖啡总能让人安静下来？因为缓慢注水的节奏提醒我们停下脚步。</code></pre>
@@ -156,17 +157,17 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>早上六点半，他烧开水冲了一壶咖啡。</code></pre>
+            <pre><code>早上六点半，他照例冲了一壶手冲咖啡。</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 保留原句的具体动作，删掉自问自答的抒情解释。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>draft.md</code>。这条命令会把文稿发给你配置了密钥的模型服务商（<code>OPENAI_API_KEY</code>、<code>ANTHROPIC_API_KEY</code> 或 <code>GEMINI_API_KEY</code>）：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack zh/core/prose --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
+        <p>不想让文稿离开本机，可以改用 <code>--engine local</code>（需要 Ollama）。</p>
 
-        
         <h2>同场景其他规则（literary-essay）</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../zh-essay-moralizing-ending/"><code>zh-essay-moralizing-ending</code> · 段尾说教式升华</a>
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

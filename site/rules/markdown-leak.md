@@ -9,9 +9,9 @@ family: hygiene/markdown-leak
 
 # Rule: `markdown-leak`
 
-- Pack: [`core`](../packs/core.md) · Tier: `invariant` · Severity: `error`
+- Workbench preset: [`core`](/packs/core.md) · Tier: `invariant` · Severity: `error`
 - Modalities: `docx, pptx, pdf`
-- Human anchor: https://dislop.com/#rule-markdown-leak
+- Human page: https://dislop.com/rules/markdown-leak/ · Workbench anchor: https://dislop.com/#rule-markdown-leak
 
 ## What It Catches
 - EN: Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
@@ -20,6 +20,9 @@ family: hygiene/markdown-leak
 ## Deletion Test
 - EN: Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.
 - ZH: 去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: file check (.docx) · `common/core/artifact-qa/raw-markdown-leak` (Defect, error) · `npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm`
 
 ## Exemplar (Reference Data)
 

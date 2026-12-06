@@ -43,7 +43,7 @@
       "description": "How to catch and replace the 7 most common AI-generated frontend templates—purple gradients, pill walls, nested boxes, and href='#' dead buttons—before shipping.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -158,7 +158,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons</h1>
           <div class="article-meta">
             <span>UI &amp; Visual Craft</span>
-            <span>Updated 2026-11-23</span>
+            <span>Updated 2026-12-06</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -232,7 +232,7 @@ good:
 <li><strong>Gate HTML, CSS, JSX, and SVG in CI</strong>:</li>
 </ol>
 
-<pre><code class="language-bash">npx --yes dislop check site/ --pack deck-and-ui --fail-on warning</code></pre>
+<pre><code class="language-bash">npx --yes dislop check site/ --no-llm --fail-on warning</code></pre>
 
 <p>You can also drop any <code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.svg</code>, or <code>.png</code> file directly into the browser workbench on the homepage to inspect UI slop locally without uploading files.</p>
 <h2 id="faq">Frequently asked questions</h2>
@@ -277,8 +277,11 @@ good:
           <li><a href="https://fontsinuse.com" target="_blank" rel="noopener">Fonts In Use</a> — Indexed archive of real-world type pairings across print, signage, and web interfaces instead of generic SaaS defaults.</li>
           <li><a href="https://www.stiftung-buchkunst.de" target="_blank" rel="noopener">Stiftung Buchkunst — Best Book Design from all over the World</a> — Book proportion, margin choreography, and reading pacing benchmarks directly transferable to PDF reports and presentation decks.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#try=ui-ai-gradient">Try a gradient headline in the workbench →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">Copy</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try in workbench →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons](https://dislop.com/guides/fix-ai-slop-web-ui/) — How to catch and replace the 7 most common AI-generated frontend templates—purple gradients, pill walls, nested boxes, and href='#' dead buttons—before shipping.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
@@ -313,7 +316,7 @@ good:
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

@@ -9,9 +9,9 @@ family: deck/density
 
 # Rule: `slide-autofit-shrink`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `pptx`
-- Human anchor: https://dislop.com/#rule-slide-autofit-shrink
+- Human page: https://dislop.com/rules/slide-autofit-shrink/ · Workbench anchor: https://dislop.com/#rule-slide-autofit-shrink
 
 ## What It Catches
 - EN: PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
@@ -21,10 +21,13 @@ family: deck/density
 - EN: Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.
 - ZH: 精简溢出文案或调大文本框尺寸，使正文按 100% 原始字号清晰排布。
 
+## CLI status (v1.3.2)
+- EN and ZH examples: file check (.pptx) · `common/modality/slide-deck/slide-autofit-shrink` (Defect, warning) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
+
 ## Exemplar (Reference Data)
 
 ```text
 bad:  <a:normAutofit fontScale="62500" lnSpcReduction="20000"/> on body placeholder
 trap: Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.
-good: <a:noAutofit/> with 42 words set at 18pt and full line spacing
+good: <a:noAutofit/> on the body placeholder, with the copy trimmed so it fits at full size and full line spacing
 ```

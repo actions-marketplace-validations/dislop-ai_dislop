@@ -43,7 +43,7 @@
       "headline": "把提示词印成了界面徽章 (ui-prompt-echo-badge)",
       "description": "删去“AI 驱动”装饰标牌，直接用控件完成的实际动作命名（如“核对幻灯片字数”）。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">把提示词印成了界面徽章</h1>
           <div class="article-meta">
             <span><code>ui-prompt-echo-badge</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>html, jsx, svg</code></span>
             <a href="../../../rules/ui-prompt-echo-badge.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>删去“AI 驱动”装饰标牌，直接用控件完成的实际动作命名（如“核对幻灯片字数”）。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/modality/web-ui/prompt-echo-copy"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>en/modality/web-ui/prompt-echo-copy</code>（提醒，moderate）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -158,9 +159,9 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 直接列出支持的文件格式，不贴自我标榜的口号签。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>page.html</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack en/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

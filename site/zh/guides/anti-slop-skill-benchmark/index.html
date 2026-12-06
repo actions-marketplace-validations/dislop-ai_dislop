@@ -43,7 +43,7 @@
       "description": "同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-24",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -111,7 +111,7 @@
           "name": "这组数据如何在本地复现验证？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "在仓库根目录运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。"
+            "text": "在 dislop 仓库检出提交 2c5cb6f（这两个评测脚本不在 main 分支上），再运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。"
           }
         }
       ]
@@ -158,7 +158,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）</h1>
           <div class="article-meta">
             <span>选型与基准</span>
-            <span>更新于 2026-11-24</span>
+            <span>更新于 2026-12-06</span>
             <span>7 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -240,12 +240,12 @@
 <p><code>Humanizer-zh</code>、<code>lieflat</code>、<code>humanizer</code> 和 <code>stop-slop</code> 适合做第一遍顺文字，不需要二选一替换。在前面保留你顺手的改写 Skill，交付前加一道本地离线检查与核对即可：</p>
 
 <pre><code class="language-bash"># 本地离线检查 Markdown、HTML/JSX/SVG、Word 与 PPT（零上传）
-npx --yes dislop check . --no-llm --lang zh --format agent
+npx --yes dislop check . --no-llm --doc-lang zh --format agent
 
 # 改完对照 git HEAD 核对数字和限定词有没有丢失
 npx --yes dislop verify --git HEAD draft.md</code></pre>
 
-<p><strong>口径与局限</strong>：本轮测试覆盖单模型（<code>gemini-3.5-flash</code>）的 <code>30</code> 份样本，按单语 <code>15</code> 份计算时 95% 威尔逊置信区间较宽（如 <code>14/15 = 93.3%</code> 对应 <code>[70.2%, 98.8%]</code>）；外部 <code>SKILL.md</code> 均按 <code>2026-11-23</code> 公开原版未改提示词实测。完整原始记录见 <a href="https://github.com/dislop-ai/dislop/blob/main/benchmarks/ECOSYSTEM-BENCHMARK.zh-CN.md" target="_blank" rel="noopener">ECOSYSTEM-BENCHMARK.zh-CN.md</a>。</p>
+<p><strong>口径与局限</strong>：本轮测试覆盖单模型（<code>gemini-3.5-flash</code>）的 <code>30</code> 份样本，按单语 <code>15</code> 份计算时 95% 威尔逊置信区间较宽（如 <code>14/15 = 93.3%</code> 对应 <code>[70.2%, 98.8%]</code>）；外部 <code>SKILL.md</code> 均按 <code>2026-11-23</code> 公开原版未改提示词实测。完整原始记录见 <a href="https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.zh-CN.md" target="_blank" rel="noopener">ECOSYSTEM-BENCHMARK.zh-CN.md</a>。</p>
 <h2 id="faq">常见问题</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -258,7 +258,7 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
           </div>
           <div class="faq-item">
             <h3>这组数据如何在本地复现验证？</h3>
-            <p>在仓库根目录运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。</p>
+            <p>在 dislop 仓库检出提交 2c5cb6f（这两个评测脚本不在 main 分支上），再运行 node scripts/run_ecosystem_benchmark.mjs --rescore-saved 与 python3 benchmarks/verify_ecosystem_numbers.py，可离线复算全部 180 条评分记录。</p>
           </div>
         </div>
 <h2 id="related-rules">对应的自动检查规则</h2>
@@ -284,8 +284,11 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
           <li><a href="https://arxiv.org/abs/2510.22954" target="_blank" rel="noopener">Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)</a> — Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.</li>
           <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">GEO: Generative Engine Optimization (Aggarwal et al., ACM KDD 2024)</a> — Adding verifiable statistics, primary quotations, and clear inline citations raised generative-engine visibility by up to 40%, while keyword stuffing hurt.</li>
         </ul>
-<div class="share-action-bar">
+<div class="guide-cta-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">去工作台试查 →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">复制</button></span>
+        </div><!-- /guide-cta-bar -->
+<div class="share-action-bar">
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）](https://dislop.com/zh/guides/anti-slop-skill-benchmark/) — 同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
@@ -321,7 +324,7 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

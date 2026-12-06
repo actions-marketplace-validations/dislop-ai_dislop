@@ -43,7 +43,7 @@
       "description": "A breakdown of the four layers of AI slop across prose, websites, and slides—backed by empirical benchmarks, Wikipedia's cleanup catalog, and real repository examples.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -159,7 +159,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks</h1>
           <div class="article-meta">
             <span>Fundamentals</span>
-            <span>Updated 2026-11-23</span>
+            <span>Updated 2026-12-06</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -227,7 +227,7 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.<
 <h2 id="3-a-practical-order-for-cleaning-drafts">3. A practical order for cleaning drafts</h2>
 
 <ol>
-<li><strong>Block core artifacts first</strong>: Strip stray chat wrappers, placeholders, unrendered Markdown in Office files, and dead UI links. In <code>dislop</code>, <code>packs/core</code> treats these as hard <code>error</code> failures.</li>
+<li><strong>Block core artifacts first</strong>: Strip stray chat wrappers, placeholders, unrendered Markdown in Office files, and dead UI links. In <code>dislop</code>, the <code>common/core/artifact-qa</code> pack and its language-specific <code>artifact-qa</code> packs report these as <code>error</code> Defects.</li>
 <li><strong>Apply the Deletion Test</strong>: For every flagged phrase or contrast frame, ask what specific number, mechanism, or boundary remains if you delete it. If nothing is lost, cut the span.</li>
 <li><strong>Verify layout and visual craft</strong>: Check slide density (<code>&lt;= 120</code> words per slide), heading clarity, and CSS/HTML restraint before shipping.</li>
 </ol>
@@ -272,8 +272,11 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.<
           <li><a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/" target="_blank" rel="noopener">Daniel Stenberg: The end of the curl bug bounty</a> — Published 2026-01-26; ended curl's bug bounty effective 2026-01-31 after low-quality AI-generated reports pushed valid report rates from &gt;15% down below 5%.</li>
           <li><a href="https://www.coderabbit.ai/reports-guides" target="_blank" rel="noopener">CodeRabbit: State of AI vs Human Code Generation Report</a> — Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and &gt;3x readability/formatting issues compared with human PRs.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try the workbench →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">Copy</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try in workbench →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks](https://dislop.com/guides/what-is-ai-slop/) — A breakdown of the four layers of AI slop across prose, websites, and slides—backed by empirical benchmarks, Wikipedia's cleanup catalog, and real repository examples.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
@@ -308,7 +311,7 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.<
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

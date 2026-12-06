@@ -43,7 +43,7 @@
       "description": "按场景选择纯文档 Skill、零依赖本地 CLI、GitHub Actions 增量门禁，或免安装官网远程 MCP。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -103,7 +103,7 @@
           "name": "在 CI 里跑全仓库检查会不会把老文档全报一遍？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。用 dislop check --changed origin/main --fail-on error 可以只检查本次 PR 改过的行，既能拦住新混进来的寒暄、空链接和未填占位符，又不打扰存量历史文档。"
+            "text": "不会。用 dislop check --since origin/main --fail-on error 只检查本次 PR 改过的文件，而且只在寒暄、空链接和未填占位符这类硬伤上报错，不打扰存量历史文档。"
           }
         },
         {
@@ -158,7 +158,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程</h1>
           <div class="article-meta">
             <span>工程接入</span>
-            <span>更新于 2026-11-23</span>
+            <span>更新于 2026-12-06</span>
             <span>6 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -197,19 +197,18 @@
 
 <h3 id="接进远程-mcpcursor-claude-code-codex">接进远程 MCP（Cursor / Claude Code / Codex）</h3>
 
-<p>服务端自动发现描述位于 <code>https://dislop.com/.well-known/mcp/server-card.json</code>。其中 <code>dislop_check</code>、<code>dislop_verify</code> 与 <code>dislop_rules</code> 免登录 0 额度可用；通过 OAuth 2.1 授权或填入免费 Bearer 密钥后，每月可用 30 额度调用多模型审校与改稿工具。</p>
+<p>服务端自动发现描述位于 <code>https://dislop.com/.well-known/mcp/server-card.json</code>。其中 <code>dislop_check</code>、<code>dislop_verify</code> 与 <code>dislop_rules</code> 免登录 0 额度可用，所以最简配置不用填密钥。托管调用会把提交的文字发到 dislop.com，0 额度的检查也一样；涉密文件请留在本机 CLI 上查。</p>
 
 <pre><code class="language-json">{
   &quot;mcpServers&quot;: {
     &quot;dislop&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://dislop.com/mcp&quot;,
-      &quot;headers&quot;: {
-        &quot;Authorization&quot;: &quot;Bearer dslp_YOUR_FREE_TOKEN&quot;
-      }
+      &quot;url&quot;: &quot;https://dislop.com/mcp&quot;
     }
   }
 }</code></pre>
+
+<p>想每月用 30 额度调用云端审校与改稿工具：支持 OAuth 2.1 的客户端把地址改成 <code>&quot;url&quot;: &quot;https://dislop.com/mcp/oauth&quot;</code>；其他客户端保留 <code>/mcp</code>，再加上 <code>&quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer dslp_...&quot; }</code> 填入免费密钥。</p>
 
 <figure class="guide-demo" data-demo-card="agent-workflow" data-demo-prefix="../../../" data-demo-lang="zh" data-demo-ver="v2">
           <div class="demo-media">
@@ -225,13 +224,13 @@
             <div class="demo-cap-head">
               <strong class="demo-cap-title">编码 Agent 闭环：读 Skill、增量门禁与事实账本</strong>
             </div>
-            <span class="demo-cap-desc">写前读取纯文档 SKILL.md，提交前用 --changed 拦下 PR 寒暄与复读摘要，改完用 dislop verify 核对数字零丢失。</span>
+            <span class="demo-cap-desc">写前读取纯文档 SKILL.md，提交前用 --since 拦下 PR 里的寒暄与复读摘要，改完用 dislop verify 核对数字零丢失。</span>
           </figcaption>
         </figure>
 
 <h2 id="3-在-git-钩子与-github-actions-里做增量门禁">3. 在 Git 钩子与 GitHub Actions 里做增量门禁</h2>
 
-<p>在团队仓库里，推荐先把硬伤（<code>packs/core</code>，<code>severity: error</code>）设为阻塞项，把风格提醒留给作者自决，避免误伤老文件：</p>
+<p>在团队仓库里，推荐先把硬伤（<code>common/core/artifact-qa</code> 与 <code>zh/core/artifact-qa</code> 报出的 <code>error</code>）设为阻塞项，把风格提醒留给作者自决，避免误伤老文件：</p>
 
 <pre><code class="language-yaml">name: dislop-gate
 on: [pull_request]
@@ -248,9 +247,9 @@ jobs:
           fail-on: error
           format: sarif</code></pre>
 
-<p>对于研发文档和复盘，还可以专门加上 <code>--pack engineering-spec</code>，拦住复读 diff 动作的 <code>eng-pr-diff-parrot</code>、把根因归咎于“人工疏忽/沟通不足”的 <code>eng-shallow-root-cause</code>，以及没有负责人与截止日期的 <code>eng-vague-action-item</code>：</p>
+<p>研发文档、方案评审和故障复盘可以加上 <code>--genre tech-doc</code>。离线状态下，这个文体包会标出无出处背书、悬空倍数和绝对安全承诺；复读 diff 的变更说明、把根因归咎于“人为失误”的复盘和没有负责人的改进项属于同一个包里的提示词规则，需要配置模型（<code>--engine byok</code> 或 <code>--engine local</code>）：</p>
 
-<pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --pack common/core/artifact-qa,zh/core/prose --no-llm --fail-on warning</code></pre>
+<pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning</code></pre>
 
 <figure class="guide-demo" data-demo-card="cli-check" data-demo-prefix="../../../" data-demo-lang="zh" data-demo-ver="v2">
           <div class="demo-media">
@@ -277,7 +276,7 @@ jobs:
           </div>
           <div class="faq-item">
             <h3>在 CI 里跑全仓库检查会不会把老文档全报一遍？</h3>
-            <p>不会。用 dislop check --changed origin/main --fail-on error 可以只检查本次 PR 改过的行，既能拦住新混进来的寒暄、空链接和未填占位符，又不打扰存量历史文档。</p>
+            <p>不会。用 dislop check --since origin/main --fail-on error 只检查本次 PR 改过的文件，而且只在寒暄、空链接和未填占位符这类硬伤上报错，不打扰存量历史文档。</p>
           </div>
           <div class="faq-item">
             <h3>如果我在离线内网环境或处理涉密代码，能接远程 MCP 吗？</h3>
@@ -307,8 +306,11 @@ jobs:
           <li><a href="https://www.coderabbit.ai/reports-guides" target="_blank" rel="noopener">CodeRabbit: State of AI vs Human Code Generation Report</a> — Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and &gt;3x readability/formatting issues compared with human PRs.</li>
           <li><a href="https://developers.google.com/tech-writing" target="_blank" rel="noopener">Google Technical Writing Courses</a> — Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#surfaces">去接入 Skill、CLI 或 MCP →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">复制</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">去工作台试查 →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/) — 按场景选择纯文档 Skill、零依赖本地 CLI、GitHub Actions 增量门禁，或免安装官网远程 MCP。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
@@ -343,7 +345,7 @@ jobs:
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

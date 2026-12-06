@@ -4,7 +4,7 @@
 
 ## Quick Start & Agent Setup
 1. Evaluate: inspect host (Claude Code, Codex, Cursor, Gemini CLI, or web) and deliverables; pick Skill, CLI, or MCP via [Tools & Setup](https://dislop.com/tools/index.md).
-2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies; agent hooks are off by default); Local stdio MCP `npx --yes dislop-mcp`; Remote MCP `https://dislop.com/mcp` (0-credit check, no login).
+2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies, also via PyPI `uvx dislop` / `pipx run dislop`; agent hooks are off by default); Local stdio MCP `npx --yes --package dislop dislop-mcp`; Remote MCP `https://dislop.com/mcp` (`io.github.dislop-ai/dislop`, 0-credit check without login).
 3. First check: `npx --yes dislop check <path> --no-llm --format agent` before final delivery (add `--genre tech-doc|essay|social-post|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
 
 ## Start by task

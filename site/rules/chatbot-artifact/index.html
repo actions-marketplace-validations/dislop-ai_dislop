@@ -43,7 +43,7 @@
       "headline": "Chatbot greeting (chatbot-artifact)",
       "description": "Delete the conversational wrapper or internal citation token completely; start at the actual subject.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Chatbot greeting</h1>
           <div class="article-meta">
             <span><code>chatbot-artifact</code></span>
-            <span>AI Delivery Artifacts (<code>core</code>)</span>
+            <span>Workbench preset: AI Delivery Artifacts (<code>core</code>)</span>
             <span class="sev-tag sev-error">hard bug</span>
             <span><code>markdown, text, html, jsx, docx, pptx, pdf</code></span>
             <a href="../../rules/chatbot-artifact.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Delete the conversational wrapper or internal citation token completely; start at the actual subject.</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/core/artifact-qa/chatbot-artifact"><strong>CLI status (v1.3.2):</strong> deterministic. The offline CLI flags the original example below as <code>en/core/artifact-qa/chatbot-artifact</code> (Defect, error).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>Certainly! Here is the revised rollout note: Cluster B migrates on November 24 at 02:00 UTC.</code></pre>
@@ -163,8 +164,8 @@
 <p class="rule-note"><strong>Edit note:</strong> Strip the chat preamble and leave the rollout note intact.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
+        <p>Save the original example as <code>draft.md</code>, then run:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
@@ -173,7 +174,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
 <a class="related-link-chip" href="../../guides/linter-vs-detector-vs-skill/">Linter vs. Detector vs. Skill</a>
 <a class="related-link-chip" href="../../guides/what-is-ai-slop/">What Is AI Slop?</a>
 </div>
-        <h2>Other rules in core</h2>
+        <h2>Other rules in the core preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
 <a class="related-link-chip" href="../markdown-leak/"><code>markdown-leak</code> · Raw Markdown in Office doc</a>
@@ -205,7 +206,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

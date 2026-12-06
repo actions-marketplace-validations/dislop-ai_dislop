@@ -43,7 +43,7 @@
       "headline": "Moralizing ending (en-essay-moralizing-ending)",
       "description": "Delete the concluding reflection; let the preceding image or quote carry the ending.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Moralizing ending</h1>
           <div class="article-meta">
             <span><code>en-essay-moralizing-ending</code></span>
-            <span>Literary Essay &amp; Longform Narrative (<code>literary-essay</code>)</span>
+            <span>Workbench preset: Literary Essay &amp; Longform Narrative (<code>literary-essay</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>markdown, text, html, docx</code></span>
             <a href="../../rules/en-essay-moralizing-ending.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Delete the concluding reflection; let the preceding image or quote carry the ending.</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/core/prose/moralizing-closer"><strong>CLI status (v1.3.2):</strong> deterministic. The offline CLI flags the original example below as <code>en/core/prose/moralizing-closer</code> (Suggestion, moderate).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.</code></pre>
@@ -163,14 +164,14 @@
 <p class="rule-note"><strong>Edit note:</strong> Cut the aphorism and keep '6:15 a.m.', 'wet rope', and 'diesel'.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
+        <p>Save the original example as <code>draft.md</code>, then run:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack en/core/prose --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/remove-ai-slop-writing/">Remove AI Slop From Writing</a>
 </div>
-        <h2>Other rules in literary-essay</h2>
+        <h2>Other rules in the literary-essay preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../literary-negation-pivot/"><code>literary-negation-pivot</code> · Aphorism &quot;not X, but Y&quot;</a>
 <a class="related-link-chip" href="../excessive-em-dash-density/"><code>excessive-em-dash-density</code> · Too many em-dashes</a>
@@ -204,7 +205,7 @@ npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

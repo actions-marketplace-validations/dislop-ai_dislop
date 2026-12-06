@@ -373,7 +373,7 @@ dislop check slop-samples/en.md --engine local --format agent
 
 </details>
 
-Hosted `--engine cloud` for `dislop.report/1` is still in progress; use `--engine byok` or `--engine local` today.
+Hosted `--engine cloud` (`dislop login`) returns `dislop.report/1` items alongside `--engine byok` and `--engine local`.
 
 ## CLI Reference
 

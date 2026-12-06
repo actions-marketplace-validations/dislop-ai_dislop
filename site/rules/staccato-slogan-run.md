@@ -9,9 +9,9 @@ family: frame/staccato
 
 # Rule: `staccato-slogan-run`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-staccato-slogan-run
+- Human page: https://dislop.com/rules/staccato-slogan-run/ · Workbench anchor: https://dislop.com/#rule-staccato-slogan-run
 
 ## What It Catches
 - EN: Three or more consecutive ultra-short slogan fragments mimic dramatic copywriting cadence.
@@ -20,6 +20,9 @@ family: frame/staccato
 ## Deletion Test
 - EN: Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.
 - ZH: 把零碎口号合并为一句交代因果与边界的完整陈述，删去纯节奏铺陈。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `en/core/prose/staccato-slogan-run` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

@@ -43,7 +43,7 @@
       "headline": "无指标无负责人的改进项 (eng-vague-action-item)",
       "description": "改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">无指标无负责人的改进项</h1>
           <div class="article-meta">
             <span><code>eng-vague-action-item</code></span>
-            <span>研发文档与复盘 (<code>engineering-spec</code>)</span>
+            <span>工作台场景：研发文档与复盘 (<code>engineering-spec</code>)</span>
             <span class="sev-tag sev-info">轻提示</span>
             <span><code>markdown, text, docx</code></span>
             <a href="../../../rules/eng-vague-action-item.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。</p>
           </div>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="zh/genre/tech-doc/vague-action-item"><strong>命令行状态（v1.3.2）：</strong>语义检查。离线 <code>--no-llm</code> 不会标出这个例子；配置模型后，提示词规则 <code>zh/genre/tech-doc/vague-action-item</code> 会检查它。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,10 +146,11 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>- [ ] 加强监控与告警。</code></pre>
+            <pre><code>事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。
+- [ ] 加强监控与告警。</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">换了种 AI 味</div>
@@ -156,15 +158,16 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>- [ ] 给 `checkout-api` 增加 P99 &gt; 400ms 持续 3 分钟告警并接入值班群（负责人：李工，11 月 30 日前完成）。</code></pre>
+            <pre><code>- [ ] 李工：给 `checkout-api` 增加 P99 &gt; 400ms 告警，并接入值班群。</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 写清服务名、延迟阈值、持续窗口、负责人与完成日期。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>draft.md</code>。这条命令会把文稿发给你配置了密钥的模型服务商（<code>OPENAI_API_KEY</code>、<code>ANTHROPIC_API_KEY</code> 或 <code>GEMINI_API_KEY</code>）：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
+        <p>不想让文稿离开本机，可以改用 <code>--engine local</code>（需要 Ollama）。</p>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -201,7 +204,7 @@ npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

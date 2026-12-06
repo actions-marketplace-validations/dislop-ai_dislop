@@ -43,7 +43,7 @@
       "headline": "Process-label slide title instead of takeaway (slide-process-not-finding-title)",
       "description": "Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.",
       "inLanguage": "en",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Process-label slide title instead of takeaway</h1>
           <div class="article-meta">
             <span><code>slide-process-not-finding-title</code></span>
-            <span>Executive Slide Deck &amp; Board Readout (<code>executive-deck</code>)</span>
+            <span>Workbench preset: Executive Slide Deck &amp; Board Readout (<code>executive-deck</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>markdown, pptx</code></span>
             <a href="../../rules/slide-process-not-finding-title.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.2):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.2 CLI has no matching rule, so this page prints no command. In <code>.pptx</code> files, the prompt rule <code>en/modality/slide-deck/vague-slide-headline</code> reviews slide titles that hide the finding.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>## Analysis of Q3 Churn Drop (6.2% to 4.1%)</code></pre>
@@ -162,15 +163,11 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Put the 34% -&gt; 19% finding directly in the heading instead of wrapping it in 'Analysis of...'.</p>
 
-        <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/slide-deck --no-llm</code></pre>
-
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-        <h2>Other rules in executive-deck</h2>
+        <h2>Other rules in the executive-deck preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../pptx-layout-monotony/"><code>pptx-layout-monotony</code> · 4+ consecutive identical bullet slides</a>
 </div>
@@ -200,7 +197,7 @@ npx --yes dislop check . --pack common/modality/slide-deck --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

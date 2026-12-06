@@ -43,7 +43,7 @@
       "headline": "4+ consecutive identical bullet slides (pptx-layout-monotony)",
       "description": "Convert comparative bullet slides into a structured table, timeline, or metric chart to break monotonous pacing.",
       "inLanguage": "en",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">4+ consecutive identical bullet slides</h1>
           <div class="article-meta">
             <span><code>pptx-layout-monotony</code></span>
-            <span>Executive Slide Deck &amp; Board Readout (<code>executive-deck</code>)</span>
+            <span>Workbench preset: Executive Slide Deck &amp; Board Readout (<code>executive-deck</code>)</span>
             <span class="sev-tag sev-info">info</span>
             <span><code>pptx</code></span>
             <a href="../../rules/pptx-layout-monotony.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Convert comparative bullet slides into a structured table, timeline, or metric chart to break monotonous pacing.</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="prompt" data-rule-ref="common/modality/slide-deck/repetitive-slide-skeleton"><strong>CLI status (v1.3.2):</strong> file check, semantic. The offline <code>--no-llm</code> run does not flag this pattern. The prompt rule <code>common/modality/slide-deck/repetitive-slide-skeleton</code> reviews it in <code>.pptx</code> files when a model is configured, and the browser workbench checks it when you drop the file in.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.</code></pre>
@@ -156,21 +157,22 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Slide 3 presents regional latency in a 4-row table and Slide 4 plots weekly error budget burn.</code></pre>
+            <pre><code>Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Match slide structure to the data type instead of pouring every page into the same bullet template.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/slide-deck --no-llm</code></pre>
+        <p>Point the command at your <code>.pptx</code> file. It sends the file text to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check deck.pptx --pack common/modality/slide-deck --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
+        <p>To keep the file on your machine, use <code>--engine local</code> with Ollama instead.</p>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-        <h2>Other rules in executive-deck</h2>
+        <h2>Other rules in the executive-deck preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-process-not-finding-title/"><code>slide-process-not-finding-title</code> · Process-label slide title instead of takeaway</a>
 </div>
@@ -200,7 +202,7 @@ npx --yes dislop check . --pack common/modality/slide-deck --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

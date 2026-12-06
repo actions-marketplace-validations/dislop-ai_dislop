@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -42,11 +42,11 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.
 
 Notice that `trap` removed every obvious buzzword, yet the added contrast slogan (`This isn't just...`) still reads like generated marketing copy.
 
-![dislop three-state check: flagging chatbot greeting and filler, catching a 2nd-order slogan, and passing with exit code 0](demo:proof-cycle)
+![dislop three-state check: flagging chatbot greeting and filler, catching a 2nd-order slogan, and passing with exit code 0](/assets/demos/proof-cycle-en-v2-poster.png)
 
 ## 3. A practical order for cleaning drafts
 
-1. **Block core artifacts first**: Strip stray chat wrappers, placeholders, unrendered Markdown in Office files, and dead UI links. In `dislop`, `packs/core` treats these as hard `error` failures.
+1. **Block core artifacts first**: Strip stray chat wrappers, placeholders, unrendered Markdown in Office files, and dead UI links. In `dislop`, the `common/core/artifact-qa` pack and its language-specific `artifact-qa` packs report these as `error` Defects.
 2. **Apply the Deletion Test**: For every flagged phrase or contrast frame, ask what specific number, mechanism, or boundary remains if you delete it. If nothing is lost, cut the span.
 3. **Verify layout and visual craft**: Check slide density (`<= 120` words per slide), heading clarity, and CSS/HTML restraint before shipping.
 

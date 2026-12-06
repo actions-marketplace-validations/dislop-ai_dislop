@@ -43,7 +43,7 @@
       "headline": "默认紫粉霓虹渐变 (ui-ai-gradient)",
       "description": "去掉装饰性霓虹渐变，改用克制的纯色纸面令牌、1px 结构分界线与字重对比。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">默认紫粉霓虹渐变</h1>
           <div class="article-meta">
             <span><code>ui-ai-gradient</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>html, css, jsx, svg, pdf</code></span>
             <a href="../../../rules/ui-ai-gradient.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>去掉装饰性霓虹渐变，改用克制的纯色纸面令牌、1px 结构分界线与字重对比。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/gradient-text-headline"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>common/modality/web-ui/gradient-text-headline</code>（提醒，moderate）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -152,15 +153,15 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>&lt;h1 class=&quot;page-title&quot;&gt;本地审校工作台&lt;/h1&gt;</code></pre>
+            <pre><code>&lt;h1 class=&quot;page-title&quot;&gt;智能工作流&lt;/h1&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 把紫粉渐变换成青蓝渐变字仍是同一模板套路；正文标题应使用高对比度纯色墨迹。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>page.html</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -204,7 +205,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

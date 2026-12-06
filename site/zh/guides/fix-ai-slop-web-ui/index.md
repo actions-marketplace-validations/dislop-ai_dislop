@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -45,7 +45,7 @@ good:
 
 对于内联 SVG 图解，还常出现两个漏掉的工程细节：大画布没写 `viewBox`（窄屏直接被截断）、或者两个 `<text>` 坐标挤在一起重叠。检查器会在交付前直接标出具体行号。
 
-![网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式](demo:ui-slop)
+![网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式](/assets/demos/ui-slop-zh-v2-poster.png)
 
 ## 3. 在项目里建立“不靠 AI 模板”的视觉底线
 
@@ -55,7 +55,7 @@ good:
 
 ```bash
 # 对网站或前端目录跑严格检查（发现警告即拦截）
-npx --yes dislop check site/ --pack deck-and-ui --fail-on warning
+npx --yes dislop check site/ --no-llm --fail-on warning
 ```
 
 如果你手头已经有 HTML、CSS、JSX 或 SVG 文件，也可以直接拖进官网首页的工作台，不用传到服务器，当前标签页里就能标出全部模板问题。

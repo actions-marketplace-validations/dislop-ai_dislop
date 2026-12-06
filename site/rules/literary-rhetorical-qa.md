@@ -9,9 +9,9 @@ family: punctuation/rhetorical-qa
 
 # Rule: `literary-rhetorical-qa`
 
-- Pack: [`literary-essay`](../packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`literary-essay`](/packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-literary-rhetorical-qa
+- Human page: https://dislop.com/rules/literary-rhetorical-qa/ · Workbench anchor: https://dislop.com/#rule-literary-rhetorical-qa
 
 ## What It Catches
 - EN: Staged self-answered rhetorical question ('Why does ...? Because ...') lectures the reader instead of showing the scene.
@@ -20,6 +20,10 @@ family: punctuation/rhetorical-qa
 ## Deletion Test
 - EN: Cut the rhetorical question and describe what actually happened in the scene.
 - ZH: 删掉自问自答的铺陈，直接写现场发生了什么。
+
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/core/prose/rhetorical-self-qa` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
+- ZH example: semantic, needs a model · prompt rule `zh/core/prose/rhetorical-self-qa` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 
 ## Exemplar (Reference Data)
 

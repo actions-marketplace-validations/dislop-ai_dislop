@@ -43,7 +43,7 @@
       "headline": "界面标题堆砌通用 Emoji (ui-emoji-icon-chrome)",
       "description": "删去标题与按钮里的装饰 Emoji，改用纯文字层级或统一线宽的单色矢量图标。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">界面标题堆砌通用 Emoji</h1>
           <div class="article-meta">
             <span><code>ui-emoji-icon-chrome</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>html, jsx, svg</code></span>
             <a href="../../../rules/ui-emoji-icon-chrome.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>删去标题与按钮里的装饰 Emoji，改用纯文字层级或统一线宽的单色矢量图标。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="zh/modality/web-ui/emoji-feature-grid"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>zh/modality/web-ui/emoji-feature-grid</code>（提醒，hint）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -152,15 +153,15 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>&lt;h3&gt;50 毫秒本地检查&lt;/h3&gt;&lt;h3&gt;增量同步&lt;/h3&gt;&lt;h3&gt;离线零上传&lt;/h3&gt;</code></pre>
+            <pre><code>&lt;h3&gt;极速启动&lt;/h3&gt;&lt;h3&gt;智能同步&lt;/h3&gt;&lt;h3&gt;安全加固&lt;/h3&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 把火箭换成星星和钻石仍是生成式拼贴味，直接用具体小标题更利落。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>page.html</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack zh/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

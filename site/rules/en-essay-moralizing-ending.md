@@ -9,9 +9,9 @@ family: frame/ending
 
 # Rule: `en-essay-moralizing-ending`
 
-- Pack: [`literary-essay`](../packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`literary-essay`](/packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-en-essay-moralizing-ending
+- Human page: https://dislop.com/rules/en-essay-moralizing-ending/ · Workbench anchor: https://dislop.com/#rule-en-essay-moralizing-ending
 
 ## What It Catches
 - EN: Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.
@@ -20,6 +20,9 @@ family: frame/ending
 ## Deletion Test
 - EN: Delete the concluding reflection; let the preceding image or quote carry the ending.
 - ZH: 删掉结尾抒情总结句，让前一句的具体意象或对话自然收束。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `en/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

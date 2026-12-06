@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>All 46 Anti-Slop Rules — dislop</title>
-  <meta name="description" content="Reference index of 46 deterministic anti-slop rules across 7 packs with check questions and clean rewrite examples.">
+  <title>Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop</title>
+  <meta name="description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.2 CLI status, plus the 17 built-in CLI packs with 96 script and 65 prompt rule IDs.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/">
-  <meta property="og:title" content="All 46 Anti-Slop Rules — dislop">
-  <meta property="og:description" content="Reference index of 46 deterministic anti-slop rules across 7 packs with check questions and clean rewrite examples.">
+  <meta property="og:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
+  <meta property="og:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.2 CLI status, plus the 17 built-in CLI packs with 96 script and 65 prompt rule IDs.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="All 46 Anti-Slop Rules — dislop">
-  <meta name="twitter:description" content="Reference index of 46 deterministic anti-slop rules across 7 packs with check questions and clean rewrite examples.">
+  <meta name="twitter:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
+  <meta name="twitter:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.2 CLI status, plus the 17 built-in CLI packs with 96 script and 65 prompt rule IDs.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
   <link rel="canonical" href="https://dislop.com/rules/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/">
@@ -38,7 +38,7 @@
       "@type": "CollectionPage",
       "@id": "https://dislop.com/rules/",
       "url": "https://dislop.com/rules/",
-      "name": "All 46 Anti-Slop Rules — dislop",
+      "name": "Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop",
       "inLanguage": "en"
     },
     {
@@ -94,41 +94,45 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="../">dislop</a> / <span aria-current="page">Rules</span>
       </nav>
-      <h1 class="lead-heading" style="max-width:26ch;">English and cross-language rules</h1>
+      <h1 class="lead-heading" style="max-width:26ch;">Rule reference: 46 rule pages and 17 CLI packs</h1>
       <p class="section-desc">
-        Built-in rules ship inside the offline Node.js CLI and browser workbench across modular stage-gated Packs, each with a check question and before / still-AI / clean examples.
+        Each rule page shows an original, a rewrite that still sounds generated, and a clean version, and states what the v1.3.2 CLI does with that example. Of the 46 examples, 22 are flagged offline by a deterministic CLI rule, 8 need a model, 7 are browser-workbench only, and 9 are Office, PDF or image file checks. The seven sections below are browser-workbench presets that group rules by writing scenario. They are not CLI packs; the CLI's 17 packs are listed <a href="#cli-packs">at the end of this page</a>.
       </p>
     </section>
       <section class="section-block band-rule" id="pack-core">
         <h2 class="section-title">AI Delivery Artifacts <code>core</code></h2>
-        <p class="section-desc">Clear AI-generation artifacts enabled across every pack: stray chatbot greetings, unfilled placeholders, raw Markdown pasted into Word/PowerPoint, and dead placeholder links/buttons in generated UI.</p>
+        <p class="section-desc">Clear AI-generation artifacts enabled in every preset: stray chatbot greetings, unfilled placeholders, raw Markdown pasted into Word/PowerPoint, and dead placeholder links/buttons in generated UI.</p>
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./unfilled-placeholder/"><strong>Unfilled placeholder</strong></a><div style="margin-top:2px;"><code>unfilled-placeholder</code></div></td>
               <td><span class="sev-tag sev-error">hard bug</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, jsx, svg, docx, pptx, pdf</code></td>
               <td>Unfilled AI template placeholder or dummy copy.</td>
             </tr>
             <tr>
               <td><a href="./chatbot-artifact/"><strong>Chatbot greeting</strong></a><div style="margin-top:2px;"><code>chatbot-artifact</code></div></td>
               <td><span class="sev-tag sev-error">hard bug</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, jsx, docx, pptx, pdf</code></td>
               <td>Unstripped chatbot wrapper sentence or AI search citation token.</td>
             </tr>
             <tr>
               <td><a href="./markdown-leak/"><strong>Raw Markdown in Office doc</strong></a><div style="margin-top:2px;"><code>markdown-leak</code></div></td>
               <td><span class="sev-tag sev-error">hard bug</span></td>
+              <td class="rule-cli-status">file check</td>
               <td><code>docx, pptx, pdf</code></td>
               <td>Raw Markdown syntax (<code>**bold**</code> or <code>## heading</code>) pasted unrendered into Word or PowerPoint.</td>
             </tr>
             <tr>
               <td><a href="./ui-dead-control/"><strong>Dead placeholder link or button</strong></a><div style="margin-top:2px;"><code>ui-dead-control</code></div></td>
               <td><span class="sev-tag sev-error">hard bug</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, jsx</code></td>
               <td>Placeholder <code>href=&quot;#&quot;</code> link, empty button, or unexplained disabled button typical of generated UI mockups.</td>
             </tr>
@@ -142,90 +146,104 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./en-throat-clearing-opener/"><strong>Throat-clearing opener</strong></a><div style="margin-top:2px;"><code>en-throat-clearing-opener</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Throat-clearing opener delays the concrete point.</td>
             </tr>
             <tr>
               <td><a href="./en-cliche-lexicon/"><strong>Stock AI buzzword</strong></a><div style="margin-top:2px;"><code>en-cliche-lexicon</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Stock promotional phrase where a specific verb or measurement would carry more weight.</td>
             </tr>
             <tr>
               <td><a href="./negation-pivot-frame/"><strong>&quot;Not X, but Y&quot; slogan frame</strong></a><div style="margin-top:2px;"><code>negation-pivot-frame</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Second-order 'Not X, but Y' rhetorical pivot elevates an abstract slogan instead of stating a concrete fact.</td>
             </tr>
             <tr>
               <td><a href="./staccato-slogan-run/"><strong>Staccato slogan chain</strong></a><div style="margin-top:2px;"><code>staccato-slogan-run</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Three or more consecutive ultra-short slogan fragments mimic dramatic copywriting cadence.</td>
             </tr>
             <tr>
               <td><a href="./unsourced-attribution/"><strong>Unsourced claim</strong></a><div style="margin-top:2px;"><code>unsourced-attribution</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Vague authority claim (<code>studies show</code>) without a named source, link, or citation.</td>
             </tr>
             <tr>
               <td><a href="./bold-lead-list-wall/"><strong>Bold-lead bullet wall</strong></a><div style="margin-top:2px;"><code>bold-lead-list-wall</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text</code></td>
               <td>Run of 4+ <code>- **Label**: description</code> bullets reads like an unedited LLM summary wall.</td>
             </tr>
             <tr>
               <td><a href="./cooccurrence-slop-cluster/"><strong>Buzzword cluster in fact-free paragraph</strong></a><div style="margin-top:2px;"><code>cooccurrence-slop-cluster</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Multiple subtle corporate/AI fluff verbs and modifiers co-occur in one low-evidence paragraph.</td>
             </tr>
             <tr>
               <td><a href="./semicolon-tricolon/"><strong>Three-part balanced semicolon pitch</strong></a><div style="margin-top:2px;"><code>semicolon-tricolon</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Three-part balanced semicolon pitch sentence reads like generated marketing cadence.</td>
             </tr>
             <tr>
               <td><a href="./rhetorical-qa-cadence/"><strong>Self-answered rhetorical Q&amp;A</strong></a><div style="margin-top:2px;"><code>rhetorical-qa-cadence</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Formulaic self-answered rhetorical question ('Why...? Because...' / 'The result?') mimics LLM blog hooks.</td>
             </tr>
             <tr>
               <td><a href="./comma-chain-runon/"><strong>Five-comma run-on chain</strong></a><div style="margin-top:2px;"><code>comma-chain-runon</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Single sentence chains 5+ comma clauses in breathless LLM cadence.</td>
             </tr>
             <tr>
               <td><a href="./narrative-sandwich-frame/"><strong>Macro-trend opener or future-gazing closer</strong></a><div style="margin-top:2px;"><code>narrative-sandwich-frame</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Macro-trend opener, future-facing closer, or dense transition-marker cluster ('Furthermore/Moreover/Additionally') follows the stock LLM essay sandwich.</td>
             </tr>
             <tr>
               <td><a href="./template-skeleton-echo/"><strong>Repeated paragraph-opener skeleton</strong></a><div style="margin-top:2px;"><code>template-skeleton-echo</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Three or more paragraphs or sentences repeat the exact same syntactic opener skeleton ('By &lt;verb&gt;ing...', 'First/Second/Third/Finally').</td>
             </tr>
             <tr>
               <td><a href="./low-burstiness-vapor/"><strong>Flat sentence rhythm with zero concrete facts</strong></a><div style="margin-top:2px;"><code>low-burstiness-vapor</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>markdown, text</code></td>
               <td>Multi-sentence passage combines robotically uniform sentence lengths (low burstiness CV &lt; 0.24) with near-zero concrete anchors (numbers, dates, files, or verifiable actions).</td>
             </tr>
             <tr>
               <td><a href="./unsourced-statistic/"><strong>Unsourced percentage claim</strong></a><div style="margin-top:2px;"><code>unsourced-statistic</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Marketing-style percentage claim ('up to X%', 'reduces by X%') lacks a baseline, sample size, metric name, or citation.</td>
             </tr>
@@ -239,24 +257,27 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./eng-pr-diff-parrot/"><strong>Empty AI PR diff summary</strong></a><div style="margin-top:2px;"><code>eng-pr-diff-parrot</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text</code></td>
               <td>Generic AI PR summary parrots file changes without stating the concrete bug, constraint, or metric.</td>
             </tr>
             <tr>
               <td><a href="./eng-shallow-root-cause/"><strong>Stop-thinking 'human error' root cause</strong></a><div style="margin-top:2px;"><code>eng-shallow-root-cause</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, docx</code></td>
               <td>Postmortem stops at 'human error' instead of identifying the missing system guardrail.</td>
             </tr>
             <tr>
               <td><a href="./eng-vague-action-item/"><strong>Unowned wishful action item</strong></a><div style="margin-top:2px;"><code>eng-vague-action-item</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, docx</code></td>
               <td>Wishful action item lacks a concrete target component, threshold, owner, or due date.</td>
             </tr>
@@ -270,18 +291,20 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./reg-unsubstantiated-superlative/"><strong>Unsubstantiated '100% / zero-risk' claim</strong></a><div style="margin-top:2px;"><code>reg-unsubstantiated-superlative</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.</td>
             </tr>
             <tr>
               <td><a href="./reg-unanchored-multiplier/"><strong>Multiplier claim without baseline</strong></a><div style="margin-top:2px;"><code>reg-unanchored-multiplier</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td>Floating speedup or efficiency multiplier ('10x faster') omits the before/after baseline.</td>
             </tr>
@@ -295,42 +318,48 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./en-essay-moralizing-ending/"><strong>Moralizing ending</strong></a><div style="margin-top:2px;"><code>en-essay-moralizing-ending</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.</td>
             </tr>
             <tr>
               <td><a href="./literary-negation-pivot/"><strong>Aphorism &quot;not X, but Y&quot;</strong></a><div style="margin-top:2px;"><code>literary-negation-pivot</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Formulaic 'Not X, but Y' aphorism interrupts narrative texture.</td>
             </tr>
             <tr>
               <td><a href="./excessive-em-dash-density/"><strong>Too many em-dashes</strong></a><div style="margin-top:2px;"><code>excessive-em-dash-density</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>High em-dash (<code>—</code> / <code>——</code>) frequency creates breathless LLM parenthetical rhythm.</td>
             </tr>
             <tr>
               <td><a href="./literary-semicolon-tricolon/"><strong>Lyrical three-part semicolon balance</strong></a><div style="margin-top:2px;"><code>literary-semicolon-tricolon</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Balanced three-part semicolon sentence turns scene description into synthetic lyrical cadence.</td>
             </tr>
             <tr>
               <td><a href="./literary-rhetorical-qa/"><strong>Essay rhetorical self-Q&amp;A</strong></a><div style="margin-top:2px;"><code>literary-rhetorical-qa</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Staged self-answered rhetorical question ('Why does ...? Because ...') lectures the reader instead of showing the scene.</td>
             </tr>
             <tr>
               <td><a href="./literary-narrative-frame/"><strong>Sweeping era opener in personal essay</strong></a><div style="margin-top:2px;"><code>literary-narrative-frame</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Sweeping era opener ('In an era defined by...') or uplifting takeaway closer wraps a personal essay in an LLM template.</td>
             </tr>
@@ -344,96 +373,111 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./slide-word-wall/"><strong>Slide word wall</strong></a><div style="margin-top:2px;"><code>slide-word-wall</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">file check</td>
               <td><code>pptx, pdf</code></td>
               <td>Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</td>
             </tr>
             <tr>
               <td><a href="./slide-bullet-overload/"><strong>Too many bullets on one slide</strong></a><div style="margin-top:2px;"><code>slide-bullet-overload</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">file check</td>
               <td><code>pptx</code></td>
               <td>Slide contains more than 6 bullet items (<code>maxSlideBullets</code>), fragmenting visual hierarchy.</td>
             </tr>
             <tr>
               <td><a href="./slide-autofit-shrink/"><strong>Slide text auto-shrunk too small</strong></a><div style="margin-top:2px;"><code>slide-autofit-shrink</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">file check</td>
               <td><code>pptx</code></td>
               <td>PowerPoint <code>normAutofit</code> shrank text below 80% (<code>fontScale &lt; 80000</code>) because copy overflowed its box.</td>
             </tr>
             <tr>
               <td><a href="./slide-weak-topic-title/"><strong>Generic slide title</strong></a><div style="margin-top:2px;"><code>slide-weak-topic-title</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">file check, needs a model</td>
               <td><code>pptx</code></td>
               <td>Content-heavy slide uses a generic topic label (<code>Overview</code>, <code>Background</code>) instead of stating its takeaway.</td>
             </tr>
             <tr>
               <td><a href="./ui-ai-gradient/"><strong>Default purple-pink AI gradient</strong></a><div style="margin-top:2px;"><code>ui-ai-gradient</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, css, jsx, svg, pdf</code></td>
               <td>Default purple/indigo-to-pink generator gradient or gradient-clipped display headline.</td>
             </tr>
             <tr>
               <td><a href="./ui-pill-soup/"><strong>Pill-badge soup</strong></a><div style="margin-top:2px;"><code>ui-pill-soup</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, jsx</code></td>
               <td>Excessive <code>rounded-full</code> / <code>999px</code> text pills (&gt; 6 per view) turn interface metadata into badge soup.</td>
             </tr>
             <tr>
               <td><a href="./ui-box-in-box/"><strong>Three-level nested boxes</strong></a><div style="margin-top:2px;"><code>ui-box-in-box</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>html, jsx</code></td>
               <td>Three or more nested bordered/rounded containers wrap the same content (<code>box-in-box-in-box</code>).</td>
             </tr>
             <tr>
               <td><a href="./ui-prompt-echo-badge/"><strong>Prompt-echo marketing badge</strong></a><div style="margin-top:2px;"><code>ui-prompt-echo-badge</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, jsx, svg</code></td>
               <td>Interface chrome echoes prompt-engineering hype (<code>AI-Powered</code>, <code>Zero Hallucination</code>) instead of naming the function.</td>
             </tr>
             <tr>
               <td><a href="./ui-glow-blob-chrome/"><strong>Ambient glow orbs &amp; pulsing dots</strong></a><div style="margin-top:2px;"><code>ui-glow-blob-chrome</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, css, jsx, svg</code></td>
               <td>Decorative ambient blur orbs (<code>blur-3xl</code>), neon box-shadows, pulsing <code>animate-ping</code> pill dots, or heavy SVG glow filters.</td>
             </tr>
             <tr>
               <td><a href="./ui-emoji-icon-chrome/"><strong>Decorative emoji UI chrome</strong></a><div style="margin-top:2px;"><code>ui-emoji-icon-chrome</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>html, jsx, svg</code></td>
               <td>Three or more decorative AI stock emojis (<code>🚀</code>, <code>✨</code>, <code>⚡</code>, <code>🛡️</code>) used as interface or heading icons.</td>
             </tr>
             <tr>
               <td><a href="./ui-template-card-grid/"><strong>Icon-tile grid &amp; fake window dots</strong></a><div style="margin-top:2px;"><code>ui-template-card-grid</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>html, jsx</code></td>
               <td>Stock generator UI boilerplate: tinted rounded-square icon tiles (&gt;= 3), fake macOS 3-dot window chrome, or sequential <code>01</code>/<code>02</code>/<code>03</code> eyebrow kickers.</td>
             </tr>
             <tr>
               <td><a href="./svg-layout-slop/"><strong>SVG missing viewBox or text overlap</strong></a><div style="margin-top:2px;"><code>svg-layout-slop</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">deterministic</td>
               <td><code>svg</code></td>
               <td>SVG graphic has structural generation defects: missing <code>viewBox</code> on a large canvas, overlapping <code>&lt;text&gt;</code> coordinates, or &gt;= 2 orphaned <code>&lt;defs&gt;</code> entries.</td>
             </tr>
             <tr>
               <td><a href="./image-ai-workflow-residue/"><strong>Image AI workflow residue &amp; provenance</strong></a><div style="margin-top:2px;"><code>image-ai-workflow-residue</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">file check</td>
               <td><code>image</code></td>
               <td>Raster image embeds unstripped AI generation prompt/workflow parameters (warning) or explicit synthetic provenance tags (info — retain required legal disclosures).</td>
             </tr>
             <tr>
               <td><a href="./image-ai-palette-slop/"><strong>PNG neon purple palette or plastic sheen</strong></a><div style="margin-top:2px;"><code>image-ai-palette-slop</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">workbench file check</td>
               <td><code>image</code></td>
               <td>PNG pixel profile matches default AI-slop aesthetics: dominant neon purple-indigo-pink palette or hyper-saturated airbrushed plastic sheen.</td>
             </tr>
             <tr>
               <td><a href="./pdf-visual-layout-slop/"><strong>PDF raster slides or flat typography</strong></a><div style="margin-top:2px;"><code>pdf-visual-layout-slop</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench file check</td>
               <td><code>pdf</code></td>
               <td>PDF slide/poster layout exhibits synthetic template defects: multi-page raster-only slides, collapsed font hierarchy, crushed &lt; 9.5pt body copy, or 4+ consecutive identical landscape slide skeletons.</td>
             </tr>
@@ -447,21 +491,53 @@
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
-              <tr><th>Rule</th><th>Level</th><th>Formats</th><th>What it catches</th></tr>
+              <tr><th>Rule</th><th>Level</th><th>CLI v1.3.2</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
             <tr>
               <td><a href="./slide-process-not-finding-title/"><strong>Process-label slide title instead of takeaway</strong></a><div style="margin-top:2px;"><code>slide-process-not-finding-title</code></div></td>
               <td><span class="sev-tag sev-warning">warning</span></td>
+              <td class="rule-cli-status">workbench only</td>
               <td><code>markdown, pptx</code></td>
               <td>Topic-label headline names the work done ('Analysis of X') instead of stating the finding.</td>
             </tr>
             <tr>
               <td><a href="./pptx-layout-monotony/"><strong>4+ consecutive identical bullet slides</strong></a><div style="margin-top:2px;"><code>pptx-layout-monotony</code></div></td>
               <td><span class="sev-tag sev-info">info</span></td>
+              <td class="rule-cli-status">file check, needs a model</td>
               <td><code>pptx</code></td>
               <td>Four or more consecutive slides repeat the exact same plain text-box skeleton without tables, charts, or visual variation.</td>
             </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section-block band-rule" id="cli-packs">
+        <h2 class="section-title">v1.3.2 built-in CLI packs <code>--pack</code></h2>
+        <p class="section-desc">These 17 packs (5 core, 6 modality, 6 genre) are the only values <code>dislop check --pack</code> accepts. Script rules run offline under <code>--no-llm</code> (96 pack-qualified IDs). Prompt rules need a model through <code>--engine byok</code> or <code>--engine local</code> (65 pack-qualified IDs). The table is generated from <code>packs/</code> in v1.3.2.</p>
+        <div class="table-scroll" tabindex="0">
+          <table class="packs-v13-table">
+            <thead>
+              <tr><th>Pack</th><th>Category</th><th>Script rules (offline)</th><th>Prompt rules (needs a model)</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>common/core/artifact-qa</code></td><td>core</td><td><code>common/core/artifact-qa/broken-local-link</code><br><code>common/core/artifact-qa/chatbot-citation-leak</code><br><code>common/core/artifact-qa/docx-broken-field-ref</code><br><code>common/core/artifact-qa/docx-header-footer-placeholder</code><br><code>common/core/artifact-qa/empty-link-target</code><br><code>common/core/artifact-qa/local-path-leak</code><br><code>common/core/artifact-qa/pdf-external-file-action</code><br><code>common/core/artifact-qa/pdf-generic-metadata-leak</code><br><code>common/core/artifact-qa/pdf-mojibake-or-tofu</code><br><code>common/core/artifact-qa/pdf-trailing-orphan-page</code><br><code>common/core/artifact-qa/pdf-type3-font</code><br><code>common/core/artifact-qa/placeholder-dead-link</code><br><code>common/core/artifact-qa/raw-markdown-leak</code><br><code>common/core/artifact-qa/unfilled-placeholder</code></td><td><code>common/core/artifact-qa/meta-editing-note</code><br><code>common/core/artifact-qa/unchosen-draft-options</code></td></tr>
+            <tr><td><code>en/core/artifact-qa</code></td><td>core</td><td><code>en/core/artifact-qa/chatbot-artifact</code><br><code>en/core/artifact-qa/chatbot-cutoff-leak</code><br><code>en/core/artifact-qa/unfilled-placeholder</code></td><td><code>en/core/artifact-qa/disguised-placeholder-prose</code><br><code>en/core/artifact-qa/implicit-assistant-framing</code><br><code>en/core/artifact-qa/synthetic-example-entity</code></td></tr>
+            <tr><td><code>en/core/prose</code></td><td>core</td><td><code>en/core/prose/bold-lead-list-wall</code><br><code>en/core/prose/excessive-em-dash</code><br><code>en/core/prose/hollow-transition</code><br><code>en/core/prose/meta-narration</code><br><code>en/core/prose/moralizing-closer</code><br><code>en/core/prose/rhetorical-self-qa</code><br><code>en/core/prose/staccato-slogan-run</code><br><code>en/core/prose/throat-clearing</code><br><code>en/core/prose/unprompted-negation</code></td><td><code>en/core/prose/cooccurrence-hype-cluster</code><br><code>en/core/prose/hollow-transition</code><br><code>en/core/prose/moralizing-closer</code><br><code>en/core/prose/rhetorical-self-qa</code><br><code>en/core/prose/stealth-vapor</code><br><code>en/core/prose/throat-clearing</code><br><code>en/core/prose/unprompted-negation</code></td></tr>
+            <tr><td><code>zh/core/artifact-qa</code></td><td>core</td><td><code>zh/core/artifact-qa/chatbot-artifact</code><br><code>zh/core/artifact-qa/chatbot-cutoff-leak</code><br><code>zh/core/artifact-qa/docx-broken-field-ref</code><br><code>zh/core/artifact-qa/unfilled-placeholder</code></td><td><code>zh/core/artifact-qa/disguised-placeholder-prose</code><br><code>zh/core/artifact-qa/implicit-assistant-framing</code><br><code>zh/core/artifact-qa/synthetic-example-entity</code></td></tr>
+            <tr><td><code>zh/core/prose</code></td><td>core</td><td><code>zh/core/prose/bold-lead-list-wall</code><br><code>zh/core/prose/buzzword-cluster</code><br><code>zh/core/prose/conclusion-announcing-colon</code><br><code>zh/core/prose/four-char-slogan-triad</code><br><code>zh/core/prose/grand-contrast-shell</code><br><code>zh/core/prose/halfwidth-cjk-punctuation</code><br><code>zh/core/prose/hollow-transition</code><br><code>zh/core/prose/moralizing-closer</code><br><code>zh/core/prose/performative-verb-metaphor</code><br><code>zh/core/prose/reader-flattery</code><br><code>zh/core/prose/rhetorical-self-qa</code><br><code>zh/core/prose/telegraphic-verb-shorthand</code><br><code>zh/core/prose/throat-clearing</code><br><code>zh/core/prose/unprompted-negation</code></td><td><code>zh/core/prose/cooccurrence-padding</code><br><code>zh/core/prose/hollow-transition</code><br><code>zh/core/prose/moralizing-closer</code><br><code>zh/core/prose/rhetorical-self-qa</code><br><code>zh/core/prose/stealth-vapor</code><br><code>zh/core/prose/telegraphic-verb-compression</code><br><code>zh/core/prose/throat-clearing</code><br><code>zh/core/prose/unprompted-negation</code></td></tr>
+            <tr><td><code>common/modality/slide-deck</code></td><td>modality</td><td><code>common/modality/slide-deck/image-ai-workflow-residue</code><br><code>common/modality/slide-deck/pptx-shape-bounds-overflow</code><br><code>common/modality/slide-deck/pptx-unreplaced-placeholder</code><br><code>common/modality/slide-deck/slide-autofit-shrink</code><br><code>common/modality/slide-deck/slide-bullet-overload</code><br><code>common/modality/slide-deck/slide-word-wall</code></td><td><code>common/modality/slide-deck/cross-slide-recap-padding</code><br><code>common/modality/slide-deck/repetitive-slide-skeleton</code></td></tr>
+            <tr><td><code>common/modality/web-ui</code></td><td>modality</td><td><code>common/modality/web-ui/eyebrow-kicker-spam</code><br><code>common/modality/web-ui/fake-form-submit</code><br><code>common/modality/web-ui/glassmorphism-overuse</code><br><code>common/modality/web-ui/glow-blob-backdrop</code><br><code>common/modality/web-ui/gradient-text-headline</code><br><code>common/modality/web-ui/neon-ai-gradient</code><br><code>common/modality/web-ui/pill-badge-soup</code><br><code>common/modality/web-ui/placeholder-media-src</code><br><code>common/modality/web-ui/svg-missing-viewbox</code><br><code>common/modality/web-ui/unexplained-disabled-button</code></td><td><code>common/modality/web-ui/fabricated-stat-tile</code><br><code>common/modality/web-ui/redundant-heading-subcopy</code></td></tr>
+            <tr><td><code>en/modality/slide-deck</code></td><td>modality</td><td><code>en/modality/slide-deck/buzzword-slide-headline</code><br><code>en/modality/slide-deck/closing-slide-slogan</code><br><code>en/modality/slide-deck/leaked-slide-directive</code></td><td><code>en/modality/slide-deck/bullet-stem-padding</code><br><code>en/modality/slide-deck/slide-prose-dump</code><br><code>en/modality/slide-deck/unanchored-slide-multiplier</code><br><code>en/modality/slide-deck/vague-slide-headline</code></td></tr>
+            <tr><td><code>en/modality/web-ui</code></td><td>modality</td><td><code>en/modality/web-ui/emoji-feature-grid</code><br><code>en/modality/web-ui/placeholder-ui-copy</code><br><code>en/modality/web-ui/prompt-echo-copy</code><br><code>en/modality/web-ui/synthetic-testimonial-cliche</code></td><td><code>en/modality/web-ui/emoji-feature-grid</code><br><code>en/modality/web-ui/prompt-echo-copy</code><br><code>en/modality/web-ui/redundant-feature-card-echo</code><br><code>en/modality/web-ui/synthetic-social-proof</code><br><code>en/modality/web-ui/verbose-cta-label</code></td></tr>
+            <tr><td><code>zh/modality/slide-deck</code></td><td>modality</td><td><code>zh/modality/slide-deck/buzzword-slide-headline</code><br><code>zh/modality/slide-deck/closing-slide-slogan</code><br><code>zh/modality/slide-deck/leaked-slide-directive</code></td><td><code>zh/modality/slide-deck/bullet-jargon-padding</code><br><code>zh/modality/slide-deck/slide-prose-dump</code><br><code>zh/modality/slide-deck/unanchored-slide-multiplier</code><br><code>zh/modality/slide-deck/vague-slide-headline</code></td></tr>
+            <tr><td><code>zh/modality/web-ui</code></td><td>modality</td><td><code>zh/modality/web-ui/emoji-feature-grid</code><br><code>zh/modality/web-ui/placeholder-ui-copy</code><br><code>zh/modality/web-ui/prompt-echo-copy</code><br><code>zh/modality/web-ui/synthetic-testimonial-cliche</code></td><td><code>zh/modality/web-ui/emoji-feature-grid</code><br><code>zh/modality/web-ui/prompt-echo-copy</code><br><code>zh/modality/web-ui/redundant-card-subcopy</code><br><code>zh/modality/web-ui/synthetic-social-proof</code><br><code>zh/modality/web-ui/verbose-cta-label</code></td></tr>
+            <tr><td><code>en/genre/essay</code></td><td>genre</td><td><code>en/genre/essay/closing-verdict-restatement</code><br><code>en/genre/essay/excessive-em-dash</code><br><code>en/genre/essay/semicolon-tricolon</code></td><td><code>en/genre/essay/comma-chain-runon</code><br><code>en/genre/essay/moralizing-life-lesson</code><br><code>en/genre/essay/narrative-sandwich-frame</code></td></tr>
+            <tr><td><code>en/genre/social-post</code></td><td>genre</td><td><code>en/genre/social-post/arrow-bullet-pitch</code><br><code>en/genre/social-post/brochure-hook-closer</code><br><code>en/genre/social-post/label-colon-line</code><br><code>en/genre/social-post/no-just-staccato</code><br><code>en/genre/social-post/staccato-punch-pair</code><br><code>en/genre/social-post/two-sentence-antithesis</code></td><td><code>en/genre/social-post/corporate-hype-wrapper</code><br><code>en/genre/social-post/engagement-bait-hook</code><br><code>en/genre/social-post/performative-casual-overcorrection</code></td></tr>
+            <tr><td><code>en/genre/tech-doc</code></td><td>genre</td><td><code>en/genre/tech-doc/unanchored-multiplier</code><br><code>en/genre/tech-doc/unsourced-attribution</code><br><code>en/genre/tech-doc/unsubstantiated-absolute</code></td><td><code>en/genre/tech-doc/pr-diff-parrot</code><br><code>en/genre/tech-doc/shallow-root-cause</code><br><code>en/genre/tech-doc/unanchored-superlative</code><br><code>en/genre/tech-doc/vague-action-item</code></td></tr>
+            <tr><td><code>zh/genre/essay</code></td><td>genre</td><td><code>zh/genre/essay/comma-chain-runon</code><br><code>zh/genre/essay/engagement-bait-closer</code><br><code>zh/genre/essay/forced-philosophical-ending</code><br><code>zh/genre/essay/semicolon-tricolon</code></td><td><code>zh/genre/essay/forced-philosophical-ending</code><br><code>zh/genre/essay/narrative-sandwich-frame</code><br><code>zh/genre/essay/stiff-translationese</code></td></tr>
+            <tr><td><code>zh/genre/tech-doc</code></td><td>genre</td><td><code>zh/genre/tech-doc/unanchored-multiplier</code><br><code>zh/genre/tech-doc/unsourced-attribution</code><br><code>zh/genre/tech-doc/unsubstantiated-absolute</code></td><td><code>zh/genre/tech-doc/bureaucratic-tech-padding</code><br><code>zh/genre/tech-doc/pr-diff-parrot</code><br><code>zh/genre/tech-doc/shallow-root-cause</code><br><code>zh/genre/tech-doc/vague-action-item</code></td></tr>
+            <tr><td><code>zh/genre/wechat-im</code></td><td>genre</td><td><code>zh/genre/wechat-im/im-decorative-punctuation</code><br><code>zh/genre/wechat-im/im-emoji-cluster</code><br><code>zh/genre/wechat-im/im-service-wrapper</code></td><td><code>zh/genre/wechat-im/im-officialese-tone</code><br><code>zh/genre/wechat-im/im-overformatted-reply</code><br><code>zh/genre/wechat-im/im-process-leak</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -484,7 +560,7 @@
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../roadmap.md">Roadmap</a>
           <a href="../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../methodology/design-system.md">Design tokens</a>
           <a href="../privacy.md">Privacy</a>

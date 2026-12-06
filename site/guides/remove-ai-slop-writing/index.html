@@ -43,7 +43,7 @@
       "description": "Why flat banned-word lists push LLMs into 'Not X, but Y' slogans and staccato chains, and how to use the four-step Deletion Test instead.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -162,7 +162,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">How to Remove AI Slop From Writing Without Triggering Second-Order Clichés</h1>
           <div class="article-meta">
             <span>Writing &amp; Editing</span>
-            <span>Updated 2026-11-23</span>
+            <span>Updated 2026-12-06</span>
             <span>7 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -248,7 +248,7 @@ good: When cellular coverage drops in basement vaults, offline sync queues up to
 
 <p>Run deterministic prose and cadence checks locally before publishing:</p>
 
-<pre><code class="language-bash">npx --yes dislop check draft.md --pack business-brief</code></pre>
+<pre><code class="language-bash">npx --yes dislop check draft.md --no-llm</code></pre>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -292,8 +292,11 @@ good: When cellular coverage drops in basement vaults, offline sync queues up to
           <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer (Agent Skill based on WP:AISIGNS)</a> — 71,724 stars (2026-11-21 snapshot); translates Wikipedia's Signs of AI Writing into an agent editing skill with voice sample calibration.</li>
           <li><a href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">hardikpandya/stop-slop</a> — 19,097 stars (2026-11-21 snapshot); separates banned phrases, structural patterns, and before/after examples with a five-axis rubric.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#try=negation-pivot-frame">Try a negation pivot in the workbench →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">Copy</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try in workbench →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[How to Remove AI Slop From Writing Without Triggering Second-Order Clichés](https://dislop.com/guides/remove-ai-slop-writing/) — Why flat banned-word lists push LLMs into 'Not X, but Y' slogans and staccato chains, and how to use the four-step Deletion Test instead.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
@@ -328,7 +331,7 @@ good: When cellular coverage drops in basement vaults, offline sync queues up to
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

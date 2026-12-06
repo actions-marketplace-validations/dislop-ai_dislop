@@ -43,7 +43,7 @@
       "headline": "Three-level nested boxes (ui-box-in-box)",
       "description": "Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Three-level nested boxes</h1>
           <div class="article-meta">
             <span><code>ui-box-in-box</code></span>
-            <span>Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
+            <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>html, jsx</code></span>
             <a href="../../rules/ui-box-in-box.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.2):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.2 CLI has no matching rule, so this page prints no command.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -156,21 +157,17 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>&lt;section class=&quot;metric-row&quot;&gt;&lt;span&gt;Uptime (90d)&lt;/span&gt;&lt;strong&gt;99.98%&lt;/strong&gt;&lt;/section&gt;</code></pre>
+            <pre><code>&lt;section class=&quot;metric-row&quot;&gt;&lt;span&gt;Uptime&lt;/span&gt;&lt;strong&gt;99.98%&lt;/strong&gt;&lt;/section&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> One container boundary or hairline rule is enough to group a metric.</p>
 
-        <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
-
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/fix-ai-slop-web-ui/">Fix AI Slop in Web UI</a>
 </div>
-        <h2>Other rules in deck-and-ui</h2>
+        <h2>Other rules in the deck-and-ui preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
 <a class="related-link-chip" href="../slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
@@ -207,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

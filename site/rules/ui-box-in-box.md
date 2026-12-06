@@ -9,9 +9,9 @@ family: ui/slop-chrome
 
 # Rule: `ui-box-in-box`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `html, jsx`
-- Human anchor: https://dislop.com/#rule-ui-box-in-box
+- Human page: https://dislop.com/rules/ui-box-in-box/ · Workbench anchor: https://dislop.com/#rule-ui-box-in-box
 
 ## What It Catches
 - EN: Three or more nested bordered/rounded containers wrap the same content (`box-in-box-in-box`).
@@ -21,10 +21,13 @@ family: ui/slop-chrome
 - EN: Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.
 - ZH: 去掉多余的外层描边套盒，改用对齐、留白或单根 1px 分界线组织层级。
 
+## CLI status (v1.3.2)
+- EN and ZH examples: browser workbench only · no v1.3.2 CLI rule
+
 ## Exemplar (Reference Data)
 
 ```text
 bad:  <div class="border rounded-xl p-6"><div class="border rounded-lg p-4"><div class="border rounded-md p-3">99.98% uptime</div></div></div>
 trap: <div class="shadow-xl rounded-2xl p-6"><div class="shadow-md rounded-xl p-4"><div class="bg-slate-900 rounded-lg p-3">99.98% uptime</div></div></div>
-good: <section class="metric-row"><span>Uptime (90d)</span><strong>99.98%</strong></section>
+good: <section class="metric-row"><span>Uptime</span><strong>99.98%</strong></section>
 ```

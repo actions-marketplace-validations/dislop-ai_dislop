@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -45,7 +45,7 @@ good:
 
 For inline `<svg>` diagrams, check two additional failure modes: large canvases missing an explicit `viewBox` (which clip on mobile) and overlapping `<text>` coordinates.
 
-![Web UI audit flagging purple-pink gradients, pill soup, prompt-echo badges, and dead href='#' buttons before switching to a 1px paper sheet](demo:ui-slop)
+![Web UI audit flagging purple-pink gradients, pill soup, prompt-echo badges, and dead href='#' buttons before switching to a 1px paper sheet](/assets/demos/ui-slop-en-v2-poster.png)
 
 ## 3. Keep pages grounded without heavy frameworks
 
@@ -54,7 +54,7 @@ For inline `<svg>` diagrams, check two additional failure modes: large canvases 
 3. **Gate HTML, CSS, JSX, and SVG in CI**:
 
 ```bash
-npx --yes dislop check site/ --pack deck-and-ui --fail-on warning
+npx --yes dislop check site/ --no-llm --fail-on warning
 ```
 
 You can also drop any `.html`, `.css`, `.jsx`, `.svg`, or `.png` file directly into the browser workbench on the homepage to inspect UI slop locally without uploading files.

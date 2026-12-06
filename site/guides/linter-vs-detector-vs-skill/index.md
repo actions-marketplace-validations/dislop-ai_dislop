@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -30,7 +30,7 @@ That is why `/awesome/` isolates detectors and adversarial bypass tools in **Con
 ## 3. Practical pairings by team
 
 1. **Solo writers & editors**: Load `humanizer` or `stop-slop` while drafting, then run a quick check in the offline browser workbench or `npx --yes dislop check` before publishing.
-2. **Frontend & full-stack engineers**: Pair `frontend-design` or `Impeccable` for UI direction with `dislop check --pack deck-and-ui` in CI to catch purple gradients, pill walls, and `href="#"` placeholders.
+2. **Frontend & full-stack engineers**: Pair `frontend-design` or `Impeccable` for UI direction with `dislop check site/ --no-llm --fail-on warning` in CI to catch purple gradients, pill walls, and `href="#"` placeholders.
 3. **Documentation teams**: Keep `Vale` for house terminology if you already have rulesets, and layer `dislop` for second-order cadence checks, Chinese localization, and `.docx`/`.pptx`/`.pdf` deliverables.
 
 Browse all 90 verified tools, star counts, licenses, and automated-check flags in [Awesome Anti-Slop](/awesome/).

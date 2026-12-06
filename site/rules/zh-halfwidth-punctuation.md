@@ -9,9 +9,9 @@ family: punctuation/zh-halfwidth
 
 # Rule: `zh-halfwidth-punctuation`
 
-- Pack: [`literary-essay`](../packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`literary-essay`](/packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-zh-halfwidth-punctuation
+- Human page: https://dislop.com/zh/rules/zh-halfwidth-punctuation/ · Workbench anchor: https://dislop.com/zh/#rule-zh-halfwidth-punctuation
 
 ## What It Catches
 - EN: Half-width ASCII punctuation (`,;:!?`) wedged directly between Chinese characters.
@@ -20,6 +20,9 @@ family: punctuation/zh-halfwidth
 ## Deletion Test
 - EN: Replace half-width ASCII punctuation between Han characters with full-width Chinese punctuation (`，；：！？`).
 - ZH: 将汉字之间的半角标点替换为全角中文标点（`，；：！？`）。
+
+## CLI status (v1.3.2)
+- ZH example: deterministic · `zh/core/prose/halfwidth-cjk-punctuation` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

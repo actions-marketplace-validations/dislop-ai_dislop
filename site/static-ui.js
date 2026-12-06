@@ -106,15 +106,46 @@
     });
   }
 
+  function fallbackCopyText(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function flashCopied(btn, orig) {
+    btn.textContent = lang === "en" ? "Copied" : "已复制";
+    window.setTimeout(function () {
+      btn.textContent = orig;
+    }, 1600);
+  }
+
   function copyWithFeedback(btn, text) {
-    if (!text || !navigator.clipboard) return;
+    if (!text) return;
     var orig = btn.textContent;
-    navigator.clipboard.writeText(text).then(function () {
-      btn.textContent = lang === "en" ? "Copied" : "已复制";
-      window.setTimeout(function () {
-        btn.textContent = orig;
-      }, 1600);
-    });
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          flashCopied(btn, orig);
+        },
+        function () {
+          if (fallbackCopyText(text)) flashCopied(btn, orig);
+        }
+      );
+      return;
+    }
+    if (fallbackCopyText(text)) flashCopied(btn, orig);
   }
 
   document.querySelectorAll("[data-copy-target]").forEach(function (btn) {

@@ -9,9 +9,9 @@ family: lexicon/cooccurrence
 
 # Rule: `cooccurrence-slop-cluster`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-cooccurrence-slop-cluster
+- Human page: https://dislop.com/rules/cooccurrence-slop-cluster/ · Workbench anchor: https://dislop.com/#rule-cooccurrence-slop-cluster
 
 ## What It Catches
 - EN: Multiple subtle corporate/AI fluff verbs and modifiers co-occur in one low-evidence paragraph.
@@ -20,6 +20,10 @@ family: lexicon/cooccurrence
 ## Deletion Test
 - EN: Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.
 - ZH: 不要把一个套词换成另一个近义词；整片替换成具体改动、执行主体与实测变化。
+
+## CLI status (v1.3.2)
+- EN example: semantic, needs a model · prompt rule `en/core/prose/cooccurrence-hype-cluster` · `npx --yes dislop check draft.md --pack en/core/prose --engine byok`
+- ZH example: semantic, needs a model · prompt rule `zh/core/prose/cooccurrence-padding` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 
 ## Exemplar (Reference Data)
 

@@ -1,7 +1,7 @@
 {
   "schema": "dislop.catalog/1",
   "version": "1.3.2",
-  "snapshotDate": "2026-12-02",
+  "snapshotDate": "2026-12-06",
   "baseUrl": "https://dislop.com",
   "pillars": [
     "methodology",
@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3260,
-      "approxTokens": 815
+      "bytes": 3395,
+      "approxTokens": 849
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 37112,
-      "approxTokens": 9278
+      "bytes": 55829,
+      "approxTokens": 13957
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -69,8 +69,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3763,
-      "approxTokens": 940,
+      "bytes": 3811,
+      "approxTokens": 953,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -78,7 +78,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "eb57aae0e4dd974666b44a96715ff8b42811dbcde36bbd4f868c27687f464f4f"
+      "sha256": "b9d39f6f226666a3ce50299697796ed4af0b196519bf4b7d5c1c9302949abbdc"
     },
     {
       "id": "methodology-index",
@@ -112,14 +112,14 @@
         "executive-deck"
       ],
       "bytes": 1091,
-      "approxTokens": 272,
+      "approxTokens": 273,
       "relatedTools": [
         "skill",
         "plugin",
         "cli",
         "mcp"
       ],
-      "sha256": "8225dd8e5205c45990b27b2c189c0b2ac8385684a87c8164e2ec94682763a704"
+      "sha256": "72741c9f98b15ba6d411a1fa772ffe89a4443a48d93168e3bb2227e8295c7bae"
     },
     {
       "id": "methodology-deletion-test",
@@ -146,14 +146,14 @@
         "literary-essay"
       ],
       "bytes": 1755,
-      "approxTokens": 438,
+      "approxTokens": 439,
       "relatedTools": [
         "skill",
         "cli",
         "mcp",
         "browser-workbench"
       ],
-      "sha256": "edc64843acd26e862288d00b6e0ec5ec1b995f356cd3deb3e133f6fc444f87c1"
+      "sha256": "59b63ac21a1f4ec389662548af7e4bde957e460999e928f07fb9a8c845f53d9e"
     },
     {
       "id": "methodology-anti-pattern-map",
@@ -187,13 +187,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2726,
-      "approxTokens": 681,
+      "bytes": 2750,
+      "approxTokens": 688,
       "relatedTools": [
         "cli",
         "mcp"
       ],
-      "sha256": "08b183ff5f122f4c48059698129765b55499110491884a3903618d9eea0a7e5a"
+      "sha256": "809e9a6e14145c30402f99923205a39c47459cef1749800e780576a2cb63ddf8"
     },
     {
       "id": "methodology-positive-divergence",
@@ -222,12 +222,12 @@
         "deck-and-ui"
       ],
       "bytes": 1947,
-      "approxTokens": 486,
+      "approxTokens": 487,
       "relatedTools": [
         "browser-workbench",
         "skill"
       ],
-      "sha256": "49f02cbd2c5eee8872f52f3f0cb69d40d6bdb186606c72a9d729730ba82bd68c"
+      "sha256": "9aab54781d433152ec0529c817b1783df92f72caac22fb57067f78e0bcdd4d37"
     },
     {
       "id": "methodology-product-brief",
@@ -261,7 +261,7 @@
         "executive-deck"
       ],
       "bytes": 2790,
-      "approxTokens": 697,
+      "approxTokens": 698,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -269,7 +269,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "0734c27bdda1c036a64389a824d851ff7800938d5523dcb1a931e8994aeb83c5"
+      "sha256": "99628b8ffda0d238c265fa523b945586b30d3a9c620fe345fdb2749d4ca14609"
     },
     {
       "id": "methodology-brand-voice",
@@ -301,12 +301,12 @@
         "executive-deck"
       ],
       "bytes": 10491,
-      "approxTokens": 2622,
+      "approxTokens": 2623,
       "relatedTools": [
         "browser-workbench",
         "cli"
       ],
-      "sha256": "ca3dd7ed204c3ffa1800050ef13976d7c91aa75c17778684d64a7a4d7f881a37"
+      "sha256": "33012cd50bbb702e8a7351f7bdca5eebba55a74e19f1c166414ae2d4bd1486c9"
     },
     {
       "id": "methodology-design-system",
@@ -337,7 +337,7 @@
         "browser-workbench",
         "cli"
       ],
-      "sha256": "46a5170af5081adc164c8ba39a09aa15a31b3d3f506a0de0716c4c530dbd9167"
+      "sha256": "71908752b910a9ce4545614552c2a95891432b7246c9e76ef490e362c4f4868b"
     },
     {
       "id": "cases-index",
@@ -378,7 +378,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "d623baa37e8c05d3a9f05928993fa5f9f5ac725dce691780f91f5b6c17325ebc"
+      "sha256": "f4b2e99d25467ee18322064eeb1014002bdccb656213c6def2e5108132400047"
     },
     {
       "id": "cases-copy-contrasts",
@@ -412,14 +412,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 11087,
-      "approxTokens": 2771,
+      "bytes": 11456,
+      "approxTokens": 2864,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "f4e72088e07df62c5574e2464845f1b6fa8c4f12b03167fefb2dbbf282aede82"
+      "sha256": "cd3719b5d09cc32965b217c5f79989121dbbc9eb23f0b2f5f2257ddafcd92371"
     },
     {
       "id": "cases-dogfood-audit",
@@ -451,7 +451,7 @@
         "cli",
         "browser-workbench"
       ],
-      "sha256": "3c75f093492cd0995a2263189c94ad6b0a14527e5b978ad81f5187bd78184f37"
+      "sha256": "de35aa145d7b8ac07ef28d73626d558a7a229923067f9a0ee68cb83f20487481"
     },
     {
       "id": "cases-ui-specimens",
@@ -480,7 +480,7 @@
       "relatedTools": [
         "browser-workbench"
       ],
-      "sha256": "e32a76673a4327be72e8834afc49323d5053f496f109e2cad8fb9597f04bd942"
+      "sha256": "5e17026d6d7806426f0eed26af45c7a033c3d98cae7e51da4f9dc6ddd9b2152c"
     },
     {
       "id": "tools-index",
@@ -514,8 +514,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3640,
-      "approxTokens": 910,
+      "bytes": 4129,
+      "approxTokens": 1032,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -523,7 +523,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "66752ac88ef498698b04800773da82ec2fa2a4d8a0b0ae9878cfbd62a0ef073d"
+      "sha256": "5dd3237e53b5e81075833c232b4497fdd50183c861243854354ffa36e62dc6e6"
     },
     {
       "id": "tools-skill",
@@ -558,14 +558,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3643,
-      "approxTokens": 910,
+      "bytes": 3671,
+      "approxTokens": 918,
       "relatedTools": [
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "0db890b4596f3f8b5279124978fdbe6d5948a9ad96185fe960e1b8695c68dadc"
+      "sha256": "8c1564ba5461feec2cd68fb982068e1578596d2e4312dc6bc82c1e5d39d09af8"
     },
     {
       "id": "tools-skill-ref-work-docs",
@@ -674,7 +674,7 @@
         "executive-deck"
       ],
       "bytes": 2087,
-      "approxTokens": 521,
+      "approxTokens": 522,
       "relatedTools": [
         "skill",
         "cli"
@@ -825,13 +825,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3313,
-      "approxTokens": 828,
+      "bytes": 3329,
+      "approxTokens": 832,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "970f616ce7dac7ea87e391adba54709d438f3a27c86d43a7cda5696aaecef709"
+      "sha256": "876d478741546dfbfd6985a3497ca4381172bc3042465c6145677bad82b3e28f"
     },
     {
       "id": "tools-skill-ref-web-ui.zh-CN",
@@ -863,13 +863,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3430,
-      "approxTokens": 857,
+      "bytes": 3446,
+      "approxTokens": 862,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "f916381937ad4a24f0d6a57b6db3854dbd7e12def5e1fb86cba1f24abbcd7152"
+      "sha256": "75af32b11a39c9193db88c9171c4f614fd63fdd7126242c3b951db7c832c0b02"
     },
     {
       "id": "tools-prompts",
@@ -901,12 +901,12 @@
         "executive-deck"
       ],
       "bytes": 1574,
-      "approxTokens": 393,
+      "approxTokens": 394,
       "relatedTools": [
         "browser-workbench",
         "skill"
       ],
-      "sha256": "9e4318fbecd0e157ffbd5c8c38267c18fa92b37bc7c2e38c7824ca16796461f5"
+      "sha256": "e23b39533f257042a60722056914b75369e0640021ac717adb81f7ec552ccd24"
     },
     {
       "id": "tools-cli-hooks",
@@ -940,12 +940,12 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3222,
-      "approxTokens": 805,
+      "bytes": 3234,
+      "approxTokens": 809,
       "relatedTools": [
         "cli"
       ],
-      "sha256": "9137e41fae1df429faf5684117698657fce93fa011d3d348d0edd896e3ad8dff"
+      "sha256": "b23a40889db841381b40d145495d07d6410995ac1c173d29b7917ec9faaed45c"
     },
     {
       "id": "tools-mcp-sdk-api",
@@ -980,13 +980,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3705,
-      "approxTokens": 926,
+      "bytes": 4271,
+      "approxTokens": 1068,
       "relatedTools": [
         "mcp",
         "cli"
       ],
-      "sha256": "2ae06d8725ed1af5b5c33eb00d770b4c6889cbb40cf46de4f7794fd3ea696ff3"
+      "sha256": "5c356d2b239194893df494e5991efb2b1eb8302ccbd7844bac5df8572d2b3b4a"
     },
     {
       "id": "privacy-policy",
@@ -1006,14 +1006,14 @@
         "zh"
       ],
       "packs": [],
-      "bytes": 2857,
-      "approxTokens": 714,
+      "bytes": 2955,
+      "approxTokens": 739,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "72a10d207088ee5c1d4083079bc7b400dd9ae2a9c87a4b86673d02dac51bdca0"
+      "sha256": "d70bdaeed2d956d2f1b2a76e8773fbe48f67b529a9b4790aa2864de06ce2e9c7"
     },
     {
       "id": "pack-core",
@@ -1043,14 +1043,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3897,
-      "approxTokens": 974,
+      "bytes": 5555,
+      "approxTokens": 1389,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "653803247751eb62174893baba2186e264f43c1a6ea10c88eb13922f2ca637e9"
+      "sha256": "2ae3ce7f7bf98dcc431cdbd4e646c22b9848b7c820ce7adf9be06618f747680b"
     },
     {
       "id": "pack-business-brief",
@@ -1075,14 +1075,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 21243,
-      "approxTokens": 5310,
+      "bytes": 26262,
+      "approxTokens": 6566,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "dd22ec9016fe7ab92caac8fd90073a0f794113e061c5e6c5d22b3d6611780ef1"
+      "sha256": "3b4b95e43f1f960a124fc00122ab884fc83928a8c32a09a1e88f9a212dad1693"
     },
     {
       "id": "pack-engineering-spec",
@@ -1105,14 +1105,14 @@
       "packs": [
         "engineering-spec"
       ],
-      "bytes": 3387,
-      "approxTokens": 846,
+      "bytes": 5267,
+      "approxTokens": 1317,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "da2f746642225ce0141995bacd672934df73cbf548a8093d928c5f957c8333f6"
+      "sha256": "a1a7bf742d393b2f2df1a8cf39002dd0d93300067a58460da8a9bb59f7fc127d"
     },
     {
       "id": "pack-regulated-comms",
@@ -1137,14 +1137,14 @@
       "packs": [
         "regulated-comms"
       ],
-      "bytes": 2574,
-      "approxTokens": 643,
+      "bytes": 3819,
+      "approxTokens": 955,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "4d3a83c7ba2822cadf0e81d1e171a91c1b9221122965a55c50a3c624671b8935"
+      "sha256": "56602f3947a1478ad0473235bd7e4238deb545fb9cd16b9831a5ede487e1247d"
     },
     {
       "id": "pack-literary-essay",
@@ -1168,14 +1168,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 8195,
-      "approxTokens": 2048,
+      "bytes": 10807,
+      "approxTokens": 2702,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "12fe5dc5688aaaecc0c52d5bbb3f077ba8fda5af91406d52ade4f7faa304685c"
+      "sha256": "8c147b1f84ad5a96f3e3d65a5a0c0a9aaafb084268b5b62c972b4ccae4d9bb05"
     },
     {
       "id": "pack-deck-and-ui",
@@ -1202,14 +1202,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 16453,
-      "approxTokens": 4113,
+      "bytes": 20380,
+      "approxTokens": 5095,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "6953a9e1c0c43d10d9f9f69505c0ff792aadab526c9f020eb2b441d99ac61ad9"
+      "sha256": "aae9c36d04a8409ca08fe182c53bfdccfeb7873cde5f176de1625322acee376c"
     },
     {
       "id": "pack-executive-deck",
@@ -1232,14 +1232,14 @@
       "packs": [
         "executive-deck"
       ],
-      "bytes": 2344,
-      "approxTokens": 586,
+      "bytes": 3499,
+      "approxTokens": 875,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "7c1866f9ba5719423ab74b065c730a6a6ca6950eeeb092a264bb7a6b6476dc26"
+      "sha256": "04f3b22ebcd037255efe84f558b9cf019fe4644fa84fe4d55706aae273a70942"
     },
     {
       "id": "rule-unfilled-placeholder",
@@ -1267,14 +1267,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 999,
-      "approxTokens": 249,
+      "bytes": 1429,
+      "approxTokens": 357,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "2b985c4c39ac9f62aecc5ac87df3e37f1f971be46c0b65b82c878f5667bb0fac"
+      "sha256": "c5da9ac52aede90c540e93116e182be69dead2225cd38d714d494eadb683370a"
     },
     {
       "id": "rule-chatbot-artifact",
@@ -1301,14 +1301,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 1030,
-      "approxTokens": 257,
+      "bytes": 1444,
+      "approxTokens": 361,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "45de6b9866fac8d391c88fd786da303e4a4a426fa3133dd529fed5382494e0ab"
+      "sha256": "fc47ea2c7bccfa86c4803bcf540da12d0138cc2343d34b01e0d9e813d03cbd58"
     },
     {
       "id": "rule-markdown-leak",
@@ -1331,14 +1331,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 970,
-      "approxTokens": 242,
+      "bytes": 1247,
+      "approxTokens": 312,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "0c8fb4699e671d64de9e7d405db1d8b9116136e95027ad651a74b93800151704"
+      "sha256": "eea5fb0206afec8a98532212fe0da1d1fbe1ff1bf4dd64e646ed949760c90cd9"
     },
     {
       "id": "rule-ui-dead-control",
@@ -1360,14 +1360,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 1060,
-      "approxTokens": 265,
+      "bytes": 1332,
+      "approxTokens": 333,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "4e960915f6b91458dcff18137be9564a846fc93a4b0d39e82eed18de6737d8cb"
+      "sha256": "a4d3f26a893ab353df5c4335740f2857478e15ddb2d936fb7fd910655242e638"
     },
     {
       "id": "rule-en-throat-clearing-opener",
@@ -1391,14 +1391,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1076,
-      "approxTokens": 269,
+      "bytes": 1340,
+      "approxTokens": 335,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "fad6ada2e283801f05d2f2543651b55de571bf74728555c3015e3aa9482739d5"
+      "sha256": "f7afa4d0cd42181ae0a8ddf8afa65ab3443a44f63135437eb89b77ecdc9f7b76"
     },
     {
       "id": "rule-en-cliche-lexicon",
@@ -1422,14 +1422,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1108,
-      "approxTokens": 277,
+      "bytes": 1323,
+      "approxTokens": 331,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "f7ccac6c35a2077ec48ebd78daa89446ec02608cdc43a76a4ef59c7dc723bd02"
+      "sha256": "5bd9a7992def789cc4e0593b4dddd5d76ea7c3d39331de4111d485dbc521311d"
     },
     {
       "id": "rule-zh-bureaucratic-padding",
@@ -1453,14 +1453,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1184,
-      "approxTokens": 296,
+      "bytes": 1447,
+      "approxTokens": 362,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "02a07b0ad2a9c4e586cc9f7fad90ed7c56e58af0f6f434efa720a96abdb0815d"
+      "sha256": "ae66538a69d7664c2fc3b94225051ca567b04fe9ed299486e908bb9cb28cbb94"
     },
     {
       "id": "rule-negation-pivot-frame",
@@ -1485,14 +1485,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1239,
-      "approxTokens": 309,
+      "bytes": 1655,
+      "approxTokens": 414,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a464632daf0060e9db6a6c03fc39482cfe238cc226548be149a416668d56cec6"
+      "sha256": "75195cf61f36cd4ca28bef1922b596ec5f8b06e577b835d4e4e60c5291e3d7ee"
     },
     {
       "id": "rule-staccato-slogan-run",
@@ -1517,14 +1517,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1178,
-      "approxTokens": 294,
+      "bytes": 1438,
+      "approxTokens": 360,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "1532c0bfa59cd097b0ecd1c3fa4155c539ae13c958aa9d9f5bbdbc93a1e44cc4"
+      "sha256": "8f23c3ae36609699f406c32b961862796018595b3a6e97ecb43c2752924464e0"
     },
     {
       "id": "rule-zh-four-char-triad",
@@ -1548,14 +1548,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1147,
-      "approxTokens": 286,
+      "bytes": 1369,
+      "approxTokens": 342,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "6dd358525ad518a78409c91b8e354ea1d7dc12f6dacd1ac48176fcc565ce8ab8"
+      "sha256": "8a90e65c282c76ffeae91e20bc0e74d8586b9fafe54be554b48166545e4d1138"
     },
     {
       "id": "rule-unsourced-attribution",
@@ -1580,14 +1580,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1204,
-      "approxTokens": 301,
+      "bytes": 1730,
+      "approxTokens": 433,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9877e0cb9b570115e91058d49608dbfd12ce3739c8b752fe9ca0ca793d3735d1"
+      "sha256": "618496db175b55ad82043c21091a41b514e57fdc484f1ee702f171d587c29852"
     },
     {
       "id": "rule-bold-lead-list-wall",
@@ -1609,14 +1609,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1254,
-      "approxTokens": 313,
+      "bytes": 1659,
+      "approxTokens": 415,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "36d5957e83132e575fd7a6bec7f4625f67886abe9e12e213711fc67fb5eb7d85"
+      "sha256": "8c418bd972aef52ab856f49481e0eecba81ade1f98cead103717a15789f0bb01"
     },
     {
       "id": "rule-cooccurrence-slop-cluster",
@@ -1641,14 +1641,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1464,
-      "approxTokens": 366,
+      "bytes": 1898,
+      "approxTokens": 475,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a594d27d1d231c0230f70be6d42c79978d2e8467a53f88752c3d241905b5b5ac"
+      "sha256": "57fdb648c7dd0fa43a9d3d219226c16585b13c5f185207ea583b9623d447214d"
     },
     {
       "id": "rule-semicolon-tricolon",
@@ -1673,14 +1673,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1184,
-      "approxTokens": 296,
+      "bytes": 1590,
+      "approxTokens": 398,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "132e04baaadb60a69defedead006f329b2139f9b30b8c36fc09e0fc150bf454f"
+      "sha256": "beb6924c31956fb2448c315a53286dc6b906d5e504993bc3d951ab38c95970c5"
     },
     {
       "id": "rule-rhetorical-qa-cadence",
@@ -1705,14 +1705,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1232,
-      "approxTokens": 308,
+      "bytes": 1649,
+      "approxTokens": 412,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "67d2606566d516eea159e893d96827db7c967a545b145aee64b4a028093d53c0"
+      "sha256": "68fd4c4f20ebe3384e655ab72d977b9f5a62eb874c81340c938c6e9c04d8815c"
     },
     {
       "id": "rule-comma-chain-runon",
@@ -1736,14 +1736,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1230,
-      "approxTokens": 307,
+      "bytes": 1804,
+      "approxTokens": 451,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9e2cca5bd9f6db7497f2c2d2370220ba3e7567e16318de1f98b19023e6f153fb"
+      "sha256": "90a16006cb01be4203d25e5b4159f6965fad9b7d02237de5d1755d0630a53069"
     },
     {
       "id": "rule-narrative-sandwich-frame",
@@ -1767,14 +1767,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1620,
-      "approxTokens": 405,
+      "bytes": 2042,
+      "approxTokens": 511,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "c18ba1ef98ad77c09147e5c0701409de17d15f5cde6633eff0a2a18273bbb7df"
+      "sha256": "461fb317d8d6945f23aca7cdfb44f813bfc06d148e91e57efa860231531f09d7"
     },
     {
       "id": "rule-template-skeleton-echo",
@@ -1798,14 +1798,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1394,
-      "approxTokens": 348,
+      "bytes": 1563,
+      "approxTokens": 391,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "3bf90999e735c79dcde7c7beff793b5883833bbe361780aa4ad6a3577aeb359a"
+      "sha256": "8e2fb4e8e8a6f742f4dca5a4abf569946dc9c001ded8a4bc567fb68e1681a1cb"
     },
     {
       "id": "rule-low-burstiness-vapor",
@@ -1827,14 +1827,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1586,
-      "approxTokens": 396,
+      "bytes": 1908,
+      "approxTokens": 477,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "20b1a35d8ad1c166a006c6f9d683f73c5693cc6dabac433f98a560952add7dea"
+      "sha256": "ca8034802d0faeba4d91c091ffc8c8b036923a166b6fc04b7e33060c3040c600"
     },
     {
       "id": "rule-zh-dev-jargon",
@@ -1858,14 +1858,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1394,
-      "approxTokens": 348,
+      "bytes": 1831,
+      "approxTokens": 458,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a4ecd1f2bcea6a58e4aea8b63419a814ff199f1ad735aa4cce3bcd92822a7614"
+      "sha256": "447b3274e486d9ec1332075ca93681d52403d70581cb731af9dec34748556d78"
     },
     {
       "id": "rule-zh-exclamation",
@@ -1889,14 +1889,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1150,
-      "approxTokens": 287,
+      "bytes": 1255,
+      "approxTokens": 314,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a357e1f7606a93c188e898e74365e9e5cfae4f6fb8eb95396463c8db337ab7b2"
+      "sha256": "a067241061e7289064e698316c6c221dec5a0e12e0f2c8db308c986e8a2fbea7"
     },
     {
       "id": "rule-zh-mega-sentence",
@@ -1919,14 +1919,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1608,
-      "approxTokens": 402,
+      "bytes": 1769,
+      "approxTokens": 442,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "7833eb235c71468365e99354e9e34e6bd86c719c6c8ab3291f431804f0745952"
+      "sha256": "ba84a7d1e3c9ef7c72c15e318e1d6139d39e4bceb8147ebfc418eec481bf9e11"
     },
     {
       "id": "rule-unsourced-statistic",
@@ -1951,14 +1951,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 1278,
-      "approxTokens": 319,
+      "bytes": 1520,
+      "approxTokens": 380,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "492df4a3ea5d605cf1ae411b095754f3bdaebd0352def8144c60c9b17b54599b"
+      "sha256": "9b4888dbd835fbe4022f3fd6ef9290cb361b3578297ca424c8c4e026ec53c0c0"
     },
     {
       "id": "rule-eng-pr-diff-parrot",
@@ -1980,14 +1980,14 @@
       "packs": [
         "engineering-spec"
       ],
-      "bytes": 1209,
-      "approxTokens": 302,
+      "bytes": 1699,
+      "approxTokens": 425,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "741dd3533d33723cede4c43428c1ec7d06e1eaac8e2032e60575634fead75153"
+      "sha256": "ebaf5f84899e3fc8f45e2060771276ec2650cc0eaf9100912ed020ffbed5f0c0"
     },
     {
       "id": "rule-eng-shallow-root-cause",
@@ -2010,14 +2010,14 @@
       "packs": [
         "engineering-spec"
       ],
-      "bytes": 1146,
-      "approxTokens": 286,
+      "bytes": 1708,
+      "approxTokens": 427,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "22067fba51a7fec380bf2b77b4f9ac13526ac17b83b5fc3417f44f5a0b03bc4b"
+      "sha256": "eaef0536f7c0bc9d25f73bdd12e06529a3e742f3bdad095a44bbd222c22dc4c4"
     },
     {
       "id": "rule-eng-vague-action-item",
@@ -2040,14 +2040,14 @@
       "packs": [
         "engineering-spec"
       ],
-      "bytes": 1154,
-      "approxTokens": 288,
+      "bytes": 1663,
+      "approxTokens": 416,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "95a019f8e14a8bf7714090821c419ef4fe37e09faef577b9c99d174ce4c03a7f"
+      "sha256": "0da79ccbf1d2827a0ff1ebda164aa6090e0f3c095772d567417a63c042be731a"
     },
     {
       "id": "rule-reg-unsubstantiated-superlative",
@@ -2072,14 +2072,14 @@
       "packs": [
         "regulated-comms"
       ],
-      "bytes": 1286,
-      "approxTokens": 321,
+      "bytes": 1687,
+      "approxTokens": 422,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "0ea096ab03d4a30f7272319f8dbe90cbdc13567b4b0b34ea4441cd05e1aa46b3"
+      "sha256": "2902783116a361bfc503280b239e37af879e7143526fecd83358512bd57bde5e"
     },
     {
       "id": "rule-reg-unanchored-multiplier",
@@ -2104,14 +2104,14 @@
       "packs": [
         "regulated-comms"
       ],
-      "bytes": 1209,
-      "approxTokens": 302,
+      "bytes": 1644,
+      "approxTokens": 411,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "c85d4ca7be4724d84419afba8565747a7973ad08d116bd396284275aad2c26e5"
+      "sha256": "26df9f2dd3d5c691eb9f3f274aa3fb4c4ab928aceed8b355018c5d269b1ce098"
     },
     {
       "id": "rule-zh-essay-moralizing-ending",
@@ -2134,14 +2134,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1206,
-      "approxTokens": 301,
+      "bytes": 1473,
+      "approxTokens": 368,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9462ab15ec409e3cf965f277ad5d701740185d0cb560282ba7a35d409dfe21d4"
+      "sha256": "dfd7172b31483616d09aa3403d3d9efaa9900f7cfdd3fe0e849588ff7a228bec"
     },
     {
       "id": "rule-en-essay-moralizing-ending",
@@ -2164,14 +2164,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1102,
-      "approxTokens": 275,
+      "bytes": 1371,
+      "approxTokens": 343,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "23c7907bf690ed22afe607ea856dfcf5c323aa44f48e3fdd7915cf3539b63de1"
+      "sha256": "c794b97d0fef44ddd560fa7fd99affcab02902c80151677385247d61bab5f2c7"
     },
     {
       "id": "rule-literary-negation-pivot",
@@ -2195,14 +2195,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1032,
-      "approxTokens": 258,
+      "bytes": 1496,
+      "approxTokens": 374,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "2e987d77b27613385aae7da1dd6bcdefdc6d8e399501614f7e37c6714a8fdbbf"
+      "sha256": "266df2e9b79b4716cc72d0720f3e06af4f95fbbb796d8effac57bc52da935320"
     },
     {
       "id": "rule-excessive-em-dash-density",
@@ -2226,14 +2226,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1214,
-      "approxTokens": 303,
+      "bytes": 1478,
+      "approxTokens": 370,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "720b74030d39f9fc654bddffdf62d99d9e6946026b59480361c93f9ba62ac051"
+      "sha256": "b317ededacecdc9bddd77f97fdecefdef5cb3df670119dfb2c7a7a45aaae59c8"
     },
     {
       "id": "rule-zh-halfwidth-punctuation",
@@ -2256,14 +2256,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1115,
-      "approxTokens": 278,
+      "bytes": 1388,
+      "approxTokens": 347,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "5f94365c25922e0d6579ab69b955db83c023eecb4cc10bdbd3fb709b77650634"
+      "sha256": "487069eb2212537e71ff4e228c1bf9b93fab6a7d47e16c875375b72886bd9af2"
     },
     {
       "id": "rule-literary-semicolon-tricolon",
@@ -2287,14 +2287,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1205,
-      "approxTokens": 301,
+      "bytes": 1620,
+      "approxTokens": 405,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "5ffed1330226b566f69f2f402733eaae540f844d2c30986ea7e37519d5bd9c12"
+      "sha256": "3ed97e15fa3a4554370e4d37455d6e6c27f6dd37e30f7894e26ac2377b61d8ac"
     },
     {
       "id": "rule-literary-rhetorical-qa",
@@ -2318,14 +2318,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1125,
-      "approxTokens": 281,
+      "bytes": 1543,
+      "approxTokens": 386,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "4a55ad1190a909fb48ec14c9687bdb985b53b91b4014fe43248098ff8294f455"
+      "sha256": "b942b869136037de8dc50c684ee86f85e36aa0c764f7010f8cac810a72baa51c"
     },
     {
       "id": "rule-literary-narrative-frame",
@@ -2349,14 +2349,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1328,
-      "approxTokens": 332,
+      "bytes": 1768,
+      "approxTokens": 442,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9af32b539fc21bd924ca8422b1affb2444554a77dd336894f3b09c224bbdfcf4"
+      "sha256": "704ed9e823482ca3cfb17f008aaaa59bc8e4be9a03a2247537d81549a27a5fe1"
     },
     {
       "id": "rule-slide-word-wall",
@@ -2378,14 +2378,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1251,
-      "approxTokens": 312,
+      "bytes": 1522,
+      "approxTokens": 381,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9770b0a33ba719dd57d637fc1eef3cec879ffcfc45461c84aede004c48069508"
+      "sha256": "931107dc38558ec82ab6616f06ef0a23ffd95686cb2368d48473aa5c34fb1e19"
     },
     {
       "id": "rule-slide-bullet-overload",
@@ -2406,14 +2406,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1053,
-      "approxTokens": 263,
+      "bytes": 1378,
+      "approxTokens": 345,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "19998c0e20c0ff4b84c86cdd4bbbdcdaeb8edeb50b8b329a5507958e4e8ddf1a"
+      "sha256": "529e3fbc74fc04c679f3847e82b74c0071c2b8b01fd47fab88c21d8356ff5f3b"
     },
     {
       "id": "rule-slide-autofit-shrink",
@@ -2434,14 +2434,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1068,
-      "approxTokens": 267,
+      "bytes": 1406,
+      "approxTokens": 352,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "c11963774ea7c781f438e03b6cee194e271e4e5602caded6ca7cf27a12e2fce7"
+      "sha256": "9295fca1907903e3ce6e3f14dc4e637e125c375123ccd901828c315be67d526b"
     },
     {
       "id": "rule-slide-weak-topic-title",
@@ -2462,14 +2462,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1090,
-      "approxTokens": 272,
+      "bytes": 1566,
+      "approxTokens": 392,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "8cb1bb2cf1e9c89e75d4831dfccae5fa465e8b8df53898bb903c2cafae2b91de"
+      "sha256": "bbd42911e8e183804efbc7b0d85c7224d89bd0068f979cc3bad6afe3a0392905"
     },
     {
       "id": "rule-ui-ai-gradient",
@@ -2494,14 +2494,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1151,
-      "approxTokens": 287,
+      "bytes": 1432,
+      "approxTokens": 358,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "d6862069e29dd14a0580e8e4df0c723e9412efac1cd374fca3259c6a156fce1f"
+      "sha256": "cdd2a8e752615b4235f972636b4451a09f24d54bd359bce218ac4a94052046a1"
     },
     {
       "id": "rule-ui-pill-soup",
@@ -2523,14 +2523,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1202,
-      "approxTokens": 300,
+      "bytes": 1870,
+      "approxTokens": 468,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "528293e02c6267cf83191425240eeb067aa77e7273c74989f452dfce5acaabbb"
+      "sha256": "6bd66b2f5ef5a0487cba46aa91fc2b2b944aa3db7aed770bd0512db1b5561e7f"
     },
     {
       "id": "rule-ui-box-in-box",
@@ -2552,14 +2552,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1205,
-      "approxTokens": 301,
+      "bytes": 1359,
+      "approxTokens": 340,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "6bfe67f7aa466a0e0877be5fc07f4de79cbbc5f32b43cea43a5b713542c468a0"
+      "sha256": "6d5e23187d831e2d8d1098b360986d937654161bed93da3c0b2310482d37f3f4"
     },
     {
       "id": "rule-ui-prompt-echo-badge",
@@ -2582,14 +2582,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1180,
-      "approxTokens": 295,
+      "bytes": 1453,
+      "approxTokens": 363,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "d8eebdb90ec6d25f63a282b1d9772111dfa81fb1429758e597d6cac440a55eb6"
+      "sha256": "c63402df9e2a26e53d6854a9589a1c6cbe916c234157ad6c3634bd904c61a153"
     },
     {
       "id": "rule-ui-glow-blob-chrome",
@@ -2613,14 +2613,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1262,
-      "approxTokens": 315,
+      "bytes": 1540,
+      "approxTokens": 385,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "248f100fac1089805cc457ff72781d4443e5a53a40e9c0b4e43e5fcdcf2c7624"
+      "sha256": "926c098029afa998879d5d73c1fc65c3b95d24cf886eba21ee06b74fd6abea18"
     },
     {
       "id": "rule-ui-emoji-icon-chrome",
@@ -2643,14 +2643,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1119,
-      "approxTokens": 279,
+      "bytes": 1513,
+      "approxTokens": 378,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "c41612b623904e2eee19b3684790f51d39a2071ffe8987da2db228bf8fe99c12"
+      "sha256": "0ddd8d016043bcf116982b7dd30b2bc8176a532632350289a153d9acea9af146"
     },
     {
       "id": "rule-ui-template-card-grid",
@@ -2672,14 +2672,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1410,
-      "approxTokens": 352,
+      "bytes": 1578,
+      "approxTokens": 395,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "14f5dbeac2ae693e92da9230fc28f4d5c487c09aa39632ab1d62e1f528b856e4"
+      "sha256": "96ebede65208e1eb40cbea47143f80b468fcbebaf450f50057c3324c08ce8d32"
     },
     {
       "id": "rule-svg-layout-slop",
@@ -2700,14 +2700,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1412,
-      "approxTokens": 353,
+      "bytes": 1686,
+      "approxTokens": 422,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "19a23e7e342bc5e2e0738f8e14215084bd6100b371a6a776e5c081ecc6dc58f6"
+      "sha256": "2c9fd57103adbd84ec15bc556c7c324fdd5a10a114e162ac53edb73de14ecb1b"
     },
     {
       "id": "rule-image-ai-workflow-residue",
@@ -2728,14 +2728,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1516,
-      "approxTokens": 379,
+      "bytes": 1818,
+      "approxTokens": 455,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "8d04b50cb29343a65b074baf57f9100299fdae0043025acf5f8bdaa7f65984f4"
+      "sha256": "98ac54e36b71d387162c9981790a3dd36348f98466b237be8fdfe17c0ed9c8a6"
     },
     {
       "id": "rule-image-ai-palette-slop",
@@ -2756,14 +2756,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1315,
-      "approxTokens": 328,
+      "bytes": 1497,
+      "approxTokens": 374,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "d241d2e573ddd8440a149ebbdaa7064a2bffa3d102d04a5ae24f2fc291cb400e"
+      "sha256": "2a94fc761e39237327e19aee7303377c0e0b96960386a7ab859145808644d72f"
     },
     {
       "id": "rule-pdf-visual-layout-slop",
@@ -2784,14 +2784,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1481,
-      "approxTokens": 370,
+      "bytes": 1710,
+      "approxTokens": 428,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "87ceec2b6e6b49f0b46891251b7767b446b3a2843f8765deff29d10e5e23fe7f"
+      "sha256": "9e67219f79c35438a87e94ae6aae7be64662289b9617ee2fd569cdcb95a32e3c"
     },
     {
       "id": "rule-slide-process-not-finding-title",
@@ -2813,14 +2813,14 @@
       "packs": [
         "executive-deck"
       ],
-      "bytes": 1092,
-      "approxTokens": 273,
+      "bytes": 1457,
+      "approxTokens": 364,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "47532a9af037442a4503d2212a6d37445b5fe6a622067f4474075a18975b3ce7"
+      "sha256": "980bc13da8a64e3930d26f5ea15f8c4464781b4aca9c020fedd05cd815ab4697"
     },
     {
       "id": "rule-pptx-layout-monotony",
@@ -2841,14 +2841,14 @@
       "packs": [
         "executive-deck"
       ],
-      "bytes": 1241,
-      "approxTokens": 310,
+      "bytes": 1599,
+      "approxTokens": 400,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "8d7a7457bb40385b9991c15a3deac71826e06ed0c284e78e67a65b70d39e1e73"
+      "sha256": "2bc430aea6b513fae003e1c55dc9788b225c935fcb30b9f34423791226adcb4e"
     },
     {
       "id": "task-business-doc",
@@ -2873,15 +2873,15 @@
         "core",
         "business-brief"
       ],
-      "bytes": 5481,
-      "approxTokens": 1370,
+      "bytes": 5908,
+      "approxTokens": 1477,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "b16659fbe5f5158fbd9f868a7f556a86136d615a6deffdf05eb7c43f69a01c3b"
+      "sha256": "6a75bb09c8ab29e5f0cf20bbbd03bc1806eb760b9ca3c958302512bd68745193"
     },
     {
       "id": "task-web-and-deck",
@@ -2907,15 +2907,15 @@
         "core",
         "deck-and-ui"
       ],
-      "bytes": 4956,
-      "approxTokens": 1239,
+      "bytes": 5372,
+      "approxTokens": 1343,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "0601fc96f5bca54dfaa9b655b7309b7f1f756417057aec084321bba1152145d5"
+      "sha256": "cc27e047113fef6740c50f728005f6e61e2a9ef3b0fb0404c60ff3ee9a401774"
     },
     {
       "id": "task-editorial-writing",
@@ -2940,15 +2940,15 @@
         "core",
         "literary-essay"
       ],
-      "bytes": 3438,
-      "approxTokens": 859,
+      "bytes": 3745,
+      "approxTokens": 936,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "716cc4bb53b22ab39cee448cc97ed0d4f3ae911fc1011a3f99bc49e03392febd"
+      "sha256": "d787ad5c3c899dbd0616a7b2f34fd689faa960c61dbcaa2da787a2daead9ce0d"
     },
     {
       "id": "task-pre-release-gate",
@@ -2977,13 +2977,13 @@
       "packs": [
         "core"
       ],
-      "bytes": 1386,
-      "approxTokens": 346,
+      "bytes": 1398,
+      "approxTokens": 350,
       "relatedTools": [
         "cli",
         "mcp"
       ],
-      "sha256": "e4d5a84086ce2ba7eb1a773cea4eda40fb3cd4a5a4383f3f179e9159b8b0ad88"
+      "sha256": "3ef6a223b4efefa2e745f314fe414fe882cba58f4a45070af3129137bb80839a"
     },
     {
       "id": "awesome-anti-slop-md",
@@ -3012,7 +3012,7 @@
       "relatedTools": [
         "browser-workbench"
       ],
-      "sha256": "85a72429507e8a1a1c2717b04042af6c5db4e0e6bcca8ab7d37723f056a340b2"
+      "sha256": "a8d26950fbaae98d266d6d48c7bc8b39adb9a0106bc30ff3a804b72b36a7c675"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-en",
@@ -3036,14 +3036,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5999,
-      "approxTokens": 1499,
+      "bytes": 6660,
+      "approxTokens": 1665,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "2923aa61f3c83ed1eb91c907fc6b358780b69272fd2f16e79a79e4306ae05f73"
+      "sha256": "cd1f2a8bedb4266b0e9cec687da6bc15608d69afa91b1915639d89f454892f35"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-zh",
@@ -3067,14 +3067,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6013,
-      "approxTokens": 1503,
+      "bytes": 6665,
+      "approxTokens": 1666,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "68896332550c36d71811d3890a134dcc75bc80327caed1ae3eb695c3b853b397"
+      "sha256": "7a2e134eae23d7225b7ba4df72ad7047bb7a8b4a0ec1dd82fa54f6f64872b4f4"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-en",
@@ -3098,14 +3098,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 8921,
-      "approxTokens": 2230,
+      "bytes": 9019,
+      "approxTokens": 2255,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "07b10385f5cd45ae4daff6b27795745e82b54c974f49ce032606957ad4c8339c"
+      "sha256": "6434554aa16d6d53d59f061051f1384053c0c593cce41eb0c8c317153637aaba"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-zh",
@@ -3129,14 +3129,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 8927,
-      "approxTokens": 2231,
+      "bytes": 9040,
+      "approxTokens": 2260,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "f95b4d4c7ce6a4ea9444b1514355cd0f21b5aa3f8c997814b8a9a55343895b68"
+      "sha256": "e7577c2de092f32209fe6775fe24d662e0ca1f595ef19abfc3787f2e0c41cff3"
     },
     {
       "id": "guide-deslop-pptx-docx-en",
@@ -3160,14 +3160,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5964,
-      "approxTokens": 1491,
+      "bytes": 5990,
+      "approxTokens": 1498,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "9277090bcd5e3788a90179baa4ef0bc9e0b7aece00e94c99328b12c38b022230"
+      "sha256": "dede313371f77f571d183ba589568c58907cac4b5630e9827395f105a684608a"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3191,14 +3191,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7209,
-      "approxTokens": 1802,
+      "bytes": 7235,
+      "approxTokens": 1809,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "faa066411dd619b083470dcce5fc9de7116371dddfc4d415a45c3825a011dc31"
+      "sha256": "830cfaeaa0ced3db4422f202a8e1e629d5643b88e7ac82a4607d1c2f0907b2d4"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
@@ -3222,14 +3222,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6375,
-      "approxTokens": 1593,
+      "bytes": 6391,
+      "approxTokens": 1598,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "a29cf8848843fabf1aa6e88c4895c0330c7c7ebc645603506ddde8b8134d5b6a"
+      "sha256": "02e288d4441155c7de26cfcffe3531e87a407c23eb6d739bd59db61236d6e9c7"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
@@ -3253,14 +3253,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6558,
-      "approxTokens": 1639,
+      "bytes": 6574,
+      "approxTokens": 1644,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "c3f3bd417853bfa134eb79059523f7398c22e91787a9b17e2d75236fef18db34"
+      "sha256": "c40333c26bbf6765b7538a7c9b0a9b0ddcc3a8edff52722f55667482efdcdbb5"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",
@@ -3284,14 +3284,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6109,
-      "approxTokens": 1527,
+      "bytes": 6123,
+      "approxTokens": 1531,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "f657a66ae63a27c2bfd899e8540c7cf3758731109a58c597b3b500c53c3731ad"
+      "sha256": "bdeb3867bf2e08dbbec0a9062695fd0a3941f8ed19eb188546cc738a2f489bc5"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-zh",
@@ -3316,13 +3316,13 @@
         "core"
       ],
       "bytes": 6771,
-      "approxTokens": 1692,
+      "approxTokens": 1693,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "76cfb6895198a82e88bec0ff91f33c97e24c2af6a39d0d35017d231360d72214"
+      "sha256": "8b1029fad57526de87922ece67a934d4742aa6c6f7c855b7b17bb34a8aae8273"
     },
     {
       "id": "guide-remove-ai-slop-writing-en",
@@ -3346,14 +3346,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7840,
-      "approxTokens": 1960,
+      "bytes": 7853,
+      "approxTokens": 1963,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "924b84bca59c84d93159d03cc57a8116ecb4187c1ca94ecbfa04c5b51175bf68"
+      "sha256": "8b50dd99fa427ba7e029f3b0fe4a34d9421c59cb9fa19632f1e9c0725b66d81b"
     },
     {
       "id": "guide-remove-ai-slop-writing-zh",
@@ -3377,14 +3377,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 8226,
-      "approxTokens": 2056,
+      "bytes": 8235,
+      "approxTokens": 2059,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "a4d9d1c99badca6d4bc1b0499ea5e763fc670a28f676c07d975df412eef8d9f3"
+      "sha256": "42440d3b7d836f95908e6a2ae231798609ee57b40f5c6d82cf2489fd45d84ed2"
     },
     {
       "id": "guide-what-is-ai-slop-en",
@@ -3408,14 +3408,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7582,
-      "approxTokens": 1895,
+      "bytes": 7670,
+      "approxTokens": 1918,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "15a986fb80fe81800f022c70b712da8e39c73601085e556acfed82b84c9f6c0f"
+      "sha256": "0fb40911ee2e2c4e76220994a84329f06fa3aa6f935249ee9e538f532ac8f89a"
     },
     {
       "id": "guide-what-is-ai-slop-zh",
@@ -3439,14 +3439,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7654,
-      "approxTokens": 1913,
+      "bytes": 7741,
+      "approxTokens": 1935,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "27fb5e4027bb95f6dc6a1ca1e33052f1b774fc06db974512c40d5de8a01fe65a"
+      "sha256": "d93360c36c1efa6323335e1835b7dfa1ff16d823f82362c3eb4ee3848bcb388f"
     },
     {
       "id": "roadmap-en",
@@ -3480,15 +3480,15 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 12708,
-      "approxTokens": 3177,
+      "bytes": 12619,
+      "approxTokens": 3155,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp",
         "skill"
       ],
-      "sha256": "31c0ee205051c7245325d9d424384ad5152be5dd364a26c8f494f8099d7cb618"
+      "sha256": "c41555f4b4801b975e91f4419ab72acf96aa2f87fd66cfba38027df4ccdbde29"
     }
   ]
 }

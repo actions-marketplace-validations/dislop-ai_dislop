@@ -9,9 +9,9 @@ family: frame/opener
 
 # Rule: `en-throat-clearing-opener`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-en-throat-clearing-opener
+- Human page: https://dislop.com/rules/en-throat-clearing-opener/ · Workbench anchor: https://dislop.com/#rule-en-throat-clearing-opener
 
 ## What It Catches
 - EN: Throat-clearing opener delays the concrete point.
@@ -20,6 +20,9 @@ family: frame/opener
 ## Deletion Test
 - EN: Cut everything up to 'that' or the comma. Does the remaining clause already state the full observation or constraint?
 - ZH: 删掉前半句铺垫壳，看剩下的主干是否已经完整表达了事实或限制条件。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `en/core/prose/throat-clearing` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

@@ -9,9 +9,9 @@ family: punctuation/em-dash
 
 # Rule: `excessive-em-dash-density`
 
-- Pack: [`literary-essay`](../packs/literary-essay.md) · Tier: `taste` · Severity: `info`
+- Workbench preset: [`literary-essay`](/packs/literary-essay.md) · Tier: `taste` · Severity: `info`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-excessive-em-dash-density
+- Human page: https://dislop.com/rules/excessive-em-dash-density/ · Workbench anchor: https://dislop.com/#rule-excessive-em-dash-density
 
 ## What It Catches
 - EN: High em-dash (`—` / `——`) frequency creates breathless LLM parenthetical rhythm.
@@ -20,6 +20,9 @@ family: punctuation/em-dash
 ## Deletion Test
 - EN: Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.
 - ZH: 将多数插话破折号改为逗号或句号，只在真正语意陡转处保留一处破折号。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `en/core/prose/excessive-em-dash` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

@@ -43,7 +43,7 @@
       "headline": "没渲染的 Markdown 符号 (markdown-leak)",
       "description": "去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">没渲染的 Markdown 符号</h1>
           <div class="article-meta">
             <span><code>markdown-leak</code></span>
-            <span>交付底线 (<code>core</code>)</span>
+            <span>工作台场景：交付底线 (<code>core</code>)</span>
             <span class="sev-tag sev-error">硬伤</span>
             <span><code>docx, pptx, pdf</code></span>
             <a href="../../../rules/markdown-leak.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak"><strong>命令行状态（v1.3.2）：</strong>文件检查。离线命令行会在 <code>.docx</code> 文件里把这种问题标为 <code>common/core/artifact-qa/raw-markdown-leak</code>（硬伤，error）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,7 +146,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>**核心节点**：周五前完成 v0.2 解析器上线。</code></pre>
@@ -158,9 +159,9 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 在 Office 文档中使用原生字体加粗，不保留裸露的星号。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>对你的 <code>.docx</code> 文件运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -199,7 +200,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

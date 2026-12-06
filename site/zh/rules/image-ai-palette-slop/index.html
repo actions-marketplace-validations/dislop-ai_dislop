@@ -43,7 +43,7 @@
       "headline": "PNG 霓虹紫粉或高饱和塑料质感 (image-ai-palette-slop)",
       "description": "人工复核图片是否存在塑料反光质感或默认黑底蓝紫霓虹，改用自然材质细节与克制配色。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">PNG 霓虹紫粉或高饱和塑料质感</h1>
           <div class="article-meta">
             <span><code>image-ai-palette-slop</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-info">轻提示</span>
             <span><code>image</code></span>
             <a href="../../../rules/image-ai-palette-slop.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>人工复核图片是否存在塑料反光质感或默认黑底蓝紫霓虹，改用自然材质细节与克制配色。</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="workbench"><strong>命令行状态（v1.3.2）：</strong>仅工作台文件检查。v1.3.2 命令行没有对应规则，所以本页不给命令。把 <code>.png</code> 文件拖进工作台即可检查。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,7 +146,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>暗底上高占比紫粉霓虹渐变，或缺乏自然微对比的光滑高饱和表面。</code></pre>
@@ -158,11 +159,6 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 像素分布仅作温和提示，白底或克制暗底的正常 UI 截图不会误报。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
-
-        
         <h2>同场景其他规则（deck-and-ui）</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../slide-word-wall/"><code>slide-word-wall</code> · 单页 PPT 字太多</a>
@@ -200,7 +196,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

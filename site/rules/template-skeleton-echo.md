@@ -9,9 +9,9 @@ family: structure/skeleton-echo
 
 # Rule: `template-skeleton-echo`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-template-skeleton-echo
+- Human page: https://dislop.com/rules/template-skeleton-echo/ · Workbench anchor: https://dislop.com/#rule-template-skeleton-echo
 
 ## What It Catches
 - EN: Three or more paragraphs or sentences repeat the exact same syntactic opener skeleton ('By <verb>ing...', '在……方面，', 'First/Second/Third/Finally').
@@ -20,6 +20,9 @@ family: structure/skeleton-echo
 ## Deletion Test
 - EN: Merge related points into natural prose with varied openings, or use a compact table if you are listing parallel specs.
 - ZH: 把同构段落按因果或主次合并成自然段并变化句首；若是并列参数对照，直接改成简洁表格。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: browser workbench only · no v1.3.2 CLI rule
 
 ## Exemplar (Reference Data)
 

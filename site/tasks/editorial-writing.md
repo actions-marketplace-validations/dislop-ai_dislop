@@ -17,13 +17,15 @@ Use this bundle for longform essays, non-fiction reporting, and narrative drafts
 
 ## 2. Active Rules
 
-### Pack `core`
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.2 CLI does with its example.
+
+### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.
 - [`markdown-leak`](../rules/markdown-leak.md) (`error`): Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
 - [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
 
-### Pack `literary-essay`
+### Workbench preset `literary-essay`
 - [`zh-essay-moralizing-ending`](../rules/zh-essay-moralizing-ending.md) (`warning`): Moralizing summary formula flattens concrete scene observation at the end of a passage.
 - [`en-essay-moralizing-ending`](../rules/en-essay-moralizing-ending.md) (`warning`): Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.
 - [`literary-negation-pivot`](../rules/literary-negation-pivot.md) (`warning`): Formulaic `Not X, but Y` / `不是 A，而是 B` aphorism interrupts narrative texture.
@@ -44,7 +46,9 @@ good: 傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里�
 ## 4. Deterministic Verification Command
 
 ```bash
-npx --yes dislop check essay.md --pack literary-essay --lang zh
+npx --yes dislop check essay.md --genre essay --no-llm
 ```
 
-Deep dives: [Pack `literary-essay`](../packs/literary-essay.md) · [Positive Divergence](../methodology/positive-divergence.md)
+The CLI detects the document language and mounts `en/genre/essay` or `zh/genre/essay` alongside the core packs. Add `--doc-lang zh` to force Chinese.
+
+Deep dives: [Workbench preset `literary-essay`](../packs/literary-essay.md) · [Positive Divergence](../methodology/positive-divergence.md)

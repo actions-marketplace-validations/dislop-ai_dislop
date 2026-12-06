@@ -43,7 +43,7 @@
       "headline": "满屏胶囊小标签 (ui-pill-soup)",
       "description": "将常规元数据改为用间隔号（`·`）或细线分隔的纯文本，仅对需要干预的异常状态保留单枚强调标记。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">满屏胶囊小标签</h1>
           <div class="article-meta">
             <span><code>ui-pill-soup</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>html, jsx</code></span>
             <a href="../../../rules/ui-pill-soup.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>将常规元数据改为用间隔号（<code>·</code>）或细线分隔的纯文本，仅对需要干预的异常状态保留单枚强调标记。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/pill-badge-soup"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>common/modality/web-ui/pill-badge-soup</code>（提醒，moderate）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -148,19 +149,19 @@
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>一张卡片上连排 8 个圆角胶囊标签：运行中、v2.4、专业版、AI 驱动、已验证、快速、安全、开源。</code></pre>
+            <pre><code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;运行中&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;v2.4&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;专业版&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;AI 驱动&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;已验证&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;快速&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;安全&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;开源&lt;/span&gt;&lt;/div&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>只留 1 个状态文字，其余写成一行轻元数据。</code></pre>
+            <pre><code>&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;meta&quot;&gt;v2.4 · 开源 · 专业版&lt;/p&gt;&lt;span class=&quot;status&quot;&gt;运行中&lt;/span&gt;&lt;/div&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 圆形头像与纯图标按钮豁免，仅统计带文字的胶囊标签。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>page.html</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

@@ -35,7 +35,7 @@ good: ## Q3 Net Retention Rose from 88% to 94%
 
 Notice how `trap` dropped the actual numbers (`88% to 94%`) in favor of an empty metaphor (`Retention Flywheel`).
 
-![dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, 68% autofit shrink, and process titles](demo:deck-office)
+![dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, 68% autofit shrink, and process titles](/assets/demos/deck-office-en-v2-poster.png)
 
 ## 2. Check Office and PDF files offline
 

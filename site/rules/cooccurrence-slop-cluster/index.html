@@ -43,7 +43,7 @@
       "headline": "Buzzword cluster in fact-free paragraph (cooccurrence-slop-cluster)",
       "description": "Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Buzzword cluster in fact-free paragraph</h1>
           <div class="article-meta">
             <span><code>cooccurrence-slop-cluster</code></span>
-            <span>Business Brief &amp; Technical Proposal (<code>business-brief</code>)</span>
+            <span>Workbench preset: Business Brief &amp; Technical Proposal (<code>business-brief</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>markdown, text, html, docx, pptx</code></span>
             <a href="../../rules/cooccurrence-slop-cluster.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.</p>
           </div>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="en/core/prose/cooccurrence-hype-cluster"><strong>CLI status (v1.3.2):</strong> semantic check. The offline <code>--no-llm</code> run does not flag this example. The prompt rule <code>en/core/prose/cooccurrence-hype-cluster</code> covers it when a model is configured.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,10 +146,10 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>This workflow upgrade leverages cross-functional alignment to streamline daily operations, fostering robust collaboration across stakeholders.</code></pre>
+            <pre><code>This workflow upgrade splits triage into 3 priority queues, leveraging cross-functional alignment to streamline daily operations and foster robust collaboration across stakeholders while cutting median first-response time from 110s to 42s.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">Still sounds like AI</div>
@@ -156,21 +157,22 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Splitting triage into 3 priority queues cut median first-response time from 110s to 42s in week one.</code></pre>
+            <pre><code>Splitting triage into 3 priority queues cut median first-response time from 110s to 42s.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Single normal words like 'robust' never trigger; only low-evidence clusters do.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
+        <p>Save the original example as <code>draft.md</code>. It sends the draft to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack en/core/prose --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
+        <p>To keep the draft on your machine, use <code>--engine local</code> with Ollama instead.</p>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/linter-vs-detector-vs-skill/">Linter vs. Detector vs. Skill</a>
 </div>
-        <h2>Other rules in business-brief</h2>
+        <h2>Other rules in the business-brief preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-throat-clearing-opener/"><code>en-throat-clearing-opener</code> · Throat-clearing opener</a>
 <a class="related-link-chip" href="../en-cliche-lexicon/"><code>en-cliche-lexicon</code> · Stock AI buzzword</a>
@@ -207,7 +209,7 @@ npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

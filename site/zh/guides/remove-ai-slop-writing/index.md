@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -45,11 +45,11 @@ trap: 本次网关改造不是一次简单升级，而是稳定性的底气：�
 good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,000 QPS，上游超时 2 秒自动降级。
 ```
 
-![dislop 浏览器工作台离线对照：依次切换原稿、二阶 AI 腔与改干净版本，实时对齐右侧批注](demo:workbench-live)
+![dislop 浏览器工作台离线对照：依次切换原稿、二阶 AI 腔与改干净版本，实时对齐右侧批注](/assets/demos/workbench-live-zh-v2-poster.png)
 
 ## 3. 长文写作不靠后改，靠先换骨架
 
-除了事后用检查工具把关，动笔前就可以避免所有稿子长成一个模板。Zhang 等人（2025，[arXiv:2510.01171](https://arxiv.org/abs/2510.01171)）提出的 Verbalized Sampling 思路，本质上是打破单一“最像答案”的起手式。写中文工作文稿或随笔时，可以根据文体挑四种具体骨架，而不用默认“背景—意义—优势—展望”四件套：
+除了事后用检查工具把关，动笔前就可以避免所有稿子长成一个模板。Zhang 等人（2025，[arXiv:2510.01171](https://arxiv.org/abs/2510.01171)）提出的 Verbalized Sampling 思路，本质上是打破单一“最像答案”的起手式。写中文工作文稿或随笔时，可以根据文体挑四种具体骨架，而不用默认“背景 → 意义 → 优势 → 展望”四件套：
 
 | 骨架名称 | 行文顺序 |
 |---|---|
@@ -61,7 +61,7 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
 如果想把整套中文规则直接跑在自己手头的 Markdown 或 Word 上，在终端运行：
 
 ```bash
-npx --yes dislop check draft.md --pack business-brief --lang zh
+npx --yes dislop check draft.md --no-llm
 ```
 
 ## 常见问题

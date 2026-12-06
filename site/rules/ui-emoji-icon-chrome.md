@@ -9,9 +9,9 @@ family: ui/slop-chrome
 
 # Rule: `ui-emoji-icon-chrome`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `html, jsx, svg`
-- Human anchor: https://dislop.com/#rule-ui-emoji-icon-chrome
+- Human page: https://dislop.com/rules/ui-emoji-icon-chrome/ · Workbench anchor: https://dislop.com/#rule-ui-emoji-icon-chrome
 
 ## What It Catches
 - EN: Three or more decorative AI stock emojis (`🚀`, `✨`, `⚡`, `🛡️`) used as interface or heading icons.
@@ -21,10 +21,14 @@ family: ui/slop-chrome
 - EN: Strip decorative emojis from headings and controls; use plain typography or a consistent single-stroke SVG icon set.
 - ZH: 删去标题与按钮里的装饰 Emoji，改用纯文字层级或统一线宽的单色矢量图标。
 
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/modality/web-ui/emoji-feature-grid` (Suggestion, hint) · `npx --yes dislop check page.html --pack en/modality/web-ui --no-llm`
+- ZH example: deterministic · `zh/modality/web-ui/emoji-feature-grid` (Suggestion, hint) · `npx --yes dislop check page.html --pack zh/modality/web-ui --no-llm`
+
 ## Exemplar (Reference Data)
 
 ```text
 bad:  <h3>🚀 Fast</h3><h3>⚡ Sync</h3><h3>🛡️ Safe</h3>
 trap: <h3>🌟 Fast</h3><h3>💎 Sync</h3><h3>🎯 Safe</h3>
-good: <h3>Sub-50 ms checks</h3><h3>Local sync</h3><h3>Offline by default</h3>
+good: <h3>Fast</h3><h3>Sync</h3><h3>Safe</h3>
 ```

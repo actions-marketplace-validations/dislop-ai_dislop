@@ -17,13 +17,15 @@ Use this bundle when auditing or revising PRDs, architecture specs, memos, Word 
 
 ## 2. Active Rules
 
-### Pack `core`
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.2 CLI does with its example.
+
+### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.
 - [`markdown-leak`](../rules/markdown-leak.md) (`error`): Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
 - [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
 
-### Pack `business-brief`
+### Workbench preset `business-brief`
 - [`en-throat-clearing-opener`](../rules/en-throat-clearing-opener.md) (`warning`): Throat-clearing opener delays the concrete point.
 - [`en-cliche-lexicon`](../rules/en-cliche-lexicon.md) (`info`): Stock promotional phrase where a specific verb or measurement would carry more weight.
 - [`zh-bureaucratic-padding`](../rules/zh-bureaucratic-padding.md) (`warning`): Chinese bureaucratic buzzword or throat-clearing filler.
@@ -55,7 +57,9 @@ good: 本次改造按问题紧急度拆分工单队列，一线客服首次响�
 ## 4. Deterministic Verification Command
 
 ```bash
-npx --yes dislop check brief.md --pack business-brief
+npx --yes dislop check brief.md --genre tech-doc --no-llm
 ```
 
-Deep dives: [Pack `business-brief`](../packs/business-brief.md) · [Deletion Test](../methodology/deletion-test.md) · [Skill](../tools/skill.md)
+This mounts the v1.3.2 packs `common/core/artifact-qa`, the language-matched `core/artifact-qa` and `core/prose` packs, and `en/genre/tech-doc` or `zh/genre/tech-doc`. Rules marked workbench-only on their cards are checked in the browser workbench instead.
+
+Deep dives: [Workbench preset `business-brief`](../packs/business-brief.md) · [Deletion Test](../methodology/deletion-test.md) · [Skill](../tools/skill.md)

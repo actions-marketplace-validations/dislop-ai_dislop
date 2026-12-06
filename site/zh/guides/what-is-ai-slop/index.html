@@ -43,7 +43,7 @@
       "description": "拆解中文写作、前端网页和 Word/PPT 里常见的四层 AI 味信号，附上行业研究数据与可落地的判断方法。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -159,7 +159,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱</h1>
           <div class="article-meta">
             <span>基础识别</span>
-            <span>更新于 2026-11-23</span>
+            <span>更新于 2026-12-06</span>
             <span>6 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -227,7 +227,7 @@ good: 这次改造给队列分了级，一线运维团队的故障恢复时间�
 <h2 id="3-先查哪一层最省时间">3. 先查哪一层最省时间</h2>
 
 <ol>
-<li><strong>先把交付底线清干净</strong>：删掉寒暄壳、占位符、Word/PPT 里的裸星号和空链接。如果用 <code>dislop check .</code>，这一层对应 <code>packs/core</code>，默认作为报错拦住。</li>
+<li><strong>先把交付底线清干净</strong>：删掉寒暄壳、占位符、Word/PPT 里的裸星号和空链接。如果用 <code>dislop check .</code>，这一层由 <code>common/core/artifact-qa</code> 和 <code>zh/core/artifact-qa</code> 规则包负责，默认作为 <code>error</code> 硬伤拦住。</li>
 <li><strong>再看保留信息</strong>：对着标出来的套话或反转句，只问自己一句“删掉这半句之后，读者会少知道哪个数字、机制或边界？”没有新增信息就直接砍掉。</li>
 <li><strong>最后过一遍排版与标点</strong>：中文正文检查有没有误夹英文半角逗号括号、每页 PPT 有没有退化成字墙、网页有没有堆无用装饰渐变。</li>
 </ol>
@@ -272,8 +272,11 @@ good: 这次改造给队列分了级，一线运维团队的故障恢复时间�
           <li><a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/" target="_blank" rel="noopener">Daniel Stenberg: The end of the curl bug bounty</a> — Published 2026-01-26; ended curl's bug bounty effective 2026-01-31 after low-quality AI-generated reports pushed valid report rates from &gt;15% down below 5%.</li>
           <li><a href="https://www.coderabbit.ai/reports-guides" target="_blank" rel="noopener">CodeRabbit: State of AI vs Human Code Generation Report</a> — Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and &gt;3x readability/formatting issues compared with human PRs.</li>
         </ul>
-<div class="share-action-bar">
+<div class="guide-cta-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">去工作台试查 →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">复制</button></span>
+        </div><!-- /guide-cta-bar -->
+<div class="share-action-bar">
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱](https://dislop.com/zh/guides/what-is-ai-slop/) — 拆解中文写作、前端网页和 Word/PPT 里常见的四层 AI 味信号，附上行业研究数据与可落地的判断方法。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
@@ -308,7 +311,7 @@ good: 这次改造给队列分了级，一线运维团队的故障恢复时间�
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

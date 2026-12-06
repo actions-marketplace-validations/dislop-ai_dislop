@@ -7,7 +7,7 @@
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:0db890b4596f3f8b5279124978fdbe6d5948a9ad96185fe960e1b8695c68dadc",
+      "digest": "sha256:8c1564ba5461feec2cd68fb982068e1578596d2e4312dc6bc82c1e5d39d09af8",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
@@ -43,12 +43,12 @@
         {
           "name": "web-ui",
           "url": "https://dislop.com/tools/references/web-ui.md",
-          "digest": "sha256:970f616ce7dac7ea87e391adba54709d438f3a27c86d43a7cda5696aaecef709"
+          "digest": "sha256:876d478741546dfbfd6985a3497ca4381172bc3042465c6145677bad82b3e28f"
         },
         {
           "name": "web-ui.zh-CN",
           "url": "https://dislop.com/tools/references/web-ui.zh-CN.md",
-          "digest": "sha256:f916381937ad4a24f0d6a57b6db3854dbd7e12def5e1fb86cba1f24abbcd7152"
+          "digest": "sha256:75af32b11a39c9193db88c9171c4f614fd63fdd7126242c3b951db7c832c0b02"
         }
       ]
     },
@@ -57,7 +57,7 @@
       "type": "skill-md",
       "description": "Audit Markdown docs, READMEs, RFCs, and release notes for delivery Defects and editorial anti-slop Suggestions using dislop.",
       "url": "https://dislop.com/tools/skills/deslop-docs.md",
-      "digest": "sha256:c209d866ca8386a9225fca0e1f7f520688f4b37820c99bce1d0643d2bd4b5107",
+      "digest": "sha256:b09f188b72e6e810d45148bb831d0c67396aa749090ae2ee77679674864950c0",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-docs"
     },
     {
@@ -73,7 +73,7 @@
       "type": "skill-md",
       "description": "Inspect HTML, CSS, JSX, TSX, and SVG files for dead placeholder links, unexplained disabled buttons, pill-badge soup, and stock neon gradients.",
       "url": "https://dislop.com/tools/skills/deslop-web-ui.md",
-      "digest": "sha256:f75019bf391833f4ee2afb700305eca96a26f7d5382d924016934cb1c4f11fe6",
+      "digest": "sha256:0b22483c72a93fb748e08ee1a6ff144e569aba1cd65a09ebcf5ba64828c935df",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-web-ui"
     },
     {

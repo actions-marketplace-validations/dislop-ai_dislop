@@ -43,7 +43,7 @@
       "headline": "Stop-thinking 'human error' root cause (eng-shallow-root-cause)",
       "description": "Ask why the tooling allowed a single manual action to cause an outage, and write that missing check as the root cause.",
       "inLanguage": "en",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Stop-thinking 'human error' root cause</h1>
           <div class="article-meta">
             <span><code>eng-shallow-root-cause</code></span>
-            <span>Engineering RFC, PR &amp; Postmortem (<code>engineering-spec</code>)</span>
+            <span>Workbench preset: Engineering RFC, PR &amp; Postmortem (<code>engineering-spec</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>markdown, text, docx</code></span>
             <a href="../../rules/eng-shallow-root-cause.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Ask why the tooling allowed a single manual action to cause an outage, and write that missing check as the root cause.</p>
           </div>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="en/genre/tech-doc/shallow-root-cause"><strong>CLI status (v1.3.2):</strong> semantic check. The offline <code>--no-llm</code> run does not flag this example. The prompt rule <code>en/genre/tech-doc/shallow-root-cause</code> covers it when a model is configured.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,10 +146,11 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>Root cause: human error.</code></pre>
+            <pre><code>Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.
+Root cause: human error.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">Still sounds like AI</div>
@@ -156,21 +158,22 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Root cause: deploy runner skipped schema validation when `--fast` was passed.</code></pre>
+            <pre><code>Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Point to the missing preflight check in the migration script rather than blaming the operator.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
+        <p>Save the original example as <code>draft.md</code>. It sends the draft to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
+        <p>To keep the draft on your machine, use <code>--engine local</code> with Ollama instead.</p>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/agent-cli-mcp-tutorial/">Agent, CLI &amp; CI Setup</a>
 </div>
-        <h2>Other rules in engineering-spec</h2>
+        <h2>Other rules in the engineering-spec preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../eng-pr-diff-parrot/"><code>eng-pr-diff-parrot</code> · Empty AI PR diff summary</a>
 <a class="related-link-chip" href="../eng-vague-action-item/"><code>eng-vague-action-item</code> · Unowned wishful action item</a>
@@ -201,7 +204,7 @@ npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

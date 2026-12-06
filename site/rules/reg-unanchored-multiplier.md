@@ -9,9 +9,9 @@ family: evidence/baseline
 
 # Rule: `reg-unanchored-multiplier`
 
-- Pack: [`regulated-comms`](../packs/regulated-comms.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`regulated-comms`](/packs/regulated-comms.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-reg-unanchored-multiplier
+- Human page: https://dislop.com/rules/reg-unanchored-multiplier/ · Workbench anchor: https://dislop.com/#rule-reg-unanchored-multiplier
 
 ## What It Catches
 - EN: Floating speedup or efficiency multiplier ('10x faster') omits the before/after baseline.
@@ -20,6 +20,10 @@ family: evidence/baseline
 ## Deletion Test
 - EN: Either add the exact baseline ('from 18s to 1.8s on 10M rows') or remove the multiplier.
 - ZH: 补齐改动前后的实测对比基线（如`从 18 秒降到 1.8 秒`），无实测基线时直接删去倍数词。
+
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/genre/tech-doc/unanchored-multiplier` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/genre/tech-doc --no-llm`
+- ZH example: deterministic · `zh/genre/tech-doc/unanchored-multiplier` (Suggestion, strong) · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --no-llm`
 
 ## Exemplar (Reference Data)
 

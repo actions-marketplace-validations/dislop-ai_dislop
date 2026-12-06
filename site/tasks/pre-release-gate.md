@@ -25,4 +25,4 @@ npx --yes dislop check --since origin/main --no-llm --fail-on error
 npx --yes dislop check . --no-llm --fail-on error --format sarif > dislop.sarif
 ```
 
-Deep dives: [Pack `core`](../packs/core.md) · [CLI & Hooks](../tools/cli-and-hooks.md) · [MCP & SDK](../tools/mcp-sdk-api.md)
+Deep dives: [Workbench preset `core`](../packs/core.md) · [CLI & Hooks](../tools/cli-and-hooks.md) · [MCP & SDK](../tools/mcp-sdk-api.md)

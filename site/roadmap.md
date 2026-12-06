@@ -1,14 +1,14 @@
 ---
 content-type: reference-data
 version: 1.3.2
-snapshot: 2026-12-02
+snapshot: 2026-12-06
 ---
 
 # Roadmap
 
 [简体中文](./roadmap.zh-CN.md) · [Product Brief](./methodology/product-brief.md)
 
-Last updated: `2026-12-02` · Current baseline: `v1.3.2` (Node.js Micro-Kernel Linter · `dislop.com` live)
+Last updated: `2026-12-06` · Current baseline: `v1.3.2` (Node.js Micro-Kernel Linter · `dislop.com` live)
 
 This roadmap tracks what `dislop` ships today, how we expand from coding agents and CI pipelines to office agents and human writers, and the open design questions we decide together in [GitHub Discussions](https://github.com/dislop-ai/dislop/discussions) or [Issues](https://github.com/dislop-ai/dislop/issues).
 
@@ -19,12 +19,12 @@ This roadmap tracks what `dislop` ships today, how we expand from coding agents 
 | Area | Shipped today | Key files |
 |---|---|---|
 | Micro-Kernel & SDK (`dislop/sdk`) | Zero-dependency Node.js (`>= 20.0.0`, ESM) 7-step linter kernel with walk-up `.dislop.json` `overrides`, declarative `.dislop/rules.json` rules, `extraPacks`, Dual-Track exit arbitration (`Defect` vs `Suggestion`), interactive hunk `dislop fix`, `dislop verify` Dual Fact Gate, `dislop packs lint` security validator, and opt-in local dev `dislop worklog` | `src/kernel/`, `src/runtime/`, `src/commands/`, `src/sdk/` |
-| 16 Modular Packs | Strictly single-language separated 3-level stage-gated Packs (`5 core`, `6 modality`, `6 genre` incl. `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`) combining deterministic `scripts/*.mjs` checks and lazy-loaded `prompts/*.md` rules | `packs/`, `scripts/verify-packs-security.mjs` |
-| Formats & Patching | `.md`, `.mdx`, `.txt`, `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.docx`, `.pptx`, `.pdf` (incl. `FlateDecode`, `ASCII85Decode`, `ASCIIHexDecode`, `/ObjStm`, `/ToUnicode`, XObject form recursion, `/URI` links), and `.png`/`.jpg`/`.webp` (incl. lossless OOXML patching) | `src/document/`, `src/fact-gate/` |
-| 3-Tier Local-First Routing | Offline deterministic checks + Tier 3 local Ollama (`dislop model pull`), Tier 2 BYOK (`--engine byok --provider openai\|anthropic\|gemini`), Tier 1 Official Cloud (`dislop login`), and local stdio MCP (`dislop mcp` / `dislop-mcp`) | `src/runtime/router.mjs`, `src/runtime/providers/`, `src/mcp/` |
+| 17 Modular Packs | Strictly single-language separated 3-level stage-gated Packs (`5 core`, `6 modality`, `6 genre` incl. `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`) combining deterministic `scripts/*.mjs` checks and lazy-loaded `prompts/*.md` rules | `packs/`, `scripts/verify-packs-security.mjs` |
+| Formats & Patching | `.md`, `.mdx`, `.txt`, `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.docx`, `.pptx`, `.pdf` (incl. `FlateDecode`, `ASCII85Decode`, `ASCIIHexDecode`, `/ObjStm`, `/ToUnicode`, XObject form recursion, `/URI` links), and `.png`/`.jpg`/`.webp` (incl. lossless OOXML patching) | `src/kernel/document-model.mjs`, `src/kernel/ooxml-binary.mjs`, `src/kernel/fact-gate.mjs` |
+| 3-Tier Local-First Routing | Offline deterministic checks + Tier 3 local Ollama (`dislop model pull`), Tier 2 BYOK (`--engine byok --provider openai\|anthropic\|gemini`), Tier 1 Official Cloud (`dislop login`), and local stdio MCP (`dislop mcp` / `dislop-mcp`) | `src/runtime/`, `bin/dislop-mcp.mjs` |
 | Website & Workbench | Single-domain `dislop.com/` native English root (`x-default`) + `/zh/` native Chinese subpath (`301` on legacy `/en/*`), offline tab workbench, bilingual guides, rule encyclopedia, and `/llms.txt` discovery | `site/` |
-| Awesome Anti-Slop | 90 checked bilingual entries (`dislop.radar/2`), pure English `awesome/README.md`, pure Chinese `awesome/README.zh-CN.md`, and browser filters at `dislop.com/awesome/` and `dislop.com/zh/awesome/` | `docs/research/anti-slop-radar-index.json`, `awesome/` |
-| Multi-surface manifests | Locked manifests across npm (`dislop`), Official MCP Registry (`io.github.dislop-ai/dislop`), 5 pure-Markdown Agent Skills (`skills/*`), Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/`), Cursor (`.cursor-plugin/`), Gemini CLI (`gemini-extension.json`), GitHub Action (`action.yml`), and `.pre-commit-hooks.yaml` | `package.json`, `server.json`, `action.yml`, `.pre-commit-hooks.yaml` |
+| Awesome Anti-Slop | 90 checked bilingual entries (`dislop.radar/2`), pure English `awesome/README.md`, pure Chinese `awesome/README.zh-CN.md`, and browser filters at `dislop.com/awesome/` and `dislop.com/zh/awesome/` | `site/awesome/`, `awesome/` |
+| Multi-surface manifests | Locked manifests across npm (`dislop`), PyPI (`dislop` thin launcher), Official MCP Registry (`io.github.dislop-ai/dislop`), 5 pure-Markdown Agent Skills (`skills/*`), Claude Code (`.claude-plugin/`), Codex (`.codex-plugin/`), Cursor (`.cursor-plugin/`), Antigravity (`.antigravity-plugin/`), CodeBuddy (`.codebuddy-plugin/`), Gemini CLI (`gemini-extension.json`), GitHub Action (`action.yml`), and `.pre-commit-hooks.yaml` | `package.json`, `packaging/pypi/pyproject.toml`, `server.json`, `action.yml`, `.pre-commit-hooks.yaml` |
 
 ---
 
@@ -38,12 +38,12 @@ Prioritization follows the design principle in [PRODUCT.md](./methodology/produc
 
 Goal: finish account-side publishing so every install command resolves from public registries and get listed on the first marketplaces.
 
-- [x] Ship single-source manifest generator (`scripts/sync_manifests.mjs`), automated Trusted Publishing release workflow (`.github/workflows/release.yml`), reusable GitHub Action (`action.yml`), and `pre-commit` hooks (`.pre-commit-hooks.yaml`).
-- [x] Default local MCP `dislop_check` to `verbosity: "compact"`, expose the focused 7-tool stdio surface, strip negative test fixtures from `dislop_explain`, pass `claude plugin validate` and `codex plugin` install checks, and set GitHub repository crawler topics (`gemini-cli-extension`, `claude-code-plugin`, `agent-plugins`).
-- [x] Publish `dislop` on npm and publish `server.json` live to `registry.modelcontextprotocol.io` (`io.github.dislop-ai/dislop`).
+- [x] Ship automated OIDC Trusted Publishing release workflow (`.github/workflows/release.yml`), reusable GitHub Action (`action.yml`), and `pre-commit` hooks (`.pre-commit-hooks.yaml`).
+- [x] Expose the focused 4-tool local stdio MCP surface (`dislop_check`, `dislop_fix_safe`, `dislop_verify`, `dislop_packs`), pass `claude plugin validate` and `codex plugin` install checks, and set GitHub repository crawler topics (`gemini-cli-extension`, `claude-code-plugin`, `agent-plugins`).
+- [x] Publish `dislop` on npm, publish the `dislop` thin launcher on PyPI, and publish `server.json` live to `registry.modelcontextprotocol.io` (`io.github.dislop-ai/dislop`).
 - [ ] Verify automatic indexing on `skills.sh` and `geminicli.com/extensions`, claim Smithery and Glama listings, and complete deferred manual store reviews for Anthropic (`claude.ai/directory/manage`) and OpenAI.
 
-**Done when**: `npx --yes dislop check .`, `npx --yes dislop-mcp`, and `gemini extensions install` work straight from public registries, and the Official MCP Registry lists `io.github.dislop-ai/dislop` Official Cloud MCP (`https://dislop.com/mcp`).
+**Done when**: `npx --yes dislop check .`, `npx --yes --package dislop dislop-mcp`, `uvx dislop check .`, and `gemini extensions install` work straight from public registries, and the Official MCP Registry lists `io.github.dislop-ai/dislop` Official Cloud MCP (`https://dislop.com/mcp`).
 
 ### Track B — Dual-Published Editor Extension & Multi-Agent Fleet Orchestrators (Next)
 
@@ -59,11 +59,11 @@ Goal: ship one zero-dependency Web extension across both major VS Code registrie
 
 Goal: expand beyond coding agent users to office agent workflows and anyone delivering docs, slides, or reports with AI while keeping reproducible benchmark coverage growing.
 
-- [x] Ship `dislop-bench v2` (112 core detection samples + 154 multi-angle pattern samples at `100.0%` precision/recall, `0.0%` clean FPR, `100.0%` Node/Python parity, 18 end-to-end revision tasks at `18/18` all-clear, and 5-model live cloud comparisons in [benchmarks/REPORT.md](https://github.com/dislop-ai/dislop/blob/main/benchmarks/REPORT.md)) plus the 30-task 4-skill ecosystem benchmark ([benchmarks/ECOSYSTEM-BENCHMARK.md](https://github.com/dislop-ai/dislop/blob/main/benchmarks/ECOSYSTEM-BENCHMARK.md)).
-- [ ] *(Lower priority / deferred)* Reuse `src/core.mjs` for standalone manual-writing extensions (**Obsidian Community Plugin** and **Raycast Store**) once cloud Office round-trip and `dislop_verify_edit` milestones land.
+- [x] Ship the offline benchmark suite (`scripts/run-benchmark.mjs` & [benchmarks/REPORT.md](https://github.com/dislop-ai/dislop/blob/main/benchmarks/REPORT.md)) plus the archived 30-task 4-skill ecosystem study ([historical snapshot `2c5cb6f`](https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.md)).
+- [ ] *(Lower priority / deferred)* Evaluate standalone manual-writing extensions (**Obsidian Community Plugin** and **Raycast Store**) once static-site repository extraction completes.
 - [ ] Add longer real-world drafts and multi-slide executive `.pptx` benchmarks, reviewing store installs every two weeks.
 
-**Done when**: `node scripts/run_benchmark.mjs --assert` stays green offline in CI and real-world longform plus multi-slide `.pptx` benchmarks are added; deferred manual-writing plugins are revisited after core Agent and Office cloud milestones land.
+**Done when**: `node ./scripts/run-benchmark.mjs --assert` stays green offline in CI and real-world longform plus multi-slide `.pptx` benchmarks are added; deferred manual-writing plugins are revisited after core Agent and Office cloud milestones land.
 
 ### Track D — `Awesome Anti-Slop` Maintenance & Split Threshold (Ongoing, Parallel)
 
@@ -78,12 +78,12 @@ Goal: keep the 90-entry directory accurate, neutral, and easy to filter in both 
 
 - **Open source (`dislop-ai/dislop`, Apache-2.0)**:
   - Markdown `SKILL.md` and `./references/*.md`
-  - Zero-dependency Node.js CLI, SDK, local stdio MCP, `dislop hook`, and `16` stage-gated Packs (`5 core`, `6 modality`, `6 genre`)
+  - Zero-dependency Node.js CLI, SDK, local stdio MCP, `dislop hook`, and `17` stage-gated Packs (`5 core`, `6 modality`, `6 genre`)
   - Offline workbench, `Awesome Anti-Slop`, and `dislop-bench v3` (`115` multimodal samples)
 - **Closed source (`dislop-cloud`)**: Official Cloud MCP (`https://dislop.com/mcp`), multi-model pipelines, and format-preserving cloud `.docx` / `.pptx` workflows.
 
 - [x] **Phase 0 (Live Hosted Cloud, Account Hub & Sign-In)**: `dislop-cloud` live at `https://dislop.com/mcp` and `/api/v1/*` with 30 free monthly credits and OAuth / OTP sign-in.
-- [ ] **Align `dislop-cloud` with `dislop.report/1` & Extract Website**: Complete [MIGRATION-TODO.md](https://github.com/dislop-ai/dislop/blob/main/docs/MIGRATION-TODO.md) items to extract `site/`, `content/`, and `awesome/` and align hosted `/api/v1/review` with the micro-kernel `dislop.report/1` schema.
+- [ ] **Extract Static Website Out of `dislop`**: Complete [MIGRATION-TODO.md](https://github.com/dislop-ai/dislop/blob/main/docs/MIGRATION-TODO.md) items to move `site/`, `content/`, and `awesome/` into a dedicated website repository and align the browser workbench with the `packs/` layout.
 
 ---
 
@@ -106,15 +106,15 @@ Open design questions live in [GitHub Discussions](https://github.com/dislop-ai/
 Maintainers fast-forward push tiny fixes and releases directly to `main`, while feature work, rule changes, and cross-file edits go on short topic branches (`feat/...`, `fix/...`, `docs/...`) with `Closes #<number>` in the PR description. `.github/CODEOWNERS` routes PR review requests to maintainers (`@zhangxin840` and `@rayw000`), merged branches delete automatically, and `main` blocks force-pushes and branch deletion. Commercial billing and hosted cloud backend work stay separated in the private cloud repository.
 
 - **Parallel-friendly file boundaries**:
-  - Core probes & parity: `packs/`, `patterns/`, `src/core.mjs`, `src/dislop/`, `tests/test_conformance.py`
-  - Marketplaces & editor integrations: `scripts/sync_manifests.mjs`, `plugin.json`, `integrations/`, `action.yml`
-  - Website & Awesome directory: `docs/research/anti-slop-radar-index.json`, `scripts/build_site.mjs`, `site/`, `tests/test_site.mjs`
-  - Benchmarks & docs: `benchmarks/`, `docs/`, `README*.md`, `ROADMAP*.md`
+  - Micro-kernel & modular packs: `src/kernel/`, `src/runtime/`, `packs/`, `tests/`
+  - Marketplaces & editor integrations: `plugin.json`, `packaging/pypi/`, `integrations/`, `action.yml`
+  - Website & Awesome directory: `site/`, `content/`, `awesome/`
+  - Benchmarks & docs: `benchmarks/`, `docs/`, `README*.md`
 - **Hard guardrails (always on)**:
-  - Zero external runtime dependencies in `src/core.mjs` and `src/dislop/` core checkers.
+  - Zero external runtime dependencies in `src/` and `packs/` core checkers.
   - Zero external font CDNs, analytics, or third-party requests on `dislop.com` (`CSP: connect-src 'self'`; offline check stays 0-upload by default).
   - Visitor-facing copy follows [docs/brand-and-voice-guide.md](https://github.com/dislop-ai/dislop/blob/main/docs/brand-and-voice-guide.md) and keeps Chinese and English examples strictly separated.
-- **Run one command before opening a PR or cutting a release** (platform publishing rules live in [docs/releasing.md](https://github.com/dislop-ai/dislop/blob/main/docs/releasing.md)):
+- **Run verification gates before opening a PR or cutting a release** (tag-driven OIDC workflow lives in [.github/workflows/release.yml](https://github.com/dislop-ai/dislop/blob/main/.github/workflows/release.yml)):
   ```bash
-  npm run release:check
+  npm test && npm run check:security && npm run bench:assert && npm run dogfood
   ```

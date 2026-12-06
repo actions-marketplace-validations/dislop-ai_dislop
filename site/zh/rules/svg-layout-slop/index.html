@@ -43,7 +43,7 @@
       "headline": "SVG 缺 viewBox 或文字重叠 (svg-layout-slop)",
       "description": "补齐显式 `viewBox`，拉开重叠文字坐标，并清理 `\u003cdefs>` 里未被引用的冗余渐变与滤镜。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">SVG 缺 viewBox 或文字重叠</h1>
           <div class="article-meta">
             <span><code>svg-layout-slop</code></span>
-            <span>PPT 和网页 (<code>deck-and-ui</code>)</span>
+            <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>svg</code></span>
             <a href="../../../rules/svg-layout-slop.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>补齐显式 <code>viewBox</code>，拉开重叠文字坐标，并清理 <code>&lt;defs&gt;</code> 里未被引用的冗余渐变与滤镜。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>common/modality/web-ui/svg-missing-viewbox</code>（硬伤，warning）。命令行只报缺少 <code>viewBox</code>；文字重叠只在浏览器工作台里检查。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -148,7 +149,7 @@
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;重叠字&lt;/text&gt;&lt;/svg&gt;</code></pre>
+            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;步骤二&lt;/text&gt;&lt;/svg&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改干净的版本</div>
@@ -158,9 +159,9 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 非小图标画布应声明 <code>viewBox</code>、保证文字坐标不碰撞，并删去未被引用的 <code>&lt;defs&gt;</code>。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>figure.svg</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack common/modality/web-ui --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

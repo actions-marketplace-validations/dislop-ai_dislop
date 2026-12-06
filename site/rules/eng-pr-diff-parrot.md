@@ -9,9 +9,9 @@ family: frame/pr-wrapper
 
 # Rule: `eng-pr-diff-parrot`
 
-- Pack: [`engineering-spec`](../packs/engineering-spec.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`engineering-spec`](/packs/engineering-spec.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text`
-- Human anchor: https://dislop.com/#rule-eng-pr-diff-parrot
+- Human page: https://dislop.com/rules/eng-pr-diff-parrot/ · Workbench anchor: https://dislop.com/#rule-eng-pr-diff-parrot
 
 ## What It Catches
 - EN: Generic AI PR summary parrots file changes without stating the concrete bug, constraint, or metric.
@@ -21,10 +21,15 @@ family: frame/pr-wrapper
 - EN: Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.
 - ZH: 删掉套话壳，直接写出关联问题单、改动前后的具体行为差异及验证方法。
 
+## CLI status (v1.3.2)
+- EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
+- ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
+
 ## Exemplar (Reference Data)
 
 ```text
 bad:  本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。
+改动：重连分支在建立新连接前先关闭旧句柄，修复连接泄漏。
 trap: 这不是一次普通的代码重构，而是连接池稳定性的底层重塑。
-good: 修复连接池重连分支未释放旧句柄导致的连接泄漏，避免长运行后连接耗尽。
+good: 修复连接泄漏：连接池重连时先关闭旧句柄，再建立新连接。
 ```

@@ -14,7 +14,7 @@ import {
 } from "./engine/core.mjs";
 import { auditPatterns } from "./engine/pattern-engine.mjs";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
-import { analyzeDocumentWithPocketModels, predictPackWithPocketRouter, setPocketModelBundle } from "./engine/pocket-model.mjs";
+import { predictPackWithPocketRouter, setPocketModelBundle } from "./engine/pocket-model.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
 import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs";
 
@@ -86,7 +86,7 @@ const I18N = {
     "hp.tabBad": "改前",
     "hp.tabTrap": "换了种 AI 味",
     "hp.tabGood": "改后",
-    "hp.meta": "用同一个检查引擎实时跑的",
+    "hp.meta": "当前标签页本地预览 · 0 上传",
     "hp.openWb": "在下面工作台打开 ↓",
 
     "cases.title": "删掉热词之后，哪些写法读着还像 AI",
@@ -165,7 +165,7 @@ const I18N = {
     "wb.applyClean": "改后",
     "wb.tryTrap": "换了种 AI 味",
     "wb.reset": "还原",
-    "wb.voiceTitle": "5 轴节奏与细节体检",
+    "wb.voiceTitle": "4 轴节奏与细节体检",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
     "wb.nudgeCloud": "免费登录 · 30 免费额度",
     "wb.nudgeInstall": "安装 Skill 或 CLI ↓",
@@ -179,13 +179,11 @@ const I18N = {
       "按你手上的工具选一种，每种都有能直接复制的配置。",
     "surf.readTools": "完整接入文档（.md）→",
     "surf.w1Title": "纯文档 Agent Skill",
-    "surf.w1Desc": "按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor 或 Antigravity，Agent 动笔前读取，写完后先跑本地 CLI 扫硬伤与链接、PDF 逐页看图审平面设计，再用 dislop verify 锁死数字无丢失。",
-    "surf.w2Title": "开源本地 CLI 与插件",
-    "surf.w2Desc": "Node.js 20+ 零外部依赖微内核，内置 17 套模块化规则包（5 core、6 modality、6 genre，含 tech-doc、essay、en/genre/social-post、zh/genre/wechat-im），支持 .dislop.json 分目录覆盖、.dislop/rules.json 自定义规则，以及按需开启的回合结束 Stop 钩子（默认关闭）。断网也能查文档、HTML、Word、PPT、PDF 和 Git 改动，还可选 Ollama 本地小模型或自有密钥。",
+    "surf.w1Desc": "按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor、Antigravity、Gemini CLI 或 CodeBuddy / WorkBuddy，Agent 动笔前读取，写完跑本地 CLI 检查，再用 dislop verify 锁死数字无丢失。",
+    "surf.w2Title": "开源本地 CLI、PyPI 包装、stdio MCP 与插件",
+    "surf.w2Desc": "Node.js 20+ 零依赖微内核（npx dislop，或 Python 环境用 uvx dislop / pipx run dislop），内置 17 套模块化规则包（5 core、6 modality、6 genre），支持交互式 dislop fix、本地 stdio MCP（npx --yes --package dislop dislop-mcp，官方 MCP 注册表 io.github.dislop-ai/dislop）与 .dislop.json 分目录覆盖，断网可查文档、HTML、Word、PPT、PDF 和 Git 改动。",
     "surf.w3Title": "官方云端 MCP 与网页工作台",
-    "surf.w3Desc": "在 WorkBuddy、千问、Claude Cowork 或编辑器里直连，登录后每月 30 免费额度，按文体做多模型审校并返回改法。",
-    "surf.w4Title": "一句话让 Agent 自己接管",
-    "surf.w4Desc": "把 dislop.com/llms.txt 发给你的 Agent，它会自己判断装 Skill、CLI 还是远程 MCP，再拿现有文件试跑一次。",
+    "surf.w3Desc": "在 WorkBuddy、Claude Cowork、Cursor 或编辑器里直连。免登录即可调确定性规则检查（0 额度；文本经 HTTPS 加密传至服务端内存即算即弃，不落盘）；免费登录后每月 30 额度，解锁多模型审校、Word/PPT 原排版改写与云端文风。",
     "snip.prompt": "发给 Agent",
     "snip.cloud": "云端 MCP",
     "snip.plugin": "插件",
@@ -195,7 +193,7 @@ const I18N = {
     "price.title": "本地工具永久免费，云端审校按额度计费",
     "price.desc":
       "Skill、CLI 和规则库按 Apache-2.0 开源，离线运行不上传。云端审校、改写和远程 MCP 登录后使用，免费版每月 30 额度，付费版模型接口不拿你的稿子训练。",
-    "price.benchLink": "看 5 模型实测对比 →",
+    "price.benchLink": "看 30 样本实测对比 →",
     "price.t1Name": "开源本地（Skill + CLI + SDK）",
     "price.t1Price": "$0 · 永久免费",
     "price.t1Sub": "适合稿子不能上传的场景，比如内网和私有仓库。代码和规则都开源。",
@@ -213,7 +211,7 @@ const I18N = {
     "price.t2F4": "Word/PPT 原排版去味与个人文风（2–3 额度）：保留样式与修订，云端文风同步给远程 MCP",
     "price.t2Cta": "下方免费登录 ↓",
     "price.t3Name": "Pro · 按量包 · Team",
-    "price.t3Price": "$12/月 · $10 按量",
+    "price.t3Price": "$12/月 · 开放预约",
     "price.t3Sub": "经常写选 Pro，每额度比按量省 36%；偶尔用买按量包，额度不过期。",
     "price.t3F1": "Pro（$12/月 或 $108/年）：1,500 额度/月（单次最长 50,000 字）+ 20 份云端文风",
     "price.t3F2": "按量额度包（$10 / 800 额度）：一次买断不过期，解锁单次 50,000 字上限",
@@ -407,7 +405,7 @@ const I18N = {
     "hp.tabBad": "Before",
     "hp.tabTrap": "Still sounds like AI",
     "hp.tabGood": "After",
-    "hp.meta": "Running live on the same linter engine",
+    "hp.meta": "Interactive browser preview · 0 uploads",
     "hp.openWb": "Open in workbench ↓",
 
     "cases.title": "Where cutting buzzwords still leaves AI cadence",
@@ -486,7 +484,7 @@ const I18N = {
     "wb.applyClean": "After",
     "wb.tryTrap": "Still sounds like AI",
     "wb.reset": "Reset",
-    "wb.voiceTitle": "5-axis rhythm & detail check",
+    "wb.voiceTitle": "4-axis rhythm & detail check",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
     "wb.nudgeCloud": "Sign in · 30 free credits",
     "wb.nudgeInstall": "Install Skill or CLI ↓",
@@ -500,13 +498,11 @@ const I18N = {
       "Pick the one that matches your tools. Each comes with a copy-ready config.",
     "surf.readTools": "Full setup guide (.md) →",
     "surf.w1Title": "Markdown-only Agent Skill",
-    "surf.w1Desc": "Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, or Antigravity so the agent reads it before drafting, runs the local CLI + rendered-page checks, and locks facts with dislop verify.",
-    "surf.w2Title": "Open-source local CLI, SDK, and plugins",
-    "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel with 17 modular Packs built in (5 core, 6 modality, 6 genre incl. tech-doc, essay, en/genre/social-post, and zh/genre/wechat-im), walk-up .dislop.json overrides, custom .dislop/rules.json, and optional end-of-turn Stop hooks (off by default). Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline, with optional Ollama local models or BYOK.",
+    "surf.w1Desc": "Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, Antigravity, Gemini CLI, or CodeBuddy so the agent reads it before drafting, runs local CLI checks, and locks facts with dislop verify.",
+    "surf.w2Title": "Open-source CLI, PyPI wrapper, stdio MCP & plugins",
+    "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel (npx dislop, or uvx dislop / pipx run dislop via PyPI) with 17 modular Packs (5 core, 6 modality, 6 genre), interactive dislop fix, local stdio MCP (npx --yes --package dislop dislop-mcp, Official MCP Registry io.github.dislop-ai/dislop), and .dislop.json overrides. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline.",
     "surf.w3Title": "Official Cloud MCP & web workbench",
-    "surf.w3Desc": "Connect from Claude Cowork, WorkBuddy, Qwen, or your editor. Sign in for 30 free credits a month and get multi-model review by genre with concrete edits.",
-    "surf.w4Title": "Let your agent set it up",
-    "surf.w4Desc": "Send dislop.com/llms.txt to your agent. It picks the Skill, CLI, or remote MCP, installs it, and runs a first check on your files.",
+    "surf.w3Desc": "Connect from Claude Cowork, WorkBuddy, Cursor, or your editor. Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored); sign in for 30 free credits/mo to unlock multi-model review, layout-safe Word/PPT rewrites, and synced voice profiles.",
     "snip.prompt": "Send to Agent",
     "snip.cloud": "Cloud MCP",
     "snip.plugin": "Plugin",
@@ -516,7 +512,7 @@ const I18N = {
     "price.title": "Local tools stay free; cloud review uses credits",
     "price.desc":
       "The Skill, CLI, and rules are Apache-2.0 and run offline. Cloud review, rewrites, and remote MCP need a sign-in: 30 free credits a month, and the paid model API does not train on your text.",
-    "price.benchLink": "Read 5-model benchmark →",
+    "price.benchLink": "Read 30-draft benchmark →",
     "price.t1Name": "Open Source Local (Skill + CLI + SDK)",
     "price.t1Price": "$0 · Forever free",
     "price.t1Sub": "For drafts that can't leave your machine: offline setups, private repos, and internal docs. All code and rules are open source.",
@@ -534,7 +530,7 @@ const I18N = {
     "price.t2F4": "Layout-preserving Word/PPT & voice profiles (2-3 credits): keeps formatting and syncs style to MCP",
     "price.t2Cta": "Sign in below ↓",
     "price.t3Name": "Pro · Credit Packs · Team",
-    "price.t3Price": "$12/mo · $10 PAYGO",
+    "price.t3Price": "$12/mo · Waitlist",
     "price.t3Sub": "If you write often, Pro costs 36% less per credit. If you only need it now and then, credit packs never expire.",
     "price.t3F1": "Pro ($12/mo or $108/yr): 1,500 credits/mo (up to 50,000 chars/call) + 20 cloud voice cards",
     "price.t3F2": "PAYGO Pack ($10 / 800 credits): one-time purchase, never expires, unlocks 50,000 chars/call",
@@ -740,16 +736,16 @@ const SPECIMENS_BY_LANG = {
       filename: "weekly-report.md",
       modality: "markdown",
       bad: [
-        "好的，以下是修改后的上线说明。",
+        "好的，以下是为您润色后的上线说明：",
         "",
         "压测延迟数据见【待补充】。",
         "",
-        "本次改造重塑了工单调度链路，显著提升处理效率，持续优化一线客服协同体验，将首响时间压缩至最多 45 秒。",
+        "本次改造给工单分了级，把一线客服首响时间压缩至最多 45 秒。这不是一次普通的派单优化，而是服务标准线的整体重塑。",
       ].join("\n"),
       trap: [
         "压测延迟待压测签字后补齐。",
         "",
-        "本次改造给工单分了级，一线客服首响时间压缩至最多 45 秒。这不是一次普通的派单优化，而是服务标准线的整体重构。",
+        "本次改造重构了工单调度底层逻辑，显著提升处理效率、持续优化协同体验，把一线客服首响时间压缩至最多 45 秒。",
       ].join("\n"),
       good: [
         "压测延迟待压测签字后补齐。",
@@ -942,11 +938,11 @@ const SPECIMENS_BY_LANG = {
       filename: "launch-note.md",
       modality: "markdown",
       bad: [
-        "Certainly! Here is the release brief.",
+        "Certainly! Here is your revised release brief:",
         "",
         "p95 latency is [insert p95 latency].",
         "",
-        "This release leverages a seamless, robust export pipeline to streamline large jobs and elevate reliability — finishing CSV exports in up to 12 minutes for accounts above 500,000 rows.",
+        "CSV exports finish in up to 12 minutes for accounts above 500,000 rows. This isn't just an export update — it's peace of mind.",
       ].join("\n"),
       trap: [
         "p95 latency is pending load-test sign-off.",
@@ -1329,54 +1325,55 @@ const SNIPPETS_BY_LANG = {
     skill: `# 一行安装跨宿主纯文档 Agent Skill（不含可执行脚本）
 npx skills add dislop-ai/dislop
 
-# 装完后全程本地运行（0 联网，不弹外网审批框）：
+# 兼容 Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy / WorkBuddy：
 # 1. 动笔前按需读取自带的 4 张场景参考卡（skills/dislop/references/*.md）
-# 2. 写完调用 npx dislop check 扫硬伤，PDF 逐页渲染看图审平面设计，再用 dislop verify 核验数字与链接
-# 日常触发示例：这个 PDF 要 dislop 一轮，包括文案和平面设计`,
-    plugin: `# 在 Claude Code 里一键安装 Plugin（纯文档 Skill + 官方云端 MCP）
+# 2. 写完调用 npx dislop check 扫硬伤，PDF 逐页渲染看图审版式，再用 dislop verify 锁死数字与链接`,
+    plugin: `# 1. Claude Code 插件市场（纯文档 Skill + MCP 配置）
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
 
-# 仓库根目录自带标准清单：
-# .claude-plugin/marketplace.json · .claude-plugin/plugin.json · .mcp.json`,
+# 2. Gemini CLI / Antigravity / Cursor / Codex / CodeBuddy 插件清单已内置：
+# gemini-extension.json · .cursor-plugin/ · .codex-plugin/ · .codebuddy-plugin/
+
+# 3. 本地离线 stdio MCP（4 个零联网工具：dislop_check / dislop_fix_safe / dislop_verify / dislop_packs）
+# 官方 MCP 注册表标识：io.github.dislop-ai/dislop
+npx --yes --package dislop dislop-mcp`,
     mcp: `{
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_REPLACE_WITH_FREE_KEY"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
-}`,
+}
+// 免登录即可调用确定性规则（0 额度；文本经 HTTPS 传至服务端内存即算即弃，不落盘）。
+// 如需多模型审校、改写与云端文风（每月 30 免费额度），在编辑器走 OAuth 登录，或在下方生成 dslp_... 密钥填入 Authorization 头。`,
     cloud: `{
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_REPLACE_WITH_FREE_KEY"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
-}`,
+}
+// 免登录即可调用确定性规则（0 额度；文本经 HTTPS 传至服务端内存即算即弃，不落盘）。
+// 如需多模型审校、改写与云端文风（每月 30 免费额度），在编辑器走 OAuth 登录，或在下方生成 dslp_... 密钥填入 Authorization 头。`,
     cli: `# 离线检查当前目录（Node.js 20+ 零依赖，内置 17 套模块化规则包，0 联网）
 npx --yes dislop check .
 
-# 仅跑确定性规则包，可按需叠加文体包（tech-doc / essay / wechat-im）并在 warning 时阻断 CI
+# Python 工具链免装 npm 包装器（需本机 Node.js 20+）
+uvx dislop check .
+
+# 仅跑确定性规则包，叠加文体包（tech-doc / essay / wechat-im）并在 warning 时阻断 CI
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
-# 仅检查 Git 改动文件并输出 GitHub Actions 行内标注与失效忽略注释审计
-npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
-
-# 仅写回通过安全检验的确定性修复（交互式 hunks 去掉 --auto）
-npx --yes dislop fix draft.md --auto
+# 逐处交互审阅确定性修复（批量自动写回加 --auto）
+npx --yes dislop fix draft.md
 
 # 改后事实闸门核验，确认数字、单位、网址与限定词无漂移
 npx --yes dislop verify --git HEAD draft.md
 
-# 查看内置 17 套规则包（5 core / 6 modality / 6 genre），或校验自定义 .pack.md 安全性
+# 查看内置 17 套规则包（5 core / 6 modality / 6 genre）
 npx --yes dislop packs list`,
     ci: `name: dislop
 on: [pull_request]
@@ -1411,54 +1408,55 @@ Dislop this PDF — both copy and visual layout.`,
     skill: `# Install the pure-Markdown cross-host Agent Skill (no bundled scripts)
 npx skills add dislop-ai/dislop
 
-# Runs locally on your machine after install (0 network calls, 0 WebFetch prompts):
+# Works across Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy:
 # 1. Loads the matching local reference card before drafting (skills/dislop/references/*.md)
-# 2. Runs npx dislop check on copy/links, inspects rendered PDF pages for layout, and runs dislop verify
-# Everyday trigger: "Dislop this PDF — both copy and visual layout."`,
-    plugin: `# Install as a Claude Code Plugin (pure-doc SKILL.md + Official Cloud MCP)
+# 2. Runs npx dislop check on copy/links, inspects rendered PDF pages, and locks facts with dislop verify`,
+    plugin: `# 1. Claude Code Plugin marketplace (pure-doc SKILL.md + MCP config)
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
 
-# Standard plugin manifests live in the repo root:
-# .claude-plugin/marketplace.json · .claude-plugin/plugin.json · .mcp.json`,
+# 2. Native manifests for Gemini CLI, Antigravity, Cursor, Codex & CodeBuddy:
+# gemini-extension.json · .cursor-plugin/ · .codex-plugin/ · .codebuddy-plugin/
+
+# 3. Offline local stdio MCP (4 tools: dislop_check, dislop_fix_safe, dislop_verify, dislop_packs)
+# Official MCP Registry ID: io.github.dislop-ai/dislop
+npx --yes --package dislop dislop-mcp`,
     mcp: `{
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_REPLACE_WITH_FREE_KEY"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
-}`,
+}
+// Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored).
+// For multi-model review, rewrites, and synced voice profiles (30 free credits/mo), sign in via OAuth or add an Authorization: Bearer dslp_... header.`,
     cloud: `{
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_REPLACE_WITH_FREE_KEY"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
-}`,
+}
+// Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored).
+// For multi-model review, rewrites, and synced voice profiles (30 free credits/mo), sign in via OAuth or add an Authorization: Bearer dslp_... header.`,
     cli: `# Check the current folder offline (Node.js 20+ zero dependencies, 17 modular Packs)
 npx --yes dislop check .
 
-# Deterministic CI check with opt-in genre pack (tech-doc | essay | wechat-im)
+# Or invoke from Python toolchains via PyPI wrapper (requires Node.js 20+)
+uvx dislop check .
+
+# Deterministic CI check with opt-in genre pack (tech-doc | essay | social-post)
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
-# Gate only Git-changed deliverables with GitHub Actions annotations and unused-ignore audit
-npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
-
-# Batch-apply verified safe cleanups (omit --auto for interactive hunks)
-npx --yes dislop fix draft.md --auto
+# Review safe deterministic cleanups hunk by hunk (pass --auto to batch-apply)
+npx --yes dislop fix draft.md
 
 # Deterministic Fact Gate verifying numbers, units, and qualifiers against git HEAD
 npx --yes dislop verify --git HEAD draft.md
 
-# List built-in 17 Packs (5 core, 6 modality, 6 genre) or lint custom .pack.md packs
+# List all 17 built-in Packs (5 core, 6 modality, 6 genre)
 npx --yes dislop packs list`,
     ci: `name: dislop
 on: [pull_request]
@@ -1673,19 +1671,10 @@ function collectUnifiedOfflineAudit(text, { filename, modality, packId, pack, re
     // keep deterministic base findings if pattern probe skips
   }
 
-  let pocketMl = null;
-  if (pocketModelReady && TEXT_PROSE_MODALITIES.has(modality) && String(text || "").trim().length > 0) {
-    try {
-      pocketMl = analyzeDocumentWithPocketModels(text);
-    } catch {
-      pocketMl = null;
-    }
-  }
-
   return {
     findings: rawFindings,
     skipped: baseRes.skipped || [],
-    pocketMl,
+    pocketMl: null,
     effectivePackId: packId,
   };
 }
@@ -2550,10 +2539,7 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
     const findings = res.findings || [];
     const errors = findings.filter((f) => f.severity === "error").length;
     const warnings = findings.length - errors;
-    const mlWarn =
-      findings.length === 0 &&
-      Boolean(res.pocketMl?.wholeTextScore?.eligible && (res.pocketMl.documentProbability ?? 0) >= 0.62);
-    return { total: findings.length, errors, warnings, mlWarn };
+    return { total: findings.length, errors, warnings };
   };
   const out = {
     bad: evalOne(sp.bad),
@@ -2564,16 +2550,13 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
   return out;
 }
 
-function formatVersionButtonHtml(label, stats, isZh) {
+function formatVersionButtonHtml(label, stats) {
   if (!stats) return `<span>${escapeHtml(label)}</span>`;
   let badgeText = "0";
   let badgeCls = "is-clean";
   if (stats.total > 0) {
     badgeText = String(stats.total);
     badgeCls = stats.errors > 0 ? "is-err" : "is-warn";
-  } else if (stats.mlWarn) {
-    badgeText = isZh ? "文风" : "style";
-    badgeCls = "is-warn";
   }
   return `<span>${escapeHtml(label)}</span><span class="wb-ver-badge ${badgeCls}" aria-hidden="true">${escapeHtml(badgeText)}</span>`;
 }
@@ -2581,7 +2564,6 @@ function formatVersionButtonHtml(label, stats, isZh) {
 function formatVersionAriaLabel(label, stats, isZh) {
   if (!stats) return label;
   if (stats.total === 0) {
-    if (stats.mlWarn) return isZh ? `${label}：本地文风提示` : `${label}: style cadence note`;
     return isZh ? `${label}：0 处问题` : `${label}: 0 issues`;
   }
   if (isZh) {
@@ -2852,7 +2834,7 @@ function localizeSkippedReasonForUi(reason, lang) {
   return s;
 }
 
-function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
+function renderVoiceMeter(text, modality, isBinary) {
   const foldEl = document.getElementById("wb-rhythm-fold");
   const briefEl = document.getElementById("wb-rhythm-brief");
   const valuesEl = document.getElementById("voice-meter-values");
@@ -2928,14 +2910,6 @@ function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
     punctPct = 55;
   }
 
-  const mlScore = pocketMl?.wholeTextScore?.eligible ? Math.round((pocketMl.documentProbability ?? 0) * 100) : null;
-  const combinedRisk = mlScore !== null ? Math.max(p.telemetryRisk.score, mlScore) : p.telemetryRisk.score;
-  const naturalPct = Math.max(8, 100 - combinedRisk);
-  const naturalTone = combinedRisk >= 68 ? "bad" : combinedRisk >= 42 ? "warn" : "good";
-  const naturalState = isZh
-    ? `${naturalPct}/100 ${naturalTone === "good" ? "自然" : naturalTone === "warn" ? "略模板" : "偏机械"}`
-    : `${naturalPct}/100 ${naturalTone === "good" ? "high" : naturalTone === "warn" ? "fair" : "low"}`;
-
   if (briefEl) {
     const flags = [];
     if (cadenceTone === "bad") flags.push(isZh ? "句长均一" : "monotone length");
@@ -2977,13 +2951,6 @@ function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
       pct: punctPct,
       tip: isZh ? "检查单句多重分号排比与高频破折号插话" : "Watches for multi-semicolon pitch clauses and heavy em-dash habits",
     }),
-    buildRhythmCellHtml({
-      label: isZh ? "文风自然度" : "Naturalness",
-      state: naturalState,
-      tone: naturalTone,
-      pct: naturalPct,
-      tip: isZh ? "综合句式骨架、匀速空话与本地风格模型的自然度判断（越高越像人写）" : "Combined naturalness score from structural telemetry and the local style model (higher reads more human)",
-    }),
   ].join("");
 }
 
@@ -3005,13 +2972,11 @@ function buildAgentFixBrief() {
   const findings = lastRenderedAudit?.findings || [];
   const coverageWarnings = lastRenderedAudit?.coverageWarnings || [];
   const skipped = lastRenderedAudit?.skipped || [];
-  const ml = lastRenderedAudit?.pocketMl || null;
-  const mlHigh = ml && ml.wholeTextScore?.eligible && ml.documentProbability >= (ml.threshold ?? 0.755);
 
   const lines = [];
   if (isZh) {
     lines.push(`请按以下 dislop 检查结果帮我修改 ${currentFilename || "这份稿件"}（场景包：${packLabel} / ${packId}）：`);
-    if (findings.length === 0 && !mlHigh && coverageWarnings.length === 0 && skipped.length === 0) {
+    if (findings.length === 0 && coverageWarnings.length === 0 && skipped.length === 0) {
       lines.push("- 当前未发现已知规则问题，请结合实际上下文确认事实与逻辑即可。");
     } else {
       findings.forEach((f, idx) => {
@@ -3032,10 +2997,6 @@ function buildAgentFixBrief() {
         const pList = Array.isArray(cw.pages) && cw.pages.length ? `第 ${cw.pages.join(", ")} 页` : "部分页面";
         lines.push(`- [覆盖提示] ${pList}离线未提取出可选文字，请直接目视复核。`);
       }
-      if (mlHigh) {
-        const drivers = (ml.wholeTextScore.topDrivers || []).map((d) => d.reason?.zh || d.feature).filter(Boolean);
-        lines.push(`- [本地风格模型 ${Math.round(ml.documentProbability * 100)}%] ${drivers.join("；")}`);
-      }
     }
     if (!binaryAuditResult && currentText.trim()) {
       lines.push("", "原文：", "```", currentText.slice(0, 6000), "```");
@@ -3043,7 +3004,7 @@ function buildAgentFixBrief() {
     lines.push("", "要求：改掉上述问题，保留原稿所有真实数字、日期、路径与限定词；不要换成“不是……而是……”反转口号或对称分号套话。");
   } else {
     lines.push(`Please revise ${currentFilename || "this draft"} based on these dislop findings (pack: ${packLabel} / ${packId}):`);
-    if (findings.length === 0 && !mlHigh && coverageWarnings.length === 0 && skipped.length === 0) {
+    if (findings.length === 0 && coverageWarnings.length === 0 && skipped.length === 0) {
       lines.push("- No known patterns found; double-check facts and tone in context.");
     } else {
       findings.forEach((f, idx) => {
@@ -3061,10 +3022,6 @@ function buildAgentFixBrief() {
       }
       for (const cw of coverageWarnings) {
         lines.push(`- [Coverage] ${cw.message}`);
-      }
-      if (mlHigh) {
-        const drivers = (ml.wholeTextScore.topDrivers || []).map((d) => d.reason?.en || d.feature).filter(Boolean);
-        lines.push(`- [Local style model ${Math.round(ml.documentProbability * 100)}%] ${drivers.join("; ")}`);
       }
     }
     if (!binaryAuditResult && currentText.trim()) {
@@ -3347,13 +3304,11 @@ function renderWorkbench(opts = {}) {
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
   const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
   if (copyAgentBtn) copyAgentBtn.disabled = isEmptySheet;
-  const mlHigh = Boolean(!isEmptySheet && pocketMl && pocketMl.wholeTextScore?.eligible && pocketMl.documentProbability >= (pocketMl.threshold ?? 0.755));
-  const mlNotice = Boolean(!isEmptySheet && pocketMl && pocketMl.wholeTextScore?.eligible && pocketMl.documentProbability >= 0.62);
 
   if (mobileCountsEl) {
     mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0);
-    mobileCountsEl.classList.toggle("is-has-warn", errorsCount === 0 && (queriesCount > 0 || mlNotice));
-    mobileCountsEl.textContent = isEmptySheet ? "0" : findings.length > 0 ? String(findings.length) : mlNotice ? (isZh ? "文风" : "style") : "0";
+    mobileCountsEl.classList.toggle("is-has-warn", errorsCount === 0 && queriesCount > 0);
+    mobileCountsEl.textContent = isEmptySheet ? "0" : String(findings.length);
   }
 
   if (isEmptySheet) {
@@ -3368,35 +3323,22 @@ function renderWorkbench(opts = {}) {
           ? "仅检查了部分内容 · 请人工复核"
           : "Partially checked · inspect visually";
     summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(covLabel)}</span>`;
-  } else if (findings.length === 0 && !mlNotice) {
+  } else if (findings.length === 0) {
     summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "0 处问题" : "0 issues"}</span>`;
-  } else if (findings.length === 0 && mlNotice) {
-    summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${isZh ? "本地文风提示" : "Style cadence note"}</span>`;
   } else {
     const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "hard bug" : "hard bugs"}`;
     const warnText = isZh ? `${queriesCount} 条提醒` : `${queriesCount} ${queriesCount === 1 ? "warning" : "warnings"}`;
-    const mlExtraHtml = mlNotice
-      ? `<span class="wb-count-sep">·</span><span class="wb-count-item">${isZh ? "1 条文风提示" : "1 style note"}</span>`
-      : "";
     summaryEl.innerHTML =
       `<span class="wb-count-item"><span class="swatch-line swatch-error"></span>${escapeHtml(errText)}</span>` +
       `<span class="wb-count-sep">·</span>` +
-      `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(warnText)}</span>` +
-      mlExtraHtml;
+      `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(warnText)}</span>`;
   }
 
-  renderVoiceMeter(currentText, currentModality, Boolean(binaryAuditResult), pocketMl);
+  renderVoiceMeter(currentText, currentModality, Boolean(binaryAuditResult));
   const rhythmFold = document.getElementById("wb-rhythm-fold");
-  if (rhythmFold) {
-    if (!rhythmFold.hidden && findings.length === 0 && mlHigh) {
-      if (!rhythmFold.open) {
-        rhythmFold.open = true;
-        rhythmFoldAutoOpened = true;
-      }
-    } else if (rhythmFoldAutoOpened) {
-      rhythmFold.open = false;
-      rhythmFoldAutoOpened = false;
-    }
+  if (rhythmFold && rhythmFoldAutoOpened) {
+    rhythmFold.open = false;
+    rhythmFoldAutoOpened = false;
   }
 
   // Render Binary Card, Proof Sheet, or Edit Mode
@@ -3521,14 +3463,10 @@ function renderWorkbench(opts = {}) {
         ? isZh
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
           : "No known patterns found. 'Delve' is a debugger, 'wool tapestry' is literal, and the line-42 correction is factual, so nothing gets flagged."
-        : mlNotice
-          ? isZh
-            ? "固定规则未命中，但本地风格模型识别出模板腔信号，请结合下方特征补充具体事实。"
-            : "Deterministic rules did not fire, so check the style cadence note below."
-          : isZh
-            ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
-            : "No known patterns found by local rules (offline checks target known defects and clichés).";
-    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}${mlNotice ? " is-ml-warn" : ""}">${escapeHtml(cleanMsg)}</div>`);
+        : isZh
+          ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
+          : "No known patterns found by local rules (offline checks target known defects and clichés).";
+    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}">${escapeHtml(cleanMsg)}</div>`);
   }
 
   orderedFindingEntries.forEach(({ f, idx }) => {
@@ -3616,98 +3554,7 @@ function renderWorkbench(opts = {}) {
     </article>`);
   });
 
-  if (!isEmptySheet && pocketMl && pocketMl.wholeTextScore?.eligible) {
-    const prob = pocketMl.documentProbability ?? 0;
-    const thr = pocketMl.threshold ?? 0.755;
-    const advThr = 0.62;
-    if (prob >= advThr) {
-      const isHigh = prob >= thr;
-      const rawDrivers = pocketMl.wholeTextScore.topDrivers || [];
-      const drivers = rawDrivers
-        .map((d) => d.reason?.[currentLang] || d.reason?.en || d.feature)
-        .filter(Boolean);
-      const flaggedPara = (pocketMl.paragraphs || []).find((p) => p.flagged);
-      let lineRangeLabel = "";
-      let mlAdvice = "";
-      if (flaggedPara) {
-        lineRangeLabel = isZh
-          ? flaggedPara.startLine === flaggedPara.endLine
-            ? `第 ${flaggedPara.startLine} 行`
-            : `第 ${flaggedPara.startLine}–${flaggedPara.endLine} 行`
-          : flaggedPara.startLine === flaggedPara.endLine
-            ? `line ${flaggedPara.startLine}`
-            : `lines ${flaggedPara.startLine}-${flaggedPara.endLine}`;
-        const needsDetail = rawDrivers.some((d) =>
-          String(d.feature || "").includes("concrete") || String(d.feature || "").includes("anchor") || String(d.feature || "").includes("density")
-        );
-        mlAdvice = isZh
-          ? needsDetail
-            ? `重点检查${lineRangeLabel}段落，补入具体数字、时间、文件名或明确结论。`
-            : `重点检查${lineRangeLabel}段落，拆掉空泛套话或换回直白说法。`
-          : needsDetail
-            ? `Check ${lineRangeLabel}: add concrete numbers, dates, file names, or direct actions.`
-            : `Check ${lineRangeLabel}: cut vague framing and swap back plain spoken phrasing.`;
-      }
-      const mlActionHtml =
-        findings.length === 0 && mlHigh && !isCloudSignedIn()
-          ? `<div class="note-actions" style="margin-top:8px;"><button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-ml-cloud-signin>${
-              isZh ? "登录用云端审校深查（30 免费额度）" : "Sign in for deep Cloud Review (30 free)"
-            }</button></div>`
-          : "";
-      const mlExpanded = findings.length === 0;
-      const mlSevCls = findings.length > 0 ? "is-sev-info" : "is-sev-warning";
-      cards.push(`<article class="note-card note-card-ml ${mlExpanded ? "is-expanded" : "is-compact"} ${mlSevCls}" data-ml-card>
-        <button type="button" class="note-card-toggle ${mlExpanded ? "note-head" : ""}" data-toggle-ml aria-expanded="${String(mlExpanded)}">
-          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:0.85rem;">
-            <span class="hero-note-dot is-warn"></span>${
-              isZh
-                ? isHigh
-                  ? "本地风格模型：疑似隐性套话节奏"
-                  : "本地风格模型：略带模板节奏"
-                : isHigh
-                  ? "Local style model: template prose cadence"
-                  : "Local style model: mild template cadence"
-            }
-          </span>
-          <span class="note-loc">${escapeHtml(findings.length > 0 ? (isZh ? "文风参考" : "style note") : lineRangeLabel || (isZh ? "整段特征" : "cadence"))}</span>
-        </button>
-        <div class="ml-card-body" ${mlExpanded ? "" : "hidden"}>
-          ${
-            drivers.length
-              ? `<div class="note-test" style="margin-top:6px;"><strong>${isZh ? "主要特征：" : "Signals:"}</strong> ${escapeHtml(drivers.join(isZh ? "；" : "; "))}</div>`
-              : ""
-          }
-          ${mlAdvice ? `<div class="note-why" style="margin-top:4px;">${escapeHtml(mlAdvice)}</div>` : ""}
-          ${mlActionHtml}
-        </div>
-      </article>`);
-    }
-  }
-
   notesEl.innerHTML = cards.join("");
-  notesEl.querySelector("[data-toggle-ml]")?.addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    const btn = ev.currentTarget;
-    const card = btn.closest("[data-ml-card]");
-    const body = card?.querySelector(".ml-card-body");
-    if (!card || !body) return;
-    const willOpen = body.hidden;
-    body.hidden = !willOpen;
-    card.classList.toggle("is-expanded", willOpen);
-    card.classList.toggle("is-compact", !willOpen);
-    btn.classList.toggle("note-head", willOpen);
-    btn.setAttribute("aria-expanded", String(willOpen));
-  });
-  notesEl.querySelector("[data-ml-cloud-signin]")?.addEventListener("click", () => {
-    pendingCloudAction = "review";
-    openAuthModal({
-      action: "review",
-      reasonMsg:
-        isZh
-          ? "固定规则 0 命中但局部结构偏空泛：登录后立刻调用云端大模型深查（每月 30 免费额度）。"
-          : "0 deterministic rule hits, but cadence reads templated: sign in to run deep Cloud Review (30 free credits/mo).",
-    });
-  });
 
   notesEl.querySelectorAll("[data-quick-strip]").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
@@ -4041,13 +3888,11 @@ function loadRuleInWorkbench(ruleId) {
     }
   }
 
-  if (goodSample) {
-    const gAudit = auditText(goodSample, { filename: sampleFilename, modality, pack: effPack });
-    if (gAudit.findings.length > 0) goodSample = null;
+  if (goodSample && (!goodSample.trim() || goodSample === badSample)) {
+    goodSample = null;
   }
-  if (trapSample) {
-    const tAudit = auditText(trapSample, { filename: sampleFilename, modality, pack: effPack });
-    if (tAudit.findings.length === 0) trapSample = null;
+  if (trapSample && (!trapSample.trim() || trapSample === badSample)) {
+    trapSample = null;
   }
 
   if (wbPlace === "draft") {
@@ -4671,14 +4516,13 @@ function applyI18n(isUserSwitch = false) {
   });
   const guidesHomeAll = document.getElementById("guides-home-all");
   if (guidesHomeAll) guidesHomeAll.href = guidesBase;
+  const pricingBenchLink = document.getElementById("pricing-bench-link");
+  if (pricingBenchLink) pricingBenchLink.href = `${guidesBase}anti-slop-skill-benchmark/`;
   const footerGuidesLink = document.getElementById("footer-guides-link");
   if (footerGuidesLink) footerGuidesLink.href = guidesBase;
   const footerRulesLink = document.getElementById("footer-rules-link");
   if (footerRulesLink) footerRulesLink.href = currentLang === "zh" ? siteAssetUrl("zh/rules/") : siteAssetUrl("rules/");
-  const roadmapHref =
-    currentLang === "zh"
-      ? "https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md"
-      : "https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md";
+  const roadmapHref = currentLang === "zh" ? siteAssetUrl("roadmap.zh-CN.md") : siteAssetUrl("roadmap.md");
   const roadmapLink = document.getElementById("footer-roadmap-link");
   if (roadmapLink) roadmapLink.href = roadmapHref;
   const shareRoadmapLink = document.getElementById("share-roadmap-link");
@@ -4970,8 +4814,17 @@ function captureEntrySource() {
     let src = String(params.get("utm_source") || params.get("source") || "").trim().toLowerCase();
     if (!src && document.referrer) {
       try {
-        const refHost = new URL(document.referrer).hostname.toLowerCase();
-        if (refHost && refHost !== "dislop.com" && refHost !== "www.dislop.com" && refHost !== window.location.hostname) {
+        const refUrl = new URL(document.referrer);
+        const refHost = refUrl.hostname.toLowerCase();
+        const refPath = refUrl.pathname || "/";
+        if (refHost === "dislop.com" || refHost === "www.dislop.com" || refHost === window.location.hostname) {
+          if (refPath.startsWith("/zh/guides/")) src = "zh-guides";
+          else if (refPath.startsWith("/guides/")) src = "guides";
+          else if (refPath.startsWith("/zh/rules/")) src = "zh-rules";
+          else if (refPath.startsWith("/rules/")) src = "rules";
+          else if (refPath.startsWith("/zh/awesome/")) src = "zh-awesome";
+          else if (refPath.startsWith("/awesome/")) src = "awesome";
+        } else if (refHost) {
           if (refHost.includes("github.")) src = "github";
           else if (refHost === "t.co" || refHost === "x.com" || refHost === "twitter.com") src = "x";
           else if (refHost.includes("google.")) src = "google";
@@ -5449,8 +5302,8 @@ async function consumePendingWorkbenchIntent() {
   } catch {
     raw = "";
   }
-  if (!raw && !(typeof window !== "undefined" && window.indexedDB)) return false;
-  if (!isCloudSignedIn()) return false;
+  const hasIdb = typeof window !== "undefined" && Boolean(window.indexedDB);
+  if (!raw && !hasIdb) return false;
   let intent = null;
   if (raw) {
     try {
@@ -5459,15 +5312,19 @@ async function consumePendingWorkbenchIntent() {
       intent = null;
     }
   }
-  const idbRec = await idbGetWbNavRecord(PENDING_WB_KEY, true);
+  const idbRec = hasIdb ? await idbGetWbNavRecord(PENDING_WB_KEY, false) : null;
   if ((!intent || intent.idbPointer) && idbRec?.payload) {
     intent = idbRec.payload;
   }
-  if (!intent || !intent.action || !intent.ts || Date.now() - Number(intent.ts) > 15 * 60_000) {
+  if (!intent || typeof intent !== "object" || !intent.action) {
     clearPendingWorkbenchIntent();
     return false;
   }
-  if (String(intent.action).startsWith("checkout:") && !cloudSessionState.authenticated) {
+  const ageMs = Number.isFinite(Number(intent.ts)) ? Math.max(0, Date.now() - Number(intent.ts)) : Infinity;
+  const actionFresh = ageMs <= 15 * 60_000;
+  const signedIn = isCloudSignedIn();
+  if (!signedIn && intent.action !== "restore_only" && !raw && actionFresh) {
+    // Keep cross-tab IndexedDB record intact while awaiting an email magic-link sign-in
     return false;
   }
   clearPendingWorkbenchIntent();
@@ -5497,8 +5354,9 @@ async function consumePendingWorkbenchIntent() {
     savedDraftSlot = restoredDraftSlot;
   }
 
+  const hasExplicitTryHash = typeof window !== "undefined" && /^#try=/i.test(window.location?.hash || "");
   let restoredActiveView = false;
-  if (intent.place === "example") {
+  if (!hasExplicitTryHash && intent.place === "example") {
     if (typeof intent.text === "string" && intent.text.trim()) {
       uploadSeq += 1;
       clearWorkbenchTransientPanels();
@@ -5548,38 +5406,53 @@ async function consumePendingWorkbenchIntent() {
     } else if (restoredDraftSlot) {
       renderWorkbench();
     }
-  } else if (restoredDraftSlot) {
+  } else if (!hasExplicitTryHash && restoredDraftSlot) {
     restoreDraftSlotSnapshot(restoredDraftSlot);
     restoredActiveView = true;
+  } else if (restoredDraftSlot) {
+    renderWorkbench();
   }
 
-  if (String(intent.action).startsWith("checkout:")) {
-    pendingCloudAction = intent.action;
-    startPendingCloudContinuation();
-    return true;
-  }
+  let restoredVoiceSamples = false;
   if (intent.action === "voice_extract" && intent.voiceSamples) {
     const vsInput = document.getElementById("voice-samples-input");
     const voiceDrawer = document.getElementById("voice-drawer");
     if (vsInput) vsInput.value = intent.voiceSamples;
     if (voiceDrawer) voiceDrawer.open = true;
-    pendingCloudAction = "voice_extract";
-    startPendingCloudContinuation();
-    return true;
+    restoredVoiceSamples = true;
   }
-  if (restoredActiveView) {
-    if (intent.action !== "restore_only") {
+
+  const isCheckoutAction = String(intent.action).startsWith("checkout:");
+  const canAutoContinue =
+    intent.action !== "restore_only" &&
+    actionFresh &&
+    signedIn &&
+    (!isCheckoutAction || Boolean(cloudSessionState.authenticated));
+
+  if (canAutoContinue) {
+    if (isCheckoutAction || restoredVoiceSamples) {
+      pendingCloudAction = intent.action;
+      startPendingCloudContinuation();
+      return true;
+    }
+    if (restoredActiveView) {
       document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
       pendingCloudAction = intent.action;
       startPendingCloudContinuation();
+      return true;
     }
-    return true;
+  } else if (intent.action !== "restore_only" && (restoredActiveView || restoredDraftSlot || restoredVoiceSamples)) {
+    const outBox = document.getElementById("token-output-box");
+    if (outBox && !actionFresh) {
+      outBox.hidden = false;
+      outBox.textContent =
+        currentLang === "zh"
+          ? "已恢复你的本地草稿；由于离开时间超过 15 分钟，未自动发起云端或结账操作，需要时请再次点击对应按钮。"
+          : "Restored your local draft. Because more than 15 minutes passed, the previous cloud or checkout action was not auto-submitted.";
+    }
   }
-  if (intent.action === "restore_only" && restoredDraftSlot) {
-    renderWorkbench();
-    return true;
-  }
-  return false;
+
+  return Boolean(restoredActiveView || restoredDraftSlot || restoredVoiceSamples);
 }
 
 async function refreshCloudSession() {
@@ -5720,16 +5593,26 @@ async function startBillingCheckout(planKey = "pro", { seats = 2, triggerBtn = n
     });
     return;
   }
-  if (!cloudSessionState.billing?.enabled) {
+  const outBox = document.getElementById("token-output-box");
+  if (!isBillingSkuAvailable(planKey)) {
     const wlSelect = document.getElementById("wl-plan-select");
     const wlEmail = document.getElementById("wl-email-input");
-    if (wlSelect) wlSelect.value = planKey === "pro_yearly" ? "pro" : planKey;
+    const fallbackWlPlan = planKey === "pro_yearly" ? "pro" : planKey;
+    if (wlSelect) {
+      const matchOpt = Array.from(wlSelect.options).find((o) => o.value === fallbackWlPlan && !o.disabled);
+      if (matchOpt) wlSelect.value = fallbackWlPlan;
+    }
     if (wlEmail && active.email && !wlEmail.value.trim()) wlEmail.value = active.email;
+    if (outBox) {
+      outBox.hidden = false;
+      outBox.textContent = isZh
+        ? "该方案暂未开放自助结账，可在下方登记上线通知，或改选当前已开放的方案。"
+        : "That plan isn't open for self-serve checkout yet. Join the waitlist below or pick an available plan.";
+    }
     document.getElementById("cloud-waitlist-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   if (triggerBtn) triggerBtn.disabled = true;
-  const outBox = document.getElementById("token-output-box");
   if (outBox) {
     outBox.hidden = false;
     outBox.textContent = isZh ? "正在打开 Stripe 安全结账页…" : "Opening secure Stripe Checkout...";
@@ -5819,30 +5702,83 @@ async function openBillingPortal(triggerBtn = null) {
   }
 }
 
+const BILLING_SKU_KEYS = ["pro", "pro_yearly", "credits", "team"];
+
+function isBillingSkuAvailable(skuKey) {
+  if (!cloudSessionState.billing?.enabled) return false;
+  const skus = cloudSessionState.billing?.availableSkus;
+  if (!skus || typeof skus !== "object") return false;
+  return skus[skuKey] === true;
+}
+
+function hasAnySelfServeBillingSku() {
+  return Boolean(cloudSessionState.billing?.enabled && BILLING_SKU_KEYS.some(isBillingSkuAvailable));
+}
+
 function syncBillingSurfaceUi() {
   const isZh = currentLang === "zh";
-  const billingLive = Boolean(cloudSessionState.billing?.enabled);
-  const skus = cloudSessionState.billing?.availableSkus || {};
-  const hasSku = (k) => skus[k] !== false;
+  const hasSku = isBillingSkuAvailable;
+  const anySelfServe = hasAnySelfServeBillingSku();
+  const hasProAny = hasSku("pro") || hasSku("pro_yearly");
+  const allCoreSkusLive = hasProAny && hasSku("credits") && hasSku("team");
   const paidActionsEl = document.getElementById("pricing-paid-actions");
+  const t3AmountEl = document.getElementById("pricing-t3-amount");
   const wlHeading = document.getElementById("cloud-wl-heading");
   const wlDesc = document.getElementById("cloud-wl-desc");
   const selfServeStrip = document.getElementById("cloud-self-serve-strip");
+  const wlForm = document.getElementById("waitlist-form");
+  const wlPlanSelect = document.getElementById("wl-plan-select");
+
+  if (t3AmountEl) {
+    if (anySelfServe) {
+      const priceParts = [];
+      if (hasSku("pro")) {
+        priceParts.push(isZh ? "$12/月" : "$12/mo");
+      } else if (hasSku("pro_yearly")) {
+        priceParts.push(isZh ? "$108/年" : "$108/yr");
+      }
+      if (hasSku("credits")) {
+        priceParts.push(isZh ? "$10 按量" : "$10 PAYGO");
+      }
+      if (priceParts.length === 0 && hasSku("team")) {
+        priceParts.push(isZh ? "$29/席位" : "$29/seat");
+      }
+      t3AmountEl.textContent = priceParts.join(" · ");
+    } else {
+      t3AmountEl.textContent =
+        I18N[currentLang]?.["price.t3Price"] || (isZh ? "$12/月 · 开放预约" : "$12/mo · Waitlist");
+    }
+  }
 
   if (paidActionsEl) {
-    if (billingLive) {
+    if (anySelfServe) {
       const creditsFirst = isZh && hasSku("credits");
       const btnPro = hasSku("pro")
         ? `<button type="button" class="${creditsFirst ? "ctrl-btn" : "btn-primary"}" ${
             creditsFirst ? "" : 'style="min-height:32px;padding:6px 12px;font-size:0.8rem;"'
           } data-checkout-plan="pro">${isZh ? "开通 Pro · $12/月" : "Get Pro · $12/mo"}</button>`
-        : "";
+        : hasSku("pro_yearly")
+          ? `<button type="button" class="${creditsFirst ? "ctrl-btn" : "btn-primary"}" ${
+              creditsFirst ? "" : 'style="min-height:32px;padding:6px 12px;font-size:0.8rem;"'
+            } data-checkout-plan="pro_yearly">${isZh ? "开通 Pro 年付 · $108/年" : "Get Pro Annual · $108/yr"}</button>`
+          : "";
       const btnCredits = hasSku("credits")
-        ? `<button type="button" class="${creditsFirst ? "btn-primary" : "ctrl-btn"}" ${
-            creditsFirst ? 'style="min-height:32px;padding:6px 12px;font-size:0.8rem;"' : ""
+        ? `<button type="button" class="${creditsFirst || !btnPro ? "btn-primary" : "ctrl-btn"}" ${
+            creditsFirst || !btnPro ? 'style="min-height:32px;padding:6px 12px;font-size:0.8rem;"' : ""
           } data-checkout-plan="credits">${isZh ? "买按量包 · $10 / 800 额度" : "Buy 800 cr · $10"}</button>`
         : "";
-      paidActionsEl.innerHTML = creditsFirst ? `${btnCredits}${btnPro}` : `${btnPro}${btnCredits}`;
+      const btnTeam = !btnPro && !btnCredits && hasSku("team")
+        ? `<button type="button" class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" data-checkout-plan="team">${
+            isZh ? "开通 Team · $29/席位" : "Start Team · $29/seat"
+          }</button>`
+        : "";
+      const waitlistFallback = !allCoreSkusLive
+        ? `<a href="#cloud-waitlist-box" class="ctrl-btn sheet-btn" id="pricing-t3-cta">${
+            isZh ? "预约未开放方案 ↓" : "Waitlist other plans ↓"
+          }</a>`
+        : "";
+      const mainBtns = creditsFirst ? `${btnCredits}${btnPro}${btnTeam}` : `${btnPro}${btnCredits}${btnTeam}`;
+      paidActionsEl.innerHTML = `${mainBtns}${waitlistFallback}`;
       paidActionsEl.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
         btn.addEventListener("click", (ev) => {
           startBillingCheckout(btn.getAttribute("data-checkout-plan") || "pro", { triggerBtn: ev.currentTarget });
@@ -5854,12 +5790,43 @@ function syncBillingSurfaceUi() {
     }
   }
 
-  if (billingLive) {
-    if (wlHeading) wlHeading.textContent = isZh ? "自助开通按量包 / Pro · 团队采购咨询" : "Upgrade to Pro or Credit Pack · Team inquiries";
+  if (wlPlanSelect) {
+    for (const opt of Array.from(wlPlanSelect.options)) {
+      if (!anySelfServe) {
+        opt.hidden = false;
+        opt.disabled = false;
+      } else {
+        const optLive =
+          opt.value === "pro" ? hasProAny : opt.value === "credits" ? hasSku("credits") : opt.value === "team" ? hasSku("team") : false;
+        opt.hidden = optLive;
+        opt.disabled = optLive;
+      }
+    }
+    const firstAvail = Array.from(wlPlanSelect.options).find((o) => !o.disabled);
+    if (firstAvail && wlPlanSelect.selectedOptions[0]?.disabled) {
+      wlPlanSelect.value = firstAvail.value;
+    }
+  }
+
+  if (anySelfServe) {
+    if (wlForm) wlForm.hidden = allCoreSkusLive;
+    if (wlHeading) {
+      wlHeading.textContent = allCoreSkusLive
+        ? isZh
+          ? "自助开通按量包 / Pro / Team"
+          : "Self-serve upgrade: Pro, Credit Pack & Team"
+        : isZh
+          ? "自助开通已上线方案 · 其余方案预约"
+          : "Instant checkout · Waitlist for upcoming plans";
+    }
     if (wlDesc) {
-      wlDesc.textContent = isZh
-        ? "支持 Stripe 银行卡、支付宝与微信支付自助结账；如需多席位对公发票，可在下方留言。"
-        : "Instant self-serve checkout via Stripe, or leave a note below for multi-seat invoicing.";
+      wlDesc.textContent = allCoreSkusLive
+        ? isZh
+          ? "支持 Stripe 自助结账，付款完成后额度与单次字数上限立即生效。"
+          : "Instant self-serve checkout via Stripe. Credits and character limits unlock immediately."
+        : isZh
+          ? "上方按钮支持自助结账；其余尚未开放的方案可在下方登记通知。"
+          : "Use the buttons below for instant checkout, or leave your email for plans not yet open.";
     }
     if (selfServeStrip) {
       const stripItems = isZh
@@ -5870,16 +5837,26 @@ function syncBillingSurfaceUi() {
             hasSku("pro")
               ? `<button type="button" class="${hasSku("credits") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="pro">Pro 月付（$12）</button>`
               : "",
-            hasSku("pro_yearly") ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-wl-checkout="pro_yearly">Pro 年付（$108·省25%）</button>` : "",
-            hasSku("team") ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-wl-checkout="team">Team（$29/席位）</button>` : "",
+            hasSku("pro_yearly")
+              ? `<button type="button" class="${hasSku("credits") || hasSku("pro") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="pro_yearly">Pro 年付（$108·省25%）</button>`
+              : "",
+            hasSku("team")
+              ? `<button type="button" class="${hasSku("credits") || hasProAny ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="team">Team（$29/席位）</button>`
+              : "",
           ]
         : [
             hasSku("pro")
               ? `<button type="button" class="btn-primary" style="min-height:32px;padding:5px 12px;font-size:0.8rem;" data-wl-checkout="pro">Pro Monthly ($12)</button>`
               : "",
-            hasSku("pro_yearly") ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-wl-checkout="pro_yearly">Pro Annual ($108)</button>` : "",
-            hasSku("credits") ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-wl-checkout="credits">800 Credits ($10)</button>` : "",
-            hasSku("team") ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-wl-checkout="team">Team ($29/seat)</button>` : "",
+            hasSku("pro_yearly")
+              ? `<button type="button" class="${hasSku("pro") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="pro_yearly">Pro Annual ($108)</button>`
+              : "",
+            hasSku("credits")
+              ? `<button type="button" class="${hasProAny ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="credits">800 Credits ($10)</button>`
+              : "",
+            hasSku("team")
+              ? `<button type="button" class="${hasProAny || hasSku("credits") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" data-wl-checkout="team">Team ($29/seat)</button>`
+              : "",
           ];
       const stripHtml = stripItems.filter(Boolean).join("");
       selfServeStrip.hidden = !stripHtml;
@@ -5891,6 +5868,7 @@ function syncBillingSurfaceUi() {
       });
     }
   } else {
+    if (wlForm) wlForm.hidden = false;
     if (wlHeading) wlHeading.textContent = I18N[currentLang]?.["cloud.wlTitle"] || (isZh ? "预约 Pro / 按量包 / Team" : "Join Pro / Credit Pack / Team waitlist");
     if (wlDesc) {
       wlDesc.textContent =
@@ -5944,6 +5922,11 @@ function renderCloudAccountState() {
     }
     if (upgradeLinkEl) {
       upgradeLinkEl.hidden = !(active.plan === "free" && rem <= 5);
+      upgradeLinkEl.textContent = hasAnySelfServeBillingSku()
+        ? isZh
+          ? "额度偏低 · 自助充值 ↓"
+          : "Low credits · upgrade / top up ↓"
+        : I18N[currentLang]?.["ai.lowCreditLink"] || (isZh ? "额度偏低 · 预约扩容 ↓" : "Low credits · join waitlist ↓");
     }
     if (wlEmailEl && active.email && !wlEmailEl.value.trim()) {
       wlEmailEl.value = active.email;
@@ -6306,10 +6289,9 @@ async function renderAccountHub() {
         : isZh
           ? "Office 原排版导出不限次"
           : "Unlimited Office exports";
-    const billingLive = Boolean(cloudSessionState.billing?.enabled);
-    const skus = cloudSessionState.billing?.availableSkus || {};
-    const hasSku = (k) => skus[k] !== false;
-    const portalReady = Boolean(sub.hasCustomerPortal && (cloudSessionState.billing?.portalEnabled ?? billingLive));
+    const billingLive = hasAnySelfServeBillingSku();
+    const hasSku = isBillingSkuAvailable;
+    const portalReady = Boolean(sub.hasCustomerPortal && (cloudSessionState.billing?.portalEnabled ?? cloudSessionState.billing?.enabled));
     const periodEndDay = sub.currentPeriodEnd ? String(sub.currentPeriodEnd).slice(0, 10) : "";
 
     let subStatusHtml = "";
@@ -6372,7 +6354,10 @@ async function renderAccountHub() {
             isZh ? "管理账单与发票" : "Manage billing & invoices"
           }</button>`
         : "";
-      planActionsHtml = `<div class="quick-actions" style="margin-top:8px;">${upgradeBtns}${portalBtn}</div>`;
+      planActionsHtml =
+        upgradeBtns || portalBtn
+          ? `<div class="quick-actions" style="margin-top:8px;">${upgradeBtns}${portalBtn}</div>`
+          : "";
     } else {
       planActionsHtml = `<div class="quick-actions" style="margin-top:8px;">
         <a href="#cloud-waitlist-box" class="ctrl-btn ctrl-btn-sm" style="text-decoration:none;">${
@@ -7375,9 +7360,8 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
   if (!panel) return;
   const isZh = currentLang === "zh";
   const active = getActiveCloudAccount();
-  const billingLive = Boolean(cloudSessionState.billing?.enabled);
-  const skus = cloudSessionState.billing?.availableSkus || {};
-  const hasSku = (k) => skus[k] !== false;
+  const billingLive = hasAnySelfServeBillingSku();
+  const hasSku = isBillingSkuAvailable;
 
   const titleByReason = {
     office_export_upgrade_required: isZh
@@ -7400,11 +7384,27 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
         ? "本月云端免费额度已用完（本地离线检查仍永久免费）"
         : "Monthly cloud credits used up (local checks stay unlimited)");
 
-  const capabilityLead = isZh
+  const waitlistCapabilityLead = isZh
     ? "$10 按量包（800 额度·不过期）或 Pro（$12/月）均可同时解锁不限次 Word/PPT 原排版导出、50,000 字长文与 20 份文风卡："
     : "Either the $10 Credit Pack (800 non-expiring credits) or Pro ($12/mo) unlocks unlimited Word/PPT exports, 50,000 chars/call, and 20 voice cards:";
 
   if (billingLive) {
+    const liveOfferNames = [];
+    if (hasSku("credits")) {
+      liveOfferNames.push(isZh ? "$10 按量包（800 额度·不过期）" : "the $10 Credit Pack (800 non-expiring credits)");
+    }
+    if (hasSku("pro")) {
+      liveOfferNames.push(isZh ? "Pro（$12/月）" : "Pro ($12/mo)");
+    } else if (hasSku("pro_yearly")) {
+      liveOfferNames.push(isZh ? "Pro 年付（$108/年）" : "Pro Annual ($108/yr)");
+    }
+    if (liveOfferNames.length === 0 && hasSku("team")) {
+      liveOfferNames.push(isZh ? "Team（$29/席位）" : "Team ($29/seat)");
+    }
+    const voiceCapDesc = !hasSku("credits") && !hasSku("pro") && !hasSku("pro_yearly") && hasSku("team") ? "50" : "20";
+    const liveCapabilityLead = isZh
+      ? `${liveOfferNames.join(" 或 ")}可解锁不限次 Word/PPT 原排版导出、50,000 字长文与 ${voiceCapDesc} 份文风卡：`
+      : `Choosing ${liveOfferNames.join(" or ")} unlocks unlimited Word/PPT exports, 50,000 chars/call, and ${voiceCapDesc} voice cards:`;
     const creditsLead = (isZh || reasonCode === "office_export_upgrade_required") && hasSku("credits");
     const actionBtns = (creditsLead
       ? [
@@ -7416,6 +7416,11 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
           hasSku("pro")
             ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-inline-checkout="pro">${
                 isZh ? "升级 Pro（$12/月 · 1,500 额度）" : "Upgrade to Pro ($12/mo · 1,500 cr)"
+              }</button>`
+            : "",
+          hasSku("pro_yearly")
+            ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-inline-checkout="pro_yearly">${
+                isZh ? "Pro 年付（$108/年）" : "Pro Annual ($108/yr)"
               }</button>`
             : "",
           hasSku("team")
@@ -7430,13 +7435,24 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
                 isZh ? "升级 Pro（$12/月 · 1,500 额度）" : "Upgrade to Pro ($12/mo · 1,500 cr)"
               }</button>`
             : "",
+          hasSku("pro_yearly")
+            ? `<button type="button" class="${hasSku("pro") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" ${
+                hasSku("pro") ? "" : 'style="min-height:32px;padding:5px 12px;font-size:0.8rem;"'
+              } data-inline-checkout="pro_yearly">${
+                isZh ? "Pro 年付（$108/年）" : "Pro Annual ($108/yr)"
+              }</button>`
+            : "",
           hasSku("credits")
-            ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-inline-checkout="credits">${
+            ? `<button type="button" class="${hasSku("pro") || hasSku("pro_yearly") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" ${
+                hasSku("pro") || hasSku("pro_yearly") ? "" : 'style="min-height:32px;padding:5px 12px;font-size:0.8rem;"'
+              } data-inline-checkout="credits">${
                 isZh ? "买按量包（$10 / 800 额度 · 不过期）" : "Buy 800 Credits ($10 · never expires)"
               }</button>`
             : "",
           hasSku("team")
-            ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-inline-checkout="team">${
+            ? `<button type="button" class="${hasSku("pro") || hasSku("pro_yearly") || hasSku("credits") ? "ctrl-btn ctrl-btn-sm" : "btn-primary"}" ${
+                hasSku("pro") || hasSku("pro_yearly") || hasSku("credits") ? "" : 'style="min-height:32px;padding:5px 12px;font-size:0.8rem;"'
+              } data-inline-checkout="team">${
                 isZh ? "Team（$29/席位）" : "Team ($29/seat)"
               }</button>`
             : "",
@@ -7450,7 +7466,7 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
       </div>
       ${message ? `<p class="ai-error-msg">${escapeHtmlSafe(message)}</p>` : ""}
       <div class="upgrade-box">
-        <p style="margin:0 0 8px;font-size:0.82rem;color:var(--ink-2);">${capabilityLead}</p>
+        <p style="margin:0 0 8px;font-size:0.82rem;color:var(--ink-2);">${liveCapabilityLead}</p>
         <div class="quick-actions">${actionBtns}</div>
       </div>
     `;
@@ -7472,7 +7488,7 @@ function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits"
     </div>
     ${message ? `<p class="ai-error-msg">${escapeHtmlSafe(message)}</p>` : ""}
     <div class="upgrade-box">
-      <p style="margin:0 0 8px;font-size:0.82rem;color:var(--ink-2);">${capabilityLead}</p>
+      <p style="margin:0 0 8px;font-size:0.82rem;color:var(--ink-2);">${waitlistCapabilityLead}</p>
       <form id="inline-upgrade-waitlist-form" class="cloud-inline-form">
         <select id="inline-wl-plan" class="pack-select" aria-label="${isZh ? "选择方案" : "Select plan"}">
           <option value="credits" ${isZh ? "selected" : ""}>${isZh ? "按量包（$10 / 800 额度 · 不过期）" : "PAYGO ($10 / 800 credits · never expires)"}</option>

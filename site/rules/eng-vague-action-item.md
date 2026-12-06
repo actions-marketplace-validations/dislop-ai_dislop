@@ -9,9 +9,9 @@ family: evidence/actionability
 
 # Rule: `eng-vague-action-item`
 
-- Pack: [`engineering-spec`](../packs/engineering-spec.md) · Tier: `taste` · Severity: `info`
+- Workbench preset: [`engineering-spec`](/packs/engineering-spec.md) · Tier: `taste` · Severity: `info`
 - Modalities: `markdown, text, docx`
-- Human anchor: https://dislop.com/#rule-eng-vague-action-item
+- Human page: https://dislop.com/rules/eng-vague-action-item/ · Workbench anchor: https://dislop.com/#rule-eng-vague-action-item
 
 ## What It Catches
 - EN: Wishful action item lacks a concrete target component, threshold, owner, or due date.
@@ -21,10 +21,15 @@ family: evidence/actionability
 - EN: Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.
 - ZH: 改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。
 
+## CLI status (v1.3.2)
+- EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
+- ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
+
 ## Exemplar (Reference Data)
 
 ```text
-bad:  - [ ] 加强监控与告警。
+bad:  事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。
+- [ ] 加强监控与告警。
 trap: - [ ] 全面排查并持续跟进线上隐患。
-good: - [ ] 给 `checkout-api` 增加 P99 > 400ms 持续 3 分钟告警并接入值班群（负责人：李工，11 月 30 日前完成）。
+good: - [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。
 ```

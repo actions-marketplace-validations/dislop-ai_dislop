@@ -416,7 +416,7 @@ dislop check slop-samples/zh-CN.md --engine local --format agent
 
 </details>
 
-适配 `dislop.report/1` 的官方云端引擎（`--engine cloud`）仍在建设中，目前可直接使用 `--engine byok` 或 `--engine local`。
+官方云端引擎（`--engine cloud`，配合 `dislop login`）现已支持 `dislop.report/1` 结构化返回，也可按需选用 `--engine byok` 或 `--engine local`。
 
 ## CLI 命令参考
 

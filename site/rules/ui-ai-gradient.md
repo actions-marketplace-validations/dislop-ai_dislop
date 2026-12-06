@@ -9,9 +9,9 @@ family: ui/slop-chrome
 
 # Rule: `ui-ai-gradient`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `html, css, jsx, svg, pdf`
-- Human anchor: https://dislop.com/#rule-ui-ai-gradient
+- Human page: https://dislop.com/rules/ui-ai-gradient/ · Workbench anchor: https://dislop.com/#rule-ui-ai-gradient
 
 ## What It Catches
 - EN: Default purple/indigo-to-pink generator gradient or gradient-clipped display headline.
@@ -20,6 +20,9 @@ family: ui/slop-chrome
 ## Deletion Test
 - EN: Replace decorative neon gradients with solid surface tokens, crisp 1px rules, and typographic contrast.
 - ZH: 去掉装饰性霓虹渐变，改用克制的纯色纸面令牌、1px 结构分界线与字重对比。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: deterministic · `common/modality/web-ui/gradient-text-headline` (Suggestion, moderate) · `npx --yes dislop check page.html --pack common/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)
 

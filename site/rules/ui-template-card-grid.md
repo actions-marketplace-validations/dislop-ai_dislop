@@ -9,9 +9,9 @@ family: ui/slop-chrome
 
 # Rule: `ui-template-card-grid`
 
-- Pack: [`deck-and-ui`](../packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`deck-and-ui`](/packs/deck-and-ui.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `html, jsx`
-- Human anchor: https://dislop.com/#rule-ui-template-card-grid
+- Human page: https://dislop.com/rules/ui-template-card-grid/ · Workbench anchor: https://dislop.com/#rule-ui-template-card-grid
 
 ## What It Catches
 - EN: Stock generator UI boilerplate: tinted rounded-square icon tiles (>= 3), fake macOS 3-dot window chrome, or sequential `01`/`02`/`03` eyebrow kickers.
@@ -20,6 +20,9 @@ family: ui/slop-chrome
 ## Deletion Test
 - EN: Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.
 - ZH: 删去假窗口圆点、编号眉题和马卡龙图标块，靠真实小标题和对齐建立网格秩序。
+
+## CLI status (v1.3.2)
+- EN and ZH examples: browser workbench only · no v1.3.2 CLI rule
 
 ## Exemplar (Reference Data)
 

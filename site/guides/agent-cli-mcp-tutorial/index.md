@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-06
 version: 1.3.2
 ---
 
 # Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions
 
-> The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline `dislop check` CLI locally or on `--changed` PR lines. For office agents without local shells, connect `https://dislop.com/mcp`.
+> The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline `dislop check` CLI locally or on files changed in a PR (`--since`). For office agents without local shells, connect `https://dislop.com/mcp`.
 
 Open-source maintainers have moved from complaining about AI slop to shutting down intake channels: Ghostty added `AI_POLICY.md` requiring pre-approved issues and tool disclosure, tldraw began auto-closing external PRs in January 2026, and CodeRabbit found AI-generated PRs carry roughly 1.7x more issues than human PRs.
 
@@ -40,27 +40,26 @@ Read https://dislop.com/llms.txt and follow its writing and design anti-slop rul
 
 ### Connect Official Cloud MCP (`mcp.json`)
 
-Auto-discovery metadata is published at `https://dislop.com/.well-known/mcp/server-card.json`. `dislop_check`, `dislop_verify`, and `dislop_rules` run at 0 credits without login; OAuth 2.1 or a free Bearer token unlocks 30 monthly credits for cloud review and rewrite tools.
+Auto-discovery metadata is published at `https://dislop.com/.well-known/mcp/server-card.json`. `dislop_check`, `dislop_verify`, and `dislop_rules` run at 0 credits without login, so the minimal config needs no token. Hosted calls send the submitted text to dislop.com, including 0-credit checks, so keep confidential files on the local CLI.
 
 ```json
 {
   "mcpServers": {
     "dislop": {
       "type": "http",
-      "url": "https://dislop.com/mcp",
-      "headers": {
-        "Authorization": "Bearer dslp_YOUR_FREE_TOKEN"
-      }
+      "url": "https://dislop.com/mcp"
     }
   }
 }
 ```
 
-![Coding Agent + CI loop: loading pure-Markdown SKILL.md, gating PR diff with exit 1, and running dislop verify](demo:agent-workflow)
+For 30 monthly credits on cloud review and rewrite tools, set `"url": "https://dislop.com/mcp/oauth"` on hosts that support OAuth 2.1, or keep `/mcp` and add `"headers": { "Authorization": "Bearer dslp_..." }` with a free token.
+
+![Coding Agent + CI loop: loading pure-Markdown SKILL.md, gating PR diff with exit 1, and running dislop verify](/assets/demos/agent-workflow-en-v2-poster.png)
 
 ## 3. Gate pull requests incrementally in GitHub Actions
 
-Start with `--changed` and `--fail-on error` so CI blocks hard AI leftovers without noise on untouched legacy files:
+Start with `--since` and `--fail-on error` so CI blocks hard AI leftovers without noise on untouched legacy files:
 
 ```yaml
 name: dislop-gate
@@ -79,13 +78,15 @@ jobs:
           format: sarif
 ```
 
-For RFCs, PR descriptions, and incident postmortems, add explicit Packs alongside `.dislop.json` per-glob `overrides`:
+For RFCs, PR descriptions, and incident postmortems, add `--genre tech-doc`. Offline, the tech-doc pack flags unsourced attribution, unanchored multipliers, and absolute reliability claims. Diff-parroting PR summaries, shallow "human error" root causes, and ownerless action items are prompt rules in the same pack, so they need a model (`--engine byok` or `--engine local`):
 
 ```bash
-npx --yes dislop check docs/ postmortems/ --pack common/core/artifact-qa,en/core/prose --no-llm --fail-on warning
+npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning
 ```
 
-![dislop CLI offline check failing with exit code 1 on draft and passing with exit code 0 after cleanup](demo:cli-check)
+To keep this per directory instead of on the command line, set `genre` in a `.dislop.json` `overrides` entry for those paths.
+
+![dislop CLI offline check failing with exit code 1 on draft and passing with exit code 0 after cleanup](/assets/demos/cli-check-en-v2-poster.png)
 
 ## FAQ
 
@@ -95,7 +96,7 @@ They solve different halves of the loop. The Markdown Skill prevents clichés wh
 
 ### Will adding dislop to CI fail on legacy documentation?
 
-No, if you pass --changed origin/main --fail-on error. That checks only modified lines for hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.
+No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.
 
 ### Should confidential repositories use the Cloud MCP endpoint?
 

@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 version: 1.3.2
-snapshot: 2026-12-02
+snapshot: 2026-12-06
 ---
 
 # auth.md
@@ -13,7 +13,7 @@ Connect to https://dislop.com/mcp with zero setup for free checks, or register v
 
 ## Step 1 — Free Tools Without Sign-In (0 Credits)
 
-Calling `dislop_check`, `dislop_verify`, or `dislop_rules` on https://dislop.com/mcp requires no Bearer token or OAuth registration. These deterministic checks return structured `dislop.findings/1` diagnostics immediately.
+Calling `dislop_check`, `dislop_verify`, or `dislop_rules` on https://dislop.com/mcp requires no Bearer token or OAuth registration. These deterministic checks process the submitted text in memory without storing it and return structured `dislop.findings/1` diagnostics immediately. For strict zero-network environments, use the local CLI or stdio MCP in Step 5 instead.
 
 ## Step 2 — Discover OAuth 2.1 & `agent_auth` Metadata
 
@@ -46,7 +46,7 @@ For scripts or CLI wrappers, sign in at https://dislop.com/#cloud-token-box via 
 
 ## Step 5 — Offline Local Alternative (Zero Network)
 
-Run all 16 built-in modular Packs (5 core, 6 modality, 6 genre) and the Fact Gate locally with no sign-in or uploads:
+Run all 17 built-in modular Packs (5 core, 6 modality, 6 genre) and the Fact Gate locally with no sign-in or uploads:
 
 ```bash
 npx --yes dislop check . --no-llm --format agent

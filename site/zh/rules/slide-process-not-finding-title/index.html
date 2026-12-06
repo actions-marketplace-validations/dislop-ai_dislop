@@ -43,7 +43,7 @@
       "headline": "汇报标题只写“关于……的分析” (slide-process-not-finding-title)",
       "description": "如果听众只扫一眼标题，最该记住哪一个结论或变化数字？直接拿那句话当标题。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-22",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">汇报标题只写“关于……的分析”</h1>
           <div class="article-meta">
             <span><code>slide-process-not-finding-title</code></span>
-            <span>管理汇报 (<code>executive-deck</code>)</span>
+            <span>工作台场景：管理汇报 (<code>executive-deck</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>markdown, pptx</code></span>
             <a href="../../../rules/slide-process-not-finding-title.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>如果听众只扫一眼标题，最该记住哪一个结论或变化数字？直接拿那句话当标题。</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>命令行状态（v1.3.2）：</strong>仅工作台。浏览器工作台会把这种写法作为启发式提示标出；v1.3.2 命令行没有对应规则，所以本页不给命令。在 <code>.pptx</code> 文件里，提示词规则 <code>zh/modality/slide-deck/vague-slide-headline</code> 会检查没写结论的页标题。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,7 +146,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>## 关于三季度新客首周流失率（34% 降至 19%）的分析汇报</code></pre>
@@ -161,10 +162,6 @@
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 去掉“关于……的分析汇报”外壳，直接把“34% 降至 19%”当标题。</p>
-
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/modality/slide-deck,zh/modality/slide-deck --no-llm</code></pre>
 
         <h2>相关教程</h2>
 <div class="related-strip">
@@ -200,7 +197,7 @@ npx --yes dislop check . --pack common/modality/slide-deck,zh/modality/slide-dec
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

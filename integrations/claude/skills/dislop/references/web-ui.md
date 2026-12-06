@@ -1,7 +1,7 @@
 # Web UI, Components & Interface Copy
 
 Scope: Web pages, CSS, HTML, JSX/TSX components, dashboards, and browser interface copy.
-CLI check: `dislop check <dir> --format agent` (do not pass `--pack web-ui` alone, which replaces default packs and skips `common/core/artifact-qa` dead-link checks).
+CLI check: `dislop check <dir> --format agent` (do not pass `--pack common/modality/web-ui` alone, which replaces default packs and skips `common/core/artifact-qa` dead-link checks).
 
 ## Rules & Fixes
 

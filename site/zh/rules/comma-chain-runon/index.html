@@ -43,7 +43,7 @@
       "headline": "五连逗号一逗到底长句 (comma-chain-runon)",
       "description": "拆成 2 到 3 句主干清晰的短句，顺手删掉凑排比的空分句。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">五连逗号一逗到底长句</h1>
           <div class="article-meta">
             <span><code>comma-chain-runon</code></span>
-            <span>工作文档 (<code>business-brief</code>)</span>
+            <span>工作台场景：工作文档 (<code>business-brief</code>)</span>
             <span class="sev-tag sev-info">轻提示</span>
             <span><code>markdown, text, html, docx</code></span>
             <a href="../../../rules/comma-chain-runon.md">Markdown 规则卡</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>拆成 2 到 3 句主干清晰的短句，顺手删掉凑排比的空分句。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="zh/genre/essay/comma-chain-runon"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>zh/genre/essay/comma-chain-runon</code>（提醒，moderate）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -145,10 +146,10 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>通过建立跨部门沟通机制，明确周二评审与周五发版节点，优化内部评审流程，加强文档沉淀管理，完善接口超时预警体系，同步推进自动化落地，我们让团队交付过程更稳。</code></pre>
+            <pre><code>通过建立健全跨部门的常态化沟通协调机制，进一步明确每周二评审与每周五发版两个关键节点，持续优化内部评审流程的各个环节，切实加强各类文档的沉淀与管理工作，不断完善核心接口的超时预警体系，同步推进自动化检查的全面落地，我们最终让整个团队的交付过程变得更加平稳可控。</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">换了种 AI 味</div>
@@ -162,11 +163,10 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 千分位数字逗号（如 1,200、4,800）会自动排除，不计入分句逗号。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>draft.md</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack zh/genre/essay --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
-        
         <h2>同场景其他规则（business-brief）</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-throat-clearing-opener/"><code>en-throat-clearing-opener</code> · 英文铺垫开场白</a>
@@ -204,7 +204,7 @@ npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

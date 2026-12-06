@@ -9,7 +9,7 @@ Use when reviewing or cleaning frontend components, landing pages, dashboards, o
 
 ## Workflow
 
-1. Run the multi-modal UI & artifact check (omit `--pack web-ui` alone so default `common/core/artifact-qa` dead-link checks still run):
+1. Run the multi-modal UI & artifact check (omit `--pack common/modality/web-ui` alone so default `common/core/artifact-qa` dead-link checks still run):
    ```bash
    npx --yes dislop check <ui-dir-or-file> --format agent
    ```

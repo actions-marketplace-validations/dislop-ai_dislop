@@ -43,7 +43,7 @@
       "description": "How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -104,7 +104,7 @@
           "name": "Will adding dislop to CI fail on legacy documentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, if you pass --changed origin/main --fail-on error. That checks only modified lines for hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons."
+            "text": "No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons."
           }
         },
         {
@@ -159,13 +159,13 @@
           <h1 class="lead-heading" style="max-width:30ch;">Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions</h1>
           <div class="article-meta">
             <span>Setup &amp; CI</span>
-            <span>Updated 2026-11-23</span>
+            <span>Updated 2026-12-06</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline <code>dislop check</code> CLI locally or on <code>--changed</code> PR lines. For office agents without local shells, connect <code>https://dislop.com/mcp</code>.</p>
+            <p>The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline <code>dislop check</code> CLI locally or on files changed in a PR (<code>--since</code>). For office agents without local shells, connect <code>https://dislop.com/mcp</code>.</p>
           </div>
         </header>
 
@@ -198,19 +198,18 @@
 
 <h3 id="connect-official-cloud-mcp-mcpjson">Connect Official Cloud MCP (<code>mcp.json</code>)</h3>
 
-<p>Auto-discovery metadata is published at <code>https://dislop.com/.well-known/mcp/server-card.json</code>. <code>dislop_check</code>, <code>dislop_verify</code>, and <code>dislop_rules</code> run at 0 credits without login; OAuth 2.1 or a free Bearer token unlocks 30 monthly credits for cloud review and rewrite tools.</p>
+<p>Auto-discovery metadata is published at <code>https://dislop.com/.well-known/mcp/server-card.json</code>. <code>dislop_check</code>, <code>dislop_verify</code>, and <code>dislop_rules</code> run at 0 credits without login, so the minimal config needs no token. Hosted calls send the submitted text to dislop.com, including 0-credit checks, so keep confidential files on the local CLI.</p>
 
 <pre><code class="language-json">{
   &quot;mcpServers&quot;: {
     &quot;dislop&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://dislop.com/mcp&quot;,
-      &quot;headers&quot;: {
-        &quot;Authorization&quot;: &quot;Bearer dslp_YOUR_FREE_TOKEN&quot;
-      }
+      &quot;url&quot;: &quot;https://dislop.com/mcp&quot;
     }
   }
 }</code></pre>
+
+<p>For 30 monthly credits on cloud review and rewrite tools, set <code>&quot;url&quot;: &quot;https://dislop.com/mcp/oauth&quot;</code> on hosts that support OAuth 2.1, or keep <code>/mcp</code> and add <code>&quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer dslp_...&quot; }</code> with a free token.</p>
 
 <figure class="guide-demo" data-demo-card="agent-workflow" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v2">
           <div class="demo-media">
@@ -232,7 +231,7 @@
 
 <h2 id="3-gate-pull-requests-incrementally-in-github-actions">3. Gate pull requests incrementally in GitHub Actions</h2>
 
-<p>Start with <code>--changed</code> and <code>--fail-on error</code> so CI blocks hard AI leftovers without noise on untouched legacy files:</p>
+<p>Start with <code>--since</code> and <code>--fail-on error</code> so CI blocks hard AI leftovers without noise on untouched legacy files:</p>
 
 <pre><code class="language-yaml">name: dislop-gate
 on: [pull_request]
@@ -249,9 +248,9 @@ jobs:
           fail-on: error
           format: sarif</code></pre>
 
-<p>For RFCs, PR descriptions, and incident postmortems, add <code>--pack engineering-spec</code> to catch diff-parroting (<code>eng-pr-diff-parrot</code>), shallow <code>&quot;human error&quot;</code> root causes (<code>eng-shallow-root-cause</code>), and ownerless action items (<code>eng-vague-action-item</code>):</p>
+<p>For RFCs, PR descriptions, and incident postmortems, add <code>--genre tech-doc</code>. Offline, the tech-doc pack flags unsourced attribution, unanchored multipliers, and absolute reliability claims. Diff-parroting PR summaries, shallow <code>&quot;human error&quot;</code> root causes, and ownerless action items are prompt rules in the same pack, so they need a model (<code>--engine byok</code> or <code>--engine local</code>):</p>
 
-<pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --pack common/core/artifact-qa,en/core/prose --no-llm --fail-on warning</code></pre>
+<pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning</code></pre>
 
 <figure class="guide-demo" data-demo-card="cli-check" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v2">
           <div class="demo-media">
@@ -278,7 +277,7 @@ jobs:
           </div>
           <div class="faq-item">
             <h3>Will adding dislop to CI fail on legacy documentation?</h3>
-            <p>No, if you pass --changed origin/main --fail-on error. That checks only modified lines for hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.</p>
+            <p>No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.</p>
           </div>
           <div class="faq-item">
             <h3>Should confidential repositories use the Cloud MCP endpoint?</h3>
@@ -309,8 +308,11 @@ jobs:
           <li><a href="https://github.com/tldraw/tldraw/issues/7695" target="_blank" rel="noopener">tldraw: Stay away from my trash! (Issue #7695)</a> — January 2026 policy auto-closing external pull requests in response to a surge of unreviewed AI-generated PRs.</li>
           <li><a href="https://developers.google.com/tech-writing" target="_blank" rel="noopener">Google Technical Writing Courses</a> — Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#surfaces">Set up the Skill, CLI or MCP →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">Copy</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try in workbench →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) — How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
@@ -345,7 +347,7 @@ jobs:
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

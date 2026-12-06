@@ -9,9 +9,9 @@ family: deck/headline
 
 # Rule: `slide-process-not-finding-title`
 
-- Pack: [`executive-deck`](../packs/executive-deck.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`executive-deck`](/packs/executive-deck.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, pptx`
-- Human anchor: https://dislop.com/#rule-slide-process-not-finding-title
+- Human page: https://dislop.com/rules/slide-process-not-finding-title/ · Workbench anchor: https://dislop.com/#rule-slide-process-not-finding-title
 
 ## What It Catches
 - EN: Topic-label headline names the work done ('Analysis of X') instead of stating the finding.
@@ -20,6 +20,10 @@ family: deck/headline
 ## Deletion Test
 - EN: Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.
 - ZH: 如果听众只扫一眼标题，最该记住哪一个结论或变化数字？直接拿那句话当标题。
+
+## CLI status (v1.3.2)
+- EN example: browser workbench only · no v1.3.2 CLI rule (related prompt rule `en/modality/slide-deck/vague-slide-headline`)
+- ZH example: browser workbench only · no v1.3.2 CLI rule (related prompt rule `zh/modality/slide-deck/vague-slide-headline`)
 
 ## Exemplar (Reference Data)
 

@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-24
+updated: 2026-12-06
 version: 1.3.2
 ---
 
@@ -82,7 +82,7 @@ npx --yes dislop check . --no-llm --format agent
 npx --yes dislop verify --git HEAD draft.md
 ```
 
-**Caveats**: This run tests `30` tasks (`15` EN + `15` ZH) on a single model (`gemini-3.5-flash`). At `n = 15` per language, Wilson 95% confidence intervals are wide (`14/15 = 93.3%` spans `[70.2%, 98.8%]`). Upstream `SKILL.md` prompts were evaluated unmodified as published on 2026-11-23. See [ECOSYSTEM-BENCHMARK.md](https://github.com/dislop-ai/dislop/blob/main/benchmarks/ECOSYSTEM-BENCHMARK.md) for the raw run log.
+**Caveats**: This run tests `30` tasks (`15` EN + `15` ZH) on a single model (`gemini-3.5-flash`). At `n = 15` per language, Wilson 95% confidence intervals are wide (`14/15 = 93.3%` spans `[70.2%, 98.8%]`). Upstream `SKILL.md` prompts were evaluated unmodified as published on 2026-11-23. See [ECOSYSTEM-BENCHMARK.md](https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.md) for the raw run log.
 
 ## FAQ
 
@@ -96,7 +96,7 @@ Across all 30 benchmark tasks and 6 clean human-written controls, pairing a styl
 
 ### How can I reproduce or verify these numbers locally?
 
-Clone the dislop repository and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline.
+Check out commit 2c5cb6f of the dislop repository (the benchmark scripts are not on main) and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline.
 
 ## References
 

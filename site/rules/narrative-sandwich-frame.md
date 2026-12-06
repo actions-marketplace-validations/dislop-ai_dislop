@@ -9,9 +9,9 @@ family: structure/narrative-frame
 
 # Rule: `narrative-sandwich-frame`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-narrative-sandwich-frame
+- Human page: https://dislop.com/rules/narrative-sandwich-frame/ · Workbench anchor: https://dislop.com/#rule-narrative-sandwich-frame
 
 ## What It Catches
 - EN: Macro-trend opener, future-facing closer, or dense transition-marker cluster ('Furthermore/Moreover/Additionally') follows the stock LLM essay sandwich.
@@ -20,6 +20,10 @@ family: structure/narrative-frame
 ## Deletion Test
 - EN: Cut the opening trend preamble and closing cheerleading; start on the concrete fact or decision and end on the next action or limit.
 - ZH: 切掉开头趋势帽和结尾展望帽，直接从具体事实或改动起笔，在下一步动作或边界条件处收束。
+
+## CLI status (v1.3.2)
+- EN example: semantic, needs a model · prompt rule `en/core/prose/hollow-transition` · `npx --yes dislop check draft.md --pack en/core/prose --engine byok`
+- ZH example: semantic, needs a model · prompt rule `zh/core/prose/hollow-transition` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 
 ## Exemplar (Reference Data)
 

@@ -9,9 +9,9 @@ family: punctuation/rhetorical-qa
 
 # Rule: `rhetorical-qa-cadence`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-rhetorical-qa-cadence
+- Human page: https://dislop.com/rules/rhetorical-qa-cadence/ · Workbench anchor: https://dislop.com/#rule-rhetorical-qa-cadence
 
 ## What It Catches
 - EN: Formulaic self-answered rhetorical question ('Why...? Because...' / 'The result?') mimics LLM blog hooks.
@@ -20,6 +20,10 @@ family: punctuation/rhetorical-qa
 ## Deletion Test
 - EN: Delete the staged question and state the cause-and-effect directly in one sentence.
 - ZH: 删掉摆拍式设问，直接在一句话里写出原因与结果。
+
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/core/prose/rhetorical-self-qa` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
+- ZH example: semantic, needs a model · prompt rule `zh/core/prose/rhetorical-self-qa` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 
 ## Exemplar (Reference Data)
 

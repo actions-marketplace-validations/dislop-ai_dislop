@@ -43,7 +43,7 @@
       "description": "为什么只禁“抓手”“赋能”会把文章改成“不是 A，而是 B”反转腔，以及如何用四步删除测试写出干净的中文工作文档与长文。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -160,7 +160,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话</h1>
           <div class="article-meta">
             <span>写作与改稿</span>
-            <span>更新于 2026-11-23</span>
+            <span>更新于 2026-12-06</span>
             <span>7 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -233,7 +233,7 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
 
 <h2 id="3-长文写作不靠后改靠先换骨架">3. 长文写作不靠后改，靠先换骨架</h2>
 
-<p>除了事后用检查工具把关，动笔前就可以避免所有稿子长成一个模板。Zhang 等人（2025，<a href="https://arxiv.org/abs/2510.01171" target="_blank" rel="noopener">arXiv:2510.01171</a>）提出的 Verbalized Sampling 思路，本质上是打破单一“最像答案”的起手式。写中文工作文稿或随笔时，可以根据文体挑四种具体骨架，而不用默认“背景—意义—优势—展望”四件套：</p>
+<p>除了事后用检查工具把关，动笔前就可以避免所有稿子长成一个模板。Zhang 等人（2025，<a href="https://arxiv.org/abs/2510.01171" target="_blank" rel="noopener">arXiv:2510.01171</a>）提出的 Verbalized Sampling 思路，本质上是打破单一“最像答案”的起手式。写中文工作文稿或随笔时，可以根据文体挑四种具体骨架，而不用默认“背景 → 意义 → 优势 → 展望”四件套：</p>
 
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>骨架名称</th><th>行文顺序</th></tr></thead><tbody>
 <tr><td>决策记录</td><td>一句话结论 → 实测样本与指标 → 已知限制 → 下一步负责人与时间</td></tr>
@@ -244,7 +244,7 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
 
 <p>如果想把整套中文规则直接跑在自己手头的 Markdown 或 Word 上，在终端运行：</p>
 
-<pre><code class="language-bash">npx --yes dislop check draft.md --pack business-brief --lang zh</code></pre>
+<pre><code class="language-bash">npx --yes dislop check draft.md --no-llm</code></pre>
 <h2 id="faq">常见问题</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -286,8 +286,11 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
           <li><a href="https://github.com/hylarucoder/ai-flavor-remover" target="_blank" rel="noopener">hylarucoder/ai-flavor-remover: 中文长文与文档去 AI 味规则集</a> — 1,208 星标（2026-11-21 快照）；按中文常见长文结构归纳套路开头、自问自答和道德升华结尾。</li>
           <li><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7569AD3A7E05397BE0A0AB82A" target="_blank" rel="noopener">GB/T 15834—2011 标点符号用法（国家标准全文公开系统）</a> — 规定中文正文应使用全角中文标点、控制感叹号与破折号使用边界，为中文文档排查半角标点混用和破折号过密提供客观依据。</li>
         </ul>
+<div class="guide-cta-bar">
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#try=negation-pivot-frame">在工作台试查“不是 A，而是 B” →</a>
+          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">复制</button></span>
+        </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">去工作台试查 →</a>
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话](https://dislop.com/zh/guides/remove-ai-slop-writing/) — 为什么只禁“抓手”“赋能”会把文章改成“不是 A，而是 B”反转腔，以及如何用四步删除测试写出干净的中文工作文档与长文。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
@@ -322,7 +325,7 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

@@ -9,9 +9,9 @@ family: frame/ending
 
 # Rule: `zh-essay-moralizing-ending`
 
-- Pack: [`literary-essay`](../packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`literary-essay`](/packs/literary-essay.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx`
-- Human anchor: https://dislop.com/#rule-zh-essay-moralizing-ending
+- Human page: https://dislop.com/zh/rules/zh-essay-moralizing-ending/ · Workbench anchor: https://dislop.com/zh/#rule-zh-essay-moralizing-ending
 
 ## What It Catches
 - EN: Moralizing summary formula flattens concrete scene observation at the end of a passage.
@@ -20,6 +20,9 @@ family: frame/ending
 ## Deletion Test
 - EN: Cut the final moralizing sentence completely and stop on the concrete physical detail right before it.
 - ZH: 直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。
+
+## CLI status (v1.3.2)
+- ZH example: deterministic · `zh/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

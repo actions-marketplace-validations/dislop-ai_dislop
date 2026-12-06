@@ -9,9 +9,9 @@ family: punctuation/tricolon
 
 # Rule: `semicolon-tricolon`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-semicolon-tricolon
+- Human page: https://dislop.com/rules/semicolon-tricolon/ · Workbench anchor: https://dislop.com/#rule-semicolon-tricolon
 
 ## What It Catches
 - EN: Three-part balanced semicolon pitch sentence reads like generated marketing cadence.
@@ -20,6 +20,10 @@ family: punctuation/tricolon
 ## Deletion Test
 - EN: Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.
 - ZH: 打破三段工整对称：拆成长短不一的平实句子，或删掉充数的并列分句。
+
+## CLI status (v1.3.2)
+- EN example: deterministic · `en/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/genre/essay --no-llm`
+- ZH example: deterministic · `zh/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack zh/genre/essay --no-llm`
 
 ## Exemplar (Reference Data)
 

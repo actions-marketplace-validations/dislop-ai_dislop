@@ -9,9 +9,9 @@ family: lexicon/cliche
 
 # Rule: `zh-bureaucratic-padding`
 
-- Pack: [`business-brief`](../packs/business-brief.md) · Tier: `taste` · Severity: `warning`
+- Workbench preset: [`business-brief`](/packs/business-brief.md) · Tier: `taste` · Severity: `warning`
 - Modalities: `markdown, text, html, docx, pptx`
-- Human anchor: https://dislop.com/#rule-zh-bureaucratic-padding
+- Human page: https://dislop.com/zh/rules/zh-bureaucratic-padding/ · Workbench anchor: https://dislop.com/zh/#rule-zh-bureaucratic-padding
 
 ## What It Catches
 - EN: Chinese bureaucratic buzzword or throat-clearing filler.
@@ -20,6 +20,9 @@ family: lexicon/cliche
 ## Deletion Test
 - EN: Ask 'who changed what, by how much, under what constraint?' and delete the abstract wrapper.
 - ZH: 追问`谁对什么做了哪项改动、指标变了多少`，删掉抽象包装词。
+
+## CLI status (v1.3.2)
+- ZH example: deterministic · `zh/core/prose/buzzword-cluster` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
 

@@ -25,7 +25,6 @@
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/awesome/">
   <script src="../../lang-init.js"></script>
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="dislop 实用指南（中文）">
-  <link rel="alternate" type="text/markdown" href="../../awesome/index.md" title="Awesome Anti-Slop Markdown Directory">
   <link rel="alternate" type="application/json" href="../../awesome/index.json" title="Awesome Anti-Slop JSON (dislop.radar/2)">
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
@@ -289,25 +288,7 @@
         <a href="https://github.com/dislop-ai/dislop/blob/main/awesome/README.zh-CN.md" target="_blank" rel="noopener" id="awesome-gh-nav">GitHub</a>
       </div>
 
-      <div class="awesome-triage-grid" aria-label="按场景选工具">
-        <div class="awesome-triage-cell">
-          <h2 data-i18n="triage.h1">想在本地或 CI 里自动拦截硬伤</h2>
-          <p data-i18n="triage.p1">优先用确定性检查工具（dislop、Vale、textlint），按规则直出精确行号，不花模型额度。</p>
-          <a href="../../zh/guides/linter-vs-detector-vs-skill/" id="triage-link-1" data-i18n="triage.a1">看检查器与检测器对比 →</a>
-        </div>
-        <div class="awesome-triage-cell">
-          <h2 data-i18n="triage.h2">想让 Agent 动笔前先避开套话</h2>
-          <p data-i18n="triage.p2">在编码或写作工具里挂载 Humanizer-zh、stop-slop 等纯文档 Skill，写完再跑一遍本地检查。</p>
-          <a href="../../zh/guides/remove-ai-slop-writing/" id="triage-link-2" data-i18n="triage.a2">看中文写作去味指南 →</a>
-        </div>
-        <div class="awesome-triage-cell">
-          <h2 data-i18n="triage.h3">要排查网页模板味或 PPT 排版</h2>
-          <p data-i18n="triage.p3">把 frontend-design、Impeccable 和 dislop 网页/PPT 规则配在一起，清掉紫粉渐变、空链接和字墙。</p>
-          <a href="../../zh/guides/fix-ai-slop-web-ui/" id="triage-link-3" data-i18n="triage.a3">看前端与 PPT 排查教程 →</a>
-        </div>
-      </div>
-
-      <div class="catalog-controls" style="margin-top:24px;">
+      <div class="catalog-controls" style="margin-top:20px;">
         <input type="search" id="awesome-search" class="search-input" placeholder="搜项目名、仓库或用途…" aria-label="搜索工具清单">
         <select id="awesome-section" class="filter-select" aria-label="按类别筛选">
           <option value="all">全部类别（90）</option>
@@ -795,6 +776,24 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="awesome-triage-grid" aria-label="按场景选工具" style="margin-top:24px;">
+        <div class="awesome-triage-cell">
+          <h2 data-i18n="triage.h1">想在本地或 CI 里自动拦截硬伤</h2>
+          <p data-i18n="triage.p1">优先用确定性检查工具（dislop、Vale、textlint），按规则直出精确行号，不花模型额度。</p>
+          <a href="../../zh/guides/linter-vs-detector-vs-skill/" id="triage-link-1" data-i18n="triage.a1">看检查器与检测器对比 →</a>
+        </div>
+        <div class="awesome-triage-cell">
+          <h2 data-i18n="triage.h2">想让 Agent 动笔前先避开套话</h2>
+          <p data-i18n="triage.p2">在编码或写作工具里挂载 Humanizer-zh、stop-slop 等纯文档 Skill，写完再跑一遍本地检查。</p>
+          <a href="../../zh/guides/remove-ai-slop-writing/" id="triage-link-2" data-i18n="triage.a2">看中文写作去味指南 →</a>
+        </div>
+        <div class="awesome-triage-cell">
+          <h2 data-i18n="triage.h3">要排查网页模板味或 PPT 排版</h2>
+          <p data-i18n="triage.p3">把 frontend-design、Impeccable 和 dislop 网页/PPT 规则配在一起，清掉紫粉渐变、空链接和字墙。</p>
+          <a href="../../zh/guides/fix-ai-slop-web-ui/" id="triage-link-3" data-i18n="triage.a3">看前端与 PPT 排查教程 →</a>
+        </div>
       </div>
 
       <div class="contrast-notice" data-i18n="awesome.contrastNote">

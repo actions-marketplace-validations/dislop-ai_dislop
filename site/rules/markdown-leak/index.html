@@ -43,7 +43,7 @@
       "headline": "Raw Markdown in Office doc (markdown-leak)",
       "description": "Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Raw Markdown in Office doc</h1>
           <div class="article-meta">
             <span><code>markdown-leak</code></span>
-            <span>AI Delivery Artifacts (<code>core</code>)</span>
+            <span>Workbench preset: AI Delivery Artifacts (<code>core</code>)</span>
             <span class="sev-tag sev-error">hard bug</span>
             <span><code>docx, pptx, pdf</code></span>
             <a href="../../rules/markdown-leak.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.</p>
           </div>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak"><strong>CLI status (v1.3.2):</strong> file check. The offline CLI flags this pattern in <code>.docx</code> files as <code>common/core/artifact-qa/raw-markdown-leak</code> (Defect, error).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>**Key Milestone**: Ship v0.2 parser before Friday.</code></pre>
@@ -163,15 +164,15 @@
 <p class="rule-note"><strong>Edit note:</strong> Apply native run bolding in DOCX/PPTX rather than pasting raw Markdown asterisks.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
+        <p>Point the command at your <code>.docx</code> file:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/anti-slop-skill-benchmark/">4-Skill 30-Task Benchmark</a>
 <a class="related-link-chip" href="../../guides/deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-        <h2>Other rules in core</h2>
+        <h2>Other rules in the core preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
 <a class="related-link-chip" href="../chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
@@ -203,7 +204,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

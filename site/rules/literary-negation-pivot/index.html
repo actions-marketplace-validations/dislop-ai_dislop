@@ -43,7 +43,7 @@
       "headline": "Aphorism \"not X, but Y\" (literary-negation-pivot)",
       "description": "Replace the abstract contrast with what the person actually did, said, or noticed.",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Aphorism &quot;not X, but Y&quot;</h1>
           <div class="article-meta">
             <span><code>literary-negation-pivot</code></span>
-            <span>Literary Essay &amp; Longform Narrative (<code>literary-essay</code>)</span>
+            <span>Workbench preset: Literary Essay &amp; Longform Narrative (<code>literary-essay</code>)</span>
             <span class="sev-tag sev-warning">warning</span>
             <span><code>markdown, text, html, docx</code></span>
             <a href="../../rules/literary-negation-pivot.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Replace the abstract contrast with what the person actually did, said, or noticed.</p>
           </div>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="en/core/prose/unprompted-negation"><strong>CLI status (v1.3.2):</strong> semantic check. The offline <code>--no-llm</code> run does not flag this example. The prompt rule <code>en/core/prose/unprompted-negation</code> covers it when a model is configured.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,10 +146,10 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>His grandfather's plane wasn't a tool — it was a quiet testament to patience.</code></pre>
+            <pre><code>His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
             <div class="rule-contrast-label">Still sounds like AI</div>
@@ -163,11 +164,11 @@
 <p class="rule-note"><strong>Edit note:</strong> Show how the plane was cared for instead of declaring it a symbol.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
+        <p>Save the original example as <code>draft.md</code>. It sends the draft to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack en/core/prose --engine byok</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
+        <p>To keep the draft on your machine, use <code>--engine local</code> with Ollama instead.</p>
 
-        
-        <h2>Other rules in literary-essay</h2>
+        <h2>Other rules in the literary-essay preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-essay-moralizing-ending/"><code>en-essay-moralizing-ending</code> · Moralizing ending</a>
 <a class="related-link-chip" href="../excessive-em-dash-density/"><code>excessive-em-dash-density</code> · Too many em-dashes</a>
@@ -201,7 +202,7 @@ npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

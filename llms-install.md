@@ -49,7 +49,7 @@ Run the micro-kernel locally over stdio when drafts cannot leave the machine (`d
   "mcpServers": {
     "dislop": {
       "command": "npx",
-      "args": ["--yes", "dislop-mcp"]
+      "args": ["--yes", "--package", "dislop", "dislop-mcp"]
     }
   }
 }

@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 version: 1.3.2
-snapshot: 2026-12-02
+snapshot: 2026-12-06
 ---
 
 # Privacy & Data Boundaries
@@ -16,7 +16,7 @@ snapshot: 2026-12-02
 
 ## 2. Official Cloud MCP & Web AI (`/api/v1/*` & `/mcp`)
 
-Data is sent to `dislop.com` **only** when you sign in and explicitly click a Cloud AI button in the workbench, manage keys or saved voice profiles, submit the early-access waitlist, or call an authenticated Official Cloud MCP tool:
+Data is sent to `dislop.com` **only** when you explicitly invoke a hosted endpoint—clicking a Cloud AI button in the workbench, calling a tool on `https://dislop.com/mcp` (including the 0-credit unauthenticated `dislop_check` and `dislop_verify` tools), managing account keys or saved voice profiles, or submitting the waitlist:
 
 - **Upstream Model Providers**: Paid-tier Google Gemini API (prompts and outputs are not used for model training; Google may retain prompts for a limited period for abuse monitoring under its API terms).
 - **Zero Draft Storage**: Draft text and uploaded Office files are processed in memory; we do not store drafts, filenames, or log their text.

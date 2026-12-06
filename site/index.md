@@ -1,12 +1,12 @@
 ---
 content-type: reference-data
 version: 1.3.2
-snapshot: 2026-12-02
+snapshot: 2026-12-06
 ---
 
 # dislop — Cutting AI slop is real productivity.
 
-A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>= 20`) micro-kernel. It pairs `16` modular stage-gated Packs (`5 core`, `6 modality`, `6 genre` including `tech-doc`, `essay`, and `zh/genre/wechat-im`) with Dual-Track CI enforcement (`Defect` vs. `Suggestion`), Dual Fact Gate verification (`dislop verify`), 3-Tier local-first routing (`local` / `byok` / `cloud`), and 90 curated anti-slop tools across docs, web UI, PDF, `.docx`, `.pptx`, and images.
+A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>= 20`) micro-kernel. It pairs `17` modular stage-gated Packs (`5 core`, `6 modality`, `6 genre` including `tech-doc`, `essay`, `en/genre/social-post`, and `zh/genre/wechat-im`) with Dual-Track CI enforcement (`Defect` vs. `Suggestion`), Dual Fact Gate verification (`dislop verify`), 3-Tier local-first routing (`local` / `byok` / `cloud`), and 90 curated anti-slop tools across docs, web UI, PDF, `.docx`, `.pptx`, and images.
 
 - Product brief (EN/ZH): https://dislop.com/methodology/product-brief.md
 - Runtime dependencies: 0 (pure-Markdown Skill and offline deterministic CLI run with zero uploads)

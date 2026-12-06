@@ -1,7 +1,7 @@
 # 网页界面、前端组件与界面文案
 
 适用范围：HTML、CSS、JSX/TSX 组件、状态看板与浏览器界面文案。
-检查命令：`dislop check <dir> --format agent`（不要单独传 `--pack web-ui`，否则会覆盖默认包挂载并跳过 `common/core/artifact-qa` 死链检查）。
+检查命令：`dislop check <dir> --format agent`（不要单独传 `--pack common/modality/web-ui`，否则会覆盖默认包挂载并跳过 `common/core/artifact-qa` 死链检查）。
 
 ## 常见问题与改法
 

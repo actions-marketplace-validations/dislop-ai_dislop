@@ -43,7 +43,7 @@
       "headline": "Flat sentence rhythm with zero concrete facts (low-burstiness-vapor)",
       "description": "Cut abstract summary sentences in half, vary sentence length naturally, and anchor every kept claim with a number, file, date, or concrete failure mode.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Flat sentence rhythm with zero concrete facts</h1>
           <div class="article-meta">
             <span><code>low-burstiness-vapor</code></span>
-            <span>Business Brief &amp; Technical Proposal (<code>business-brief</code>)</span>
+            <span>Workbench preset: Business Brief &amp; Technical Proposal (<code>business-brief</code>)</span>
             <span class="sev-tag sev-info">info</span>
             <span><code>markdown, text</code></span>
             <a href="../../rules/low-burstiness-vapor.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Cut abstract summary sentences in half, vary sentence length naturally, and anchor every kept claim with a number, file, date, or concrete failure mode.</p>
           </div>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.2):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.2 CLI has no matching rule, so this page prints no command. The prompt rule <code>en/core/prose/stealth-vapor</code> covers the related case of paragraphs with no concrete nouns, numbers, or actors.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -145,7 +146,7 @@
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
             <pre><code>The platform focuses on improving overall developer productivity. System modules maintain clean architectural boundaries. Team workflows follow consistent operational standards. Product releases progress steadily toward core goals. Customer feedback reflects positive adoption trends.</code></pre>
@@ -156,21 +157,17 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Cutting the home bundle from 420 KB to 145 KB dropped mobile first paint to 0.9s, and 3 backend engineers now rotate weekly via `ops/oncall.yaml`.</code></pre>
+            <pre><code>This paragraph names no metric, changed file, or owner. Delete the summary sentences and ask the author for measured results and the actual changes.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Dual-gated on both low burstiness AND low concreteness; never fabricate missing metrics during editing.</p>
 
-        <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
-
         <h2>Related guides</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../guides/linter-vs-detector-vs-skill/">Linter vs. Detector vs. Skill</a>
 </div>
-        <h2>Other rules in business-brief</h2>
+        <h2>Other rules in the business-brief preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-throat-clearing-opener/"><code>en-throat-clearing-opener</code> · Throat-clearing opener</a>
 <a class="related-link-chip" href="../en-cliche-lexicon/"><code>en-cliche-lexicon</code> · Stock AI buzzword</a>
@@ -207,7 +204,7 @@ npx --yes dislop check . --pack en/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

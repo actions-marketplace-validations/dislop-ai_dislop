@@ -43,7 +43,7 @@
       "headline": "Dead placeholder link or button (ui-dead-control)",
       "description": "Wire the control to a real destination, explain why it is disabled via `title`/`aria-describedby`, or remove the fake button.",
       "inLanguage": "en",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card.png",
       "author": {
         "@type": "Organization",
@@ -129,7 +129,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">Dead placeholder link or button</h1>
           <div class="article-meta">
             <span><code>ui-dead-control</code></span>
-            <span>AI Delivery Artifacts (<code>core</code>)</span>
+            <span>Workbench preset: AI Delivery Artifacts (<code>core</code>)</span>
             <span class="sev-tag sev-error">hard bug</span>
             <span><code>html, jsx</code></span>
             <a href="../../rules/ui-dead-control.md">Markdown card</a>
@@ -138,6 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Wire the control to a real destination, explain why it is disabled via <code>title</code>/<code>aria-describedby</code>, or remove the fake button.</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/core/artifact-qa/placeholder-dead-link"><strong>CLI status (v1.3.2):</strong> deterministic. The offline CLI flags the original example below as <code>common/core/artifact-qa/placeholder-dead-link</code> (Defect, error).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -156,15 +157,15 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>&lt;a href=&quot;./reports/q3-audit.pdf&quot; class=&quot;btn&quot;&gt;Download Q3 audit (PDF)&lt;/a&gt;</code></pre>
+            <pre><code>&lt;a href=&quot;./reports/report.pdf&quot; class=&quot;btn&quot;&gt;Download report (PDF)&lt;/a&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>Edit note:</strong> Point links to real targets and drop placeholder buttons that do nothing.</p>
 
         <h2>Run locally via CLI</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
+        <p>Save the original example as <code>page.html</code>, then run:</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check page.html --pack common/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
 <div class="related-strip">
@@ -172,7 +173,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
 <a class="related-link-chip" href="../../guides/fix-ai-slop-web-ui/">Fix AI Slop in Web UI</a>
 <a class="related-link-chip" href="../../guides/linter-vs-detector-vs-skill/">Linter vs. Detector vs. Skill</a>
 </div>
-        <h2>Other rules in core</h2>
+        <h2>Other rules in the core preset</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
 <a class="related-link-chip" href="../chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
@@ -204,7 +205,7 @@ npx --yes dislop check . --pack common/core/artifact-qa --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">Project</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="../../roadmap.md">Roadmap</a>
           <a href="../../methodology/brand-and-voice.md">Voice guide</a>
           <a href="../../methodology/design-system.md">Design tokens</a>
           <a href="../../privacy.md">Privacy</a>

@@ -42,7 +42,7 @@
       "headline": "段尾说教式升华 (zh-essay-moralizing-ending)",
       "description": "直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-06",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -128,7 +128,7 @@
           <h1 class="lead-heading" style="max-width:28ch;">段尾说教式升华</h1>
           <div class="article-meta">
             <span><code>zh-essay-moralizing-ending</code></span>
-            <span>随笔长文 (<code>literary-essay</code>)</span>
+            <span>工作台场景：随笔长文 (<code>literary-essay</code>)</span>
             <span class="sev-tag sev-warning">提醒</span>
             <span><code>markdown, text, html, docx</code></span>
             <a href="../../../rules/zh-essay-moralizing-ending.md">Markdown 规则卡</a>
@@ -137,6 +137,7 @@
             <div class="answer-box-label">判断方法</div>
             <p>直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。</p>
           </div>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="zh/core/prose/moralizing-closer"><strong>命令行状态（v1.3.2）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>zh/core/prose/moralizing-closer</code>（提醒，moderate）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
@@ -144,7 +145,7 @@
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
-        <div class="rule-contrast-grid">
+        <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">原句（会标出问题）</div>
             <pre><code>傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。</code></pre>
@@ -161,11 +162,10 @@
         <!-- dislop-quote-end -->
 <p class="rule-note"><strong>改法要点：</strong> 删去尾句升华，原样保留“六点半”“三枚铜齿轮”“煤油皿”，不添油加醋。</p>
 
-        <h2>命令行单独查看或检查</h2>
-        <pre><code>npx --yes dislop packs list
-npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
+        <h2>命令行运行</h2>
+        <p>把上面的原句存成 <code>draft.md</code>，然后运行：</p>
+        <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check draft.md --pack zh/core/prose --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
-        
         <h2>同场景其他规则（literary-essay）</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../en-essay-moralizing-ending/"><code>en-essay-moralizing-ending</code> · 英文段尾升华</a>
@@ -202,7 +202,7 @@ npx --yes dislop check . --pack zh/core/prose --no-llm</code></pre>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title">项目</span>
-          <a href="https://github.com/dislop-ai/dislop/blob/main/ROADMAP.zh-CN.md" target="_blank" rel="noopener">路线图</a>
+          <a href="../../../roadmap.zh-CN.md">路线图</a>
           <a href="../../../methodology/brand-and-voice.md">文案基准</a>
           <a href="../../../methodology/design-system.md">视觉规范</a>
           <a href="../../../privacy.md">隐私与数据边界</a>

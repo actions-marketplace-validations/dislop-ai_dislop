@@ -17,9 +17,8 @@ Currently retained untouched on disk (and excluded from npm `"files"` in `packag
 
 ## 2. Align `dislop-cloud` with the Micro-Kernel `dislop.report/1` Contract
 
-`dislop-cloud` was intentionally left untouched during the Micro-Kernel CLI rewrite:
-1. Update `POST https://dislop.com/api/v1/review` in `dislop-cloud` to accept segment-indexed payloads from `src/runtime/providers/cloud.mjs` and return items conforming to `dislop.report/1`.
-2. Replace `dislop-cloud/scripts/sync_core.mjs` + `dislop-cloud/vendor/` (which previously vendored the legacy `src/core.mjs` and `pack.json` manifests) with a clean dependency on `dislop` (`src/kernel/` + `packs/`).
+1. `[x]` `POST https://dislop.com/api/v1/review` in `dislop-cloud` accepts `dislop.review-request/1` segment-indexed payloads from `src/runtime/providers/cloud.mjs` and returns items conforming to `dislop.report/1`.
+2. Replace `dislop-cloud/scripts/sync_core.mjs` + `dislop-cloud/vendor/` (if any legacy vendored copies remain) with a direct dependency on `dislop` (`src/kernel/` + `packs/`).
 
 ## 3. CI Malicious-Pack Security Scanner for Community Pack PRs (`[x]` Implemented)
 
