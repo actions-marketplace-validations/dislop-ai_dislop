@@ -21,7 +21,7 @@ family: punctuation/zh-halfwidth
 - EN: Replace half-width ASCII punctuation between Han characters with full-width Chinese punctuation (`，；：！？`).
 - ZH: 将汉字之间的半角标点替换为全角中文标点（`，；：！？`）。
 
-## CLI status (v1.3.4)
+## CLI status (v1.3.5)
 - ZH example: deterministic · `zh/core/prose/halfwidth-cjk-punctuation` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

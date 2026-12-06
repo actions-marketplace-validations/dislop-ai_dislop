@@ -21,8 +21,8 @@ family: graphic/pdf-layout
 - EN: Export slides with selectable vector text, restore a >= 1.2x title-to-body type scale, keep body type >= 11pt, and vary layout structure across slides.
 - ZH: 导出可选择矢量文本而非整页贴图，拉开至少 1.2 倍的标题与正文字号阶梯（正文 >= 11pt），并穿插表格或图表。
 
-## CLI status (v1.3.4)
-- EN and ZH examples: browser workbench file check (.pdf) only · no v1.3.4 CLI rule
+## CLI status (v1.3.5)
+- EN and ZH examples: browser workbench file check (.pdf) only · no v1.3.5 CLI rule
 
 ## Exemplar (Reference Data)
 

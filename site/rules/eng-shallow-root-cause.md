@@ -21,7 +21,7 @@ family: evidence/root-cause
 - EN: Ask why the tooling allowed a single manual action to cause an outage, and write that missing check as the root cause.
 - ZH: 追问`为什么发布或运维工具允许一次手误直接打挂线上`，把缺失的自动拦截写成根因。
 
-## CLI status (v1.3.4)
+## CLI status (v1.3.5)
 - EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/shallow-root-cause` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/shallow-root-cause` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 

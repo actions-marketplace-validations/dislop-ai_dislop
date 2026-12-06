@@ -21,7 +21,7 @@ family: ui/dead-control
 - EN: Wire the control to a real destination, explain why it is disabled via `title`/`aria-describedby`, or remove the fake button.
 - ZH: 接上真实链接或交互，或者说明禁用原因；没做的功能直接删掉按钮。
 
-## CLI status (v1.3.4)
+## CLI status (v1.3.5)
 - EN and ZH examples: deterministic · `common/core/artifact-qa/placeholder-dead-link` (Defect, error) · `npx --yes dislop check page.html --pack common/core/artifact-qa --no-llm`
 
 ## Exemplar (Reference Data)

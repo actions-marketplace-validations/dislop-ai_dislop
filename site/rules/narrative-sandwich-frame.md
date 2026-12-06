@@ -21,7 +21,7 @@ family: structure/narrative-frame
 - EN: Cut the opening trend preamble and closing cheerleading; start on the concrete fact or decision and end on the next action or limit.
 - ZH: 切掉开头趋势帽和结尾展望帽，直接从具体事实或改动起笔，在下一步动作或边界条件处收束。
 
-## CLI status (v1.3.4)
+## CLI status (v1.3.5)
 - EN example: semantic, needs a model · prompt rule `en/core/prose/hollow-transition` · `npx --yes dislop check draft.md --pack en/core/prose --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/hollow-transition` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 

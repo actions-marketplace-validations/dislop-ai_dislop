@@ -2,7 +2,7 @@
   "serverInfo": {
     "name": "dislop",
     "title": "dislop",
-    "version": "1.3.4",
+    "version": "1.3.5",
     "description": "Linter for AI Slop in docs, web UI, Word, and PowerPoint."
   },
   "websiteUrl": "https://dislop.com",

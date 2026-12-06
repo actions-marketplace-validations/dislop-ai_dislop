@@ -294,6 +294,8 @@ test("Strict single-language separation across all pack.json, scripts/*.mjs, and
   const pkgJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
   const readmeEntries = (pkgJson.files || []).filter((f) => /^readme/i.test(f));
   assert.deepEqual(readmeEntries, ["README.md"], "package.json files must only include README.md so npmjs.com renders the English README");
+  const releaseYml = fs.readFileSync(path.join(REPO_ROOT, ".github/workflows/release.yml"), "utf8");
+  assert.match(releaseYml, /rm -f README\.\*\.md/, "release.yml must remove README.*.md before npm publish so @npmcli/package-json selects README.md");
 
   for (const zhPackId of listBuiltinPackIds().filter((id) => id.startsWith("zh/"))) {
     for (const subFile of ["pack.json", "scripts/index.mjs", "prompts/rules.md"]) {

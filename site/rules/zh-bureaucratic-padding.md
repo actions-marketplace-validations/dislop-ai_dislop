@@ -21,7 +21,7 @@ family: lexicon/cliche
 - EN: Ask 'who changed what, by how much, under what constraint?' and delete the abstract wrapper.
 - ZH: 追问`谁对什么做了哪项改动、指标变了多少`，删掉抽象包装词。
 
-## CLI status (v1.3.4)
+## CLI status (v1.3.5)
 - ZH example: deterministic · `zh/core/prose/buzzword-cluster` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

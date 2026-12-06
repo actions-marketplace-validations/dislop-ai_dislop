@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.4
+version: 1.3.5
 ---
 
 # 中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话

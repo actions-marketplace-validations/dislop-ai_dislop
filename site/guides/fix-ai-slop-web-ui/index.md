@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.4
+version: 1.3.5
 ---
 
 # Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons

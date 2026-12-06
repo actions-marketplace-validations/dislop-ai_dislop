@@ -21,8 +21,8 @@ family: structure/skeleton-echo
 - EN: Merge related points into natural prose with varied openings, or use a compact table if you are listing parallel specs.
 - ZH: 把同构段落按因果或主次合并成自然段并变化句首；若是并列参数对照，直接改成简洁表格。
 
-## CLI status (v1.3.4)
-- EN and ZH examples: browser workbench only · no v1.3.4 CLI rule
+## CLI status (v1.3.5)
+- EN and ZH examples: browser workbench only · no v1.3.5 CLI rule
 
 ## Exemplar (Reference Data)
 

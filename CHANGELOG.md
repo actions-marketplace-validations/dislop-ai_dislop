@@ -4,6 +4,11 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.5] - 2026-12-06
+
+### Fixed
+- **npm Registry English `README.md` Selection (`.github/workflows/release.yml`, `tests/packs-and-sdk.test.mjs`)**: Removed localized `README.*.md` files inside the CI `npm pack` / `npm publish` steps so `@npmcli/package-json` `glob('{README,README.*}')` deterministically selects `README.md` (`readmeFilename: "README.md"`) for `npmjs.com` instead of picking `README.zh-CN.md` in reverse lexicographic order, while keeping `README.zh-CN.md` at the GitHub repository root.
+
 ## [1.3.4] - 2026-12-06
 
 ### Fixed

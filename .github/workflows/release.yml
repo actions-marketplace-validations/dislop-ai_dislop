@@ -107,6 +107,7 @@ jobs:
         if: github.ref_type == 'tag'
         run: |
           mkdir -p dist-assets
+          rm -f README.*.md
           npm pack --pack-destination dist-assets
           node -e '
             const fs = require("node:fs");
@@ -160,6 +161,7 @@ jobs:
             echo "dislop@${PKG_VER} is already published on npm; skipping duplicate publish."
             exit 0
           fi
+          rm -f README.*.md
           if [ -n "${BOOTSTRAP_NPM_TOKEN}" ]; then
             NODE_AUTH_TOKEN="${BOOTSTRAP_NPM_TOKEN}" npm publish --access=public --provenance
           else
