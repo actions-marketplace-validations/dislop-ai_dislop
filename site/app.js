@@ -112,8 +112,9 @@ const I18N = {
     "demos.play": "继续播放",
 
     "wb.heading": "工作台",
+    "wb.srcExample": "示例",
     "wb.subhint": "粘贴文字，或把文档 / 网页 / PPT / PDF / 图片拖进稿纸",
-    "wb.packLabel": "场景包：",
+    "wb.packLabel": "场景包",
     "pack.auto": "自动识别",
     "pack.brief": "工作文档",
     "pack.eng": "研发文档与复盘",
@@ -121,7 +122,7 @@ const I18N = {
     "pack.exec": "管理汇报",
     "pack.essay": "随笔长文",
     "pack.ui": "PPT 和网页",
-    "wb.registerLabel": "语体：",
+    "wb.registerLabel": "语体",
     "reg.auto": "自动",
     "reg.technical": "工程技术",
     "reg.argumentative": "商业论证",
@@ -129,36 +130,45 @@ const I18N = {
     "reg.narrative": "随笔叙事",
     "reg.casual": "日常口语",
     "reg.marketing": "宣传推广",
-    "wb.openFile": "打开本地文件",
+    "wb.openFile": "打开文件",
     "wb.specimensTitle": "示例",
     "wb.privacyNote": "本地检查在当前标签页完成。点云端按钮（审校、改写、提炼文风）并登录后，才会经我们的服务端发给付费版 Google Gemini 接口；Google 不拿它训练，我们不存草稿。",
     "wb.jumpNotes": "看批注详情 ↓",
-    "wb.offlinePill": "当前标签页离线运行 · 0 上传",
-    "wb.editHint": "直接粘贴或修改原文，右侧批注会实时更新；按 ⌘/Ctrl+Enter 或切回「标出问题」查看划线。",
+    "wb.mobText": "正文",
+    "wb.mobFile": "文件",
+    "wb.mobResults": "检查结果",
+    "wb.offlinePill": "规则检查在本地标签页运行",
+    "wb.editHint": "右侧结果实时更新，改完点右上角「查看划线」。",
     "wb.copyDraft": "复制正文",
-    "wb.shareLink": "生成分享链接",
+    "wb.shareLink": "分享链接",
     "wb.copyAgentBrief": "复制给 Agent 改稿",
+    "wb.rulesPrefix": "规则",
+    "wb.rhythmPrefix": "句式与细节",
+    "wb.versionBefore": "改前",
+    "wb.editedTag": "已改动",
+    "wb.clearDraft": "清空",
+    "wb.cloudPrivacy": "复制在本机完成；点云端按钮才会经服务端发往付费版 Google Gemini 接口（不用于训练、不存草稿）。",
     "ai.reviewBtn": "云端审校（1 额度）",
     "ai.deslopBtn": "云端改写（2 额度）",
     "ai.trackChanges": "保留 Word 修订标记",
-    "ai.anonHint": "本地检查免登录 · 云端审校需免费登录（每月 30 额度，同账号可用于远程 MCP）",
+    "ai.anonHint": "云端按钮需免费登录（每月 30 额度，与远程 MCP 通用）。",
     "ai.claimLink": "登录 / 绑定密钥",
     "ai.lowCreditLink": "额度偏低 · 预约扩容 ↓",
-    "voice.drawerTitle": "可选：提取个人文风（支持本地统计，或云端提炼）",
-    "voice.drawerDesc": "贴入 1–3 段你自己写过的干净文字（用空行隔开）。点「本地统计文风」在当前标签页完成；保存的文风会在点「云端改写」时自动套用。",
-    "voice.offlineBtn": "本地统计文风（0 额度 · 不联网）",
+    "voice.drawerTitle": "按个人文风改写（可选）",
+    "voice.drawerDesc": "贴入 1–3 段你自己写过的干净文字（用空行隔开）。本地统计不联网；保存后的文风会在点「云端改写」时自动套用。",
+    "voice.offlineBtn": "本地统计文风（0 额度）",
     "voice.extractBtn": "云端提炼文风（2 额度）",
     "voice.clearBtn": "清除已保存文风",
-    "wb.modeProof": "标出问题",
-    "wb.modeEdit": "编辑原文",
-    "wb.pasteOwn": "贴我的稿子",
-    "wb.applyClean": "看改好的",
-    "wb.tryTrap": "看换了种 AI 味的",
+    "wb.modeProof": "查看划线",
+    "wb.modeEdit": "编辑正文",
+    "wb.pasteOwn": "我的草稿",
+    "wb.applyClean": "改后",
+    "wb.tryTrap": "换了种 AI 味",
     "wb.reset": "还原",
     "wb.voiceTitle": "5 轴节奏与细节体检",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
     "wb.nudgeCloud": "免费登录 · 30 免费额度",
-    "wb.nudgeInstall": "装开源 Skill / CLI ↓",
+    "wb.nudgeInstall": "安装 Skill 或 CLI ↓",
     "wb.nudgeCopy": "复制发给 Agent",
     "wb.nudgeStar": "GitHub ★",
     "legend.error": "红实线：硬伤",
@@ -423,8 +433,9 @@ const I18N = {
     "demos.play": "Resume animation",
 
     "wb.heading": "Workbench",
+    "wb.srcExample": "Example",
     "wb.subhint": "Paste text or drop a Markdown, HTML, SVG, Office, PDF, or image file",
-    "wb.packLabel": "Pack:",
+    "wb.packLabel": "Pack",
     "pack.auto": "Auto-detect",
     "pack.brief": "Work docs",
     "pack.eng": "Engineering",
@@ -432,7 +443,7 @@ const I18N = {
     "pack.exec": "Exec decks",
     "pack.essay": "Essays",
     "pack.ui": "Slides & UI",
-    "wb.registerLabel": "Register:",
+    "wb.registerLabel": "Register",
     "reg.auto": "Auto",
     "reg.technical": "Technical",
     "reg.argumentative": "Argumentative",
@@ -440,36 +451,45 @@ const I18N = {
     "reg.narrative": "Narrative",
     "reg.casual": "Casual",
     "reg.marketing": "Marketing",
-    "wb.openFile": "Open local file",
+    "wb.openFile": "Open file",
     "wb.specimensTitle": "Examples",
     "wb.privacyNote": "Local checks stay in this tab. Cloud buttons (review, rewrite, style extract) send your draft through our server to the paid Google Gemini API. Google does not train on it, and we do not store it.",
     "wb.jumpNotes": "Jump to notes ↓",
-    "wb.offlinePill": "Offline in this tab · 0 uploads",
-    "wb.editHint": "Paste or edit your draft here; margin notes update live. Press Cmd/Ctrl+Enter or switch back to Highlights.",
+    "wb.mobText": "Text",
+    "wb.mobFile": "File",
+    "wb.mobResults": "Results",
+    "wb.offlinePill": "Local rules run in this tab",
+    "wb.editHint": "Results update live. Select Show highlights when done.",
     "wb.copyDraft": "Copy text",
-    "wb.shareLink": "Copy share link",
-    "wb.copyAgentBrief": "Copy for Agent",
+    "wb.shareLink": "Share link",
+    "wb.copyAgentBrief": "Copy issues for your agent",
+    "wb.rulesPrefix": "Rules:",
+    "wb.rhythmPrefix": "Rhythm & detail:",
+    "wb.versionBefore": "Before",
+    "wb.editedTag": "Edited",
+    "wb.clearDraft": "Clear",
+    "wb.cloudPrivacy": "Copying runs on your device. Cloud buttons send this draft via our server to the paid Google Gemini API (no training, not stored).",
     "ai.reviewBtn": "Cloud Review (1 credit)",
     "ai.deslopBtn": "Cloud Rewrite (2 credits)",
     "ai.trackChanges": "Keep Word Track Changes",
-    "ai.anonHint": "Local checks stay offline · Cloud Review needs free sign-in (30/mo, also works in Remote MCP)",
+    "ai.anonHint": "Cloud buttons need a free sign-in (30 credits/mo, shared with Remote MCP).",
     "ai.claimLink": "Sign in / bind key",
     "ai.lowCreditLink": "Low credits · join waitlist ↓",
-    "voice.drawerTitle": "Optional: extract personal style (local stats or Cloud AI)",
-    "voice.drawerDesc": "Paste 1-3 clean paragraphs you wrote (separated by blank lines). 'Local style stats' runs in this tab with zero uploads; any saved profile is applied automatically by Cloud Rewrite.",
-    "voice.offlineBtn": "Local style stats (0 credits · offline)",
+    "voice.drawerTitle": "Match my writing style (optional)",
+    "voice.drawerDesc": "Paste 1-3 clean paragraphs you wrote (separated by blank lines). Local stats stay in this tab; saved profiles apply automatically to Cloud Rewrite.",
+    "voice.offlineBtn": "Local style stats (0 credits)",
     "voice.extractBtn": "Cloud style extract (2 credits)",
     "voice.clearBtn": "Clear saved style",
-    "wb.modeProof": "Highlights",
+    "wb.modeProof": "Show highlights",
     "wb.modeEdit": "Edit text",
-    "wb.pasteOwn": "Paste my draft",
-    "wb.applyClean": "Clean version",
+    "wb.pasteOwn": "My draft",
+    "wb.applyClean": "After",
     "wb.tryTrap": "Still sounds like AI",
     "wb.reset": "Reset",
     "wb.voiceTitle": "5-axis rhythm & detail check",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
     "wb.nudgeCloud": "Sign in · 30 free credits",
-    "wb.nudgeInstall": "Install open-source Skill / CLI ↓",
+    "wb.nudgeInstall": "Install Skill or CLI ↓",
     "wb.nudgeCopy": "Copy for Agent",
     "wb.nudgeStar": "GitHub ★",
     "legend.error": "Red solid: hard bug",
@@ -1536,6 +1556,9 @@ const pausedDemoSlugs = new Set();
 let activeSpecimenIdx = 0;
 let activeSpecimen = SPECIMENS_BY_LANG[currentLang][0];
 let customRuleTitle = null;
+let wbPlace = "example";
+let wbMobPane = "sheet";
+let exampleVersion = "bad";
 let baselineText = activeSpecimen.bad;
 let currentText = activeSpecimen.bad;
 let currentFilename = activeSpecimen.filename;
@@ -1545,10 +1568,27 @@ let currentRegister = "auto";
 let lastResolvedPackInfo = { packId: activeSpecimen.pack, source: "specimen" };
 let viewMode = "proof";
 let focusedFindingIdx = -1;
+let expandedFindingIdx = -1;
 let binaryAuditResult = null;
 let lastUploadedFile = null;
 let uploadedOriginalText = null;
 let uploadSeq = 0;
+let rhythmFoldAutoOpened = false;
+const versionCountCache = new Map();
+let savedExampleSlot = null;
+let savedDraftSlot = {
+  text: "",
+  baselineText: "",
+  filename: "my-draft.md",
+  modality: "markdown",
+  packId: "auto",
+  register: "auto",
+  lastUploadedFile: null,
+  lastUploadedBinaryBuffer: null,
+  uploadedOriginalText: null,
+  binaryAuditResult: null,
+  lastUploadedPreviewDataUrl: null,
+};
 let activeRuleFilter = "all";
 let activeModalityFilter = "all";
 let activeSeverityFilter = "all";
@@ -1731,19 +1771,519 @@ function getLocalizedExemplar(rule, lang) {
 
 function setViewMode(mode) {
   viewMode = binaryAuditResult ? "proof" : mode;
-  const proofBtn = document.getElementById("mode-proof-btn");
-  const editBtn = document.getElementById("mode-edit-btn");
   const isProof = viewMode === "proof";
-  proofBtn.classList.toggle("is-active", isProof);
-  proofBtn.setAttribute("aria-pressed", String(isProof));
-  editBtn.classList.toggle("is-active", !isProof);
-  editBtn.setAttribute("aria-pressed", String(!isProof));
-  editBtn.disabled = Boolean(binaryAuditResult);
-  editBtn.title = binaryAuditResult
-    ? currentLang === "zh"
-      ? "本地二进制文件（Word / PPT / PDF / 图片）为只读体检，请修改原文件后重新打开"
-      : "Local binary files (Word / PPT / PDF / image) are read-only here; edit the source file and re-open"
-    : "";
+  const toggleBtn = document.getElementById("wb-toggle-edit-btn");
+  if (toggleBtn) {
+    const dict = I18N[currentLang] || I18N.zh;
+    const isEmptyEdit = !isProof && !currentText.trim();
+    toggleBtn.hidden = Boolean(binaryAuditResult || isEmptyEdit);
+    toggleBtn.classList.toggle("is-editing", !isProof);
+    toggleBtn.setAttribute("aria-pressed", String(!isProof));
+    toggleBtn.textContent = isProof ? dict["wb.modeEdit"] : dict["wb.modeProof"];
+  }
+}
+
+function setMobileWbPane(pane) {
+  wbMobPane = pane === "notes" ? "notes" : "sheet";
+  const grid = document.getElementById("workbench-grid");
+  if (grid) grid.setAttribute("data-mob-pane", wbMobPane);
+  const sheetBtn = document.getElementById("wb-mob-sheet-btn");
+  const notesBtn = document.getElementById("wb-mob-notes-btn");
+  if (sheetBtn) {
+    sheetBtn.classList.toggle("is-active", wbMobPane === "sheet");
+    sheetBtn.setAttribute("aria-pressed", String(wbMobPane === "sheet"));
+  }
+  if (notesBtn) {
+    notesBtn.classList.toggle("is-active", wbMobPane === "notes");
+    notesBtn.setAttribute("aria-pressed", String(wbMobPane === "notes"));
+  }
+}
+
+function syncEditorTextareaHeight() {
+  const ta = document.getElementById("edit-textarea");
+  if (!ta || ta.hidden) return;
+  ta.style.height = "auto";
+  ta.style.height = `${Math.max(260, ta.scrollHeight)}px`;
+}
+
+function snapshotCurrentToSlot() {
+  if (wbPlace === "draft") {
+    savedDraftSlot = {
+      text: currentText,
+      baselineText,
+      filename: currentFilename,
+      modality: currentModality,
+      packId: currentPackId,
+      register: currentRegister,
+      lastUploadedFile,
+      lastUploadedBinaryBuffer,
+      uploadedOriginalText,
+      binaryAuditResult,
+      lastUploadedPreviewDataUrl,
+    };
+  } else {
+    savedExampleSlot = {
+      activeSpecimenIdx,
+      activeSpecimen,
+      customRuleTitle,
+      exampleVersion,
+      text: currentText,
+      baselineText,
+      filename: currentFilename,
+      modality: currentModality,
+      packId: currentPackId,
+      register: currentRegister,
+    };
+  }
+}
+
+function cloneDraftSlotSnapshot() {
+  if (wbPlace === "draft") {
+    return {
+      text: currentText,
+      baselineText,
+      filename: currentFilename,
+      modality: currentModality,
+      packId: currentPackId,
+      register: currentRegister,
+      lastUploadedFile,
+      lastUploadedBinaryBuffer,
+      uploadedOriginalText,
+      binaryAuditResult,
+      lastUploadedPreviewDataUrl,
+    };
+  }
+  return { ...savedDraftSlot };
+}
+
+function hasDraftSlotContent(snap) {
+  return Boolean(
+    snap &&
+      (snap.binaryAuditResult ||
+        snap.lastUploadedFile ||
+        (typeof snap.text === "string" && snap.text.trim()))
+  );
+}
+
+const WB_NAV_IDB_NAME = "dislop_wb_nav_v1";
+const WB_NAV_IDB_STORE = "states";
+const WB_INLINE_BIN_CAP = 3 * 1024 * 1024;
+
+function openWbNavIdb() {
+  if (typeof window === "undefined" || !window.indexedDB) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (db) => {
+      if (settled) return;
+      settled = true;
+      resolve(db || null);
+    };
+    const timer = setTimeout(() => finish(null), 200);
+    try {
+      const req = window.indexedDB.open(WB_NAV_IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        try {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(WB_NAV_IDB_STORE)) {
+            db.createObjectStore(WB_NAV_IDB_STORE);
+          }
+        } catch {
+          // ignore schema upgrade error
+        }
+      };
+      req.onsuccess = () => {
+        clearTimeout(timer);
+        finish(req.result);
+      };
+      req.onerror = () => {
+        clearTimeout(timer);
+        finish(null);
+      };
+      req.onblocked = () => {
+        clearTimeout(timer);
+        finish(null);
+      };
+    } catch {
+      clearTimeout(timer);
+      finish(null);
+    }
+  });
+}
+
+async function idbPutWbNavRecord(key, value) {
+  const db = await openWbNavIdb();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      try {
+        db.close();
+      } catch {
+        // ignore close error
+      }
+      resolve(Boolean(ok));
+    };
+    const timer = setTimeout(() => finish(false), 250);
+    try {
+      const tx = db.transaction(WB_NAV_IDB_STORE, "readwrite");
+      tx.objectStore(WB_NAV_IDB_STORE).put(value, key);
+      tx.oncomplete = () => {
+        clearTimeout(timer);
+        finish(true);
+      };
+      tx.onerror = () => {
+        clearTimeout(timer);
+        finish(false);
+      };
+      tx.onabort = () => {
+        clearTimeout(timer);
+        finish(false);
+      };
+    } catch {
+      clearTimeout(timer);
+      finish(false);
+    }
+  });
+}
+
+async function idbGetWbNavRecord(key, deleteAfter = false) {
+  const db = await openWbNavIdb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    let settled = false;
+    let outVal = null;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      try {
+        db.close();
+      } catch {
+        // ignore close error
+      }
+      resolve(val || null);
+    };
+    const timer = setTimeout(() => finish(null), 250);
+    try {
+      const tx = db.transaction(WB_NAV_IDB_STORE, deleteAfter ? "readwrite" : "readonly");
+      const store = tx.objectStore(WB_NAV_IDB_STORE);
+      const getReq = store.get(key);
+      getReq.onsuccess = () => {
+        outVal = getReq.result || null;
+        if (deleteAfter && outVal !== null) {
+          try {
+            store.delete(key);
+          } catch {
+            // ignore delete error
+          }
+        }
+      };
+      tx.oncomplete = () => {
+        clearTimeout(timer);
+        finish(outVal);
+      };
+      tx.onerror = () => {
+        clearTimeout(timer);
+        finish(null);
+      };
+      tx.onabort = () => {
+        clearTimeout(timer);
+        finish(null);
+      };
+    } catch {
+      clearTimeout(timer);
+      finish(null);
+    }
+  });
+}
+
+async function idbDeleteWbNavRecord(key) {
+  const db = await openWbNavIdb();
+  if (!db) return;
+  await new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(), 150);
+    try {
+      const tx = db.transaction(WB_NAV_IDB_STORE, "readwrite");
+      tx.objectStore(WB_NAV_IDB_STORE).delete(key);
+      tx.oncomplete = () => {
+        clearTimeout(timer);
+        try {
+          db.close();
+        } catch {
+          // ignore
+        }
+        resolve();
+      };
+      tx.onerror = tx.onabort = () => {
+        clearTimeout(timer);
+        try {
+          db.close();
+        } catch {
+          // ignore
+        }
+        resolve();
+      };
+    } catch {
+      clearTimeout(timer);
+      resolve();
+    }
+  });
+}
+
+function serializeDraftSlotRecord(slot, { includeInlineBinary = true } = {}) {
+  if (!hasDraftSlotContent(slot)) return null;
+  const buf = slot.lastUploadedBinaryBuffer || null;
+  const canInlineBin = Boolean(
+    includeInlineBinary && buf && buf.byteLength > 0 && buf.byteLength <= WB_INLINE_BIN_CAP
+  );
+  const needsBlobFallback = Boolean(
+    includeInlineBinary &&
+      ((buf && buf.byteLength > WB_INLINE_BIN_CAP) ||
+        (!buf &&
+          slot.lastUploadedFile &&
+          typeof slot.lastUploadedFile.arrayBuffer === "function" &&
+          Boolean(slot.binaryAuditResult)))
+  );
+  return {
+    text: typeof slot.text === "string" ? slot.text : "",
+    baselineText: typeof slot.baselineText === "string" ? slot.baselineText : "",
+    uploadedOriginalText: typeof slot.uploadedOriginalText === "string" ? slot.uploadedOriginalText : null,
+    filename: slot.filename || "my-draft.md",
+    modality: slot.modality || "markdown",
+    packId: slot.packId || "auto",
+    register: slot.register || "auto",
+    isBinary: Boolean(slot.binaryAuditResult),
+    binaryAuditResult: slot.binaryAuditResult || null,
+    lastUploadedPreviewDataUrl: slot.lastUploadedPreviewDataUrl || null,
+    fileMeta: slot.lastUploadedFile
+      ? {
+          name: slot.lastUploadedFile.name || slot.filename || "file",
+          type: slot.lastUploadedFile.type || "",
+          size: Number(slot.lastUploadedFile.size ?? buf?.byteLength ?? 0),
+        }
+      : null,
+    binaryBase64: canInlineBin ? arrayBufferToBase64(buf) : null,
+    _omittedLargeBinary: needsBlobFallback,
+  };
+}
+
+function deserializeDraftSlotRecord(rec, idbBlobs = null) {
+  if (!rec || typeof rec !== "object") return null;
+  let buf = idbBlobs?.binaryBuffer || null;
+  if (!buf && rec.binaryBase64) {
+    try {
+      const bytes = base64ToUint8Array(rec.binaryBase64);
+      buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+    } catch {
+      buf = null;
+    }
+  }
+  let file = idbBlobs?.file || null;
+  if (!file && rec.fileMeta) {
+    const fname = rec.fileMeta.name || rec.filename || "file";
+    const ftype = rec.fileMeta.type || "";
+    if (buf && typeof File === "function") {
+      try {
+        file = new File([buf], fname, { type: ftype });
+      } catch {
+        file = { name: fname, type: ftype, size: Number(rec.fileMeta.size || buf.byteLength || 0) };
+      }
+    } else if (!rec.isBinary && typeof rec.uploadedOriginalText === "string" && typeof File === "function") {
+      try {
+        file = new File([rec.uploadedOriginalText], fname, { type: ftype || "text/plain" });
+      } catch {
+        file = { name: fname, type: ftype, size: Number(rec.fileMeta.size || rec.uploadedOriginalText.length) };
+      }
+    } else {
+      file = { name: fname, type: ftype, size: Number(rec.fileMeta.size || 0) };
+    }
+  }
+  const restoredPack = PACKS_BY_ID[rec.packId] || rec.packId === "auto" ? rec.packId : "auto";
+  const restoredText = typeof rec.text === "string" ? rec.text : "";
+  const restoredMod = rec.modality || (!rec.isBinary ? inferPastedTextModality(restoredText, restoredPack) : "markdown");
+  return {
+    text: restoredText,
+    baselineText: typeof rec.baselineText === "string" ? rec.baselineText : restoredText,
+    uploadedOriginalText: typeof rec.uploadedOriginalText === "string" ? rec.uploadedOriginalText : null,
+    filename: rec.filename || `pasted-draft.${restoredMod === "markdown" ? "md" : restoredMod}`,
+    modality: restoredMod,
+    packId: restoredPack,
+    register: rec.register || "auto",
+    lastUploadedFile: file,
+    lastUploadedBinaryBuffer: buf,
+    binaryAuditResult: rec.binaryAuditResult || null,
+    lastUploadedPreviewDataUrl: rec.lastUploadedPreviewDataUrl || null,
+  };
+}
+
+function restoreDraftSlotSnapshot(snap) {
+  if (!snap) return;
+  uploadSeq += 1;
+  clearWorkbenchTransientPanels();
+  wbPlace = "draft";
+  customRuleTitle = "user-draft";
+  currentText = snap.text || "";
+  baselineText = snap.baselineText || "";
+  currentFilename = snap.filename || "my-draft.md";
+  currentModality = snap.modality || "markdown";
+  currentPackId = snap.packId || "auto";
+  currentRegister = snap.register || "auto";
+  lastUploadedFile = snap.lastUploadedFile || null;
+  lastUploadedBinaryBuffer = snap.lastUploadedBinaryBuffer || null;
+  uploadedOriginalText = snap.uploadedOriginalText ?? null;
+  binaryAuditResult = snap.binaryAuditResult || null;
+  lastUploadedPreviewDataUrl = snap.lastUploadedPreviewDataUrl || null;
+  activeSpecimen = {
+    id: "user-draft",
+    pack: currentPackId,
+    filename: currentFilename,
+    modality: currentModality,
+    bad: baselineText,
+    trap: null,
+    good: null,
+  };
+  focusedFindingIdx = -1;
+  expandedFindingIdx = -1;
+  const ps = document.getElementById("pack-select");
+  if (ps) ps.value = currentPackId;
+  const rs = document.getElementById("register-select");
+  if (rs) rs.value = currentRegister;
+  setViewMode(!binaryAuditResult && !currentText.trim() ? "edit" : "proof");
+  setMobileWbPane("sheet");
+  updateSpecimenRailSelection();
+  renderWorkbench();
+}
+
+function clearShareHashFromUrlIfPresent() {
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#share=") || hash.startsWith("#wb=")) {
+    try {
+      window.history.replaceState({}, "", window.location.pathname + window.location.search + "#workbench");
+    } catch {
+      // ignore history errors
+    }
+  }
+}
+
+function syncSourceTabsUi() {
+  const exBtn = document.getElementById("wb-src-example");
+  const drBtn = document.getElementById("btn-paste-own");
+  const exBar = document.getElementById("wb-example-bar");
+  const drBar = document.getElementById("wb-draft-bar");
+  const isDraft = wbPlace === "draft";
+  if (exBtn) {
+    exBtn.classList.toggle("is-active", !isDraft);
+    exBtn.setAttribute("aria-pressed", String(!isDraft));
+  }
+  if (drBtn) {
+    drBtn.classList.toggle("is-active", isDraft);
+    drBtn.setAttribute("aria-pressed", String(isDraft));
+  }
+  if (exBar) exBar.hidden = isDraft;
+  if (drBar) drBar.hidden = !isDraft;
+}
+
+function switchToWorkbenchPlace(nextPlace, opts = {}) {
+  const target = nextPlace === "draft" ? "draft" : "example";
+  if (target === wbPlace && !opts.force) {
+    if (target === "draft" && !binaryAuditResult) {
+      setViewMode("edit");
+      setMobileWbPane("sheet");
+      renderWorkbench();
+      const ta = document.getElementById("edit-textarea");
+      if (ta) {
+        ta.focus();
+        syncEditorTextareaHeight();
+      }
+    }
+    return;
+  }
+
+  snapshotCurrentToSlot();
+  uploadSeq += 1;
+  clearWorkbenchTransientPanels();
+  wbPlace = target;
+  focusedFindingIdx = -1;
+  expandedFindingIdx = -1;
+
+  if (target === "draft") {
+    currentText = savedDraftSlot.text;
+    baselineText = savedDraftSlot.baselineText;
+    currentFilename = savedDraftSlot.filename || "my-draft.md";
+    currentModality = savedDraftSlot.modality || "markdown";
+    currentPackId = savedDraftSlot.packId || "auto";
+    currentRegister = savedDraftSlot.register || "auto";
+    lastUploadedFile = savedDraftSlot.lastUploadedFile || null;
+    lastUploadedBinaryBuffer = savedDraftSlot.lastUploadedBinaryBuffer || null;
+    uploadedOriginalText = savedDraftSlot.uploadedOriginalText ?? null;
+    binaryAuditResult = savedDraftSlot.binaryAuditResult || null;
+    lastUploadedPreviewDataUrl = savedDraftSlot.lastUploadedPreviewDataUrl || null;
+    customRuleTitle = "user-draft";
+    activeSpecimen = {
+      id: "user-draft",
+      pack: currentPackId,
+      filename: currentFilename,
+      modality: currentModality,
+      bad: baselineText,
+      trap: null,
+      good: null,
+    };
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = currentPackId;
+    const regSel = document.getElementById("register-select");
+    if (regSel) regSel.value = currentRegister;
+    const shouldEdit = !binaryAuditResult && (!currentText.trim() || Boolean(opts.focusEditor));
+    setViewMode(shouldEdit ? "edit" : "proof");
+    setMobileWbPane("sheet");
+    updateSpecimenRailSelection();
+    renderWorkbench();
+    if (shouldEdit) {
+      const ta = document.getElementById("edit-textarea");
+      if (ta) {
+        ta.focus();
+        syncEditorTextareaHeight();
+      }
+    }
+  } else {
+    const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
+    const fallbackSp = list[activeSpecimenIdx] || list[0];
+    const slot = savedExampleSlot || {
+      activeSpecimenIdx,
+      activeSpecimen: fallbackSp,
+      customRuleTitle: null,
+      exampleVersion: "bad",
+      text: fallbackSp.bad,
+      baselineText: fallbackSp.bad,
+      filename: fallbackSp.filename,
+      modality: fallbackSp.modality,
+      packId: fallbackSp.pack,
+      register: "auto",
+    };
+    activeSpecimenIdx = slot.activeSpecimenIdx ?? 0;
+    activeSpecimen = slot.activeSpecimen || fallbackSp;
+    customRuleTitle = slot.customRuleTitle || null;
+    exampleVersion = slot.exampleVersion || "bad";
+    currentText = slot.text;
+    baselineText = slot.baselineText;
+    currentFilename = slot.filename;
+    currentModality = slot.modality;
+    currentPackId = slot.packId;
+    currentRegister = slot.register || "auto";
+    lastUploadedFile = null;
+    lastUploadedBinaryBuffer = null;
+    uploadedOriginalText = null;
+    binaryAuditResult = null;
+    lastUploadedPreviewDataUrl = null;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = currentPackId;
+    const regSel = document.getElementById("register-select");
+    if (regSel) regSel.value = currentRegister;
+    setViewMode("proof");
+    setMobileWbPane("sheet");
+    updateSpecimenRailSelection();
+    renderWorkbench();
+  }
 }
 
 function cpOffsetToUtf16(str, cpTarget) {
@@ -1944,56 +2484,110 @@ function setHeroProofState(nextState) {
 
 // ---------- Workbench Renderers ----------
 
-function updateSpecimenRailSelection() {
-  const rail = document.getElementById("specimen-list");
-  if (!rail) return;
-  rail.querySelectorAll(".specimen-btn").forEach((b) => {
-    const active = !lastUploadedFile && !customRuleTitle && b.getAttribute("data-specimen-id") === activeSpecimen?.id;
-    b.classList.toggle("is-active", active);
-  });
+function getCustomSpecimenOptionLabel() {
+  const isZh = currentLang === "zh";
+  if (customRuleTitle === "hero-proof") {
+    return isZh ? "首页样例" : "Homepage sample";
+  }
+  if (customRuleTitle === "case-doc") {
+    return isZh ? "来自案例：季度结算说明" : "From Cases: Q4 closeout";
+  }
+  if (customRuleTitle && customRuleTitle !== "user-draft" && customRuleTitle !== "shared-draft") {
+    const title = getRuleUiTitle(customRuleTitle, currentLang);
+    return isZh ? `来自规则：${title}` : `From Rules: ${title}`;
+  }
+  return "";
 }
 
 function renderSpecimenRail() {
-  const rail = document.getElementById("specimen-list");
-  const titleEl = rail.querySelector(".rail-title");
-  const privacyEl = rail.querySelector(".privacy-note");
-  rail.querySelectorAll(".specimen-btn").forEach((el) => el.remove());
-
+  syncSourceTabsUi();
+  const sel = document.getElementById("example-select");
+  if (!sel) return;
   const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
-  list.forEach((sp, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "specimen-btn" + (!lastUploadedFile && !customRuleTitle && sp.id === activeSpecimen.id ? " is-active" : "");
-    btn.setAttribute("data-specimen-id", sp.id);
+  const opts = [];
+  const customLabel = wbPlace === "example" ? getCustomSpecimenOptionLabel() : "";
+  if (customLabel) {
+    opts.push(`<option value="__custom__">${escapeHtml(customLabel)}</option>`);
+  }
+  list.forEach((sp) => {
     const packName = PACK_LABELS[currentLang]?.[sp.pack] || sp.pack;
-    btn.innerHTML = `<span class="spec-num">${sp.num}</span><span class="spec-label">${escapeHtml(sp.label)}</span><span class="spec-pack">${escapeHtml(packName)}</span>`;
-    btn.addEventListener("click", () => {
-      uploadSeq += 1;
-      clearWorkbenchTransientPanels();
-      activeSpecimenIdx = idx;
-      activeSpecimen = sp;
-      lastUploadedFile = null;
-      lastUploadedBinaryBuffer = null;
-      uploadedOriginalText = null;
-      binaryAuditResult = null;
-      customRuleTitle = null;
-      currentPackId = sp.pack;
-      currentFilename = sp.filename;
-      currentModality = sp.modality;
-      baselineText = sp.bad;
-      currentText = sp.bad;
-      focusedFindingIdx = -1;
-      currentRegister = "auto";
-      document.getElementById("pack-select").value = sp.pack;
-      const regSel = document.getElementById("register-select");
-      if (regSel) regSel.value = "auto";
-      setViewMode("proof");
-      updateSpecimenRailSelection();
-      renderWorkbench();
-    });
-    rail.insertBefore(btn, privacyEl);
+    opts.push(`<option value="${escapeHtml(sp.id)}">${escapeHtml(`${sp.num} ${sp.label} · ${packName}`)}</option>`);
   });
-  titleEl.textContent = I18N[currentLang]["wb.specimensTitle"];
+  sel.innerHTML = opts.join("");
+  if (customLabel) {
+    sel.value = "__custom__";
+  } else if (activeSpecimen?.id && list.some((s) => s.id === activeSpecimen.id)) {
+    sel.value = activeSpecimen.id;
+  } else if (list[activeSpecimenIdx]) {
+    sel.value = list[activeSpecimenIdx].id;
+  }
+}
+
+function updateSpecimenRailSelection() {
+  renderSpecimenRail();
+}
+
+function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
+  if (!sp || !sp.id) return {};
+  const effPackId =
+    packIdSelection && packIdSelection !== "auto"
+      ? packIdSelection
+      : resolveWorkbenchPack("auto", sp.bad || "", sp.modality || "markdown").packId;
+  const key = `${currentLang}|${sp.id}|${effPackId}|${regOverride || "auto"}|${pocketModelReady ? 1 : 0}|${(sp.bad || "").length}`;
+  if (versionCountCache.has(key)) {
+    return versionCountCache.get(key);
+  }
+  const pack = resolveEffectivePack(effPackId, PACKS_BY_ID);
+  const evalOne = (txt) => {
+    if (typeof txt !== "string") return null;
+    const res = collectUnifiedOfflineAudit(txt, {
+      filename: sp.filename || "sample.md",
+      modality: sp.modality || "markdown",
+      packId: effPackId,
+      pack,
+      register: regOverride || null,
+    });
+    const findings = res.findings || [];
+    const errors = findings.filter((f) => f.severity === "error").length;
+    const warnings = findings.length - errors;
+    const mlWarn =
+      findings.length === 0 &&
+      Boolean(res.pocketMl?.wholeTextScore?.eligible && (res.pocketMl.documentProbability ?? 0) >= 0.62);
+    return { total: findings.length, errors, warnings, mlWarn };
+  };
+  const out = {
+    bad: evalOne(sp.bad),
+    trap: typeof sp.trap === "string" ? evalOne(sp.trap) : null,
+    good: typeof sp.good === "string" && sp.good !== sp.bad ? evalOne(sp.good) : null,
+  };
+  versionCountCache.set(key, out);
+  return out;
+}
+
+function formatVersionButtonHtml(label, stats, isZh) {
+  if (!stats) return `<span>${escapeHtml(label)}</span>`;
+  let badgeText = "0";
+  let badgeCls = "is-clean";
+  if (stats.total > 0) {
+    badgeText = String(stats.total);
+    badgeCls = stats.errors > 0 ? "is-err" : "is-warn";
+  } else if (stats.mlWarn) {
+    badgeText = isZh ? "文风" : "style";
+    badgeCls = "is-warn";
+  }
+  return `<span>${escapeHtml(label)}</span><span class="wb-ver-badge ${badgeCls}" aria-hidden="true">${escapeHtml(badgeText)}</span>`;
+}
+
+function formatVersionAriaLabel(label, stats, isZh) {
+  if (!stats) return label;
+  if (stats.total === 0) {
+    if (stats.mlWarn) return isZh ? `${label}：本地文风提示` : `${label}: style cadence note`;
+    return isZh ? `${label}：0 处问题` : `${label}: 0 issues`;
+  }
+  if (isZh) {
+    return `${label}：${stats.errors} 处硬伤，${stats.warnings} 条提醒`;
+  }
+  return `${label}: ${stats.errors} ${stats.errors === 1 ? "hard bug" : "hard bugs"}, ${stats.warnings} ${stats.warnings === 1 ? "warning" : "warnings"}`;
 }
 
 function buildRhythmCellHtml({ label, state, tone, pct, tip }) {
@@ -2259,59 +2853,27 @@ function localizeSkippedReasonForUi(reason, lang) {
 }
 
 function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
+  const foldEl = document.getElementById("wb-rhythm-fold");
+  const briefEl = document.getElementById("wb-rhythm-brief");
   const valuesEl = document.getElementById("voice-meter-values");
   const subEl = document.getElementById("voice-meter-summary");
   if (!valuesEl) return;
   const isZh = currentLang === "zh";
 
-  if (isBinary) {
-    if (modality === "image") {
-      if (subEl) subEl.textContent = isZh ? "图片像素与元数据检查 · 0 上传" : "Image pixel & metadata check · 0 uploads";
-      valuesEl.innerHTML = `<div class="rhythm-empty">${
-        isZh
-          ? "图片检查配色分布、尺寸与来源元数据，不统计散文句长节奏。"
-          : "Image files run pixel sampling and metadata checks in RAM rather than prose rhythm gauges."
-      }</div>`;
-      return;
-    }
-    if (modality === "pdf") {
-      if (subEl) subEl.textContent = isZh ? "PDF 版式与文本检查 · 0 上传" : "PDF layout & text check · 0 uploads";
-      valuesEl.innerHTML = `<div class="rhythm-empty">${
-        isZh
-          ? "PDF 检查页数、字号阶梯、纯图页与加密状态，不统计散文句长节奏。"
-          : "PDF files inspect page dimensions, font scale, and raster ratio rather than prose rhythm gauges."
-      }</div>`;
-      return;
-    }
-    if (subEl) subEl.textContent = isZh ? "本地内存检查 · 0 上传" : "Local browser RAM · 0 uploads";
-    valuesEl.innerHTML = `<div class="rhythm-empty">${
-      isZh ? "Word / PPT 文档仅做结构与正文体检，不统计散文句长节奏。" : "Office files run structure & text checks rather than prose rhythm gauges."
-    }</div>`;
-    return;
-  }
-  if (modality !== "markdown" && modality !== "text") {
-    if (subEl) subEl.textContent = isZh ? "标记与样式体检 · 0 上传" : "Markup & style check · 0 uploads";
-    valuesEl.innerHTML = `<div class="rhythm-empty">${
-      isZh ? "网页与组件片段按配色、嵌套和交互控件规则检查，不统计散文句长。" : "HTML/CSS drafts are checked for gradients, nested cards, and dead controls."
-    }</div>`;
-    return;
-  }
-  if (!text || !text.trim()) {
-    if (subEl) subEl.textContent = isZh ? "等待输入 · 0 上传" : "Waiting for text · 0 uploads";
-    valuesEl.innerHTML = `<div class="rhythm-empty">${
-      isZh ? "贴入一段文字后，这里会实时显示句长起伏、细节密度与套路痕迹。" : "Paste a prose draft to inspect sentence cadence, concrete detail, and template risk."
-    }</div>`;
+  if (isBinary || (modality !== "markdown" && modality !== "text") || !text || !text.trim()) {
+    if (foldEl) foldEl.hidden = true;
+    valuesEl.innerHTML = "";
     return;
   }
 
   const p = analyzeTextProfile(text, { modality });
   if (p.sentenceCount === 0) {
-    if (subEl) subEl.textContent = isZh ? "实时离线计算 · 0 上传" : "Computed offline · 0 uploads";
-    valuesEl.innerHTML = `<div class="rhythm-empty">${
-      isZh ? "正文不含可统计的完整句子。" : "No prose sentences detected."
-    }</div>`;
+    if (foldEl) foldEl.hidden = true;
+    valuesEl.innerHTML = "";
     return;
   }
+
+  if (foldEl) foldEl.hidden = false;
 
   if (subEl) {
     subEl.textContent = isZh
@@ -2362,7 +2924,7 @@ function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
     punctPct = 26;
   } else if (dash > 3.5) {
     punctTone = "warn";
-    punctState = isZh ? "略密" : "Watch";
+    punctState = isZh ? "破折号略密" : "Dash watch";
     punctPct = 55;
   }
 
@@ -2373,6 +2935,18 @@ function renderVoiceMeter(text, modality, isBinary, pocketMl = null) {
   const naturalState = isZh
     ? `${naturalPct}/100 ${naturalTone === "good" ? "自然" : naturalTone === "warn" ? "略模板" : "偏机械"}`
     : `${naturalPct}/100 ${naturalTone === "good" ? "high" : naturalTone === "warn" ? "fair" : "low"}`;
+
+  if (briefEl) {
+    const flags = [];
+    if (cadenceTone === "bad") flags.push(isZh ? "句长均一" : "monotone length");
+    if (punctTone !== "good") flags.push(punctState.toLowerCase ? (isZh ? punctState : punctState.toLowerCase()) : punctState);
+    flags.push(detailState);
+    if (flags.length === 1 && cadenceTone === "good" && punctTone === "good") {
+      briefEl.textContent = isZh ? `错落自然 · ${detailState}` : `natural cadence · ${detailState}`;
+    } else {
+      briefEl.textContent = flags.join(isZh ? " · " : " · ");
+    }
+  }
 
   valuesEl.innerHTML = [
     buildRhythmCellHtml({
@@ -2585,7 +3159,11 @@ function renderBinarySummaryCard(binRes) {
   `;
 }
 
-function renderWorkbench() {
+function renderWorkbench(opts = {}) {
+  const isZh = currentLang === "zh";
+  const dict = I18N[currentLang] || I18N.zh;
+  syncSourceTabsUi();
+
   const packInfo = binaryAuditResult
     ? { packId: currentPackId === "auto" ? defaultPackForModality(currentModality) : currentPackId, source: currentPackId === "auto" ? "auto-modality" : "manual" }
     : resolveWorkbenchPack(currentPackId, currentText, currentModality);
@@ -2597,7 +3175,6 @@ function renderWorkbench() {
     flagRegister: regOverride,
   });
   const strategy = getScenarioStrategy({ packId: packInfo.packId, register: regResolved.register });
-  const t0 = performance.now();
   const auditRes = binaryAuditResult
     ? binaryAuditResult
     : collectUnifiedOfflineAudit(currentText, {
@@ -2607,7 +3184,6 @@ function renderWorkbench() {
         pack,
         register: regOverride,
       });
-  const elapsedMs = (performance.now() - t0).toFixed(1);
   const findings = auditRes.findings || [];
   const skipped = auditRes.skipped || [];
   const coverageWarnings = auditRes.coverageWarnings || [];
@@ -2617,20 +3193,34 @@ function renderWorkbench() {
     focusedFindingIdx = -1;
   }
 
+  const orderedFindingEntries = [
+    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity === "error"),
+    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity !== "error"),
+  ];
+  if (orderedFindingEntries.length === 0) {
+    expandedFindingIdx = -1;
+  } else if (expandedFindingIdx !== -2 && !orderedFindingEntries.some((x) => x.idx === expandedFindingIdx)) {
+    expandedFindingIdx = orderedFindingEntries[0].idx;
+  }
+
   const proofView = document.getElementById("proof-view");
+  const svgPreviewBar = document.getElementById("svg-preview-bar");
   const editArea = document.getElementById("edit-textarea");
   const editHintEl = document.getElementById("wb-edit-hint");
   const summaryEl = document.getElementById("wb-summary");
   const mobileCountsEl = document.getElementById("wb-mobile-counts");
+  const mobSheetBtn = document.getElementById("wb-mob-sheet-btn");
   const notesEl = document.getElementById("notes-container");
   const docFileEl = document.getElementById("wb-doc-file");
   const docPackEl = document.getElementById("wb-doc-pack");
   const docStatsEl = document.getElementById("wb-doc-stats");
+  const draftTitleEl = document.getElementById("wb-draft-title");
+  const clearDraftBtn = document.getElementById("btn-clear-draft");
   const scenarioHintEl = document.getElementById("wb-scenario-hint");
   if (scenarioHintEl) {
-    const langTag = currentLang === "zh" ? "zh" : "en";
+    const langTag = isZh ? "zh" : "en";
     scenarioHintEl.innerHTML =
-      currentLang === "zh"
+      isZh
         ? `<span><strong>当前策略 · ${escapeHtml(strategy.label[langTag])}</strong>：${escapeHtml(strategy.cut[langTag])}</span><span><strong>保护</strong>：${escapeHtml(strategy.protect[langTag])}</span><span><strong>防改偏</strong>：${escapeHtml(strategy.avoid[langTag])}</span>`
         : `<span><strong>Strategy · ${escapeHtml(strategy.label[langTag])}</strong>: ${escapeHtml(strategy.cut[langTag])}</span><span><strong>Protect</strong>: ${escapeHtml(strategy.protect[langTag])}</span><span><strong>Avoid</strong>: ${escapeHtml(strategy.avoid[langTag])}</span>`;
   }
@@ -2642,13 +3232,21 @@ function renderWorkbench() {
   if (editHintEl) {
     editHintEl.hidden = !(viewMode === "edit" && !binaryAuditResult);
   }
+  if (mobSheetBtn) {
+    mobSheetBtn.textContent = binaryAuditResult ? dict["wb.mobFile"] : dict["wb.mobText"];
+  }
 
   const packLabelText = PACK_LABELS[currentLang]?.[packInfo.packId] || packInfo.packId;
-  if (docFileEl) docFileEl.textContent = currentFilename || "draft.md";
+  const displayFilename = currentFilename || (wbPlace === "draft" ? "my-draft.md" : "launch-note.md");
+  if (docFileEl) docFileEl.textContent = displayFilename;
+  if (draftTitleEl) draftTitleEl.textContent = displayFilename;
+  if (clearDraftBtn) {
+    clearDraftBtn.hidden = !(wbPlace === "draft" && (Boolean(binaryAuditResult) || Boolean(currentText.trim())));
+  }
   if (docPackEl) {
     const isAuto = currentPackId === "auto";
     docPackEl.textContent = isAuto
-      ? currentLang === "zh"
+      ? isZh
         ? `自动 → ${packLabelText}`
         : `Auto → ${packLabelText}`
       : packLabelText;
@@ -2656,42 +3254,88 @@ function renderWorkbench() {
   if (docStatsEl) {
     if (binaryAuditResult) {
       docStatsEl.textContent = formatBytesShort(binaryAuditResult.binaryMeta?.sizeBytes || 0) || String(currentModality).toUpperCase();
+    } else if (!currentText.trim()) {
+      docStatsEl.textContent = isZh ? "等待输入" : "Waiting for text";
     } else {
-      const lineCount = currentText ? currentText.split("\n").length : 0;
+      const lineCount = currentText.split("\n").length;
       const charCount = currentText.length;
       docStatsEl.textContent =
-        currentLang === "zh"
+        isZh
           ? `${lineCount} 行 · ${charCount} 字`
           : `${lineCount} ${lineCount === 1 ? "line" : "lines"} · ${charCount} ${charCount === 1 ? "char" : "chars"}`;
     }
   }
 
-  const goodBtn = document.getElementById("btn-apply-good");
+  // Example version 3-way control (only active in Example place)
+  const verGroupEl = document.getElementById("wb-version-group");
+  const beforeBtn = document.getElementById("btn-version-before");
   const trapBtn = document.getElementById("btn-apply-trap");
+  const goodBtn = document.getElementById("btn-apply-good");
+  const editedTagEl = document.getElementById("wb-edited-tag");
+  const resetBtn = document.getElementById("btn-reset");
   const copyDraftBtn = document.getElementById("btn-copy-draft");
   const shareLinkBtn = document.getElementById("wb-share-link-btn");
   const prevBtn = document.getElementById("btn-prev-finding");
   const nextBtn = document.getElementById("btn-next-finding");
-  const canApplyGood = !lastUploadedFile && !binaryAuditResult && typeof activeSpecimen?.good === "string";
-  const canApplyTrap = !lastUploadedFile && !binaryAuditResult && typeof activeSpecimen?.trap === "string";
-  const isGoodActive = canApplyGood && currentText === activeSpecimen?.good;
-  const isTrapActive = canApplyTrap && currentText === activeSpecimen?.trap;
-  if (goodBtn) {
-    goodBtn.disabled = !canApplyGood;
-    goodBtn.hidden = !canApplyGood;
-    goodBtn.classList.toggle("is-active", isGoodActive);
-    goodBtn.setAttribute("aria-pressed", String(isGoodActive));
+
+  if (wbPlace === "example" && activeSpecimen) {
+    const vCounts = computeSpecimenVersionCounts(activeSpecimen, currentPackId, regOverride);
+    const hasTrap = Boolean(vCounts.trap);
+    const hasGood = Boolean(vCounts.good);
+    const altCount = 1 + (hasTrap ? 1 : 0) + (hasGood ? 1 : 0);
+    if (verGroupEl) verGroupEl.hidden = altCount < 2;
+    if (beforeBtn) {
+      const isBefore = exampleVersion === "bad";
+      beforeBtn.classList.toggle("is-active", isBefore);
+      beforeBtn.setAttribute("aria-pressed", String(isBefore));
+      beforeBtn.innerHTML = formatVersionButtonHtml(dict["wb.versionBefore"], vCounts.bad, isZh);
+      beforeBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.versionBefore"], vCounts.bad, isZh));
+    }
+    if (trapBtn) {
+      trapBtn.hidden = !hasTrap;
+      trapBtn.disabled = !hasTrap;
+      const isTrap = hasTrap && exampleVersion === "trap";
+      trapBtn.classList.toggle("is-active", isTrap);
+      trapBtn.setAttribute("aria-pressed", String(isTrap));
+      if (hasTrap) {
+        trapBtn.innerHTML = formatVersionButtonHtml(dict["wb.tryTrap"], vCounts.trap, isZh);
+        trapBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.tryTrap"], vCounts.trap, isZh));
+      }
+    }
+    if (goodBtn) {
+      goodBtn.hidden = !hasGood;
+      goodBtn.disabled = !hasGood;
+      const isGood = hasGood && exampleVersion === "good";
+      goodBtn.classList.toggle("is-active", isGood);
+      goodBtn.setAttribute("aria-pressed", String(isGood));
+      if (hasGood) {
+        goodBtn.innerHTML = formatVersionButtonHtml(dict["wb.applyClean"], vCounts.good, isZh);
+        goodBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.applyClean"], vCounts.good, isZh));
+      }
+    }
+    if (editedTagEl) {
+      editedTagEl.hidden = exampleVersion !== "edited";
+    }
+    if (resetBtn) {
+      resetBtn.hidden = exampleVersion !== "edited";
+    }
+  } else {
+    if (verGroupEl) verGroupEl.hidden = true;
+    if (editedTagEl) editedTagEl.hidden = true;
+    if (resetBtn) {
+      const hasResetTarget =
+        Boolean(lastUploadedFile && !binaryAuditResult && uploadedOriginalText !== null && currentText !== uploadedOriginalText) ||
+        Boolean(!lastUploadedFile && !binaryAuditResult && baselineText && currentText !== baselineText);
+      resetBtn.hidden = !hasResetTarget;
+    }
   }
-  if (trapBtn) {
-    trapBtn.disabled = !canApplyTrap;
-    trapBtn.hidden = !canApplyTrap;
-    trapBtn.classList.toggle("is-active", isTrapActive);
-    trapBtn.setAttribute("aria-pressed", String(isTrapActive));
-  }
+
   if (copyDraftBtn) {
+    copyDraftBtn.hidden = Boolean(binaryAuditResult);
     copyDraftBtn.disabled = Boolean(binaryAuditResult || !currentText.trim());
   }
   if (shareLinkBtn) {
+    shareLinkBtn.hidden = Boolean(binaryAuditResult);
     shareLinkBtn.disabled = Boolean(binaryAuditResult || !currentText.trim());
   }
   if (prevBtn) prevBtn.disabled = findings.length === 0;
@@ -2701,133 +3345,195 @@ function renderWorkbench() {
   const queriesCount = findings.length - errorsCount;
 
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
+  const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
+  if (copyAgentBtn) copyAgentBtn.disabled = isEmptySheet;
   const mlHigh = Boolean(!isEmptySheet && pocketMl && pocketMl.wholeTextScore?.eligible && pocketMl.documentProbability >= (pocketMl.threshold ?? 0.755));
+  const mlNotice = Boolean(!isEmptySheet && pocketMl && pocketMl.wholeTextScore?.eligible && pocketMl.documentProbability >= 0.62);
+
+  if (mobileCountsEl) {
+    mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0);
+    mobileCountsEl.classList.toggle("is-has-warn", errorsCount === 0 && (queriesCount > 0 || mlNotice));
+    mobileCountsEl.textContent = isEmptySheet ? "0" : findings.length > 0 ? String(findings.length) : mlNotice ? (isZh ? "文风" : "style") : "0";
+  }
+
   if (isEmptySheet) {
-    const emptyLabel = currentLang === "zh" ? "空稿纸 · 等你贴字进来" : "Blank sheet · paste a draft";
-    summaryEl.innerHTML = `<span>${emptyLabel}</span><span>${elapsedMs} ms</span>`;
-    if (mobileCountsEl) mobileCountsEl.textContent = emptyLabel;
+    summaryEl.innerHTML = `<span class="wb-count-sep">${isZh ? "等待输入草稿" : "Waiting for draft"}</span>`;
   } else if (findings.length === 0 && (skipped.length > 0 || coverageWarnings.length > 0)) {
     const covLabel =
       skipped.length > 0
-        ? currentLang === "zh"
+        ? isZh
           ? `未完成完整检查 · ${skipped.length} 项跳过`
           : `Incomplete scan · ${skipped.length} skipped`
-        : currentLang === "zh"
-          ? "部分页面未读出文字 · 请人工复核"
-          : "Unreadable PDF pages · inspect visually";
-    summaryEl.innerHTML = `<span>${covLabel}</span><span>${elapsedMs} ms</span>`;
-    if (mobileCountsEl) mobileCountsEl.textContent = covLabel;
+        : isZh
+          ? "仅检查了部分内容 · 请人工复核"
+          : "Partially checked · inspect visually";
+    summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(covLabel)}</span>`;
+  } else if (findings.length === 0 && !mlNotice) {
+    summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "0 处问题" : "0 issues"}</span>`;
+  } else if (findings.length === 0 && mlNotice) {
+    summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${isZh ? "本地文风提示" : "Style cadence note"}</span>`;
   } else {
-    const mlTag = mlHigh ? (currentLang === "zh" ? " · 风格模型提示" : " · style note") : "";
-    const countLabel =
-      currentLang === "zh"
-        ? `${errorsCount} 处硬伤 · ${queriesCount} 条提醒${mlTag}`
-        : `${errorsCount} ${errorsCount === 1 ? "hard bug" : "hard bugs"} · ${queriesCount} ${queriesCount === 1 ? "warning" : "warnings"}${mlTag}`;
-    summaryEl.innerHTML = `<span>${countLabel}</span><span>${elapsedMs} ms</span>`;
-    if (mobileCountsEl) mobileCountsEl.textContent = countLabel;
+    const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "hard bug" : "hard bugs"}`;
+    const warnText = isZh ? `${queriesCount} 条提醒` : `${queriesCount} ${queriesCount === 1 ? "warning" : "warnings"}`;
+    const mlExtraHtml = mlNotice
+      ? `<span class="wb-count-sep">·</span><span class="wb-count-item">${isZh ? "1 条文风提示" : "1 style note"}</span>`
+      : "";
+    summaryEl.innerHTML =
+      `<span class="wb-count-item"><span class="swatch-line swatch-error"></span>${escapeHtml(errText)}</span>` +
+      `<span class="wb-count-sep">·</span>` +
+      `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(warnText)}</span>` +
+      mlExtraHtml;
   }
 
   renderVoiceMeter(currentText, currentModality, Boolean(binaryAuditResult), pocketMl);
+  const rhythmFold = document.getElementById("wb-rhythm-fold");
+  if (rhythmFold) {
+    if (!rhythmFold.hidden && findings.length === 0 && mlHigh) {
+      if (!rhythmFold.open) {
+        rhythmFold.open = true;
+        rhythmFoldAutoOpened = true;
+      }
+    } else if (rhythmFoldAutoOpened) {
+      rhythmFold.open = false;
+      rhythmFoldAutoOpened = false;
+    }
+  }
 
   // Render Binary Card, Proof Sheet, or Edit Mode
   if (binaryAuditResult) {
     proofView.hidden = true;
+    proofView.innerHTML = "";
     editArea.hidden = true;
+    if (svgPreviewBar) {
+      svgPreviewBar.hidden = true;
+      svgPreviewBar.innerHTML = "";
+    }
     renderBinarySummaryCard(binaryAuditResult);
   } else if (viewMode === "edit") {
     renderBinarySummaryCard(null);
     proofView.hidden = true;
+    proofView.innerHTML = "";
     editArea.hidden = false;
-    if (editArea.value !== currentText) {
+    if (svgPreviewBar) {
+      svgPreviewBar.hidden = true;
+      svgPreviewBar.innerHTML = "";
+    }
+    if (!opts.preserveEditorFocus && editArea.value !== currentText) {
       editArea.value = currentText;
     }
+    syncEditorTextareaHeight();
   } else {
     renderBinarySummaryCard(null);
     proofView.hidden = false;
     editArea.hidden = true;
 
-    const svgPreviewWrap =
-      currentModality === "svg" && lastUploadedPreviewDataUrl
-        ? `<li class="proof-line proof-svg-preview"><span class="line-num">SVG</span><span class="line-content"><img class="inline-svg-preview" src="${escapeHtmlSafe(lastUploadedPreviewDataUrl)}" alt="${escapeHtmlSafe(currentFilename || "svg")}"></span></li>`
-        : "";
+    if (svgPreviewBar) {
+      if (currentModality === "svg" && lastUploadedPreviewDataUrl) {
+        svgPreviewBar.hidden = false;
+        svgPreviewBar.innerHTML = `<img class="inline-svg-preview" src="${escapeHtmlSafe(lastUploadedPreviewDataUrl)}" alt="${escapeHtmlSafe(currentFilename || "svg")}">`;
+      } else {
+        svgPreviewBar.hidden = true;
+        svgPreviewBar.innerHTML = "";
+      }
+    }
+
     const lines = currentText.split("\n");
     let offset = 0;
     const htmlLines = lines.map((line, i) => {
       const annotated = renderAnnotatedLine(line, offset, findings, focusedFindingIdx);
+      const lineStart = offset;
       offset += line.length + 1;
-      return `<li class="proof-line"><span class="line-num">${i + 1}</span><span class="line-content">${annotated}</span></li>`;
+      return `<li class="proof-line" data-line-start="${lineStart}"><span class="line-num">${i + 1}</span><span class="line-content">${annotated}</span></li>`;
     });
-    proofView.innerHTML = svgPreviewWrap + htmlLines.join("");
+    proofView.innerHTML = htmlLines.join("");
 
     proofView.querySelectorAll("[data-finding-idx]").forEach((el) => {
-      const focusHandler = () => {
+      const focusHandler = (ev, viaKeyboard = false) => {
+        if (ev) ev.stopPropagation();
         const clickedIdx = Number(el.getAttribute("data-finding-idx"));
-        focusedFindingIdx = focusedFindingIdx === clickedIdx ? -1 : clickedIdx;
+        const isMobileNarrow = Boolean(window.matchMedia && window.matchMedia("(max-width: 980px)").matches);
+        if (isMobileNarrow) {
+          focusedFindingIdx = clickedIdx;
+          expandedFindingIdx = clickedIdx;
+          setMobileWbPane("notes");
+        } else {
+          focusedFindingIdx = focusedFindingIdx === clickedIdx ? -1 : clickedIdx;
+          if (focusedFindingIdx >= 0) {
+            expandedFindingIdx = focusedFindingIdx;
+          }
+        }
         renderWorkbench();
-        if (focusedFindingIdx >= 0) {
-          const noteCard = notesEl.querySelector(`[data-note-idx="${focusedFindingIdx}"]`);
+        if (isMobileNarrow) {
+          const noteCard = notesEl.querySelector(`[data-note-idx="${clickedIdx}"]`);
           if (noteCard) noteCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (viaKeyboard) {
+            notesEl.querySelector(`[data-toggle-note="${clickedIdx}"]`)?.focus({ preventScroll: true });
+          }
+        } else {
+          if (focusedFindingIdx >= 0) {
+            const noteCard = notesEl.querySelector(`[data-note-idx="${focusedFindingIdx}"]`);
+            if (noteCard) noteCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          if (viaKeyboard) {
+            proofView.querySelector(`[data-finding-idx="${clickedIdx}"]`)?.focus({ preventScroll: true });
+          }
         }
       };
-      el.addEventListener("click", focusHandler);
+      el.addEventListener("click", (ev) => focusHandler(ev, false));
       el.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          focusHandler();
+          focusHandler(ev, true);
         }
       });
     });
   }
 
-  // Render Margin Notes
+  // Render Right Rail Issue Cards
   syncAiButtonsForBinary();
   const cards = [];
 
   for (const s of skipped) {
-    cards.push(`<div class="note-card is-sev-skip">
-      <div class="note-head"><span class="sev-tag sev-warning">${currentLang === "zh" ? "跳过未查" : "Skipped"}</span><span class="note-loc">${escapeHtml(s.file)}</span></div>
+    cards.push(`<div class="note-card is-expanded is-sev-skip">
+      <div class="note-head"><span class="sev-tag sev-warning">${isZh ? "跳过未查" : "Skipped"}</span><span class="note-loc">${escapeHtml(s.file)}</span></div>
       <div class="note-why">${escapeHtml(localizeSkippedReasonForUi(s.reason, currentLang))}</div>
     </div>`);
   }
 
   for (const cw of coverageWarnings) {
-    const pList = Array.isArray(cw.pages) && cw.pages.length ? cw.pages.join(currentLang === "zh" ? "、" : ", ") : "";
+    const pList = Array.isArray(cw.pages) && cw.pages.length ? cw.pages.join(isZh ? "、" : ", ") : "";
     const covMsg =
-      currentLang === "zh"
+      isZh
         ? `PDF ${pList ? `第 ${pList} 页` : "部分页面"}包含字体或压缩内容，但离线未能提取出可选文字，请直接目视核对或改用可复制文本导出。`
         : cw.message;
-    cards.push(`<div class="note-card is-sev-skip">
-      <div class="note-head"><span class="sev-tag sev-warning">${currentLang === "zh" ? "覆盖提示" : "Coverage"}</span><span class="note-loc">${escapeHtml(cw.file || currentFilename || "PDF")}</span></div>
+    cards.push(`<div class="note-card is-expanded is-sev-skip">
+      <div class="note-head"><span class="sev-tag sev-warning">${isZh ? "覆盖提示" : "Coverage"}</span><span class="note-loc">${escapeHtml(cw.file || currentFilename || "PDF")}</span></div>
       <div class="note-why">${escapeHtml(covMsg)}</div>
     </div>`);
   }
 
   if (findings.length === 0 && skipped.length === 0 && coverageWarnings.length === 0) {
     const cleanMsg = isEmptySheet
-      ? currentLang === "zh"
-        ? "这里还是空的。点「编辑原文」贴一段字，或者从左边选个例子。"
-        : "Nothing here yet. Click 'Edit text' to paste a draft, or pick an example on the left."
-      : !lastUploadedFile && !customRuleTitle && activeSpecimen?.id === "clean-nearmiss" && currentText === baselineText
-        ? currentLang === "zh"
+      ? isZh
+        ? "边输入或粘贴正文，这里会实时列出检查结果；也可以直接拖入本地文档或图片。"
+        : "Issues show up here live as you type or paste. You can also drop a local document or image onto the sheet."
+      : wbPlace === "example" && activeSpecimen?.id === "clean-nearmiss" && exampleVersion === "bad"
+        ? isZh
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
           : "No known patterns found. 'Delve' is a debugger, 'wool tapestry' is literal, and the line-42 correction is factual, so nothing gets flagged."
-        : mlHigh
-          ? currentLang === "zh"
-            ? "固定规则未命中，但本地风格模型识别出较高的隐性模板腔，可参照下方特征补充具体事实后复检。"
-            : "Deterministic rules did not fire, but the local style model flagged elevated template prose below."
-          : currentLang === "zh"
-            ? "未发现已知模式（离线规则仅覆盖明确套话与硬伤，不代表深度内容质量无误）。"
-            : "No known patterns found (offline rules catch known defects and clichés, not deep editorial quality).";
-    cards.push(`<div class="clean-sheet-msg${mlHigh ? " is-ml-warn" : ""}">${escapeHtml(cleanMsg)}</div>`);
+        : mlNotice
+          ? isZh
+            ? "固定规则未命中，但本地风格模型识别出模板腔信号，请结合下方特征补充具体事实。"
+            : "Deterministic rules did not fire, so check the style cadence note below."
+          : isZh
+            ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
+            : "No known patterns found by local rules (offline checks target known defects and clichés).";
+    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}${mlNotice ? " is-ml-warn" : ""}">${escapeHtml(cleanMsg)}</div>`);
   }
-
-  const orderedFindingEntries = [
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity === "error"),
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity !== "error"),
-  ];
 
   orderedFindingEntries.forEach(({ f, idx }) => {
     const isErr = f.severity === "error";
+    const isExpanded = orderedFindingEntries.length === 1 || idx === expandedFindingIdx || idx === focusedFindingIdx;
     const ruleDef = (pack.rules || []).find((r) => r.id === f.ruleId);
     const plainTitle = getRuleUiTitle(f.ruleId, currentLang);
     const msg = pickLocalizedField(ruleDef?.message ?? f.message, currentLang);
@@ -2837,21 +3543,40 @@ function renderWorkbench() {
     const loc = localizeFindingLocationForUi(locRaw, currentLang);
     const excerpt = localizeFindingMatchForUi(f.match || "", currentLang);
     const focusedCls = idx === focusedFindingIdx ? " is-focused" : "";
+    const stateCls = isExpanded ? " is-expanded" : " is-compact";
     const dotCls = isErr ? "is-error" : "is-warn";
     const sevCls = isErr ? "is-sev-error" : f.severity === "info" ? "is-sev-info" : "is-sev-warning";
+
+    if (!isExpanded) {
+      cards.push(`<article class="note-card ${sevCls}${stateCls}" data-note-idx="${idx}">
+        <button type="button" class="note-card-toggle" data-toggle-note="${idx}" aria-expanded="false">
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:0.85rem;">
+            <span class="hero-note-dot ${dotCls}"></span>${escapeHtml(plainTitle)}
+          </span>
+          <span class="note-loc">${escapeHtml(loc)}</span>
+        </button>
+        ${excerpt ? `<div class="note-snippet">“${escapeHtml(sanitizePublicExemplar(excerpt))}”</div>` : ""}
+      </article>`);
+      return;
+    }
 
     const actionButtons = [];
     if (!binaryAuditResult && f.span) {
       if (f.ruleId === "chatbot-artifact") {
         actionButtons.push(
           `<button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-quick-strip="${idx}">${
-            currentLang === "zh" ? "删掉这句寒暄" : "Strip wrapper"
+            isZh ? "删掉这句寒暄" : "Strip wrapper"
           }</button>`
         );
       }
       actionButtons.push(
         `<button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-jump-edit="${idx}">${
-          currentLang === "zh" ? "定位修改" : "Edit span"
+          isZh ? "修改这段" : "Edit span"
+        }</button>`
+      );
+      actionButtons.push(
+        `<button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn wb-mob-only-btn" data-mob-show-line="${idx}">${
+          isZh ? "查看原句" : "Show in text"
         }</button>`
       );
     }
@@ -2859,29 +3584,29 @@ function renderWorkbench() {
 
     const exHtml = ex
       ? `<div class="note-exemplar">
-          <div><span class="ex-label">${currentLang === "zh" ? "原句：" : "Before:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.bad))}</div>
-          ${ex.trap ? `<div><span class="ex-label">${currentLang === "zh" ? "换了种 AI 味：" : "Still sounds like AI:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.trap))}</div>` : ""}
-          <div><span class="ex-label">${currentLang === "zh" ? "改好：" : "After:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.good))}</div>
+          <div><span class="ex-label">${isZh ? "改前：" : "Before:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.bad))}</div>
+          ${ex.trap ? `<div><span class="ex-label">${isZh ? "换了种 AI 味：" : "Still sounds like AI:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.trap))}</div>` : ""}
+          <div><span class="ex-label">${isZh ? "改后：" : "After:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.good))}</div>
         </div>`
       : "";
 
     const hasDocPage = Boolean(RULE_UI_META[f.ruleId]) && !f.isPatternProbe;
     const footerLinkHtml = hasDocPage
       ? `<a href="#rule-${escapeHtml(f.ruleId)}">${escapeHtml(f.ruleId)}</a> · <a href="${escapeHtml(siteAssetUrl(`rules/${f.ruleId}.md`))}">.md</a>`
-      : `<span>${currentLang === "zh" ? "扩展文风探针" : "Extended style probe"} · ${escapeHtml(f.ruleId)}</span>`;
+      : `<span>${isZh ? "扩展文风探针" : "Extended style probe"} · ${escapeHtml(f.ruleId)}</span>`;
 
-    cards.push(`<article class="note-card ${sevCls}${focusedCls}" data-note-idx="${idx}">
-      <div class="note-head">
-        <span style="display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ink);font-size:0.86rem;">
+    cards.push(`<article class="note-card ${sevCls}${stateCls}${focusedCls}" data-note-idx="${idx}">
+      <button type="button" class="note-card-toggle note-head" data-toggle-note="${idx}" aria-expanded="true">
+        <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:0.86rem;">
           <span class="hero-note-dot ${dotCls}"></span>${escapeHtml(plainTitle)}
         </span>
         <span class="note-loc">${escapeHtml(loc)}</span>
-      </div>
+      </button>
       ${excerpt ? `<div class="note-snippet">“${escapeHtml(sanitizePublicExemplar(excerpt))}”</div>` : ""}
-      ${dt ? `<div class="note-test"><strong>${currentLang === "zh" ? "判断方法：" : "Check:"}</strong> ${formatRuleProseHtml(dt)}</div>` : ""}
+      ${dt ? `<div class="note-test"><strong>${isZh ? "改法：" : "Fix:"}</strong> ${formatRuleProseHtml(dt)}</div>` : ""}
       ${actionsHtml}
       <details class="note-details">
-        <summary>${currentLang === "zh" ? "规则和示例" : "Rule & examples"}</summary>
+        <summary>${isZh ? "规则和示例" : "Rule & examples"}</summary>
         <div class="note-why" style="margin-top:6px;">${formatRuleProseHtml(msg)}</div>
         ${exHtml}
         <div style="margin-top:6px;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-3);">
@@ -2897,85 +3622,103 @@ function renderWorkbench() {
     const advThr = 0.62;
     if (prob >= advThr) {
       const isHigh = prob >= thr;
-      const pctStr = `${Math.round(prob * 100)}%`;
       const rawDrivers = pocketMl.wholeTextScore.topDrivers || [];
       const drivers = rawDrivers
         .map((d) => d.reason?.[currentLang] || d.reason?.en || d.feature)
         .filter(Boolean);
       const flaggedPara = (pocketMl.paragraphs || []).find((p) => p.flagged);
+      let lineRangeLabel = "";
       let mlAdvice = "";
       if (flaggedPara) {
-        const lineSpanZh =
-          flaggedPara.startLine === flaggedPara.endLine
+        lineRangeLabel = isZh
+          ? flaggedPara.startLine === flaggedPara.endLine
             ? `第 ${flaggedPara.startLine} 行`
-            : `第 ${flaggedPara.startLine}–${flaggedPara.endLine} 行`;
-        const lineSpanEn =
-          flaggedPara.startLine === flaggedPara.endLine
+            : `第 ${flaggedPara.startLine}–${flaggedPara.endLine} 行`
+          : flaggedPara.startLine === flaggedPara.endLine
             ? `line ${flaggedPara.startLine}`
             : `lines ${flaggedPara.startLine}-${flaggedPara.endLine}`;
         const needsDetail = rawDrivers.some((d) =>
           String(d.feature || "").includes("concrete") || String(d.feature || "").includes("anchor") || String(d.feature || "").includes("density")
         );
-        mlAdvice = currentLang === "zh"
+        mlAdvice = isZh
           ? needsDetail
-            ? `重点检查${lineSpanZh}段落，可补入具体数字、时间、文件名或明确结论。`
-            : `重点检查${lineSpanZh}段落，拆掉空泛套话或换回更直白的说法。`
+            ? `重点检查${lineRangeLabel}段落，补入具体数字、时间、文件名或明确结论。`
+            : `重点检查${lineRangeLabel}段落，拆掉空泛套话或换回直白说法。`
           : needsDetail
-            ? `Check ${lineSpanEn}: add concrete numbers, dates, file names, or direct actions.`
-            : `Check ${lineSpanEn}: cut vague framing and swap back plain spoken phrasing.`;
+            ? `Check ${lineRangeLabel}: add concrete numbers, dates, file names, or direct actions.`
+            : `Check ${lineRangeLabel}: cut vague framing and swap back plain spoken phrasing.`;
       }
       const mlActionHtml =
         findings.length === 0 && mlHigh && !isCloudSignedIn()
-          ? `<div class="note-actions" style="margin-top:8px;"><button type="button" class="btn-primary ctrl-btn-sm" data-ml-cloud-signin style="min-height:30px;padding:4px 12px;font-size:0.78rem;">${
-              currentLang === "zh" ? "登录用云端大模型深度审校（送 30 额度）" : "Sign in for deep Cloud Review (30 free)"
+          ? `<div class="note-actions" style="margin-top:8px;"><button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-ml-cloud-signin>${
+              isZh ? "登录用云端审校深查（30 免费额度）" : "Sign in for deep Cloud Review (30 free)"
             }</button></div>`
           : "";
-      cards.push(`<article class="note-card note-card-ml is-sev-warning">
-        <div class="note-head">
-          <span style="display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--ink);font-size:0.86rem;">
+      const mlExpanded = findings.length === 0;
+      const mlSevCls = findings.length > 0 ? "is-sev-info" : "is-sev-warning";
+      cards.push(`<article class="note-card note-card-ml ${mlExpanded ? "is-expanded" : "is-compact"} ${mlSevCls}" data-ml-card>
+        <button type="button" class="note-card-toggle ${mlExpanded ? "note-head" : ""}" data-toggle-ml aria-expanded="${String(mlExpanded)}">
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:0.85rem;">
             <span class="hero-note-dot is-warn"></span>${
-              currentLang === "zh"
+              isZh
                 ? isHigh
-                  ? "本地风格模型：疑似隐性 AI 空话"
+                  ? "本地风格模型：疑似隐性套话节奏"
                   : "本地风格模型：略带模板节奏"
                 : isHigh
-                  ? "Local style model: likely stealth AI prose"
+                  ? "Local style model: template prose cadence"
                   : "Local style model: mild template cadence"
             }
           </span>
-          <span class="note-loc">${escapeHtml(currentLang === "zh" ? `AI 像真度 ${pctStr}` : `${pctStr} AI-like`)}</span>
+          <span class="note-loc">${escapeHtml(findings.length > 0 ? (isZh ? "文风参考" : "style note") : lineRangeLabel || (isZh ? "整段特征" : "cadence"))}</span>
+        </button>
+        <div class="ml-card-body" ${mlExpanded ? "" : "hidden"}>
+          ${
+            drivers.length
+              ? `<div class="note-test" style="margin-top:6px;"><strong>${isZh ? "主要特征：" : "Signals:"}</strong> ${escapeHtml(drivers.join(isZh ? "；" : "; "))}</div>`
+              : ""
+          }
+          ${mlAdvice ? `<div class="note-why" style="margin-top:4px;">${escapeHtml(mlAdvice)}</div>` : ""}
+          ${mlActionHtml}
         </div>
-        ${
-          drivers.length
-            ? `<div class="note-test"><strong>${currentLang === "zh" ? "主要特征：" : "Signals:"}</strong> ${escapeHtml(drivers.join(currentLang === "zh" ? "；" : "; "))}</div>`
-            : ""
-        }
-        ${mlAdvice ? `<div class="note-why" style="margin-top:4px;">${escapeHtml(mlAdvice)}</div>` : ""}
-        ${mlActionHtml}
       </article>`);
     }
   }
 
   notesEl.innerHTML = cards.join("");
+  notesEl.querySelector("[data-toggle-ml]")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const btn = ev.currentTarget;
+    const card = btn.closest("[data-ml-card]");
+    const body = card?.querySelector(".ml-card-body");
+    if (!card || !body) return;
+    const willOpen = body.hidden;
+    body.hidden = !willOpen;
+    card.classList.toggle("is-expanded", willOpen);
+    card.classList.toggle("is-compact", !willOpen);
+    btn.classList.toggle("note-head", willOpen);
+    btn.setAttribute("aria-expanded", String(willOpen));
+  });
   notesEl.querySelector("[data-ml-cloud-signin]")?.addEventListener("click", () => {
     pendingCloudAction = "review";
     openAuthModal({
       action: "review",
       reasonMsg:
-        currentLang === "zh"
+        isZh
           ? "固定规则 0 命中但局部结构偏空泛：登录后立刻调用云端大模型深查（每月 30 免费额度）。"
           : "0 deterministic rule hits, but cadence reads templated: sign in to run deep Cloud Review (30 free credits/mo).",
     });
   });
+
   notesEl.querySelectorAll("[data-quick-strip]").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       const idx = Number(btn.getAttribute("data-quick-strip"));
       const f = findings[idx];
       if (!f?.span) return;
+      uploadSeq += 1;
+      clearWorkbenchTransientPanels();
       let s = f.span.start;
       let e = f.span.end;
-      // Strip trailing punctuation/whitespace belonging to the chat wrapper sentence
       while (e < currentText.length && /[：:！!。.，,\s]/.test(currentText[e])) {
         if (currentText[e] === "\n") {
           e += 1;
@@ -2984,7 +3727,13 @@ function renderWorkbench() {
         e += 1;
       }
       currentText = (currentText.slice(0, s) + currentText.slice(e)).replace(/^\n+/, "");
+      if (wbPlace === "example") {
+        exampleVersion = "edited";
+      } else {
+        clearShareHashFromUrlIfPresent();
+      }
       focusedFindingIdx = -1;
+      expandedFindingIdx = -1;
       renderWorkbench();
     });
   });
@@ -2995,9 +3744,11 @@ function renderWorkbench() {
       const idx = Number(btn.getAttribute("data-jump-edit"));
       const f = findings[idx];
       if (!f?.span || binaryAuditResult) return;
+      setMobileWbPane("sheet");
       setViewMode("edit");
       renderWorkbench();
       editArea.focus();
+      syncEditorTextareaHeight();
       try {
         editArea.setSelectionRange(f.span.start, f.span.end);
       } catch {
@@ -3006,40 +3757,63 @@ function renderWorkbench() {
     });
   });
 
-  notesEl.querySelectorAll("[data-note-idx]").forEach((card) => {
-    card.addEventListener("click", (ev) => {
-      if (ev.target.closest("summary, a, button")) return;
-      const clickedIdx = Number(card.getAttribute("data-note-idx"));
-      focusedFindingIdx = focusedFindingIdx === clickedIdx ? -1 : clickedIdx;
+  notesEl.querySelectorAll("[data-mob-show-line]").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const idx = Number(btn.getAttribute("data-mob-show-line"));
+      focusedFindingIdx = idx;
+      expandedFindingIdx = idx;
+      setMobileWbPane("sheet");
+      if (viewMode === "edit" && !binaryAuditResult) setViewMode("proof");
       renderWorkbench();
-      if (focusedFindingIdx >= 0 && viewMode === "proof") {
-        const spanEl = proofView.querySelector(`[data-finding-idx="${focusedFindingIdx}"]`);
-        if (spanEl) spanEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const spanEl = proofView.querySelector(`[data-finding-idx="${idx}"]`);
+      if (spanEl) {
+        spanEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        spanEl.focus({ preventScroll: true });
       }
     });
   });
 
-  const nudgeEl = document.getElementById("wb-nudge-text");
-  if (nudgeEl) {
-    if (!isEmptySheet && findings.length === 0 && skipped.length === 0 && mlHigh) {
-      nudgeEl.textContent =
-        currentLang === "zh"
-          ? "固定规则 0 命中，但本地风格模型提示隐性模板腔。可补充具体事实后复检，或点上方「复制给 Agent 改稿」。"
-          : "0 deterministic rule hits, but the local style model flagged stealth template prose. Add concrete facts or copy the fix brief to your agent.";
-    } else if (!isEmptySheet && findings.length === 0 && skipped.length === 0) {
-      nudgeEl.textContent =
-        currentLang === "zh"
-          ? "离线检查未发现已知模式。装成 Skill / Plugin / MCP 让 Agent 下次自动跑，顺手去 GitHub 点个 Star 吧。"
-          : "No known patterns found offline. Install the Skill, Plugin, or MCP so your agent checks automatically next time, or star us on GitHub.";
-    } else if (!isEmptySheet && (lastUploadedFile || currentText !== baselineText)) {
-      nudgeEl.textContent =
-        currentLang === "zh"
-          ? `已标出 ${findings.length} 处问题。不想每次手动贴进来？把 dislop 装给你的 Agent，或去 GitHub 收藏仓库。`
-          : `Flagged ${findings.length} ${findings.length === 1 ? "issue" : "issues"}. Install dislop for your agent to run this automatically, or star the repo on GitHub.`;
+  const handleSelectNoteIdx = (clickedIdx, fromToggle = false) => {
+    const wasExpanded = orderedFindingEntries.length === 1 || expandedFindingIdx === clickedIdx || focusedFindingIdx === clickedIdx;
+    if (fromToggle && wasExpanded && orderedFindingEntries.length > 1) {
+      focusedFindingIdx = -1;
+      expandedFindingIdx = -2;
+    } else if (!fromToggle && expandedFindingIdx === clickedIdx && focusedFindingIdx === clickedIdx) {
+      focusedFindingIdx = -1;
+      expandedFindingIdx = orderedFindingEntries.length > 1 ? -2 : clickedIdx;
     } else {
-      nudgeEl.textContent = (I18N[currentLang] || I18N.zh)["wb.nudgeText"];
+      focusedFindingIdx = clickedIdx;
+      expandedFindingIdx = clickedIdx;
     }
-  }
+    if (viewMode === "edit" && !binaryAuditResult && focusedFindingIdx >= 0) {
+      setViewMode("proof");
+    }
+    renderWorkbench();
+    if (fromToggle) {
+      notesEl.querySelector(`[data-toggle-note="${clickedIdx}"]`)?.focus({ preventScroll: true });
+    }
+    if (focusedFindingIdx >= 0 && viewMode === "proof") {
+      const spanEl = proofView.querySelector(`[data-finding-idx="${focusedFindingIdx}"]`);
+      if (spanEl) spanEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
+  notesEl.querySelectorAll("[data-toggle-note]").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      handleSelectNoteIdx(Number(btn.getAttribute("data-toggle-note")), true);
+    });
+  });
+
+  notesEl.querySelectorAll("[data-note-idx]").forEach((card) => {
+    card.addEventListener("click", (ev) => {
+      if (ev.target.closest("summary, a, button, details")) return;
+      handleSelectNoteIdx(Number(card.getAttribute("data-note-idx")), false);
+    });
+  });
+
+  snapshotCurrentToSlot();
   if (typeof syncAiButtonsForBinary === "function") {
     syncAiButtonsForBinary();
   }
@@ -3050,7 +3824,6 @@ function renderWorkbench() {
 function clearWorkbenchTransientPanels() {
   aiReqSeq += 1;
   preRewriteDraft = null;
-  lastUploadedPreviewDataUrl = null;
   const aiPanel = document.getElementById("ai-result-panel");
   if (aiPanel) {
     aiPanel.hidden = true;
@@ -3069,17 +3842,23 @@ function focusWorkbench() {
   document.getElementById("wb-heading")?.focus({ preventScroll: true });
 }
 
-function loadSpecimenById(specimenId) {
+function loadSpecimenById(specimenId, scroll = true) {
   const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
   const idx = list.findIndex((s) => s.id === specimenId);
   if (idx === -1) return;
+  if (wbPlace === "draft") {
+    snapshotCurrentToSlot();
+  }
   const sp = list[idx];
   uploadSeq += 1;
   clearWorkbenchTransientPanels();
+  wbPlace = "example";
+  exampleVersion = "bad";
   binaryAuditResult = null;
   lastUploadedFile = null;
   lastUploadedBinaryBuffer = null;
   uploadedOriginalText = null;
+  lastUploadedPreviewDataUrl = null;
   customRuleTitle = null;
   activeSpecimenIdx = idx;
   activeSpecimen = sp;
@@ -3089,28 +3868,37 @@ function loadSpecimenById(specimenId) {
   baselineText = sp.bad;
   currentText = sp.bad;
   focusedFindingIdx = -1;
+  expandedFindingIdx = -1;
   currentRegister = "auto";
-  document.getElementById("pack-select").value = sp.pack;
+  const packSel = document.getElementById("pack-select");
+  if (packSel) packSel.value = sp.pack;
   const regSel = document.getElementById("register-select");
   if (regSel) regSel.value = "auto";
   setViewMode("proof");
+  setMobileWbPane("sheet");
   updateSpecimenRailSelection();
   renderWorkbench();
-  focusWorkbench();
+  if (scroll) focusWorkbench();
 }
 
 function loadCaseIntoWorkbench(caseObj) {
   if (!caseObj) return;
   if (caseObj.id === "doc") {
+    if (wbPlace === "draft") {
+      snapshotCurrentToSlot();
+    }
     const badText = caseObj.steps.find((s) => s.cls === "is-bad")?.text || "";
     const trapText = caseObj.steps.find((s) => s.cls === "is-trap")?.text || null;
     const goodText = caseObj.steps.find((s) => s.cls === "is-good")?.text || null;
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
+    wbPlace = "example";
+    exampleVersion = "bad";
     binaryAuditResult = null;
     lastUploadedFile = null;
     lastUploadedBinaryBuffer = null;
     uploadedOriginalText = null;
+    lastUploadedPreviewDataUrl = null;
     customRuleTitle = "case-doc";
     activeSpecimen = {
       id: "case-doc",
@@ -3127,17 +3915,20 @@ function loadCaseIntoWorkbench(caseObj) {
     baselineText = badText;
     currentText = badText;
     focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
     currentRegister = "auto";
-    document.getElementById("pack-select").value = "business-brief";
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = "business-brief";
     const regSel = document.getElementById("register-select");
     if (regSel) regSel.value = "auto";
     setViewMode("proof");
+    setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
     focusWorkbench();
     return;
   }
-  loadSpecimenById(caseObj.loadSpecimenId);
+  loadSpecimenById(caseObj.loadSpecimenId, true);
 }
 
 const CASE_STEP_TAGS = {
@@ -3259,13 +4050,19 @@ function loadRuleInWorkbench(ruleId) {
     if (tAudit.findings.length === 0) trapSample = null;
   }
 
+  if (wbPlace === "draft") {
+    snapshotCurrentToSlot();
+  }
   uploadSeq += 1;
   clearWorkbenchTransientPanels();
   clearSpecimenStateReset();
+  wbPlace = "example";
+  exampleVersion = "bad";
   binaryAuditResult = null;
   lastUploadedFile = null;
   lastUploadedBinaryBuffer = null;
   uploadedOriginalText = null;
+  lastUploadedPreviewDataUrl = null;
   customRuleTitle = rule.id;
   activeSpecimen = {
     id: `rule-${rule.id}`,
@@ -3277,13 +4074,19 @@ function loadRuleInWorkbench(ruleId) {
     good: goodSample,
   };
   currentPackId = targetPack;
+  currentRegister = "auto";
   currentFilename = activeSpecimen.filename;
   currentModality = modality;
   baselineText = activeSpecimen.bad;
   currentText = activeSpecimen.bad;
   focusedFindingIdx = -1;
-  document.getElementById("pack-select").value = targetPack;
+  expandedFindingIdx = -1;
+  const packSel = document.getElementById("pack-select");
+  if (packSel) packSel.value = targetPack;
+  const regSel = document.getElementById("register-select");
+  if (regSel) regSel.value = "auto";
   setViewMode("proof");
+  setMobileWbPane("sheet");
   updateSpecimenRailSelection();
   renderWorkbench();
   document.getElementById("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3498,7 +4301,7 @@ const SHARE_ALLOWED_PACKS = new Set([
   "literary-essay",
   "deck-and-ui",
 ]);
-const SHARE_ALLOWED_MODS = new Set(["markdown", "text", "html", "css", "svg"]);
+const SHARE_ALLOWED_MODS = new Set(["markdown", "text", "html", "css", "jsx", "tsx", "svg"]);
 
 function bytesToBase64Url(bytes) {
   let binary = "";
@@ -3563,7 +4366,7 @@ async function encodeShareHash(text, packId, modality) {
 }
 
 async function decodeShareHash(hash) {
-  const raw = String(hash || "").replace(/^#share=/, "");
+  const raw = String(hash || "").replace(/^#(?:share|wb)=/, "");
   let payloadBytes;
   if (raw.startsWith("v1.")) {
     if (typeof DecompressionStream !== "function") {
@@ -3595,20 +4398,41 @@ function showShareBanner(message, isError = false) {
   appliedEl.textContent = message;
 }
 
+function showUndoBanner(message, restoreFn) {
+  const appliedEl = document.getElementById("wb-applied-banner");
+  if (!appliedEl) return;
+  appliedEl.hidden = false;
+  appliedEl.classList.remove("is-error");
+  const undoLabel = currentLang === "zh" ? "撤销" : "Undo";
+  appliedEl.innerHTML = `<span>${escapeHtmlSafe(message)}</span><button type="button" id="btn-banner-restore" class="ctrl-btn ctrl-btn-sm">${undoLabel}</button>`;
+  document.getElementById("btn-banner-restore")?.addEventListener("click", () => {
+    appliedEl.hidden = true;
+    restoreFn();
+  });
+}
+
 async function applyShareHash(hash) {
   try {
     const decoded = await decodeShareHash(hash);
+    if (wbPlace === "example") {
+      snapshotCurrentToSlot();
+    }
+    const prevSnapshot = cloneDraftSlotSnapshot();
+    const hadPrev = hasDraftSlotContent(prevSnapshot) && (Boolean(prevSnapshot.binaryAuditResult) || prevSnapshot.text !== decoded.text);
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
     clearSpecimenStateReset();
+    wbPlace = "draft";
     binaryAuditResult = null;
     lastUploadedFile = null;
     lastUploadedBinaryBuffer = null;
     uploadedOriginalText = null;
+    lastUploadedPreviewDataUrl = null;
     customRuleTitle = "shared-draft";
     currentPackId = decoded.pack;
+    currentRegister = "auto";
     currentModality = decoded.modality;
-    const ext = decoded.modality === "markdown" ? "md" : decoded.modality;
+    const ext = decoded.modality === "markdown" ? "md" : decoded.modality === "text" ? "txt" : decoded.modality;
     currentFilename = `shared-draft.${ext}`;
     activeSpecimen = {
       id: "shared-draft",
@@ -3622,16 +4446,32 @@ async function applyShareHash(hash) {
     baselineText = decoded.text;
     currentText = decoded.text;
     focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
     const packSelect = document.getElementById("pack-select");
     if (packSelect) packSelect.value = decoded.pack;
+    const regSelect = document.getElementById("register-select");
+    if (regSelect) regSelect.value = "auto";
     setViewMode("proof");
+    setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
-    showShareBanner(
-      currentLang === "zh"
-        ? "已从分享链接载入稿件（仅在当前标签页离线打开，服务器不保存你的文字）。"
-        : "Loaded shared draft locally in this tab. Text stays in the URL hash and is not stored on our server."
-    );
+    if (hadPrev) {
+      showUndoBanner(
+        currentLang === "zh"
+          ? "已载入分享草稿（仅在当前标签页离线打开）。"
+          : "Loaded shared draft locally in this tab.",
+        () => {
+          clearShareHashFromUrlIfPresent();
+          restoreDraftSlotSnapshot(prevSnapshot);
+        }
+      );
+    } else {
+      showShareBanner(
+        currentLang === "zh"
+          ? "已从分享链接载入稿件（仅在当前标签页离线打开，服务器不保存你的文字）。"
+          : "Loaded shared draft locally in this tab. Text stays in the URL hash and is not stored on our server."
+      );
+    }
     document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch {
     showShareBanner(
@@ -3646,13 +4486,18 @@ async function applyShareHash(hash) {
 async function handleWorkbenchHash() {
   const hash = window.location.hash || "";
   if (hash.startsWith("#try=")) {
-    const ruleId = decodeURIComponent(hash.slice("#try=".length)).trim();
+    let ruleId = "";
+    try {
+      ruleId = decodeURIComponent(hash.slice("#try=".length)).trim();
+    } catch {
+      ruleId = "";
+    }
     if (ruleId && findRuleById(ruleId)) {
       loadRuleInWorkbench(ruleId);
       return;
     }
   }
-  if (hash.startsWith("#share=")) {
+  if (hash.startsWith("#share=") || hash.startsWith("#wb=")) {
     await applyShareHash(hash);
     return;
   }
@@ -3848,9 +4693,9 @@ function applyI18n(isUserSwitch = false) {
   if (editAreaEl) {
     editAreaEl.placeholder =
       currentLang === "zh"
-        ? "把你的文档、文案或 HTML 粘贴到这里，实时标出 AI 味…"
-        : "Paste your doc, copy, or HTML here to check for AI slop live...";
-    editAreaEl.setAttribute("aria-label", currentLang === "zh" ? "编辑文稿区域" : "Draft text editor");
+        ? "在这里粘贴或输入草稿，也可以把 Markdown、网页、SVG、Word、PPT、PDF 或图片拖进稿纸。"
+        : "Paste or type your draft here. You can also drop a Markdown, HTML, SVG, Word, PowerPoint, PDF, or image file onto this sheet.";
+    editAreaEl.setAttribute("aria-label", currentLang === "zh" ? "草稿文本编辑器" : "Draft text editor");
   }
   const mainNavEl = document.querySelector("nav.nav-links");
   if (mainNavEl) {
@@ -3901,21 +4746,25 @@ function applyI18n(isUserSwitch = false) {
   langBtn.textContent = currentLang === "zh" ? "EN" : "中文";
   langBtn.setAttribute("aria-label", currentLang === "zh" ? "Switch to English" : "切换为中文");
 
-  // Swap built-in specimen to native language if user has not uploaded or edited their own draft
-  if (isUserSwitch && !lastUploadedFile && !customRuleTitle) {
-    const untouched = currentText === baselineText || currentText === activeSpecimen.good || currentText === activeSpecimen.trap;
-    if (untouched) {
-      const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
-      const nextSp = nextList[activeSpecimenIdx] || nextList[0];
-      activeSpecimen = nextSp;
-      currentPackId = nextSp.pack;
-      currentFilename = nextSp.filename;
-      currentModality = nextSp.modality;
-      baselineText = nextSp.bad;
-      currentText = nextSp.bad;
-      focusedFindingIdx = -1;
-      document.getElementById("pack-select").value = nextSp.pack;
-    }
+  // Swap built-in specimen to native language if user is in Example mode and has not edited it
+  if (isUserSwitch && wbPlace === "example" && !customRuleTitle && exampleVersion !== "edited") {
+    const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
+    const nextSp = nextList[activeSpecimenIdx] || nextList[0];
+    activeSpecimen = nextSp;
+    currentPackId = nextSp.pack;
+    currentFilename = nextSp.filename;
+    currentModality = nextSp.modality;
+    baselineText = nextSp.bad;
+    currentText =
+      exampleVersion === "good" && typeof nextSp.good === "string"
+        ? nextSp.good
+        : exampleVersion === "trap" && typeof nextSp.trap === "string"
+          ? nextSp.trap
+          : nextSp.bad;
+    focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = nextSp.pack;
   }
 
   if (isUserSwitch) {
@@ -4028,11 +4877,18 @@ function syncAiButtonsForBinary() {
   const tip = isZh
     ? "PDF 仅在当前浏览器标签页离线检查；上传图片可做云端视觉审校，上传 .docx / .pptx 或粘贴文字可使用云端审校与改写。"
     : "PDF files run offline only. Upload PNG/JPEG/WebP for Cloud Visual Review, or .docx/.pptx/text for Cloud Review & Rewrite.";
+  const isEmptyTextDraft = !isBin && !currentText.trim();
+  const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
+  if (copyAgentBtn) copyAgentBtn.disabled = isEmptyTextDraft;
   for (const btn of [revBtn, desBtn]) {
     if (!btn) continue;
     if (isOfflineOnlyBin) {
       btn.disabled = true;
       btn.setAttribute("aria-describedby", "ai-binary-notice");
+      btn.removeAttribute("title");
+    } else if (isEmptyTextDraft) {
+      btn.disabled = true;
+      btn.removeAttribute("aria-describedby");
       btn.removeAttribute("title");
     } else if (!cloudBusy) {
       btn.disabled = false;
@@ -4465,30 +5321,116 @@ function syncCloudOAuthButtons() {
   }
 }
 
+function buildPendingWorkbenchPayload(action, { includeInlineBinary = true } = {}) {
+  const draftRecord = serializeDraftSlotRecord(savedDraftSlot, { includeInlineBinary });
+  const isEx = wbPlace === "example";
+  return {
+    action,
+    place: wbPlace,
+    activeSpecimenIdx,
+    activeSpecimenId: activeSpecimen?.id || "",
+    customRuleTitle: customRuleTitle || null,
+    exampleVersion: exampleVersion || "bad",
+    packId: currentPackId,
+    register: currentRegister || "auto",
+    modality: currentModality,
+    filename: currentFilename,
+    isBinary: Boolean(binaryAuditResult),
+    isCustom: Boolean(customRuleTitle === "user-draft" || currentText !== baselineText || !lastUploadedFile),
+    text: typeof currentText === "string" ? currentText : "",
+    baselineText: typeof baselineText === "string" ? baselineText : "",
+    origLen: typeof currentText === "string" ? currentText.length : 0,
+    activeDraft: !isEx ? draftRecord : null,
+    savedDraft: isEx ? draftRecord : null,
+    voiceSamples:
+      action === "voice_extract" ? String(document.getElementById("voice-samples-input")?.value || "") : "",
+    ts: Date.now(),
+  };
+}
+
 function savePendingWorkbenchIntent(action = pendingCloudAction) {
-  if (!action) return;
+  if (!action) return Promise.resolve({ complete: true, syncSaved: true, idbSaved: false });
+  snapshotCurrentToSlot();
+  const hasUserWork =
+    hasDraftSlotContent(savedDraftSlot) ||
+    (wbPlace === "example" && exampleVersion === "edited" && Boolean(currentText && currentText.trim()));
+  let syncSaved = false;
+  let omittedLargeBinary = false;
   try {
-    const isCheckout = String(action).startsWith("checkout:");
-    const payload = isCheckout
-      ? { action, ts: Date.now() }
-      : {
-          action,
-          packId: currentPackId,
-          register: currentRegister || "auto",
-          modality: currentModality,
-          filename: currentFilename,
-          isBinary: Boolean(binaryAuditResult),
-          isCustom: Boolean(customRuleTitle === "user-draft" || currentText !== baselineText || !lastUploadedFile),
-          text: !binaryAuditResult && currentText ? String(currentText).slice(0, 50000) : "",
-          origLen: !binaryAuditResult && currentText ? String(currentText).length : 0,
-          voiceSamples:
-            action === "voice_extract" ? String(document.getElementById("voice-samples-input")?.value || "").slice(0, 20000) : "",
-          ts: Date.now(),
-        };
-    window.sessionStorage?.setItem(PENDING_WB_KEY, JSON.stringify(payload));
+    const syncPayload = buildPendingWorkbenchPayload(action, { includeInlineBinary: true });
+    omittedLargeBinary = Boolean(
+      syncPayload.activeDraft?._omittedLargeBinary || syncPayload.savedDraft?._omittedLargeBinary
+    );
+    window.sessionStorage?.setItem(PENDING_WB_KEY, JSON.stringify(syncPayload));
+    syncSaved = Boolean(window.sessionStorage);
   } catch {
-    // ignore storage errors
+    syncSaved = false;
   }
+  const syncComplete = !hasUserWork || (syncSaved && !omittedLargeBinary);
+  if (typeof window === "undefined" || !window.indexedDB) {
+    return Promise.resolve({ complete: syncComplete, syncSaved, idbSaved: false, syncComplete });
+  }
+  return (async () => {
+    const idbPayload = buildPendingWorkbenchPayload(action, { includeInlineBinary: false });
+    const draftBlobs = hasDraftSlotContent(savedDraftSlot)
+      ? {
+          file: savedDraftSlot.lastUploadedFile || null,
+          binaryBuffer: savedDraftSlot.lastUploadedBinaryBuffer || null,
+        }
+      : null;
+    const idbSaved = await idbPutWbNavRecord(PENDING_WB_KEY, {
+      payload: idbPayload,
+      draftBlobs,
+      ts: idbPayload.ts,
+    });
+    if (!syncSaved && idbSaved) {
+      try {
+        window.sessionStorage?.setItem(
+          PENDING_WB_KEY,
+          JSON.stringify({ idbPointer: true, action, ts: idbPayload.ts })
+        );
+      } catch {
+        // ignore pointer error
+      }
+    }
+    return {
+      complete: Boolean(!hasUserWork || idbSaved || syncComplete),
+      syncSaved,
+      idbSaved,
+      syncComplete,
+    };
+  })();
+}
+
+function bindOAuthLinkPersistence(linkEl, getActionFn) {
+  if (!linkEl || linkEl.dataset.oauthPersistBound === "1") return;
+  linkEl.dataset.oauthPersistBound = "1";
+  linkEl.addEventListener("click", (ev) => {
+    const act = (typeof getActionFn === "function" ? getActionFn() : pendingCloudAction) || "restore_only";
+    const persistPromise = savePendingWorkbenchIntent(act);
+    const isPlainLeftClick =
+      !ev.defaultPrevented &&
+      (ev.button === undefined || ev.button === 0) &&
+      !ev.metaKey &&
+      !ev.ctrlKey &&
+      !ev.shiftKey &&
+      !ev.altKey;
+    if (!isPlainLeftClick) return;
+    const href = linkEl.getAttribute("href") || linkEl.href;
+    if (!href) return;
+    ev.preventDefault();
+    persistPromise.then((res) => {
+      if (!res.complete) {
+        const msg =
+          currentLang === "zh"
+            ? "当前本地大文件或超长草稿超出浏览器离线缓存上限，跳转第三方登录会丢失未保存内容（改用弹窗内的 6 位邮箱验证码可免刷新保留草稿）。仍要继续跳转吗？"
+            : "Your large local file or draft exceeds browser storage limits and would be lost across OAuth redirect (use the 6-digit email code in this modal to stay on the page). Continue redirect anyway?";
+        const ok = typeof window.confirm === "function" ? window.confirm(msg) : false;
+        if (!ok) return;
+      }
+      window.location.assign(href);
+    });
+  });
 }
 
 function clearPendingWorkbenchIntent() {
@@ -4497,6 +5439,7 @@ function clearPendingWorkbenchIntent() {
   } catch {
     // ignore
   }
+  void idbDeleteWbNavRecord(PENDING_WB_KEY);
 }
 
 async function consumePendingWorkbenchIntent() {
@@ -4506,25 +5449,115 @@ async function consumePendingWorkbenchIntent() {
   } catch {
     raw = "";
   }
-  if (!raw || !isCloudSignedIn()) return false;
+  if (!raw && !(typeof window !== "undefined" && window.indexedDB)) return false;
+  if (!isCloudSignedIn()) return false;
   let intent = null;
-  try {
-    intent = JSON.parse(raw);
-  } catch {
-    intent = null;
+  if (raw) {
+    try {
+      intent = JSON.parse(raw);
+    } catch {
+      intent = null;
+    }
+  }
+  const idbRec = await idbGetWbNavRecord(PENDING_WB_KEY, true);
+  if ((!intent || intent.idbPointer) && idbRec?.payload) {
+    intent = idbRec.payload;
   }
   if (!intent || !intent.action || !intent.ts || Date.now() - Number(intent.ts) > 15 * 60_000) {
     clearPendingWorkbenchIntent();
     return false;
   }
+  if (String(intent.action).startsWith("checkout:") && !cloudSessionState.authenticated) {
+    return false;
+  }
+  clearPendingWorkbenchIntent();
+
+  const draftBlobs = idbRec?.draftBlobs || null;
+  const rawDraftRec =
+    intent.place === "example"
+      ? intent.savedDraft
+      : intent.activeDraft ||
+        (intent.isBinary || (typeof intent.text === "string" && intent.text.trim())
+          ? {
+              text: intent.text || "",
+              baselineText: intent.baselineText || intent.text || "",
+              filename: intent.filename || "my-draft.md",
+              modality: intent.modality || "markdown",
+              packId: intent.packId || "auto",
+              register: intent.register || "auto",
+              isBinary: Boolean(intent.isBinary),
+              binaryAuditResult: intent.binaryAuditResult || null,
+              lastUploadedPreviewDataUrl: intent.lastUploadedPreviewDataUrl || null,
+              fileMeta: intent.fileMeta || null,
+              binaryBase64: intent.binaryBase64 || null,
+            }
+          : null);
+  const restoredDraftSlot = rawDraftRec ? deserializeDraftSlotRecord(rawDraftRec, draftBlobs) : null;
+  if (restoredDraftSlot) {
+    savedDraftSlot = restoredDraftSlot;
+  }
+
+  let restoredActiveView = false;
+  if (intent.place === "example") {
+    if (typeof intent.text === "string" && intent.text.trim()) {
+      uploadSeq += 1;
+      clearWorkbenchTransientPanels();
+      clearSpecimenStateReset();
+      wbPlace = "example";
+      binaryAuditResult = null;
+      lastUploadedFile = null;
+      lastUploadedBinaryBuffer = null;
+      uploadedOriginalText = null;
+      lastUploadedPreviewDataUrl = null;
+      currentPackId = PACKS_BY_ID[intent.packId] || intent.packId === "auto" ? intent.packId : "auto";
+      currentRegister = intent.register || "auto";
+      currentModality = intent.modality || inferPastedTextModality(intent.text, currentPackId);
+      currentFilename = intent.filename || "launch-note.md";
+      const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
+      const foundIdx = list.findIndex((s) => s.id === intent.activeSpecimenId);
+      if (foundIdx >= 0) {
+        activeSpecimenIdx = foundIdx;
+        activeSpecimen = list[foundIdx];
+        customRuleTitle = null;
+      } else {
+        customRuleTitle = intent.customRuleTitle || null;
+        activeSpecimen = {
+          id: intent.activeSpecimenId || "custom-example",
+          pack: currentPackId,
+          filename: currentFilename,
+          modality: currentModality,
+          bad: intent.baselineText || intent.text,
+          trap: null,
+          good: null,
+        };
+      }
+      exampleVersion = intent.exampleVersion || (intent.text === activeSpecimen.bad ? "bad" : "edited");
+      baselineText = intent.baselineText || activeSpecimen.bad || intent.text;
+      currentText = intent.text;
+      focusedFindingIdx = -1;
+      expandedFindingIdx = -1;
+      const packSel = document.getElementById("pack-select");
+      if (packSel) packSel.value = currentPackId;
+      const regSel = document.getElementById("register-select");
+      if (regSel) regSel.value = currentRegister;
+      setViewMode("proof");
+      setMobileWbPane("sheet");
+      updateSpecimenRailSelection();
+      renderWorkbench();
+      restoredActiveView = true;
+    } else if (restoredDraftSlot) {
+      renderWorkbench();
+    }
+  } else if (restoredDraftSlot) {
+    restoreDraftSlotSnapshot(restoredDraftSlot);
+    restoredActiveView = true;
+  }
+
   if (String(intent.action).startsWith("checkout:")) {
-    if (!cloudSessionState.authenticated) return false;
-    clearPendingWorkbenchIntent();
     pendingCloudAction = intent.action;
     startPendingCloudContinuation();
     return true;
   }
-  clearPendingWorkbenchIntent();
   if (intent.action === "voice_extract" && intent.voiceSamples) {
     const vsInput = document.getElementById("voice-samples-input");
     const voiceDrawer = document.getElementById("voice-drawer");
@@ -4534,53 +5567,16 @@ async function consumePendingWorkbenchIntent() {
     startPendingCloudContinuation();
     return true;
   }
-  if (!intent.isBinary && typeof intent.text === "string" && intent.text.trim()) {
-    uploadSeq += 1;
-    clearWorkbenchTransientPanels();
-    clearSpecimenStateReset();
-    binaryAuditResult = null;
-    lastUploadedFile = null;
-    lastUploadedBinaryBuffer = null;
-    uploadedOriginalText = null;
-    customRuleTitle = "user-draft";
-    currentPackId = PACKS_BY_ID[intent.packId] || intent.packId === "auto" ? intent.packId : "auto";
-    currentRegister = intent.register || "auto";
-    currentModality = intent.modality || inferPastedTextModality(intent.text, currentPackId);
-    currentFilename = intent.filename || `pasted-draft.${currentModality === "markdown" ? "md" : currentModality}`;
-    activeSpecimen = {
-      id: "user-draft",
-      pack: currentPackId,
-      filename: currentFilename,
-      modality: currentModality,
-      bad: intent.text,
-      trap: null,
-      good: null,
-    };
-    baselineText = intent.text;
-    currentText = intent.text;
-    focusedFindingIdx = -1;
-    const packSel = document.getElementById("pack-select");
-    if (packSel) packSel.value = currentPackId;
-    const regSel = document.getElementById("register-select");
-    if (regSel) regSel.value = currentRegister;
-    setViewMode("proof");
-    updateSpecimenRailSelection();
-    renderWorkbench();
-    document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (Number(intent.origLen || 0) > intent.text.length) {
-      const panel = document.getElementById("ai-result-panel");
-      if (panel) {
-        panel.hidden = false;
-        const msg =
-          currentLang === "zh"
-            ? `原稿长度 ${Number(intent.origLen).toLocaleString("en-US")} 字超过登录跳转 50,000 字缓存上限，已截断恢复。为避免改写残缺稿件，已暂停自动提交，请重新粘贴完整内容后再点击云端按钮。`
-            : `Your draft (${Number(intent.origLen).toLocaleString("en-US")} chars) exceeded the 50,000-char sign-in restore cap and was truncated. Auto-submit was paused—paste the full draft before running Cloud AI.`;
-        panel.innerHTML = `<p class="ai-error-msg" style="margin:0;">${escapeHtmlSafe(msg)}</p>`;
-      }
-      return true;
+  if (restoredActiveView) {
+    if (intent.action !== "restore_only") {
+      document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      pendingCloudAction = intent.action;
+      startPendingCloudContinuation();
     }
-    pendingCloudAction = intent.action;
-    startPendingCloudContinuation();
+    return true;
+  }
+  if (intent.action === "restore_only" && restoredDraftSlot) {
+    renderWorkbench();
     return true;
   }
   return false;
@@ -4761,6 +5757,15 @@ async function startBillingCheckout(planKey = "pro", { seats = 2, triggerBtn = n
       }
       return;
     }
+    const persistRes = await savePendingWorkbenchIntent("restore_only");
+    if (!persistRes.complete) {
+      const warnMsg =
+        isZh
+          ? "当前本地大文件或超长草稿超出浏览器离线缓存上限，打开结账页会丢失未保存内容。仍要继续打开吗？"
+          : "Your open file or large draft exceeds browser storage limits and would be lost across checkout redirect. Continue to checkout anyway?";
+      const ok = typeof window.confirm === "function" ? window.confirm(warnMsg) : false;
+      if (!ok) return;
+    }
     window.location.assign(data.url);
   } catch (err) {
     if (outBox) {
@@ -4792,6 +5797,16 @@ async function openBillingPortal(triggerBtn = null) {
         outBox.innerHTML = `<p class="ai-error-msg" style="margin:0;">${escapeHtmlSafe(data.message || `HTTP ${resp.status}`)}</p>`;
       }
       return;
+    }
+    const isZh = currentLang === "zh";
+    const persistRes = await savePendingWorkbenchIntent("restore_only");
+    if (!persistRes.complete) {
+      const warnMsg =
+        isZh
+          ? "当前本地大文件或超长草稿超出浏览器离线缓存上限，打开账单管理页会丢失未保存内容。仍要继续打开吗？"
+          : "Your open file or large draft exceeds browser storage limits and would be lost across billing redirect. Continue anyway?";
+      const ok = typeof window.confirm === "function" ? window.confirm(warnMsg) : false;
+      if (!ok) return;
     }
     window.location.assign(data.url);
   } catch (err) {
@@ -4927,10 +5942,6 @@ function renderCloudAccountState() {
     if (tokenLinkEl) {
       tokenLinkEl.textContent = active.mode === "session" ? (isZh ? "账号与密钥" : "Account & keys") : isZh ? "管理绑定" : "Manage key";
     }
-    const nudgeCloudBtn = document.getElementById("wb-nudge-cloud-btn");
-    if (nudgeCloudBtn) {
-      nudgeCloudBtn.textContent = isZh ? "账号与密钥 ↓" : "Account & keys ↓";
-    }
     if (upgradeLinkEl) {
       upgradeLinkEl.hidden = !(active.plan === "free" && rem <= 5);
     }
@@ -5045,10 +6056,6 @@ function renderCloudAccountState() {
     if (tokenLinkEl) {
       tokenLinkEl.textContent = I18N[currentLang]?.["ai.claimLink"] || "登录 / 绑定密钥";
     }
-    const nudgeCloudBtn = document.getElementById("wb-nudge-cloud-btn");
-    if (nudgeCloudBtn) {
-      nudgeCloudBtn.textContent = I18N[currentLang]?.["wb.nudgeCloud"] || (isZh ? "免费登录 · 30 免费额度" : "Sign in · 30 free credits");
-    }
     if (upgradeLinkEl) upgradeLinkEl.hidden = true;
     if (authPanelEl) authPanelEl.hidden = false;
     syncCloudOAuthButtons();
@@ -5099,6 +6106,16 @@ function updateCreditsFromBilling(billing, expectedAccountId = null) {
   }
 }
 
+function revealAiResultPanel(panel = document.getElementById("ai-result-panel")) {
+  if (!panel) return null;
+  panel.hidden = false;
+  if (window.matchMedia && window.matchMedia("(max-width: 980px)").matches) {
+    setMobileWbPane("sheet");
+  }
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  return panel;
+}
+
 function setAiButtonsBusy(busy, labelZh, labelEn) {
   cloudBusy = busy;
   const revBtn = document.getElementById("btn-ai-review");
@@ -5107,7 +6124,7 @@ function setAiButtonsBusy(busy, labelZh, labelEn) {
   if (desBtn) desBtn.disabled = busy;
   const panel = document.getElementById("ai-result-panel");
   if (busy && panel) {
-    panel.hidden = false;
+    revealAiResultPanel(panel);
     panel.innerHTML = `<div class="ai-result-meta">${escapeHtmlSafe(currentLang === "zh" ? labelZh : labelEn)}</div>`;
   }
 }
@@ -5786,7 +6803,7 @@ async function renderAccountHub() {
           ${
             hasGoogleLinked
               ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-unlink-provider="google">${isZh ? "解绑" : "Disconnect"}</button>`
-              : `<a href="/api/v1/auth/google/start?intent=link&return=${connectRet}" class="ctrl-btn ctrl-btn-sm" style="text-decoration:none;">${isZh ? "绑定 Google" : "Connect Google"}</a>`
+              : `<a href="/api/v1/auth/google/start?intent=link&return=${connectRet}" class="ctrl-btn ctrl-btn-sm" data-hub-oauth-link="google" style="text-decoration:none;">${isZh ? "绑定 Google" : "Connect Google"}</a>`
           }
         </li>`
       : "";
@@ -5798,7 +6815,7 @@ async function renderAccountHub() {
           ${
             hasGithubLinked
               ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-unlink-provider="github">${isZh ? "解绑" : "Disconnect"}</button>`
-              : `<a href="/api/v1/auth/github/start?intent=link&return=${connectRet}" class="ctrl-btn ctrl-btn-sm" style="text-decoration:none;">${isZh ? "绑定 GitHub" : "Connect GitHub"}</a>`
+              : `<a href="/api/v1/auth/github/start?intent=link&return=${connectRet}" class="ctrl-btn ctrl-btn-sm" data-hub-oauth-link="github" style="text-decoration:none;">${isZh ? "绑定 GitHub" : "Connect GitHub"}</a>`
           }
         </li>`
       : "";
@@ -5843,6 +6860,10 @@ async function renderAccountHub() {
       <div id="hub-delete-feedback" class="ai-result-meta" style="margin-top:6px;"></div>
     </details>
   `;
+
+  bodyEl.querySelectorAll("[data-hub-oauth-link]").forEach((link) => {
+    bindOAuthLinkPersistence(link, () => "restore_only");
+  });
 
   bodyEl.querySelectorAll("[data-unlink-provider]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -6089,9 +7110,7 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
   backdrop.hidden = false;
 
   bodyEl.querySelectorAll("[data-oauth-provider]").forEach((link) => {
-    link.addEventListener("click", () => {
-      savePendingWorkbenchIntent(pendingCloudAction);
-    });
+    bindOAuthLinkPersistence(link, () => pendingCloudAction || "restore_only");
   });
 
   const emailEl = document.getElementById("auth-modal-email");
@@ -6292,11 +7311,10 @@ function openAuthModal({ reasonMsg = "", action = null } = {}) {
 }
 
 function openInlineCloudKeyPanelFallback(reasonMsg = "") {
-  const panel = document.getElementById("ai-result-panel");
+  const panel = revealAiResultPanel();
   if (!panel) return;
   const isZh = currentLang === "zh";
   const active = getActiveCloudAccount();
-  panel.hidden = false;
   if (active) {
     panel.innerHTML = `
       <div class="cloud-status-bar">
@@ -6353,14 +7371,13 @@ function openInlineCloudKeyPanel(reasonMsg = "") {
 }
 
 function openQuotaUpgradePanel(message = "", reasonCode = "insufficient_credits") {
-  const panel = document.getElementById("ai-result-panel");
+  const panel = revealAiResultPanel();
   if (!panel) return;
   const isZh = currentLang === "zh";
   const active = getActiveCloudAccount();
   const billingLive = Boolean(cloudSessionState.billing?.enabled);
   const skus = cloudSessionState.billing?.availableSkus || {};
   const hasSku = (k) => skus[k] !== false;
-  panel.hidden = false;
 
   const titleByReason = {
     office_export_upgrade_required: isZh
@@ -6517,7 +7534,7 @@ function renderAiError(errCode, message) {
   if (errCode === "account_changed") {
     resetCachedHubData(null);
     refreshCloudSession();
-    panel.hidden = false;
+    revealAiResultPanel(panel);
     panel.innerHTML = `<p class="ai-error-msg">${escapeHtmlSafe(message)}</p>`;
     return;
   }
@@ -6533,7 +7550,7 @@ function renderAiError(errCode, message) {
     openInlineCloudKeyPanel(message);
     return;
   }
-  panel.hidden = false;
+  revealAiResultPanel(panel);
   panel.innerHTML = `<p class="ai-error-msg">${escapeHtmlSafe(message)}</p>`;
 }
 
@@ -6610,7 +7627,7 @@ async function runOfficeCloudAction(kind) {
           fileBase64: arrayBufferToBase64(lastUploadedBinaryBuffer),
           filename: currentFilename || `draft.${mod}`,
           kind: mod,
-          pack: currentPackId || "auto",
+          pack: !currentPackId || currentPackId === "auto" ? defaultPackForModality(mod) : currentPackId,
           lang: isZh ? "zh" : "en",
           trackChanges,
           source: getEntrySource(),
@@ -6632,9 +7649,8 @@ async function runOfficeCloudAction(kind) {
       cachedHubData.usage = null;
       cachedHubData.billingHistory = null;
     }
-    const panel = document.getElementById("ai-result-panel");
+    const panel = revealAiResultPanel();
     if (!panel) return;
-    panel.hidden = false;
 
     if (kind === "review") {
       const findings = Array.isArray(data.findings) ? data.findings : [];
@@ -6797,9 +7813,8 @@ async function runVisualCloudAction() {
       cachedHubData.usage = null;
       cachedHubData.billingHistory = null;
     }
-    const panel = document.getElementById("ai-result-panel");
+    const panel = revealAiResultPanel();
     if (!panel) return;
-    panel.hidden = false;
 
     const vr = data.visualReview || {};
     const score = Number.isFinite(Number(vr.visualSlopScore)) ? Number(vr.visualSlopScore) : 0;
@@ -6907,7 +7922,11 @@ async function runCloudAction(kind) {
   const reqAcctId = active.id || "";
   const reqId = ++aiReqSeq;
   const sourceSnapshot = currentText;
-  const localPack = resolveEffectivePack(currentPackId || "business-brief", PACKS_BY_ID);
+  const effectiveCloudPackId =
+    !currentPackId || currentPackId === "auto"
+      ? resolveWorkbenchPack("auto", sourceSnapshot, currentModality || "markdown").packId
+      : currentPackId;
+  const localPack = resolveEffectivePack(effectiveCloudPackId || "business-brief", PACKS_BY_ID);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
   const localBeforeCount = (auditText(sourceSnapshot, { filename: currentFilename || "draft.md", modality: currentModality || "markdown", pack: localPack, register: regOverride }).findings || []).length;
 
@@ -6928,7 +7947,7 @@ async function runCloudAction(kind) {
           text,
           filename: currentFilename || "draft.md",
           modality: currentModality || "markdown",
-          pack: currentPackId || "business-brief",
+          pack: effectiveCloudPackId || "business-brief",
           lang: currentLang === "zh" ? "zh" : "en",
           source: getEntrySource(),
           ...(regOverride ? { register: regOverride } : {}),
@@ -6949,9 +7968,8 @@ async function runCloudAction(kind) {
       cachedHubData.usage = null;
       cachedHubData.billingHistory = null;
     }
-    const panel = document.getElementById("ai-result-panel");
+    const panel = revealAiResultPanel();
     if (!panel) return;
-    panel.hidden = false;
 
     if (kind === "review") {
       const structured = Array.isArray(data.findings) && data.findings.length > 0 ? data.findings : null;
@@ -7044,7 +8062,7 @@ async function runCloudAction(kind) {
       const changes = Array.isArray(data.changes) ? data.changes : [];
       const statusMeta = isZh
         ? `原稿 ${localBeforeCount} 处命中 → 改稿 ${localAfterCount} 处命中${numNote}${data.repaired ? " · 已自动二次修复" : ""} · ${data.model || ""}`
-        : `Before: ${localBeforeCount} → After: ${localAfterCount} findings${numNote}${data.repaired ? " · auto-repaired" : ""} · ${data.model || ""}`;
+        : `Before: ${localBeforeCount} → After: ${localAfterCount} issues${numNote}${data.repaired ? " · auto-repaired" : ""} · ${data.model || ""}`;
       const changesHtml = changes.length
         ? `<ul class="ai-changes-list">${changes.map((c) => `<li>${escapeHtmlSafe(c)}</li>`).join("")}</ul>`
         : "";
@@ -7063,12 +8081,14 @@ async function runCloudAction(kind) {
         </div>`;
 
       document.getElementById("btn-ai-apply")?.addEventListener("click", () => {
-        if (reqId !== aiReqSeq) return;
+        if (reqId !== aiReqSeq || currentText !== sourceSnapshot) return;
         preRewriteDraft = sourceSnapshot;
         currentText = revised;
+        if (wbPlace === "example") exampleVersion = "edited";
         const editEl = document.getElementById("edit-textarea");
         if (editEl) editEl.value = revised;
         focusedFindingIdx = -1;
+        expandedFindingIdx = -1;
         panel.hidden = true;
         setViewMode("proof");
         renderWorkbench();
@@ -7078,8 +8098,8 @@ async function runCloudAction(kind) {
           const safeAfter = escapeHtmlSafe(String(Number(localAfterCount)));
           appliedEl.hidden = false;
           appliedEl.innerHTML = isZh
-            ? `<span>已将改稿应用到正文并完成本地离线复检（${safeBefore} → ${safeAfter} 处命中）。</span><button type="button" id="btn-banner-restore" class="ctrl-btn ctrl-btn-sm">还原改前原稿</button>`
-            : `<span>Applied rewrite and re-checked locally (${safeBefore} → ${safeAfter} findings).</span><button type="button" id="btn-banner-restore" class="ctrl-btn ctrl-btn-sm">Restore pre-rewrite draft</button>`;
+            ? `<span>已将改稿应用到正文并完成本地离线复检（${safeBefore} → ${safeAfter} 处问题）。</span><button type="button" id="btn-banner-restore" class="ctrl-btn ctrl-btn-sm">还原改前原稿</button>`
+            : `<span>Applied rewrite and re-checked locally (${safeBefore} → ${safeAfter} issues).</span><button type="button" id="btn-banner-restore" class="ctrl-btn ctrl-btn-sm">Restore pre-rewrite draft</button>`;
           document.getElementById("btn-banner-restore")?.addEventListener("click", () => {
             if (typeof preRewriteDraft === "string") {
               currentText = preRewriteDraft;
@@ -7088,6 +8108,7 @@ async function runCloudAction(kind) {
               preRewriteDraft = null;
               appliedEl.hidden = true;
               focusedFindingIdx = -1;
+              expandedFindingIdx = -1;
               setViewMode("proof");
               renderWorkbench();
             }
@@ -7446,25 +8467,7 @@ function init() {
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     const nextLang = currentLang === "zh" ? "en" : "zh";
-    safeSetStorage("dislop-lang", nextLang);
-    if (!binaryAuditResult && currentText && (customRuleTitle === "user-draft" || currentText !== baselineText)) {
-      try {
-        window.sessionStorage?.setItem(
-          LANG_SWITCH_DRAFT_KEY,
-          JSON.stringify({
-            packId: currentPackId,
-            register: currentRegister || "auto",
-            modality: currentModality,
-            filename: currentFilename,
-            text: String(currentText).slice(0, 50000),
-            origLen: String(currentText).length,
-            ts: Date.now(),
-          })
-        );
-      } catch {
-        // ignore storage errors
-      }
-    }
+    snapshotCurrentToSlot();
     const hreflang = nextLang === "zh" ? "zh-Hans" : "en";
     const altEl = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
     let targetPath = nextLang === "zh" ? siteAssetUrl("zh/") : SITE_ROOT_PATH;
@@ -7475,15 +8478,122 @@ function init() {
         // keep fallback targetPath
       }
     }
-    if (window.location.pathname !== targetPath) {
-      const peerParams = new URLSearchParams(window.location.search || "");
-      if (peerParams.has("lang")) peerParams.set("lang", nextLang);
-      const peerQs = peerParams.toString();
-      window.location.assign(`${targetPath}${peerQs ? `?${peerQs}` : ""}${window.location.hash || ""}`);
+    if (window.location.pathname === targetPath) {
+      safeSetStorage("dislop-lang", nextLang);
+      currentLang = nextLang;
+      applyI18n(true);
       return;
     }
-    currentLang = nextLang;
-    applyI18n(true);
+
+    const peerParams = new URLSearchParams(window.location.search || "");
+    if (peerParams.has("lang")) peerParams.set("lang", nextLang);
+    const peerQs = peerParams.toString();
+    const destUrl = `${targetPath}${peerQs ? `?${peerQs}` : ""}${window.location.hash || ""}`;
+
+    const hasDraftContent = hasDraftSlotContent(savedDraftSlot);
+    const hasEditedEx = wbPlace === "example" && exampleVersion === "edited" && Boolean(currentText && currentText.trim());
+    const hasExContext =
+      wbPlace === "example" &&
+      (hasEditedEx ||
+        Boolean(customRuleTitle) ||
+        activeSpecimenIdx > 0 ||
+        exampleVersion !== "bad" ||
+        currentRegister !== "auto" ||
+        Boolean(activeSpecimen && currentPackId !== activeSpecimen.pack));
+    const needsPersist = Boolean(hasDraftContent || hasExContext);
+    const hasIrreplaceableUserData = Boolean(hasDraftContent || hasEditedEx);
+
+    const buildLangPayload = ({ includeInlineBinary }) => ({
+      place: wbPlace,
+      draft: hasDraftContent ? serializeDraftSlotRecord(savedDraftSlot, { includeInlineBinary }) : null,
+      editedExample: hasExContext
+        ? {
+            activeSpecimenIdx,
+            customRuleTitle: customRuleTitle || null,
+            exampleVersion: exampleVersion || "bad",
+            packId: currentPackId,
+            register: currentRegister || "auto",
+            modality: currentModality,
+            filename: currentFilename,
+            text: hasEditedEx ? String(currentText) : "",
+            baselineText: hasEditedEx ? String(baselineText ?? currentText) : "",
+          }
+        : null,
+      ts: Date.now(),
+    });
+
+    if (!needsPersist) {
+      safeSetStorage("dislop-lang", nextLang);
+      window.location.assign(destUrl);
+      return;
+    }
+
+    let syncSaved = false;
+    let omittedLargeBinary = false;
+    try {
+      const syncObj = buildLangPayload({ includeInlineBinary: true });
+      omittedLargeBinary = Boolean(syncObj.draft?._omittedLargeBinary);
+      window.sessionStorage?.setItem(LANG_SWITCH_DRAFT_KEY, JSON.stringify(syncObj));
+      syncSaved = Boolean(window.sessionStorage);
+    } catch {
+      syncSaved = false;
+    }
+    const syncComplete = !hasIrreplaceableUserData || (syncSaved && !omittedLargeBinary);
+
+    const guardOrNavigate = (isComplete) => {
+      if (!isComplete && hasIrreplaceableUserData) {
+        const warnMsg =
+          currentLang === "zh"
+            ? "当前本地文件或超长草稿超出浏览器存储上限，切换语言页面会丢失未保存内容。仍要继续切换语言吗？"
+            : "Your open file or large draft exceeds browser storage limits and would be lost across pages. Switch language anyway?";
+        const allowLose = typeof window.confirm === "function" ? window.confirm(warnMsg) : false;
+        if (!allowLose) {
+          const appliedEl = document.getElementById("wb-applied-banner");
+          if (appliedEl) {
+            appliedEl.classList.add("is-error");
+            appliedEl.hidden = false;
+            appliedEl.textContent =
+              currentLang === "zh"
+                ? "已取消切换语言，避免丢失超出缓存上限的本地草稿。"
+                : "Canceled language switch to keep your draft intact in memory.";
+          }
+          return;
+        }
+      }
+      safeSetStorage("dislop-lang", nextLang);
+      window.location.assign(destUrl);
+    };
+
+    if (typeof window === "undefined" || !window.indexedDB) {
+      guardOrNavigate(syncComplete);
+      return;
+    }
+
+    (async () => {
+      const idbPayload = buildLangPayload({ includeInlineBinary: false });
+      const draftBlobs = hasDraftContent
+        ? {
+            file: savedDraftSlot.lastUploadedFile || null,
+            binaryBuffer: savedDraftSlot.lastUploadedBinaryBuffer || null,
+          }
+        : null;
+      const idbSaved = await idbPutWbNavRecord(LANG_SWITCH_DRAFT_KEY, {
+        payload: idbPayload,
+        draftBlobs,
+        ts: idbPayload.ts,
+      });
+      if (!syncSaved && idbSaved) {
+        try {
+          window.sessionStorage?.setItem(
+            LANG_SWITCH_DRAFT_KEY,
+            JSON.stringify({ idbPointer: true, ts: idbPayload.ts })
+          );
+        } catch {
+          // ignore pointer error
+        }
+      }
+      guardOrNavigate(Boolean(idbSaved || syncComplete));
+    })();
   });
 
   // Hero 2-state Proof Card tabs (roving tabindex + arrow keys)
@@ -7555,10 +8665,18 @@ function init() {
   initDemoStage();
 
   document.getElementById("hero-open-wb")?.addEventListener("click", () => {
+    if (wbPlace === "draft") {
+      snapshotCurrentToSlot();
+    }
     const data = HERO_PROOF_BY_LANG[currentLang] || HERO_PROOF_BY_LANG.zh;
     uploadSeq += 1;
+    clearWorkbenchTransientPanels();
+    wbPlace = "example";
+    exampleVersion = heroProofState === "good" ? "good" : heroProofState === "trap" ? "trap" : "bad";
     lastUploadedFile = null;
+    lastUploadedBinaryBuffer = null;
     uploadedOriginalText = null;
+    lastUploadedPreviewDataUrl = null;
     binaryAuditResult = null;
     customRuleTitle = "hero-proof";
     activeSpecimen = {
@@ -7571,18 +8689,47 @@ function init() {
       trap: data.trap,
     };
     currentPackId = data.pack;
+    currentRegister = "auto";
     currentFilename = data.filename;
     currentModality = data.modality;
     baselineText = data.bad;
     currentText = data[heroProofState] || data.bad;
     focusedFindingIdx = -1;
-    document.getElementById("pack-select").value = data.pack;
+    expandedFindingIdx = -1;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = data.pack;
+    const regSel = document.getElementById("register-select");
+    if (regSel) regSel.value = "auto";
     setViewMode("proof");
+    setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
   });
 
+  document.getElementById("wb-src-example")?.addEventListener("click", () => {
+    switchToWorkbenchPlace("example");
+  });
+
+  document.getElementById("btn-paste-own")?.addEventListener("click", () => {
+    switchToWorkbenchPlace("draft");
+  });
+
+  document.getElementById("wb-mob-sheet-btn")?.addEventListener("click", () => {
+    setMobileWbPane("sheet");
+  });
+
+  document.getElementById("wb-mob-notes-btn")?.addEventListener("click", () => {
+    setMobileWbPane("notes");
+  });
+
+  document.getElementById("example-select")?.addEventListener("change", (e) => {
+    const chosenId = e.target.value;
+    if (!chosenId || chosenId === "__custom__") return;
+    loadSpecimenById(chosenId, false);
+  });
+
   document.getElementById("pack-select").addEventListener("change", async (e) => {
+    clearWorkbenchTransientPanels();
     currentPackId = e.target.value;
     if (lastUploadedFile && binaryAuditResult) {
       await handleUploadedFile(lastUploadedFile, false);
@@ -7594,6 +8741,7 @@ function init() {
   const regSelectEl = document.getElementById("register-select");
   if (regSelectEl) {
     regSelectEl.addEventListener("change", async (e) => {
+      clearWorkbenchTransientPanels();
       currentRegister = e.target.value || "auto";
       if (lastUploadedFile && binaryAuditResult) {
         await handleUploadedFile(lastUploadedFile, false);
@@ -7603,27 +8751,73 @@ function init() {
     });
   }
 
-  document.getElementById("mode-proof-btn").addEventListener("click", () => {
-    if (customRuleTitle === "user-draft" && !baselineText && currentText.trim()) {
-      baselineText = currentText;
-      if (activeSpecimen && activeSpecimen.id === "user-draft") {
-        activeSpecimen.bad = currentText;
+  document.getElementById("wb-toggle-edit-btn")?.addEventListener("click", () => {
+    if (binaryAuditResult) return;
+    if (viewMode === "edit") {
+      if (wbPlace === "draft" && !baselineText && currentText.trim()) {
+        baselineText = currentText;
+        if (activeSpecimen && activeSpecimen.id === "user-draft") {
+          activeSpecimen.bad = currentText;
+        }
+      }
+      setViewMode("proof");
+      renderWorkbench();
+    } else {
+      setViewMode("edit");
+      renderWorkbench();
+      const ta = document.getElementById("edit-textarea");
+      if (ta) {
+        ta.focus();
+        syncEditorTextareaHeight();
       }
     }
-    setViewMode("proof");
-    renderWorkbench();
   });
 
-  document.getElementById("mode-edit-btn").addEventListener("click", () => {
+  document.getElementById("proof-view")?.addEventListener("dblclick", (ev) => {
     if (binaryAuditResult) return;
+    if (ev.target.closest("[data-finding-idx]")) return;
+    if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
+    const row = ev.target.closest("[data-line-start]");
+    const lineStart = row ? Number(row.getAttribute("data-line-start")) || 0 : 0;
     setViewMode("edit");
     renderWorkbench();
-    document.getElementById("edit-textarea").focus();
+    const ta = document.getElementById("edit-textarea");
+    if (ta) {
+      ta.focus();
+      syncEditorTextareaHeight();
+      try {
+        ta.setSelectionRange(lineStart, lineStart);
+      } catch {
+        // ignore selection errors
+      }
+    }
   });
 
-  document.getElementById("edit-textarea").addEventListener("paste", () => {
+  let isImeComposing = false;
+  let editAuditTimer = null;
+  const editTextareaEl = document.getElementById("edit-textarea");
+
+  const flushLiveEditAudit = () => {
+    if (editAuditTimer) {
+      clearTimeout(editAuditTimer);
+      editAuditTimer = null;
+    }
+    if (binaryAuditResult || isImeComposing) return;
+    renderWorkbench({ preserveEditorFocus: true });
+  };
+
+  editTextareaEl?.addEventListener("compositionstart", () => {
+    isImeComposing = true;
+  });
+
+  editTextareaEl?.addEventListener("compositionend", () => {
+    isImeComposing = false;
+    flushLiveEditAudit();
+  });
+
+  editTextareaEl?.addEventListener("paste", () => {
     if (binaryAuditResult) return;
-    if (customRuleTitle === "user-draft" && !baselineText) {
+    if (wbPlace === "draft" && !baselineText) {
       setTimeout(() => {
         const val = document.getElementById("edit-textarea")?.value || "";
         if (val.trim() && !baselineText) {
@@ -7631,30 +8825,44 @@ function init() {
           if (activeSpecimen && activeSpecimen.id === "user-draft") {
             activeSpecimen.bad = val;
           }
-          renderWorkbench();
+          flushLiveEditAudit();
         }
       }, 0);
     }
   });
 
-  document.getElementById("edit-textarea").addEventListener("input", (e) => {
+  editTextareaEl?.addEventListener("input", (e) => {
     if (binaryAuditResult) return;
+    uploadSeq += 1;
     clearWorkbenchTransientPanels();
     currentText = e.target.value;
-    if (activeSpecimen && activeSpecimen.id === "user-draft" && (currentPackId === "auto" || currentPackId === "deck-and-ui")) {
-      const inferred = inferPastedTextModality(currentText, currentPackId);
-      currentModality = inferred;
-      currentFilename = `my-draft.${inferred === "markdown" ? "md" : inferred}`;
-      activeSpecimen.modality = inferred;
-      activeSpecimen.filename = currentFilename;
+    if (wbPlace === "example") {
+      exampleVersion = "edited";
+    } else {
+      clearShareHashFromUrlIfPresent();
+      if (activeSpecimen && activeSpecimen.id === "user-draft" && !lastUploadedFile && (currentPackId === "auto" || currentPackId === "deck-and-ui")) {
+        const inferred = inferPastedTextModality(currentText, currentPackId);
+        currentModality = inferred;
+        currentFilename = `my-draft.${inferred === "markdown" ? "md" : inferred}`;
+        activeSpecimen.modality = inferred;
+        activeSpecimen.filename = currentFilename;
+      }
     }
-    renderWorkbench();
+    syncEditorTextareaHeight();
+    if (isImeComposing) return;
+    if (editAuditTimer) clearTimeout(editAuditTimer);
+    editAuditTimer = setTimeout(flushLiveEditAudit, 120);
   });
 
-  document.getElementById("edit-textarea").addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+  editTextareaEl?.addEventListener("keydown", (e) => {
+    if (isImeComposing) return;
+    if (((e.metaKey || e.ctrlKey) && e.key === "Enter") || (e.key === "Escape" && currentText.trim())) {
       e.preventDefault();
-      if (customRuleTitle === "user-draft" && !baselineText && currentText.trim()) {
+      if (editAuditTimer) {
+        clearTimeout(editAuditTimer);
+        editAuditTimer = null;
+      }
+      if (wbPlace === "draft" && !baselineText && currentText.trim()) {
         baselineText = currentText;
         if (activeSpecimen && activeSpecimen.id === "user-draft") {
           activeSpecimen.bad = currentText;
@@ -7665,25 +8873,57 @@ function init() {
     }
   });
 
-  document.getElementById("btn-paste-own")?.addEventListener("click", () => {
-    if (activeSpecimen && activeSpecimen.id === "user-draft" && currentText.trim()) {
-      setViewMode("edit");
-      const ta = document.getElementById("edit-textarea");
-      if (ta) {
-        ta.focus();
-        ta.select();
-      }
-      return;
-    }
+  document.getElementById("btn-version-before")?.addEventListener("click", () => {
+    if (wbPlace !== "example" || typeof activeSpecimen?.bad !== "string") return;
+    clearWorkbenchTransientPanels();
+    exampleVersion = "bad";
+    currentText = activeSpecimen.bad;
+    focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    setViewMode("proof");
+    renderWorkbench();
+  });
+
+  document.getElementById("btn-apply-good")?.addEventListener("click", () => {
+    if (wbPlace !== "example" || typeof activeSpecimen?.good !== "string") return;
+    clearWorkbenchTransientPanels();
+    exampleVersion = "good";
+    currentText = activeSpecimen.good;
+    focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    setViewMode("proof");
+    renderWorkbench();
+  });
+
+  document.getElementById("btn-apply-trap")?.addEventListener("click", () => {
+    if (wbPlace !== "example" || typeof activeSpecimen?.trap !== "string") return;
+    clearWorkbenchTransientPanels();
+    exampleVersion = "trap";
+    currentText = activeSpecimen.trap;
+    focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    setViewMode("proof");
+    renderWorkbench();
+  });
+
+  document.getElementById("btn-clear-draft")?.addEventListener("click", () => {
+    if (wbPlace !== "draft") return;
+    const prevSnapshot = cloneDraftSlotSnapshot();
+    const hadContent = hasDraftSlotContent(prevSnapshot);
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
+    clearShareHashFromUrlIfPresent();
     binaryAuditResult = null;
     lastUploadedFile = null;
     lastUploadedBinaryBuffer = null;
     uploadedOriginalText = null;
-    customRuleTitle = "user-draft";
+    lastUploadedPreviewDataUrl = null;
     currentModality = currentPackId === "deck-and-ui" ? "html" : "markdown";
     currentFilename = currentModality === "html" ? "my-draft.html" : "my-draft.md";
+    baselineText = "";
+    currentText = "";
+    focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
     activeSpecimen = {
       id: "user-draft",
       pack: currentPackId,
@@ -7693,61 +8933,59 @@ function init() {
       trap: null,
       good: null,
     };
-    baselineText = "";
-    currentText = "";
-    focusedFindingIdx = -1;
-    const appliedEl = document.getElementById("wb-applied-banner");
-    if (appliedEl) appliedEl.hidden = true;
-    const aiPanel = document.getElementById("ai-result-panel");
-    if (aiPanel) aiPanel.hidden = true;
     setViewMode("edit");
-    updateSpecimenRailSelection();
     renderWorkbench();
     const ta = document.getElementById("edit-textarea");
-    if (ta) ta.focus();
+    if (ta) {
+      ta.focus();
+      syncEditorTextareaHeight();
+    }
+    if (hadContent) {
+      showUndoBanner(
+        currentLang === "zh" ? "已清空当前草稿。" : "Cleared your draft.",
+        () => restoreDraftSlotSnapshot(prevSnapshot)
+      );
+    }
   });
 
-  document.getElementById("btn-apply-good").addEventListener("click", () => {
-    if (lastUploadedFile || binaryAuditResult || typeof activeSpecimen?.good !== "string") return;
-    currentText = activeSpecimen.good;
-    focusedFindingIdx = -1;
-    renderWorkbench();
-  });
-
-  document.getElementById("btn-apply-trap").addEventListener("click", () => {
-    if (lastUploadedFile || binaryAuditResult || typeof activeSpecimen?.trap !== "string") return;
-    currentText = activeSpecimen.trap;
-    focusedFindingIdx = -1;
-    renderWorkbench();
-  });
-
-  document.getElementById("btn-reset").addEventListener("click", async () => {
-    const appliedEl = document.getElementById("wb-applied-banner");
-    if (appliedEl) appliedEl.hidden = true;
-    const aiPanel = document.getElementById("ai-result-panel");
-    if (aiPanel) aiPanel.hidden = true;
-    if (lastUploadedFile) {
+  document.getElementById("btn-reset")?.addEventListener("click", async () => {
+    clearWorkbenchTransientPanels();
+    if (wbPlace === "draft" && lastUploadedFile) {
       if (uploadedOriginalText !== null) {
         binaryAuditResult = null;
         baselineText = uploadedOriginalText;
         currentText = uploadedOriginalText;
         focusedFindingIdx = -1;
+        expandedFindingIdx = -1;
+        setViewMode("proof");
         renderWorkbench();
       } else {
         await handleUploadedFile(lastUploadedFile, false);
       }
       return;
     }
+    if (wbPlace === "draft") {
+      currentText = baselineText;
+      focusedFindingIdx = -1;
+      expandedFindingIdx = -1;
+      setViewMode(currentText.trim() ? "proof" : "edit");
+      renderWorkbench();
+      return;
+    }
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
+    exampleVersion = "bad";
     binaryAuditResult = null;
     currentFilename = activeSpecimen.filename;
     currentModality = activeSpecimen.modality;
     currentPackId = activeSpecimen.pack;
-    document.getElementById("pack-select").value = currentPackId;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = currentPackId;
     baselineText = activeSpecimen.bad;
     currentText = activeSpecimen.bad;
     focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    setViewMode("proof");
     updateSpecimenRailSelection();
     renderWorkbench();
   });
@@ -7767,7 +9005,6 @@ function init() {
       return;
     }
     const token = ++uploadSeq;
-    clearWorkbenchTransientPanels();
     const isBinaryMod = BINARY_MODALITIES.has(mod);
     const nextPackId = autoSelectPack
       ? isBinaryMod || UI_CODE_MODALITIES.has(mod)
@@ -7847,6 +9084,7 @@ function init() {
             : `[Inspected local image in browser memory: ${file.name} (${parsedImg.width}x${parsedImg.height})]\nFindings: ${res.findings.length}`;
       } else if (mod === "pdf") {
         const buf = await file.arrayBuffer();
+        nextBinaryBuffer = buf;
         const parsedPdf = await parseBrowserPdfBuffer(buf);
         const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
         const res = auditPdfDocument(parsedPdf, { filename: file.name, pack, register: regOverride });
@@ -7896,24 +9134,52 @@ function init() {
 
     if (token !== uploadSeq) return;
 
+    if (wbPlace === "example") {
+      snapshotCurrentToSlot();
+    }
+    const prevSnapshot = autoSelectPack ? cloneDraftSlotSnapshot() : null;
+    const hadReplacedDraft = Boolean(
+      prevSnapshot &&
+        hasDraftSlotContent(prevSnapshot) &&
+        prevSnapshot.lastUploadedFile !== file
+    );
+    clearWorkbenchTransientPanels();
+    clearShareHashFromUrlIfPresent();
+    wbPlace = "draft";
     lastUploadedFile = file;
     lastUploadedBinaryBuffer = nextBinaryBuffer;
     lastUploadedPreviewDataUrl = previewDataUrl;
-    customRuleTitle = null;
+    customRuleTitle = "user-draft";
     currentFilename = file.name;
     currentModality = mod;
     currentPackId = nextPackId;
-    document.getElementById("pack-select").value = nextPackId;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = nextPackId;
     binaryAuditResult = nextBinaryResult;
     uploadedOriginalText = nextOriginalText;
     baselineText = nextBaselineText;
     currentText = nextCurrentText;
+    activeSpecimen = {
+      id: "user-draft",
+      pack: currentPackId,
+      filename: currentFilename,
+      modality: currentModality,
+      bad: baselineText,
+      trap: null,
+      good: null,
+    };
     focusedFindingIdx = -1;
-    if (binaryAuditResult) {
-      setViewMode("proof");
-    }
+    expandedFindingIdx = -1;
+    setViewMode("proof");
+    setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
+    if (hadReplacedDraft) {
+      showUndoBanner(
+        currentLang === "zh" ? `已打开 ${file.name}（替换了之前的草稿）。` : `Opened ${file.name} (replaced your previous draft).`,
+        () => restoreDraftSlotSnapshot(prevSnapshot)
+      );
+    }
   }
 
   document.getElementById("file-picker").addEventListener("change", async (e) => {
@@ -7950,7 +9216,6 @@ function init() {
       dropZone.classList.remove("is-drop-active");
       const file = ev.dataTransfer?.files?.[0];
       if (!file) return;
-      clearWorkbenchTransientPanels();
       if (!detectModality(file.name)) {
         const appliedEl = document.getElementById("wb-applied-banner");
         if (appliedEl) {
@@ -8085,13 +9350,21 @@ function init() {
   });
 
   const stepFinding = (delta) => {
-    const count = lastRenderedAudit?.findings?.length || 0;
-    if (count === 0) return;
-    if (focusedFindingIdx < 0 || focusedFindingIdx >= count) {
-      focusedFindingIdx = delta > 0 ? 0 : count - 1;
+    const rawFindings = lastRenderedAudit?.findings || [];
+    if (rawFindings.length === 0) return;
+    const orderedIdxs = [
+      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity === "error").map(({ idx }) => idx),
+      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => f.severity !== "error").map(({ idx }) => idx),
+    ];
+    const curPos = orderedIdxs.indexOf(focusedFindingIdx);
+    let nextPos;
+    if (curPos === -1) {
+      nextPos = delta > 0 ? 0 : orderedIdxs.length - 1;
     } else {
-      focusedFindingIdx = (focusedFindingIdx + delta + count) % count;
+      nextPos = (curPos + delta + orderedIdxs.length) % orderedIdxs.length;
     }
+    focusedFindingIdx = orderedIdxs[nextPos];
+    expandedFindingIdx = focusedFindingIdx;
     if (viewMode === "edit" && !binaryAuditResult) setViewMode("proof");
     renderWorkbench();
     const notesEl = document.getElementById("notes-container");
@@ -8105,13 +9378,6 @@ function init() {
   document.getElementById("ai-token-link")?.addEventListener("click", () => {
     if (isCloudSignedIn()) {
       openInlineCloudKeyPanelFallback();
-    } else {
-      openAuthModal();
-    }
-  });
-  document.getElementById("wb-nudge-cloud-btn")?.addEventListener("click", () => {
-    if (isCloudSignedIn()) {
-      document.getElementById("cloud-token-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
       openAuthModal();
     }
@@ -8155,26 +9421,33 @@ function init() {
     }
   });
 
-  // Paste directly into workbench when not typing in another field
+  // Paste into workbench only when focus is inside #workbench (prevents accidental page-wide hijack)
   document.addEventListener("paste", (ev) => {
     const active = document.activeElement;
     if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) return;
     const wbEl = document.getElementById("workbench");
-    if (!wbEl) return;
-    const rect = wbEl.getBoundingClientRect();
-    const wbInView = rect.bottom > 0 && rect.top < window.innerHeight;
-    if (!wbInView && !wbEl.contains(active)) return;
+    if (!wbEl || !active || !wbEl.contains(active)) return;
     const pasted = ev.clipboardData?.getData("text/plain");
     if (!pasted || !pasted.trim()) return;
     ev.preventDefault();
+    if (wbPlace === "example") {
+      snapshotCurrentToSlot();
+    }
+    const prevSnapshot = cloneDraftSlotSnapshot();
+    const hadPrev = hasDraftSlotContent(prevSnapshot) && (Boolean(prevSnapshot.binaryAuditResult) || prevSnapshot.text !== pasted);
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
+    clearShareHashFromUrlIfPresent();
     clearSpecimenStateReset();
+    wbPlace = "draft";
     binaryAuditResult = null;
     lastUploadedFile = null;
     lastUploadedBinaryBuffer = null;
     uploadedOriginalText = null;
+    lastUploadedPreviewDataUrl = null;
     customRuleTitle = "user-draft";
+    currentPackId = savedDraftSlot.packId || "auto";
+    currentRegister = savedDraftSlot.register || "auto";
     currentModality = inferPastedTextModality(pasted, currentPackId);
     currentFilename = `pasted-draft.${currentModality === "markdown" ? "md" : currentModality}`;
     activeSpecimen = {
@@ -8189,9 +9462,21 @@ function init() {
     baselineText = pasted;
     currentText = pasted;
     focusedFindingIdx = -1;
+    expandedFindingIdx = -1;
+    const packSel = document.getElementById("pack-select");
+    if (packSel) packSel.value = currentPackId;
+    const regSel = document.getElementById("register-select");
+    if (regSel) regSel.value = currentRegister;
     setViewMode("proof");
+    setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
+    if (hadPrev) {
+      showUndoBanner(
+        currentLang === "zh" ? "已用粘贴的内容替换你之前的草稿。" : "Replaced your earlier draft with pasted text.",
+        () => restoreDraftSlotSnapshot(prevSnapshot)
+      );
+    }
   });
 
   document.getElementById("btn-ai-review")?.addEventListener("click", () => runCloudAction("review"));
@@ -8250,6 +9535,8 @@ function init() {
     if (outBox) outBox.hidden = true;
   });
   document.getElementById("legacy-key-bind-form")?.addEventListener("submit", handleLegacyKeyBindSubmit);
+  bindOAuthLinkPersistence(document.getElementById("cloud-google-btn"), () => pendingCloudAction || "restore_only");
+  bindOAuthLinkPersistence(document.getElementById("cloud-github-btn"), () => pendingCloudAction || "restore_only");
   document.getElementById("topbar-account-btn")?.addEventListener("click", () => {
     if (isCloudSignedIn()) {
       document.getElementById("cloud-token-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -8298,43 +9585,109 @@ function init() {
     handleWorkbenchHash();
   });
 
-  try {
-    const rawDraft = window.sessionStorage?.getItem(LANG_SWITCH_DRAFT_KEY) || "";
-    if (rawDraft) {
-      window.sessionStorage?.removeItem(LANG_SWITCH_DRAFT_KEY);
-      const stashed = JSON.parse(rawDraft);
-      if (stashed?.text && stashed?.ts && Date.now() - Number(stashed.ts) < 5 * 60_000) {
+  let restoredFromLangSwitch = false;
+  let pendingLangSwitchIdbPointer = false;
+  let hadSyncLangRestore = false;
+  const applyStashedLangSwitchState = (stashed, idbBlobs = null) => {
+    if (!stashed || typeof stashed !== "object") return false;
+    let appliedAny = false;
+    const rawDraftObj = stashed.draft || (stashed.text || stashed.binaryAuditResult ? stashed : null);
+    const restoredSlot = rawDraftObj ? deserializeDraftSlotRecord(rawDraftObj, idbBlobs) : null;
+    if (restoredSlot) {
+      savedDraftSlot = restoredSlot;
+      appliedAny = true;
+      if (stashed.place !== "example") {
+        restoredFromLangSwitch = true;
+        wbPlace = "draft";
         customRuleTitle = "user-draft";
-        currentPackId = PACKS_BY_ID[stashed.packId] || stashed.packId === "auto" ? stashed.packId : "auto";
-        currentRegister = stashed.register || "auto";
-        currentModality = stashed.modality || inferPastedTextModality(stashed.text, currentPackId);
-        currentFilename = stashed.filename || `pasted-draft.${currentModality === "markdown" ? "md" : currentModality}`;
+        currentPackId = restoredSlot.packId;
+        currentRegister = restoredSlot.register;
+        currentModality = restoredSlot.modality;
+        currentFilename = restoredSlot.filename;
+        lastUploadedFile = restoredSlot.lastUploadedFile;
+        lastUploadedBinaryBuffer = restoredSlot.lastUploadedBinaryBuffer;
+        uploadedOriginalText = restoredSlot.uploadedOriginalText;
+        binaryAuditResult = restoredSlot.binaryAuditResult;
+        lastUploadedPreviewDataUrl = restoredSlot.lastUploadedPreviewDataUrl;
         activeSpecimen = {
           id: "user-draft",
           pack: currentPackId,
           filename: currentFilename,
           modality: currentModality,
-          bad: stashed.text,
+          bad: restoredSlot.baselineText,
           trap: null,
           good: null,
         };
-        baselineText = stashed.text;
-        currentText = stashed.text;
+        baselineText = restoredSlot.baselineText;
+        currentText = restoredSlot.text;
         focusedFindingIdx = -1;
+        expandedFindingIdx = -1;
         const packSel = document.getElementById("pack-select");
         if (packSel) packSel.value = currentPackId;
         const regSel = document.getElementById("register-select");
         if (regSel) regSel.value = currentRegister;
-        if (Number(stashed.origLen || 0) > stashed.text.length) {
-          const appliedEl = document.getElementById("wb-applied-banner");
-          if (appliedEl) {
-            appliedEl.hidden = false;
-            appliedEl.textContent =
-              currentLang === "zh"
-                ? `提示：原稿共 ${Number(stashed.origLen).toLocaleString("en-US")} 字，切换语言仅保留前 50,000 字，请重新粘贴完整稿件。`
-                : `Notice: Your ${Number(stashed.origLen).toLocaleString("en-US")}-char draft was truncated to 50,000 chars across language switch. Paste the full draft again before editing.`;
-          }
+      }
+    }
+    if (stashed.place === "example" && stashed.editedExample) {
+      restoredFromLangSwitch = true;
+      appliedAny = true;
+      const exObj = stashed.editedExample;
+      const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
+      wbPlace = "example";
+      const nextVer = exObj.exampleVersion || (exObj.text ? "edited" : "bad");
+      if (nextVer !== "edited" && exObj.customRuleTitle === "case-doc") {
+        const docCase = (CASES_BY_LANG[currentLang] || []).find((c) => c.id === "doc");
+        if (docCase) loadCaseIntoWorkbench(docCase);
+      } else if (nextVer !== "edited" && exObj.customRuleTitle && findRuleById(exObj.customRuleTitle)) {
+        loadRuleInWorkbench(exObj.customRuleTitle);
+      } else {
+        activeSpecimenIdx = exObj.activeSpecimenIdx ?? 0;
+        activeSpecimen = nextList[activeSpecimenIdx] || nextList[0];
+        customRuleTitle = exObj.customRuleTitle || null;
+        exampleVersion = nextVer;
+        currentPackId =
+          nextVer === "edited" && (PACKS_BY_ID[exObj.packId] || exObj.packId === "auto")
+            ? exObj.packId
+            : activeSpecimen.pack;
+        currentRegister = exObj.register || "auto";
+        currentModality = nextVer === "edited" && exObj.modality ? exObj.modality : activeSpecimen.modality;
+        currentFilename = nextVer === "edited" && exObj.filename ? exObj.filename : activeSpecimen.filename;
+        if (nextVer === "edited" && typeof exObj.text === "string") {
+          baselineText = typeof exObj.baselineText === "string" ? exObj.baselineText : activeSpecimen.bad;
+          currentText = exObj.text;
+        } else {
+          baselineText = activeSpecimen.bad;
+          currentText =
+            nextVer === "good" && typeof activeSpecimen.good === "string"
+              ? activeSpecimen.good
+              : nextVer === "trap" && typeof activeSpecimen.trap === "string"
+                ? activeSpecimen.trap
+                : activeSpecimen.bad;
         }
+        focusedFindingIdx = -1;
+        expandedFindingIdx = -1;
+        const packSel = document.getElementById("pack-select");
+        if (packSel) packSel.value = currentPackId;
+        const regSel = document.getElementById("register-select");
+        if (regSel) regSel.value = currentRegister;
+      }
+    }
+    return appliedAny;
+  };
+  try {
+    const rawDraft = window.sessionStorage?.getItem(LANG_SWITCH_DRAFT_KEY) || "";
+    if (rawDraft) {
+      window.sessionStorage?.removeItem(LANG_SWITCH_DRAFT_KEY);
+      const stashed = JSON.parse(rawDraft);
+      if (stashed?.ts && Date.now() - Number(stashed.ts) < 5 * 60_000) {
+        if (stashed.idbPointer) {
+          pendingLangSwitchIdbPointer = true;
+          restoredFromLangSwitch = true;
+        } else {
+          hadSyncLangRestore = applyStashedLangSwitchState(stashed, null);
+        }
+      } else {
+        void idbDeleteWbNavRecord(LANG_SWITCH_DRAFT_KEY);
       }
     }
   } catch {
@@ -8389,6 +9742,24 @@ function init() {
   }
 
   (async () => {
+    if (typeof window !== "undefined" && window.indexedDB) {
+      const idbLangRec = await idbGetWbNavRecord(LANG_SWITCH_DRAFT_KEY, true);
+      if (idbLangRec?.payload && Date.now() - Number(idbLangRec.ts || 0) < 5 * 60_000) {
+        if (pendingLangSwitchIdbPointer || !hadSyncLangRestore) {
+          if (applyStashedLangSwitchState(idbLangRec.payload, idbLangRec.draftBlobs || null)) {
+            updateSpecimenRailSelection();
+            renderWorkbench();
+          }
+        } else if (idbLangRec.draftBlobs) {
+          if (idbLangRec.draftBlobs.file) savedDraftSlot.lastUploadedFile = idbLangRec.draftBlobs.file;
+          if (idbLangRec.draftBlobs.binaryBuffer) savedDraftSlot.lastUploadedBinaryBuffer = idbLangRec.draftBlobs.binaryBuffer;
+          if (wbPlace === "draft") {
+            if (idbLangRec.draftBlobs.file) lastUploadedFile = idbLangRec.draftBlobs.file;
+            if (idbLangRec.draftBlobs.binaryBuffer) lastUploadedBinaryBuffer = idbLangRec.draftBlobs.binaryBuffer;
+          }
+        }
+      }
+    }
     const outBox = document.getElementById("token-output-box");
     const isZh = currentLang === "zh";
     let magicSwitchPaused = false;
@@ -8518,10 +9889,17 @@ function init() {
       await consumePendingWorkbenchIntent();
     }
   })();
-  handleWorkbenchHash();
+  if (restoredFromLangSwitch) {
+    handleRuleHash();
+  } else {
+    handleWorkbenchHash();
+  }
   ensurePocketModelLoaded().then((loaded) => {
-    if (loaded && !binaryAuditResult) {
-      renderWorkbench();
+    if (loaded) {
+      versionCountCache.clear();
+      if (!binaryAuditResult) {
+        renderWorkbench();
+      }
     }
   });
 }

@@ -269,174 +269,194 @@
     <!-- Chapter 2: Galley workbench -->
     <section id="workbench" class="band-rule" aria-labelledby="wb-heading">
       <div class="workbench-header band-rule">
-        <div class="workbench-title-group">
+        <div class="workbench-header-left">
           <h2 class="sub-heading" id="wb-heading" tabindex="-1" style="margin:0;" data-i18n="wb.heading">Workbench</h2>
-          <span class="workbench-subtitle" data-i18n="wb.subhint">Paste text or drop a Markdown, HTML, SVG, Office, PDF, or image file</span>
-        </div>
-        <div class="workbench-toolbar">
-          <label for="pack-select" style="font-size:0.82rem;color:var(--ink-2);" data-i18n="wb.packLabel">Pack:</label>
-          <select id="pack-select" class="pack-select" aria-label="Choose scenario pack">
-            <option value="auto" data-i18n="pack.auto">Auto-detect</option>
-            <option value="business-brief" data-i18n="pack.brief">Work docs</option>
-            <option value="engineering-spec" data-i18n="pack.eng">Engineering</option>
-            <option value="regulated-comms" data-i18n="pack.reg">Regulated</option>
-            <option value="executive-deck" data-i18n="pack.exec">Exec decks</option>
-            <option value="literary-essay" data-i18n="pack.essay">Essays</option>
-            <option value="deck-and-ui" data-i18n="pack.ui">Slides &amp; UI</option>
-          </select>
-
-          <label for="register-select" style="font-size:0.82rem;color:var(--ink-2);" data-i18n="wb.registerLabel">Register:</label>
-          <select id="register-select" class="pack-select" aria-label="Choose prose register">
-            <option value="auto" data-i18n="reg.auto">Auto</option>
-            <option value="technical" data-i18n="reg.technical">Technical</option>
-            <option value="argumentative" data-i18n="reg.argumentative">Argumentative</option>
-            <option value="official" data-i18n="reg.official">Official</option>
-            <option value="narrative" data-i18n="reg.narrative">Narrative</option>
-            <option value="casual" data-i18n="reg.casual">Casual</option>
-            <option value="marketing" data-i18n="reg.marketing">Marketing</option>
-          </select>
-
-          <button type="button" id="btn-paste-own" class="ctrl-btn" data-i18n="wb.pasteOwn">Paste my draft</button>
-
-          <label class="ctrl-btn file-upload-label">
-            <span data-i18n="wb.openFile">Open local file</span>
+          <div class="mode-tabs wb-source-tabs" id="wb-source-tabs" role="group" aria-label="Choose source">
+            <button type="button" id="wb-src-example" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.srcExample">Example</button>
+            <button type="button" id="btn-paste-own" class="ctrl-btn" aria-pressed="false" data-i18n="wb.pasteOwn">My draft</button>
+          </div>
+          <label class="ctrl-btn sheet-btn file-upload-label" id="wb-open-file-label">
+            <span data-i18n="wb.openFile">Open file</span>
             <input type="file" id="file-picker" accept=".md,.mdx,.txt,.html,.css,.jsx,.tsx,.svg,.docx,.pptx,.pdf,.png,.jpg,.jpeg,.webp">
           </label>
         </div>
+        <div class="workbench-header-right">
+          <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Local rules run in this tab</span>
+        </div>
       </div>
 
-      <div class="workbench-grid">
-        <!-- Left Specimen Index -->
-        <aside class="specimen-rail" id="specimen-list" aria-label="Example list">
-          <div class="rail-title" data-i18n="wb.specimensTitle">Examples</div>
-          <!-- Populated by app.js -->
-          <div class="privacy-note" data-i18n="wb.privacyNote">
-            Local checks stay in this tab. Cloud buttons (review, rewrite, style extract) send your draft through our server to the paid Google Gemini API. Google does not train on it, and we do not store it.
-          </div>
-        </aside>
+      <div class="wb-mobile-tabs" id="wb-mobile-tabs" role="group" aria-label="Workbench mobile view">
+        <button type="button" id="wb-mob-sheet-btn" class="wb-mob-tab is-active" aria-pressed="true" data-i18n="wb.mobText">Text</button>
+        <button type="button" id="wb-mob-notes-btn" class="wb-mob-tab" aria-pressed="false">
+          <span data-i18n="wb.mobResults">Results</span>
+          <span class="wb-mob-badge" id="wb-mobile-counts">0</span>
+        </button>
+      </div>
 
-        <!-- Center Galley Sheet -->
+      <div class="workbench-grid" id="workbench-grid" data-mob-pane="sheet">
+        <!-- Left Manuscript Sheet -->
         <div class="galley-sheet" id="galley-dropzone">
           <div class="galley-bar">
-            <div class="mode-tabs" role="group" aria-label="Switch view">
-              <button type="button" id="mode-proof-btn" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.modeProof">Highlights</button>
-              <button type="button" id="mode-edit-btn" class="ctrl-btn" aria-pressed="false" data-i18n="wb.modeEdit">Edit text</button>
+            <div class="wb-example-bar" id="wb-example-bar">
+              <select id="example-select" class="pack-select wb-example-select" aria-label="Choose built-in example"></select>
+              <div class="wb-version-group" id="wb-version-group" role="group" aria-label="Compare sample versions">
+                <button type="button" id="btn-version-before" class="ctrl-btn sheet-btn is-active" aria-pressed="true">
+                  <span data-i18n="wb.versionBefore">Before</span>
+                </button>
+                <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" aria-pressed="false">
+                  <span data-i18n="wb.tryTrap">Still sounds like AI</span>
+                </button>
+                <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" aria-pressed="false">
+                  <span data-i18n="wb.applyClean">After</span>
+                </button>
+              </div>
+              <span id="wb-edited-tag" class="wb-edited-tag" hidden data-i18n="wb.editedTag">Edited</span>
             </div>
-            <div class="wb-version-group">
-              <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" data-i18n="wb.applyClean">Clean version</button>
-              <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" data-i18n="wb.tryTrap">Still sounds like AI</button>
-              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" data-i18n="wb.reset">Reset</button>
-            </div>
-            <div class="wb-utility-group">
-              <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">Copy text</button>
-              <button type="button" id="wb-share-link-btn" class="ctrl-btn sheet-btn" data-i18n="wb.shareLink">Copy share link</button>
-            </div>
-          </div>
 
-          <div class="wb-doc-meta" id="wb-doc-meta">
-            <span id="wb-doc-file">launch-note.md</span>
-            <span id="wb-doc-pack">Work docs</span>
-            <span id="wb-doc-stats">5 lines</span>
-            <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Offline in this tab · 0 uploads</span>
-          </div>
+            <div class="wb-draft-bar" id="wb-draft-bar" hidden>
+              <span class="wb-draft-title" id="wb-draft-title">my-draft.md</span>
+              <button type="button" id="btn-clear-draft" class="ctrl-btn sheet-btn" hidden data-i18n="wb.clearDraft">Clear</button>
+            </div>
 
-          <div id="wb-mobile-summary" class="wb-mobile-summary">
-            <span id="wb-mobile-counts">0 hard bugs · 0 warnings</span>
-            <a href="#wb-notes-anchor" data-i18n="wb.jumpNotes">Jump to notes ↓</a>
+            <div class="wb-view-actions">
+              <button type="button" id="btn-reset" class="ctrl-btn sheet-btn" hidden data-i18n="wb.reset">Reset</button>
+              <button type="button" id="wb-toggle-edit-btn" class="ctrl-btn sheet-btn" aria-pressed="false" data-i18n="wb.modeEdit">Edit text</button>
+            </div>
           </div>
 
           <div id="wb-applied-banner" class="wb-applied-banner" hidden aria-live="polite"></div>
 
           <div class="manuscript-stage" id="manuscript-stage">
-            <div id="wb-edit-hint" class="wb-edit-hint" hidden data-i18n="wb.editHint">Paste or edit your draft here; margin notes update live. Press Cmd/Ctrl+Enter or switch back to Highlights.</div>
             <div id="binary-summary-view" class="binary-summary-view" hidden></div>
+            <div id="svg-preview-bar" class="svg-preview-bar" hidden></div>
             <ol id="proof-view" class="proof-lines" aria-live="polite"></ol>
-            <textarea id="edit-textarea" class="editor-textarea" hidden placeholder="Paste your doc, copy, or HTML here to check for AI slop live..." aria-label="Draft text editor"></textarea>
+            <textarea id="edit-textarea" class="editor-textarea" hidden placeholder="Paste or type your draft here. You can also drop a Markdown, HTML, SVG, Word, PowerPoint, PDF, or image file onto this sheet." aria-label="Draft text editor"></textarea>
           </div>
 
-          <div class="legend-strip">
-            <span class="legend-item"><span class="swatch-line swatch-error"></span> <span data-i18n="legend.error">Red solid: hard bug</span></span>
-            <span class="legend-item"><span class="swatch-line swatch-warn"></span> <span data-i18n="legend.warn">Blue dashed: warning (cliché / template)</span></span>
-          </div>
-
-          <div class="voice-meter" id="voice-meter" aria-label="Rhythm and concreteness stats">
-            <div class="voice-meter-head">
-              <span class="voice-meter-title" data-i18n="wb.voiceTitle">5-axis rhythm &amp; detail check</span>
-              <span class="voice-meter-sub" id="voice-meter-summary">Computed offline · 0 uploads</span>
+          <div class="galley-footer" id="wb-doc-meta">
+            <div class="galley-footer-meta">
+              <span id="wb-doc-file">launch-note.md</span>
+              <span id="wb-doc-stats">5 lines · 260 chars</span>
+              <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">Results update live. Select Show highlights when done.</span>
             </div>
-            <div class="rhythm-grid" id="voice-meter-values"></div>
+            <div class="wb-utility-group">
+              <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">Copy text</button>
+              <button type="button" id="wb-share-link-btn" class="ctrl-btn sheet-btn" data-i18n="wb.shareLink">Share link</button>
+            </div>
           </div>
 
-          <div class="ai-assist-bar" id="ai-assist-bar">
+          <div class="ai-result-panel" id="ai-result-panel" hidden aria-live="polite"></div>
+        </div>
+
+        <!-- Right Proofing Rail -->
+        <aside class="margin-column" id="wb-notes-anchor" aria-label="Check results">
+          <div class="summary-strip" id="wb-summary-bar">
+            <div class="summary-strip-main" id="wb-summary">
+              <span>0 issues</span>
+            </div>
+            <div class="summary-strip-actions">
+              <div class="note-nav-group">
+                <button type="button" id="btn-prev-finding" class="ctrl-btn ctrl-btn-sm" aria-label="Previous issue" title="Previous issue">↑</button>
+                <button type="button" id="btn-next-finding" class="ctrl-btn ctrl-btn-sm" aria-label="Next issue" title="Next issue">↓</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="wb-strategy-fold" id="wb-rules-fold">
+            <summary>
+              <span class="wb-fold-summary-pair">
+                <span class="wb-fold-kicker" data-i18n="wb.rulesPrefix">Rules:</span>
+                <span class="wb-fold-value" id="wb-doc-pack">Auto → Work docs</span>
+              </span>
+            </summary>
+            <div class="wb-rules-body">
+              <div class="wb-rules-selects">
+                <div class="wb-select-field">
+                  <label for="pack-select" data-i18n="wb.packLabel">Pack</label>
+                  <select id="pack-select" class="pack-select" aria-label="Choose scenario pack">
+                    <option value="auto" data-i18n="pack.auto">Auto-detect</option>
+                    <option value="business-brief" data-i18n="pack.brief">Work docs</option>
+                    <option value="engineering-spec" data-i18n="pack.eng">Engineering</option>
+                    <option value="regulated-comms" data-i18n="pack.reg">Regulated</option>
+                    <option value="executive-deck" data-i18n="pack.exec">Exec decks</option>
+                    <option value="literary-essay" data-i18n="pack.essay">Essays</option>
+                    <option value="deck-and-ui" data-i18n="pack.ui">Slides &amp; UI</option>
+                  </select>
+                </div>
+                <div class="wb-select-field">
+                  <label for="register-select" data-i18n="wb.registerLabel">Register</label>
+                  <select id="register-select" class="pack-select" aria-label="Choose prose register">
+                    <option value="auto" data-i18n="reg.auto">Auto</option>
+                    <option value="technical" data-i18n="reg.technical">Technical</option>
+                    <option value="argumentative" data-i18n="reg.argumentative">Argumentative</option>
+                    <option value="official" data-i18n="reg.official">Official</option>
+                    <option value="narrative" data-i18n="reg.narrative">Narrative</option>
+                    <option value="casual" data-i18n="reg.casual">Casual</option>
+                    <option value="marketing" data-i18n="reg.marketing">Marketing</option>
+                  </select>
+                </div>
+              </div>
+              <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
+            </div>
+          </details>
+
+          <details class="wb-strategy-fold wb-rhythm-fold" id="wb-rhythm-fold">
+            <summary>
+              <span class="wb-fold-summary-pair">
+                <span class="wb-fold-kicker" data-i18n="wb.rhythmPrefix">Rhythm &amp; detail:</span>
+                <span class="wb-fold-value" id="wb-rhythm-brief">Computed locally</span>
+              </span>
+            </summary>
+            <div class="voice-meter" id="voice-meter" aria-label="Rhythm and concreteness stats">
+              <div class="voice-meter-head">
+                <span class="voice-meter-sub" id="voice-meter-summary">Computed offline · 0 uploads</span>
+              </div>
+              <div class="rhythm-grid" id="voice-meter-values"></div>
+            </div>
+          </details>
+
+          <div id="notes-container" class="notes-list"></div>
+
+          <div class="wb-next-step ai-assist-bar" id="ai-assist-bar">
+            <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" data-i18n="wb.copyAgentBrief">Copy issues for your agent</button>
+
             <div class="ai-assist-actions">
               <button type="button" id="btn-ai-review" class="ctrl-btn" data-i18n="ai.reviewBtn">Cloud Review (1 credit)</button>
-              <button type="button" id="btn-ai-deslop" class="btn-primary ai-deslop-btn" data-i18n="ai.deslopBtn">Cloud Rewrite (2 credits)</button>
+              <button type="button" id="btn-ai-deslop" class="ctrl-btn" data-i18n="ai.deslopBtn">Cloud Rewrite (2 credits)</button>
               <label id="office-track-changes-wrap" class="office-opt-label" hidden>
                 <input type="checkbox" id="office-track-changes" checked>
                 <span data-i18n="ai.trackChanges">Keep Word Track Changes</span>
               </label>
             </div>
+
+            <details class="voice-drawer" id="voice-drawer">
+              <summary class="voice-drawer-summary">
+                <span data-i18n="voice.drawerTitle">Match my writing style (optional)</span>
+                <span id="voice-active-badge" class="voice-active-badge" hidden></span>
+              </summary>
+              <div class="voice-drawer-body">
+                <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">Paste 1-3 clean paragraphs you wrote (separated by blank lines). Local stats stay in this tab; saved profiles apply automatically to Cloud Rewrite.</p>
+                <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="Paste 1-3 paragraphs you wrote, separated by blank lines..." aria-label="Personal writing samples"></textarea>
+                <div class="quick-actions" style="margin-top:8px;">
+                  <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">Local style stats (0 credits)</button>
+                  <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">Cloud style extract (2 credits)</button>
+                  <button type="button" id="btn-voice-clear" class="ctrl-btn ctrl-btn-sm sheet-btn" hidden data-i18n="voice.clearBtn">Clear saved style</button>
+                </div>
+                <div id="voice-output-box" class="cloud-output-box" hidden></div>
+              </div>
+            </details>
+
             <div class="ai-assist-meta">
-              <span id="ai-quota-label" data-i18n="ai.anonHint">Local checks stay offline · Cloud Review needs free sign-in (30/mo, also works in Remote MCP)</span>
-              <button type="button" id="ai-token-link" class="wb-link-btn" data-i18n="ai.claimLink">Sign in / bind key</button>
-              <a href="#cloud-waitlist-box" id="ai-upgrade-link" class="wb-link-btn" hidden data-i18n="ai.lowCreditLink">Low credits · join waitlist ↓</a>
-            </div>
-          </div>
-
-          <div class="ai-result-panel" id="ai-result-panel" hidden aria-live="polite"></div>
-
-          <details class="voice-drawer" id="voice-drawer">
-            <summary class="voice-drawer-summary">
-              <span data-i18n="voice.drawerTitle">Optional: extract personal style (local stats or Cloud AI)</span>
-              <span id="voice-active-badge" class="voice-active-badge" hidden></span>
-            </summary>
-            <div class="voice-drawer-body">
-              <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">Paste 1-3 clean paragraphs you wrote (separated by blank lines). 'Local style stats' runs in this tab with zero uploads; any saved profile is applied automatically by Cloud Rewrite.</p>
-              <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="Paste 1-3 paragraphs you wrote, separated by blank lines..." aria-label="Personal writing samples"></textarea>
-              <div class="quick-actions" style="margin-top:8px;">
-                <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">Local style stats (0 credits · offline)</button>
-                <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">Cloud style extract (2 credits)</button>
-                <button type="button" id="btn-voice-clear" class="ctrl-btn ctrl-btn-sm sheet-btn" hidden data-i18n="voice.clearBtn">Clear saved style</button>
+              <span id="wb-cloud-privacy" class="wb-cloud-privacy" data-i18n="wb.cloudPrivacy">Copying runs on your device. Cloud buttons send this draft via our server to the paid Google Gemini API (no training, not stored).</span>
+              <span id="ai-quota-label" data-i18n="ai.anonHint">Cloud buttons need a free sign-in (30 credits/mo, shared with Remote MCP).</span>
+              <div class="wb-meta-links">
+                <button type="button" id="ai-token-link" class="wb-link-btn" data-i18n="ai.claimLink">Sign in / bind key</button>
+                <a href="#cloud-waitlist-box" id="ai-upgrade-link" class="wb-link-btn" hidden data-i18n="ai.lowCreditLink">Low credits · join waitlist ↓</a>
+                <a href="#surfaces" class="wb-link-btn wb-install-link" data-i18n="wb.nudgeInstall">Install Skill or CLI ↓</a>
               </div>
-              <div id="voice-output-box" class="cloud-output-box" hidden></div>
-            </div>
-          </details>
-
-          <div class="wb-mobile-privacy" data-i18n="wb.privacyNote">
-            Local checks stay in this tab. Cloud buttons (review, rewrite, style extract) send your draft through our server to the paid Google Gemini API. Google does not train on it, and we do not store it.
-          </div>
-        </div>
-
-        <!-- Right Margin Column -->
-        <aside class="margin-column" id="wb-notes-anchor" aria-label="Check results">
-          <div class="summary-strip" id="wb-summary-bar">
-            <div class="summary-strip-main" id="wb-summary">
-              <span>0 hard bugs · 0 warnings</span>
-              <span>0.0 ms</span>
-            </div>
-            <div class="summary-strip-actions">
-              <div class="note-nav-group">
-                <button type="button" id="btn-prev-finding" class="ctrl-btn ctrl-btn-sm" aria-label="Previous issue" title="Previous">↑</button>
-                <button type="button" id="btn-next-finding" class="ctrl-btn ctrl-btn-sm" aria-label="Next issue" title="Next">↓</button>
-              </div>
-              <button type="button" id="btn-copy-agent-brief" class="ctrl-btn ctrl-btn-sm" data-i18n="wb.copyAgentBrief">Copy for Agent</button>
             </div>
           </div>
-          <details class="wb-strategy-fold">
-            <summary>Strategy &amp; guardrails</summary>
-            <div id="wb-scenario-hint" class="workbench-scenario-hint" aria-live="polite"></div>
-          </details>
-          <div id="notes-container" class="notes-list"></div>
         </aside>
-      </div>
-
-      <div class="wb-nudge">
-        <span id="wb-nudge-text" data-i18n="wb.nudgeText">To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.</span>
-        <div class="quick-actions">
-          <button type="button" id="wb-nudge-cloud-btn" class="btn-primary" style="min-height:30px;padding:5px 12px;font-size:0.8rem;" data-i18n="wb.nudgeCloud">Sign in · 30 free credits</button>
-          <a href="#surfaces" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="wb.nudgeInstall">Install open-source Skill / CLI ↓</a>
-          <a href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="wb.nudgeStar">GitHub ★</a>
-        </div>
       </div>
     </section>
 
