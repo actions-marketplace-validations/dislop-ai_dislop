@@ -100,6 +100,6 @@ Before merging changes to the website, README, CLI help, or release notes:
 4. Is the tool wearing a roleplay costume (`Pass for press`, `the pen stays in your hand`)? Say it plainly.
 5. Does the same concept (`Defect` / `Suggestion` / `passed`) use the same plain name everywhere on the page?
 6. Are English and Chinese strictly separated (no Chinese in EN examples, no English in ZH examples)?
-7. Does `dislop check <file> --no-llm --fail-on warning` report 0 defects and 0 suggestions, and keep body prose free of `!`, emojis, and `finding(s)` (the official Chinese slogan in `brand-and-voice-guide.zh-CN.md` keeps its original full-width exclamation mark)?
+7. Does `dislop check <file> --no-llm --fail-on warning` report 0 defects, and keep body prose free of `!`, emojis, and `finding(s)` (the official Chinese slogan in `brand-and-voice-guide.zh-CN.md` keeps its original full-width exclamation mark)?
 
 The machine-readable voice config lives at [docs/brand/voice.json](./brand/voice.json) (`dislop.voice/1`, `v1.0.0`).

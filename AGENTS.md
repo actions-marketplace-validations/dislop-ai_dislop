@@ -17,7 +17,7 @@ Guidelines for contributors and AI agents working in the `dislop` repository.
 
 - **Plain, Direct Public Voice**: Every public-facing text in `dislop` (READMEs, documentation, CLI help, release notes, issues, PR comments, benchmark notes, and social posts or replies) must read like plain, direct engineering prose—never AI filler, sycophantic praise (`Great point!`, `Spot on!`), balanced marketing triads, rhetorical-question openers, pull-quote closers, or costumed editorial roleplay.
 - **Voice Reference**: Follow [docs/brand-and-voice-guide.md](./docs/brand-and-voice-guide.md) and [docs/brand/voice.json](./docs/brand/voice.json).
-- **Mandatory Pre-Flight Check**: Before shipping or posting outbound copy, run `node ./bin/dislop.mjs check <file> --no-llm --fail-on warning` and confirm **0 `Defect`s and 0 `Suggestion`s** (and run `dislop verify` after edits to confirm numbers, links, and quotes stay intact).
+- **Mandatory Pre-Flight Check**: Before shipping or posting outbound copy, run `node ./bin/dislop.mjs check <file> --no-llm --fail-on warning` and confirm **0 `Defect`s** (`--no-llm` runs deterministic packs only; treat LLM `Suggestion`s as editorial input rather than a zero-count gate, and run `dislop verify` after edits to confirm numbers, links, and quotes stay intact).
 
 ## 3. Privacy & Testing Guardrails
 
