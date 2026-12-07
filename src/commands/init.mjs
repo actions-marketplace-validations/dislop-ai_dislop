@@ -225,7 +225,6 @@ export async function runInitCommand(positionals, flags, io = {}) {
     ? {
         routing: "local",
         approvedHosts: [],
-        packs: ["artifact-qa", "web-ui", "slide-deck", "prose"],
         voice: {
           referenceFiles: voiceRefs,
         },
