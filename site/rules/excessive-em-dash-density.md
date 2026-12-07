@@ -21,7 +21,7 @@ family: punctuation/em-dash
 - EN: Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.
 - ZH: 将多数插话破折号改为逗号或句号，只在真正语意陡转处保留一处破折号。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN and ZH examples: deterministic · `en/core/prose/excessive-em-dash` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

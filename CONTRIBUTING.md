@@ -1,6 +1,11 @@
 # Contributing to `dislop`
 
-Thank you for contributing to `dislop`! Because the micro-kernel (`src/kernel/`) is strictly domain-blind, all linguistic, UI, slide, and genre anti-slop rules belong inside modular **Packs**.
+The fastest way to help is to report a false positive on clean human writing or share a real AI-slop sample that `dislop` missed:
+
+- [Report a bug or false positive](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml) with a short redacted snippet.
+- [Submit a real AI-slop sample](https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml) across prose, web UI, or Office decks.
+
+For repository split plans (`site/`, `content/`, `awesome/`), see [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md). Because the core engine (`src/kernel/`) stays domain-agnostic, all linguistic, UI, slide, and genre checks live inside modular **Packs**.
 
 ---
 
@@ -8,9 +13,9 @@ Thank you for contributing to `dislop`! Because the micro-kernel (`src/kernel/`)
 
 `dislop` supports three ways to build Packs:
 
-### A. Separated Pack Directory (`pack.json` + `scripts/` + `prompts/`) *(Recommended for Built-in & Multi-Rule Packs)*
+### A. Separated Pack Directory (`pack.json` + `scripts/` + `prompts/`)
 
-Every built-in Pack under `packs/<scope-or-lang>/<category>/<name>/` (`common`, `en`, or `zh` across `core`, `modality`, and `genre`) separates metadata, deterministic code, and Markdown prompts so the kernel can lazy-load each stage on demand:
+Built-in Packs under `packs/<scope-or-lang>/<category>/<name>/` (`common`, `en`, or `zh` across `core`, `modality`, and `genre`) separate metadata, deterministic code, and Markdown prompts so the engine loads each stage on demand:
 
 ```text
 packs/en/genre/my-genre/
@@ -33,10 +38,10 @@ packs/en/genre/my-genre/
 }
 ```
 
-Use `"modalities"` (`"prose"`, `"document"`, `"web-ui"`, or `"slide-deck"`) for `modality/*` packs and `"genres"` (e.g., `"tech-doc"`, `"essay"`) for `genre/*` packs.
+Use `"modalities"` (`"prose"`, `"document"`, `"web-ui"`, or `"slide-deck"`) for `modality/*` packs and `"genres"` (e.g., `"tech-doc"`, `"essay"`, `"social-post"`, `"wechat-im"`) for `genre/*` packs.
 
 #### 2. `scripts/index.mjs` (`definePackScripts`)
-Loaded lazily in Step 3 (`check`) and Step 5 (`verifyFix`). Only deterministic `check(doc, ctx)` hooks may call `ctx.reportDefect(...)` (built-in `genre/*` and `core/prose` packs should emit `ctx.reportSuggestion(...)` for editorial style findings):
+Loaded lazily in Step 3 (`check`) and Step 5 (`verifyFix`). Only deterministic `check(doc, ctx)` hooks may call `ctx.reportDefect(...)` (built-in `genre/*` and `core/prose` packs emit `ctx.reportSuggestion(...)` for editorial style notes):
 
 ```js
 import { definePackScripts, maskInlineCode } from "dislop/sdk";
@@ -73,7 +78,7 @@ export default definePackScripts({
 ```
 
 #### 3. `prompts/rules.md` (Pure Declarative Trigger + Fix Suggestions)
-Loaded lazily in Step 4 **only** when an LLM engine is active. Prompt files must state **only** what pattern fires (including false-positive boundaries) and plain editorial fix guidance—never internal kernel JSON keys (`actionType`, `fixSafety`, `suggestedReplacement`, etc.):
+Loaded lazily in Step 4 **only** when an LLM engine is active. Prompt files state **only** what pattern fires (including false-positive boundaries) and plain editorial fix guidance, without internal schema keys (`actionType`, `fixSafety`, `suggestedReplacement`, etc.):
 
 ```markdown
 ---
@@ -93,7 +98,7 @@ rules:
 
 ### B. Single-File Zero-Code Markdown Pack (`<name>.pack.md`)
 
-For quick team or personal prompt rules without any JavaScript, create a standalone `.pack.md` file with `name`, `languages`, `formats`, optional `modalities`/`genres`, and `rules` in YAML frontmatter:
+For quick team or personal prompt rules without JavaScript, create a standalone `.pack.md` file with `name`, `languages`, `formats`, optional `modalities`/`genres`, and `rules` in YAML frontmatter:
 
 ```markdown
 ---
@@ -140,17 +145,17 @@ export default definePack({
 
 ## 2. Pack Authoring Guardrails
 
-1. **High Restraint**: Do not flag ordinary domain or technical sentences merely because they contain an abstract verb when external repository context is unavailable. Reserve built-in rules for zero-information filler or self-contained syntactic AI tics.
+1. **High Restraint**: Do not flag ordinary domain or technical sentences merely because they contain an abstract verb when external repository context is unavailable. Reserve built-in rules for zero-information filler or self-contained syntactic AI shells.
 2. **Strict Single-Language Separation**:
-   - Files under `packs/common/` and `packs/en/` must stay strictly in English (`0` CJK characters).
-   - Files under `packs/zh/` must use native Chinese descriptions, rules, and examples without mixed English prose specimens.
+   - Files under `packs/common/` and `packs/en/` stay strictly in English (`0` CJK characters).
+   - Files under `packs/zh/` use native Chinese descriptions, rules, and examples without mixed English prose specimens.
 3. **No Kernel Schema Leakage or Forbidden Capabilities**:
    - `prompts/*.md` must not reference internal report fields (`actionType`, `fixSafety`, `suggestedReplacement`, `targetId`) or boundary tags (`<untrusted_document>`, `<pack_rules>`).
-   - `scripts/*.mjs` must remain deterministic and offline (no `fetch`, `http`, `child_process`, `eval`, or filesystem writes).
+   - `scripts/*.mjs` stay deterministic and offline (no `fetch`, `http`, `child_process`, `eval`, or filesystem writes).
 
 ---
 
-## 3. Inspecting, Testing & Dogfooding Before Opening a PR
+## 3. Pre-PR Verification Commands
 
 ```bash
 npm test

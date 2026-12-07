@@ -3,14 +3,17 @@
 Read-only gate for the v3 media suite, README GIFs, banners, and OG cards.
 
 Checks:
-  - package.json, captures.json, and the live CLI all report 1.3.3; captures.json matches a fresh capture
-  - 36 site/assets/demos/*-v3* files: dimensions, size budgets, final-frame hold >= 1.8 s,
-    static bottom strip (no progress bar), exact paper colors (no dither grain)
+  - package.json, captures.json, and the live CLI report the same version; captures.json matches a fresh capture
+  - 42 site/assets/demos/*-v3* files (7 scenes x 2 languages x webp/gif/poster): dimensions, size budgets,
+    final-frame hold >= 1.8 s, static bottom strip (no progress bar), exact paper colors (no dither grain)
   - every rule ID, terminal line, command, count label, and exit chip in each scene is grounded in captures.json
+    (composite scenes such as multimodal-tour are grounded in the source steps listed in SCENE_SOURCES)
   - EN scenes contain zero CJK; ZH scene chrome is localized
-  - assets/demos holds exactly the 7 README files, byte-identical to site copies; no v1 files remain;
-    any retained v2 file is still referenced from site/
-  - banners and OG cards: grounded specimen, no stale labels, ignore markers, site copies identical
+  - assets/demos holds exactly the 28 README files (GIF + poster per scene and language), byte-identical to
+    site copies; no v1 files remain; any retained v2 file is still referenced from site/
+  - banners and OG cards: grounded specimen, scope line, no stale labels, ignore markers, site copies identical;
+    the "that p95" word space and the mark geometry survive both rsvg-convert (if installed) and Chromium
+  - assets/social-preview.png: 1280x640 truecolor PNG (no palette), < 500 KB
   - `dislop check assets/ site/assets/ --no-llm --fail-on warning` reports 0 Defects and 0 Suggestions
 
 Usage: python3 scripts/media/verify_demos_v3.py [--skip-recapture]
@@ -22,8 +25,11 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
+import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
@@ -35,18 +41,24 @@ import render_demos_v3 as R  # noqa: E402
 
 DEMOS = ROOT / "site" / "assets" / "demos"
 README_DEMOS = ROOT / "assets" / "demos"
-README_FILES = {
-    "cli-check-en-v3.gif", "cli-check-en-v3-poster.png", "fix-verify-en-v3.gif", "fix-verify-en-v3-poster.png",
-    "cli-check-zh-v3.gif", "fix-verify-zh-v3.gif", "workbench-live-zh-v3.gif",
-}
+README_FILES = {f"{slug}-{lang}-v3{ext}" for slug in R.SCENES for lang in ("en", "zh") for ext in (".gif", "-poster.png")}
+SITE_V3_COUNT = len(R.SCENES) * 2 * 3
 WEBP_MAX = 250 * 1024
 POSTER_MAX = 80 * 1024
 GIF_MAX = 400 * 1024
+GIF_MAX_BY_SLUG = {"multimodal-tour": 240 * 1024}
+SOCIAL_PREVIEW = ROOT / "assets" / "social-preview.png"
+SOCIAL_PREVIEW_MAX = 500 * 1024
+SCOPE = {
+    "en": "Docs · Web UI · PDF · DOCX · PPTX  ·  Offline CLI · MCP · Agent Plugins",
+    "zh": "文档 · 网页 · PDF · Word · PPT  ·  本地 CLI · MCP · Agent 插件",
+}
 FINAL_HOLD_MS = 1800
 PAPER = R.hex_rgb(R.PAPER)
 SHEET = R.hex_rgb(R.SHEET)
 RULE = R.hex_rgb(R.RULE)
-STALE = ["hard bug", "1 warning", "条提醒", "v1.3.2", "en-cliche-lexicon"]
+STALE = ["hard bug", "1 warning", "条提醒", "v1.3.2", "en-cliche-lexicon", "en-throat-clearing-opener",
+         "V2.4 deploy", "P95 latency"]
 ZH_DENY = ["Defect", "Suggestion", "Facts kept", "Terminal", "Rendered", "Findings", "Rerun", "Workbench",
            "Strip wrapper", "Still sounds like AI", "changed since", "safe fixes applied"]
 
@@ -101,9 +113,10 @@ def check_versions(skip_recapture: bool) -> R.Captures:
 
 
 def scene_facts(cap: R.Captures, slug: str, lang: str) -> dict:
-    rec = cap.scene(slug, lang)
+    sources = R.SCENE_SOURCES.get(slug)
+    steps = [cap.step(src, lang, sid) for src, sid in sources] if sources else cap.scene(slug, lang)["steps"]
     rule_ids, lines, commands, pairs, exits = set(), set(), set(), set(), set()
-    for st in rec["steps"]:
+    for st in steps:
         commands.add(st["command"])
         exits.add(st["exitCode"])
         for ln in st["stdoutLines"]:
@@ -182,7 +195,8 @@ def check_scene_files(slug: str, lang: str) -> None:
         if not check(p.exists(), f"missing {p.relative_to(ROOT)}"):
             return
     check(webp.stat().st_size <= WEBP_MAX, f"{webp.name}: {webp.stat().st_size // 1024} KB > 250 KB")
-    check(gif.stat().st_size <= GIF_MAX, f"{gif.name}: {gif.stat().st_size // 1024} KB > 400 KB")
+    gif_max = GIF_MAX_BY_SLUG.get(slug, GIF_MAX)
+    check(gif.stat().st_size <= gif_max, f"{gif.name}: {gif.stat().st_size // 1024} KB > {gif_max // 1024} KB")
     check(poster.stat().st_size <= POSTER_MAX, f"{poster.name}: {poster.stat().st_size // 1024} KB > 80 KB")
     pim = Image.open(poster)
     check(pim.size == (w, h), f"{poster.name}: size {pim.size} != {(w, h)}")
@@ -214,7 +228,7 @@ def check_scene_files(slug: str, lang: str) -> None:
 
 def check_demo_dirs() -> None:
     v3 = sorted(p.name for p in DEMOS.glob("*-v3*"))
-    check(len(v3) == 36, f"site/assets/demos has {len(v3)} v3 files, expected 36")
+    check(len(v3) == SITE_V3_COUNT, f"site/assets/demos has {len(v3)} v3 files, expected {SITE_V3_COUNT}")
     check(not list(DEMOS.glob("*-v1*")), "site/assets/demos still has v1 files")
     site_text = ""
     for p in (ROOT / "site").rglob("*"):
@@ -252,8 +266,14 @@ def check_brand(cap: R.Captures) -> None:
             for st in STALE:
                 check(st not in text, f"{f}: stale string {st!r}")
             for m in re.finditer(r"<text\b[^>]*>(.*?)</text>", s, flags=re.S):
-                if html.escape(line1, quote=False) in m.group(1) or "tspan" in m.group(1):
+                if html.escape(line1, quote=False) in m.group(1) or "tspan" in m.group(1) or "data-specimen" in m.group(0):
                     check('data-dislop-ignore="true"' in m.group(0), f"{f}: specimen <text> lacks data-dislop-ignore")
+            parts = specimen_parts(s)
+            check(set(parts) == {"line1", "opener", "rest"}, f"{f}: specimen parts {sorted(parts)} != line1/opener/rest")
+            check(not re.search(r"<tspan\b[^>]*>(?:\s[^<]*|[^<]*\s)</tspan>", s),
+                  f"{f}: <tspan> with leading/trailing whitespace (librsvg drops it)")
+            if f.startswith("banner"):
+                check(html.escape(SCOPE[lang], quote=False) in s, f"{f}: scope line missing")
             if lang == "en":
                 check(not R.CJK_RE.search(text), f"{f}: CJK in EN asset")
             site = ROOT / "site" / "assets" / f
@@ -265,6 +285,104 @@ def check_brand(cap: R.Captures) -> None:
             check(p.stat().st_size <= 200 * 1024, f"{f}: over 200 KB")
             site = ROOT / "site" / "assets" / f
             check(site.exists() and site.read_bytes() == p.read_bytes(), f"site/assets/{f} missing or differs")
+
+
+def specimen_parts(svg: str) -> dict:
+    """data-specimen <text> nodes -> {x, y, w (textLength), text}."""
+    out = {}
+    for m in re.finditer(r"<text\b([^>]*)>(.*?)</text>", svg, flags=re.S):
+        attrs = dict(re.findall(r'([\w:-]+)="([^"]*)"', m.group(1)))
+        if "data-specimen" in attrs:
+            out[attrs["data-specimen"]] = {"x": float(attrs["x"]), "y": float(attrs["y"]),
+                                           "w": float(attrs.get("textLength", "nan")), "text": html.unescape(m.group(2))}
+    return out
+
+
+def png_header(path: Path) -> tuple[int, int, int, int]:
+    """(width, height, bit depth, color type) from the IHDR chunk."""
+    b = path.read_bytes()[:33]
+    if b[:8] != b"\x89PNG\r\n\x1a\n" or b[12:16] != b"IHDR":
+        return (0, 0, 0, -1)
+    w, h, depth, ctype = struct.unpack(">IIBB", b[16:26])
+    return w, h, depth, ctype
+
+
+def check_social_preview() -> None:
+    if not check(SOCIAL_PREVIEW.exists(), "missing assets/social-preview.png"):
+        return
+    w, h, depth, ctype = png_header(SOCIAL_PREVIEW)
+    check((w, h) == (1280, 640), f"social-preview.png: {w}x{h} != 1280x640")
+    check(ctype in (2, 6) and depth == 8, f"social-preview.png: color type {ctype}/depth {depth}, expected 8-bit truecolor (no palette)")
+    check(Image.open(SOCIAL_PREVIEW).mode in ("RGB", "RGBA"), "social-preview.png: not RGB")
+    check(SOCIAL_PREVIEW.stat().st_size < SOCIAL_PREVIEW_MAX, f"social-preview.png: {SOCIAL_PREVIEW.stat().st_size // 1024} KB >= 500 KB")
+    check(not (ROOT / "site" / "assets" / "social-preview.png").exists(), "social-preview.png belongs in assets/ only")
+
+
+def _ink_cols(im: Image.Image, ink: tuple[int, int, int], bg: tuple[int, int, int], x0: float, x1: float,
+              y0: float, y1: float, zoom: int) -> int:
+    """Count pixels in the box (SVG units) that are closer to the text ink than halfway from the sheet color."""
+    lim = (sum((a - b) ** 2 for a, b in zip(ink, bg)) ** 0.5) * 0.5
+    l, t, r, b = round(x0 * zoom), round(y0 * zoom), round(x1 * zoom), round(y1 * zoom)
+    if r <= l or b <= t:
+        return 0  # empty box; geometry checks report missing spacing separately
+    box = im.crop((l, t, r, b))
+    return sum(n for n, c in (box.getcolors(maxcolors=1 << 16) or []) if sum((a - b) ** 2 for a, b in zip(c, ink)) ** 0.5 < lim)
+
+
+def check_specimen_render(f: str, png: Path, renderer: str, zoom: int) -> None:
+    """Rendered line 2: opener ends where its wash/underline end, the remainder starts at its x, and the EN word space is empty."""
+    s = (ROOT / "assets" / f).read_text(encoding="utf-8")
+    parts = specimen_parts(s)
+    if not {"opener", "rest"} <= set(parts):
+        return
+    op, rest = parts["opener"], parts["rest"]
+    dark = "-dark" in f
+    ink = R.hex_rgb("#ECEEF0" if dark else "#14171A")
+    bg = R.hex_rgb("#15181C" if dark else "#FFFFFF")
+    im = Image.open(png).convert("RGB")
+    size = 20 if f.startswith("banner") else 36
+    y0, y1 = op["y"] - 0.7 * size, op["y"] + 0.05 * size
+    end, start = op["x"] + op["w"], rest["x"]
+    check(_ink_cols(im, ink, bg, start + 0.5, start + 0.45 * size, y0, y1, zoom) > 0,
+          f"{f} [{renderer}]: no remainder glyphs at x={start:.1f}")
+    if "-zh" in f:
+        return  # ZH opener ends in a fullwidth comma whose ink sits left; no word space to test
+    check(_ink_cols(im, ink, bg, end - 0.3 * size, end - 0.5, y0, y1, zoom) > 0,
+          f"{f} [{renderer}]: opener glyphs end before its underline (x={end:.1f})")
+    check(start - end >= 0.15 * size, f"{f}: word space between opener and remainder is {start - end:.1f}px")
+    check(_ink_cols(im, ink, bg, end + 1.0, start - 1.0, y0, y1, zoom) == 0,
+          f"{f} [{renderer}]: ink inside the word space between opener and remainder (\"thatp95\")")
+
+
+def check_brand_render() -> None:
+    files = [f"banner-{v}.svg" for v in ("light", "dark", "zh-light", "zh-dark")] + ["og-card.svg", "og-card-zh.svg"]
+    zoom = 2
+    with tempfile.TemporaryDirectory() as td:
+        if shutil.which("rsvg-convert"):
+            for f in files:
+                out = Path(td) / f"rsvg-{f}.png"
+                r = subprocess.run(["rsvg-convert", "-z", str(zoom), "-o", str(out), str(ROOT / "assets" / f)],
+                                   capture_output=True, text=True)
+                if check(r.returncode == 0 and out.exists(), f"rsvg-convert failed on {f}: {r.stderr.strip()}"):
+                    check_specimen_render(f, out, "rsvg-convert", zoom)
+            print(f"  rsvg-convert: rendered {len(files)} banner/OG SVGs")
+        else:
+            print("  rsvg-convert not installed: skipped librsvg smoke check")
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            pg = browser.new_page(device_scale_factor=zoom)
+            for f in files:
+                svg = (ROOT / "assets" / f).read_text(encoding="utf-8")
+                w, h = (1200, 300) if f.startswith("banner") else (1200, 630)
+                pg.set_viewport_size({"width": w, "height": h})
+                pg.set_content(f"<html><body style='margin:0'>{svg}</body></html>")
+                pg.evaluate("document.fonts.ready")
+                out = Path(td) / f"chromium-{f}.png"
+                pg.screenshot(path=str(out), clip={"x": 0, "y": 0, "width": w, "height": h})
+                check_specimen_render(f, out, "chromium", zoom)
+            browser.close()
 
 
 def check_gate() -> None:
@@ -294,13 +412,16 @@ def main() -> int:
             check_scene_files(slug, lang)
     check_demo_dirs()
     check_brand(cap)
+    check_brand_render()
+    check_social_preview()
     check_gate()
     if failures:
         print(f"FAIL: {len(failures)} problem(s), {passes} checks passed")
         for f in failures:
             print(f"  - {f}")
         return 1
-    print(f"PASS: {passes} checks across 36 demo files, 7 README GIFs, 4 banners, 2 OG cards")
+    print(f"PASS: {passes} checks across {SITE_V3_COUNT} demo files, {len(README_FILES)} README files, "
+          "4 banners, 2 OG cards, 1 social preview")
     return 0
 
 

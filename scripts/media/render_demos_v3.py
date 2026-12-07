@@ -3,9 +3,14 @@
 Deterministic v3 demo renderer for dislop.
 
 Reads scripts/media/captures.json (written by capture_v3_fixtures.mjs from the
-real CLI) and renders six bilingual scenes into site/assets/demos/:
+real CLI) and renders seven bilingual scenes into site/assets/demos/:
 
     <slug>-<lang>-v3.webp, <slug>-<lang>-v3.gif, <slug>-<lang>-v3-poster.png
+
+The GIF and poster of every rendered scene are mirrored byte-for-byte into
+assets/demos/ for the READMEs. `multimodal-tour` is a composite: it replays the
+captured `cli-check/draft`, `ui-slop/dirty`, and `deck-office/dirty` steps
+(SCENE_SOURCES) instead of a capture of its own.
 
 Every scene is plain HTML/CSS stepped through a virtual clock
 (`window.__renderAt(t)`), so frames are reproducible. Rule IDs, counts, exit
@@ -35,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MEDIA = Path(__file__).resolve().parent
 CAPTURES_PATH = MEDIA / "captures.json"
 OUT_DIR = ROOT / "site" / "assets" / "demos"
+README_DIR = ROOT / "assets" / "demos"
 FONT_SERIF_FILE = ROOT / "site" / "assets" / "fonts" / "source-serif-4-latin-400-normal.woff2"
 VERSION_TAG = "v3"
 FPS = 12.5  # 80 ms frames: GIF-exact delays, fewer unique frames
@@ -57,12 +63,18 @@ PINNED_COLORS = [PAPER, SHEET, INK, RULE, MUTED, RED, RED_WASH, BLUE, BLUE_WASH,
 
 SCENES = {
     # slug: (width, height)
+    "multimodal-tour": (960, 500),
     "cli-check": (960, 500),
     "fix-verify": (960, 500),
     "ui-slop": (960, 500),
     "deck-office": (960, 500),
     "agent-workflow": (960, 500),
     "workbench-live": (1140, 640),
+}
+
+# Composite scenes replay steps captured for other scenes: (source slug, step id), in beat order.
+SCENE_SOURCES = {
+    "multimodal-tour": (("cli-check", "draft"), ("ui-slop", "dirty"), ("deck-office", "dirty")),
 }
 
 CJK_RE = re.compile(r"[　-〿㐀-䶿一-鿿＀-￯]")
@@ -82,6 +94,7 @@ L10N = {
         "ui_steps": ["Check", "Rewrite", "Rerun"],
         "deck_steps": ["Check", "Rebuild slide", "Rerun"],
         "agent_steps": ["Install hook", "Agent check", "Fix + rerun"],
+        "tour_tabs": ["Docs (.md)", "Web UI (.html)", "Slides (.pptx)"],
         "safe_fixes": "{n} safe fixes applied",
         "rendered": "Rendered",
         "findings": "Findings",
@@ -116,6 +129,7 @@ L10N = {
         "ui_steps": ["检查", "改写", "复查"],
         "deck_steps": ["检查", "重做这页", "复查"],
         "agent_steps": ["装好钩子", "Agent 自查", "修复后复查"],
+        "tour_tabs": ["文档 (.md)", "网页 (.html)", "幻灯片 (.pptx)"],
         "safe_fixes": "已应用 {n} 处安全修复",
         "rendered": "渲染效果",
         "findings": "检查结果",
@@ -238,7 +252,13 @@ RUNTIME_JS = r"""
       const [a, cps] = nums(el.dataset.type);
       const full = el.dataset.full;
       const n = Math.max(0, Math.min(full.length, Math.floor((t - a) * cps)));
-      if (el.__n !== n) { el.textContent = full.slice(0, n); el.__n = n; }
+      if (el.__n !== n) {
+        // one nowrap span per whitespace-separated token: "--no-llm --format" never splits at a hyphen
+        el.innerHTML = full.slice(0, n)
+          .replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+          .replace(/\S+/g, (w) => '<span class="nw">' + w + '</span>');
+        el.__n = n;
+      }
       sig.push(n);
     });
     document.querySelectorAll('[data-caret]').forEach((el) => {
@@ -345,7 +365,6 @@ body { font-family: var(--sans); width: %(w)dpx; height: %(h)dpx; position: rela
   justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13.5px; color: %(ink)s; font-weight: 600; }
 .brand svg { width: 22px; height: 22px; }
-.brand .ver { color: %(muted)s; font-weight: 400; }
 .steps { display: flex; gap: 6px; align-items: center; font-size: 13px; color: %(muted)s; }
 .steps .st { padding: 4px 9px; border: 1px solid transparent; border-radius: 5px; white-space: nowrap; }
 .steps .st i { font-style: normal; font-family: var(--mono); font-size: 11.5px; margin-right: 5px; }
@@ -357,6 +376,7 @@ body { font-family: var(--sans); width: %(w)dpx; height: %(h)dpx; position: rela
 .term-body { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; overflow: hidden; padding: 12px 14px 0 14px; }
 .term-inner { will-change: transform; }
 .ln { white-space: pre-wrap; word-break: break-word; min-height: 18px; }
+.nw { white-space: nowrap; }
 .ln .pr { color: %(muted)s; }
 .ln .cmd { color: %(ink)s; font-weight: 600; }
 .caret { display: inline-block; width: 7px; height: 14px; background: %(ink)s; vertical-align: -2px; margin-left: 1px; }
@@ -439,10 +459,10 @@ def topbar(lang: str, steps: list[str], windows: list, right_extra: str = "") ->
             parts.append('<span class="sep">·</span>')
         cls = f'on@{a},{b if b is not None else ""}'
         parts.append(f'<span class="st" data-cls="{cls}"><i>{i + 1}</i>{esc(label)}</span>')
-    pkg_ver = json.loads((ROOT / "package.json").read_text())["version"]
+    # no version in the frame: GIFs must not look dated after a patch bump (verify_demos_v3 pins captures to package.json)
     return (
         '<div class="topbar">'
-        f'<div class="brand">{logo_svg()}<span>dislop</span><span class="ver">v{esc(pkg_ver)}</span></div>'
+        f'<div class="brand">{logo_svg()}<span>dislop</span></div>'
         f'<div class="steps">{right_extra}{"".join(parts)}</div>'
         "</div>"
     )
@@ -451,7 +471,23 @@ def topbar(lang: str, steps: list[str], windows: list, right_extra: str = "") ->
 # ---------------------------------------------------------------------------
 # Terminal line colorizer (input: verbatim captured line)
 # ---------------------------------------------------------------------------
+NOWRAP_TOKEN_RE = re.compile(r"[!-~]*[-/][!-~]*")
+
+
+def nowrap_tokens(markup: str) -> str:
+    """Wrap ASCII tokens with '-' or '/' (flags, paths, rule IDs) in nowrap spans; text content is unchanged."""
+    parts = re.split(r"(<[^>]+>)", markup)
+    for i, part in enumerate(parts):
+        if part and not part.startswith("<"):
+            parts[i] = NOWRAP_TOKEN_RE.sub(lambda m: f'<span class="nw">{m.group(0)}</span>', part)
+    return "".join(parts)
+
+
 def colorize(line: str) -> str:
+    return nowrap_tokens(_colorize(line))
+
+
+def _colorize(line: str) -> str:
     e = esc(line)
     s = line.strip()
     if not s:
@@ -816,14 +852,14 @@ def short_quote(q: str, n: int = 60) -> str:
     return q if len(q) <= n else q[: n - 1] + "…"
 
 
-def findings_list(items: list[dict], lang: str, t0: float, step: float = 0.18) -> tuple[str, float]:
+def findings_list(items: list[dict], lang: str, t0: float, step: float = 0.18, fade: float = 0.2) -> tuple[str, float]:
     rows = []
     t = t0
     for idx, it in enumerate(items, 1):
         kind = "d" if it["kind"] == "defect" else "s"
         sev = (it.get("severity") or it.get("priority") or "").upper()
         rows.append(
-            f'<li class="fi {kind}" data-show="{t:.2f}" data-fade="0.2"><span class="n">{idx}</span><div>'
+            f'<li class="fi {kind}" data-show="{t:.2f}" data-fade="{fade}"><span class="n">{idx}</span><div>'
             f'<div class="rid"><span class="sev">{esc(sev)}</span>{esc(it["ruleId"])}</div>'
             f'<div class="q">{esc(short_quote(it["quote"]))}</div></div></li>'
         )
@@ -854,6 +890,60 @@ section { box-sizing: border-box; width: 396px; }
 """
 
 
+def ui_pin_map(items: list[dict], t_list: float, step: float, fade: float = 0.2) -> list[dict]:
+    """Numbered pin per finding over the rendered hero card; selectors map captured rule IDs to fixture nodes."""
+    out = []
+    for idx, it in enumerate(items, 1):
+        rid = it["ruleId"].split("/")[-1]
+        kind = "d" if it["kind"] == "defect" else "s"
+        if rid == "placeholder-dead-link":
+            sel = "a.cta"
+        elif rid == "neon-ai-gradient":
+            sel = "section.hero"
+        elif rid == "pill-badge-soup":
+            sel = "div.flex"
+        elif rid == "prompt-echo-copy":
+            sel = "text:" + it["quote"]
+        else:
+            sel = "section"
+        out.append({"n": idx, "kind": kind, "sel": sel, "t": round(t_list + (idx - 1) * step, 2), "fade": fade})
+    return out
+
+
+# Places boxes + numbered pins over nodes inside a srcdoc iframe; positions are measured in-page from the iframe DOM.
+UI_PINS_JS = r"""
+window.__placePins = function (frameId, overlayId, pins, hideT) {
+  const ov = document.getElementById(overlayId);
+  const fd = document.getElementById(frameId);
+  const fr = fd.getBoundingClientRect(), orc = ov.getBoundingClientRect();
+  const doc = fd.contentDocument;
+  const used = {};
+  pins.forEach((p) => {
+    const el = p.sel.startsWith('text:')
+      ? [...doc.body.querySelectorAll('*')].find((n) => n.children.length === 0 && n.textContent.trim() === p.sel.slice(5))
+      : doc.querySelector(p.sel);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = fr.left - orc.left + r.left, y = fr.top - orc.top + r.top;
+    const pad = p.sel === 'section.hero' ? 4 : 3;
+    const box = document.createElement('div');
+    box.className = 'box ' + p.kind;
+    box.style.cssText = `left:${x - pad}px;top:${y - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+    box.dataset.show = p.t + ',' + hideT; box.dataset.fade = String(p.fade);
+    ov.appendChild(box);
+    const k = p.sel; used[k] = (used[k] || 0) + 1;
+    const pin = document.createElement('div');
+    pin.className = 'pin ' + p.kind; pin.textContent = p.n;
+    const px = p.sel === 'section.hero' ? x + r.width - 12 : x + r.width + 4 + (used[k] - 1) * 22;
+    const py = p.sel === 'section.hero' ? y - 10 : y + r.height / 2 - 10;
+    pin.style.cssText = `left:${px}px;top:${py}px`;
+    pin.dataset.show = p.t + ',' + hideT; pin.dataset.fade = String(p.fade);
+    ov.appendChild(pin);
+  });
+};
+"""
+
+
 def scene_ui_slop(cap: Captures, lang: str):
     w, h = SCENES["ui-slop"]
     t = L10N[lang]
@@ -876,22 +966,7 @@ def scene_ui_slop(cap: Captures, lang: str):
     T_OK = t_typed2 + 0.4
     DUR = round(T_OK + 3.4, 2)
 
-    # pins/boxes over the rendered card: positions are measured in-page from the iframe DOM
-    pin_map = []
-    for idx, it in enumerate(items, 1):
-        rid = it["ruleId"].split("/")[-1]
-        kind = "d" if it["kind"] == "defect" else "s"
-        if rid == "placeholder-dead-link":
-            sel = "a.cta"
-        elif rid == "neon-ai-gradient":
-            sel = "section.hero"
-        elif rid == "pill-badge-soup":
-            sel = "div.flex"
-        elif rid == "prompt-echo-copy":
-            sel = "text:" + it["quote"]
-        else:
-            sel = "section"
-        pin_map.append({"n": idx, "kind": kind, "sel": sel, "t": round(T_LIST + (idx - 1) * 0.18, 2)})
+    pin_map = ui_pin_map(items, T_LIST, 0.18)
 
     keep = ["18 ms", "40M"]
     dsrc = esc(preview_doc(dirty_html, UI_FIXTURE_HELPERS))
@@ -933,35 +1008,11 @@ def scene_ui_slop(cap: Captures, lang: str):
         "window.__keep=" + json.dumps(keep) + ";"
         "window.__keepT=" + json.dumps(round(T_OK + 0.2, 2)) + ";"
         "window.__swapT=" + json.dumps(T_SWAP) + ";"
+        + UI_PINS_JS
         + r"""
 window.__setup = function () {
+  window.__placePins('f-dirty', 'overlay', window.__pins, window.__swapT);
   const ov = document.getElementById('overlay');
-  const fd = document.getElementById('f-dirty');
-  const fr = fd.getBoundingClientRect(), orc = ov.getBoundingClientRect();
-  const doc = fd.contentDocument;
-  const used = {};
-  window.__pins.forEach((p) => {
-    const el = p.sel.startsWith('text:')
-      ? [...doc.body.querySelectorAll('*')].find((n) => n.children.length === 0 && n.textContent.trim() === p.sel.slice(5))
-      : doc.querySelector(p.sel);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = fr.left - orc.left + r.left, y = fr.top - orc.top + r.top;
-    const pad = p.sel === 'section.hero' ? 4 : 3;
-    const box = document.createElement('div');
-    box.className = 'box ' + p.kind;
-    box.style.cssText = `left:${x - pad}px;top:${y - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
-    box.dataset.show = p.t + ',' + window.__swapT; box.dataset.fade = '0.2';
-    ov.appendChild(box);
-    const k = p.sel; used[k] = (used[k] || 0) + 1;
-    const pin = document.createElement('div');
-    pin.className = 'pin ' + p.kind; pin.textContent = p.n;
-    const px = p.sel === 'section.hero' ? x + r.width - 12 : x + r.width + 4 + (used[k] - 1) * 22;
-    const py = p.sel === 'section.hero' ? y - 10 : y + r.height / 2 - 10;
-    pin.style.cssText = `left:${px}px;top:${py}px`;
-    pin.dataset.show = p.t + ',' + window.__swapT; pin.dataset.fade = '0.2';
-    ov.appendChild(pin);
-  });
   const fc = document.getElementById('f-clean');
   const cdoc = fc.contentDocument;
   const walker = cdoc.createTreeWalker(cdoc.body, NodeFilter.SHOW_TEXT);
@@ -1023,6 +1074,59 @@ def deck_kpis(lang: str, body: list[str]) -> str:
     return f'<div class="kpis">{"".join(out)}</div>'
 
 
+def deck_dirty_slide(lang: str, slides: list[dict], items: list[dict], t_list: float, step: float, t_off: float,
+                     autofit_label: str, fade: float | None = None, mark_d: float = 0.4) -> tuple[str, str]:
+    """Last captured slide at its autofit scale, plus numbered marks timed to the findings list (item n at t_list + (n-1)*step).
+
+    fade=None keeps the deck-office timing (0.2 s marks, runtime-default label fade)."""
+    t = L10N[lang]
+    label_fade = "" if fade is None else f' data-fade="{fade}"'
+    fade = 0.2 if fade is None else fade
+    s4 = slides[-1]
+    scale = (s4.get("fontScale") or 100000) / 1000
+    md = next(i for i in items if i["ruleId"].endswith("raw-markdown-leak"))
+    autofit = next((i for i in items if i["ruleId"].endswith("slide-autofit-shrink")), None)
+    wall = next((i for i in items if i["ruleId"].endswith("slide-word-wall")), None)
+    idx_of = {it["ruleId"]: n for n, it in enumerate(items, 1)}
+
+    def at(rule: dict) -> float:
+        return t_list + (idx_of[rule["ruleId"]] - 1) * step
+
+    lead = s4["body"][0]
+    star = re.match(r"^(\*\*[^*]+\*\*)", lead).group(1)
+    base_px = 13.0
+    sw, sh = 432, 243  # 16:9
+    t_fit = at(autofit) if autofit else t_list
+    slide = (
+        f'<div class="slide" style="left:9px;top:48px;width:{sw}px;height:{sh}px">'
+        f'<div class="st" id="s-title">{esc(s4["title"])}</div>'
+        f'<div class="sb" style="font-size:{base_px * scale / 100:.2f}px;line-height:1.25">'
+        f'<p style="font-weight:600">{wrap_spans(lead, [(star, "mk mk-d", f"data-mark=\"{at(md):.2f},{mark_d}\"")])}</p>'
+        + "".join(f"<p>{esc(p)}</p>" for p in s4["body"][1:])
+        + "</div>"
+        f'<div class="ft"><span>{esc(t["slide"].format(i=len(slides), n=len(slides)))}</span>'
+        f'<span class="c-red" data-show="{t_fit:.2f},{t_off:.2f}"{label_fade} style="font-weight:700">{esc(autofit_label)}</span></div>'
+        "</div>"
+    )
+    # boxes: autofit (defect warning) around body, word wall (suggestion) around body inset
+    boxes = ""
+    if autofit:
+        n = idx_of[autofit["ruleId"]]
+        boxes += (
+            f'<div class="box d" style="left:29px;top:91px;width:{sw - 40}px;height:{sh - 72}px" data-show="{at(autofit):.2f},{t_off:.2f}" data-fade="{fade}"></div>'
+            f'<div class="pin d" style="left:{sw - 18}px;top:81px" data-show="{at(autofit):.2f},{t_off:.2f}" data-fade="{fade}">{n}</div>'
+        )
+    if wall:
+        n = idx_of[wall["ruleId"]]
+        boxes += (
+            f'<div class="box s" style="left:33px;top:107px;width:{sw - 48}px;height:{sh - 92}px" data-show="{at(wall):.2f},{t_off:.2f}" data-fade="{fade}"></div>'
+            f'<div class="pin s" style="left:{sw - 18}px;top:101px" data-show="{at(wall):.2f},{t_off:.2f}" data-fade="{fade}">{n}</div>'
+        )
+    n_md = idx_of[md["ruleId"]]
+    boxes += f'<div class="pin d" style="left:12px;top:88px" data-show="{at(md):.2f},{t_off:.2f}" data-fade="{fade}">{n_md}</div>'
+    return slide, boxes
+
+
 def scene_deck_office(cap: Captures, lang: str):
     w, h = SCENES["deck-office"]
     t = L10N[lang]
@@ -1031,7 +1135,6 @@ def scene_deck_office(cap: Captures, lang: str):
     dslides = cap.input("deck-office", lang, "quarterly-review.pptx", 0)["slides"]
     cslides = cap.input("deck-office", lang, "quarterly-review.pptx", 1)["slides"]
     s4, c4 = dslides[-1], cslides[-1]
-    scale = (s4.get("fontScale") or 100000) / 1000
 
     T_CMD = 0.6
     cps = 40.0
@@ -1045,41 +1148,9 @@ def scene_deck_office(cap: Captures, lang: str):
     T_OK = t_typed2 + 0.4
     DUR = round(T_OK + 3.4, 2)
 
-    md = next(i for i in dirty["items"] if i["ruleId"].endswith("raw-markdown-leak"))
-    autofit = next((i for i in dirty["items"] if i["ruleId"].endswith("slide-autofit-shrink")), None)
-    wall = next((i for i in dirty["items"] if i["ruleId"].endswith("slide-word-wall")), None)
-    idx_of = {it["ruleId"]: n for n, it in enumerate(dirty["items"], 1)}
-    lead = s4["body"][0]
-    star = re.match(r"^(\*\*[^*]+\*\*)", lead).group(1)
-    base_px = 13.0
     sw, sh = 432, 243  # 16:9
-    slide_dirty = (
-        f'<div class="slide" style="left:9px;top:48px;width:{sw}px;height:{sh}px">'
-        f'<div class="st" id="s-title">{esc(s4["title"])}</div>'
-        f'<div class="sb" style="font-size:{base_px * scale / 100:.2f}px;line-height:1.25">'
-        f'<p style="font-weight:600">{wrap_spans(lead, [(star, "mk mk-d", f"data-mark=\"{T_LIST:.2f},0.4\"")])}</p>'
-        + "".join(f"<p>{esc(p)}</p>" for p in s4["body"][1:])
-        + "</div>"
-        f'<div class="ft"><span>{esc(t["slide"].format(i=len(dslides), n=len(dslides)))}</span>'
-        f'<span class="c-red" data-show="{T_LIST + 0.25:.2f},{T_SWAP:.2f}" style="font-weight:700">normAutofit fontScale="{s4.get("fontScale")}"</span></div>'
-        "</div>"
-    )
-    # boxes: autofit (defect warning) around body, word wall (suggestion) around body inset
-    boxes = ""
-    if autofit:
-        n = idx_of[autofit["ruleId"]]
-        boxes += (
-            f'<div class="box d" style="left:29px;top:91px;width:{sw - 40}px;height:{sh - 72}px" data-show="{T_LIST + 0.25:.2f},{T_SWAP:.2f}" data-fade="0.2"></div>'
-            f'<div class="pin d" style="left:{sw - 18}px;top:81px" data-show="{T_LIST + 0.25:.2f},{T_SWAP:.2f}" data-fade="0.2">{n}</div>'
-        )
-    if wall:
-        n = idx_of[wall["ruleId"]]
-        boxes += (
-            f'<div class="box s" style="left:33px;top:107px;width:{sw - 48}px;height:{sh - 92}px" data-show="{T_LIST + 0.5:.2f},{T_SWAP:.2f}" data-fade="0.2"></div>'
-            f'<div class="pin s" style="left:{sw - 18}px;top:101px" data-show="{T_LIST + 0.5:.2f},{T_SWAP:.2f}" data-fade="0.2">{n}</div>'
-        )
-    n_md = idx_of[md["ruleId"]]
-    boxes += f'<div class="pin d" style="left:12px;top:88px" data-show="{T_LIST:.2f},{T_SWAP:.2f}" data-fade="0.2">{n_md}</div>'
+    autofit_label = f'normAutofit fontScale="{s4.get("fontScale")}"'
+    slide_dirty, boxes = deck_dirty_slide(lang, dslides, dirty["items"], T_LIST, 0.25, T_SWAP, autofit_label)
 
     slide_clean = (
         f'<div class="slide" style="left:9px;top:48px;width:{sw}px;height:{sh}px">'
@@ -1466,7 +1537,124 @@ window.__setup = function () {
     return page(lang, w, h, body, css, js), DUR, 2.2
 
 
+TOUR_CSS = """
+.beat { position: absolute; inset: 0; }
+.tour-doc { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; display: flex; align-items: center; padding: 0 22px 18px 16px; }
+.tour-doc .ms { font-size: 19.5px; line-height: 34px; row-gap: 10px; grid-template-columns: 22px 1fr; }
+.tour-doc .ms .no { line-height: 34px; }
+.ipin { display: inline-flex; width: 18px; height: 18px; border-radius: 9px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  color: #fff; align-items: center; justify-content: center; vertical-align: 2px; margin-right: 7px; }
+.ipin.d { background: %(red)s; } .ipin.s { background: %(blue)s; }
+"""
+
+
+def scene_multimodal_tour(cap: Captures, lang: str):
+    """Three modality beats (Markdown, HTML, PPTX), each replaying one captured `dislop check` step verbatim."""
+    w, h = SCENES["multimodal-tour"]
+    t = L10N[lang]
+    (doc_src, doc_id), (web_src, web_id), (deck_src, deck_id) = SCENE_SOURCES["multimodal-tour"]
+    s_doc = cap.step(doc_src, lang, doc_id)
+    s_web = cap.step(web_src, lang, web_id)
+    s_deck = cap.step(deck_src, lang, deck_id)
+
+    B1, B2, B3 = 0.0, 3.2, 6.4  # tab windows: ~3.2 s, ~3.2 s, then the Slides tab holds to the end
+    DUR = 10.2
+    cps = 80.0
+    # Findings, pins, and chips appear in one frame (as CLI output does) and marks draw in two frames:
+    # each partial-opacity frame re-encodes the anti-aliased text, which kept the lossless WebP over 250 KB.
+    MARK_D = 0.16
+
+    def windows(b: float, b_end: float | None) -> str:
+        return f"{b:.2f},{'' if b_end is None else f'{b_end:.2f}'}"
+
+    def findings_panel(step: dict, b: float, b_end: float | None, cwd: str, list_step: float) -> tuple[str, float]:
+        cmd_body = step["command"]
+        t_cmd = b + 0.2
+        t_typed = t_cmd + len(cmd_body) / cps
+        t_list = t_typed + 0.15
+        flist, t_end = findings_list(step["items"], lang, t_list, step=list_step, fade=0)
+        d, s = step["counts"]["defects"], step["counts"]["suggestions"]
+        html_out = (
+            f'<div class="beat" data-gone="{windows(b, b_end)}">'
+            f'<div class="card-hd"><span>{esc(t["findings"])}</span><span>{esc(cwd)}</span></div>'
+            f'<div class="abs" style="left:14px;right:14px;top:46px">'
+            f'<div class="cmdline"><span class="pr">$ </span><span class="cmd c-b" data-type="{t_cmd:.2f},{cps}" data-full="{esc(cmd_body)}"></span>'
+            f'<span class="caret" data-caret="{t_cmd:.2f},{t_typed + 0.25:.2f}"></span></div>'
+            f'<div style="margin-top:10px">{flist}</div></div>'
+            f'<div class="abs chiprow" style="left:14px;bottom:14px" data-show="{t_end:.2f}" data-fade="0">'
+            f'<span class="chip ink">{esc(count_label(lang, d, s))}</span>'
+            f'<span class="chip red mono">exit {step["exitCode"]}</span></div>'
+            "</div>"
+        )
+        return html_out, t_list
+
+    def list_start(step: dict, b: float) -> float:
+        return b + 0.2 + len(step["command"]) / cps + 0.15
+
+    # beat 1: Markdown draft, numbered marks timed to the findings list
+    right1, tl1 = findings_panel(s_doc, B1, B2, "~/acme-api", 0.16)
+    draft = cap.input(doc_src, lang, "launch-note.md", 0)["content"].rstrip("\n").split("\n")
+    items1 = s_doc["items"]
+    rows = []
+    for n, line in enumerate(draft, 1):
+        spans, pins = [], ""
+        for idx, it in enumerate(items1, 1):
+            if it.get("line") not in (None, n) or it["quote"] not in line:
+                continue
+            kind = "d" if it["kind"] == "defect" else "s"
+            t_on = tl1 + (idx - 1) * 0.16
+            sub = it["quote"] if kind == "d" else removed_prefix(it["quote"], it.get("replacement")).rstrip()
+            spans.append((sub, f"mk mk-{kind}", f'data-mark="{t_on:.2f},{MARK_D}"'))
+            pins += f'<span class="ipin {kind}" data-show="{t_on:.2f}" data-fade="0">{idx}</span>'
+        rows.append(ms_line(n, pins + wrap_spans(line, spans) if spans else esc(line)))
+    left1 = (
+        f'<div class="beat" data-gone="{windows(B1, B2)}">'
+        f'<div class="card-hd"><b>launch-note.md</b><span>Markdown</span></div>'
+        f'<div class="tour-doc"><div class="ms">{"".join(rows)}</div></div></div>'
+    )
+
+    # beat 2: rendered HTML hero card with pins placed over the iframe DOM
+    right2, tl2 = findings_panel(s_web, B2, B3, "~/acme-web", 0.16)
+    web_html = cap.input(web_src, lang, "hero-card.html", 0)["content"]
+    left2 = (
+        f'<div class="beat" data-gone="{windows(B2, B3)}">'
+        f'<div class="card-hd"><b>hero-card.html</b><span>{esc(t["rendered"])}</span></div>'
+        f'<div class="pv"><iframe id="f-tour" width="450" height="390" srcdoc="{esc(preview_doc(web_html, UI_FIXTURE_HELPERS))}"></iframe></div>'
+        f'<div id="tour-ov" class="abs" style="inset:34px 0 0 0;pointer-events:none"></div></div>'
+    )
+    pins2 = ui_pin_map(s_web["items"], tl2, 0.16, fade=0)
+
+    # beat 3: last slide of the captured deck at its autofit scale
+    right3, tl3 = findings_panel(s_deck, B3, None, "~/board-deck", 0.16)
+    slides = cap.input(deck_src, lang, "quarterly-review.pptx", 0)["slides"]
+    pct = round((slides[-1].get("fontScale") or 100000) / 1000)
+    slide, boxes = deck_dirty_slide(lang, slides, s_deck["items"], tl3, 0.16, DUR + 1, t["autofit"].format(pct=pct),
+                                    fade=0, mark_d=MARK_D)
+    thumbs = "".join(
+        f'<div class="thumb{" on" if i == len(slides) - 1 else ""}"><i>{i + 1}</i>{esc(s["title"])}</div>' for i, s in enumerate(slides)
+    )
+    left3 = (
+        f'<div class="beat" data-gone="{windows(B3, None)}" style="background:#F1F3F0">'
+        f'<div class="card-hd" style="background:#fff"><b>quarterly-review.pptx</b><span>PPTX</span></div>'
+        f'{slide}{boxes}<div class="thumbs">{thumbs}</div></div>'
+    )
+    assert abs(tl1 - list_start(s_doc, B1)) < 1e-9 and tl3 + 3 * 0.16 + 0.25 <= DUR - 1.8, "tour timing drifted"
+
+    left = f'<div class="card" style="left:20px;top:56px;width:450px;height:424px">{left1}{left2}{left3}</div>'
+    right = f'<div class="card" style="left:484px;top:56px;width:456px;height:424px">{right1}{right2}{right3}</div>'
+    bar = topbar(lang, t["tour_tabs"], [(B1, B2), (B2, B3), (B3, None)])
+    js = (
+        UI_PINS_JS
+        + "window.__tourPins=" + json.dumps(pins2) + ";"
+        + f"window.__setup = function () {{ window.__placePins('f-tour', 'tour-ov', window.__tourPins, {B3}); }};"
+    )
+    css = ui_css() + DECK_CSS % {"rule": RULE, "ink": INK} + TOUR_CSS % {"red": RED, "blue": BLUE}
+    # poster: the Web UI beat once every pin and the count/exit chips are on screen
+    return page(lang, w, h, bar + left + right, css, js), DUR, B2 + 2.7
+
+
 BUILDERS = {
+    "multimodal-tour": scene_multimodal_tour,
     "cli-check": scene_cli_check,
     "fix-verify": scene_fix_verify,
     "ui-slop": scene_ui_slop,
@@ -1622,8 +1810,7 @@ def render_one(browser, cap: Captures, slug: str, lang: str, sheets: Path | None
         for i in range(total):
             t = i / FPS
             sig = pg.evaluate(f"window.__renderAt({t:.4f})")
-            if slug == "ui-slop":
-                pg.evaluate("window.__measure && window.__measure()")
+            pg.evaluate("window.__measure && window.__measure()")
             if sig == last_sig and groups:
                 fp, d = groups[-1]
                 groups[-1] = (fp, d + frame_ms)
@@ -1661,6 +1848,10 @@ def render_one(browser, cap: Captures, slug: str, lang: str, sheets: Path | None
                     break
         encode_gif(groups, out_gif, tmp)
         save_poster(poster_src, out_poster)
+        # README copies (GIF + poster) stay byte-identical to the site copies
+        README_DIR.mkdir(parents=True, exist_ok=True)
+        for src in (out_gif, out_poster):
+            shutil.copyfile(src, README_DIR / src.name)
         if sheets:
             sheets.mkdir(parents=True, exist_ok=True)
             contact_sheet(samples, sheets / f"{name}-sheet.png", f"{name}  {w}x{h}  {duration:.1f}s  poster@{poster_t:.1f}s")

@@ -21,7 +21,7 @@ family: frame/ending
 - EN: Delete the concluding reflection; let the preceding image or quote carry the ending.
 - ZH: 删掉结尾抒情总结句，让前一句的具体意象或对话自然收束。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN and ZH examples: deterministic · `en/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

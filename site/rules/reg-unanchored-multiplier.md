@@ -21,7 +21,7 @@ family: evidence/baseline
 - EN: Either add the exact baseline ('from 18s to 1.8s on 10M rows') or remove the multiplier.
 - ZH: 补齐改动前后的实测对比基线（如`从 18 秒降到 1.8 秒`），无实测基线时直接删去倍数词。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: deterministic · `en/genre/tech-doc/unanchored-multiplier` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/genre/tech-doc --no-llm`
 - ZH example: deterministic · `zh/genre/tech-doc/unanchored-multiplier` (Suggestion, strong) · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --no-llm`
 

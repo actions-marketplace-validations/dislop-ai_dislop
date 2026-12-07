@@ -21,7 +21,7 @@ family: evidence/actionability
 - EN: Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.
 - ZH: 改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 

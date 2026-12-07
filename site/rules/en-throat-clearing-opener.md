@@ -21,7 +21,7 @@ family: frame/opener
 - EN: Cut everything up to 'that' or the comma. Does the remaining clause already state the full observation or constraint?
 - ZH: 删掉前半句铺垫壳，看剩下的主干是否已经完整表达了事实或限制条件。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN and ZH examples: deterministic · `en/core/prose/throat-clearing` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ## Exemplar (Reference Data)

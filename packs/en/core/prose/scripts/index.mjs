@@ -40,9 +40,53 @@ const BOLD_UI_LABEL_EXEMPT_RE =
 const SECOND_ORDER_SLOGAN_RE =
   /\b(?:isn't|is not) (?:just|merely|simply)\b[\s\S]{1,50}\bit(?:'s| is)\b|\b(?:game-changer|testament to)\b/i;
 
+// Lowercase CLI/runtime names that keep their casing when a version number follows ("npm 11", "uv 0.5").
+// A closed list instead of any `word + number`: openers such as "in 2025", "only 3", or "use 4 workers"
+// are ordinary English and must still be capitalized.
+const LOWERCASE_TOOL_BEFORE_VERSION_RE =
+  /^(?:npm|pnpm|npx|yarn|node|deno|bun|uv|uvx|pip|pipx|python|ruby|gem|go|rustc|cargo|rustup|gcc|clang|cmake|java|javac|php|perl|bash|zsh|git|docker|podman|kubectl|helm|terraform|tofu|ansible|psql|postgres|mysql|redis|nginx|curl|openssl|ffmpeg|brew|conda|poetry|tsc|esbuild|vite|webpack|eslint|pytest|vitest|jest|gradle|mvn|dotnet|swift|ollama)(?=\s+v?\d)/;
+
+// Code-shaped interior characters: dots (node.js, dislop.com), slashes, underscores, colons, and similar.
+const CODE_SHAPED_CHAR_RE = /[./\\_:@#$%&*=+<>|~^]/;
+
+/**
+ * Uppercases the first letter of a replacement sentence unless its leading token is technical:
+ * code spans, quotes/brackets, paths, URLs, flags, mixed-case names (iOS, eBPF, gRPC), tokens with
+ * digits (v2.4, p95, k8s), dotted/slashed/underscored identifiers, `dislop`, or a known lowercase
+ * tool followed by a version (npm 11). Ordinary words, including hyphenated ones, are capitalized.
+ */
 function capitalizeFirst(str) {
   if (!str) return str;
+  // Anything not opening on a lowercase letter (backtick, quote, bracket, path, flag, digit, capital) stays as written.
+  if (!/^\p{Ll}/u.test(str)) return str;
+  const token = str.match(/^\S+/)[0];
+  const core = token.replace(/[.,;:!?)\]}"'’”…]+$/u, "");
+  if (
+    /^[a-z][a-z0-9+.-]*:\/\//i.test(core) ||
+    /\p{Lu}/u.test(core) ||
+    /\d/.test(core) ||
+    CODE_SHAPED_CHAR_RE.test(core) ||
+    /^dislop\b/.test(core) ||
+    LOWERCASE_TOOL_BEFORE_VERSION_RE.test(str)
+  ) {
+    return str;
+  }
   return str[0].toUpperCase() + str.slice(1);
+}
+
+/**
+ * Regexes run on `maskInlineCode(text)`, where code spans are blanked to spaces, so a trailing `\s+`
+ * can swallow a code span that follows the matched prefix. Move an index computed on the masked
+ * string back to the first code span inside the whitespace run that ends at it, so slicing `text`
+ * keeps the code.
+ */
+function unmaskedBoundary(text, masked, idx) {
+  let start = idx;
+  while (start > 0 && /\s/.test(masked[start - 1])) start -= 1;
+  for (let j = start; j < idx; j += 1) {
+    if (text[j] !== masked[j]) return j;
+  }
+  return idx;
 }
 
 export default definePackScripts({
@@ -120,7 +164,7 @@ export default definePackScripts({
         for (const { re, label } of THROAT_CLEARING_PREFIXES) {
           const m = masked.match(re);
           if (m && text.length > m[0].length + 8) {
-            const remainder = capitalizeFirst(text.slice(m[0].length));
+            const remainder = capitalizeFirst(text.slice(unmaskedBoundary(text, masked, m[0].length)));
             ctx.reportSuggestion({
               ruleId: "throat-clearing",
               priority: "strong",
@@ -167,7 +211,7 @@ export default definePackScripts({
       } else if (!isHeading) {
         const singleQa = masked.match(SINGLE_SEG_SELF_QA_RE);
         if (singleQa) {
-          const rhsStart = masked.length - singleQa[1].length;
+          const rhsStart = unmaskedBoundary(text, masked, masked.length - singleQa[1].length);
           ctx.reportSuggestion({
             ruleId: "rhetorical-self-qa",
             priority: "moderate",
@@ -202,7 +246,7 @@ export default definePackScripts({
         /^(?:This|It) (?:isn't|is not|wasn't|was not) (?:just|merely|simply) [^—–,;]{2,60}(?:—|–|--|,\s*(?:but(?:\s+rather)?\s+|it(?:'s| is| was)\s+))(.+)$/i,
       );
       if (pivotMatch) {
-        const rhsStart = masked.length - pivotMatch[1].length;
+        const rhsStart = unmaskedBoundary(text, masked, masked.length - pivotMatch[1].length);
         const rhsRaw = text.slice(rhsStart).trim();
         const isPast = /\bwas(?:n't|\s+not)\b/i.test(masked.slice(0, rhsStart));
         const direct = /^(?:a|an|the)\b/i.test(rhsRaw)

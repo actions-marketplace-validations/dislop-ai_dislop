@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.5
+version: 1.3.6
 ---
 
 # Voice, Copy, and Visual Guide

@@ -4,6 +4,15 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.6] - 2026-12-07
+
+### Added
+- **Multimodal Storefront Demo & GitHub Social Preview (`assets/demos/multimodal-tour-*-v3.*`, `assets/social-preview.png`, `scripts/media/`, `tests/storefront.test.mjs`)**: Added the deterministic `multimodal-tour` bilingual animation showcasing Markdown prose, Web UI (`hero-card.html`), and PowerPoint (`quarterly-review.pptx`) checks from real `captures.json` output, mirrored all 7 bilingual `v3` GIF and poster pairs into `assets/demos/`, added a `1280x640` 24-bit RGB GitHub Social Preview asset, and added `tests/storefront.test.mjs` enforcing npm tarball size (`<= 300 KB`, zero raster files) and manifest copy hygiene.
+
+### Fixed
+- **Technical Token & Inline-Code Preservation After Prefix Removal (`packs/en/core/prose/scripts/index.mjs`)**: Fixed `capitalizeFirst()` and masked-prefix boundary matching so stripping throat-clearing or rhetorical prefixes (`It is worth noting that v2.4 retries...`, `...p95 latency...`, `...npm 11...`, `` ...`--pool-mode` must... ``) preserves version tags, percentile tokens, camelCase/mixed-case identifiers (`iOS`, `eBPF`, `macOS`, `PostgreSQL`), CLI flags, paths, and adjacent inline code spans instead of uppercasing `v2.4` to `V2.4` or swallowing masked code spans.
+- **Cross-Platform SVG Banner Spacing & Demo Flag Wrapping (`scripts/media/render_brand_v3.py`, `scripts/media/render_demos_v3.py`)**: Eliminated trailing-space `<tspan>` collapsing (`thatp95`) in `librsvg` and non-Chromium SVG viewers, prevented mid-flag hyphen line breaks (`--no-llm -` / `-format`) in terminal frames, and updated READMEs, issue forms, `SECURITY.md`, `CONTRIBUTING.md`, `action.yml`, and plugin manifests to plain, jargon-free descriptions.
+
 ## [1.3.5] - 2026-12-06
 
 ### Fixed
@@ -174,7 +183,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 - **`verifyRevision` qualifier, hyphenated-unit, and duplicate-fact parity**: Added `inside` (`inside 5 seconds`) to `max_inc`, normalized hyphenated English compound units (`3600-second`), and treated deduplicated identical `(canonical, qualifier)` facts (`40-million-row`) as preserved across `src/core.mjs` and `src/dislop/engine.py`, eliminating all three English false alarms in the 30-task ecosystem benchmark (`benchmarks/ECOSYSTEM-BENCHMARK*.md`).
-- **Expanded `chatbot-artifact` wrapper detection**: Added `"Certainly! Here it is:"`, `"Here's a polished version of..."`, and `"希望以上内容对您有所帮助，如需调整请随时告诉我。"` to `packs/core/pack.json` with Node/Python parity tests.
+- **Expanded `chatbot-artifact` wrapper detection**: Added `"Certainly! Here it is:"`, `"Here's a polished version of..."`, and equivalent localized Chinese assistant closing wrappers to `packs/core/pack.json` with Node/Python parity tests.
 - **Ink-stage Open Graph cards & repository banners**: Refreshed `assets/og-card*.{svg,png}` and `assets/banner-*.svg` around the Charcoal Ink Stage (`#14171A`), canonical `logo.svg` *dele* geometry, and verified palette tokens (`--mark-ok`, `--mark-error-wash`, `--mark-warn-wash`).
 
 ## [0.8.2] - 2026-11-23
@@ -212,7 +221,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - **Three-layer product form alignment (`PRODUCT.md`)**: Clarified `dislop` into three non-overlapping layers: (1) an open-source pure-Markdown `Skill` (`skills/dislop/`, zero bundled scripts), (2) an open-source zero-dependency local `CLI` & editor plugins for fast deterministic checks in terminals, hooks, and CI, and (3) Official Cloud MCP (`https://dislop.com/mcp`) & Web Workbench for sign-in-gated multi-model genre review (`dislop_review` returning structured diagnostics for local agents to revise in project context).
 - **Official Cloud MCP manifest consolidation**: Pointed `.mcp.json`, `mcp.json`, `gemini-extension.json`, `integrations/antigravity/mcp_config.json`, `server.json`, and the VS Code / Open VSX extension (`McpHttpServerDefinition`) cleanly to Official Cloud MCP (`https://dislop.com/mcp`), while keeping existing offline code intact until held-out evaluation completes.
-- **Honest CLI zero-finding output**: Updated Node and Python CLI zero-hit text output from `dislop: ok` to `dislop: no known patterns found` (`dislop: 未发现已知模式` under `--lang zh`).
+- **Honest CLI zero-finding output**: Updated Node and Python CLI zero-hit text output from `dislop: ok` to `dislop: no known patterns found` (and its localized Chinese message under `--lang zh`).
 - **Contributor licensing & service notice (`CONTRIBUTING.md`)**: Added DCO sign-off (`git commit -s`) and explicit Apache-2.0 / official-service naming notice.
 
 ## [0.6.2] - 2026-11-22

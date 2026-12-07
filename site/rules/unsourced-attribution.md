@@ -21,7 +21,7 @@ family: evidence/unsourced
 - EN: Name the exact dataset, report year, or footnote `[n]`; if no source exists, delete the claim.
 - ZH: 补齐具体报告名称、年份或引用编号 `[n]`；若查无实据则直接删去该判断。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: deterministic · `en/genre/tech-doc/unsourced-attribution` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/genre/tech-doc --no-llm`
 - ZH example: deterministic · `zh/genre/tech-doc/unsourced-attribution` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --no-llm`
 

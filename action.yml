@@ -1,6 +1,6 @@
 name: "dislop Anti-Slop Check"
 author: "dislop-ai"
-description: "Pluggable editorial and artifact linter for Markdown, Word (.docx), PowerPoint (.pptx), PDF, and HTML/CSS/JSX/SVG — zero runtime dependencies."
+description: "Fail the build on leftover AI chat replies, placeholders, dead links, and raw Markdown in docs, HTML, .docx, .pptx, and PDF."
 branding:
   icon: "edit-3"
   color: "red"
@@ -27,7 +27,7 @@ inputs:
     required: false
     default: "all"
   format:
-    description: "Output format (`text`, `diff`, `json`, `agent`, `sarif`)."
+    description: "Output format (`text`, `diff`, `json`, `agent`, `sarif`, `github`)."
     required: false
     default: "text"
   doc-lang:
@@ -43,7 +43,7 @@ inputs:
     required: false
     default: "auto"
   genre:
-    description: "Writing genre(s) for genre pack selection (`auto`, or comma-separated `tech-doc,essay`)."
+    description: "Writing genre(s) for genre pack selection (`auto`, or comma-separated `tech-doc,essay,social-post,wechat-im`)."
     required: false
     default: "auto"
   sarif-file:

@@ -21,7 +21,7 @@ family: ui/slop-chrome
 - EN: Strip decorative emojis from headings and controls; use plain typography or a consistent single-stroke SVG icon set.
 - ZH: 删去标题与按钮里的装饰 Emoji，改用纯文字层级或统一线宽的单色矢量图标。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: deterministic · `en/modality/web-ui/emoji-feature-grid` (Suggestion, hint) · `npx --yes dislop check page.html --pack en/modality/web-ui --no-llm`
 - ZH example: deterministic · `zh/modality/web-ui/emoji-feature-grid` (Suggestion, hint) · `npx --yes dislop check page.html --pack zh/modality/web-ui --no-llm`
 

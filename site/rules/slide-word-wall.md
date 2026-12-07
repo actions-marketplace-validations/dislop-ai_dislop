@@ -21,7 +21,7 @@ family: deck/density
 - EN: Move background narrative to speaker notes or an appendix doc; keep one takeaway headline and <= 3 supporting evidence points on the slide.
 - ZH: 将长篇背景移入演讲者备注或配套文档，画面仅保留 1 句结论标题与不超过 3 条核心论据。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN and ZH examples: file check (.pptx) · `common/modality/slide-deck/slide-word-wall` (Suggestion, strong) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
 
 ## Exemplar (Reference Data)

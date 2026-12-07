@@ -21,7 +21,7 @@ family: frame/negation-pivot
 - EN: Delete the negated first half ('Not X,'). If the remaining clause ('Y') holds no measurement, mechanism, or real correction, rewrite or cut the whole sentence.
 - ZH: 删掉前半句否定铺垫，只看`而是 B`。如果 B 没有数值、机制或真实纠偏信息，整句删改。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: deterministic · `en/core/prose/unprompted-negation` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/unprompted-negation` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 

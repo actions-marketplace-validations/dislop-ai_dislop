@@ -21,7 +21,7 @@ family: punctuation/tricolon
 - EN: Break the three-part balance into natural prose sentences and keep the one sensory detail that carries the scene.
 - ZH: 打破工整的三段分号排比，改成长短自然的叙述句，留住最具体的一两处感官细节。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: deterministic · `en/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/genre/essay --no-llm`
 - ZH example: deterministic · `zh/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack zh/genre/essay --no-llm`
 

@@ -21,7 +21,7 @@ family: structure/narrative-frame
 - EN: Delete the opening era backdrop and the closing takeaway; start directly inside the concrete time, place, or object.
 - ZH: 删掉开头`在当今/快节奏的时代`与结尾升华句，直接从具体时间、地点或器物写起。
 
-## CLI status (v1.3.5)
+## CLI status (v1.3.6)
 - EN example: semantic, needs a model · prompt rule `en/genre/essay/narrative-sandwich-frame` · `npx --yes dislop check draft.md --pack en/genre/essay --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/essay/narrative-sandwich-frame` · `npx --yes dislop check draft.md --pack zh/genre/essay --engine byok`
 

@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "dislop",
   "displayName": "dislop",
-  "version": "1.3.5",
-  "description": "Linter for AI slop across docs, web UI, slides, and Office files. Includes the dislop MCP and skills to audit and clean drafts while keeping every number, link, and entity intact.",
+  "version": "1.3.6",
+  "description": "Linter for AI slop in docs, web pages, slides, and Office files. Installs Skills for the offline CLI plus the hosted dislop MCP for optional model review, and checks that edits keep every number and link intact.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Check my draft for delivery defects and AI scaffolding while keeping every number and link intact",

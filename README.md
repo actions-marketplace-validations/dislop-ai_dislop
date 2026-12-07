@@ -1,5 +1,3 @@
-# dislop
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-dark.svg">
@@ -10,20 +8,28 @@
 <p align="center">
   <strong>English</strong> ·
   <a href="https://github.com/dislop-ai/dislop/blob/main/README.zh-CN.md">Chinese (zh-CN)</a> ·
-  <a href="https://dislop.com">Workbench</a> ·
-  <a href="https://dislop.com/guides/">Guides</a> ·
+  <a href="https://dislop.com">Browser Workbench</a> ·
   <a href="https://dislop.com/rules/">Rule Catalog</a> ·
+  <a href="https://dislop.com/guides/">Guides</a> ·
   <a href="https://dislop.com/awesome/">Awesome Anti-Slop</a> ·
   <a href="https://www.npmjs.com/package/dislop">npm</a> ·
   <a href="https://pypi.org/project/dislop/">PyPI</a>
 </p>
 
-**Cutting AI slop is real productivity.**
+<p align="center">
+  <a href="https://github.com/dislop-ai/dislop/actions/workflows/ci.yml"><img src="https://github.com/dislop-ai/dislop/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://www.npmjs.com/package/dislop"><img src="https://img.shields.io/npm/v/dislop?color=14171A&label=npm" alt="npm version"></a>
+  <a href="https://pypi.org/project/dislop/"><img src="https://img.shields.io/pypi/v/dislop?color=14171A&label=pypi" alt="PyPI version"></a>
+  <a href="https://registry.modelcontextprotocol.io/?q=dislop"><img src="https://img.shields.io/badge/MCP-io.github.dislop--ai%2Fdislop-14171A" alt="Official MCP Registry"></a>
+  <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
+</p>
 
-AI-written docs, HTML pages, slide decks, and PDFs often ship with stray chat wrappers, dead links, raw `**Markdown**` leaked into `.docx` or `.pptx`, and canned phrasing. `dislop` catches those issues locally on Node.js (`>= 20`, zero runtime dependencies; also callable via `uvx dislop` on PyPI) with zero uploads. Try a 3-second local showcase or pipe a 2-line draft straight from `stdin` without cloning anything:
+`dislop` is a linter for what AI tools leave behind in a file: a chat opener like `"Certainly, here is your draft"`, an unfilled `[TODO]`, a dead `href="#"` link, raw `**Markdown**` leaked into a `.docx` or `.pptx`, `68%` autofit-shrunk slide text, or stock filler phrasing. It checks Markdown, HTML, CSS, JSX, TSX, SVG, Word, PowerPoint, and PDF files.
+
+The CLI and local stdio MCP (`dislop-mcp`) run offline on Node.js `>= 20` with zero runtime dependencies (also callable via `uvx dislop` on PyPI). Nothing leaves your machine unless you opt into a remote model (`--engine byok` / `--engine cloud`) or connect the hosted MCP endpoint (`dislop.com/mcp`).
 
 ```bash
-# 1. Run a 3-second showcase (check -> auto-fix -> Fact Gate) in any folder
+# 1. Run the built-in offline showcase (check -> auto-fix -> verify facts)
 npx --yes dislop demo
 
 # 2. Or check a 2-line AI draft from stdin (exits 1 on the chat wrapper)
@@ -31,96 +37,105 @@ printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retr
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop catching AI leftovers across Markdown docs, HTML web UI, and PowerPoint .pptx slides offline" width="960">
 </p>
 
-## How It Works
+## What It Checks
 
-- Objective delivery bugs (`Defect`: stray assistant greetings, `[TODO]` placeholders, `[oaicite:1]` leaks, HTML `href="#"` dead links, raw Markdown in `.docx`/`.pptx`) fail CI: `Defect: error` returns Exit Code `1` by default, and `--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text, missing `<svg viewBox>`, or `[link](#)` in Markdown. Editorial style notes (`Suggestion`: macro filler, throat-clearing, forced `"Not X, but Y"` framing) always return Exit Code `0`, so prose rules never break CI.
-- Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`). Core packs (`artifact-qa`, `prose`), modality packs (`web-ui`, `slide-deck`), and opt-in genre packs (`tech-doc`, `essay`, `social-post` for English social copy, and `wechat-im` for Chinese IM copy) load only the scripts and prompts needed for the file you pass.
-- `--engine local` runs offline deterministic checks in milliseconds and can optionally call a local [Ollama](https://ollama.com) model (`dislop model pull`). You can opt into `--engine byok` (OpenAI-compatible, Anthropic, Gemini, local proxies) or `--engine cloud` (`dislop login`); external hosts require first-run consent.
-- `dislop fix --auto` strips verified safe wrappers in one pass, and `dislop verify` compares a revised file against the original or `git HEAD` to verify that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-metric bindings, and direction/polarity stayed intact.
+Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`), loading only the checks needed for the file you pass:
+
+| File format | Examples of objective `Defect`s (fail CI) | Examples of advisory `Suggestion`s (exit `0`) |
+|---|---|---|
+| **Docs & Prose** (`.md`, `.mdx`, `.txt`) | Stray assistant greetings/closers, `[TODO]` / `[Company Name]` placeholders, `[oaicite:1]` citation tokens, empty `[link]()` or `[link](#)` targets, leaked local `/Users/...` or `file://` paths | Zero-information throat-clearing (`It is worth noting that`), macro filler sentences, unprompted `"Not X, but Y"` framing, mechanical rhetorical Q&A, opt-in `--genre tech-doc \| essay \| social-post \| wechat-im` checks |
+| **Web UI** (`.html`, `.css`, `.jsx`, `.tsx`, `.svg`) | Placeholder `href="#"` / `javascript:void(0)` links, unexplained `disabled` controls, missing `<svg viewBox>`, unescaped raw template tokens | Purple-pink neon AI gradients, 6-badge pill soup, prompt-echo hero headlines (`Supercharge your workflow with AI`), repetitive 3-card icon grids |
+| **Slides & Word** (`.pptx`, `.docx`) | Raw `**Markdown**` or ` ``` ` fences leaked into slide/document XML, broken Word field references (`Error! Reference source not found.`), `<= 75%` autofit-shrunk slide text (`--fail-on warning`) | Slide word-walls exceeding readable deck density, stock transitional slide titles |
+| **PDF & Images** (`.pdf`, `.png`) | Unembedded or fallback Chrome print-to-PDF fonts, broken `/URI` placeholder or `file://` links, mojibake/tofu character runs, AI generator metadata markers in PNG chunks | Extracted PDF text prose patterns (note: `dislop` inspects embedded PDF text streams, `/URI` annotations, and font dictionaries rather than running OCR on flattened scans) |
+
+<details>
+<summary>Watch Web UI check → rewrite → rerun demo (<code>hero-card.html</code>)</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/ui-slop-en-v3.gif" alt="dislop checking hero-card.html for dead href=# link, neon gradient, and pill badge soup, then rerunning clean" width="960">
 </p>
 
-For kernel internals, prompt-injection guards, and config trust boundaries, see [docs/architecture.md](./docs/architecture.md). For custom pack authoring, see [CONTRIBUTING.md](./CONTRIBUTING.md). Pending repo splits are tracked in [docs/MIGRATION-TODO.md](./docs/MIGRATION-TODO.md).
+</details>
 
-## What `dislop` Refuses to Flag (Clean Control Suite)
+<details>
+<summary>Watch PowerPoint check → rebuild slide → rerun demo (<code>quarterly-review.pptx</code>)</summary>
 
-Many anti-slop tools flag ordinary words ("leverage", "robust", "crucial") or punish steady sentence length with mechanical burstiness scores. Human engineers and writers used those words long before LLMs, and rigid word blacklists produce false alarms that make people turn linters off.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/deck-office-en-v3.gif" alt="dislop catching raw Markdown leak and 68% autofit text shrink on slide 4 of quarterly-review.pptx" width="960">
+</p>
 
-On our offline clean-control benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), 123 multimodal samples scored with `dislop`'s own rules), default packs report **0 false positives** (`0/19` Defect clean controls, `0/34` Suggestion clean controls):
+</details>
+
+## Delivery Bugs Fail CI; Style Notes Do Not
+
+- **Objective delivery bugs (`Defect`)**: `Defect: error` returns Exit Code `1` by default. Passing `--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text, missing `<svg viewBox>`, or placeholder `#` link targets in Markdown.
+- **Editorial style notes (`Suggestion`)**: Always return Exit Code `0` (`strong | moderate | hint`), so prose preferences never break a build.
+
+<details>
+<summary>Watch CLI exit-code walkthrough (<code>exit 1</code> on chat wrapper → <code>exit 0</code> after cleanup)</summary>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after removing wrapper" width="960">
+</p>
+
+</details>
+
+### What `dislop` Leaves Alone
+
+Many anti-slop scripts ban ordinary English words (`leverage`, `robust`, `crucial`, `seamless`) or grade steady sentence lengths with burstiness formulas. Engineers and writers used those words long before LLMs, and noisy word blacklists train teams to turn linters off.
 
 - Default prose packs only flag zero-information filler that can be deleted safely or self-contained AI syntactic shells.
-- Grounded domain claims are left alone, even when they contain abstract verbs.
-- Genre-specific checks (`--genre tech-doc`, `--genre essay`, `--genre social-post`, and `--genre wechat-im` for Chinese IM) stay opt-in so a technical spec is never graded like a personal essay or social post.
+- Grounded technical and domain claims stay untouched, even when they use abstract verbs.
+- Genre checks (`--genre tech-doc`, `--genre essay`, `--genre social-post`, and `--genre wechat-im` for Chinese IM) stay opt-in so an RFC is never graded like an essay or a social post.
 
-## Quick Start
+On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), `123` labeled multimodal samples scored with `dislop`'s own rules via [`scripts/run-benchmark.mjs`](./scripts/run-benchmark.mjs)), the checker reports 0 false positives across `19` Defect clean controls and `34` Suggestion clean controls (including `6` clean controls exercising opt-in `--genre` packs). Because we authored both the rules and the test fixtures, treat those numbers as a regression suite rather than an independent third-party benchmark, and [open a false-positive issue](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml) whenever clean writing gets flagged.
 
-```bash
-# 1. Read-only check on a folder (local by default, zero network upload; also via PyPI: uvx dislop check .)
-npx --yes dislop check .
+## Safe Auto-Fix & Fact Verification (`fix` + `verify`)
 
-# 2. Compact output for coding and writing agents, with opt-in genre pack
-npx --yes dislop check docs/ --genre tech-doc --format agent
+`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit:
 
-# 3. Interactive hunk-by-hunk review in terminal (y/n/e/p/a/A/s/u/q)
-npx --yes dislop fix draft.md
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify catching dropped numbers with exit 1 and passing a fact-preserving edit" width="960">
+</p>
 
-# 4. Non-interactive batch cleanup of verified deterministic safe items
-npx --yes dislop fix draft.md --auto --backup
-
-# 5. Verify a revised draft preserved all facts against git HEAD
-npx --yes dislop verify --git HEAD draft.md
-
-# 6. GitHub Actions PR diff check and unused ignore-directive audit
-npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
-```
-
-### Agent App & CLI Plugin Install
-
-Install the bundled Skills and OAuth 2.1 Remote MCP (`https://dislop.com/mcp/oauth`, supporting Google, GitHub, and email OTP sign-in) in one command:
+Running against [`slop-samples/en.md`](./slop-samples/en.md):
 
 ```bash
-# Google Antigravity
-agy plugin install https://github.com/dislop-ai/dislop
-
-# Claude Code (2.1.275+)
-/plugin install dislop --marketplace dislop-ai/dislop
-
-# OpenAI Codex
-codex plugin marketplace add https://github.com/dislop-ai/dislop
-codex plugin add dislop@dislop-ai
-
-# Cursor (native .cursor-plugin/ manifest) & Tencent WorkBuddy / CodeBuddy
-/plugin marketplace add dislop-ai/dislop
-/plugin install dislop@dislop-ai
-
-# Gemini CLI
-gemini extensions install https://github.com/dislop-ai/dislop
-
-# Portable Agent Skills only (75+ coding agents)
-npx --yes skills add dislop-ai/dislop --skill dislop
+dislop fix slop-samples/en.md --auto --dry-run --no-llm
 ```
 
-See [llms-install.md](./llms-install.md) for offline stdio MCP (`dislop-mcp`), keyless HTTP MCP (`https://dislop.com/mcp`), and MCP directory listings ([Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dislop) · [Glama Server](https://glama.ai/mcp/servers/dislop-ai/dislop) · [Glama Connector](https://glama.ai/mcp/connectors/io.github.dislop-ai/dislop)).
+```diff
+--- a/slop-samples/en.md
++++ b/slop-samples/en.md
+@@ -1,9 +1,7 @@
+-Certainly! Here is a polished draft of your Q3 database migration postmortem.
+-
+ # Q3 Storage Tier Migration Notes
+ 
+-In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
++Based on the notes you shared, I have organized the key findings for [Company Name] below.
+ 
+-It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
++PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
+ 
+ This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
+@@ -16,6 +14,3 @@
+ Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
+ 
+-Looking ahead, the possibilities are truly endless.
+-
+-I hope this helps! Let me know if you'd like any further adjustments.
+```
 
-## Sample Outputs on `slop-samples/en.md`
-
-The outputs below run against [slop-samples/en.md](./slop-samples/en.md). For Chinese samples on [slop-samples/zh-CN.md](./slop-samples/zh-CN.md), see [README.zh-CN.md](./README.zh-CN.md).
-
-### Baseline: Deterministic Script Packs (`--no-llm`, 0 tokens, offline)
-
-Runs only Pack `scripts/` hooks (`prompts/` are not loaded). Catches delivery `DEFECT`s (`[oaicite:1]`, `[Company Name]`, `[TODO: ...]`, empty/dead links, assistant wrappers) and syntactic `SUGGESTION`s in milliseconds:
+<details>
+<summary>Show full deterministic report on <code>slop-samples/en.md</code> (<code>8 defects, 6 suggestions</code>)</summary>
 
 ```bash
 dislop check slop-samples/en.md --no-llm --format agent
 ```
-
-<details>
-<summary>Show full deterministic output (8 defects, 6 suggestions)</summary>
 
 ```text
 # dislop file=slop-samples/en.md engine=deterministic defects=8 suggestions=6
@@ -184,298 +199,116 @@ dislop check slop-samples/en.md --no-llm --format agent
 
 </details>
 
-### Safe Single-Pass Cleanup (`dislop fix --auto --dry-run`)
-
-`dislop fix --auto` deletes verified `safe` wrappers, `[oaicite:1]` leaks, macro filler, and throat-clearing prefixes in a single pass while keeping `142ms`, `18ms`, `64%`, and `{{cluster_region}}` intact and leaving manual placeholders (`[Company Name]`, `[TODO: confirm incident owner]`, empty links) for the author:
+## Quick Start & CI
 
 ```bash
-dislop fix slop-samples/en.md --auto --dry-run --no-llm
+# 1. Read-only check on a folder (offline by default, zero uploads; or via PyPI: uvx dislop check .)
+npx --yes dislop check .
+
+# 2. Compact output for coding and writing agents, with opt-in genre pack
+npx --yes dislop check docs/ --genre tech-doc --format agent
+
+# 3. Interactive hunk-by-hunk review in terminal (y/n/e/p/a/A/s/u/q)
+npx --yes dislop fix draft.md
+
+# 4. Non-interactive batch cleanup of verified safe items with .bak backup
+npx --yes dislop fix draft.md --auto --backup
+
+# 5. Verify a revised draft preserved numbers, units, links, and code against git HEAD
+npx --yes dislop verify --git HEAD draft.md
+
+# 6. Check only changed files since origin/main with GitHub workflow annotations
+npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
 ```
 
-```diff
---- a/slop-samples/en.md
-+++ b/slop-samples/en.md
-@@ -1,9 +1,7 @@
--Certainly! Here is a polished draft of your Q3 database migration postmortem.
--
- # Q3 Storage Tier Migration Notes
- 
--In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
-+Based on the notes you shared, I have organized the key findings for [Company Name] below.
- 
--It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
-+PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
- 
- This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
-@@ -16,6 +14,3 @@
- Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
- 
--Looking ahead, the possibilities are truly endless.
--
--I hope this helps! Let me know if you'd like any further adjustments.
+Want to inspect a file without installing a CLI? Open the [Browser Workbench](https://dislop.com) (local rules run directly inside your browser tab with zero uploads):
+
+<details>
+<summary>Watch Browser Workbench proofing walkthrough</summary>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/workbench-live-en-v3.gif" alt="dislop.com Browser Workbench walkthrough: comparing original draft, second-order AI rewrite, and clean edit" width="960">
+</p>
+
+</details>
+
+### Use in GitHub Actions CI
+
+Add `.github/workflows/dislop.yml` to block objective AI delivery defects on pull requests with inline file annotations while keeping prose `Suggestion`s non-blocking:
+
+```yaml
+name: Anti-Slop Check
+on:
+  pull_request:
+
+jobs:
+  dislop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dislop-ai/dislop@v1.3.6
+        with:
+          since: origin/${{ github.base_ref }}
+          fail-on: error
+          format: github
 ```
 
-### BYOK / OpenAI-Compatible Endpoint (`--engine byok`)
+## Use Inside Coding Agents & MCP
 
-Adds semantic `SUGGESTION` analysis on top of deterministic `DEFECT` checks. It catches unchosen `Option A / Option B` branches (`[P10-S1|L16]`), disguised prose placeholders (`[P10-S3|L16]`), and implicit assistant handoffs (`[P3-S2|L5]`):
+Host plugin bundles install the workflow Skills (`5` focused skills in Antigravity, Claude Code, Codex, Cursor, and Gemini CLI; `1` unified router skill in WorkBuddy / CodeBuddy) and register `https://dislop.com/mcp/oauth` as a remote MCP server. When that hosted MCP server is connected in an agent session, `SKILL.md` calls `dislop_*` MCP tools (sending checked text to `dislop.com`) unless the repository is private/NDA or `.dislop.json` sets `"routing": "local"` or `"off"`. For strict zero-upload / air-gapped use, install pure-Markdown Skills only (`npx --yes skills add dislop-ai/dislop --skill dislop`) or replace the MCP entry with the local stdio server (`npx --yes --package dislop dislop-mcp`); see [llms-install.md](./llms-install.md) for all configurations and MCP Registry listings ([Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dislop) · [Glama](https://glama.ai/mcp/servers/dislop-ai/dislop)).
 
 ```bash
-dislop check slop-samples/en.md --engine byok --provider gemini --format agent
+# Google Antigravity
+agy plugin install https://github.com/dislop-ai/dislop
+
+# Claude Code (2.1.275+)
+/plugin install dislop --marketplace dislop-ai/dislop
+
+# OpenAI Codex
+codex plugin marketplace add https://github.com/dislop-ai/dislop
+codex plugin add dislop@dislop-ai
+
+# Cursor (.cursor-plugin/) & Tencent WorkBuddy / CodeBuddy (.codebuddy-plugin/)
+/plugin marketplace add dislop-ai/dislop
+/plugin install dislop@dislop-ai
+
+# Gemini CLI
+gemini extensions install https://github.com/dislop-ai/dislop
+
+# Pure-Markdown Agent Skills only (no MCP server registration)
+npx --yes skills add dislop-ai/dislop --skill dislop
 ```
 
 <details>
-<summary>Show full BYOK output (8 defects, 9 suggestions)</summary>
+<summary>Watch Coding Agent Stop-hook & <code>--format agent</code> workflow demo</summary>
 
-```text
-# dislop file=slop-samples/en.md engine=byok:gemini-3.8-flash defects=8 suggestions=9
-[P1-S1|L1] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Certainly! Here is a polished draft of your Q3 database migration postmortem."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,safe) common/core/artifact-qa/chatbot-citation-leak
-  quote: "[oaicite:1]"
-  reason: Internal AI search/citation token leaked into output text.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,manual) en/core/artifact-qa/unfilled-placeholder
-  quote: "[Company Name]"
-  reason: Unfilled English template placeholder or dummy Latin copy left in deliverable.
-  prompt: Supply the real copy in place of '[Company Name]', or delete the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/unfilled-placeholder
-  quote: "[TODO: confirm incident owner]"
-  reason: Unfilled developer or template token left in deliverable.
-  prompt: Replace '[TODO: confirm incident owner]' with the real value before publishing, or remove the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/empty-link-target
-  quote: "[on-call runbook]()"
-  reason: Link has an empty destination URL.
-  prompt: Provide a valid destination URL or unwrap the link.
-[P12-S1|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "I hope this helps!"
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P12-S2|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Let me know if you'd like any further adjustments."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P5-S2|L9] DEFECT(warning,manual) common/core/artifact-qa/placeholder-dead-link
-  quote: "[incident timeline](#)"
-  reason: Placeholder non-navigating link target '#'.
-  prompt: Wire a real destination URL or use a <button type="button"> control.
-[P3-S1|L5] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "In today's rapidly evolving digital landscape, infrastructure reliability is a top priority."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P3-S2|L5] SUGGESTION(strong,review) en/core/artifact-qa/implicit-assistant-framing
-  quote: "Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1]."
-  reason: Assistant handoff sentence explaining chatbot actions to the prompt author.
-  fix: DELETE
-[P4-S1|L7] SUGGESTION(strong,safe) en/core/prose/throat-clearing
-  quote: "It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-  reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.
-  fix: "PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-[P5-S1|L9] SUGGESTION(strong,review) en/core/prose/unprompted-negation
-  quote: "This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline."
-  reason: Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.
-  fix: "It is a new reliability baseline for our checkout pipeline."
-[P10-S1|L16] SUGGESTION(strong,manual) common/core/artifact-qa/unchosen-draft-options
-  quote: "Option A: Roll out pooler settings to EU shards on Tuesday."
-  reason: Inline text retains unchosen draft alternatives left over from drafting.
-  prompt: Select either [Option A] or [Option B] and remove the unused alternative.
-[P10-S3|L16] SUGGESTION(strong,manual) en/core/artifact-qa/disguised-placeholder-prose
-  quote: "Mention the Q3 error-budget burn rate here once SRE signs off."
-  reason: Prose note formulated as an author-facing reminder rather than published postmortem content.
-  prompt: Insert the confirmed [Q3 error-budget burn rate percentage] from SRE, or remove the note.
-[P11-S1|L18] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "Looking ahead, the possibilities are truly endless."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P4-S2|L7] SUGGESTION(moderate,review) en/core/prose/rhetorical-self-qa
-  quote: "Why does this matter?"
-  reason: Removes mechanical assistant rhetorical bridge question so the answer states the point directly.
-  fix: DELETE
-[P6-S1|L11] SUGGESTION(hint,manual) en/core/prose/bold-lead-list-wall
-  quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
-  reason: Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.
-  prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/agent-workflow-en-v3.gif" alt="dislop init --hooks claude and dislop check --format agent catching a leftover wrapper in an agent PR" width="960">
+</p>
 
 </details>
 
-### Safe Single-Pass Cleanup (`dislop fix --auto --dry-run`)
+## Optional Semantic Model Review (`local`, `byok`, `cloud`)
 
-`dislop fix --auto` deletes verified `safe` wrappers, `[oaicite:1]` leaks, macro filler, and throat-clearing prefixes in a single pass while keeping `142ms`, `18ms`, `64%`, and `{{cluster_region}}` intact and leaving manual placeholders (`[Company Name]`, `[TODO: confirm incident owner]`, empty links) for the author:
+Deterministic script packs (`--no-llm`) catch objective delivery `Defect`s and syntactic filler in milliseconds. When you want deeper semantic review (such as unchosen `Option A / Option B` branches, disguised author reminders, or unanchored claims), every LLM output is structurally clamped to non-blocking `Suggestion`s and checked by the Fact Gate before any rewrite is marked `review`:
 
-```bash
-dislop fix slop-samples/en.md --auto --dry-run --no-llm
-```
-
-```diff
---- a/slop-samples/en.md
-+++ b/slop-samples/en.md
-@@ -1,9 +1,7 @@
--Certainly! Here is a polished draft of your Q3 database migration postmortem.
--
- # Q3 Storage Tier Migration Notes
- 
--In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
-+Based on the notes you shared, I have organized the key findings for [Company Name] below.
- 
--It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
-+PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
- 
- This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
-@@ -16,6 +14,3 @@
- Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
- 
--Looking ahead, the possibilities are truly endless.
--
--I hope this helps! Let me know if you'd like any further adjustments.
-```
-
-</details>
-
-### Local Model via Ollama (`--engine local`)
-
-> **Prerequisite ([Ollama](https://ollama.com)):** Local LLM mode (`--engine local` with a pulled model and `dislop model pull`) requires Ollama running at `http://127.0.0.1:11434/v1`. If Ollama is missing or stopped, `dislop` falls back to offline deterministic rules and prints setup steps.
-
-Runs completely on-device with zero external network traffic. Even when a tiny 1.5B model (`qwen2.5:1.5b`) produces noisy labels, `dislop` clamps every LLM output to `SUGGESTION` and downgrades unverified rewrites to `manual` so `dislop fix --auto` never corrupts technical metrics (use `qwen2.5-7b-instruct` for tighter local precision):
-
-```bash
-# Install and start Ollama (macOS Homebrew example; see https://ollama.com for Linux/Windows)
-brew install ollama
-ollama serve &
-
-# Pull and register a local Ollama model, then run local checks
-dislop model pull qwen2.5-1.5b-instruct
-dislop check slop-samples/en.md --engine local --format agent
-```
-
-<details>
-<summary>Show raw local 1.5B stdout output (8 defects, 20 suggestions)</summary>
-
-```text
-# dislop file=slop-samples/en.md engine=local:qwen2.5:1.5b defects=8 suggestions=20
-[P1-S1|L1] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Certainly! Here is a polished draft of your Q3 database migration postmortem."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,safe) common/core/artifact-qa/chatbot-citation-leak
-  quote: "[oaicite:1]"
-  reason: Internal AI search/citation token leaked into output text.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,manual) en/core/artifact-qa/unfilled-placeholder
-  quote: "[Company Name]"
-  reason: Unfilled English template placeholder or dummy Latin copy left in deliverable.
-  prompt: Supply the real copy in place of '[Company Name]', or delete the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/unfilled-placeholder
-  quote: "[TODO: confirm incident owner]"
-  reason: Unfilled developer or template token left in deliverable.
-  prompt: Replace '[TODO: confirm incident owner]' with the real value before publishing, or remove the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/empty-link-target
-  quote: "[on-call runbook]()"
-  reason: Link has an empty destination URL.
-  prompt: Provide a valid destination URL or unwrap the link.
-[P12-S1|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "I hope this helps!"
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P12-S2|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Let me know if you'd like any further adjustments."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P5-S2|L9] DEFECT(warning,manual) common/core/artifact-qa/placeholder-dead-link
-  quote: "[incident timeline](#)"
-  reason: Placeholder non-navigating link target '#'.
-  prompt: Wire a real destination URL or use a <button type="button"> control.
-[P1-S1|L1] SUGGESTION(strong,review) common/core/artifact-qa/unchosen-draft-options
-  quote: "Certainly!"
-  reason: The phrase 'Certainly!' is redundant and does not add any value to the document.
-  fix: DELETE
-[P2-S1|L3] SUGGESTION(strong,manual) common/core/artifact-qa/meta-editing-note
-  quote: "Q3 Storage Tier Migration Notes"
-  reason: The note is a placeholder for future editorial work and does not belong in the published document.
-  prompt: Remove the stray editorial meta-note.
-[P3-S1|L5] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "In today's rapidly evolving digital landscape, infrastructure reliability is a top priority."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P3-S1|L5] SUGGESTION(strong,manual) en/core/artifact-qa/implicit-assistant-framing
-  quote: "In today's rapidly evolving digital landscape, infrastructure reliability is a top priority."
-  reason: The sentence is a placeholder for future editorial work and does not belong in the published document.
-  prompt: Remove the assistant handoff sentence.
-[P4-S1|L7] SUGGESTION(strong,safe) en/core/prose/throat-clearing
-  quote: "It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-  reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.
-  fix: "PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-[P4-S1|L7] SUGGESTION(strong,manual) en/core/artifact-qa/disguised-placeholder-prose
-  quote: "It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the placeholder with the confirmed figure or link.
-[P5-S1|L9] SUGGESTION(strong,review) en/core/prose/unprompted-negation
-  quote: "This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline."
-  reason: Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.
-  fix: "It is a new reliability baseline for our checkout pipeline."
-[P5-S1|L9] SUGGESTION(strong,manual) en/core/artifact-qa/synthetic-example-entity
-  quote: "This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the placeholder with the real organization or contact details.
-[P6-S1|L11] SUGGESTION(strong,manual) en/core/prose/unprompted-negation
-  quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the placeholder with the confirmed figure or link.
-[P7-S1|L12] SUGGESTION(strong,manual) en/core/prose/hollow-transition
-  quote: "**Lower Memory**: Worker nodes stayed below 4.2GB RSS at peak load."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the filler sentence with the concrete claim.
-[P8-S1|L13] SUGGESTION(strong,manual) en/core/prose/throat-clearing
-  quote: "**Cleaner Telemetry**: Slow-query logs now sample queries above 50ms."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the filler sentence with the concrete claim.
-[P9-S1|L14] SUGGESTION(strong,manual) en/core/prose/moralizing-closer
-  quote: "**Simpler Rollbacks**: Snapshot restore scripts run from a single CLI flag."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Replace the filler sentence with the concrete claim.
-[P11-S1|L18] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "Looking ahead, the possibilities are truly endless."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P4-S2|L7] SUGGESTION(moderate,review) en/core/prose/rhetorical-self-qa
-  quote: "Why does this matter?"
-  reason: Removes mechanical assistant rhetorical bridge question so the answer states the point directly.
-  fix: DELETE
-[P6-S1|L11] SUGGESTION(hint,manual) en/core/prose/bold-lead-list-wall
-  quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
-  reason: Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.
-  prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
-[P10-S1|L16] SUGGESTION(hint,manual) en/core/prose/rhetorical-self-qa
-  quote: "Option A: Roll out pooler settings to EU shards on Tuesday."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Merge the artificial question-and-answer pair into a single direct statement.
-[P10-S2|L16] SUGGESTION(hint,manual) en/core/prose/rhetorical-self-qa
-  quote: "/ Option B: Hold EU rollout until after the billing freeze."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Merge the artificial question-and-answer pair into a single direct statement.
-[P10-S3|L16] SUGGESTION(hint,manual) en/core/prose/rhetorical-self-qa
-  quote: "Mention the Q3 error-budget burn rate here once SRE signs off."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Merge the artificial question-and-answer pair into a single direct statement.
-[P11-S1|L18] SUGGESTION(hint,manual) en/core/prose/rhetorical-self-qa
-  quote: "Looking ahead, the possibilities are truly endless."
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Merge the artificial question-and-answer pair into a single direct statement.
-[P12-S1|L20] SUGGESTION(hint,manual) en/core/prose/rhetorical-self-qa
-  quote: "I hope this helps!"
-  reason: The placeholder is a reminder to the writer and does not belong in the published document.
-  prompt: Merge the artificial question-and-answer pair into a single direct statement.
-```
-
-</details>
-
-Hosted `--engine cloud` (`dislop login`) returns `dislop.report/1` items alongside `--engine byok` and `--engine local`.
+- **Local Ollama (`--engine local`)**: Runs completely on-device via [Ollama](https://ollama.com) (`http://127.0.0.1:11434/v1`, falling back to offline deterministic rules if Ollama is not running). Pull `qwen3-4b` or `qwen2.5-7b-instruct` for local precision (`qwen2.5-1.5b-instruct` is also available for low-memory smoke checks):
+  ```bash
+  dislop model pull qwen3-4b
+  dislop check docs/ --engine local --format agent
+  ```
+- **Bring Your Own Key (`--engine byok`)**: Connects to OpenAI-compatible, Anthropic, Gemini, or local proxy endpoints. Explicitly passing `--engine byok` or listing a domain in user-level `approvedHosts` authorizes requests to that provider; unapproved ambient environment keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) prompt once in interactive terminals and are skipped automatically in non-TTY / CI runs:
+  ```bash
+  dislop check slop-samples/en.md --engine byok --provider gemini --format agent
+  ```
+- **Official Hosted Cloud (`--engine cloud`)**: Uses `dislop login` for hosted multi-model review and layout-preserving Office workflows without managing local keys.
 
 ## CLI Reference
 
 ```text
-dislop demo [--doc-lang en|zh] [--json]     Run a zero-clone showcase (check -> auto-fix -> Fact Gate)
+dislop demo [--doc-lang en|zh] [--json]     Run a zero-clone showcase (check -> auto-fix -> verify facts)
 dislop check <files/globs... | -> [options] Read-only linter (`-` reads stdin with `--stdin-filename`; `--changed` / `--since <ref>` scans git diffs)
 dislop fix <files/globs...> [options]       Interactive TTY hunk review, or batch safe fixes (`--auto`)
 dislop verify <before> <after> [--json]     Verify edits preserved facts, qualifiers, polarity, links, and metrics
@@ -494,16 +327,16 @@ dislop mcp                                  Start local stdio MCP server (also `
 
 Key flags:
 
-- `--fail-on <none|error|warning>` sets the Defect CI exit threshold (`Suggestion` items stay non-blocking at Exit `0`).
+- `--fail-on <none|error|warning>` sets the `Defect` CI exit threshold (`Suggestion` items stay non-blocking at Exit `0`).
 - `--doc-lang <auto|en,zh,...>`, `--report-lang <auto|en|zh>`, `--modality <auto|prose,document,web-ui,slide-deck>`, and `--genre <auto|tech-doc,essay,social-post,wechat-im>` select packs by axis (comma-separated lists). Legacy `--lang <val>` remains supported as a deprecated alias mapping to `--doc-lang` (and `--report-lang` for `en`/`zh`) with a single-line notice on `stderr`.
 - `--format <text|diff|json|agent|sarif|github>` selects the output reporter (`github` prints `::error` / `::warning` workflow annotations).
 - `--report-unused-ignores` surfaces inline `<!-- dislop-disable ... -->` directives that suppressed 0 items.
 - `--no-ignore` inspects explicitly passed files even if `.dislop.json` `ignore` excludes them (explicitly named ignored files otherwise emit a `stderr` notice instead of failing silently).
 - `--stdin-filename <name>` sets the format when reading from `-`, and `--changed` / `--since <ref>` scope checks to git changes.
 
-## Configuration Layering (`~/.config/dislop/config.json` vs `.dislop.json`)
+## Configuration Layering & Opt-In Hooks
 
-Shared repo `.dislop.json` files run under untrusted linter rules (`routing` limited to `"local"` or `"off"`, per-glob `overrides`, `docLang`, `reportLang`, `modality`, `genre`, `extraPacks`, `rules`, `failOn`, `ignore`, and `voice.referenceFiles` inside the repo root). Put personal LLM backends and credentials only in `~/.config/dislop/config.json` or an untracked `.dislop.local.json`:
+Shared repository `.dislop.json` files run under untrusted rules (`routing` restricted to `"local"` or `"off"`, per-glob `overrides`, `docLang`, `reportLang`, `modality`, `genre`, `extraPacks`, `rules`, `failOn`, `ignore`, and `voice.referenceFiles` inside the repo root). Put personal LLM providers and credentials only in `~/.config/dislop/config.json` or an untracked `.dislop.local.json`:
 
 ```json
 {
@@ -518,9 +351,10 @@ Shared repo `.dislop.json` files run under untrusted linter rules (`routing` lim
 }
 ```
 
-A `packs` list inside `overrides` replaces the scenario packs for matching files, while `common/core/artifact-qa` and the matching `en/core/artifact-qa` or `zh/core/artifact-qa` stay enabled (use `extraPacks` to append packs without replacing). Directory scans, `--changed`, and `--since` skip `.dislop/`. Inspect built-in packs with `dislop packs show <pack-id>` and validate project packs with `dislop packs lint .dislop/<name>.pack.md`.
+<details>
+<summary>Show user-level <code>~/.config/dislop/config.json</code> & opt-in Agent Stop-hook setup</summary>
 
-User config (`~/.config/dislop/config.json`) holds credentials and providers:
+A `packs` list inside `overrides` replaces scenario packs for matching files while keeping `common/core/artifact-qa` and the matching `en/core/artifact-qa` or `zh/core/artifact-qa` active (use `extraPacks` to append packs without replacing). Directory scans, `--changed`, and `--since` skip `.dislop/`. Inspect built-in packs with `dislop packs show <pack-id>` and validate custom packs with `dislop packs lint .dislop/<name>.pack.md`.
 
 ```json
 {
@@ -542,7 +376,7 @@ User config (`~/.config/dislop/config.json`) holds credentials and providers:
       "protocol": "openai",
       "baseUrl": "http://127.0.0.1:11434/v1",
       "apiKey": "ollama",
-      "model": "qwen2.5:7b",
+      "model": "qwen3:4b",
       "structuredOutput": "json_object",
       "maxInputTokens": 8000
     }
@@ -550,23 +384,19 @@ User config (`~/.config/dislop/config.json`) holds credentials and providers:
 }
 ```
 
-## Optional: End-of-Turn Agent Hooks (Off by Default)
-
-`dislop` never installs per-edit hooks by default, since blocking every intermediate file write disrupts drafting. For most workflows, invoke `dislop check` via `SKILL.md` before final delivery or enforce checks in CI (`--format github` / `.pre-commit-hooks.yaml`).
-
-If you want an opt-in end-of-turn check in Claude Code, Codex, or Cursor, `dislop init --hooks` defaults to `--mode stop` (runs once at turn completion on deliverables modified within the last 60 seconds, with `stop_hook_active` loop protection). Strict per-edit `PostToolUse` blocking stays opt-in via `--mode post-tool`:
+`dislop` never installs per-edit hooks by default so drafting is not interrupted. To enable an opt-in end-of-turn `Stop` hook in Claude Code, Codex, or Cursor (or `--mode post-tool` for per-edit blocking):
 
 ```bash
-# Default: end-of-turn Stop hook only (off until you run this)
 npx --yes dislop init --hooks claude
-
-# Opt-in: per-edit PostToolUse / afterFileEdit blocking
 npx --yes dislop init --hooks claude --mode post-tool
 ```
 
-## Contributing, Candidate Verifier SDK & Custom Packs
+</details>
 
-To build custom Packs (separated `pack.json` + `scripts/` + `prompts/`, single-file `<name>.pack.md` Markdown Packs, or programmatic `definePack()` plugins), see [CONTRIBUTING.md](./CONTRIBUTING.md). For Best-of-N reranking or ReST/RLVR rejection sampling, import `evaluateCandidate` and `selectBestCandidate` from `dislop/sdk`.
+## Custom Packs, SDK & Security
+
+- **Architecture & Security**: See [docs/architecture.md](./docs/architecture.md) and [SECURITY.md](./SECURITY.md) for prompt-injection isolation, OOXML archive limits, and private vulnerability reporting.
+- **Custom Packs & Candidate Scoring SDK**: See [CONTRIBUTING.md](./CONTRIBUTING.md) to author custom Packs (`pack.json` + `scripts/` + `prompts/`, zero-code `<name>.pack.md`, or `definePack()`). To score multiple model drafts in Node.js and pick the cleanest candidate that preserved all source facts, import `evaluateCandidate` and `selectBestCandidate` from `dislop/sdk`.
 
 ## License
 

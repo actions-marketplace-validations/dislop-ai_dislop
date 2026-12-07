@@ -37,20 +37,20 @@ body:
     id: summary_en
     attributes:
       label: One-sentence English summary
-      description: Plain, neutral description with no marketing hype.
+      description: Plain, factual description with no marketing claims.
     validations:
       required: true
   - type: input
     id: summary_zh
     attributes:
-      label: One-sentence Chinese summary
-      description: Plain Chinese summary matching the English scope without mixing languages.
+      label: One-sentence Chinese summary (optional)
+      description: Optional plain Chinese summary if you write Chinese; maintainers can add localization during review.
     validations:
-      required: true
+      required: false
   - type: textarea
     id: rationale
     attributes:
-      label: Why it belongs on the list
-      description: Note what problem it solves or what benchmark/evidence backs it up.
+      label: What problem does it solve?
+      description: Note what it checks or documents and any public repo or benchmark backing it up.
     validations:
       required: true

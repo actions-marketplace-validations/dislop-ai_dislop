@@ -1,47 +1,47 @@
-name: Submit an AI-Slop Writing or UI Sample
-description: Share a real AI-slop snippet so we can verify whether dislop catches it cleanly without false positives.
+name: Submit an AI-Slop Sample
+description: Share a real AI-slop snippet in docs, web UI, or slides so we can test rule coverage without false positives.
 title: "[Sample] "
 labels: ["slop-sample"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please redact personal names, company internals, API keys, and private customer text before posting. Keep samples anonymized and safe for a public repository.
+        Remove personal names, company internals, credentials, and customer text before posting so the snippet is safe for a public repository.
   - type: dropdown
     id: language_pack
     attributes:
-      label: Language and scene pack
+      label: Language and file format
       options:
-        - English — Business Brief
-        - English — Engineering Spec
-        - English — Regulated Comms
-        - English — Executive Deck
-        - English — Literary Essay
-        - English — Slides & Web UI
-        - Chinese — Business Brief
-        - Chinese — Engineering Spec
-        - Chinese — Literary Essay
+        - English — Docs & Technical Writing (Markdown / TXT)
+        - English — Essay & Long-Form Prose
+        - English — Social Post & Release Copy
+        - English — Web UI (HTML / CSS / JSX / SVG)
+        - English — Slides, Word & PDF (.pptx / .docx / .pdf)
+        - Chinese — 文档与技术方案 (Markdown / TXT)
+        - Chinese — 文章与随笔
+        - Chinese — 微信与即时沟通
+        - Chinese — 网页、PPT、Word 与 PDF
         - Other / Not sure
     validations:
       required: true
   - type: textarea
     id: before_sample
     attributes:
-      label: Before (the AI-slop snippet, redacted)
-      description: Paste 1-4 sentences, or a short HTML/CSS snippet, after removing private details.
+      label: AI-slop snippet (redacted)
+      description: Paste 1-4 sentences, a short HTML/CSS snippet, or slide text after removing private details.
     validations:
       required: true
   - type: textarea
     id: why_slop
     attributes:
-      label: Why does it read like AI?
-      description: Note what phrase, structure, or visual habit gave it away, and whether dislop already flagged it or missed it.
+      label: What gave it away?
+      description: Note which leftover wrapper, placeholder, structure, or UI pattern stood out, and whether dislop flagged or missed it.
     validations:
       required: true
   - type: textarea
     id: clean_rewrite
     attributes:
-      label: Optional clean rewrite
-      description: If you already rewrote it cleanly without inventing facts, share the human version so we can verify 0 warnings.
+      label: Clean human version (optional)
+      description: If you rewrote it cleanly without dropping facts, paste it here so we can verify 0 false positives.
     validations:
       required: false

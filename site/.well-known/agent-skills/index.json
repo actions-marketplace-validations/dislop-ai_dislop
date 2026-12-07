@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "skills": [
     {
       "name": "dislop",
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:c5fdb3953266e7c91877f57b1a79e0f01127ba630e7d6c4256d6a103fc501977",
+      "digest": "sha256:865b38fe812f0c91212a3318f37db00163f940b311ff2c440b0bd873785b7456",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {

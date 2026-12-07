@@ -1,7 +1,7 @@
 {
   "name": "dislop",
-  "version": "1.3.5",
-  "description": "Pluggable Editorial & Artifact Linter (Node.js Micro-Kernel) — Dual-track Defect & Suggestion engine with local-first 3-Tier LLM routing, Fact Gate, interactive hunk review, and MCP.",
+  "version": "1.3.6",
+  "description": "Linter for AI slop in docs, web pages, slides, and PDFs. Flags leftover chat replies, placeholders, dead links, raw Markdown in .docx/.pptx, and stock phrasing. Offline, zero runtime dependencies.",
   "license": "Apache-2.0",
   "homepage": "https://dislop.com",
   "repository": {
@@ -58,16 +58,19 @@
   "mcpName": "io.github.dislop-ai/dislop",
   "keywords": [
     "anti-slop",
-    "de-slop",
+    "deslop",
     "ai-slop",
     "linter",
-    "editorial",
-    "proofreading",
+    "cli",
     "markdown",
+    "html",
+    "pdf",
     "docx",
     "pptx",
     "mcp",
-    "agent-skill"
+    "mcp-server",
+    "agent-skills",
+    "github-actions"
   ],
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",

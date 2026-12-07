@@ -1,8 +1,8 @@
 {
   "schema": "dislop.media-captures/3",
-  "dislopVersion": "1.3.5",
-  "packageVersion": "1.3.5",
-  "gitHead": "4c0443afb146bf35deaf0f83dbf8955ec37a90de",
+  "dislopVersion": "1.3.6",
+  "packageVersion": "1.3.6",
+  "gitHead": "4277d283cc8180c3e6501374c83cca0158f4c957",
   "env": {
     "COLUMNS": "80",
     "NO_COLOR": "1",
@@ -33,7 +33,7 @@
               "--no-llm"
             ],
             "exitCode": 1,
-            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts.\"",
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"v2.4 deploy retries stop after 8 attempts.\"",
             "stdoutLines": [
               "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
               "",
@@ -47,7 +47,7 @@
               "  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)",
               "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"",
               "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
-              "    Fix   : \"V2.4 deploy retries stop after 8 attempts.\""
+              "    Fix   : \"v2.4 deploy retries stop after 8 attempts.\""
             ],
             "files": [
               "launch-note.md"
@@ -73,7 +73,7 @@
                 "quote": "It is worth noting that v2.4 deploy retries stop after 8 attempts.",
                 "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
                 "priority": "strong",
-                "replacement": "V2.4 deploy retries stop after 8 attempts."
+                "replacement": "v2.4 deploy retries stop after 8 attempts."
               }
             ],
             "counts": {
@@ -92,7 +92,7 @@
               "--no-llm"
             ],
             "exitCode": 0,
-            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts.\"",
+            "stdout": "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"v2.4 deploy retries stop after 8 attempts.\"",
             "stdoutLines": [
               "launch-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
               "",
@@ -100,7 +100,7 @@
               "  - STRONG   [P1-S1|L1] en/core/prose/throat-clearing (safe)",
               "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts.\"",
               "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
-              "    Fix   : \"V2.4 deploy retries stop after 8 attempts.\""
+              "    Fix   : \"v2.4 deploy retries stop after 8 attempts.\""
             ],
             "files": [
               "launch-note.md"
@@ -115,7 +115,7 @@
                 "quote": "It is worth noting that v2.4 deploy retries stop after 8 attempts.",
                 "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
                 "priority": "strong",
-                "replacement": "V2.4 deploy retries stop after 8 attempts."
+                "replacement": "v2.4 deploy retries stop after 8 attempts."
               }
             ],
             "counts": {
@@ -1902,7 +1902,7 @@
               "--no-llm"
             ],
             "exitCode": 1,
-            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is your draft.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that p95 latency fell to 14 ms.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"P95 latency fell to 14 ms.\"",
+            "stdout": "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is your draft.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that p95 latency fell to 14 ms.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"p95 latency fell to 14 ms.\"",
             "stdoutLines": [
               "draft.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
               "",
@@ -1916,7 +1916,7 @@
               "  - STRONG   [P1-S2|L2] en/core/prose/throat-clearing (safe)",
               "    Quote : \"It is worth noting that p95 latency fell to 14 ms.\"",
               "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
-              "    Fix   : \"P95 latency fell to 14 ms.\""
+              "    Fix   : \"p95 latency fell to 14 ms.\""
             ],
             "files": [
               "draft.md"
@@ -1942,7 +1942,7 @@
                 "quote": "It is worth noting that p95 latency fell to 14 ms.",
                 "reason": "Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
                 "priority": "strong",
-                "replacement": "P95 latency fell to 14 ms."
+                "replacement": "p95 latency fell to 14 ms."
               }
             ],
             "counts": {
@@ -2089,7 +2089,7 @@
               "demo"
             ],
             "exitCode": 0,
-            "stdout": "=== 1. Offline Dual-Track Check (dislop check release-note.md --no-llm) -> exit 1 ===\nrelease-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] common/core/artifact-qa/unfilled-placeholder (manual)\n    Quote : \"[TODO: add upgrade link]\"\n    Reason: Unfilled developer or template token left in deliverable.\n    Action: Replace '[TODO: add upgrade link]' with the real value before publishing, or remove the unfinished sentence.\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"V2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n\n=== 2. Fact Gate Verification (dislop verify) ===\n  [Blocks dropped/altered metrics] 8 attempts -> 3 attempts & dropped 42 ms: ok=false (dropped: dropped number(s): 8, 42, dropped unit/symbol(s): ms)\n  [Passes clean factual edit] 42 ms & 8 attempts preserved: ok=true\n\nNext commands to try in your project:\n  npx --yes dislop check . --no-llm\n  npx --yes dislop fix <file> --auto\n  npx --yes dislop verify --git HEAD <file>",
+            "stdout": "=== 1. Offline Dual-Track Check (dislop check release-note.md --no-llm) -> exit 1 ===\nrelease-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)\n\n  [DEFECTS]\n  - ERROR   [P1-S1|L1] en/core/artifact-qa/chatbot-artifact (safe)\n    Quote : \"Certainly, here is a polished release note.\"\n    Reason: Conversational English assistant wrapper left in the deliverable; safe to delete.\n    Fix   : (Delete span)\n  - ERROR   [P3-S1|L5] common/core/artifact-qa/unfilled-placeholder (manual)\n    Quote : \"[TODO: add upgrade link]\"\n    Reason: Unfilled developer or template token left in deliverable.\n    Action: Replace '[TODO: add upgrade link]' with the real value before publishing, or remove the unfinished sentence.\n\n  [SUGGESTIONS — non-blocking, exit 0]\n  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)\n    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.\n    Fix   : \"v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"\n\n=== 2. Fact Gate Verification (dislop verify) ===\n  [Blocks dropped/altered metrics] 8 attempts -> 3 attempts & dropped 42 ms: ok=false (dropped: dropped number(s): 8, 42, dropped unit/symbol(s): ms)\n  [Passes clean factual edit] 42 ms & 8 attempts preserved: ok=true\n\nNext commands to try in your project:\n  npx --yes dislop check . --no-llm\n  npx --yes dislop fix <file> --auto\n  npx --yes dislop verify --git HEAD <file>",
             "stdoutLines": [
               "=== 1. Offline Dual-Track Check (dislop check release-note.md --no-llm) -> exit 1 ===",
               "release-note.md  (engine: deterministic, packs: common/core/artifact-qa, en/core/artifact-qa, en/core/prose)",
@@ -2108,7 +2108,7 @@
               "  - STRONG   [P2-S1|L3] en/core/prose/throat-clearing (safe)",
               "    Quote : \"It is worth noting that v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"",
               "    Reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.",
-              "    Fix   : \"V2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"",
+              "    Fix   : \"v2.4 deploy retries stop after 8 attempts across 42 ms p95 endpoints.\"",
               "",
               "=== 2. Fact Gate Verification (dislop verify) ===",
               "  [Blocks dropped/altered metrics] 8 attempts -> 3 attempts & dropped 42 ms: ok=false (dropped: dropped number(s): 8, 42, dropped unit/symbol(s): ms)",

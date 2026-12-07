@@ -21,9 +21,9 @@ family: deck/headline
 - EN: Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.
 - ZH: 如果听众只扫一眼标题，最该记住哪一个结论或变化数字？直接拿那句话当标题。
 
-## CLI status (v1.3.5)
-- EN example: browser workbench only · no v1.3.5 CLI rule (related prompt rule `en/modality/slide-deck/vague-slide-headline`)
-- ZH example: browser workbench only · no v1.3.5 CLI rule (related prompt rule `zh/modality/slide-deck/vague-slide-headline`)
+## CLI status (v1.3.6)
+- EN example: browser workbench only · no v1.3.6 CLI rule (related prompt rule `en/modality/slide-deck/vague-slide-headline`)
+- ZH example: browser workbench only · no v1.3.6 CLI rule (related prompt rule `zh/modality/slide-deck/vague-slide-headline`)
 
 ## Exemplar (Reference Data)
 

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-06
-version: 1.3.5
+version: 1.3.6
 ---
 
 # Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮

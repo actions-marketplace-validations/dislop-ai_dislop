@@ -1,8 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Open Design Questions & Ideas
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/dislop-ai/dislop/security/advisories/new
+    about: Privately report parser, archive, or prompt-injection vulnerabilities via GitHub Security Advisories.
+  - name: Design Questions & Ideas
     url: https://github.com/dislop-ai/dislop/discussions
-    about: Propose rule ideas, discuss thresholds, or weigh in on roadmap questions.
-  - name: Online Workbench & Docs
+    about: Propose rule ideas, discuss false-positive boundaries, or ask usage questions.
+  - name: Browser Workbench & Rule Catalog
     url: https://dislop.com
-    about: Test text, Office docs, and HTML/UI copy offline in your browser.
+    about: Test Markdown, HTML/UI, Word, PowerPoint, and PDF files locally in your browser tab.
