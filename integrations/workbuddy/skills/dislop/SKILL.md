@@ -45,6 +45,8 @@ author: "dislop-ai"
 
 ## 四、工具联动与核验方式
 
+涉及私有、保密或签署 NDA 的仓库（或仓库 `.dislop.json` 配置了 `"routing": "local"` / `"off"`）时，优先走本机离线 `dislop` CLI 或本地 stdio `dislop mcp`，不通过云端 `dislop_*` 连接器上传正文：
+
 1. **已连接 `dislop` 云端连接器时**：先调 `dislop_check`（0 积分，按需传入 `genre: "tech-doc" | "essay" | "wechat-im"`）做确定性排查，按需调 `dislop_review` 获取多模型语体诊断（登录支持国内常用邮箱 6 位验证码直连或 GitHub 账号授权，原文零落盘、不用于训练），改完后调 `dislop_verify` 核验事实守恒。
 2. **本机具备命令行工具时（可选离线零出网）**：若已安装 Node.js 20+，在最终交付前可通过国内镜像运行 `npx --yes --registry=https://registry.npmmirror.com dislop check <路径> --genre tech-doc --no-llm --format agent`（公众号/专栏用 `--genre essay`，微信/群聊短文案用 `--genre wechat-im`），改稿后运行 `dislop verify` 复核。
 3. **始终交付干净成品**：直接输出修改定稿后的完整正文或代码，不要只回复工具名、命令或规则编号。
