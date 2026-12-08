@@ -32,4 +32,4 @@ Valid technical points raised inside an abusive issue may still be tracked separ
 
 ## Reporting
 
-To report unacceptable behavior privately, email any member of the [`dislop-ai` GitHub organization](https://github.com/orgs/dislop-ai/people) with links or screenshots of the incident. Maintainers review reports confidentially and take action as needed.
+To report unacceptable behavior privately, email `hello@dislop.com` with links or screenshots of the incident. Maintainers review reports confidentially and take action as needed.
