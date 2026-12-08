@@ -5,7 +5,7 @@
 Do not open a public GitHub Issue for unpatched security vulnerabilities, archive/parser bypasses, or prompt-injection escapes.
 
 - Preferred channel: open a private report through [GitHub Security Advisories](https://github.com/dislop-ai/dislop/security/advisories/new).
-- Alternative contact: email `hello@dislop.com` with reproduction steps, affected version, and redacted proof-of-concept inputs.
+- Alternative contact: email any member of the [`dislop-ai` GitHub organization](https://github.com/orgs/dislop-ai/people) with reproduction steps, affected version, and redacted proof-of-concept inputs.
 
 We review reports promptly and coordinate disclosure once a patch release is published.
 
