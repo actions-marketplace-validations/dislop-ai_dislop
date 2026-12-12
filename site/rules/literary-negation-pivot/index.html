@@ -98,7 +98,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -138,7 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Replace the abstract contrast with what the person actually did, said, or noticed.</p>
           </div>
-          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="en/core/prose/unprompted-negation"><strong>CLI status (v1.3.7):</strong> semantic check. The offline <code>--no-llm</code> run does not flag this example. The prompt rule <code>en/core/prose/unprompted-negation</code> covers it when a model is configured.</p>
+          <p class="rule-tier-note" data-tier="llm" data-mechanism="prompt" data-rule-ref="en/core/prose/unprompted-negation"><strong>CLI status (v1.3.8):</strong> semantic check. The offline <code>--no-llm</code> run does not flag this example. The prompt rule <code>en/core/prose/unprompted-negation</code> covers it when a model is configured.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -152,16 +152,16 @@
             <pre><code>His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Still sounds like AI</div>
+            <div class="rule-contrast-label">Flawed edit</div>
             <pre><code>Wood remembers. Hands speak.</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>His grandfather's beechwood plane had been sharpened until the iron was half its original length.</code></pre>
+            <pre><code>The iron in his grandfather’s beechwood plane had been sharpened down to half its original length.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Show how the plane was cared for instead of declaring it a symbol.</p>
+<p class="rule-note"><strong>Edit note:</strong> The worn blade shows how much use the plane saw. Leave the interpretation to the reader.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Save the original example as <code>draft.md</code>. It sends the draft to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>

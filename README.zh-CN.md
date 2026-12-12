@@ -251,7 +251,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.7
+      - uses: dislop-ai/dislop@v1.3.8
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error

@@ -21,13 +21,13 @@ family: ui/slop-chrome
 - EN: Delete the `AI-Powered` badge; label the control by the exact task it performs ('Extract invoice totals', 'Check slide word count').
 - ZH: 删去`AI 驱动`装饰标牌，直接用控件完成的实际动作命名（如`核对幻灯片字数`）。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN and ZH examples: deterministic · `en/modality/web-ui/prompt-echo-copy` (Suggestion, moderate) · `npx --yes dislop check page.html --pack en/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)
 
 ```text
-bad:  <span class="eyebrow">AI-Powered · Zero Hallucination</span><h2>Document Checker</h2>
+bad:  <span class="eyebrow">AI-Powered · Zero Hallucination</span><h2>Check Markdown, HTML, DOCX and PPTX files</h2>
 trap: <span class="eyebrow">Built for Craft · Pure Signal</span><h2>Document Checker</h2>
-good: <h2>Document Linter for Markdown, HTML, DOCX & PPTX</h2>
+good: <h2>Check Markdown, HTML, DOCX and PPTX files</h2>
 ```

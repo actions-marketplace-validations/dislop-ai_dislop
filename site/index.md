@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.7
+version: 1.3.8
 snapshot: 2026-12-12
 ---
 
@@ -24,11 +24,11 @@ The CLI includes `17` rule packs (`5 core`, `6 modality` and `6 genre`). Choose 
 
 | Target | Formats / Scope | Status |
 |---|---|---|
-| Writing, Specs, RFCs & Copy | `.md`, `.mdx`, `.txt` (`common/core/artifact-qa`, `en/core/prose`, `zh/core/prose`, opt-in `genre`: `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`, custom `.dislop/rules.json`) | LIVE `v1.3.7` |
-| Word, PowerPoint & Slides | `.docx`, `.pptx`, portrait & landscape `.pdf` (OOXML headers/footers/notes & lossless patching, Chrome/Playwright PDF glyph de-spacing, XObject PDF expansion, layout monotony & type scale) | LIVE `v1.3.7` |
-| Web UI, SVG & Images | `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.png`, `.jpg`, `.webp` (`data-dislop-ignore`, dead controls, zero-browser UI guards, workflow residue) | LIVE `v1.3.7` |
-| Config & Fact Gate | Walk-up `.dislop.json` `overrides`, `dislop fix`, `dislop verify`, `dislop packs lint`, opt-in `Stop` hooks (off by default) | LIVE `v1.3.7` |
-| Local & Semantic Routing | 3-Tier `local` (Ollama `dislop model pull`), `byok`, `cloud` (`dislop login`), plus `dislop voice` | LIVE `v1.3.7` |
+| Writing, Specs, RFCs & Copy | `.md`, `.mdx`, `.txt` (`common/core/artifact-qa`, `en/core/prose`, `zh/core/prose`, opt-in `genre`: `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`, custom `.dislop/rules.json`) | LIVE `v1.3.8` |
+| Word, PowerPoint & Slides | `.docx`, `.pptx`, portrait & landscape `.pdf` (OOXML headers/footers/notes & lossless patching, Chrome/Playwright PDF glyph de-spacing, XObject PDF expansion, layout monotony & type scale) | LIVE `v1.3.8` |
+| Web UI, SVG & Images | `.html`, `.css`, `.jsx`, `.tsx`, `.svg`, `.png`, `.jpg`, `.webp` (`data-dislop-ignore`, dead controls, zero-browser UI guards, workflow residue) | LIVE `v1.3.8` |
+| Config & Fact Gate | Walk-up `.dislop.json` `overrides`, `dislop fix`, `dislop verify`, `dislop packs lint`, opt-in `Stop` hooks (off by default) | LIVE `v1.3.8` |
+| Local & Semantic Routing | 3-Tier `local` (Ollama `dislop model pull`), `byok`, `cloud` (`dislop login`), plus `dislop voice` | LIVE `v1.3.8` |
 | Git Diffs & PRs | `--changed`, `--since <ref>`, `action.yml`, & SARIF 2.1.0 | LIVE (diff check) · Roadmap (code AST) |
 
 ## How findings affect CI

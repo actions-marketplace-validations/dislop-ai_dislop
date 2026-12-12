@@ -75,7 +75,7 @@
       "name": "dislop",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows, Web",
-      "softwareVersion": "1.3.7",
+      "softwareVersion": "1.3.8",
       "url": "https://dislop.com/",
       "image": "https://dislop.com/assets/og-card.png",
       "installUrl": "https://www.npmjs.com/package/dislop",
@@ -146,7 +146,7 @@
       <a class="brand-lockup" href="#top">
         <img src="./assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -205,11 +205,11 @@
               <!-- dislop-quote-start -->
               <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
                 <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-                Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. <span class="mark-span mark-warn" data-finding-idx="0" title="&quot;Not X, but Y&quot; slogan frame" tabindex="0">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error" data-finding-idx="1" title="Unfilled placeholder" tabindex="0">[insert docs link]</span>
+                If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. <span class="mark-span mark-warn" data-finding-idx="0" title="&quot;Not X, but Y&quot; slogan frame" tabindex="0">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error" data-finding-idx="1" title="Unfilled placeholder" tabindex="0">[insert docs link]</span>
               </div>
               <!-- dislop-quote-end -->
               <div id="hero-proof-feedback">
-                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>The docs link is missing. Add the URL or remove the placeholder.</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Cut “peace of mind.” Readers need to know where failed events go.</span></li></ul>
+                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>Replace the placeholder with a link to the retry policy, or remove it.</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Cut the whole “peace of mind” sentence. The retry limit and retention period are already clear.</span></li></ul>
               </div>
             </div>
           </div>
@@ -285,7 +285,7 @@
                   <span data-i18n="wb.versionBefore">Before</span>
                 </button>
                 <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" aria-pressed="false">
-                  <span data-i18n="wb.tryTrap">Overedited</span>
+                  <span data-i18n="wb.tryTrap">Flawed edit</span>
                 </button>
                 <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" aria-pressed="false">
                   <span data-i18n="wb.applyClean">After</span>
@@ -603,8 +603,8 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">What changed in the edit</h2>
-          <p class="section-desc" data-i18n="cases.desc">Compare three edits. The numbers matter in a release note. On a download page, try the link.</p>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">Before and after</h2>
+          <p class="section-desc" data-i18n="cases.desc">“Four times faster” leaves readers guessing whether a payment takes less time or the system can handle more payments at once.</p>
         </div>
         <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More examples (.md) →</a>
       </div>
@@ -613,8 +613,8 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
       <div class="cases-grid" id="cases-grid">
         <article class="case-card">
         <span class="case-kicker">Release note</span>
-        <h3 class="case-title">Keep throughput and latency separate</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>Certainly! Here is the Q4 settlement update. Switching to async queues took peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.</div><div class="case-step is-trap"><span class="case-step-label">Overedited</span>This isn't just an upgrade — it's a new standard for blazing-fast settlement.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>In Q4 we switched settlement to async queues. Peak throughput rose from 1,200 to 4,800 TPS. The p99 latency fell from 210ms to 42ms.</div><p class="case-note">The slogan drops both measurements. Readers need the peak transaction rate and the wait time for slower requests.</p></div>
+        <h3 class="case-title">Q4 settlement update</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.</div><div class="case-step is-trap"><span class="case-step-label">Flawed edit</span>This isn't just an upgrade — it's a fourfold increase in settlement speed.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div><p class="case-note">Peak throughput rose fourfold. P99 latency fell by 80%.</p></div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy example</button>
@@ -623,8 +623,8 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
 
         <article class="case-card">
         <span class="case-kicker">Our homepage</span>
-        <h3 class="case-title">Why we cut the closing line</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Previous copy</span>Drop in a draft, deck, or page. Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every number and link. It never rewrites for you—the pen stays in your hand.</div><div class="case-step is-good"><span class="case-step-label">Current copy</span>Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.</div><p class="case-note">We promised to check every number but never said where a private draft would go.</p></div>
+        <h3 class="case-title">Where the check runs</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Previous copy</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">Current copy</span>Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.</div><p class="case-note">“Runs offline by default” described the command line. Readers pasting a draft here needed to know what stays in their browser.</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>
@@ -633,8 +633,8 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
 
         <article class="case-card">
         <span class="case-kicker">Web page</span>
-        <h3 class="case-title">Link the button to the report</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>The button says “Download report” but <code>href="#"</code> sends readers to the top of the page.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>Link to <code>href="./report.html"</code> and remove the unsupported “Zero Hallucination” badge.</div><p class="case-note">This example assumes the report is beside the page. Open the link to check it. The choice of colors is up to you.</p></div>
+        <h3 class="case-title">Make the report link work</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span><code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code></div><div class="case-step is-good"><span class="case-step-label">Revision</span><code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code></div><p class="case-note">The original link jumps to the top of the page. The new link works if report.html is in the same folder.</p></div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy example</button>
@@ -649,7 +649,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
       <div class="section-header">
         <div>
           <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Watch a file go through dislop</h2>
-          <p class="section-desc" data-i18n="demos.desc">These clips replay local runs of dislop v1.3.7 on sample files. Pause or scrub to inspect a finding.</p>
+          <p class="section-desc" data-i18n="demos.desc">These clips replay local runs of dislop v1.3.8 on sample files. Pause or scrub to inspect a finding.</p>
         </div>
       </div>
 
@@ -838,7 +838,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
                   <th data-i18n="rules.colPack">Group</th>
                   <th data-i18n="rules.colMod">Formats</th>
                   <th data-i18n="rules.colWhy">What it checks / how to judge</th>
-                  <th data-i18n="rules.colEx">Before → Still sounds like AI → After</th>
+                  <th data-i18n="rules.colEx">Before → Flawed edit → After</th>
                 </tr>
               </thead>
               <tbody id="rules-tbody">
@@ -857,9 +857,9 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><code>markdown, text, html, jsx, svg, docx, pptx, pdf</code></td>
               <td><div>Unfilled AI template placeholder or dummy copy.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Q3 settlement improved dramatically across 14 gateways.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Q3 settlement improved dramatically across 14 gateways.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.</code></div>
                </div></td>
             </tr>
             <tr id="rule-chatbot-artifact" class="rule-row" data-rule-lang="both">
@@ -876,7 +876,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Unstripped chatbot wrapper sentence or AI search citation token.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the conversational wrapper or internal citation token completely; start at the actual subject.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Certainly! Here is the revised rollout note: Cluster B migrates on November 24 at 02:00 UTC.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Cluster B isn't just migrating — it's entering a new chapter on November 24 at 02:00 UTC.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Cluster B isn't just migrating — it's entering a new chapter on November 24 at 02:00 UTC.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Cluster B migrates on November 24 at 02:00 UTC.</code></div>
                </div></td>
             </tr>
@@ -893,7 +893,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Raw Markdown syntax (<code>**bold**</code> or <code>## heading</code>) pasted unrendered into Word or PowerPoint.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>**Key Milestone**: Ship v0.2 parser before Friday.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Key Milestone — a game-changing v0.2 parser ships Friday.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Key Milestone — a game-changing v0.2 parser ships Friday.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Key Milestone: Ship v0.2 parser before Friday.</code></div>
                </div></td>
             </tr>
@@ -911,7 +911,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Placeholder <code>href=&quot;#&quot;</code> link, empty button, or unexplained disabled button typical of generated UI mockups.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Wire the control to a real destination, explain why it is disabled via <code>title</code>/<code>aria-describedby</code>, or remove the fake button.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Download report&lt;/a&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;button disabled class=&quot;btn&quot;&gt;Download AI-Powered Insights&lt;/button&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;button disabled class=&quot;btn&quot;&gt;Download AI-Powered Insights&lt;/button&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;a href=&quot;./reports/report.pdf&quot; class=&quot;btn&quot;&gt;Download report (PDF)&lt;/a&gt;</code></div>
                </div></td>
             </tr>
@@ -929,7 +929,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Throat-clearing opener delays the concrete point.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut everything up to 'that' or the comma. Does the remaining clause already state the full observation or constraint?</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>CSV exports aren't instant — they're built for precision, taking up to 12 minutes.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>CSV exports aren't instant — they're built for precision, taking up to 12 minutes.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>CSV exports take up to 12 minutes for workspaces above 500,000 rows.</code></div>
                </div></td>
             </tr>
@@ -947,7 +947,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Stock promotional phrase where a specific verb or measurement would carry more weight.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>If you delete this modifier, which concrete mechanism, metric, or trade-off disappears? State that fact directly.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>This isn't indexing. It's instant recall across 40 million rows.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>This isn't indexing. It's instant recall across 40 million rows.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.</code></div>
                </div></td>
             </tr>
@@ -964,9 +964,9 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Second-order 'Not X, but Y' rhetorical pivot elevates an abstract slogan instead of stating a concrete fact.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the negated first half ('Not X,'). If the remaining clause ('Y') holds no measurement, mechanism, or real correction, rewrite or cut the whole sentence.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>This isn't just a linter — it's a paradigm shift for your whole team.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Not a tool. A standard. A promise.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>The linter catches leaked paths, unfilled brackets, and dropped qualifiers before release.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>This linter flags missing links and unfilled fields. This isn't just a linter — it's a paradigm shift for your whole team.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Not a tool. A standard. A promise.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The linter flags missing links and unfilled fields.</code></div>
                </div></td>
             </tr>
             <tr id="rule-staccato-slogan-run" class="rule-row" data-rule-lang="en">
@@ -983,7 +983,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div>Three or more consecutive ultra-short slogan fragments mimic dramatic copywriting cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Offline sync isn't a fallback — it's field resilience for 120 photos.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Offline sync isn't a fallback — it's field resilience for 120 photos.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.</code></div>
                </div></td>
             </tr>
@@ -1002,7 +1002,7 @@ Read https://dislop.com/llms.txt. Set up dislop for this project and run a local
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.
 Draft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Everyone knows most enterprise decks fail basic accessibility checks.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Everyone knows most enterprise decks fail basic accessibility checks.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.</code></div>
                </div></td>
             </tr>
@@ -1019,12 +1019,12 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><code>markdown, text</code></td>
               <td><div>Run of 4+ <code>- **Label**: description</code> bullets reads like an unedited LLM summary wall.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>If the items argue one thesis, turn them into a short paragraph; keep bulleted bold labels only for true reference tables, CLI flags, or glossaries.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>- **Speed**: Runs fast locally.
-- **Privacy**: Keeps files offline.
-- **Modularity**: Uses JSON packs.
-- **Clarity**: Prints line numbers.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Speed. Privacy. Modularity. Clarity.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>`dislop` runs locally with no network calls, loads rules from plain JSON packs, and prints exact file and line coordinates.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>- **Speed**: Checks files locally.
+- **Privacy**: Keeps files on your machine.
+- **Rules**: Loads rules from JSON files.
+- **Results**: Prints line numbers.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Speed. Privacy. Modularity. Clarity.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The checker loads rules from JSON files and prints line numbers for each match. Your files stay on your machine.</code></div>
                </div></td>
             </tr>
             <tr id="rule-cooccurrence-slop-cluster" class="rule-row" data-rule-lang="both">
@@ -1041,7 +1041,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><div>Multiple subtle corporate/AI fluff verbs and modifiers co-occur in one low-evidence paragraph.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>This workflow upgrade splits triage into 3 priority queues, leveraging cross-functional alignment to streamline daily operations and foster robust collaboration across stakeholders while cutting median first-response time from 110s to 42s.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Workflow upgrades aren't about process — they're about team velocity.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Workflow upgrades aren't about process — they're about team velocity.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Splitting triage into 3 priority queues cut median first-response time from 110s to 42s.</code></div>
                </div></td>
             </tr>
@@ -1059,8 +1059,8 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><div>Three-part balanced semicolon pitch sentence reads like generated marketing cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Validate early. Queue smart. Track live.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>The client validates fields on input, slow jobs run in a separate queue, and the dashboard shows every timeout as it happens.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Validate early. Queue smart. Track live.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens.</code></div>
                </div></td>
             </tr>
             <tr id="rule-rhetorical-qa-cadence" class="rule-row" data-rule-lang="both">
@@ -1077,7 +1077,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><div>Formulaic self-answered rhetorical question ('Why...? Because...' / 'The result?') mimics LLM blog hooks.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the staged question and state the cause-and-effect directly in one sentence.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Why do internal dashboards collect dust after launch? Because they show vanity totals instead of next actions. The result? Teams export CSVs every Monday.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Dashboards fail. Numbers pile up. Teams export CSVs.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Dashboards fail. Numbers pile up. Teams export CSVs.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Internal dashboards go unused when they show vanity totals without next actions, so teams end up exporting CSVs every Monday.</code></div>
                </div></td>
             </tr>
@@ -1095,7 +1095,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><div>Single sentence chains 5+ comma clauses in breathless LLM cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Split into 2–3 shorter sentences with a clear main verb in each, and drop redundant parallel clauses.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>By aligning cross-team priorities, defining milestone gates, refining review checklists, centralizing runbooks, expanding alert coverage, and automating rollbacks, we improved release stability.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Align teams. Define gates. Automate rollbacks.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Align teams. Define gates. Automate rollbacks.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>We improved release stability by tightening process and operations. On process, we aligned cross-team priorities, defined milestone gates, and refined review checklists. On operations, we centralized runbooks, expanded alert coverage, and automated rollbacks.</code></div>
                </div></td>
             </tr>
@@ -1113,7 +1113,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
               <td><div>Macro-trend opener, future-facing closer, or dense transition-marker cluster ('Furthermore/Moreover/Additionally') follows the stock LLM essay sandwich.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut the opening trend preamble and closing cheerleading; start on the concrete fact or decision and end on the next action or limit.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>As organizations navigate rapid digital transformation, engineering teams face new demands. Furthermore, in November we added static doc checks to CI. Moreover, configuration typos now get caught before merge. Additionally, 4 more repos join next week. Looking ahead, teams that adapt will thrive.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Pipelines change. Checks grow. Teams adapt.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Pipelines change. Checks grow. Teams adapt.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>In November we added static doc checks to CI, so configuration typos now get caught before merge; 4 more repos join next week.</code></div>
                </div></td>
             </tr>
@@ -1135,7 +1135,7 @@ Draft: Industry research shows that 70% of enterprise decks fail basic accessibi
 By automating nightly compaction, storage stays predictable.
 
 By surfacing error budgets, on-call engineers spot regressions early.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Standardize logs. Compact nightly. Surface budgets.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Standardize logs. Compact nightly. Surface budgets.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Standardized log schemas speed up event queries, nightly compaction keeps storage predictable, and error-budget alerts help on-call engineers spot regressions early.</code></div>
                </div></td>
             </tr>
@@ -1153,7 +1153,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div>Multi-sentence passage combines robotically uniform sentence lengths (low burstiness CV &lt; 0.24) with near-zero concrete anchors (numbers, dates, files, or verifiable actions).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut abstract summary sentences in half, vary sentence length naturally, and anchor every kept claim with a number, file, date, or concrete failure mode.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>The platform focuses on improving overall developer productivity. System modules maintain clean architectural boundaries. Team workflows follow consistent operational standards. Product releases progress steadily toward core goals. Customer feedback reflects positive adoption trends.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Productivity rises. Boundaries hold. Releases ship.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Productivity rises. Boundaries hold. Releases ship.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>This paragraph names no metric, changed file, or owner. Delete the summary sentences and ask the author for measured results and the actual changes.</code></div>
                </div></td>
             </tr>
@@ -1172,7 +1172,7 @@ By surfacing error budgets, on-call engineers spot regressions early.</code></di
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.
 Draft: Switching to the updated triage workflow boosts team efficiency by up to 45%.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Teams work smarter. Triage moves faster. Quality soars.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Teams work smarter. Triage moves faster. Quality soars.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.</code></div>
                </div></td>
             </tr>
@@ -1190,9 +1190,9 @@ Draft: Switching to the updated triage workflow boosts team efficiency by up to 
               <td><div>Generic AI PR summary parrots file changes without stating the concrete bug, constraint, or metric.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>This PR updates the retry middleware to ensure a more seamless and resilient developer experience.
-Diff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>This isn't a minor retry tweak — it's rock-solid resilience.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Fixes #412: cap exponential backoff at 8s when upstream returns HTTP 503.</code></div>
+Diff: cap exponential backoff at 8 seconds when the upstream service returns HTTP 503 (fixes #412).</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>This isn't a minor retry tweak — it's rock-solid resilience.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>This PR caps exponential backoff at 8 seconds when the upstream service returns HTTP 503. It fixes #412.</code></div>
                </div></td>
             </tr>
             <tr id="rule-eng-shallow-root-cause" class="rule-row" data-rule-lang="both">
@@ -1210,7 +1210,7 @@ Diff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.
 Root cause: human error.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Root cause: engineer oversight during peak traffic.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Root cause: engineer oversight during peak traffic.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production.</code></div>
                </div></td>
             </tr>
@@ -1227,10 +1227,10 @@ Root cause: human error.</code></div>
               <td><code>markdown, text, docx</code></td>
               <td><div>Wishful action item lacks a concrete target component, threshold, owner, or due date.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Incident note: `checkout-api` P99 latency stayed above 400ms and @payments-oncall was never paged.
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Incident notes: `checkout-api` p99 latency exceeded 400 ms for five minutes without triggering the alert owned by @payments-oncall.
 - [ ] Add more monitoring.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>- [ ] Proactively strengthen observability across services.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>- [ ] @payments-oncall: add a page when `checkout-api` P99 latency exceeds 400ms.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>- [ ] Proactively strengthen observability across services.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>- [ ] @payments-oncall: investigate why the alert did not fire when `checkout-api` p99 latency exceeded 400 ms for five minutes.</code></div>
                </div></td>
             </tr>
             <tr id="rule-reg-unsubstantiated-superlative" class="rule-row" data-rule-lang="both">
@@ -1247,7 +1247,7 @@ Root cause: human error.</code></div>
               <td><div>Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace absolute promises with verifiable scope, encryption/audit standards, or contracted SLA numbers.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Our AES-256 vault is 100% secure with a zero-risk migration (99.95% monthly SLA).</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Our AES-256 vault is an unbreakable fortress for enterprise data (99.95% monthly SLA).</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Our AES-256 vault is an unbreakable fortress for enterprise data (99.95% monthly SLA).</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Our vault uses AES-256 encryption and carries a 99.95% monthly SLA.</code></div>
                </div></td>
             </tr>
@@ -1264,9 +1264,9 @@ Root cause: human error.</code></div>
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Floating speedup or efficiency multiplier ('10x faster') omits the before/after baseline.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Either add the exact baseline ('from 18s to 1.8s on 10M rows') or remove the multiplier.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Streaming batch export makes monthly statements 10x faster.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Streaming batch export transforms monthly statements at lightning speed.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Streaming batch export writes rows directly without buffering the full table in memory.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Monthly statements now export in batches. The new exporter is 10x faster.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Monthly statements now export at lightning speed.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Monthly statements now export in batches.</code></div>
                </div></td>
             </tr>
             <tr id="rule-en-essay-moralizing-ending" class="rule-row" data-rule-lang="en">
@@ -1283,7 +1283,7 @@ Root cause: human error.</code></div>
               <td><div>Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the concluding reflection; let the preceding image or quote carry the ending.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Wet rope. Cold diesel. Quiet departures at 6:15 a.m.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Wet rope. Cold diesel. Quiet departures at 6:15 a.m.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>At 6:15 a.m., the ferry deck smelled of wet rope and diesel.</code></div>
                </div></td>
             </tr>
@@ -1301,8 +1301,8 @@ Root cause: human error.</code></div>
               <td><div>Formulaic 'Not X, but Y' aphorism interrupts narrative texture.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace the abstract contrast with what the person actually did, said, or noticed.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Wood remembers. Hands speak.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>His grandfather's beechwood plane had been sharpened until the iron was half its original length.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Wood remembers. Hands speak.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>The iron in his grandfather’s beechwood plane had been sharpened down to half its original length.</code></div>
                </div></td>
             </tr>
             <tr id="rule-excessive-em-dash-density" class="rule-row" data-rule-lang="en">
@@ -1319,7 +1319,7 @@ Root cause: human error.</code></div>
               <td><div>High em-dash (<code>—</code> / <code>——</code>) frequency creates breathless LLM parenthetical rhythm.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Brass clock. 4:10 sharp. Snow falling. Three passengers waiting.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Brass clock. 4:10 sharp. Snow falling. Three passengers waiting.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.</code></div>
                </div></td>
             </tr>
@@ -1337,8 +1337,8 @@ Root cause: human error.</code></div>
               <td><div>Balanced three-part semicolon sentence turns scene description into synthetic lyrical cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Break the three-part balance into natural prose sentences and keep the one sensory detail that carries the scene.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Fresh beans. Curling steam. Steady morning.</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Water hit the freshly ground beans and sent steam curling toward the kitchen ceiling.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Fresh beans. Curling steam. Steady morning.</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Water hits the freshly ground beans. Steam curls toward the kitchen ceiling. The first sip steadies a scattered morning.</code></div>
                </div></td>
             </tr>
             <tr id="rule-literary-rhetorical-qa" class="rule-row" data-rule-lang="both">
@@ -1355,7 +1355,7 @@ Root cause: human error.</code></div>
               <td><div>Staged self-answered rhetorical question ('Why does ...? Because ...') lectures the reader instead of showing the scene.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Cut the rhetorical question and describe what actually happened in the scene.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>At 6:30 a.m. he brewed a cup of pour-over coffee. Why does brewing pour-over coffee feel so grounding? Because the deliberate pace invites us to pause.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Warm water. Slow pour. Quiet pause.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Warm water. Slow pour. Quiet pause.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>At 6:30 a.m. he brewed a cup of pour-over coffee.</code></div>
                </div></td>
             </tr>
@@ -1373,7 +1373,7 @@ Root cause: human error.</code></div>
               <td><div>Sweeping era opener ('In an era defined by...') or uplifting takeaway closer wraps a personal essay in an LLM template.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the opening era backdrop and the closing takeaway; start directly inside the concrete time, place, or object.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>In an era defined by relentless notifications, the street stays quiet before seven except for the milk truck. Moving forward, protecting small pockets of stillness remains essential for living with intention.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Notifications beep. Milk truck passes. Stillness stays.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Notifications beep. Milk truck passes. Stillness stays.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Before seven the street stays quiet except for the milk truck.</code></div>
                </div></td>
             </tr>
@@ -1390,7 +1390,7 @@ Root cause: human error.</code></div>
               <td><div>Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Move background narrative to speaker notes or an appendix doc; keep one takeaway headline and &lt;= 3 supporting evidence points on the slide.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.</code></div>
                </div></td>
             </tr>
@@ -1407,7 +1407,7 @@ Root cause: human error.</code></div>
               <td><div>Slide contains more than 6 bullet items (<code>maxSlideBullets</code>), fragmenting visual hierarchy.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Group related bullets into 2–3 structured columns or split across two slides.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slide wraps 9 bullets into 9 tiny pill badges.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Slide wraps 9 bullets into 9 tiny pill badges.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.</code></div>
                </div></td>
             </tr>
@@ -1424,7 +1424,7 @@ Root cause: human error.</code></div>
               <td><div>PowerPoint <code>normAutofit</code> shrank text below 80% (<code>fontScale &lt; 80000</code>) because copy overflowed its box.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;a:normAutofit fontScale=&quot;62500&quot; lnSpcReduction=&quot;20000&quot;/&gt; on body placeholder</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;a:noAutofit/&gt; on the body placeholder, with the copy trimmed so it fits at full size and full line spacing</code></div>
                </div></td>
             </tr>
@@ -1440,9 +1440,9 @@ Root cause: human error.</code></div>
               <td><code>pptx</code></td>
               <td><div>Content-heavy slide uses a generic topic label (<code>Overview</code>, <code>Background</code>) instead of stating its takeaway.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace <code>Overview</code> with the one-sentence finding the audience should remember from this slide.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Title: 'Reimagining Checkout Excellence'</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>Title: 'Mobile Safari accounts for 38% of cart abandonment'</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Title: 'Mobile Safari accounts for 38% of all abandoned carts'</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>Title: 'Shoppers abandoned 38% of carts on mobile Safari'</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-ai-gradient" class="rule-row" data-rule-lang="both">
@@ -1459,7 +1459,7 @@ Root cause: human error.</code></div>
               <td><div>Default purple/indigo-to-pink generator gradient or gradient-clipped display headline.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace decorative neon gradients with solid surface tokens, crisp 1px rules, and typographic contrast.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;h1 class=&quot;bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent&quot;&gt;Release Notes v2.4&lt;/h1&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;h1 class=&quot;bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent&quot;&gt;Release Notes v2.4&lt;/h1&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;h1 class=&quot;bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent&quot;&gt;Release Notes v2.4&lt;/h1&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;h1 class=&quot;page-title&quot;&gt;Release Notes v2.4&lt;/h1&gt;</code></div>
                </div></td>
             </tr>
@@ -1477,7 +1477,7 @@ Root cause: human error.</code></div>
               <td><div>Excessive <code>rounded-full</code> / <code>999px</code> text pills (&gt; 6 per view) turn interface metadata into badge soup.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Render metadata as plain tabular text separated by middots (<code>·</code>) or hairlines; save one high-contrast label for actionable status.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Active&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;v2.4&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;US-West&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;SOC2&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Fast&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;AI&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Pro&lt;/span&gt;&lt;span class=&quot;rounded-full px-2&quot;&gt;Verified&lt;/span&gt;&lt;/div&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-md&quot;&gt;✅ Active&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🌎 US-West&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🔒 SOC2&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;⚡ Fast&lt;/span&gt;&lt;/div&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;rounded-md&quot;&gt;✅ Active&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🌎 US-West&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;🔒 SOC2&lt;/span&gt;&lt;span class=&quot;rounded-md&quot;&gt;⚡ Fast&lt;/span&gt;&lt;/div&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;div class=&quot;card&quot;&gt;&lt;p class=&quot;meta&quot;&gt;v2.4 · US-West · SOC2&lt;/p&gt;&lt;span class=&quot;status&quot;&gt;Active&lt;/span&gt;&lt;/div&gt;</code></div>
                </div></td>
             </tr>
@@ -1495,7 +1495,7 @@ Root cause: human error.</code></div>
               <td><div>Three or more nested bordered/rounded containers wrap the same content (<code>box-in-box-in-box</code>).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Remove outer wrapper borders and separate sections with alignment, whitespace, or a single 1px rule.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;border rounded-xl p-6&quot;&gt;&lt;div class=&quot;border rounded-lg p-4&quot;&gt;&lt;div class=&quot;border rounded-md p-3&quot;&gt;99.98% uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div class=&quot;shadow-xl rounded-2xl p-6&quot;&gt;&lt;div class=&quot;shadow-md rounded-xl p-4&quot;&gt;&lt;div class=&quot;bg-slate-900 rounded-lg p-3&quot;&gt;99.98% uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;div class=&quot;shadow-xl rounded-2xl p-6&quot;&gt;&lt;div class=&quot;shadow-md rounded-xl p-4&quot;&gt;&lt;div class=&quot;bg-slate-900 rounded-lg p-3&quot;&gt;99.98% uptime&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;section class=&quot;metric-row&quot;&gt;&lt;span&gt;Uptime&lt;/span&gt;&lt;strong&gt;99.98%&lt;/strong&gt;&lt;/section&gt;</code></div>
                </div></td>
             </tr>
@@ -1512,9 +1512,9 @@ Root cause: human error.</code></div>
               <td><code>html, jsx, svg</code></td>
               <td><div>Interface chrome echoes prompt-engineering hype (<code>AI-Powered</code>, <code>Zero Hallucination</code>) instead of naming the function.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete the <code>AI-Powered</code> badge; label the control by the exact task it performs ('Extract invoice totals', 'Check slide word count').</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;span class=&quot;eyebrow&quot;&gt;AI-Powered · Zero Hallucination&lt;/span&gt;&lt;h2&gt;Document Checker&lt;/h2&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;span class=&quot;eyebrow&quot;&gt;Built for Craft · Pure Signal&lt;/span&gt;&lt;h2&gt;Document Checker&lt;/h2&gt;</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;h2&gt;Document Linter for Markdown, HTML, DOCX &amp; PPTX&lt;/h2&gt;</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;span class=&quot;eyebrow&quot;&gt;AI-Powered · Zero Hallucination&lt;/span&gt;&lt;h2&gt;Check Markdown, HTML, DOCX and PPTX files&lt;/h2&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;span class=&quot;eyebrow&quot;&gt;Built for Craft · Pure Signal&lt;/span&gt;&lt;h2&gt;Document Checker&lt;/h2&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;h2&gt;Check Markdown, HTML, DOCX and PPTX files&lt;/h2&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-ui-glow-blob-chrome" class="rule-row" data-rule-lang="both">
@@ -1531,7 +1531,7 @@ Root cause: human error.</code></div>
               <td><div>Decorative ambient blur orbs (<code>blur-3xl</code>), neon box-shadows, pulsing <code>animate-ping</code> pill dots, or heavy SVG glow filters.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Delete decorative blur orbs and colored glow shadows; separate layers with solid surface tokens and crisp 1px borders.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;blur-3xl rounded-full bg-purple-500/30&quot;&gt;&lt;/div&gt;&lt;button class=&quot;shadow-indigo-500/50&quot;&gt;Launch&lt;/button&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div class=&quot;blur-3xl rounded-full bg-amber-500/20&quot;&gt;&lt;/div&gt;&lt;button class=&quot;shadow-teal-500/50&quot;&gt;Launch&lt;/button&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;div class=&quot;blur-3xl rounded-full bg-amber-500/20&quot;&gt;&lt;/div&gt;&lt;button class=&quot;shadow-teal-500/50&quot;&gt;Launch&lt;/button&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;section class=&quot;surface-sheet border&quot;&gt;&lt;button class=&quot;btn-primary&quot;&gt;Launch&lt;/button&gt;&lt;/section&gt;</code></div>
                </div></td>
             </tr>
@@ -1549,7 +1549,7 @@ Root cause: human error.</code></div>
               <td><div>Three or more decorative AI stock emojis (<code>🚀</code>, <code>✨</code>, <code>⚡</code>, <code>🛡️</code>) used as interface or heading icons.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Strip decorative emojis from headings and controls; use plain typography or a consistent single-stroke SVG icon set.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;h3&gt;🚀 Fast&lt;/h3&gt;&lt;h3&gt;⚡ Sync&lt;/h3&gt;&lt;h3&gt;🛡️ Safe&lt;/h3&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;h3&gt;🌟 Fast&lt;/h3&gt;&lt;h3&gt;💎 Sync&lt;/h3&gt;&lt;h3&gt;🎯 Safe&lt;/h3&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;h3&gt;🌟 Fast&lt;/h3&gt;&lt;h3&gt;💎 Sync&lt;/h3&gt;&lt;h3&gt;🎯 Safe&lt;/h3&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;h3&gt;Fast&lt;/h3&gt;&lt;h3&gt;Sync&lt;/h3&gt;&lt;h3&gt;Safe&lt;/h3&gt;</code></div>
                </div></td>
             </tr>
@@ -1566,9 +1566,9 @@ Root cause: human error.</code></div>
               <td><code>html, jsx</code></td>
               <td><div>Stock generator UI boilerplate: tinted rounded-square icon tiles (&gt;= 3), fake macOS 3-dot window chrome, or sequential <code>01</code>/<code>02</code>/<code>03</code> eyebrow kickers.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;rounded-xl w-10 h-10 bg-indigo-50&quot;&gt;A&lt;/div&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-purple-50&quot;&gt;B&lt;/div&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-pink-50&quot;&gt;C&lt;/div&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;div&gt;&lt;span&gt;01&lt;/span&gt;&lt;h3&gt;Speed&lt;/h3&gt;&lt;span&gt;02&lt;/span&gt;&lt;h3&gt;Scale&lt;/h3&gt;&lt;span&gt;03&lt;/span&gt;&lt;h3&gt;Trust&lt;/h3&gt;&lt;/div&gt;</code></div>
-                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;section class=&quot;grid&quot;&gt;&lt;div&gt;&lt;h3&gt;CLI&lt;/h3&gt;&lt;p&gt;Checks Markdown and PPTX locally.&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;MCP&lt;/h3&gt;&lt;p&gt;Connects to coding agents.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;div class=&quot;rounded-xl w-10 h-10 bg-indigo-50&quot;&gt;A&lt;/div&gt;&lt;h3&gt;Check a file&lt;/h3&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-purple-50&quot;&gt;B&lt;/div&gt;&lt;h3&gt;Review edits&lt;/h3&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-pink-50&quot;&gt;C&lt;/div&gt;&lt;h3&gt;Verify changes&lt;/h3&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;div&gt;&lt;span&gt;01&lt;/span&gt;&lt;h3&gt;Speed&lt;/h3&gt;&lt;span&gt;02&lt;/span&gt;&lt;h3&gt;Scale&lt;/h3&gt;&lt;span&gt;03&lt;/span&gt;&lt;h3&gt;Trust&lt;/h3&gt;&lt;/div&gt;</code></div>
+                 <div class="ex-row-good"><strong>After:</strong> <code>&lt;ol&gt;&lt;li&gt;Check a file&lt;/li&gt;&lt;li&gt;Review edits&lt;/li&gt;&lt;li&gt;Verify changes&lt;/li&gt;&lt;/ol&gt;</code></div>
                </div></td>
             </tr>
             <tr id="rule-svg-layout-slop" class="rule-row" data-rule-lang="both">
@@ -1585,7 +1585,7 @@ Root cause: human error.</code></div>
               <td><div>SVG graphic has structural generation defects: missing <code>viewBox</code> on a large canvas, overlapping <code>&lt;text&gt;</code> coordinates, or &gt;= 2 orphaned <code>&lt;defs&gt;</code> entries.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Add an explicit <code>viewBox</code>, separate <code>&lt;text&gt;</code> coordinates cleanly, and delete unused gradients or filters from <code>&lt;defs&gt;</code>.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>&lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;u1&quot;/&gt;&lt;linearGradient id=&quot;u2&quot;/&gt;&lt;/defs&gt;&lt;rect width=&quot;640&quot; height=&quot;360&quot;/&gt;&lt;/svg&gt;</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>&lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;u1&quot;/&gt;&lt;linearGradient id=&quot;u2&quot;/&gt;&lt;/defs&gt;&lt;rect width=&quot;640&quot; height=&quot;360&quot;/&gt;&lt;/svg&gt;</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></div>
                </div></td>
             </tr>
@@ -1602,7 +1602,7 @@ Root cause: human error.</code></div>
               <td><div>Raster image embeds unstripped AI generation prompt/workflow parameters (warning) or explicit synthetic provenance tags (info — retain required legal disclosures).</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Strip accidental raw prompt/seed workflow JSON before shipping assets; keep legally required C2PA or IPTC <code>trainedAlgorithmicMedia</code> disclosures intact.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>PNG tEXt chunk `parameters`: `masterpiece, neon glow\nNegative prompt: blurry\nSteps: 28, Sampler: Euler a, CFG scale: 7`</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Stripping legal C2PA / `trainedAlgorithmicMedia` provenance tags instead of inspecting or re-shooting the asset</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Stripping legal C2PA / `trainedAlgorithmicMedia` provenance tags instead of inspecting or re-shooting the asset</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Clean PNG/JPEG export with raw prompt/node-graph chunks removed and natural photographic or editorial raster assets</code></div>
                </div></td>
             </tr>
@@ -1619,7 +1619,7 @@ Root cause: human error.</code></div>
               <td><div>PNG pixel profile matches default AI-slop aesthetics: dominant neon purple-indigo-pink palette or hyper-saturated airbrushed plastic sheen.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Review the rendered image for plastic skin/surfaces or generic neon-purple backdrops; re-grade toward natural micro-contrast and restrained accents.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent</code></div>
                </div></td>
             </tr>
@@ -1636,7 +1636,7 @@ Root cause: human error.</code></div>
               <td><div>PDF slide/poster layout exhibits synthetic template defects: multi-page raster-only slides, collapsed font hierarchy, crushed &lt; 9.5pt body copy, or 4+ consecutive identical landscape slide skeletons.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Export slides with selectable vector text, restore a &gt;= 1.2x title-to-body type scale, keep body type &gt;= 11pt, and vary layout structure across slides.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages</code></div>
                </div></td>
             </tr>
@@ -1654,7 +1654,7 @@ Root cause: human error.</code></div>
               <td><div>Topic-label headline names the work done ('Analysis of X') instead of stating the finding.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>## Analysis of Q3 Churn Drop (6.2% to 4.1%)</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>## Reimagining Customer Retention Excellence (6.2% to 4.1%)</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>## Reimagining Customer Retention Excellence (6.2% to 4.1%)</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>## Q3 Customer Churn Dropped from 6.2% to 4.1%</code></div>
                </div></td>
             </tr>
@@ -1671,7 +1671,7 @@ Root cause: human error.</code></div>
               <td><div>Four or more consecutive slides repeat the exact same plain text-box skeleton without tables, charts, or visual variation.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Convert comparative bullet slides into a structured table, timeline, or metric chart to break monotonous pacing.</div></td>
               <td><div class="ex-stack">
                  <div class="ex-row-bad"><strong>Before:</strong> <code>Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.</code></div>
-                 <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.</code></div>
+                 <div class="ex-row-trap"><strong>Flawed edit:</strong> <code>Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.</code></div>
                </div></td>
             </tr>

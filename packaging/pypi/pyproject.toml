@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dislop"
-version = "1.3.7"
+version = "1.3.8"
 description = "Python launcher for dislop: offline AI-slop linter for docs, web pages, slides, and PDFs (CLI & MCP)."
 readme = "README.md"
 license = "Apache-2.0"

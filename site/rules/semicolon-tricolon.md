@@ -21,11 +21,17 @@ family: punctuation/tricolon
 - EN: Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.
 - ZH: 打破三段工整对称：拆成长短不一的平实句子，或删掉充数的并列分句。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: deterministic · `en/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/genre/essay --no-llm`
 - ZH example: deterministic · `zh/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack zh/genre/essay --no-llm`
 
 ## Exemplar (Reference Data)
+
+```text
+bad:  The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.
+trap: Validate early. Queue smart. Track live.
+good: The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens.
+```
 
 ```text
 bad:  前端把表单校验前置到输入时；后端将异步任务拆进独立队列；监控台实时追踪每笔超时请求。

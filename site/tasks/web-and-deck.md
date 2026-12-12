@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: web-and-deck
-version: 1.3.7
+version: 1.3.8
 ---
 
 # Task Bundle: Web UI, SVG & Slide Decks
@@ -16,9 +16,9 @@ Use this bundle when building or auditing HTML/CSS/JSX pages, SVG diagrams, or P
 
 ## 2. Active Rules
 
-The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.7 CLI does with its example.
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.8 CLI does with its example.
 
-Thresholds in the rule list are the workbench's. The v1.3.7 CLI flags slides above 380 Chinese characters (the workbench uses 280) and cards with 4 or more `rounded-full` pills.
+Thresholds in the rule list are the workbench's. The v1.3.8 CLI flags slides above 380 Chinese characters (the workbench uses 280) and cards with 4 or more `rounded-full` pills.
 
 ### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.

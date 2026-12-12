@@ -21,11 +21,18 @@ family: evidence/actionability
 - EN: Rewrite as a binary-verifiable ticket: which service, what threshold or test case, who owns it, and by what date.
 - ZH: 改成可验收的具体动作：给哪个服务加什么阈值告警或单测、谁负责、哪天上线。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/vague-action-item` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 
 ## Exemplar (Reference Data)
+
+```text
+bad:  Incident notes: `checkout-api` p99 latency exceeded 400 ms for five minutes without triggering the alert owned by @payments-oncall.
+- [ ] Add more monitoring.
+trap: - [ ] Proactively strengthen observability across services.
+good: - [ ] @payments-oncall: investigate why the alert did not fire when `checkout-api` p99 latency exceeded 400 ms for five minutes.
+```
 
 ```text
 bad:  事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。

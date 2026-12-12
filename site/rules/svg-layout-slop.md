@@ -21,7 +21,7 @@ family: graphic/svg-structure
 - EN: Add an explicit `viewBox`, separate `<text>` coordinates cleanly, and delete unused gradients or filters from `<defs>`.
 - ZH: 补齐显式 `viewBox`，拉开重叠文字坐标，并清理 `<defs>` 里未被引用的冗余渐变与滤镜。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN and ZH examples: deterministic · `common/modality/web-ui/svg-missing-viewbox` (Defect, warning) · `npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm`
 
 ## Exemplar (Reference Data)

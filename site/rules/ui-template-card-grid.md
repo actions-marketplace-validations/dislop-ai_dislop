@@ -21,13 +21,13 @@ family: ui/slop-chrome
 - EN: Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.
 - ZH: 删去假窗口圆点、编号眉题和马卡龙图标块，靠真实小标题和对齐建立网格秩序。
 
-## CLI status (v1.3.7)
-- EN and ZH examples: browser workbench only · no v1.3.7 CLI rule
+## CLI status (v1.3.8)
+- EN and ZH examples: browser workbench only · no v1.3.8 CLI rule
 
 ## Exemplar (Reference Data)
 
 ```text
-bad:  <div class="rounded-xl w-10 h-10 bg-indigo-50">A</div><div class="rounded-xl w-10 h-10 bg-purple-50">B</div><div class="rounded-xl w-10 h-10 bg-pink-50">C</div>
+bad:  <div class="rounded-xl w-10 h-10 bg-indigo-50">A</div><h3>Check a file</h3><div class="rounded-xl w-10 h-10 bg-purple-50">B</div><h3>Review edits</h3><div class="rounded-xl w-10 h-10 bg-pink-50">C</div><h3>Verify changes</h3>
 trap: <div><span>01</span><h3>Speed</h3><span>02</span><h3>Scale</h3><span>03</span><h3>Trust</h3></div>
-good: <section class="grid"><div><h3>CLI</h3><p>Checks Markdown and PPTX locally.</p></div><div><h3>MCP</h3><p>Connects to coding agents.</p></div></section>
+good: <ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>
 ```

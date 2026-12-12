@@ -21,8 +21,8 @@ family: graphic/image-aesthetics
 - EN: Review the rendered image for plastic skin/surfaces or generic neon-purple backdrops; re-grade toward natural micro-contrast and restrained accents.
 - ZH: 人工复核图片是否存在塑料反光质感或默认黑底蓝紫霓虹，改用自然材质细节与克制配色。
 
-## CLI status (v1.3.7)
-- EN and ZH examples: browser workbench file check (.png) only · no v1.3.7 CLI rule
+## CLI status (v1.3.8)
+- EN and ZH examples: browser workbench file check (.png) only · no v1.3.8 CLI rule
 
 ## Exemplar (Reference Data)
 

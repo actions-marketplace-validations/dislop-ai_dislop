@@ -21,11 +21,18 @@ family: frame/pr-wrapper
 - EN: Replace the wrapper sentence with why the change was needed, what breaks without it, and how it was verified.
 - ZH: 删掉套话壳，直接写出关联问题单、改动前后的具体行为差异及验证方法。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: semantic, needs a model · prompt rule `en/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack en/genre/tech-doc --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/pr-diff-parrot` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 
 ## Exemplar (Reference Data)
+
+```text
+bad:  This PR updates the retry middleware to ensure a more seamless and resilient developer experience.
+Diff: cap exponential backoff at 8 seconds when the upstream service returns HTTP 503 (fixes #412).
+trap: This isn't a minor retry tweak — it's rock-solid resilience.
+good: This PR caps exponential backoff at 8 seconds when the upstream service returns HTTP 503. It fixes #412.
+```
 
 ```text
 bad:  本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。

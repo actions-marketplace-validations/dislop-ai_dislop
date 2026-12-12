@@ -1,18 +1,18 @@
 ---
 content-type: reference-data
-version: 1.3.7
+version: 1.3.8
 ---
 
 # How we checked this site
 
 We ran `dislop check site/ --no-llm --fail-on warning` and read the flagged passages. The suggestions in `llms-full.txt` point to examples of writing we want readers to recognize. We kept those examples.
 
-The homepage needed a separate read. Our old introduction said a proofreader would check every number and link. It left out what happens to a private draft. The new introduction says that local checks run in the browser. Cloud review sends the text to a server.
+The [previous homepage](https://github.com/dislop-ai/dislop/blob/v1.3.6/site/index.html) said dislop “runs offline by default.” The setup instructions covered the CLI, but a reader pasting text into the browser still had to guess where it went. The current page spells out the difference. Local checks run in this tab. Cloud review sends the draft to a server.
 
 ## What we check by hand
 
-1. Open the release note in the [workbench](https://dislop.com/#workbench). Compare the retry limit, the time window and the retention period before and after editing.
-2. Select the loan terms example. The shorter version replaces a specific deadline with “promptly.” A local style check can miss that change.
+1. Open the [homepage](https://dislop.com/) and switch the webhook example from Before to After. Look for up to 8 retries in 24 hours, exponential backoff and 14 days in the dead-letter queue.
+2. Select “09 Archive lending rules” in the [workbench](https://dislop.com/#workbench). The flawed edit replaces the return deadline with “promptly.” The workbench flags neither version. `dislop verify` also passes this edit, even though a borrower could now return the documents a day later.
 3. Pause a demo on its result. The playback controls should leave the exit code visible, including on a phone.
 
 ## 本站自查

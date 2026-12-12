@@ -4,6 +4,14 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.8] - 2026-12-12
+
+### Website and documentation
+- The English workbench shows how removing a return deadline can pass both a style check and `dislop verify`. The two versions differ only in when the borrower must return the documents.
+- The checkout incident example keeps the retry bug in the root cause and treats the missed alert as an open question. The settlement example distinguishes peak throughput from latency.
+- The slide example keeps the same denominator for the 38% cart abandonment rate on mobile Safari. The homepage comparison quotes the introduction from v1.3.6.
+- This release leaves the CLI checks and defaults unchanged.
+
 ## [1.3.7] - 2026-12-12
 
 ### Fixed

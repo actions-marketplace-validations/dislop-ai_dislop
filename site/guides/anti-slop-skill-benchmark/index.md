@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-06
-version: 1.3.7
+version: 1.3.8
 ---
 
 # 4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)

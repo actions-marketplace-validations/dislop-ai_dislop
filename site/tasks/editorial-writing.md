@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: editorial-writing
-version: 1.3.7
+version: 1.3.8
 ---
 
 # Task Bundle: Editorial & Literary Writing
@@ -17,7 +17,7 @@ Use this bundle for longform essays, non-fiction reporting, and narrative drafts
 
 ## 2. Active Rules
 
-The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.7 CLI does with its example.
+The groups below are browser-workbench presets, not CLI packs. Each rule card states what the v1.3.8 CLI does with its example.
 
 ### Workbench preset `core`
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.

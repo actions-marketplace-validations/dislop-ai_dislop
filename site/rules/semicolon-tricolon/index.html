@@ -98,7 +98,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -138,7 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.</p>
           </div>
-          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/genre/essay/semicolon-tricolon"><strong>CLI status (v1.3.7):</strong> deterministic. The offline CLI flags the original example below as <code>en/genre/essay/semicolon-tricolon</code> (Suggestion, hint).</p>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/genre/essay/semicolon-tricolon"><strong>CLI status (v1.3.8):</strong> deterministic. The offline CLI flags the original example below as <code>en/genre/essay/semicolon-tricolon</code> (Suggestion, hint).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -152,16 +152,16 @@
             <pre><code>The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Still sounds like AI</div>
+            <div class="rule-contrast-label">Flawed edit</div>
             <pre><code>Validate early. Queue smart. Track live.</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>The client validates fields on input, slow jobs run in a separate queue, and the dashboard shows every timeout as it happens.</code></pre>
+            <pre><code>The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Two-clause contrasts, parenthetical citations, and legal obligations ('shall ...; must ...') stay clean.</p>
+<p class="rule-note"><strong>Edit note:</strong> Keep the actor for each step. A parallel list can also make the sequence easier to follow.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Save the original example as <code>draft.md</code>, then run:</p>

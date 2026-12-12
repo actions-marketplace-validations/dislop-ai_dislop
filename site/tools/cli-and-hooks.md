@@ -1,9 +1,9 @@
 ---
 content-type: reference-data
-version: 1.3.7
+version: 1.3.8
 ---
 
-# CLI, Git Diff, Hooks & CI (`v1.3.7`)
+# CLI, Git Diff, Hooks & CI (`v1.3.8`)
 
 ## Node.js 20+ Micro-Kernel (Shipped, Zero Dependencies)
 

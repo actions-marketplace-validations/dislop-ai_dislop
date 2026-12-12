@@ -97,7 +97,7 @@ On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks
 
 `dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit. It checks the destinations of web and email links it extracts, even when the link text stays the same.
 
-In contracts and procedures, keep repeated terms and numbered steps consistent. Compare duties and deadlines with the source. A passing `verify` result can miss a change in meaning.
+In the [archive example](https://dislop.com/cases/copy-contrasts.md), changing “before the archive closes on the day of checkout” to “promptly” passes `verify`. The edit loses the same-day deadline. Compare duties and deadlines with the original and keep repeated terms when each clause needs to stand on its own.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify catching dropped numbers with exit 1 and passing a fact-preserving edit" width="960">
@@ -250,7 +250,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.7
+      - uses: dislop-ai/dislop@v1.3.8
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error

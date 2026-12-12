@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-12
-version: 1.3.7
+version: 1.3.8
 ---
 
 # What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks

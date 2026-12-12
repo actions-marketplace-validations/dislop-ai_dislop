@@ -21,11 +21,17 @@ family: frame/negation-pivot
 - EN: Delete the negated first half ('Not X,'). If the remaining clause ('Y') holds no measurement, mechanism, or real correction, rewrite or cut the whole sentence.
 - ZH: 删掉前半句否定铺垫，只看`而是 B`。如果 B 没有数值、机制或真实纠偏信息，整句删改。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: deterministic · `en/core/prose/unprompted-negation` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/unprompted-negation` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 
 ## Exemplar (Reference Data)
+
+```text
+bad:  This linter flags missing links and unfilled fields. This isn't just a linter — it's a paradigm shift for your whole team.
+trap: Not a tool. A standard. A promise.
+good: The linter flags missing links and unfilled fields.
+```
 
 ```text
 bad:  这不是一款简单的文档检查工具，而是交付质量的底气。

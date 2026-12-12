@@ -21,8 +21,8 @@ family: evidence/unsourced-stat
 - EN: Add the before -> after baseline, sample size (n=...), or link to the benchmark; otherwise cut the unverified percentage.
 - ZH: 补出改动前后的基准对比、样本量或测评出处；拿不出出处就删掉具体百分比。
 
-## CLI status (v1.3.7)
-- EN and ZH examples: browser workbench only · no v1.3.7 CLI rule
+## CLI status (v1.3.8)
+- EN and ZH examples: browser workbench only · no v1.3.8 CLI rule
 
 ## Exemplar (Reference Data)
 

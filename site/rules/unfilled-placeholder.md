@@ -21,14 +21,14 @@ family: hygiene/placeholder
 - EN: Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.
 - ZH: 发稿前填入真实信息，或者直接删掉这一句，不要留括号占位。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`
 - ZH example: deterministic · `zh/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 
 ## Exemplar (Reference Data)
 
 ```text
-bad:  Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].
+bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
 trap: Q3 settlement improved dramatically across 14 gateways.
-good: Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.
+good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
 ```

@@ -219,7 +219,7 @@ export const PACKS_BY_ID = {
           "trap": "工具已至。底气自生。交付无忧。",
           "good": "`dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。",
           "note": {
-            "en": "Replace fake-profound contrast with the exact checks the tool performs.",
+            "en": "The first sentence already tells readers what the linter checks. The second adds no detail.",
             "zh": "把拔高口号改成工具实际执行的检查项。"
           },
           "source": "original"
@@ -383,11 +383,11 @@ export const PACKS_BY_ID = {
           "zh": "如果是在阐述同一观点，改写为有主次逻辑的自然段；仅在参数说明、术语表或清单核对时保留加粗列表。"
         },
         "exemplar": {
-          "bad": "- **Speed**: Runs fast locally.\n- **Privacy**: Keeps files offline.\n- **Modularity**: Uses JSON packs.\n- **Clarity**: Prints line numbers.",
+          "bad": "- **Speed**: Checks files locally.\n- **Privacy**: Keeps files on your machine.\n- **Rules**: Loads rules from JSON files.\n- **Results**: Prints line numbers.",
           "trap": "Speed. Privacy. Modularity. Clarity.",
-          "good": "`dislop` runs locally with no network calls, loads rules from plain JSON packs, and prints exact file and line coordinates.",
+          "good": "The checker loads rules from JSON files and prints line numbers for each match. Your files stay on your machine.",
           "note": {
-            "en": "Collapse four repetitive feature bullets into one direct sentence.",
+            "en": "Here the labels repeat the text. Keep labels that readers use to look up a definition or a step.",
             "zh": "将四条平铺卖点合并为一句平实说明。"
           },
           "source": "original"
@@ -457,7 +457,7 @@ export const PACKS_BY_ID = {
           "trap": "校验前置。任务异步。超时可追。",
           "good": "前端在输入时先做字段校验，后端把异步任务放进独立队列，监控台则负责追踪每笔超时请求。",
           "note": {
-            "en": "Two-clause contrasts, parenthetical citations, and legal obligations ('shall ...; must ...') stay clean.",
+            "en": "Keep the actor for each step. A parallel list can also make the sequence easier to follow.",
             "zh": "单分号对照、括号多文献引用以及法律条款（“应当……；不得……”）不会误报。"
           },
           "source": "original"
@@ -880,11 +880,11 @@ export const PACKS_BY_ID = {
           "zh": "发稿前填入真实信息，或者直接删掉这一句，不要留括号占位。"
         },
         "exemplar": {
-          "bad": "Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].",
+          "bad": "The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].",
           "trap": "Q3 settlement improved dramatically across 14 gateways.",
-          "good": "Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.",
+          "good": "The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.",
           "note": {
-            "en": "State what is still pending or fill in the measured figure instead of leaving a bracket.",
+            "en": "The missing figure tells you what to check. The draft does not say whether anyone measured it.",
             "zh": "尚未测出的数据直说待补，或填入实测数值，不要留括号占位。"
           },
           "source": "original"
@@ -1146,11 +1146,11 @@ export const PACKS_BY_ID = {
           "zh": "把“项目背景/数据概述”替换为听众看完本页应记住的一句具体结论。"
         },
         "exemplar": {
-          "bad": "Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)",
-          "trap": "Title: 'Reimagining Checkout Excellence'",
-          "good": "Title: 'Mobile Safari accounts for 38% of cart abandonment'",
+          "bad": "Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)",
+          "trap": "Title: 'Mobile Safari accounts for 38% of all abandoned carts'",
+          "good": "Title: 'Shoppers abandoned 38% of carts on mobile Safari'",
           "note": {
-            "en": "Section dividers with <= 12 words are exempt; dense content slides benefit from assertion titles.",
+            "en": "The denominator is all carts on mobile Safari. The middle version changes it to all abandoned carts across browsers.",
             "zh": "少于 12 词的章节过渡页豁免；高信息量内容页建议采用结论式标题。"
           },
           "source": "original"
@@ -1277,11 +1277,11 @@ export const PACKS_BY_ID = {
           "zh": "删去“AI 驱动”装饰标牌，直接用控件完成的实际动作命名（如“核对幻灯片字数”）。"
         },
         "exemplar": {
-          "bad": "<span class=\"eyebrow\">AI-Powered · Zero Hallucination</span><h2>Document Checker</h2>",
+          "bad": "<span class=\"eyebrow\">AI-Powered · Zero Hallucination</span><h2>Check Markdown, HTML, DOCX and PPTX files</h2>",
           "trap": "<span class=\"eyebrow\">Built for Craft · Pure Signal</span><h2>Document Checker</h2>",
-          "good": "<h2>Document Linter for Markdown, HTML, DOCX & PPTX</h2>",
+          "good": "<h2>Check Markdown, HTML, DOCX and PPTX files</h2>",
           "note": {
-            "en": "Name the supported file formats instead of boasting about intelligence.",
+            "en": "The heading lists the supported formats. The badge promises more than the example can show.",
             "zh": "直接列出支持的文件格式，不贴自我标榜的口号签。"
           },
           "source": "original"
@@ -1367,11 +1367,11 @@ export const PACKS_BY_ID = {
           "zh": "删去假窗口圆点、编号眉题和马卡龙图标块，靠真实小标题和对齐建立网格秩序。"
         },
         "exemplar": {
-          "bad": "<div class=\"rounded-xl w-10 h-10 bg-indigo-50\">A</div><div class=\"rounded-xl w-10 h-10 bg-purple-50\">B</div><div class=\"rounded-xl w-10 h-10 bg-pink-50\">C</div>",
+          "bad": "<div class=\"rounded-xl w-10 h-10 bg-indigo-50\">A</div><h3>Check a file</h3><div class=\"rounded-xl w-10 h-10 bg-purple-50\">B</div><h3>Review edits</h3><div class=\"rounded-xl w-10 h-10 bg-pink-50\">C</div><h3>Verify changes</h3>",
           "trap": "<div><span>01</span><h3>Speed</h3><span>02</span><h3>Scale</h3><span>03</span><h3>Trust</h3></div>",
-          "good": "<section class=\"grid\"><div><h3>CLI</h3><p>Checks Markdown and PPTX locally.</p></div><div><h3>MCP</h3><p>Connects to coding agents.</p></div></section>",
+          "good": "<ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>",
           "note": {
-            "en": "Replacing tinted icon tiles with `01`/`02`/`03` kickers swaps one boilerplate chrome for another.",
+            "en": "These are steps in a task. An ordered list keeps the sequence without a separate tile for each letter.",
             "zh": "把彩色图标块换成 `01`/`02`/`03` 编号眉题只是换了另一种模板壳。"
           },
           "source": "original"
@@ -1548,7 +1548,7 @@ export const PACKS_BY_ID = {
           "trap": "这不是一次普通的代码重构，而是连接池稳定性的底层重塑。",
           "good": "修复连接泄漏：连接池重连时先关闭旧句柄，再建立新连接。",
           "note": {
-            "en": "Name the concrete leak trigger and consequence instead of generic stability claims.",
+            "en": "Keep the HTTP status and the 8-second cap. The issue number connects the change to the bug.",
             "zh": "点明具体的泄漏触发分支与直接后果，不写空泛的稳定性套话。"
           },
           "source": "original"
@@ -1622,7 +1622,7 @@ export const PACKS_BY_ID = {
           "trap": "- [ ] 全面排查并持续跟进线上隐患。",
           "good": "- [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。",
           "note": {
-            "en": "Specify service, metric threshold, window, owner, and deadline.",
+            "en": "The incident notes identify who owns the alert and when it failed. They give no due date.",
             "zh": "写清服务名、延迟阈值、持续窗口、负责人与完成日期。"
           },
           "source": "original"
@@ -1876,7 +1876,7 @@ export const PACKS_BY_ID = {
           "trap": "一把旧刨子。半生木工活。满手老茧。",
           "good": "老周退休那天把用了二十年的旧刨子收进了樟木箱底。",
           "note": {
-            "en": "Show how the plane was cared for instead of declaring it a symbol.",
+            "en": "The worn blade shows how much use the plane saw. Leave the interpretation to the reader.",
             "zh": "写出擦拭收纳旧刨子的动作，不贴“尊严”标签。"
           },
           "source": "original"
@@ -1978,7 +1978,7 @@ export const PACKS_BY_ID = {
           "trap": "树叶金黄。阳光柔和。衣领立起。",
           "good": "午后阳光柔和，街道两旁的树叶已经发黄，路过的行人把衣领立了起来。",
           "note": {
-            "en": "Two-clause sentences with a single semicolon stay clean.",
+            "en": "The edit keeps the point of view and the first sip. The original rhythm may suit the passage too.",
             "zh": "只含一个分号的自然长句不会触发。"
           },
           "source": "original"
@@ -2149,7 +2149,7 @@ export const PACKS_BY_ID = {
           "trap": "接入新版流式批处理引擎后，对账单导出迎来质的飞跃。",
           "good": "接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。",
           "note": {
-            "en": "When no before/after timing baseline is in the source, state the concrete mechanism and drop the unanchored multiplier.",
+            "en": "The draft gives no timings. Keep the change to batch exports and leave out the speed claim.",
             "zh": "原稿无实测前后耗时基线时，直接删去悬空的“提升数倍”，只保留具体机制改动。"
           },
           "source": "original"
@@ -2234,9 +2234,9 @@ export const RULE_UI_META = {
       "en": "\"Not X, but Y\" slogan frame"
     },
     "enEx": {
-      "bad": "This isn't just a linter — it's a paradigm shift for your whole team.",
+      "bad": "This linter flags missing links and unfilled fields. This isn't just a linter — it's a paradigm shift for your whole team.",
       "trap": "Not a tool. A standard. A promise.",
-      "good": "The linter catches leaked paths, unfilled brackets, and dropped qualifiers before release."
+      "good": "The linter flags missing links and unfilled fields."
     }
   },
   "staccato-slogan-run": {
@@ -2299,7 +2299,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.",
       "trap": "Wood remembers. Hands speak.",
-      "good": "His grandfather's beechwood plane had been sharpened until the iron was half its original length."
+      "good": "The iron in his grandfather’s beechwood plane had been sharpened down to half its original length."
     }
   },
   "excessive-em-dash-density": {
@@ -2433,7 +2433,7 @@ export const RULE_UI_META = {
       "en": "Icon-tile grid & fake window dots"
     },
     "zhEx": {
-      "bad": "<div class=\"rounded-xl w-10 h-10 bg-indigo-50\">A</div><div class=\"rounded-xl w-10 h-10 bg-purple-50\">B</div><div class=\"rounded-xl w-10 h-10 bg-pink-50\">C</div>",
+      "bad": "<div class=\"rounded-xl w-10 h-10 bg-indigo-50\">A</div><h3>Check a file</h3><div class=\"rounded-xl w-10 h-10 bg-purple-50\">B</div><h3>Review edits</h3><div class=\"rounded-xl w-10 h-10 bg-pink-50\">C</div><h3>Verify changes</h3>",
       "good": "<section class=\"grid\"><div><h3>命令行</h3><p>本地检查文稿与幻灯片。</p></div></section>"
     }
   },
@@ -2502,7 +2502,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.",
       "trap": "Validate early. Queue smart. Track live.",
-      "good": "The client validates fields on input, slow jobs run in a separate queue, and the dashboard shows every timeout as it happens."
+      "good": "The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens."
     }
   },
   "rhetorical-qa-cadence": {
@@ -2607,7 +2607,7 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.",
       "trap": "Fresh beans. Curling steam. Steady morning.",
-      "good": "Water hit the freshly ground beans and sent steam curling toward the kitchen ceiling."
+      "good": "Water hits the freshly ground beans. Steam curls toward the kitchen ceiling. The first sip steadies a scattered morning."
     }
   },
   "literary-rhetorical-qa": {
@@ -2641,9 +2641,9 @@ export const RULE_UI_META = {
       "en": "Empty AI PR diff summary"
     },
     "enEx": {
-      "bad": "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.\nDiff: cap exponential backoff at 8s when upstream returns HTTP 503 (fixes #412).",
+      "bad": "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.\nDiff: cap exponential backoff at 8 seconds when the upstream service returns HTTP 503 (fixes #412).",
       "trap": "This isn't a minor retry tweak — it's rock-solid resilience.",
-      "good": "Fixes #412: cap exponential backoff at 8s when upstream returns HTTP 503."
+      "good": "This PR caps exponential backoff at 8 seconds when the upstream service returns HTTP 503. It fixes #412."
     }
   },
   "eng-shallow-root-cause": {
@@ -2665,9 +2665,9 @@ export const RULE_UI_META = {
       "en": "Unowned wishful action item"
     },
     "enEx": {
-      "bad": "Incident note: `checkout-api` P99 latency stayed above 400ms and @payments-oncall was never paged.\n- [ ] Add more monitoring.",
+      "bad": "Incident notes: `checkout-api` p99 latency exceeded 400 ms for five minutes without triggering the alert owned by @payments-oncall.\n- [ ] Add more monitoring.",
       "trap": "- [ ] Proactively strengthen observability across services.",
-      "good": "- [ ] @payments-oncall: add a page when `checkout-api` P99 latency exceeds 400ms."
+      "good": "- [ ] @payments-oncall: investigate why the alert did not fire when `checkout-api` p99 latency exceeded 400 ms for five minutes."
     }
   },
   "slide-process-not-finding-title": {
@@ -2713,9 +2713,9 @@ export const RULE_UI_META = {
       "en": "Multiplier claim without baseline"
     },
     "enEx": {
-      "bad": "Streaming batch export makes monthly statements 10x faster.",
-      "trap": "Streaming batch export transforms monthly statements at lightning speed.",
-      "good": "Streaming batch export writes rows directly without buffering the full table in memory."
+      "bad": "Monthly statements now export in batches. The new exporter is 10x faster.",
+      "trap": "Monthly statements now export at lightning speed.",
+      "good": "Monthly statements now export in batches."
     }
   }
 };

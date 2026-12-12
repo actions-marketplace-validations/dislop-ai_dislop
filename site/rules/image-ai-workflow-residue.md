@@ -21,7 +21,7 @@ family: graphic/image-residue
 - EN: Strip accidental raw prompt/seed workflow JSON before shipping assets; keep legally required C2PA or IPTC `trainedAlgorithmicMedia` disclosures intact.
 - ZH: 交付前清理意外残留的提示词与工作流 JSON；属于法规要求的 C2PA 或 `trainedAlgorithmicMedia` 标识请勿私自剥除，仅作质感复核。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN and ZH examples: file check (.png) · `common/modality/slide-deck/image-ai-workflow-residue` (Defect, warning) · `npx --yes dislop check image.png --pack common/modality/slide-deck --no-llm`
 
 ## Exemplar (Reference Data)

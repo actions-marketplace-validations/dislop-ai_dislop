@@ -98,7 +98,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -138,7 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Break the three-part balance into natural prose sentences and keep the one sensory detail that carries the scene.</p>
           </div>
-          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/genre/essay/semicolon-tricolon"><strong>CLI status (v1.3.7):</strong> deterministic. The offline CLI flags the original example below as <code>en/genre/essay/semicolon-tricolon</code> (Suggestion, hint).</p>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/genre/essay/semicolon-tricolon"><strong>CLI status (v1.3.8):</strong> deterministic. The offline CLI flags the original example below as <code>en/genre/essay/semicolon-tricolon</code> (Suggestion, hint).</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -152,16 +152,16 @@
             <pre><code>Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Still sounds like AI</div>
+            <div class="rule-contrast-label">Flawed edit</div>
             <pre><code>Fresh beans. Curling steam. Steady morning.</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Water hit the freshly ground beans and sent steam curling toward the kitchen ceiling.</code></pre>
+            <pre><code>Water hits the freshly ground beans. Steam curls toward the kitchen ceiling. The first sip steadies a scattered morning.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Two-clause sentences with a single semicolon stay clean.</p>
+<p class="rule-note"><strong>Edit note:</strong> The edit keeps the point of view and the first sip. The original rhythm may suit the passage too.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Save the original example as <code>draft.md</code>, then run:</p>

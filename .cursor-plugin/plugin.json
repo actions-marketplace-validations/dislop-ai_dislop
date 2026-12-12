@@ -1,6 +1,6 @@
 {
   "name": "dislop",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "description": "Linter for AI slop in docs, web pages, slides, and Office files. Installs Skills for the offline CLI plus the hosted dislop MCP for optional model review, and checks that edits keep every number and link intact.",
   "author": {
     "name": "dislop-ai",

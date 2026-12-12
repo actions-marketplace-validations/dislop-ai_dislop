@@ -98,7 +98,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -138,7 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.</p>
           </div>
-          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.7):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.7 CLI has no matching rule, so this page prints no command.</p>
+          <p class="rule-tier-note" data-tier="workbench" data-mechanism="workbench"><strong>CLI status (v1.3.8):</strong> workbench only. The browser workbench flags this pattern as a heuristic preview. The v1.3.8 CLI has no matching rule, so this page prints no command.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -149,19 +149,19 @@
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
             <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>&lt;div class=&quot;rounded-xl w-10 h-10 bg-indigo-50&quot;&gt;A&lt;/div&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-purple-50&quot;&gt;B&lt;/div&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-pink-50&quot;&gt;C&lt;/div&gt;</code></pre>
+            <pre><code>&lt;div class=&quot;rounded-xl w-10 h-10 bg-indigo-50&quot;&gt;A&lt;/div&gt;&lt;h3&gt;Check a file&lt;/h3&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-purple-50&quot;&gt;B&lt;/div&gt;&lt;h3&gt;Review edits&lt;/h3&gt;&lt;div class=&quot;rounded-xl w-10 h-10 bg-pink-50&quot;&gt;C&lt;/div&gt;&lt;h3&gt;Verify changes&lt;/h3&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Still sounds like AI</div>
+            <div class="rule-contrast-label">Flawed edit</div>
             <pre><code>&lt;div&gt;&lt;span&gt;01&lt;/span&gt;&lt;h3&gt;Speed&lt;/h3&gt;&lt;span&gt;02&lt;/span&gt;&lt;h3&gt;Scale&lt;/h3&gt;&lt;span&gt;03&lt;/span&gt;&lt;h3&gt;Trust&lt;/h3&gt;&lt;/div&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>&lt;section class=&quot;grid&quot;&gt;&lt;div&gt;&lt;h3&gt;CLI&lt;/h3&gt;&lt;p&gt;Checks Markdown and PPTX locally.&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;MCP&lt;/h3&gt;&lt;p&gt;Connects to coding agents.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;</code></pre>
+            <pre><code>&lt;ol&gt;&lt;li&gt;Check a file&lt;/li&gt;&lt;li&gt;Review edits&lt;/li&gt;&lt;li&gt;Verify changes&lt;/li&gt;&lt;/ol&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Replacing tinted icon tiles with <code>01</code>/<code>02</code>/<code>03</code> kickers swaps one boilerplate chrome for another.</p>
+<p class="rule-note"><strong>Edit note:</strong> These are steps in a task. An ordered list keeps the sequence without a separate tile for each letter.</p>
 
         <h2>Related guides</h2>
 <div class="related-strip">

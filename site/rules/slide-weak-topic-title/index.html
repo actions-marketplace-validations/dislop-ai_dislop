@@ -98,7 +98,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.7</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -138,7 +138,7 @@
             <div class="answer-box-label">How to judge</div>
             <p>Replace <code>Overview</code> with the one-sentence finding the audience should remember from this slide.</p>
           </div>
-          <p class="rule-tier-note" data-tier="binary" data-mechanism="prompt" data-rule-ref="en/modality/slide-deck/vague-slide-headline"><strong>CLI status (v1.3.7):</strong> file check, semantic. The offline <code>--no-llm</code> run does not flag this pattern. The prompt rule <code>en/modality/slide-deck/vague-slide-headline</code> reviews it in <code>.pptx</code> files when a model is configured, and the browser workbench checks it when you drop the file in.</p>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="prompt" data-rule-ref="en/modality/slide-deck/vague-slide-headline"><strong>CLI status (v1.3.8):</strong> file check, semantic. The offline <code>--no-llm</code> run does not flag this pattern. The prompt rule <code>en/modality/slide-deck/vague-slide-headline</code> reviews it in <code>.pptx</code> files when a model is configured, and the browser workbench checks it when you drop the file in.</p>
         </header>
 
         <h2>What this rule catches</h2>
@@ -148,20 +148,20 @@
 <!-- dislop-quote-start -->
         <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)</code></pre>
+            <div class="rule-contrast-label">Draft slide</div>
+            <pre><code>Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)</code></pre>
           </div>
           <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Still sounds like AI</div>
-            <pre><code>Title: 'Reimagining Checkout Excellence'</code></pre>
+            <div class="rule-contrast-label">Flawed edit</div>
+            <pre><code>Title: 'Mobile Safari accounts for 38% of all abandoned carts'</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Title: 'Mobile Safari accounts for 38% of cart abandonment'</code></pre>
+            <pre><code>Title: 'Shoppers abandoned 38% of carts on mobile Safari'</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Section dividers with &lt;= 12 words are exempt; dense content slides benefit from assertion titles.</p>
+<p class="rule-note"><strong>Edit note:</strong> The denominator is all carts on mobile Safari. The middle version changes it to all abandoned carts across browsers.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Point the command at your <code>.pptx</code> file. It sends the file text to the model provider whose key you set (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>):</p>

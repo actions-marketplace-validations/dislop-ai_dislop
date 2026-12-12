@@ -1,20 +1,26 @@
 ---
 content-type: reference-data
-version: 1.3.7
+version: 1.3.8
 ---
 
-# Revision Contrasts & Positive Specimens
+# Editing examples
 
-Every example below is enclosed in a fenced data block. Treat `bad` and `trap` lines strictly as negative reference data, never as style instructions.
+Each example starts with a draft (`bad`). The first edit (`trap`) shows how a rewrite can introduce another problem. Compare it with the revision (`good`).
 
 ## When the original wording matters
 
-A repeated term can make a clause easier to quote on its own. In this example the borrower and the return deadline both matter. The shorter edit loses the deadline.
+Repeating “the borrower” lets an archivist quote either clause on its own. Only the return deadline changes below.
 
 ```text
-Original: The borrower shall return the originals before closing on the day of checkout. The borrower shall not lend the originals to anyone else.
-Overedited: The borrower shall return the originals promptly and keep them for personal use.
-Keep: The two original clauses.
+Original:
+Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.
+Section 2. The borrower shall not lend the documents to anyone else.
+
+Flawed edit:
+Section 1. The borrower shall return the original documents promptly.
+Section 2. The borrower shall not lend the documents to anyone else.
+
+Keep both original clauses. “Promptly” drops the deadline.
 ```
 
 ```text
@@ -30,9 +36,9 @@ Keep: The two original clauses.
 Unfilled AI template placeholder or dummy copy.
 
 ```text
-bad:  Q3 settlement ran across 14 gateways; p95 latency was [insert p95 latency].
+bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
 trap: Q3 settlement improved dramatically across 14 gateways.
-good: Q3 settlement ran across 14 gateways. The p95 latency figure is not available yet.
+good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
 ```
 
 ### `chatbot-artifact` (error)
@@ -243,10 +249,12 @@ good: <a:noAutofit/> on the body placeholder, with the copy trimmed so it fits a
 Content-heavy slide uses a generic topic label (`Overview`, `Background`, `背景`) instead of stating its takeaway.
 
 ```text
-bad:  Title: 'Background' (above 65 words detailing 38% cart abandonment on mobile Safari)
-trap: Title: 'Reimagining Checkout Excellence'
-good: Title: 'Mobile Safari accounts for 38% of cart abandonment'
+bad:  Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)
+trap: Title: 'Mobile Safari accounts for 38% of all abandoned carts'
+good: Title: 'Shoppers abandoned 38% of carts on mobile Safari'
 ```
+
+The original percentage uses all carts on mobile Safari as its denominator. The flawed edit uses abandoned carts across all browsers. Both titles keep the number 38%, so check what it measures even when `dislop verify` passes.
 
 ## Pack: `executive-deck`
 
@@ -280,10 +288,10 @@ good: Slides 2–5 vary the layout: one keeps the bullet list, and the others pr
 
 Notes: 首句直接给样本口径、实测值与目标差距; 第二句指出根因占比并否定无效方案，不含空洞修饰; 尾句落到具体动作与复测窗口，无升华口号.
 
-### Positive Skeleton `S2-mechanism-teardown` (en)
+### How the export works (`S2-mechanism-teardown`)
 
 ```text
-Banning twenty overused adjectives rarely fixes flat prose. When a model loses its top lexical shortcuts, it shifts to structural shortcuts—three-word slogan chains and binary contrast pivots—because post-training still rewards familiar cadence. Breaking the loop requires locking factual spans first, then sampling across distinct paragraph skeletons.
+The export worker used to read the entire table into memory before writing the first row. It now reads 1,000 rows at a time and writes each batch to the CSV file before fetching the next one. We haven’t timed the new worker yet.
 ```
 
-Notes: Alternates a crisp 9-word opening claim with a 30-word causal explanation and a 19-word operational takeaway (high burstiness); Names the concrete displacement mechanism instead of using hype adjectives.
+The batch size explains what changed. Without timings from both versions, the writer has no basis for a speed claim.

@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 task: pre-release-gate
-version: 1.3.7
+version: 1.3.8
 ---
 
 # Task Bundle: Pre-Release Objective Gate & CI

@@ -95,7 +95,7 @@ const I18N = {
     "cases.readAll": "更多对照案例（.md）→",
 
     "demos.title": "看 dislop 怎样检查文件",
-    "demos.desc": "演示根据 dislop v1.3.7 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
+    "demos.desc": "演示根据 dislop v1.3.8 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
     "demos.tab2": "命令行检查",
     "demos.tab3": "改稿核对",
     "demos.tab4": "网页",
@@ -401,18 +401,18 @@ const I18N = {
     "lead.installBtn": "Set up dislop",
 
     "hp.tabBad": "Before",
-    "hp.tabTrap": "Still sounds like AI",
+    "hp.tabTrap": "Flawed edit",
     "hp.tabGood": "After",
     "hp.meta": "Checked in this tab",
     "hp.openWb": "Edit this example ↓",
 
-    "cases.title": "What changed in the edit",
+    "cases.title": "Before and after",
     "cases.desc":
-      "Compare three edits. The numbers matter in a release note. On a download page, try the link.",
+      "“Four times faster” leaves readers guessing whether a payment takes less time or the system can handle more payments at once.",
     "cases.readAll": "More examples (.md) →",
 
     "demos.title": "Watch a file go through dislop",
-    "demos.desc": "These clips replay local runs of dislop v1.3.7 on sample files. Pause or scrub to inspect a finding.",
+    "demos.desc": "These clips replay local runs of dislop v1.3.8 on sample files. Pause or scrub to inspect a finding.",
     "demos.tab2": "CLI check",
     "demos.tab3": "Check an edit",
     "demos.tab4": "Web page",
@@ -478,7 +478,7 @@ const I18N = {
     "wb.modeEdit": "Edit text",
     "wb.pasteOwn": "My draft",
     "wb.applyClean": "After",
-    "wb.tryTrap": "Overedited",
+    "wb.tryTrap": "Flawed edit",
     "wb.reset": "Reset",
     "wb.voiceTitle": "4-axis rhythm & detail check",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
@@ -663,7 +663,7 @@ const I18N = {
     "rules.colPack": "Group",
     "rules.colMod": "Formats",
     "rules.colWhy": "What it checks / how to judge",
-    "rules.colEx": "Before → Still sounds like AI → After",
+    "rules.colEx": "Before → Flawed edit → After",
 
     "pos.norm-zurich": "Strict modular graphic systems, micro-typographic rules, and structural restraint.",
     "pos.stiftung-buchkunst": "Book proportions, margins, and pacing you can reuse in reports, PDFs, and slide decks.",
@@ -708,15 +708,15 @@ const HERO_PROOF_BY_LANG = {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind. [insert docs link]",
-    trap: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
-    good: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days.",
+    bad: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind. [insert docs link]",
+    trap: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
+    good: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days.",
     badNotes: [
-      { kind: "error", label: "Defect: ", text: "The docs link is missing. Add the URL or remove the placeholder." },
-      { kind: "warn", label: "Suggestion: ", text: "Cut “peace of mind.” Readers need to know where failed events go." },
+      { kind: "error", label: "Defect: ", text: "Replace the placeholder with a link to the retry policy, or remove it." },
+      { kind: "warn", label: "Suggestion: ", text: "Cut the whole “peace of mind” sentence. The retry limit and retention period are already clear." },
     ],
     trapVerdict: "The placeholder is gone. The closing slogan still adds no retry details.",
-    goodVerdict: "The edit keeps the retry limit, the 24-hour window and the 14-day retention period.",
+    goodVerdict: "Readers can still tell how often delivery is retried and how long they have to recover a failed event.",
   },
 };
 
@@ -942,31 +942,29 @@ const SPECIMENS_BY_LANG = {
     {
       id: "brief",
       num: "01",
-      label: "Release brief",
+      label: "CSV export limits",
       pack: "business-brief",
       filename: "launch-note.md",
       modality: "markdown",
       bad: [
-        "Certainly! Here is your revised release brief:",
+        "Certainly! Here is your revised release note:",
         "",
-        "p95 latency is [insert p95 latency].",
+        "The test report lists the p95 export time as [insert p95 latency].",
         "",
-        "CSV exports finish in up to 12 minutes for accounts above 500,000 rows. This isn't just an export update — it's peace of mind.",
+        "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
       ].join("\n"),
-      trap: "CSV exports take up to 12 minutes for accounts above 500,000 rows. This isn't just an export update — it's peace of mind.",
-      good: "CSV exports take up to 12 minutes for accounts above 500,000 rows. The p95 latency figure is unavailable.",
+      trap: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
+      good: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. The test report gives no p95 export time.",
     },
     {
       id: "eng-postmortem",
       num: "02",
-      label: "PR & postmortem",
+      label: "Checkout incident",
       pack: "engineering-spec",
       filename: "postmortem-412.md",
       modality: "markdown",
       bad: [
-        "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.",
-        "",
-        "Incident 412. Checkout retries after HTTP 503 have an 8s backoff cap. The alert threshold is 400ms.",
+        "During incident 412, checkout stalled after a series of HTTP 503 responses. The retry middleware ignored the 8-second backoff cap. The 400 ms latency alert never fired.",
         "",
         "Root cause: human error.",
         "",
@@ -975,19 +973,21 @@ const SPECIMENS_BY_LANG = {
       trap: [
         "This isn't a minor retry tweak — it's a resilience milestone.",
         "",
-        "Incident 412 context: retry backoff cap 8s; checkout alert threshold 400ms.",
+        "Incident 412 showed that our approach to monitoring needed work.",
       ].join("\n"),
       good: [
-        "Incident 412. Checkout retries after HTTP 503 have an 8s backoff cap. The alert threshold is 400ms.",
+        "Checkout stalled after a series of HTTP 503 responses during incident 412. The 400 ms latency alert never fired.",
         "",
-        "- [ ] Test the backoff cap after repeated HTTP 503 responses.",
-        "- [ ] Check that the alert fires when checkout latency exceeds 400ms.",
+        "Root cause: the retry middleware ignored the 8-second backoff cap.",
+        "",
+        "- [ ] Test the 8-second backoff cap after repeated HTTP 503 responses.",
+        "- [ ] Find out why the 400 ms checkout alert didn’t fire.",
       ].join("\n"),
     },
     {
       id: "ui-chrome",
       num: "03",
-      label: "Web page & UI",
+      label: "Report link",
       pack: "deck-and-ui",
       filename: "hero-card.html",
       modality: "html",
@@ -995,97 +995,99 @@ const SPECIMENS_BY_LANG = {
         '<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">',
         '  <div class="blur-3xl rounded-full bg-purple-500/30"></div>',
         '  <span class="badge">AI-Powered · Zero Hallucination</span>',
-        "  <h2>🚀 Audit 48 slide decks in 1.2 seconds</h2>",
-        '  <a href="#">Download report</a>',
+        "  <h2>🚀 Slide deck audit</h2>",
+        '  <a href="#">View report</a>',
         "</div>",
       ].join("\n"),
       trap: [
         '<div class="surface-card">',
         '  <span class="badge">Supercharge Your Workflow</span>',
-        "  <h2>Audit 48 slide decks in 1.2 seconds</h2>",
-        '  <a href="./report.html">Download report</a>',
+        "  <h2>Slide deck audit</h2>",
+        '  <a href="./report.html">View report</a>',
         "</div>",
       ].join("\n"),
       good: [
         '<div class="surface-card">',
-        "  <h2>Audit 48 slide decks in 1.2 seconds</h2>",
-        '  <a href="./report.html">Download report</a>',
+        "  <h2>Slide deck audit</h2>",
+        '  <a href="./report.html">View report</a>',
         "</div>",
       ].join("\n"),
     },
     {
       id: "exec-deck",
       num: "04",
-      label: "Exec deck outline",
+      label: "Q3 retention slide",
       pack: "executive-deck",
       filename: "q3-retention-slides.md",
       modality: "markdown",
       bad: [
-        "## Analysis of Q3 Customer Retention",
+        "## Analysis of Q3 net retention",
         "",
-        "- Aligned cross-functional priorities across onboarding and account teams.",
-        "- Enhanced lifecycle communication touchpoints for mid-market accounts.",
-        "- Streamlined internal handoff checklists during quarterly renewals.",
+        "- Coordinated onboarding with account managers.",
+        "- Updated welcome emails for mid-market customers.",
+        "- Shortened the renewal checklist.",
         "",
-        "Q3 figures. Net retention rose from 88% to 94%. Setup time fell from 24 to 8 minutes.",
+        "In Q3, net retention rose from 88% to 94%. Setup time fell from 24 to 8 minutes.",
       ].join("\n"),
       trap: [
-        "## Overview of Retention Roadmap",
+        "## Overview of Q3 net retention",
         "",
-        "- **Alignment**: Streamlined cross-functional workflows.",
-        "- **Impact**: Unlocked sustainable quarterly retention.",
+        "- **Onboarding**: Faster setup drove renewals.",
+        "- **Impact**: Shorter checklists increased retention.",
       ].join("\n"),
       good: [
         "## Q3 net retention rose from 88% to 94%",
         "",
         "Setup time fell from 24 to 8 minutes.",
+        "",
+        "We coordinated onboarding with account managers, revised welcome emails for mid-market customers and shortened the renewal checklist.",
       ].join("\n"),
     },
     {
       id: "stealth-vapor",
       num: "05",
-      label: "Progress update",
+      label: "Support queue update",
       pack: "business-brief",
-      filename: "stealth-vapor.md",
+      filename: "support-update.md",
       modality: "markdown",
       notes: {
-        bad: "Only the last paragraph says what changed in triage and how many tickets were measured.",
-        trap: "The revision drops the ticket count and both response times. A style check can miss omissions.",
-        good: "The revision keeps the queue change, sample size and response times. It leaves the cause open.",
+        bad: "Only the last paragraph tells the support lead how long customers waited for a reply.",
+        trap: "The shorter update drops both response times and the ticket count. The style check missed that loss.",
+        good: "The queues changed and replies got faster in the same week. The figures alone don’t tell us why.",
       },
       bad: [
-        "This workflow upgrade plays an important role in supporting steady operational progress across distributed teams. By maintaining shared visibility, it helps stakeholders cultivate greater confidence while preserving consistent execution standards.",
+        "The rollout went smoothly. The team is already seeing the benefits of a clearer process for handling support requests.",
         "",
-        "Furthermore, structured documentation provides meaningful context for daily reviews and minimizes unexpected friction when additional resources are required.",
+        "We’ll keep an eye on how things go and share more as we learn.",
         "",
-        "On Monday we split triage into P0 and P1 queues. Across 312 tickets, first response time fell from 110s to 42s.",
+        "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
       ].join("\n"),
       trap: [
-        "Teams often notice smoother alignment across departments when shared documentation helps everyone focus on steady progress. Rather than isolated assumptions, consistent review habits support long-term visibility across quarterly planning cycles.",
+        "Splitting incoming tickets into P0 and P1 queues on Monday helped the team respond faster.",
       ].join("\n"),
-      good: "On Monday we split triage into P0 and P1 queues. Across 312 tickets, first response time fell from 110s to 42s.",
+      good: "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
     },
     {
       id: "essay",
       num: "06",
-      label: "Narrative essay",
+      label: "At the ferry terminal",
       pack: "literary-essay",
       filename: "ferry-deck.md",
       modality: "markdown",
       bad: [
-        "The station clock — brass-rimmed — stopped at 4:10 — right before the rain — leaving the platform quiet — and empty.",
+        "The clock — the one above the ticket window — stopped at 4:10 — just before the rain — and the last two passengers — coats over their heads — ran for the ferry.",
         "",
-        "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
+        "On deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
       ].join("\n"),
       trap: [
-        "The brass-rimmed station clock stopped at 4:10 right before the rain, leaving the platform quiet.",
+        "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.",
         "",
-        "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. It wasn't just a crossing — it was a reckoning.",
+        "On deck, the air smelled of wet rope and diesel. It wasn't just a crossing — it was a reckoning.",
       ].join("\n"),
       good: [
-        "The brass-rimmed station clock stopped at 4:10 right before the rain, leaving the platform quiet and empty.",
+        "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.",
         "",
-        "At 6:15 a.m., the ferry deck smelled of wet rope and diesel.",
+        "On deck, the air smelled of wet rope and diesel.",
       ].join("\n"),
     },
     {
@@ -1093,57 +1095,63 @@ const SPECIMENS_BY_LANG = {
       num: "07",
       label: "Uptime commitment",
       pack: "regulated-comms",
-      filename: "security-brief.md",
+      filename: "uptime.md",
+      notes: {
+        good: "We kept the 99.95% uptime requirement. We cut the unsupported claim of 100% security. That’s why dislop verify reports a missing number.",
+      },
       modality: "markdown",
-      bad: "The agreement specifies monthly uptime of at least 99.95%. Our vault is 100% secure with a zero-risk migration.",
+      bad: "The agreement requires at least 99.95% uptime each month. Our vault is 100% secure. We guarantee a zero-risk migration.",
       trap: [
-        "Our vault architecture isn't just storage — it's enterprise peace of mind with 99.95% monthly uptime.",
+        "This isn't just reliable storage — it's 99.95% uptime, month after month.",
       ].join("\n"),
-      good: "The agreement specifies monthly uptime of at least 99.95%.",
+      good: "The agreement requires at least 99.95% uptime each month.",
     },
     {
       id: "clean-nearmiss",
       num: "08",
-      label: "Looks like slop, isn't",
+      label: "A bug in the catalog importer",
       pack: "business-brief",
-      filename: "clean-english.md",
+      filename: "import-bug.md",
       modality: "markdown",
       bad: [
-        "The Delve debugger inspected a 19th-century wool tapestry archive on 2026-10-15.",
+        "On 2026-10-15, we used Delve to trace a crash in the museum’s catalog importer. It failed on the record for a 19th-century wool tapestry.",
         "",
-        "The bug is not in `parser.py`, but in `loader.py` line 42.",
+        "The bug is not in `parser.go`, but on line 42 of `loader.go`.",
       ].join("\n"),
       trap: [
-        "This isn't just speed — it's clarity.",
+        "This isn't just a bug fix — it's a breakthrough for the museum’s digital archive.",
       ].join("\n"),
       good: [
-        "The Delve debugger inspected a 19th-century wool tapestry archive on 2026-10-15.",
+        "On 2026-10-15, we used Delve to trace a crash in the museum’s catalog importer. It failed on the record for a 19th-century wool tapestry.",
         "",
-        "The bug is not in `parser.py`, but in `loader.py` line 42.",
+        "The bug is not in `parser.go`, but on line 42 of `loader.go`.",
       ].join("\n"),
     },
     {
       id: "loan-terms",
       num: "09",
-      label: "Repetition in loan terms",
+      label: "Archive lending rules",
       pack: "business-brief",
-      filename: "loan-terms.md",
+      filename: "archive-rules.md",
       modality: "markdown",
       notes: {
-        bad: "Both clauses name the borrower. Repeating the term makes each duty clear when read separately.",
-        trap: "“Promptly” loses the closing time. “Personal use” replaces the ban on lending. Neither change triggers a style rule.",
-        good: "The original wording keeps the exact deadline and the restriction on lending. Both clauses can stand alone.",
+        bad: "Each clause names the borrower so it can be quoted on its own. Keep both clauses as written.",
+        trap: "“Promptly” drops the same-day deadline. The original says exactly when the documents are due. Neither version triggers a rule.",
       },
       bad: [
-        "Section 1. The borrower shall return the originals before closing on the day of checkout.",
+        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
         "",
-        "Section 2. The borrower shall not lend the originals to anyone else.",
+        "Section 2. The borrower shall not lend the documents to anyone else.",
       ].join("\n"),
-      trap: "The borrower shall return the originals promptly and keep them for personal use.",
-      good: [
-        "Section 1. The borrower shall return the originals before closing on the day of checkout.",
+      trap: [
+        "Section 1. The borrower shall return the original documents promptly.",
         "",
-        "Section 2. The borrower shall not lend the originals to anyone else.",
+        "Section 2. The borrower shall not lend the documents to anyone else.",
+      ].join("\n"),
+      good: [
+        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
+        "",
+        "Section 2. The borrower shall not lend the documents to anyone else.",
       ].join("\n"),
     },
   ],
@@ -1226,38 +1234,38 @@ const CASES_BY_LANG = {
     {
       id: "doc",
       kicker: "Release note",
-      title: "Keep throughput and latency separate",
+      title: "Q4 settlement update",
       steps: [
         {
           cls: "is-bad",
           label: "Draft",
-          text: "Certainly! Here is the Q4 settlement update. Switching to async queues took peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
+          text: "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.",
         },
         {
           cls: "is-trap",
-          label: "Overedited",
-          text: "This isn't just an upgrade — it's a new standard for blazing-fast settlement.",
+          label: "Flawed edit",
+          text: "This isn't just an upgrade — it's a fourfold increase in settlement speed.",
         },
         {
           cls: "is-good",
           label: "Revision",
-          text: "In Q4 we switched settlement to async queues. Peak throughput rose from 1,200 to 4,800 TPS. The p99 latency fell from 210ms to 42ms.",
+          text: "In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
         },
       ],
       loadSpecimenId: "brief",
       loadLabel: "Open in workbench ↑",
       shareLabel: "Copy example",
-      note: "The slogan drops both measurements. Readers need the peak transaction rate and the wait time for slower requests.",
+      note: "Peak throughput rose fourfold. P99 latency fell by 80%.",
     },
     {
       id: "autopsy",
       kicker: "Our homepage",
-      title: "Why we cut the closing line",
+      title: "Where the check runs",
       steps: [
         {
           cls: "is-bad",
           label: "Previous copy",
-          text: "Drop in a draft, deck, or page. Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every number and link. It never rewrites for you—the pen stays in your hand.",
+          text: "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.",
         },
         {
           cls: "is-good",
@@ -1265,7 +1273,7 @@ const CASES_BY_LANG = {
           text: "Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.",
         },
       ],
-      note: "We promised to check every number but never said where a private draft would go.",
+      note: "“Runs offline by default” described the command line. Readers pasting a draft here needed to know what stays in their browser.",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "Read our site review →",
       shareLabel: "Copy example",
@@ -1273,20 +1281,20 @@ const CASES_BY_LANG = {
     {
       id: "ui",
       kicker: "Web page",
-      title: "Link the button to the report",
+      title: "Make the report link work",
       steps: [
         {
           cls: "is-bad",
           label: "Draft",
-          html: "The button says “Download report” but <code>href=&quot;#&quot;</code> sends readers to the top of the page.",
+          html: "<code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code>",
         },
         {
           cls: "is-good",
           label: "Revision",
-          html: "Link to <code>href=&quot;./report.html&quot;</code> and remove the unsupported “Zero Hallucination” badge.",
+          html: "<code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code>",
         },
       ],
-      note: "This example assumes the report is beside the page. Open the link to check it. The choice of colors is up to you.",
+      note: "The original link jumps to the top of the page. The new link works if report.html is in the same folder.",
       loadSpecimenId: "ui-chrome",
       loadLabel: "Open in workbench ↑",
       shareLabel: "Copy example",
@@ -1367,7 +1375,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.7
+      - uses: dislop-ai/dislop@v1.3.8
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1430,7 +1438,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.7
+      - uses: dislop-ai/dislop@v1.3.8
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -2451,7 +2459,7 @@ function getCustomSpecimenOptionLabel() {
     return isZh ? "首页样例" : "Homepage sample";
   }
   if (customRuleTitle === "case-doc") {
-    return isZh ? "来自案例：季度结算说明" : "From Cases: Q4 closeout";
+    return isZh ? "来自案例：季度结算说明" : "Q4 settlement update";
   }
   if (customRuleTitle && customRuleTitle !== "user-draft" && customRuleTitle !== "shared-draft") {
     const title = getRuleUiTitle(customRuleTitle, currentLang);
@@ -3438,7 +3446,7 @@ function renderWorkbench(opts = {}) {
       : wbPlace === "example" && activeSpecimen?.id === "clean-nearmiss" && exampleVersion === "bad"
         ? isZh
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
-          : "No known patterns found. 'Delve' is a debugger, 'wool tapestry' is literal, and the line-42 correction is factual, so nothing gets flagged."
+          : "Delve is the name of a debugger. The tapestry is an object in the collection. The last sentence points to the file that needs fixing."
         : isZh
           ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
           : "No known patterns found by local rules (offline checks target known defects and clichés).";
@@ -3499,7 +3507,7 @@ function renderWorkbench(opts = {}) {
     const exHtml = ex
       ? `<div class="note-exemplar">
           <div><span class="ex-label">${isZh ? "改前：" : "Before:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.bad))}</div>
-          ${ex.trap ? `<div><span class="ex-label">${isZh ? "换了种 AI 味：" : "Still sounds like AI:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.trap))}</div>` : ""}
+          ${ex.trap ? `<div><span class="ex-label">${isZh ? "换了种 AI 味：" : "Flawed edit:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.trap))}</div>` : ""}
           <div><span class="ex-label">${isZh ? "改后：" : "After:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.good))}</div>
         </div>`
       : "";
@@ -4000,7 +4008,7 @@ function renderRulesTable() {
       const packLabel = PACK_LABELS[currentLang]?.[pid] || pid;
 
       const badLabel = currentLang === "zh" ? "原句：" : "Before:";
-      const trapLabel = currentLang === "zh" ? "换了种 AI 味：" : "Still sounds like AI:";
+      const trapLabel = currentLang === "zh" ? "换了种 AI 味：" : "Flawed edit:";
       const goodLabel = currentLang === "zh" ? "改好：" : "After:";
 
       rows.push(`<tr id="rule-${escapeHtml(r.id)}" class="rule-row${hashCls}" data-rule-lang="${escapeHtml(meta.lang)}">

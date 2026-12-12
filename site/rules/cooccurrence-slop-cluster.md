@@ -21,7 +21,7 @@ family: lexicon/cooccurrence
 - EN: Do not swap one buzzword for another; replace the whole cluster with who changed what and the measured delta.
 - ZH: 不要把一个套词换成另一个近义词；整片替换成具体改动、执行主体与实测变化。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - EN example: semantic, needs a model · prompt rule `en/core/prose/cooccurrence-hype-cluster` · `npx --yes dislop check draft.md --pack en/core/prose --engine byok`
 - ZH example: semantic, needs a model · prompt rule `zh/core/prose/cooccurrence-padding` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 

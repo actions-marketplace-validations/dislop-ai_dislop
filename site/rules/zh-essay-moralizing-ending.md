@@ -21,7 +21,7 @@ family: frame/ending
 - EN: Cut the final moralizing sentence completely and stop on the concrete physical detail right before it.
 - ZH: 直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。
 
-## CLI status (v1.3.7)
+## CLI status (v1.3.8)
 - ZH example: deterministic · `zh/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ## Exemplar (Reference Data)
