@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # 把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程
 
-> 防 AI 味最好分两步：写前挂上纯文档 Skill 让 Agent 少写套话，写完跑离线 `dislop check` 在本地或 Git PR 里做确定性拦截；如果是 Claude Cowork、WorkBuddy 等不方便装本机环境的办公 Agent，直接连 `https://dislop.com/mcp`。
+> 写前可以让 Agent 读 Skill 里的示例。写完用 `dislop check` 在本机查文件，检查 PR 时加 `--since origin/main` 只看有改动的文件。远程 MCP 会把提交的文本发到 `https://dislop.com/mcp`。
 
 开源维护者对“AI 水文 PR”的忍耐已经到达临界点。2026 年初，`Ghostty` 通过 `AI_POLICY.md` 强制要求 AI 辅助提交必须先获 Issue 批准并完全理解代码；`tldraw` 一度自动关闭外部 PR；CodeRabbit 实测 AI 生成 PR 平均多出约 1.7 倍问题。
 

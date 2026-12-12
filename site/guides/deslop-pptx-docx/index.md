@@ -1,15 +1,15 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-11-23
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)
 
-> AI-generated Office deliverables break in five predictable ways: pasted `**bold**` Markdown asterisks, 120+ word slide walls, >6 bullets per slide, shrunk `normAutofit` fonts below 80%, and vague titles like 'Overview' or 'Analysis of Q3 Retention'. Inspect the OOXML and PDF text layers deterministically before sending.
+> Look for Markdown left in the document and text that PowerPoint shrank to fit. In the example, one slide uses 68% of the intended font size. Open the revised deck at presentation size to check legibility.
 
-An LLM can draft a 15-slide deck or a 10-page Word memo in thirty seconds, yet sending it raw almost always leaves telltale damage: unrendered `**bold**` asterisks copied from chat, a slide jammed with 160 words shrunk down by PowerPoint autofit, and five consecutive slides titled *"Overview"* or *"Analysis of Q3 Retention."*
+A slide can fit on the canvas and still be hard to read. PowerPoint records automatic text scaling in `normAutofit`. Compare the affected slide with its neighbors before deciding where to move the text.
 
 Inspecting the underlying `.docx`, `.pptx`, and `.pdf` structures programmatically catches these defects in one pass.
 

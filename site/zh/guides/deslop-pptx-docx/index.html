@@ -43,7 +43,7 @@
       "description": "直接扫描 DOCX、PPTX 和横版 PDF 的结构问题：清理未渲染星号、单页字墙、过量要点、自动缩字和空泛汇报标题。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -159,19 +159,19 @@
           <h1 class="lead-heading" style="max-width:30ch;">AI 生成的 PPT 和 Word 怎么去模板味：字墙、自动缩字和伪结论标题排查教程</h1>
           <div class="article-meta">
             <span>办公文档与演示</span>
-            <span>更新于 2026-11-23</span>
+            <span>更新于 2026-12-12</span>
             <span>6 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">先说结论</div>
-            <p>AI 做的 PPT 和 Word 最常出五种毛病：直接贴进文档没渲染的 <code>**加粗**</code> 星号、单页超过 280 字的字墙、6 条以上同级要点、文字框自动缩到看不清，以及“概述”“关于……的分析”这类没给结论的标题。用本地工具直接解包检查 XML 结构，比肉眼翻快得多。</p>
+            <p>先查文档里有没有残留的 Markdown 星号，再看 PowerPoint 有没有偷偷缩小字号。演示里的第 4 页缩到了原字号的 68%。把数字拆到几页后，再用放映模式检查能否看清。</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>用 AI 生成一份 Word 方案或季度汇报 PPT，最花时间的往往不是文字本身，而是发出去前才发现：第 4 页贴着对话里抄来的 <code>**核心结论**</code> 裸星号，第 7 页硬塞了 350 个字被自动缩到 10 号，第 2 到第 6 页全是完全一样的“标题 + 四行要点”。</p>
+<p>一张幻灯片没有溢出，投影时却看不清字。可以先查文件里的 <code>normAutofit</code> 缩放比例，和前后两页对比，再决定哪些说明要移到下一页。</p>
 
 <p>这类问题不需要靠人眼一页页翻，直接解析 <code>.docx</code>、<code>.pptx</code> 和 <code>.pdf</code> 内部结构就能一次标清。</p>
 
@@ -197,21 +197,18 @@ good: ## 三季度新客首周流失率从 34% 降至 19%</code></pre>
 
 <p><code>trap</code> 里把过程标签换成了“增长飞轮”这种黑话口号，结果反而把最关键的 <code>34% -&gt; 19%</code> 数字弄丢了。</p>
 
-<figure class="guide-demo" data-demo-card="deck-office" data-demo-prefix="../../../" data-demo-lang="zh" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="deck-office">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="deck-office" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/demos/deck-office-zh-v3-poster.png" data-demo-poster="deck-office">
-                <source type="image/webp" srcset="../../../assets/demos/deck-office-zh-v3.webp" data-demo-webp="deck-office">
-                <img src="../../../assets/demos/deck-office-zh-v3.gif" alt="dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙和 68% 缩排后改为结论页" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-deck-office"
+              poster="../../../assets/demos/deck-office-zh-v3-poster.png" src="../../../assets/demos/deck-office-zh-v3.mp4">
+              <a href="../../../assets/demos/deck-office-zh-v3.mp4">PowerPoint 把字号缩到了 68%</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Word / PPT 检查：揪出裸星号、字墙与自动缩字</strong>
+              <strong class="demo-cap-title" id="caption-deck-office">PowerPoint 把字号缩到了 68%</strong>
             </div>
-            <span class="demo-cap-desc">本地解包 .pptx 检查未渲染的 Markdown 星号、单页字墙与 68% 自动缩字，再改回结论先行的结构化页面。</span>
+            <span class="demo-cap-desc">幻灯片上还留着未渲染的 Markdown 星号。改稿把几组数字拆到不同页面，正文不用再缩小。</span>
           </figcaption>
         </figure>
 
@@ -334,5 +331,6 @@ npx --yes dislop check deck.pptx --pack common/modality/slide-deck,zh/modality/s
   </div>
   <script defer src="../../../static-ui.js"></script>
 
+  <script type="module" src="../../../demo-player.js"></script>
 </body>
 </html>

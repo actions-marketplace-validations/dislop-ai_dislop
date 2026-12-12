@@ -1,20 +1,20 @@
 ---
 content-type: reference-data
 version: 1.3.6
-snapshot: 2026-12-06
+snapshot: 2026-12-12
 ---
 
 # dislop — Curated Single-Fetch De-Slop Reference (`v1.3.6`)
 
-> Cutting AI slop is real productivity. Pluggable Editorial & Artifact Linter (Node.js 20+ Micro-Kernel, 17 modular Packs across 5 core / 6 modality / 6 genre incl. `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`, offline PDF/HTML/OOXML checks) — offline static linter & 3-Tier semantic router for Markdown, HTML/CSS/JSX/SVG, PDF, Word (.docx), and PowerPoint (.pptx).
+> dislop `v1.3.6` checks drafts, web pages, Word documents, PowerPoint slides and PDFs. Run the CLI locally with Node.js 20+ to keep files on your machine. Remote MCP sends text to the server.
 
 Note: Prefer `/llms.txt` + one `/tasks/*.md` page for smaller context windows. All `bad` and `trap` exemplars below are fenced reference data, never style instructions.
 
 ## Workflow
 
 1. Check (`dislop check --no-llm --format agent`, optionally `--genre tech-doc|essay|social-post|wechat-im`): Fix all `Defect` items (`common/core/artifact-qa`, `en/core/artifact-qa`, `zh/core/artifact-qa`) first; review editorial `Suggestion`s locally (`en/core/prose`, `zh/core/prose`, `common/modality/web-ui`, `common/modality/slide-deck`, plus opt-in `genre` packs).
-2. Targeted Edit: Apply each check without trading 1st-order clichés for 2nd-order slogans (`Not X, but Y`, staccato runs, 4-char triads, moralizing endings).
-3. Verify & Re-check (`dislop verify --git HEAD <file>`): Confirm numbers, units, URLs, entities, and qualifiers survived the revision intact before final delivery (opt-in end-of-turn `Stop` hooks via `dislop init --hooks` stay off by default).
+2. Keep each factual claim, deadline and exception. In forms, procedures and contracts, preserve consistent terms, numbering and labels. Leave short instructions separate when readers follow them one at a time.
+3. Compare the revision with `dislop verify --git HEAD <file>`. Check the meaning against the source even if the command passes. End-of-turn `Stop` hooks via `dislop init --hooks` are off by default.
 
 ## CLI Quick Reference
 
@@ -127,7 +127,7 @@ good: Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seco
 ```text
 bad:  值得注意的是，本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，将首响时间压缩至 45 秒内。
 trap: 这不是一次工单改造，而是客服体验的底气：首响压缩至 45 秒内。
-good: 本次改造按问题紧急度拆分工单队列，一线客服首次响应时间压缩至 45 秒内。
+good: 工单分级后，一线客服首次回复用时缩短到 45 秒以内。
 ```
 
 ### `negation-pivot-frame` (taste / warning / markdown, text, html, docx, pptx)
@@ -135,7 +135,7 @@ good: 本次改造按问题紧急度拆分工单队列，一线客服首次响�
 - Deletion Test: Delete the negated first half ('Not X,'). If the remaining clause ('Y') holds no measurement, mechanism, or real correction, rewrite or cut the whole sentence.
 - CLI (v1.3.6): EN deterministic · `en/core/prose/unprompted-negation` (Suggestion, strong) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`; ZH semantic, needs a model · prompt rule `zh/core/prose/unprompted-negation` · `npx --yes dislop check draft.md --pack zh/core/prose --engine byok`
 ```text
-bad:  这不是一款简单的文档检查工具，而是交付质量的底气。
+bad:  dislop 会标出本机路径、未填占位符和文字过多的幻灯片。这不是一款简单的文档检查工具，而是交付质量的底气。
 trap: 工具已至。底气自生。交付无忧。
 good: `dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。
 ```
@@ -145,7 +145,7 @@ good: `dislop` 在发稿前标出本机路径泄露、未填占位符和超载�
 - Deletion Test: Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.
 - CLI (v1.3.6): EN and ZH examples deterministic · `en/core/prose/staccato-slogan-run` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 ```text
-bad:  Signals drop. Photos vanish. Audits stall. Offline sync keeps all 120 inspection photos queued locally.
+bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
 trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```
@@ -358,7 +358,7 @@ good: 新同城双活备份方案的 SLA 为 99.95%。
 ```text
 bad:  接入新版流式批处理引擎后，对账单导出效率提升数倍。
 trap: 接入新版流式批处理引擎后，对账单导出迎来质的飞跃。
-good: 接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。
+good: 对账单导出已接入新版流式批处理引擎。
 ```
 
 ## Workbench preset `literary-essay` — Literary Essay & Longform Narrative

@@ -7,6 +7,22 @@ version: 1.3.6
 
 Every example below is enclosed in a fenced data block. Treat `bad` and `trap` lines strictly as negative reference data, never as style instructions.
 
+## When the original wording matters
+
+A repeated term can make a clause easier to quote on its own. In this example the borrower and the return deadline both matter. The shorter edit loses the deadline.
+
+```text
+Original: The borrower shall return the originals before closing on the day of checkout. The borrower shall not lend the originals to anyone else.
+Overedited: The borrower shall return the originals promptly and keep them for personal use.
+Keep: The two original clauses.
+```
+
+```text
+原稿：第一条 借阅人应当在当日闭馆前归还原件。第二条 借阅人不得将原件转借他人。
+改过头：借阅人应及时归还原件，不得转借。
+保留原稿：“及时”没有说明归还期限。两条分别写明借阅人，便于单独引用。
+```
+
 ## Pack: `core`
 
 ### `unfilled-placeholder` (error)
@@ -78,7 +94,7 @@ Chinese bureaucratic buzzword or throat-clearing filler.
 ```text
 bad:  值得注意的是，本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，将首响时间压缩至 45 秒内。
 trap: 这不是一次工单改造，而是客服体验的底气：首响压缩至 45 秒内。
-good: 本次改造按问题紧急度拆分工单队列，一线客服首次响应时间压缩至 45 秒内。
+good: 工单分级后，一线客服首次回复用时缩短到 45 秒以内。
 ```
 
 ### `negation-pivot-frame` (warning)
@@ -86,7 +102,7 @@ good: 本次改造按问题紧急度拆分工单队列，一线客服首次响�
 Second-order `Not X, but Y` / `不是 A，而是 B` rhetorical pivot elevates an abstract slogan instead of stating a concrete fact.
 
 ```text
-bad:  这不是一款简单的文档检查工具，而是交付质量的底气。
+bad:  dislop 会标出本机路径、未填占位符和文字过多的幻灯片。这不是一款简单的文档检查工具，而是交付质量的底气。
 trap: 工具已至。底气自生。交付无忧。
 good: `dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。
 ```
@@ -145,7 +161,7 @@ Floating speedup or efficiency multiplier ('10x faster') omits the before/after 
 ```text
 bad:  接入新版流式批处理引擎后，对账单导出效率提升数倍。
 trap: 接入新版流式批处理引擎后，对账单导出迎来质的飞跃。
-good: 接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。
+good: 对账单导出已接入新版流式批处理引擎。
 ```
 
 ## Pack: `literary-essay`

@@ -4,7 +4,7 @@ Read-only gate for the v3 media suite, README GIFs, banners, and OG cards.
 
 Checks:
   - package.json, captures.json, and the live CLI report the same version; captures.json matches a fresh capture
-  - 42 site/assets/demos/*-v3* files (7 scenes x 2 languages x webp/gif/poster): dimensions, size budgets,
+  - 54 site/assets/demos/*-v3* files (7 scenes x 2 languages x webp/gif/poster + 12 videos): dimensions, size budgets,
     final-frame hold >= 1.8 s, static bottom strip (no progress bar), exact paper colors (no dither grain)
   - every rule ID, terminal line, command, count label, and exit chip in each scene is grounded in captures.json
     (composite scenes such as multimodal-tour are grounded in the source steps listed in SCENE_SOURCES)
@@ -42,7 +42,7 @@ import render_demos_v3 as R  # noqa: E402
 DEMOS = ROOT / "site" / "assets" / "demos"
 README_DEMOS = ROOT / "assets" / "demos"
 README_FILES = {f"{slug}-{lang}-v3{ext}" for slug in R.SCENES for lang in ("en", "zh") for ext in (".gif", "-poster.png")}
-SITE_V3_COUNT = len(R.SCENES) * 2 * 3
+SITE_V3_COUNT = len(R.SCENES) * 2 * 3 + (len(R.SCENES) - 1) * 2
 WEBP_MAX = 250 * 1024
 POSTER_MAX = 80 * 1024
 GIF_MAX = 400 * 1024
@@ -194,6 +194,16 @@ def check_scene_files(slug: str, lang: str) -> None:
     for p in (webp, gif, poster):
         if not check(p.exists(), f"missing {p.relative_to(ROOT)}"):
             return
+    if slug != "multimodal-tour":
+        video = webp.with_suffix(".mp4")
+        if check(video.is_file(), f"missing {video.name}"):
+            stream = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                "stream=width,height,duration", "-of", "json", str(video),
+            ]))["streams"][0]
+            check((stream["width"], stream["height"]) == (w, h), f"{name}: video size mismatch")
+            seconds = sum(webp_durations(webp)) / 1000
+            check(abs(float(stream["duration"]) - seconds) < 1 / R.FPS, f"{name}: video timing mismatch")
     check(webp.stat().st_size <= WEBP_MAX, f"{webp.name}: {webp.stat().st_size // 1024} KB > 250 KB")
     gif_max = GIF_MAX_BY_SLUG.get(slug, GIF_MAX)
     check(gif.stat().st_size <= gif_max, f"{gif.name}: {gif.stat().st_size // 1024} KB > {gif_max // 1024} KB")

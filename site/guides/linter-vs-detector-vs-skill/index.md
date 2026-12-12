@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026
 
-> Probabilistic AI detectors only output a guess percentage without telling you what to fix; Markdown skills improve first drafts but slip under long contexts; deterministic linters (Vale, dislop) give repeatable, line-level pass/fail gates across CI, web UI, and slides. Use skills upfront and linters at the gate.
+> Use a writing Skill to guide a draft. Use a linter such as Vale or dislop to locate a passage that matches a rule. A detector score estimates authorship and offers little help deciding whether to keep that passage.
 
 Search for anti-slop tooling and three very different categories show up side by side: probabilistic AI-text detectors, Markdown instruction skills (`SKILL.md`), and deterministic static linters.
 

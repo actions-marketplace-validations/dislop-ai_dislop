@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop — 去 AI 味才是真正的生产力！</title>
-  <meta name="description" content="去 AI 味才是真正的生产力！专用的 AI 味检查工具，整合社区验证过的去味规则与 90 条精选工具，帮你和你的 Agent 挑出并改掉文档、网页和 PPT 里的 AI 味。">
+  <meta name="description" content="用 dislop 在浏览器里检查文稿，找出残留的对话和没填完的链接。也可在本机检查网页、Word、PowerPoint 和 PDF。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/">
   <meta property="og:title" content="dislop — 去 AI 味才是真正的生产力！">
-  <meta property="og:description" content="去 AI 味才是真正的生产力！整合社区去味规则与 90 条精选工具，帮你和你的 Agent 挑出并改掉文档、网页和 PPT 里的 AI 味。">
+  <meta property="og:description" content="用 dislop 在浏览器里检查文稿，找出残留的对话和没填完的链接。也可在本机检查网页、Word、PowerPoint 和 PDF。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop — 去 AI 味才是真正的生产力！">
-  <meta name="twitter:description" content="去 AI 味才是真正的生产力！专用的 AI 味检查工具，整合社区验证过的去味规则与 90 条精选工具，支持本地离线检查。">
+  <meta name="twitter:description" content="用 dislop 在浏览器里检查文稿，找出残留的对话和没填完的链接。也可在本机检查网页、Word、PowerPoint 和 PDF。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/zh/">
@@ -81,7 +81,7 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/llms.txt",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "可插拔的内容与交付物检查器（Node.js 零依赖微内核），内置 17 套模块化规则包（5 core、6 modality、6 genre）与 90 条核验工具清单，支持双轨 CI 门禁、改稿事实核验与本地离线检查。",
+      "description": "用 dislop 在浏览器里检查文稿，找出残留的对话和没填完的链接。也可在本机检查网页、Word、PowerPoint 和 PDF。",
       "featureList": [
         "Node.js 零外部依赖微内核，内置 17 套规则包（含 tech-doc、essay、en/genre/social-post 与 zh/genre/wechat-im）离线覆盖 Markdown、HTML、Word、PPT 和 PDF",
         "双轨退出码机制区分 CI 阻塞硬伤（Defect）与非阻塞散文建议（Suggestion），支持 GitHub Actions 行内标注与 SARIF 输出",
@@ -181,12 +181,12 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">去 AI 味才是真正的生产力！</h1>
-            <p class="lead-sub" data-i18n="lead.sub">专用的 AI 味检查工具。在文档、网页、Word/PPT 和 PDF 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。</p>
+            <p class="lead-sub" data-i18n="lead.sub">把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" class="btn-primary" data-i18n="lead.cta">在工作台试一段 ↓</a>
-            <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">装进 Agent 或编辑器</a>
+            <a href="#workbench" class="btn-primary" data-i18n="lead.cta">试查一段 ↓</a>
+            <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">接入写作工具</a>
           </div>
         </div>
 
@@ -194,7 +194,7 @@
         <div class="hero-proof" aria-label="改前与改后对照示例">
           <div class="hero-slip">
             <div class="hero-slip-head">
-              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span><span class="hero-slip-sep">·</span><span>business-brief</span></div>
+              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span></div>
               <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="切换示例版本">
                 <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">改前</button>
                 <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">改后</button>
@@ -204,21 +204,18 @@
               <!-- dislop-quote-start -->
               <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
                 <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-                本次升级重构了搜索<span class="mark-span mark-warn">底层逻辑</span>，以增量索引把改价和上下架从凌晨 3 点全量重建压到最多 30 秒生效，<span class="mark-span mark-warn">显著提升上新效率、持续优化交互体验</span>，类目调整暂走夜间重建。<span class="mark-span mark-warn">这不是一次简单的提速，而是运营节奏的重塑</span>。详见<span class="mark-span mark-error">【待补充】</span>。
+                商品搜索现已启用增量索引。改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。<span class="mark-span mark-warn" data-finding-idx="0" title="“不是 A，而是 B”套句" tabindex="0">这不是一次简单的提速，而是运营节奏的重塑</span>。详见<span class="mark-span mark-error" data-finding-idx="1" title="忘了填的占位符" tabindex="0">【待补充】</span>。
               </div>
               <!-- dislop-quote-end -->
               <div id="hero-proof-feedback">
-                <ul class="hero-proof-notes">
-                  <li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>末尾还留着没填完的占位符，发版前补上链接或直接删掉。</span></li>
-                  <li><span class="hero-note-dot is-warn"></span><span><strong>建议：</strong>把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。</span></li>
-                </ul>
+                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>“待补充”还没有链接。发版前补上地址，或删掉这句。</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>建议：</strong>“运营节奏的重塑”没有说清哪些变更能在 30 秒内生效。保留前面的例外说明。</span></li></ul>
               </div>
             </div>
           </div>
 
           <div class="hero-proof-foot">
-            <span id="hero-proof-meta" data-i18n="hp.meta">当前标签页本地预览 · 0 上传</span>
-            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">在下面工作台打开 ↓</a>
+            <span id="hero-proof-meta" data-i18n="hp.meta">在当前标签页检查</span>
+            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">在工作台编辑 ↓</a>
           </div>
         </div>
       </div>
@@ -228,22 +225,22 @@
           <div class="hero-agent-primary">
             <div class="hero-agent-head">
               <svg class="hero-agent-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 14H12.3C16.7 14 19.8 10.9 19.8 7C19.8 4.1 17.8 2.2 15.3 2.2C12.6 2.2 10.8 4.3 10.8 7.3C10.8 12.2 14.6 17.1 20.3 19.4"/></svg>
-              <span class="hero-cli-label" data-i18n="lead.promptLabel">发给 Agent · 自动评估与安装</span>
+              <span class="hero-cli-label" data-i18n="lead.promptLabel">让 Agent 安装</span>
             </div>
             <div class="cmd-box is-prompt">
-              <code id="hero-prompt" data-i18n="lead.promptText">请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。</code>
+              <code id="hero-prompt" data-i18n="lead.promptText">请读 https://dislop.com/llms.txt，为这个项目配置 dislop。选一个文件在本地试查，先给我看结果，保留原稿。</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">复制发给 Agent</button>
             </div>
           </div>
           <div class="hero-daily-row">
             <div class="hero-daily-top">
-              <span class="hero-daily-label" data-i18n="lead.dailyLabel">装好后日常一句</span>
+              <span class="hero-daily-label" data-i18n="lead.dailyLabel">用 PDF 试一次</span>
             </div>
             <div class="hero-daily-bubble">
-              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">这个 PDF 要 dislop 一轮，包括文案和平面设计</code>
+              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">用 dislop 检查这份 PDF，再逐页查看有没有文字被截断。</code>
               <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">复制</button>
             </div>
-            <p class="hero-daily-note" data-i18n="lead.dailyNote">离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 核对数字与链接。</p>
+            <p class="hero-daily-note" data-i18n="lead.dailyNote">命令行检查文字和链接。排版要看渲染后的页面。</p>
           </div>
         </div>
       </div>
@@ -287,7 +284,7 @@
                   <span data-i18n="wb.versionBefore">改前</span>
                 </button>
                 <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" aria-pressed="false">
-                  <span data-i18n="wb.tryTrap">换了种 AI 味</span>
+                  <span data-i18n="wb.tryTrap">改过头</span>
                 </button>
                 <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" aria-pressed="false">
                   <span data-i18n="wb.applyClean">改后</span>
@@ -447,20 +444,20 @@
     <section id="surfaces" class="section-block band-rule" aria-labelledby="surfaces-heading">
       <div class="surfaces-split">
         <div class="surfaces-intro">
-          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">接入方式：纯文档 Skill、本地 CLI 与云端 MCP</h2>
-          <p class="section-desc" data-i18n="surf.desc">按你手上的工具选一种，每种都有能直接复制的配置。</p>
+          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">接入 dislop</h2>
+          <p class="section-desc" data-i18n="surf.desc">根据稿件能否上传选择检查方式。私有文档可以直接用本地命令行。</p>
           <ol class="setup-ledger">
             <li>
-              <h3 data-i18n="surf.w1Title">纯文档 Agent Skill</h3>
-              <p data-i18n="surf.w1Desc">按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor、Antigravity、Gemini CLI 或 CodeBuddy / WorkBuddy，Agent 动笔前读取，写完跑本地 CLI 检查，再用 dislop verify 锁死数字无丢失。</p>
+              <h3 data-i18n="surf.w1Title">给 Agent 的写作指南</h3>
+              <p data-i18n="surf.w1Desc">Skill 收录了文稿、网页和文档排版的修改示例，供 Agent 写作时参考。里面只有 Markdown 文件，检查成稿时另用 CLI。</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w2Title">开源本地 CLI、PyPI 包装、stdio MCP 与插件</h3>
-              <p data-i18n="surf.w2Desc">Node.js 20+ 零依赖微内核（npx dislop，或 Python 环境用 uvx dislop / pipx run dislop），内置 17 套模块化规则包（5 core、6 modality、6 genre），支持交互式 dislop fix、本地 stdio MCP（npx --yes --package dislop dislop-mcp，官方 MCP 注册表 io.github.dislop-ai/dislop）与 .dislop.json 分目录覆盖，断网可查文档、HTML、Word、PPT、PDF 和 Git 改动。</p>
+              <h3 data-i18n="surf.w2Title">本地 CLI 和 MCP</h3>
+              <p data-i18n="surf.w2Desc">用 Node.js 20+ 运行 npx dislop check draft.md --no-llm。Python 环境可用 uvx dislop。编辑器接入本地 MCP 时，启动命令填 npx --yes --package dislop dislop-mcp。</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w3Title">官方云端 MCP 与网页工作台</h3>
-              <p data-i18n="surf.w3Desc">在 WorkBuddy、Claude Cowork、Cursor 或编辑器里直连。免登录即可调确定性规则检查（0 额度；文本经 HTTPS 加密传至服务端内存即算即弃，不落盘）；免费登录后每月 30 额度，解锁多模型审校、Word/PPT 原排版改写与云端文风。</p>
+              <h3 data-i18n="surf.w3Title">云端 MCP</h3>
+              <p data-i18n="surf.w3Desc">远程 MCP 会把文本发到服务器。规则检查无需登录，不扣额度。登录后每月有 30 个免费额度，可用于审校和改写。</p>
               <span class="setup-ledger-url">https://dislop.com/mcp</span>
             </li>
           </ol>
@@ -482,11 +479,7 @@
             <button type="button" id="copy-snippet-btn" class="ctrl-btn ctrl-btn-sm is-ink-primary" data-i18n="btn.copy">复制</button>
           </div>
           <pre class="code-pre" id="snippet-panel" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0"><code id="snippet-code"><!-- BUILD:DEFAULT_SNIPPET -->
-# 复制下面这句话发给你的 Agent（自动评估、安装并试跑）：
-请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。
-
-# 装好后日常一句话就能触发全套审校：
-这个 PDF 要 dislop 一轮，包括文案和平面设计
+请读 https://dislop.com/llms.txt，为这个项目配置 dislop。选一个文件在本地试查，先给我看结果，保留原稿。
 <!-- /BUILD:DEFAULT_SNIPPET --></code></pre>
         </div>
       </div>
@@ -609,56 +602,43 @@
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">删掉热词之后，哪些写法读着还像 AI</h2>
-          <p class="section-desc" data-i18n="cases.desc">删掉空话和自嗨黑话之后，模型常换成“不是 A，而是 B”的反转口号，或者写出检查报 0 处问题、读起来仍像推销稿的句子。每组都能在工作台里直接试。</p>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">改稿时，哪些内容该留下</h2>
+          <p class="section-desc" data-i18n="cases.desc">发版说明要说清快了多少。下载页先看按钮能不能用。我们也拿自己的首页试了一次。</p>
         </div>
-        <a href="../cases/copy-contrasts.md" data-i18n="cases.readAll">看全部对照案例（.md）→</a>
+        <a href="../cases/copy-contrasts.md" data-i18n="cases.readAll">更多对照案例（.md）→</a>
       </div>
 
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
         <article class="case-card">
-          <span class="case-kicker">发版简报（去套话 + 核对数字）</span>
-          <h3 class="case-title">清掉寒暄、官话与口号，四个核心指标一个不丢</h3>
-          <div class="case-body">
-            <!-- dislop-ignore-next-line chatbot-artifact -- intentional before-edit case example -->
-            <div class="case-step is-bad"><span class="case-step-label"><span>原稿（AI 寒暄 + 黑话 + 喊口号）</span><span class="case-step-tag">没通过</span></span>好的，以下是 Q4 结算引擎升级说明。值得注意的是，本次以异步化为核心抓手，全面赋能商户体验。峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，一致性达 99.99%。</div>
-            <div class="case-step is-trap"><span class="case-step-label"><span>换了种 AI 味（掉进反转口号）</span><span class="case-step-tag">没通过</span></span>这绝非一次普通升级，而是结算架构的效率跃迁，性能实现数倍提升。</div>
-            <div class="case-step is-good"><span class="case-step-label"><span>改干净（只留动作和真实数字）</span><span class="case-step-tag">通过</span></span>Q4 结算引擎改为全链路异步化后，峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，数据一致性 99.99%。</div>
-          </div>
-          <div class="case-actions">
-            <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="brief">在工作台试一下 ↑</button>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">复制这段分享</button>
-          </div>
-        </article>
+        <span class="case-kicker">发版说明</span>
+        <h3 class="case-title">别把两项指标缩成“快了好几倍”</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">原稿</span>好的，以下是 Q4 结算引擎升级说明。值得注意的是，改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。</div><div class="case-step is-trap"><span class="case-step-label">改过头</span>这不是一次普通的升级，而是结算效率的跃迁。速度快了好几倍。</div><div class="case-step is-good"><span class="case-step-label">修改稿</span>Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。</div><p class="case-note">读者想知道高峰时能处理多少笔交易，以及最慢的那部分请求要等多久。</p></div>
+        <div class="case-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">复制案例</button>
+        </div>
+      </article>
 
         <article class="case-card">
-          <span class="case-kicker">上一版首屏复盘（句式推销味）</span>
-          <h3 class="case-title">检查报 0 处问题，但我们自己上一版首屏照样像 AI</h3>
-          <div class="case-body">
-            <div class="case-step is-bad"><span class="case-step-label"><span>翻车原稿（0 命中，却满屏 AI 味）</span><span class="case-step-tag">没通过</span></span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div>
-            <p class="case-note">毛病不在单个词，在于“三段对称分号推销句 + 假装老校对 + 段尾金句收尾”。这就是为什么单靠脚本标红线不够，必须把写作规矩一起写进 Skill，并在云端叠加深度文风审校。</p>
-            <div class="case-step is-good"><span class="case-step-label"><span>改回人话</span><span class="case-step-tag">通过</span></span>AI 写完的文档、Word、PPT 和网页，经常留着开头寒暄、空话套话、满页字墙或默认紫粉模板。你可以装进本地 Coding Agent 离线运行，也可以在这里切换本地检查与云增强（MCP）模式。</div>
-          </div>
-          <div class="case-actions">
-            <a href="../methodology/brand-and-voice.md" class="ctrl-btn ctrl-btn-sm">看完整复盘 →</a>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">复制这段分享</button>
-          </div>
-        </article>
+        <span class="case-kicker">本站首页</span>
+        <h3 class="case-title">删掉“笔一直在你手里”</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">旧版</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">现版</span>把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。</div><p class="case-note">旧版用了校对员的比喻，却没说贴进来的内部文稿会不会上传。</p></div>
+        <div class="case-actions">
+          <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">看本站自查记录 →</a>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">复制案例</button>
+        </div>
+      </article>
 
         <article class="case-card">
-          <span class="case-kicker">网页与 PPT 模板味</span>
-          <h3 class="case-title">紫粉渐变 + 装饰徽章 + 点不动的空链接</h3>
-          <div class="case-body">
-            <div class="case-step is-bad"><span class="case-step-label"><span>生成式模板原稿</span><span class="case-step-tag">没通过</span></span><code>from-indigo via-purple to-pink</code> 渐变标题 + <code>AI 强力驱动</code> 徽章 + <code>href=&quot;#&quot;</code> 假下载按钮。</div>
-            <div class="case-step is-good"><span class="case-step-label"><span>改干净</span><span class="case-step-tag">通过</span></span>纯色纸面和 1px 分界线、去掉装饰徽章、按钮接上真实报告路径 <code>./report.html</code>。</div>
-            <p class="case-note">同一套引擎也能直接读 .pptx，挑出单页字墙（&gt; 280 字）、要点超过 6 条、文字自动缩排和空泛标题。</p>
-          </div>
-          <div class="case-actions">
-            <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui-chrome">在工作台试一下 ↑</button>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">复制这段分享</button>
-          </div>
-        </article>
+        <span class="case-kicker">网页链接</span>
+        <h3 class="case-title">先让下载按钮能打开报告</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">原稿</span>按钮写着“下载完整报告”，地址却是 <code>href="#"</code>。点击只会回到页首。</div><div class="case-step is-good"><span class="case-step-label">修改稿</span>把地址改为 <code>href="./report.html"</code>，去掉没有依据的“零幻觉保证”。</div><p class="case-note">示例假设报告在同一目录。换成你的文件后，再点一次确认能打开。配色可以保留。</p></div>
+        <div class="case-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">复制案例</button>
+        </div>
+      </article>
       </div>
       <!-- dislop-quote-end -->
     </section>
@@ -667,89 +647,77 @@
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">命令行门禁、自动修补、网页与 PPT 实录</h2>
-          <p class="section-desc" data-i18n="demos.desc">基于 v1.3.6 真实引擎离线录制，点击画面可定格查看细节。</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">看 dislop 怎样检查文件</h2>
+          <p class="section-desc" data-i18n="demos.desc">演示根据 dislop v1.3.6 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="选择演示场景" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">命令行门禁</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">自动修补与守恒</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">网页去模板</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">Word / PPT</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">命令行检查</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">改稿核对</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">网页</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">幻灯片</span></button>
         </div>
 
         <div class="demos-grid">
-        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check" data-demo-ver="v3" data-demo-hydrated="1">
+        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="cli-check" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../assets/demos/cli-check-zh-v3-poster.png" data-demo-poster="cli-check">
-                <source type="image/webp" srcset="../assets/demos/cli-check-zh-v3.webp" data-demo-webp="cli-check">
-                <img src="../assets/demos/cli-check-zh-v3.gif" alt="dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="cli-check">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
+              poster="../assets/demos/cli-check-zh-v3-poster.png" src="../assets/demos/cli-check-zh-v3.mp4">
+              <a href="../assets/demos/cli-check-zh-v3.mp4">删掉寒暄后再查一次</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c2Title">命令行门禁：确定性硬伤拦 CI，建议不阻塞</strong>
+              <strong class="demo-cap-title" id="caption-cli-check" data-i18n="demos.c2Title">删掉寒暄后再查一次</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">本地跑 dislop check --no-llm，硬伤（Defect: error）直接返回退出码 1 卡住 CI，文风建议（Suggestion）始终退出码 0 不误杀。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">稿子里留着对话开场白，命令返回 1。删掉这句再查，仍有一条措辞建议，退出码已变为 0。</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-fix-verify" data-demo-card="fix-verify" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-fix-verify" data-demo-card="fix-verify" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="fix-verify" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="../assets/demos/fix-verify-zh-v3-poster.png" data-demo-poster="fix-verify">
-                <source type="image/webp" data-lazy-srcset="../assets/demos/fix-verify-zh-v3.webp" data-demo-webp="fix-verify">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="../assets/demos/fix-verify-zh-v3.gif" alt="dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="fix-verify">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
+              poster="../assets/demos/fix-verify-zh-v3-poster.png" src="../assets/demos/fix-verify-zh-v3.mp4">
+              <a href="../assets/demos/fix-verify-zh-v3.mp4">改稿把 8 次重试写成了 3 次</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c3Title">自动修补与事实闸门：一键剥壳，漏掉数字立刻报警</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">改稿把 8 次重试写成了 3 次</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c3Desc">先用 dislop fix --auto 清掉寒暄壳与空话，再用 dislop verify 比对改稿前后：少掉任何数字或被改错都会直接返回 FAIL（退出码 1）。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c3Desc">先用 dislop fix --auto 删掉寒暄。随后一版改稿把重试上限写错了，还漏了 42 ms 的中位等待时间。dislop verify 标出了这两处变化。</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="ui-slop" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="../assets/demos/ui-slop-zh-v3-poster.png" data-demo-poster="ui-slop">
-                <source type="image/webp" data-lazy-srcset="../assets/demos/ui-slop-zh-v3.webp" data-demo-webp="ui-slop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="../assets/demos/ui-slop-zh-v3.gif" alt="网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-ui-slop"
+              poster="../assets/demos/ui-slop-zh-v3-poster.png" src="../assets/demos/ui-slop-zh-v3.mp4">
+              <a href="../assets/demos/ui-slop-zh-v3.mp4">点了按钮，报告却打不开</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c4Title">网页与组件：清掉默认紫粉模板和死按钮</strong>
+              <strong class="demo-cap-title" id="caption-ui-slop" data-i18n="demos.c4Title">点了按钮，报告却打不开</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c4Desc">直接扫 HTML/CSS/JSX 里的渐变标题、装饰徽章、胶囊堆叠和 href=&quot;#&quot; 假按钮，退回干净可用的界面。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c4Desc">“18 ms”是查询耗时，读者却点不开压测报告。把链接从 # 改成 ./report.html，配色可以保留。</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="deck-office" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="../assets/demos/deck-office-zh-v3-poster.png" data-demo-poster="deck-office">
-                <source type="image/webp" data-lazy-srcset="../assets/demos/deck-office-zh-v3.webp" data-demo-webp="deck-office">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="../assets/demos/deck-office-zh-v3.gif" alt="dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙和 68% 缩排后改为结论页" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-deck-office"
+              poster="../assets/demos/deck-office-zh-v3-poster.png" src="../assets/demos/deck-office-zh-v3.mp4">
+              <a href="../assets/demos/deck-office-zh-v3.mp4">PowerPoint 把字号缩到了 68%</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c5Title">Word / PPT 检查：揪出裸星号、字墙与自动缩字</strong>
+              <strong class="demo-cap-title" id="caption-deck-office" data-i18n="demos.c5Title">PowerPoint 把字号缩到了 68%</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c5Desc">直接解包 .pptx 检查未渲染的 Markdown 加粗星号、单页字墙与 68% 自动缩字，再改回结论先行的干净页。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c5Desc">幻灯片上还留着未渲染的 Markdown 星号。改稿把几组数字拆到不同页面，正文不用再缩小。</span>
           </figcaption>
         </figure>
         </div>
@@ -761,7 +729,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" data-i18n="cov.title">支持哪些文件，哪些还查不了</h2>
-          <p class="section-desc" data-i18n="cov.desc">能查的和还没做的都写明白。损坏或读不出来的文档会直接报跳过，不会显示成 0 问题。</p>
+          <p class="section-desc" data-i18n="cov.desc">读不出的文件会标为跳过。文字是否遮挡、图表是否缺失，还要打开成品看。</p>
         </div>
         <a href="../index.md" data-i18n="cov.readMd">看纯文本说明（.md）→</a>
       </div>
@@ -780,31 +748,31 @@
             <tr>
               <td><strong data-i18n="cov.r1Name">文稿与研发文档</strong></td>
               <td><code>.md</code>, <code>.mdx</code>, <code>.txt</code></td>
-              <td data-i18n="cov.r1Scope">开头寒暄、未填占位符、公文黑话、“不是 A，而是 B”套句、三段分号推销句、自问自答、五连逗号句、同构句首、句长齐平空话、PR 摘要复读与浅层复盘归因。</td>
+              <td data-i18n="cov.r1Scope">遗留的对话、未填字段和套话。可按发版说明、故障复盘、随笔等文体选用额外规则。</td>
               <td data-i18n="status.live">可用</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r2Name">Word 和 PPT</strong></td>
               <td><code>.docx</code>, <code>.pptx</code></td>
-              <td data-i18n="cov.r2Scope">贴进文档没渲染的 Markdown 星号、正文套话、PPT 单页字墙、要点超过 6 条、文字自动缩得太小、空泛标题（如“背景”“概述”）与连续 4 页同版式。</td>
+              <td data-i18n="cov.r2Scope">未渲染的 Markdown 标记、单页文字过多、为塞进文本框而自动缩小的字号。</td>
               <td data-i18n="status.live">可用</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r4Name">网页与组件</strong></td>
               <td><code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.tsx</code></td>
-              <td data-i18n="cov.r4Scope">点不动的空链接和占位按钮、默认紫粉渐变、满屏胶囊标签、三层套盒、把提示词口号印成装饰徽章。</td>
+              <td data-i18n="cov.r4Scope">没有目标地址的链接、未说明原因的禁用按钮。重复徽章和装饰渐变只作文风建议。</td>
               <td data-i18n="status.live">可用</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r5Name">Git 改动与 PR</strong></td>
               <td><code>--changed</code>, <code>--since</code></td>
-              <td data-i18n="cov.r5Scope">只查本次改过的或 --since &lt;ref&gt; 变动文件，拦住残留寒暄、占位符和文字/页面里的 AI 味，支持 SARIF 2.1.0。代码语法树检查还没做。</td>
+              <td data-i18n="cov.r5Scope">用 --changed 检查本地改动，或用 --since &lt;ref&gt; 和指定版本比较。支持导出 SARIF 2.1.0 用于代码评审。</td>
               <td data-i18n="status.partial">改动检查可用，AST 未做</td>
             </tr>
             <tr>
-              <td><strong data-i18n="cov.r6Name">个人文风、本地小模型与 3 档路由</strong></td>
+              <td><strong data-i18n="cov.r6Name">个人文风与模型选择</strong></td>
               <td><code>voice</code>, <code>Ollama</code>, <code>MCP</code></td>
-              <td data-i18n="cov.r6Scope">CLI 与工作台支持离线个人文风（dislop voice）、可选 Ollama 本地小模型（dislop model pull）、自有密钥（--engine byok），以及登录后通过官方云端 MCP 做多模型审校。</td>
+              <td data-i18n="cov.r6Scope">在本机用 dislop voice 分析文风，用 dislop model pull 下载 Ollama 模型。远程审校可用自己的密钥（--engine byok），也可登录云端 MCP。</td>
               <td data-i18n="status.live">可用</td>
             </tr>
           </tbody>
@@ -816,8 +784,8 @@
     <section id="rules" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="rules.title">内置规则明细与在线筛选</h2>
-          <p class="section-desc" data-i18n="rules.desc">平时不需要背规则，直接交给 Agent 或贴进工作台就行。想逐条查判断依据、看正反例或者点「试试 ↑」加载单条规则时，展开下面这张表。</p>
+          <h2 class="section-title" data-i18n="rules.title">浏览工作台规则</h2>
+          <p class="section-desc" data-i18n="rules.desc">按文件类型筛选，展开一条规则就能看正反例。工作台使用浏览器版规则，结果可能和 CLI 不同。</p>
         </div>
         <a href="../llms-full.txt" data-i18n="rules.readCases">单文件拉取全部规则（llms-full.txt）→</a>
       </div>
@@ -1740,7 +1708,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" id="pricing-heading" data-i18n="price.title">本地工具永久免费，云端审校按额度计费</h2>
-          <p class="section-desc" data-i18n="price.desc">Skill、CLI 和规则库按 Apache-2.0 开源，离线运行不上传。云端审校、改写和远程 MCP 登录后使用，免费版每月 30 额度，付费版模型接口不拿你的稿子训练。</p>
+          <p class="section-desc" data-i18n="price.desc">本地规则可离线运行。远程 MCP 的规则检查免登录，会把文本发到服务器。使用云端审校和改写需登录，每月有 30 个免费额度。</p>
         </div>
         <a href="./guides/anti-slop-skill-benchmark/" id="pricing-bench-link" data-i18n="price.benchLink">看 30 样本实测对比 →</a>
       </div>
@@ -1755,8 +1723,8 @@
           <ul class="pricing-list">
             <li data-i18n="price.t1F1">纯文档 Agent Skill（不含脚本）、Node.js 零依赖 CLI 与本地 stdio MCP（Apache-2.0）</li>
             <li data-i18n="price.t1F2">全量内置 17 套模块化规则包（5 core、6 modality、6 genre），离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF</li>
-            <li data-i18n="price.t1F3">双轨 CI 门禁（Defect vs Suggestion）、.dislop.json 分目录覆盖、事实核验（verify）、本地 Ollama 与个人文风（回合结束钩子默认关闭）</li>
-            <li data-i18n="price.t1F4">零联网零上传；开发者也可配自有密钥（BYOK）或通过 dislop/sdk 自定义插件包</li>
+            <li data-i18n="price.t1F3">可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。</li>
+            <li data-i18n="price.t1F4">本地规则可以离线运行。选择远程模型时，文本会发给相应服务。</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
             <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">安装 Skill / CLI ↑</a>
@@ -1768,7 +1736,7 @@
             <h3 data-i18n="price.t2Name">云端免费版（远程 MCP）</h3>
             <span class="pricing-amount" data-i18n="price.t2Price">$0 · 30 额度 / 月</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t2Sub">支持邮箱验证码、GitHub 或 Google 一键登录，免密码免绑卡，立即在网页工作台或远程 MCP 使用。</p>
+          <p class="pricing-sub" data-i18n="price.t2Sub">用邮箱验证码、GitHub 或 Google 登录，不用绑卡。工作台和远程 MCP 共用额度。</p>
           <ul class="pricing-list">
             <li data-i18n="price.t2F1">直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）</li>
             <li data-i18n="price.t2F2">云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法</li>
@@ -1859,7 +1827,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" data-i18n="awesome.title">去 AI 味工具清单：核验过的工具、规范与论文</h2>
-          <p class="section-desc" data-i18n="awesome.desc">除了 dislop 自己，我们也维护了一份按场景整理的去 AI 味资源索引，包含 Vale、Impeccable 等常用工具、中英文写作规范、代码 PR 治理规则和实证论文。全部链接在 2026-11-21 逐条核过一遍。</p>
+          <p class="section-desc" data-i18n="awesome.desc">查文稿可以从 Vale 开始，查网页设计可以看 Impeccable。清单也收录中英文写作规范、代码评审规则和研究论文。链接上次核对于 2026-11-21。</p>
         </div>
         <a href="./awesome/" data-i18n="awesome.openFull">打开完整清单 →</a>
       </div>
@@ -1973,7 +1941,7 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="#top"><img src="../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span data-i18n="footer.selfAudit">这个页面自己也跑过 dislop check site/，0 处问题。</span>
+        <span data-i18n="footer.selfAudit">本站用 dislop check site/ 自查，示例另做人工复核。</span>
         <span data-i18n="footer.agentHint">给 Agent 读的话，从 <a href="../llms.txt">/llms.txt</a> 开始。</span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">
@@ -2017,5 +1985,6 @@
     </div>
   </div>
   <script type="module" src="../app.js"></script>
+  <script type="module" src="../demo-player.js"></script>
 </body>
 </html>

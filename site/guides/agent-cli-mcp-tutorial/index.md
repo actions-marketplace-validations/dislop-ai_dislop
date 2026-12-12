@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions
 
-> The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline `dislop check` CLI locally or on files changed in a PR (`--since`). For office agents without local shells, connect `https://dislop.com/mcp`.
+> Use the Skill for drafting guidance. Run `dislop check` locally on a file, or add `--since origin/main` to check the files changed in a pull request. Remote MCP sends submitted text to `https://dislop.com/mcp`.
 
 Open-source maintainers have moved from complaining about AI slop to shutting down intake channels: Ghostty added `AI_POLICY.md` requiring pre-approved issues and tool disclosure, tldraw began auto-closing external PRs in January 2026, and CodeRabbit found AI-generated PRs carry roughly 1.7x more issues than human PRs.
 

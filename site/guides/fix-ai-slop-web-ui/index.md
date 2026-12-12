@@ -1,24 +1,24 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons
 
-> AI-generated web UIs look interchangeable when they fall back on purple-pink gradients, pill-badge walls, 3-level nested cards, fake macOS window dots, and dead href='#' buttons. Replace template chrome with 1px structural grids, clear type hierarchy, and deterministic HTML/CSS linting.
+> Click the report link first. If it leads to the top of the page, fix the address. Keep a gradient or a status badge if the text stays legible and the badge helps readers find a status.
 
-Ask a coding agent to scaffold a landing page or admin dashboard, and eight times out of ten you get the same template. It puts blurred purple orbs on the background, adds gradient hero text, draws fake macOS window dots above pastel icon cards, and wires `"Get Started"` to `href="#"`.
+The example below promises a report. Its link points to `#`, so a click takes the reader back to the top of the page. Removing the gradient would leave that problem untouched.
 
-That convergence is why design skills like Anthropic's `frontend-design` (198,134 stars) and `pbakaus/impeccable` (114,155 stars) gained rapid adoption. Fixing it does not require rewriting your stack—it requires catching template habits automatically before merge.
+The example assumes `report.html` sits beside the page. Open the link after editing. If the report is missing, remove the link until the file is available.
 
-## 1. Seven UI defects that scream "generated template"
+## 1. Seven UI patterns to check
 
 | Rule ID | What appears in code | Why it hurts users | Clean fix |
 |---|---|---|---|
 | `ui-dead-control` | `<a href="#">Download</a>` or unexplained `<button disabled>` | Hard functional bug; users click controls that go nowhere | Wire real destinations or remove unbuilt actions |
-| `ui-ai-gradient` | `from-indigo-500 via-purple-500 to-pink-500` clipped text | Instantly marks a generic SaaS template and lowers contrast | Use crisp solid ink and reserve a single brand accent |
+| `ui-ai-gradient` | `from-indigo-500 via-purple-500 to-pink-500` clipped text | Text can lose contrast against part of the background | Use crisp solid ink and reserve a single brand accent |
 | `ui-pill-soup` | 7+ `rounded-full` pill tags stacked on one card | Drowns out the one status badge users actually need | Format routine metadata as plain `·`-separated text |
 | `ui-box-in-box` | Three nested `border rounded-xl p-4` wrappers | Eats mobile viewport width with repetitive padding | Use alignment, whitespace, or single `1px` dividers |
 | `ui-prompt-echo-badge` | Eyebrow stickers saying `"AI-Powered · Zero Hallucination"` | Echoes marketing prompt slogans instead of product function | Name the concrete behavior (`"Runs offline locally"`) |
@@ -31,15 +31,14 @@ That convergence is why design skills like Anthropic's `frontend-design` (198,13
 bad:
 <div class="border rounded-xl p-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
   <span class="rounded-full px-3 py-1">AI-Powered · Zero Hallucination</span>
-  <h3>🚀 Blazing Fast Audits</h3>
-  <a href="#">Download Report</a>
+  <h3>🚀 Blazing Fast Audits · Local check report</h3>
+  <a href="#">Open report</a>
 </div>
 
 good:
 <section class="surface-sheet">
-  <span class="section-meta">Local offline engine</span>
-  <h3>50ms checks with zero uploads</h3>
-  <a href="./report.html">Download report</a>
+  <h3>Local check report</h3>
+  <a href="./report.html">Open report</a>
 </section>
 ```
 

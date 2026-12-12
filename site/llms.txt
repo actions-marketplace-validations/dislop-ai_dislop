@@ -1,11 +1,11 @@
 # dislop
 
-> Cutting AI slop is real productivity. Pluggable Editorial & Artifact Linter (`v1.3.6`, Node.js 20+ Micro-Kernel, 17 modular Packs across 5 core / 6 modality / 6 genre incl. `tech-doc`, `essay`, `en/genre/social-post`, `zh/genre/wechat-im`, offline PDF/HTML/OOXML checks, Dual-Track Defect/Suggestion CI gates, Fact Gate, and 90 curated anti-slop tools) for coding agents, office agents, and human writers.
+> dislop `v1.3.6` checks drafts, web pages, Word documents, PowerPoint slides and PDFs. Run the CLI locally with Node.js 20+ to keep files on your machine. Remote MCP sends text to the server.
 
 ## Quick Start & Agent Setup
 1. Evaluate: inspect host (Claude Code, Codex, Cursor, Gemini CLI, or web) and deliverables; pick Skill, CLI, or MCP via [Tools & Setup](https://dislop.com/tools/index.md).
 2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies, also via PyPI `uvx dislop` / `pipx run dislop`; agent hooks are off by default); Local stdio MCP `npx --yes --package dislop dislop-mcp`; Remote MCP `https://dislop.com/mcp` (`io.github.dislop-ai/dislop`, 0-credit check without login).
-3. First check: `npx --yes dislop demo` for a 3-second local showcase, or `npx --yes dislop check <path> --no-llm --format agent` before final delivery (add `--genre tech-doc|essay|social-post|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
+3. First check: `npx --yes dislop demo` for a local example, or `npx --yes dislop check <path> --no-llm --format agent` before final delivery (add `--genre tech-doc|essay|social-post|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
 
 ## Start by task
 - [Brief](https://dislop.com/tasks/business-doc.md): AI artifacts, `en/core/prose`, and `en/genre/tech-doc` rules.

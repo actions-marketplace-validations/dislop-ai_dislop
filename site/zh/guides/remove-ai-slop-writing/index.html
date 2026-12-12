@@ -43,7 +43,7 @@
       "description": "为什么只禁“抓手”“赋能”会把文章改成“不是 A，而是 B”反转腔，以及如何用四步删除测试写出干净的中文工作文档与长文。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -160,13 +160,13 @@
           <h1 class="lead-heading" style="max-width:30ch;">中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话</h1>
           <div class="article-meta">
             <span>写作与改稿</span>
-            <span>更新于 2026-12-06</span>
+            <span>更新于 2026-12-12</span>
             <span>7 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">先说结论</div>
-            <p>单靠拉黑禁用词会让大模型换上“不是 A，而是 B”、四字排比串、三段分号句和结尾升华金句。把文字写回人话的关键是“删除测试”：每次只动标出来的一小段，只留下有主体、动作、数字或边界的信息。</p>
+            <p>试着删掉标出的半句话，再看读者少知道了什么。期限、上限和例外都要留。合同里几条义务分别写明同一主体，方便单独引用，也可以照原文保留。</p>
           </div>
         </header>
 
@@ -183,7 +183,7 @@
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>问题类型</th><th>表面看着没违规，实际长这样</th><th>为什么还是 AI 味</th></tr></thead><tbody>
 <tr><td><strong>“不是 A，而是 B”反转句</strong></td><td><code>这不是一次架构调整，而是研发效率的跃迁。</code></td><td>否定一个没人质疑的稻草人，再接空洞大词</td></tr>
 <tr><td><strong>四字排比串</strong></td><td><code>具备精准高效、安全可靠、灵活易用的特点。</code></td><td>三个四字形容词凑齐节奏，不交代具体指标</td></tr>
-<tr><td><strong>三段分号推销句</strong></td><td><code>前端校验输入；后端拆进队列；监控追踪超时。</code></td><td>把三个动作绑成工整排比，像广告宣传单</td></tr>
+<tr><td><strong>三段分号推销句</strong></td><td><code>前端校验输入；后端拆进队列；监控追踪超时。</code></td><td>三个动作各有用途，按执行顺序写就可以保留</td></tr>
 <tr><td><strong>段尾金句与道德升华</strong></td><td><code>工具只是起点，真正的护城河一直在团队手里。</code></td><td>非要在结尾写一句供人截图的抽象总结</td></tr>
 </tbody></table></div>
 
@@ -194,40 +194,32 @@
 <p>参考航空与技术写作规范 <code>ASD-STE100</code> 的原则（一句只说一件事、同一概念不来回换词），我们把改稿拆成四步，每步只动有问题的局部：</p>
 
 <ol>
-<li><strong>先清交付硬伤</strong>：删掉开头的寒暄套话、没填的占位括号和无根据的“研究表明/数据显示”。</li>
-<li><strong>对标出的句子做删除测试</strong>：假设把这半句划掉，读者会少知道哪个事实、动作、人名、时间或边界？</li>
+<li>删掉对话开场白。遇到占位符，先查原始材料，缺数据就写明缺什么。</li>
+<li>把标出的半句话遮住读一遍。如果读者没少知道任何事，就删掉它。</li>
+<li>逐条核对主体、期限和例外。两条规定都写“借阅人”，单独摘录时也能看出谁承担义务，保留重复更清楚。</li>
+<li>再用 <code>dislop check</code> 查一遍，用 <code>dislop verify</code> 对照改动。遇到条件变化，回原稿读完整句。</li>
 </ol>
 
-<p>- 如果少不了任何信息，<strong>直接删掉，不要找近义词替换</strong>。 - 如果确实少了关键结果，把抽象词换成具体指标和动作主体。</p>
-
-<ol>
-<li><strong>打破工整排比与固定句首</strong>：如果连续三段都用相同句式开头（例如连续三段“通过……，实现了……”），合并成有因果关系的普通段落；把三段分号句拆成长短交错的平实句子。</li>
-<li><strong>改完再复检一次</strong>：确认没有为了“写得精炼”把旧黑话换成“不是……而是……”或三字短句口号。</li>
-</ol>
-
-<p>看一组实际研发上线文档的改稿过程：</p>
+<p>下面这份网关上线说明已经给出了单节点压测结果和超时条件。改稿只用原稿里有的数字。</p>
 
 <!-- dislop-quote-start -->
-<pre><code class="language-text">bad:  值得注意的是，本次网关改造以多级熔断为重要抓手，具备安全可靠、精准高效、灵活易用的特性，为高并发业务提供坚实支撑。
+<pre><code class="language-text">bad:  值得注意的是，新网关会按错误率自动熔断，单节点压测达到 8,000 QPS，上游超时 2 秒自动降级，具备安全可靠、精准高效、灵活易用的特性。
 trap: 本次网关改造不是一次简单升级，而是稳定性的底气：安全可靠，高并发无忧。
-good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,000 QPS，上游超时 2 秒自动降级。</code></pre>
+good: 新网关按错误率自动熔断，上游超时 2 秒自动降级。单节点压测达到 8,000 QPS。</code></pre>
 <!-- dislop-quote-end -->
 
-<figure class="guide-demo" data-demo-card="workbench-live" data-demo-prefix="../../../" data-demo-lang="zh" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="workbench-live">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="workbench-live" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/demos/workbench-live-zh-v3-poster.png" data-demo-poster="workbench-live">
-                <source type="image/webp" srcset="../../../assets/demos/workbench-live-zh-v3.webp" data-demo-webp="workbench-live">
-                <img src="../../../assets/demos/workbench-live-zh-v3.gif" alt="dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异" width="1140" height="640" loading="lazy" decoding="async" data-demo-gif="workbench-live">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
+              poster="../../../assets/demos/workbench-live-zh-v3-poster.png" src="../../../assets/demos/workbench-live-zh-v3.mp4">
+              <a href="../../../assets/demos/workbench-live-zh-v3.mp4">改稿后，适用条件还在吗</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">浏览器工作台：零上传本地检查</strong>
+              <strong class="demo-cap-title" id="caption-workbench-live">改稿后，适用条件还在吗</strong>
             </div>
-            <span class="demo-cap-desc">直接在当前浏览器标签页内贴稿，切换样本并对照硬伤（Defect）与建议（Suggestion）批注，原稿不上传服务器。</span>
+            <span class="demo-cap-desc">对照两版稿子，确认导出时间仍是最长 12 分钟，适用范围仍是超过 500,000 行的工作区。</span>
           </figcaption>
         </figure>
 
@@ -248,21 +240,18 @@ good: 本次网关增加了按错误率自动熔断，单节点压测支撑 8,00
 npx --yes dislop fix draft.md --auto --no-llm
 npx --yes dislop verify --git HEAD draft.md</code></pre>
 
-<figure class="guide-demo" data-demo-card="fix-verify" data-demo-prefix="../../../" data-demo-lang="zh" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="fix-verify">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="fix-verify" aria-pressed="false" aria-label="暂停画面">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/demos/fix-verify-zh-v3-poster.png" data-demo-poster="fix-verify">
-                <source type="image/webp" srcset="../../../assets/demos/fix-verify-zh-v3.webp" data-demo-webp="fix-verify">
-                <img src="../../../assets/demos/fix-verify-zh-v3.gif" alt="dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="fix-verify">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
+              poster="../../../assets/demos/fix-verify-zh-v3-poster.png" src="../../../assets/demos/fix-verify-zh-v3.mp4">
+              <a href="../../../assets/demos/fix-verify-zh-v3.mp4">改稿把 8 次重试写成了 3 次</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">自动修补与事实闸门：漏掉数字立刻报警</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify">改稿把 8 次重试写成了 3 次</strong>
             </div>
-            <span class="demo-cap-desc">dislop fix --auto 单轮清掉寒暄壳与空话，dislop verify 在改稿漏掉或改错数字时直接返回退出码 1。</span>
+            <span class="demo-cap-desc">先用 dislop fix --auto 删掉寒暄。随后一版改稿把重试上限写错了，还漏了 42 ms 的中位等待时间。dislop verify 标出了这两处变化。</span>
           </figcaption>
         </figure>
 <h2 id="faq">常见问题</h2>
@@ -361,5 +350,6 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
   </div>
   <script defer src="../../../static-ui.js"></script>
 
+  <script type="module" src="../../../demo-player.js"></script>
 </body>
 </html>

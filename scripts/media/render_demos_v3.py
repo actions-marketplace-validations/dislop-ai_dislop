@@ -7,6 +7,7 @@ real CLI) and renders seven bilingual scenes into site/assets/demos/:
 
     <slug>-<lang>-v3.webp, <slug>-<lang>-v3.gif, <slug>-<lang>-v3-poster.png
 
+The interactive site also uses MP4 for seeking and frame-accurate pauses.
 The GIF and poster of every rendered scene are mirrored byte-for-byte into
 assets/demos/ for the READMEs. `multimodal-tour` is a composite: it replays the
 captured `cli-check/draft`, `ui-slop/dirty`, and `deck-office/dirty` steps
@@ -1749,6 +1750,15 @@ def encode_webp(groups: list[tuple[Path, int]], out: Path, lossless: bool, q: in
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def encode_video(webp: Path) -> None:
+    # Keep the source timeline, including the hold on the last result.
+    subprocess.run([
+        "ffmpeg", "-y", "-v", "error", "-i", str(webp),
+        "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", "15",
+        "-preset", "slow", "-movflags", "+faststart", str(webp.with_suffix(".mp4")),
+    ], check=True)
+
+
 def save_poster(src: Path, out: Path) -> None:
     from PIL import Image
 
@@ -1846,6 +1856,8 @@ def render_one(browser, cap: Captures, slug: str, lang: str, sheets: Path | None
                 mode = f"lossy-q{q}"
                 if out_webp.stat().st_size <= WEBP_BUDGET:
                     break
+        if slug != "multimodal-tour":
+            encode_video(out_webp)
         encode_gif(groups, out_gif, tmp)
         save_poster(poster_src, out_poster)
         # README copies (GIF + poster) stay byte-identical to the site copies

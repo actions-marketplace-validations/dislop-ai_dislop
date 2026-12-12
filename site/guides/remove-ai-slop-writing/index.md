@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # How to Remove AI Slop From Writing Without Triggering Second-Order Clichés
 
-> Banning stock words alone forces LLMs to swap buzzwords for second-order templates like 'Not X, but Y' slogans, three-word staccato chains, and moralizing endings. Replace clichés by running the Deletion Test on flagged spans and re-checking after edits.
+> Try deleting the phrase you flagged. If a reader loses a deadline, a limit or an exception, put it back. A contract may need the same term in every clause so each one can stand alone.
 
 Ask an LLM to rewrite a draft without stock words like `delve` or `leverage`, and it usually drops those tokens right away—then hands back a dramatic slogan instead:
 
@@ -25,24 +25,22 @@ Community skills such as `blader/humanizer` (71,724 stars) and `hardikpandya/sto
 |---|---|---|
 | **Negation pivot** | `"This isn't just a linter — it's delivery confidence."` | Delete the negation setup; state what the tool checks |
 | **Staccato slogan run** | `"Signals drop. Photos vanish. Audits stall."` | Merge into one plain sentence explaining cause and limit |
-| **3-part semicolon pitch** | `"Validates on input; queues slow jobs; tracks timeouts."` | Break symmetry into plain clauses with uneven lengths |
+| **3-part semicolon pitch** | `"Validates on input; queues slow jobs; tracks timeouts."` | Keep the sequence if each step documents a different action |
 | **Moralizing ending** | `"Ultimately, tools matter less than the discipline behind them."` | Stop on the final concrete measurement or action |
 
 ## 2. The four-step Deletion Test
 
 Grounded in plain-writing standards—`ASD-STE100`, `Digital.gov Plain Language`, `GOV.UK Style Guide`, and `Google Technical Writing`—use this edit loop instead of synonym swapping:
 
-1. **Strip hard leftovers first**: Remove chat greetings, unfilled `[TODO]` brackets, and unverified claims such as `"studies show"` without a source.
-2. **Run the Deletion Test on flagged spans**: Ask what concrete actor, mechanism, number, or boundary disappears if the flagged phrase is deleted.
-   - If nothing disappears, delete the span completely.
-   - If a real claim disappears, replace the abstract adjective with the measured fact.
-3. **Vary paragraph openings and sentence length**: If three paragraphs in a row open with the same gerund skeleton (`"By standardizing..."`, `"By automating..."`, `"By surfacing..."`), collapse them into direct active statements.
-4. **Re-check after editing**: Run `dislop check` again to make sure your cleanup didn't introduce a negation pivot or staccato slogan.
+1. Remove leftover chat replies. Fill missing fields from the source or mark what is still unknown.
+2. Read the sentence without the flagged phrase. Cut it if the reader loses no information.
+3. Keep repeated terms when they identify the same party in separate clauses. Check each deadline and exception against the original.
+4. Run `dislop check` again and use `dislop verify` to compare the edit with the source. Read any changed condition in context.
 
-Here is a real edit cycle on a field-sync note:
+In this example the draft gives both the storage limit and the condition for syncing. The shorter version loses that condition.
 
 ```text
-bad:  Signals drop. Photos vanish. Audits stall. It is worth noting that offline sync is a game-changer that unlocks seamless resilience for 120 inspection photos.
+bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
 trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```

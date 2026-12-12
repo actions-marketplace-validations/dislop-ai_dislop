@@ -1,13 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks
 
-> AI slop is unreviewed, low-signal machine output driven by statistical averaging. Beyond banned words like 'delve' and 'tapestry', it shows up as 'Not X, but Y' contrast slogans, purple-pink SaaS web templates, dense PowerPoint word walls, and stray chatbot greetings.
+> In a release note, “a game-changer” tells readers little about a long export. “Up to 12 minutes for workspaces above 500,000 rows” tells them when to wait. Here are similar examples in writing, web pages and slides.
 
 Open an unedited draft from an LLM and you rarely see broken grammar. Instead, you see the same smooth filler, the same contrast slogans, and the same purple-gradient hero cards across completely unrelated projects. Developers and editors call this **AI slop**.
 

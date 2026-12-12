@@ -43,7 +43,7 @@
       "description": "How to catch and replace the 7 most common AI-generated frontend templates—purple gradients, pill walls, nested boxes, and href='#' dead buttons—before shipping.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -158,27 +158,27 @@
           <h1 class="lead-heading" style="max-width:30ch;">Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons</h1>
           <div class="article-meta">
             <span>UI &amp; Visual Craft</span>
-            <span>Updated 2026-12-06</span>
+            <span>Updated 2026-12-12</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>AI-generated web UIs look interchangeable when they fall back on purple-pink gradients, pill-badge walls, 3-level nested cards, fake macOS window dots, and dead href='#' buttons. Replace template chrome with 1px structural grids, clear type hierarchy, and deterministic HTML/CSS linting.</p>
+            <p>Click the report link first. If it leads to the top of the page, fix the address. Keep a gradient or a status badge if the text stays legible and the badge helps readers find a status.</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>Ask a coding agent to scaffold a landing page or admin dashboard, and eight times out of ten you get the same template. It puts blurred purple orbs on the background, adds gradient hero text, draws fake macOS window dots above pastel icon cards, and wires <code>&quot;Get Started&quot;</code> to <code>href=&quot;#&quot;</code>.</p>
+<p>The example below promises a report. Its link points to <code>#</code>, so a click takes the reader back to the top of the page. Removing the gradient would leave that problem untouched.</p>
 
-<p>That convergence is why design skills like Anthropic's <code>frontend-design</code> (198,134 stars) and <code>pbakaus/impeccable</code> (114,155 stars) gained rapid adoption. Fixing it does not require rewriting your stack—it requires catching template habits automatically before merge.</p>
+<p>The example assumes <code>report.html</code> sits beside the page. Open the link after editing. If the report is missing, remove the link until the file is available.</p>
 
-<h2 id="1-seven-ui-defects-that-scream-generated-template">1. Seven UI defects that scream &quot;generated template&quot;</h2>
+<h2 id="1-seven-ui-defects-that-scream-generated-template">1. Seven UI patterns to check</h2>
 
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>Rule ID</th><th>What appears in code</th><th>Why it hurts users</th><th>Clean fix</th></tr></thead><tbody>
 <tr><td><code>ui-dead-control</code></td><td><code>&lt;a href=&quot;#&quot;&gt;Download&lt;/a&gt;</code> or unexplained <code>&lt;button disabled&gt;</code></td><td>Hard functional bug; users click controls that go nowhere</td><td>Wire real destinations or remove unbuilt actions</td></tr>
-<tr><td><code>ui-ai-gradient</code></td><td><code>from-indigo-500 via-purple-500 to-pink-500</code> clipped text</td><td>Instantly marks a generic SaaS template and lowers contrast</td><td>Use crisp solid ink and reserve a single brand accent</td></tr>
+<tr><td><code>ui-ai-gradient</code></td><td><code>from-indigo-500 via-purple-500 to-pink-500</code> clipped text</td><td>Text can lose contrast against part of the background</td><td>Use crisp solid ink and reserve a single brand accent</td></tr>
 <tr><td><code>ui-pill-soup</code></td><td>7+ <code>rounded-full</code> pill tags stacked on one card</td><td>Drowns out the one status badge users actually need</td><td>Format routine metadata as plain <code>·</code>-separated text</td></tr>
 <tr><td><code>ui-box-in-box</code></td><td>Three nested <code>border rounded-xl p-4</code> wrappers</td><td>Eats mobile viewport width with repetitive padding</td><td>Use alignment, whitespace, or single <code>1px</code> dividers</td></tr>
 <tr><td><code>ui-prompt-echo-badge</code></td><td>Eyebrow stickers saying <code>&quot;AI-Powered · Zero Hallucination&quot;</code></td><td>Echoes marketing prompt slogans instead of product function</td><td>Name the concrete behavior (<code>&quot;Runs offline locally&quot;</code>)</td></tr>
@@ -192,35 +192,31 @@
 <pre><code class="language-text">bad:
 &lt;div class=&quot;border rounded-xl p-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500&quot;&gt;
   &lt;span class=&quot;rounded-full px-3 py-1&quot;&gt;AI-Powered · Zero Hallucination&lt;/span&gt;
-  &lt;h3&gt;🚀 Blazing Fast Audits&lt;/h3&gt;
-  &lt;a href=&quot;#&quot;&gt;Download Report&lt;/a&gt;
+  &lt;h3&gt;🚀 Blazing Fast Audits · Local check report&lt;/h3&gt;
+  &lt;a href=&quot;#&quot;&gt;Open report&lt;/a&gt;
 &lt;/div&gt;
 
 good:
 &lt;section class=&quot;surface-sheet&quot;&gt;
-  &lt;span class=&quot;section-meta&quot;&gt;Local offline engine&lt;/span&gt;
-  &lt;h3&gt;50ms checks with zero uploads&lt;/h3&gt;
-  &lt;a href=&quot;./report.html&quot;&gt;Download report&lt;/a&gt;
+  &lt;h3&gt;Local check report&lt;/h3&gt;
+  &lt;a href=&quot;./report.html&quot;&gt;Open report&lt;/a&gt;
 &lt;/section&gt;</code></pre>
 <!-- dislop-quote-end -->
 
 <p>For inline <code>&lt;svg&gt;</code> diagrams, check two additional failure modes: large canvases missing an explicit <code>viewBox</code> (which clip on mobile) and overlapping <code>&lt;text&gt;</code> coordinates.</p>
 
-<figure class="guide-demo" data-demo-card="ui-slop" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="ui-slop">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="ui-slop" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/ui-slop-en-v3-poster.png" data-demo-poster="ui-slop">
-                <source type="image/webp" srcset="../../assets/demos/ui-slop-en-v3.webp" data-demo-webp="ui-slop">
-                <img src="../../assets/demos/ui-slop-en-v3.gif" alt="Web UI audit flagging purple-pink gradients, pill soup, prompt-echo badges, and dead href='#' buttons before switching to a 1px paper sheet" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-ui-slop"
+              poster="../../assets/demos/ui-slop-en-v3-poster.png" src="../../assets/demos/ui-slop-en-v3.mp4">
+              <a href="../../assets/demos/ui-slop-en-v3.mp4">The report link goes nowhere</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Web UI check: strip gradients and dead links</strong>
+              <strong class="demo-cap-title" id="caption-ui-slop">The report link goes nowhere</strong>
             </div>
-            <span class="demo-cap-desc">Flags purple-pink gradients, prompt-echo badges, pill walls, and dead href='#' links while keeping the 18 ms latency metric.</span>
+            <span class="demo-cap-desc">The page claims a query takes 18 ms, but the report link points to #. The edit links to ./report.html so readers can check the benchmark.</span>
           </figcaption>
         </figure>
 
@@ -290,7 +286,7 @@ good:
         <aside class="toc-rail" aria-label="On this page">
           <h2 class="toc-rail-title">On this page</h2>
           <ol>
-            <li><a href="#1-seven-ui-defects-that-scream-generated-template">1. Seven UI defects that scream &quot;generated template&quot;</a></li>
+            <li><a href="#1-seven-ui-defects-that-scream-generated-template">1. Seven UI patterns to check</a></li>
             <li><a href="#2-before-and-after-markup">2. Before and after markup</a></li>
             <li><a href="#3-keep-pages-grounded-without-heavy-frameworks">3. Keep pages grounded without heavy frameworks</a></li>
           </ol>
@@ -332,5 +328,6 @@ good:
   </div>
   <script defer src="../../static-ui.js"></script>
 
+  <script type="module" src="../../demo-player.js"></script>
 </body>
 </html>

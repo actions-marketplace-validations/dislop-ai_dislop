@@ -93,7 +93,7 @@ Atomic card: [negation-pivot-frame.md](../rules/negation-pivot-frame.md)
 - CLI (v1.3.6): EN and ZH examples deterministic · `en/core/prose/staccato-slogan-run` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ```text
-bad:  Signals drop. Photos vanish. Audits stall. Offline sync keeps all 120 inspection photos queued locally.
+bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
 trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```

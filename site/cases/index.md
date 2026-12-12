@@ -3,8 +3,8 @@ content-type: reference-data
 version: 1.3.6
 ---
 
-# Cases & Specimens
+# Editing examples
 
-- [Copy & Structural Contrasts (`bad -> trap -> good`)](./copy-contrasts.md): Selected rule exemplars across business briefs, literary essays, Office/PDF, and Web UI, plus positive S1/S2 prose specimens.
-- [Repository Self-Dogfooding Audit](./dogfood-audit.md): Raw AI-sounding pitch copy vs. plain `dislop` copy verified at 0 findings.
+- [Copy & Structural Contrasts (`bad -> trap -> good`)](./copy-contrasts.md): See how revisions affect claims, deadlines and links.
+- [How we checked this site](./dogfood-audit.md) shows what the automated check missed.
 - [Non-Mainstream Design & Print References](./ui-specimens.md): 31 verified typography, independent print, editorial, and academic references (checked 2026-11-21).

@@ -1,44 +1,43 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-12-06
+updated: 2026-12-12
 version: 1.3.6
 ---
 
 # Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮
 
-> AI 写的网页一眼像模板，主要是因为“紫粉霓虹渐变 + 满屏胶囊标签 + 框套框 + 假窗口三点 + 点不动的 href="#" 按钮”。改回干净工程界面的做法是用 1px 细线网格、单色字体层次和确定性静态检查。
+> 先点一下“查看报告”。如果点完只回到页首，就要修链接。渐变色和状态标签可以保留，重点看文字能否读清、标签能否帮人找到所需的信息。
 
-让 Coding Agent 从零搭一个官网或控制台，十次里有八次会吐出同一套界面：黑底或纯白底上面飘着紫粉光晕球、大字号紫粉渐变标题、假装是 macOS 窗口的红黄绿三点、三张一模一样的马卡龙图标卡片，以及点下去毫无反应的 `href="#"` 按钮。
+下面这张卡片请读者查看完整报告，链接却只填了 `#`。即使把渐变和徽章全删了，读者点完还是回到页首。
 
-Anthropic 官方的 `frontend-design`（198,134 星）和 `pbakaus/impeccable`（114,155 星）之所以在开发者社区流行，就是因为大家已经看腻了这套默认的“AI SaaS 模板脸”。
+示例假设报告 `report.html` 和网页放在同一目录。改完要点开看一遍。报告还没准备好，就先拿掉入口。
 
-## 1. 最先暴露“AI 写的” 7 个页面特征
+## 1. 检查网页时可以先看这 7 处
 
 | 规则 ID | 页面里长什么样 | 为什么影响使用 | 干净改法 |
 |---|---|---|---|
 | `ui-dead-control` | `<a href="#">下载报告</a>` 或空按钮、莫名 `disabled` | 属于功能硬伤，点不动会让用户以为页面坏了 | 接上真实链接/交互，没做的功能直接删掉按钮 |
-| `ui-ai-gradient` | `from-indigo-500 via-purple-500 to-pink-500` 文字渐变 | 强烈预设模板味，还经常压低对比度 | 退回高对比度实色正文，只在品牌局部留单一强调色 |
+| `ui-ai-gradient` | `from-indigo-500 via-purple-500 to-pink-500` 文字渐变 | 渐变中有一段可能和背景太接近，导致文字难读 | 退回高对比度实色正文，只在品牌局部留单一强调色 |
 | `ui-pill-soup` | 一张卡片里挤 8 个 `rounded-full` 胶囊徽章 | 视觉噪音大，真正重要的状态反而看不出 | 普通属性写成 ` · ` 分隔的轻文本，只保留 1 个异常状态标签 |
 | `ui-box-in-box` | 连续三层 `border rounded-xl p-6` 套盒子 | 挤窄移动端有效宽度，层层边框像套娃 | 用 `1px` 细线网格、对齐和背景明度阶梯分层次 |
 | `ui-prompt-echo-badge` | 页面印着 `AI 强力驱动` `零幻觉保证` 标牌 | 把写给模型的口号印到用户界面上，没说具体功能 | 改成实际动作或边界说明，如“本地离线运行 · 不上传” |
 | `ui-glow-blob-chrome` | `blur-3xl` 霓虹光晕球和闪烁 `animate-ping` 圆点 | 干扰阅读，增加 GPU 合成开销 | 去掉无功能光晕，用静态结构留白代替 |
 | `ui-template-card-grid` | `01`/`02`/`03` 编号眉题 + 假窗口三点 + 通用 Emoji 图标 | 每一行都要贴火箭和闪电，结构高度雷同 | 用直接的小标题和真实截屏/交互样本取代假窗口和 Emoji |
 
-## 2. 一组真实代码改法对照
+## 2. 修复报告链接的示例
 
 ```text
 bad:
 <div class="border rounded-xl p-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
   <span class="rounded-full px-3 py-1">AI 强力驱动</span>
-  <h3>🚀 极速上线</h3>
+  <h3>🚀 极速上线 · 本地检查报告</h3>
   <a href="#">查看完整报告</a>
 </div>
 
 good:
 <section class="surface-sheet">
-  <span class="section-meta">本地离线检查</span>
-  <h3>50 毫秒完成本地检查</h3>
+  <h3>本地检查报告</h3>
   <a href="./report.html">查看完整报告</a>
 </section>
 ```

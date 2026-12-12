@@ -71,48 +71,43 @@ const I18N = {
     "lead.strike": "好的，以下是为您润色后的版本。",
     "lead.title": "去 AI 味才是真正的生产力！",
     "lead.sub":
-      "专用的 AI 味检查工具。在文档、网页、Word/PPT 和 PDF 发出前，标出开头寒暄、空话套话、反转口号和默认紫粉模板。一行命令接进主流 Agent 与编辑器，默认纯本地运行。",
-    "lead.promptLabel": "发给 Agent · 自动评估与安装",
+      "把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。",
+    "lead.promptLabel": "让 Agent 安装",
     "lead.promptText":
-      "请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。",
+      "请读 https://dislop.com/llms.txt，为这个项目配置 dislop。选一个文件在本地试查，先给我看结果，保留原稿。",
     "lead.copyPromptBtn": "复制发给 Agent",
-    "lead.dailyLabel": "装好后日常一句",
-    "lead.dailyPrompt": "这个 PDF 要 dislop 一轮，包括文案和平面设计",
+    "lead.dailyLabel": "用 PDF 试一次",
+    "lead.dailyPrompt": "用 dislop 检查这份 PDF，再逐页查看有没有文字被截断。",
     "lead.dailyNote":
-      "离线 CLI 查文案、链接与密度 → 逐页渲染审平面版式 → dislop verify 核对数字与链接。",
-    "lead.cta": "在工作台试一段 ↓",
-    "lead.installBtn": "装进 Agent 或编辑器",
+      "命令行检查文字和链接。排版要看渲染后的页面。",
+    "lead.cta": "试查一段 ↓",
+    "lead.installBtn": "接入写作工具",
 
     "hp.tabBad": "改前",
     "hp.tabTrap": "换了种 AI 味",
     "hp.tabGood": "改后",
-    "hp.meta": "当前标签页本地预览 · 0 上传",
-    "hp.openWb": "在下面工作台打开 ↓",
+    "hp.meta": "在当前标签页检查",
+    "hp.openWb": "在工作台编辑 ↓",
 
-    "cases.title": "删掉热词之后，哪些写法读着还像 AI",
+    "cases.title": "改稿时，哪些内容该留下",
     "cases.desc":
-      "删掉空话和自嗨黑话之后，模型常换成“不是 A，而是 B”的反转口号，或者写出检查报 0 处问题、读起来仍像推销稿的句子。每组都能在工作台里直接试。",
-    "cases.readAll": "看全部对照案例（.md）→",
+      "发版说明要说清快了多少。下载页先看按钮能不能用。我们也拿自己的首页试了一次。",
+    "cases.readAll": "更多对照案例（.md）→",
 
-    "demos.title": "命令行门禁、自动修补、网页与 PPT 实录",
-    "demos.desc": "基于 v1.3.6 真实引擎离线录制，点击画面可定格查看细节。",
-    "demos.tab2": "命令行门禁",
-    "demos.tab3": "自动修补与守恒",
-    "demos.tab4": "网页去模板",
-    "demos.tab5": "Word / PPT",
-    "demos.tab6": "Agent + CI",
-    "demos.c2Title": "命令行门禁：确定性硬伤拦 CI，建议不阻塞",
-    "demos.c2Desc": "本地跑 dislop check --no-llm，硬伤（Defect: error）直接返回退出码 1 卡住 CI，文风建议（Suggestion）始终退出码 0 不误杀。",
-    "demos.c3Title": "自动修补与事实闸门：一键剥壳，漏掉数字立刻报警",
-    "demos.c3Desc": "先用 dislop fix --auto 清掉寒暄壳与空话，再用 dislop verify 比对改稿前后：少掉任何数字或被改错都会直接返回 FAIL（退出码 1）。",
-    "demos.c4Title": "网页与组件：清掉默认紫粉模板和死按钮",
-    "demos.c4Desc": "直接扫 HTML/CSS/JSX 里的渐变标题、装饰徽章、胶囊堆叠和 href=\"#\" 假按钮，退回干净可用的界面。",
-    "demos.c5Title": "Word / PPT 检查：揪出裸星号、字墙与自动缩字",
-    "demos.c5Desc": "直接解包 .pptx 检查未渲染的 Markdown 加粗星号、单页字墙与 68% 自动缩字，再改回结论先行的干净页。",
-    "demos.c6Title": "编码 Agent + CI 闭环：回合结束钩子与增量门禁",
-    "demos.c6Desc": "配置 dislop init --hooks claude 后，用 --since origin/main --genre tech-doc 拦下 PR 寒暄硬伤，自动修补复检退出码 0。",
-    "demos.pause": "暂停画面",
-    "demos.play": "继续播放",
+    "demos.title": "看 dislop 怎样检查文件",
+    "demos.desc": "演示根据 dislop v1.3.6 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
+    "demos.tab2": "命令行检查",
+    "demos.tab3": "改稿核对",
+    "demos.tab4": "网页",
+    "demos.tab5": "幻灯片",
+    "demos.c2Title": "删掉寒暄后再查一次",
+    "demos.c2Desc": "稿子里留着对话开场白，命令返回 1。删掉这句再查，仍有一条措辞建议，退出码已变为 0。",
+    "demos.c3Title": "改稿把 8 次重试写成了 3 次",
+    "demos.c3Desc": "先用 dislop fix --auto 删掉寒暄。随后一版改稿把重试上限写错了，还漏了 42 ms 的中位等待时间。dislop verify 标出了这两处变化。",
+    "demos.c4Title": "点了按钮，报告却打不开",
+    "demos.c4Desc": "“18 ms”是查询耗时，读者却点不开压测报告。把链接从 # 改成 ./report.html，配色可以保留。",
+    "demos.c5Title": "PowerPoint 把字号缩到了 68%",
+    "demos.c5Desc": "幻灯片上还留着未渲染的 Markdown 星号。改稿把几组数字拆到不同页面，正文不用再缩小。",
 
     "wb.heading": "工作台",
     "wb.srcExample": "示例",
@@ -166,7 +161,7 @@ const I18N = {
     "wb.modeEdit": "编辑正文",
     "wb.pasteOwn": "我的草稿",
     "wb.applyClean": "改后",
-    "wb.tryTrap": "换了种 AI 味",
+    "wb.tryTrap": "改过头",
     "wb.reset": "还原",
     "wb.voiceTitle": "4 轴节奏与细节体检",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
@@ -177,16 +172,16 @@ const I18N = {
     "legend.error": "红实线：硬伤（Defect）",
     "legend.warn": "蓝虚线：建议（套话与模板味）",
 
-    "surf.title": "接入方式：纯文档 Skill、本地 CLI 与云端 MCP",
+    "surf.title": "接入 dislop",
     "surf.desc":
-      "按你手上的工具选一种，每种都有能直接复制的配置。",
+      "根据稿件能否上传选择检查方式。私有文档可以直接用本地命令行。",
     "surf.readTools": "完整接入文档（.md）→",
-    "surf.w1Title": "纯文档 Agent Skill",
-    "surf.w1Desc": "按文体整理的写作、界面与 PDF 版式避坑卡，不带脚本。装进 Claude Code、Codex、Cursor、Antigravity、Gemini CLI 或 CodeBuddy / WorkBuddy，Agent 动笔前读取，写完跑本地 CLI 检查，再用 dislop verify 锁死数字无丢失。",
-    "surf.w2Title": "开源本地 CLI、PyPI 包装、stdio MCP 与插件",
-    "surf.w2Desc": "Node.js 20+ 零依赖微内核（npx dislop，或 Python 环境用 uvx dislop / pipx run dislop），内置 17 套模块化规则包（5 core、6 modality、6 genre），支持交互式 dislop fix、本地 stdio MCP（npx --yes --package dislop dislop-mcp，官方 MCP 注册表 io.github.dislop-ai/dislop）与 .dislop.json 分目录覆盖，断网可查文档、HTML、Word、PPT、PDF 和 Git 改动。",
-    "surf.w3Title": "官方云端 MCP 与网页工作台",
-    "surf.w3Desc": "在 WorkBuddy、Claude Cowork、Cursor 或编辑器里直连。免登录即可调确定性规则检查（0 额度；文本经 HTTPS 加密传至服务端内存即算即弃，不落盘）；免费登录后每月 30 额度，解锁多模型审校、Word/PPT 原排版改写与云端文风。",
+    "surf.w1Title": "给 Agent 的写作指南",
+    "surf.w1Desc": "Skill 收录了文稿、网页和文档排版的修改示例，供 Agent 写作时参考。里面只有 Markdown 文件，检查成稿时另用 CLI。",
+    "surf.w2Title": "本地 CLI 和 MCP",
+    "surf.w2Desc": "用 Node.js 20+ 运行 npx dislop check draft.md --no-llm。Python 环境可用 uvx dislop。编辑器接入本地 MCP 时，启动命令填 npx --yes --package dislop dislop-mcp。",
+    "surf.w3Title": "云端 MCP",
+    "surf.w3Desc": "远程 MCP 会把文本发到服务器。规则检查无需登录，不扣额度。登录后每月有 30 个免费额度，可用于审校和改写。",
     "snip.prompt": "发给 Agent",
     "snip.cloud": "云端 MCP",
     "snip.plugin": "插件",
@@ -195,19 +190,19 @@ const I18N = {
 
     "price.title": "本地工具永久免费，云端审校按额度计费",
     "price.desc":
-      "Skill、CLI 和规则库按 Apache-2.0 开源，离线运行不上传。云端审校、改写和远程 MCP 登录后使用，免费版每月 30 额度，付费版模型接口不拿你的稿子训练。",
+      "本地规则可离线运行。远程 MCP 的规则检查免登录，会把文本发到服务器。使用云端审校和改写需登录，每月有 30 个免费额度。",
     "price.benchLink": "看 30 样本实测对比 →",
     "price.t1Name": "开源本地（Skill + CLI + SDK）",
     "price.t1Price": "$0 · 永久免费",
     "price.t1Sub": "适合稿子不能上传的场景，比如内网和私有仓库。代码和规则都开源。",
     "price.t1F1": "纯文档 Agent Skill（不含脚本）、Node.js 零依赖 CLI 与本地 stdio MCP（Apache-2.0）",
     "price.t1F2": "全量内置 17 套模块化规则包（5 core、6 modality、6 genre），离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF",
-    "price.t1F3": "双轨 CI 门禁（Defect vs Suggestion）、.dislop.json 分目录覆盖、事实核验（verify）、本地 Ollama 与个人文风（回合结束钩子默认关闭）",
-    "price.t1F4": "零联网零上传；开发者也可配自有密钥（BYOK）或通过 dislop/sdk 自定义插件包",
+    "price.t1F3": "可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。",
+    "price.t1F4": "本地规则可以离线运行。选择远程模型时，文本会发给相应服务。",
     "price.t1Cta": "安装 Skill / CLI ↑",
     "price.t2Name": "云端免费版（远程 MCP）",
     "price.t2Price": "$0 · 30 额度 / 月",
-    "price.t2Sub": "支持邮箱验证码、GitHub 或 Google 一键登录，免密码免绑卡，立即在网页工作台或远程 MCP 使用。",
+    "price.t2Sub": "用邮箱验证码、GitHub 或 Google 登录，不用绑卡。工作台和远程 MCP 共用额度。",
     "price.t2F1": "直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）",
     "price.t2F2": "云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法",
     "price.t2F3": "云增强改写（2 额度）：自动改写后复检，核对原稿数字与限定词",
@@ -256,7 +251,7 @@ const I18N = {
 
     "awesome.title": "去 AI 味工具清单：核验过的工具、规范与论文",
     "awesome.desc":
-      "除了 dislop 自己，我们也维护了一份按场景整理的去 AI 味资源索引，包含 Vale、Impeccable 等常用工具、中英文写作规范、代码 PR 治理规则和实证论文。全部链接在 2026-11-21 逐条核过一遍。",
+      "查文稿可以从 Vale 开始，查网页设计可以看 Impeccable。清单也收录中英文写作规范、代码评审规则和研究论文。链接上次核对于 2026-11-21。",
     "awesome.openFull": "打开完整清单 →",
     "awesome.ecoTitle": "按用途筛选，也可以直接给 Agent 读",
     "awesome.ecoDesc": "按写作、网页、代码、研究分类筛选，或者只看能本地自动检查的工具。AI 检测器和规避工具单独放在最下面做对照。",
@@ -309,29 +304,29 @@ const I18N = {
     "share.issueCta": "投稿案例 / 工具",
 
     "cov.title": "支持哪些文件，哪些还查不了",
-    "cov.desc": "能查的和还没做的都写明白。损坏或读不出来的文档会直接报跳过，不会显示成 0 问题。",
+    "cov.desc": "读不出的文件会标为跳过。文字是否遮挡、图表是否缺失，还要打开成品看。",
     "cov.readMd": "看纯文本说明（.md）→",
     "cov.colTarget": "文件类型",
     "cov.colFormat": "扩展名",
     "cov.colScope": "查什么",
     "cov.colStatus": "现状",
     "cov.r1Name": "文稿与研发文档",
-    "cov.r1Scope": "开头寒暄、未填占位符、公文黑话、“不是 A，而是 B”套句、三段分号推销句、自问自答、五连逗号句、同构句首、句长齐平空话、PR 摘要复读与浅层复盘归因。",
+    "cov.r1Scope": "遗留的对话、未填字段和套话。可按发版说明、故障复盘、随笔等文体选用额外规则。",
     "cov.r2Name": "Word 和 PPT",
-    "cov.r2Scope": "贴进文档没渲染的 Markdown 星号、正文套话、PPT 单页字墙、要点超过 6 条、文字自动缩得太小、空泛标题（如“背景”“概述”）与连续 4 页同版式。",
+    "cov.r2Scope": "未渲染的 Markdown 标记、单页文字过多、为塞进文本框而自动缩小的字号。",
     "cov.r4Name": "网页与组件",
-    "cov.r4Scope": "点不动的空链接和占位按钮、默认紫粉渐变、满屏胶囊标签、三层套盒、把提示词口号印成装饰徽章。",
+    "cov.r4Scope": "没有目标地址的链接、未说明原因的禁用按钮。重复徽章和装饰渐变只作文风建议。",
     "cov.r5Name": "Git 改动与 PR",
-    "cov.r5Scope": "只查本次改过的或 --since <ref> 变动文件，拦住残留寒暄、占位符和文字/页面里的 AI 味，支持 SARIF 2.1.0。代码语法树检查还没做。",
-    "cov.r6Name": "个人文风、本地小模型与 3 档路由",
-    "cov.r6Scope": "CLI 与工作台支持离线个人文风（dislop voice）、可选 Ollama 本地小模型（dislop model pull）、自有密钥（--engine byok），以及登录后通过官方云端 MCP 做多模型审校。",
+    "cov.r5Scope": "用 --changed 检查本地改动，或用 --since <ref> 和指定版本比较。支持导出 SARIF 2.1.0 用于代码评审。",
+    "cov.r6Name": "个人文风与模型选择",
+    "cov.r6Scope": "在本机用 dislop voice 分析文风，用 dislop model pull 下载 Ollama 模型。远程审校可用自己的密钥（--engine byok），也可登录云端 MCP。",
     "status.live": "可用",
     "status.partial": "改动检查可用，AST 未做",
     "status.partialVoice": "本地与云端均可用",
     "status.notYet": "还没上线（原型阶段）",
 
-    "rules.title": "内置规则明细与在线筛选",
-    "rules.desc": "平时不需要背规则，直接交给 Agent 或贴进工作台就行。想逐条查判断依据、看正反例或者点「试试 ↑」加载单条规则时，展开下面这张表。",
+    "rules.title": "浏览工作台规则",
+    "rules.desc": "按文件类型筛选，展开一条规则就能看正反例。工作台使用浏览器版规则，结果可能和 CLI 不同。",
     "rules.readCases": "单文件拉取全部规则（llms-full.txt）→",
     "rules.foldTitle": "展开查看内置规则明细与在线筛选",
     "rules.modAll": "全部格式",
@@ -360,7 +355,7 @@ const I18N = {
     "pos.the-type": "中文排印评论，细聊标点挤压、混排细节与出版规范。",
     "pos.arena": "研究者自己攒的视觉线索库：旧印刷、路牌与独立小书。",
 
-    "footer.selfAudit": "这个页面自己也跑过 dislop check site/，0 处问题。",
+    "footer.selfAudit": "本站用 dislop check site/ 自查，示例另做人工复核。",
     "footer.agentHint": "给 Agent 读的话，从 /llms.txt 开始。",
     "footer.guides": "实用指南",
     "footer.awesome": "工具清单",
@@ -393,48 +388,43 @@ const I18N = {
     "lead.strike": "Certainly! Here is your polished draft.",
     "lead.title": "Cutting AI slop is real productivity.",
     "lead.sub":
-      "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.",
-    "lead.promptLabel": "Agent prompt · auto-setup",
+      "Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.",
+    "lead.promptLabel": "Set up with an agent",
     "lead.promptText":
-      "Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.",
+      "Read https://dislop.com/llms.txt. Set up dislop for this project and run a local check on one file. Show me the results before editing.",
     "lead.copyPromptBtn": "Copy for agent",
-    "lead.dailyLabel": "Once installed, just say",
-    "lead.dailyPrompt": "Dislop this PDF — both copy and visual layout.",
+    "lead.dailyLabel": "Example request",
+    "lead.dailyPrompt": "Check this PDF with dislop. Open each page and look for clipped text.",
     "lead.dailyNote":
-      "CLI checks copy, /URI links & density → rendered pages checked for layout → dislop verify checks numbers & links.",
-    "lead.cta": "Try it in the workbench ↓",
-    "lead.installBtn": "Add to your agent or editor",
+      "The CLI reads text and links. Check the layout on the rendered pages.",
+    "lead.cta": "Try a draft ↓",
+    "lead.installBtn": "Set up dislop",
 
     "hp.tabBad": "Before",
     "hp.tabTrap": "Still sounds like AI",
     "hp.tabGood": "After",
-    "hp.meta": "Interactive browser preview · 0 uploads",
-    "hp.openWb": "Open in workbench ↓",
+    "hp.meta": "Checked in this tab",
+    "hp.openWb": "Edit this example ↓",
 
-    "cases.title": "Where cutting buzzwords still leaves AI cadence",
+    "cases.title": "What changed in the edit",
     "cases.desc":
-      "After the buzzwords go, models often fall back on 'Not X, but Y' slogans or pitch cadence that passes basic checks with 0 issues. Each case loads straight into the workbench.",
-    "cases.readAll": "All contrast cases (.md) →",
+      "Compare three edits. The numbers matter in a release note. On a download page, try the link.",
+    "cases.readAll": "More examples (.md) →",
 
-    "demos.title": "Recorded from real files, Fact Gate, HTML, and decks",
-    "demos.desc": "Recorded offline from the v1.3.6 engine. Click any clip to pause on a frame.",
-    "demos.tab2": "CLI gate",
-    "demos.tab3": "Fix & Fact Gate",
-    "demos.tab4": "Web UI",
-    "demos.tab5": "PPTX & DOCX",
-    "demos.tab6": "Agent + CI",
-    "demos.c2Title": "Offline CLI gate: deterministic Defects block CI",
-    "demos.c2Desc": "Runs dislop check --no-llm locally: objective Defect: error returns exit 1 to block CI, while editorial Suggestions always exit 0.",
-    "demos.c3Title": "Safe auto-fix & Fact Gate: strip wrappers, catch dropped metrics",
-    "demos.c3Desc": "dislop fix --auto strips safe wrappers in one pass, and dislop verify blocks drifted rewrites with exit 1 whenever a number or unit disappears.",
-    "demos.c4Title": "Web UI audit: strip gradients & dead controls",
-    "demos.c4Desc": "Flags purple-pink gradients, prompt-echo badges, pill walls, and dead href='#' links before switching to a 1px paper card.",
-    "demos.c5Title": "PPTX & DOCX audit: catch walls & shrunk text",
-    "demos.c5Desc": "Unpacks .pptx slides locally to flag raw Markdown bold syntax, word walls, and 68% autofit shrink before rebuilding a takeaway slide.",
-    "demos.c6Title": "Coding agent + CI loop: Stop hook, diff gate & auto-fix",
-    "demos.c6Desc": "Configures dislop init --hooks claude, gates changed PR files via --since origin/main --genre tech-doc, and passes re-check with exit 0.",
-    "demos.pause": "Pause animation",
-    "demos.play": "Resume animation",
+    "demos.title": "Watch a file go through dislop",
+    "demos.desc": "These clips replay local runs of dislop v1.3.6 on sample files. Pause or scrub to inspect a finding.",
+    "demos.tab2": "CLI check",
+    "demos.tab3": "Check an edit",
+    "demos.tab4": "Web page",
+    "demos.tab5": "Slides",
+    "demos.c2Title": "Remove the greeting and run again",
+    "demos.c2Desc": "The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.",
+    "demos.c3Title": "The edit changed 8 attempts to 3",
+    "demos.c3Desc": "After dislop fix --auto removes the greeting, a rewrite changes the retry limit and drops the 42 ms median wait. dislop verify flags both changes.",
+    "demos.c4Title": "The report link goes nowhere",
+    "demos.c4Desc": "The page claims a query takes 18 ms, but the report link points to #. The edit links to ./report.html so readers can check the benchmark.",
+    "demos.c5Title": "PowerPoint shrank the text to 68%",
+    "demos.c5Desc": "The slide still contains literal ** marks. The revised deck splits the figures across slides so the text fits at its original size.",
 
     "wb.heading": "Workbench",
     "wb.srcExample": "Example",
@@ -488,7 +478,7 @@ const I18N = {
     "wb.modeEdit": "Edit text",
     "wb.pasteOwn": "My draft",
     "wb.applyClean": "After",
-    "wb.tryTrap": "Still sounds like AI",
+    "wb.tryTrap": "Overedited",
     "wb.reset": "Reset",
     "wb.voiceTitle": "4-axis rhythm & detail check",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
@@ -499,40 +489,40 @@ const I18N = {
     "legend.error": "Red solid: Defect",
     "legend.warn": "Blue dashed: Suggestion (cliché / template)",
 
-    "surf.title": "Run dislop as a Skill, local CLI, or Cloud MCP",
+    "surf.title": "Set up dislop",
     "surf.desc":
-      "Pick the one that matches your tools. Each comes with a copy-ready config.",
+      "Choose where to run the check. For private drafts, use the local CLI.",
     "surf.readTools": "Full setup guide (.md) →",
-    "surf.w1Title": "Markdown-only Agent Skill",
-    "surf.w1Desc": "Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, Antigravity, Gemini CLI, or CodeBuddy so the agent reads it before drafting, runs local CLI checks, and locks facts with dislop verify.",
-    "surf.w2Title": "Open-source CLI, PyPI wrapper, stdio MCP & plugins",
-    "surf.w2Desc": "Zero-dependency Node.js 20+ Micro-Kernel (npx dislop, or uvx dislop / pipx run dislop via PyPI) with 17 modular Packs (5 core, 6 modality, 6 genre), interactive dislop fix, local stdio MCP (npx --yes --package dislop dislop-mcp, Official MCP Registry io.github.dislop-ai/dislop), and .dislop.json overrides. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline.",
-    "surf.w3Title": "Official Cloud MCP & web workbench",
-    "surf.w3Desc": "Connect from Claude Cowork, WorkBuddy, Cursor, or your editor. Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored); sign in for 30 free credits/mo to unlock multi-model review, layout-safe Word/PPT rewrites, and synced voice profiles.",
+    "surf.w1Title": "Writing guidance for agents",
+    "surf.w1Desc": "The Skill gives your agent examples for writing, web pages and document layouts. It contains Markdown only. Install the CLI to check files.",
+    "surf.w2Title": "Local CLI and MCP",
+    "surf.w2Desc": "Run npx dislop check draft.md --no-llm with Node.js 20+ or use uvx dislop with Python. For local MCP over stdio, set the command to npx --yes --package dislop dislop-mcp.",
+    "surf.w3Title": "Cloud MCP",
+    "surf.w3Desc": "Remote MCP sends text to the server. Rule checks need no account or credits. Sign in for 30 free credits a month to review or rewrite drafts.",
     "snip.prompt": "Send to Agent",
     "snip.cloud": "Cloud MCP",
     "snip.plugin": "Plugin",
     "snip.localMcp": "Official MCP",
     "snip.cli": "CLI",
 
-    "price.title": "Local tools stay free; cloud review uses credits",
+    "price.title": "Free local checks and cloud pricing",
     "price.desc":
-      "The Skill, CLI, and rules are Apache-2.0 and run offline. Cloud review, rewrites, and remote MCP need a sign-in: 30 free credits a month, and the paid model API does not train on your text.",
+      "Local checks work offline. Remote MCP rule checks send text to the server and require no account. Sign in for cloud review and rewrites with 30 free credits a month.",
     "price.benchLink": "Read 30-draft benchmark →",
     "price.t1Name": "Open Source Local (Skill + CLI + SDK)",
     "price.t1Price": "$0 · Forever free",
     "price.t1Sub": "For drafts that can't leave your machine: offline setups, private repos, and internal docs. All code and rules are open source.",
     "price.t1F1": "Pure-Markdown Agent Skill, zero-dep Node.js CLI & local stdio MCP (Apache-2.0)",
     "price.t1F2": "All 17 modular Packs (5 core, 6 modality, 6 genre) bundled offline for Markdown, HTML/CSS/JSX/SVG, images, DOCX, PPTX & PDF",
-    "price.t1F3": "Dual-Track CI gates (Defect vs. Suggestion), .dislop.json overrides, Fact Gate (verify), Ollama & dislop voice (opt-in Stop hooks off by default)",
-    "price.t1F4": "Zero network by default; bring your own key (BYOK) or build custom Packs via dislop/sdk",
+    "price.t1F3": "Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.",
+    "price.t1F4": "Local checks work offline. A remote model receives text when you choose to use it.",
     "price.t1Cta": "Install Skill / CLI ↑",
     "price.t2Name": "Cloud Free (Remote MCP)",
     "price.t2Price": "$0 · 30 credits / mo",
-    "price.t2Sub": "Sign in with Google, GitHub, or a 6-digit email code—no password or card—for the web workbench and Remote MCP.",
+    "price.t2Sub": "Sign in with Google, GitHub or a 6-digit email code. The workbench and remote MCP share your credits. No card required.",
     "price.t2F1": "Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)",
-    "price.t2F2": "Cloud Review (1 credit): catches pitch cadence, filler, and clichés with concrete edits",
-    "price.t2F3": "Cloud Rewrite (2 credits): plain rewrite that re-checks rules, numbers, and qualifiers",
+    "price.t2F2": "Cloud review costs 1 credit and suggests edits for clichés and filler.",
+    "price.t2F3": "A rewrite costs 2 credits and includes a check for changed numbers and qualifiers.",
     "price.t2F4": "Layout-preserving Word/PPT & voice profiles (2-3 credits): keeps formatting and syncs style to MCP",
     "price.t2Cta": "Sign in below ↓",
     "price.t3Name": "Pro · Credit Packs · Team",
@@ -578,7 +568,7 @@ const I18N = {
 
     "awesome.title": "Awesome Anti-Slop: checked tools, guides, and papers",
     "awesome.desc":
-      "Beyond dislop itself, we maintain a verified directory of anti-slop tools, writing guides, UI rules, PR policies, and papers—including Vale and Impeccable. Every link was checked on 2026-11-21.",
+      "Start with Vale for prose or Impeccable for web design. The directory also lists writing guides, code review policies and research papers. Links last checked on 2026-11-21.",
     "awesome.openFull": "Open full list →",
     "awesome.ecoTitle": "Filter by use case, or feed it to an agent",
     "awesome.ecoDesc": "Filter by writing, web UI, code, or research, or show only tools with automated checks. Detectors and bypass tools are kept separate at the bottom.",
@@ -631,29 +621,29 @@ const I18N = {
     "share.issueCta": "Submit case / tool",
 
     "cov.title": "What it checks, and what it skips",
-    "cov.desc": "Plain status for each file type. Unreadable archives are marked as skipped instead of 0 issues.",
+    "cov.desc": "If a file cannot be read, it is marked as skipped. Check the rendered pages for layout problems.",
     "cov.readMd": "Plain text overview (.md) →",
     "cov.colTarget": "File type",
     "cov.colFormat": "Extensions",
     "cov.colScope": "What gets checked",
     "cov.colStatus": "Status",
     "cov.r1Name": "Docs & engineering specs",
-    "cov.r1Scope": "Chat wrappers, placeholders, buzz-clusters, 'Not X, but Y' frames, 3-part semicolon pitches, rhetorical Q&A, 5-comma chains, flat-cadence filler, PR diff-parrots, and shallow 'human error' root causes.",
+    "cov.r1Scope": "Chat replies, unfilled fields and stock phrases. Optional rules cover release notes, incident reports and essays.",
     "cov.r2Name": "Word & PowerPoint",
-    "cov.r2Scope": "Raw Markdown asterisks pasted from chat, prose clichés, crowded slides, > 6 bullets, shrunk autofit text, process-label headlines, and 4+ monotonous bullet slides.",
+    "cov.r2Scope": "Markdown left as plain text, crowded slides and text shrunk to fit.",
     "cov.r4Name": "Web pages & components",
-    "cov.r4Scope": "Dead href='#' placeholder links, unexplained disabled buttons, purple-pink AI gradients, pill walls, 3-level nested boxes, and prompt-echo badges.",
+    "cov.r4Scope": "Missing link targets and disabled controls. Style suggestions cover repeated badges and decorative gradients.",
     "cov.r5Name": "Git diffs & PRs",
-    "cov.r5Scope": "Checks modified or --since <ref> deliverable files for chat wrappers, placeholders, prose clichés, and UI slop, with SARIF 2.1.0 output. Code AST linting is not built.",
-    "cov.r6Name": "Personal voice, local Ollama & 3-Tier routing",
-    "cov.r6Scope": "The CLI supports offline voice baselines (dislop voice), local Ollama small models (dislop model pull), BYOK (--engine byok), and Official Cloud MCP multi-model review.",
+    "cov.r5Scope": "Use --changed for local changes or --since <ref> for a Git comparison. Export SARIF 2.1.0 for code review.",
+    "cov.r6Name": "Writing style and model options",
+    "cov.r6Scope": "Use dislop voice to analyze writing style locally or dislop model pull to download an Ollama model. For remote review, use your own key (--engine byok) or sign in to cloud MCP.",
     "status.live": "Works now",
     "status.partial": "Diff checks work; no AST",
     "status.partialVoice": "Live offline & cloud",
     "status.notYet": "Not shipped (prototype)",
 
-    "rules.title": "Built-in rules across 17 modular packs",
-    "rules.desc": "You don't need to memorize rules—just hand dislop to your agent or paste into the workbench. Expand the table below whenever you want exact rule details or to test a single rule.",
+    "rules.title": "Browse workbench rules",
+    "rules.desc": "Filter by file type or open a rule to see what triggers it. The workbench uses its own browser rules. CLI results can differ.",
     "rules.readCases": "Single-file rule digest (llms-full.txt) →",
     "rules.foldTitle": "Expand built-in rules and filter online",
     "rules.modAll": "All formats",
@@ -682,7 +672,7 @@ const I18N = {
     "pos.the-type": "Chinese and multilingual typography critique, CJK punctuation mechanics, and editorial layout standards.",
     "pos.arena": "Research-oriented visual channels for archival print, editorial systems, and signage.",
 
-    "footer.selfAudit": "This site passes dislop check site/ with 0 issues.",
+    "footer.selfAudit": "We run dislop check site/ and review the examples by hand.",
     "footer.agentHint": "For agents, start at /llms.txt.",
     "footer.guides": "Guides",
     "footer.awesome": "Awesome list",
@@ -704,60 +694,52 @@ const HERO_PROOF_BY_LANG = {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "本次升级重构了搜索底层逻辑，以增量索引把改价和上下架从凌晨 3 点全量重建压到最多 30 秒生效，显著提升上新效率、持续优化交互体验，类目调整暂走夜间重建。这不是一次简单的提速，而是运营节奏的重塑。详见【待补充】。",
-    trap: "商品搜索已切到增量索引，改价和上下架不用再苦等凌晨 3 点全量重建，最多 30 秒生效（类目调整仍走夜间重建）。这不是一次简单的提速，而是运营节奏的重塑。",
-    good: "商品搜索改成了增量索引：改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建；类目调整仍走夜间重建。",
+    bad: "商品搜索现已启用增量索引。改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。详见【待补充】。",
+    trap: "商品搜索现已启用增量索引。改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。",
+    good: "商品搜索改用增量索引后，改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。",
     badNotes: [
-      { kind: "error", label: "硬伤：", text: "末尾还留着没填完的占位符，发版前补上链接或直接删掉。" },
-      { kind: "warn", label: "建议：", text: "把改动埋进了黑话自嗨、空泛吹捧和“不是……而是……”口号里，全段拆成直白人话。" },
+      { kind: "error", label: "硬伤：", text: "“待补充”还没有链接。发版前补上地址，或删掉这句。" },
+      { kind: "warn", label: "建议：", text: "“运营节奏的重塑”没有说清哪些变更能在 30 秒内生效。保留前面的例外说明。" },
     ],
-    trapVerdict: "没通过：黑话和占位符删了，却留着“不是……而是……”的反转口号。",
-    goodVerdict: "0 处问题。字数砍掉一半，黑话、口号和占位符全清掉，30 秒、凌晨 3 点和例外规则一个没丢。",
+    trapVerdict: "去掉了占位符，末句仍在重复前面的结论。",
+    goodVerdict: "保留了 30 秒的上限，也交代了例外。调整类目仍要等到夜间。",
   },
   en: {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "This release leverages a robust, seamless pipeline to streamline webhook recovery, retrying failed deliveries up to 8 times over 24 hours with exponential backoff before routing unrecovered events to a 14-day dead-letter queue. This isn't just a retry policy — it's peace of mind. [insert docs link]",
-    trap: "Failed webhook deliveries now retry up to 8 times over 24 hours with exponential backoff, and events that still fail wait in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
-    good: "Failed webhook deliveries retry up to 8 times over 24 hours with exponential backoff. If the last attempt fails, they stay in a dead-letter queue for 14 days.",
+    bad: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind. [insert docs link]",
+    trap: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
+    good: "Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days.",
     badNotes: [
-      { kind: "error", label: "Defect: ", text: "Unfilled docs placeholder at the end. Add the link or delete the token." },
-      { kind: "warn", label: "Suggestion: ", text: "Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly." },
+      { kind: "error", label: "Defect: ", text: "The docs link is missing. Add the URL or remove the placeholder." },
+      { kind: "warn", label: "Suggestion: ", text: "Cut “peace of mind.” Readers need to know where failed events go." },
     ],
-    trapVerdict: "Rejected: the buzzwords and placeholder are gone, but a 'Not just X — it's Y' slogan took their place.",
-    goodVerdict: "0 issues. Cut nearly in half into two plain sentences, with 8 retries, 24 hours, and 14 days intact.",
+    trapVerdict: "The placeholder is gone. The closing slogan still adds no retry details.",
+    goodVerdict: "The edit keeps the retry limit, the 24-hour window and the 14-day retention period.",
   },
 };
 
-// ---------- Language-Pure Workbench Specimens (8 ZH + 8 EN, ZERO Mixing) ----------
+// ---------- Language-Pure Workbench Specimens (9 per language) ----------
 
 const SPECIMENS_BY_LANG = {
   zh: [
     {
       id: "brief",
       num: "01",
-      label: "汇报与上线说明",
+      label: "工单分级上线说明",
       pack: "business-brief",
       filename: "weekly-report.md",
       modality: "markdown",
       bad: [
         "好的，以下是为您润色后的上线说明：",
         "",
-        "压测延迟数据见【待补充】。",
+        "工单分级后，一线客服首次回复用时最多 45 秒。这不是一次普通的派单优化，而是服务标准线的整体重塑。",
         "",
-        "本次改造给工单分了级，把一线客服首响时间压缩至最多 45 秒。这不是一次普通的派单优化，而是服务标准线的整体重塑。",
+        "压测延迟见【待补充】。",
       ].join("\n"),
-      trap: [
-        "压测延迟待压测签字后补齐。",
-        "",
-        "本次改造重构了工单调度底层逻辑，显著提升处理效率、持续优化协同体验，把一线客服首响时间压缩至最多 45 秒。",
-      ].join("\n"),
-      good: [
-        "压测延迟待压测签字后补齐。",
-        "",
-        "本次改造给工单分了级，一线客服首响时间压缩至最多 45 秒。",
-      ].join("\n"),
+      trap: "工单分级后，一线客服首次回复用时最多 45 秒。这不是一次普通的派单优化，而是客户体验的全面升级。",
+      good: "工单分级后，一线客服首次回复用时最多 45 秒。压测延迟数据尚未提供。",
     },
     {
       id: "eng-postmortem",
@@ -769,7 +751,7 @@ const SPECIMENS_BY_LANG = {
       bad: [
         "本次 PR 旨在通过重构连接池管理逻辑进一步提升整体系统的可维护性。",
         "",
-        "故障单 412：常驻连接上限最多 64，告警延迟阈值 400ms。",
+        "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
         "",
         "根本原因：人为操作不当。",
         "",
@@ -781,13 +763,10 @@ const SPECIMENS_BY_LANG = {
         "故障单 412：常驻连接上限 64，告警延迟阈值 400ms。",
       ].join("\n"),
       good: [
-        "修复重连分支未释放旧句柄导致的连接泄漏。",
+        "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
         "",
-        "故障单 412：常驻连接上限最多 64，告警延迟阈值 400ms。",
-        "",
-        "根本原因：生产迁移脚本缺少库名白名单预检。",
-        "",
-        "- [ ] 给结算接口补齐延迟超阈值自动告警（负责人：李工，周五前合入）",
+        "- [ ] 检查重连后旧连接是否关闭。",
+        "- [ ] 验证延迟超过 400ms 时能否收到告警。",
       ].join("\n"),
     },
     {
@@ -800,7 +779,7 @@ const SPECIMENS_BY_LANG = {
       bad: [
         '<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">',
         '  <div class="blur-3xl rounded-full bg-purple-500/30"></div>',
-        '  <span class="badge">AI 强力驱动</span>',
+        '  <span class="badge">AI 强力驱动 · 零幻觉保证</span>',
         "  <h2>🚀 1.2 秒查完 48 份演示文稿</h2>",
         '  <a href="#">下载完整报告</a>',
         "</div>",
@@ -834,6 +813,8 @@ const SPECIMENS_BY_LANG = {
         "- **赋能**：打磨新客引导体验。",
         "- **闭环**：建立周度追踪看板。",
         "- **沉淀**：形成标准化方法论。",
+        "",
+        "季度记录：老客月留存率从 72% 升至 81%。首次配置耗时从 24 分钟降到 8 分钟。",
       ].join("\n"),
       trap: [
         "## 客户留存全面跃迁阶段性进展汇报",
@@ -842,30 +823,34 @@ const SPECIMENS_BY_LANG = {
         "- **抓手**：持续打造增长飞轮。",
       ].join("\n"),
       good: [
-        "## Q3 老客月留存从 72% 升至 81%",
+        "## 第三季度老客月留存率从 72% 升至 81%",
         "",
-        "- 注册后 48 小时内加配首条规则的团队，次月续费率高出 19 个百分点。",
-        "- 客服把配置指导缩成 3 步清单后，首次配置耗时从 24 分钟降到 8 分钟。",
+        "首次配置耗时从 24 分钟降到 8 分钟。",
       ].join("\n"),
     },
     {
       id: "stealth-vapor",
       num: "05",
-      label: "表面像真话的空话",
+      label: "缺少依据的进展汇报",
       pack: "business-brief",
       filename: "stealth-vapor.md",
       modality: "markdown",
+      notes: {
+        bad: "最后一句有上周和本周的超时工单数。前两段没有解释这些变化。",
+        trap: "改稿删掉了两周的工单数，只剩下对沟通效率的评价。",
+        good: "保留工单数和启用日期。仅凭两周的数据，还不能断定超时减少是新流程的功劳。",
+      },
       bad: [
         "在当今快速变化的数字环境中，这一流程的推进往往能够为团队带来稳步提升的协作体验，并在很大程度上促进整体效能的持续优化。",
         "",
         "与此同时，相关团队能够更加平稳有序地推进日常协作，为后续项目落地奠定更加坚实的基础，在潜移默化中提升整体交付稳定性。",
+        "",
+        "周一启用工单分流表。上周有 42 条工单超时，本周有 7 条。",
       ].join("\n"),
       trap: [
         "新流程上线后，团队沟通效率迈上了新台阶。跨部门合作正迎来前所未有的新气象，各项工作在有条不紊中持续向好。",
       ].join("\n"),
-      good: [
-        "周一改用新的工单分流表后，客服把超时工单从 42 条压到 7 条。后端张工今天下午 4 点前把重试上限从 5 次调成 2 次，下周再看一周报警数。",
-      ].join("\n"),
+      good: "周一启用了工单分流表。上周有 42 条工单超时，本周有 7 条。",
     },
     {
       id: "essay",
@@ -877,7 +862,7 @@ const SPECIMENS_BY_LANG = {
       bad: [
         "冬至那天下了初雪,院子里的腊梅开了 3 朵;香气一直飘到走廊。",
         "",
-        "老周留下的那把旧刨子不是工具，而是手艺人的尊严。",
+        "老周的旧刨子刃口磨窄了一半，松木柄被手汗浸得发亮。这不是一把普通的刨子，而是手艺人的尊严。",
         "",
         "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。",
       ].join("\n"),
@@ -891,7 +876,7 @@ const SPECIMENS_BY_LANG = {
       good: [
         "冬至那天下了初雪，院子里的腊梅开了 3 朵；香气一直飘到走廊。",
         "",
-        "老周留下的那把旧刨子刃口磨窄了一半，松木柄被手汗浸得发亮。",
+        "老周的旧刨子刃口磨窄了一半，松木柄被手汗浸得发亮。",
         "",
         "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。",
       ].join("\n"),
@@ -899,19 +884,13 @@ const SPECIMENS_BY_LANG = {
     {
       id: "reg-external",
       num: "07",
-      label: "对外合规",
+      label: "可用性承诺",
       pack: "regulated-comms",
       filename: "security-brief.md",
       modality: "markdown",
-      bad: [
-        "新备份架构承诺绝对安全与零风险承诺（月度可用性至少 99.95%）。大表导出效率提升数倍。",
-      ].join("\n"),
-      trap: [
-        "新备份架构不是简单存储升级，而是企业数据安全的坚固防线，月度可用性 99.95%。",
-      ].join("\n"),
-      good: [
-        "新备份架构采用同城双活与离线快照，合同承诺月度可用性至少 99.95%。大表导出改为流式分页读取。",
-      ].join("\n"),
+      bad: "合同约定月度可用性至少 99.95%。新备份架构保证绝对安全、零风险。",
+      trap: "这不是一次简单的存储升级，而是企业数据安全的坚固防线。月度可用性为 99.95%。",
+      good: "合同约定月度可用性至少 99.95%。",
     },
     {
       id: "clean-nearmiss",
@@ -934,6 +913,30 @@ const SPECIMENS_BY_LANG = {
         "北京大学、清华大学、复旦大学三校联合公开了这份语料，单次推理平均延迟降至 18 毫秒。",
       ].join("\n"),
     },
+    {
+      id: "loan-terms",
+      num: "09",
+      label: "条款中需要保留的重复",
+      pack: "business-brief",
+      filename: "loan-terms.md",
+      modality: "markdown",
+      notes: {
+        bad: "“借阅人”出现两次，分别交代归还期限和转借限制。两条都可以原样保留。",
+        trap: "“及时”丢掉了“当日闭馆前”的期限。这里没有规则命中，仍要对照原文。",
+        good: "保留两条原文。相同的义务主体用同一个词，期限也能逐条查到。",
+      },
+      bad: [
+        "第一条  借阅人应当在当日闭馆前归还原件。",
+        "",
+        "第二条  借阅人不得将原件转借他人。",
+      ].join("\n"),
+      trap: "借阅人应及时归还原件，不得转借。",
+      good: [
+        "第一条  借阅人应当在当日闭馆前归还原件。",
+        "",
+        "第二条  借阅人不得将原件转借他人。",
+      ].join("\n"),
+    },
   ],
   en: [
     {
@@ -950,16 +953,8 @@ const SPECIMENS_BY_LANG = {
         "",
         "CSV exports finish in up to 12 minutes for accounts above 500,000 rows. This isn't just an export update — it's peace of mind.",
       ].join("\n"),
-      trap: [
-        "p95 latency is pending load-test sign-off.",
-        "",
-        "CSV exports take up to 12 minutes for accounts above 500,000 rows. Queues clear. Charts load. Teams ship.",
-      ].join("\n"),
-      good: [
-        "p95 latency is pending load-test sign-off.",
-        "",
-        "CSV exports take up to 12 minutes for accounts above 500,000 rows.",
-      ].join("\n"),
+      trap: "CSV exports take up to 12 minutes for accounts above 500,000 rows. This isn't just an export update — it's peace of mind.",
+      good: "CSV exports take up to 12 minutes for accounts above 500,000 rows. The p95 latency figure is unavailable.",
     },
     {
       id: "eng-postmortem",
@@ -971,7 +966,7 @@ const SPECIMENS_BY_LANG = {
       bad: [
         "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.",
         "",
-        "Incident 412 context: retry backoff cap up to 8s; checkout alert threshold 400ms.",
+        "Incident 412. Checkout retries after HTTP 503 have an 8s backoff cap. The alert threshold is 400ms.",
         "",
         "Root cause: human error.",
         "",
@@ -983,13 +978,10 @@ const SPECIMENS_BY_LANG = {
         "Incident 412 context: retry backoff cap 8s; checkout alert threshold 400ms.",
       ].join("\n"),
       good: [
-        "Cap retry jitter when upstream returns HTTP 503.",
+        "Incident 412. Checkout retries after HTTP 503 have an 8s backoff cap. The alert threshold is 400ms.",
         "",
-        "Incident 412 context: retry backoff cap up to 8s; checkout alert threshold 400ms.",
-        "",
-        "Root cause: deploy runner skipped schema validation when `--fast` was passed.",
-        "",
-        "- [ ] Wire P99 alert on `checkout-api` (@payments-oncall, Friday).",
+        "- [ ] Test the backoff cap after repeated HTTP 503 responses.",
+        "- [ ] Check that the alert fires when checkout latency exceeds 400ms.",
       ].join("\n"),
     },
     {
@@ -1034,6 +1026,8 @@ const SPECIMENS_BY_LANG = {
         "- Aligned cross-functional priorities across onboarding and account teams.",
         "- Enhanced lifecycle communication touchpoints for mid-market accounts.",
         "- Streamlined internal handoff checklists during quarterly renewals.",
+        "",
+        "Q3 figures. Net retention rose from 88% to 94%. Setup time fell from 24 to 8 minutes.",
       ].join("\n"),
       trap: [
         "## Overview of Retention Roadmap",
@@ -1042,30 +1036,34 @@ const SPECIMENS_BY_LANG = {
         "- **Impact**: Unlocked sustainable quarterly retention.",
       ].join("\n"),
       good: [
-        "## Q3 Net Retention Rose from 88% to 94%",
+        "## Q3 net retention rose from 88% to 94%",
         "",
-        "- Teams finishing setup within 48 hours renew at 96% vs 71% for slower accounts.",
-        "- Cutting onboarding to a 3-step checklist dropped setup time from 24 to 8 minutes.",
+        "Setup time fell from 24 to 8 minutes.",
       ].join("\n"),
     },
     {
       id: "stealth-vapor",
       num: "05",
-      label: "Polite empty prose",
+      label: "Progress update",
       pack: "business-brief",
       filename: "stealth-vapor.md",
       modality: "markdown",
+      notes: {
+        bad: "Only the last paragraph says what changed in triage and how many tickets were measured.",
+        trap: "The revision drops the ticket count and both response times. A style check can miss omissions.",
+        good: "The revision keeps the queue change, sample size and response times. It leaves the cause open.",
+      },
       bad: [
         "This workflow upgrade plays an important role in supporting steady operational progress across distributed teams. By maintaining shared visibility, it helps stakeholders cultivate greater confidence while preserving consistent execution standards.",
         "",
         "Furthermore, structured documentation provides meaningful context for daily reviews and minimizes unexpected friction when additional resources are required.",
+        "",
+        "On Monday we split triage into P0 and P1 queues. Across 312 tickets, first response time fell from 110s to 42s.",
       ].join("\n"),
       trap: [
         "Teams often notice smoother alignment across departments when shared documentation helps everyone focus on steady progress. Rather than isolated assumptions, consistent review habits support long-term visibility across quarterly planning cycles.",
       ].join("\n"),
-      good: [
-        "We split triage into P0 and P1 queues on Monday, cutting first-response time from 110s to 42s across 312 tickets. Next Tuesday @ops-oncall will drop the retry cap from 5 to 2 in `queue.yaml`.",
-      ].join("\n"),
+      good: "On Monday we split triage into P0 and P1 queues. Across 312 tickets, first response time fell from 110s to 42s.",
     },
     {
       id: "essay",
@@ -1085,7 +1083,7 @@ const SPECIMENS_BY_LANG = {
         "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. It wasn't just a crossing — it was a reckoning.",
       ].join("\n"),
       good: [
-        "The brass-rimmed station clock stopped at 4:10 right before the rain, leaving the platform quiet.",
+        "The brass-rimmed station clock stopped at 4:10 right before the rain, leaving the platform quiet and empty.",
         "",
         "At 6:15 a.m., the ferry deck smelled of wet rope and diesel.",
       ].join("\n"),
@@ -1093,19 +1091,15 @@ const SPECIMENS_BY_LANG = {
     {
       id: "reg-external",
       num: "07",
-      label: "Regulated copy",
+      label: "Uptime commitment",
       pack: "regulated-comms",
       filename: "security-brief.md",
       modality: "markdown",
-      bad: [
-        "Our vault architecture is 100% secure with a zero-risk migration (monthly uptime at least 99.95%). Incident triage is 10x faster.",
-      ].join("\n"),
+      bad: "The agreement specifies monthly uptime of at least 99.95%. Our vault is 100% secure with a zero-risk migration.",
       trap: [
         "Our vault architecture isn't just storage — it's enterprise peace of mind with 99.95% monthly uptime.",
       ].join("\n"),
-      good: [
-        "Vault backups use AES-256 encryption at rest with monthly uptime at least 99.95%. Incident triage now indexes trace IDs directly at ingest.",
-      ].join("\n"),
+      good: "The agreement specifies monthly uptime of at least 99.95%.",
     },
     {
       id: "clean-nearmiss",
@@ -1128,6 +1122,30 @@ const SPECIMENS_BY_LANG = {
         "The bug is not in `parser.py`, but in `loader.py` line 42.",
       ].join("\n"),
     },
+    {
+      id: "loan-terms",
+      num: "09",
+      label: "Repetition in loan terms",
+      pack: "business-brief",
+      filename: "loan-terms.md",
+      modality: "markdown",
+      notes: {
+        bad: "Both clauses name the borrower. Repeating the term makes each duty clear when read separately.",
+        trap: "“Promptly” loses the closing time. “Personal use” replaces the ban on lending. Neither change triggers a style rule.",
+        good: "The original wording keeps the exact deadline and the restriction on lending. Both clauses can stand alone.",
+      },
+      bad: [
+        "Section 1. The borrower shall return the originals before closing on the day of checkout.",
+        "",
+        "Section 2. The borrower shall not lend the originals to anyone else.",
+      ].join("\n"),
+      trap: "The borrower shall return the originals promptly and keep them for personal use.",
+      good: [
+        "Section 1. The borrower shall return the originals before closing on the day of checkout.",
+        "",
+        "Section 2. The borrower shall not lend the originals to anyone else.",
+      ].join("\n"),
+    },
   ],
 };
 
@@ -1137,203 +1155,178 @@ const CASES_BY_LANG = {
   zh: [
     {
       id: "doc",
-      kicker: "发版简报（去套话 + 核对数字）",
-      title: "清掉寒暄、官话与口号，四个核心指标一个不丢",
+      kicker: "发版说明",
+      title: "别把两项指标缩成“快了好几倍”",
       steps: [
         {
           cls: "is-bad",
-          label: "原稿（AI 寒暄 + 黑话 + 喊口号）",
-          text: "好的，以下是 Q4 结算引擎升级说明。值得注意的是，本次以异步化为核心抓手，全面赋能商户体验。峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，一致性达 99.99%。",
+          label: "原稿",
+          text: "好的，以下是 Q4 结算引擎升级说明。值得注意的是，改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
         },
         {
           cls: "is-trap",
-          label: "换了种 AI 味（掉进反转口号）",
-          text: "这绝非一次普通升级，而是结算架构的效率跃迁，性能实现数倍提升。",
+          label: "改过头",
+          text: "这不是一次普通的升级，而是结算效率的跃迁。速度快了好几倍。",
         },
         {
           cls: "is-good",
-          label: "改干净（只留动作和真实数字）",
-          text: "Q4 结算引擎改为全链路异步化后，峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，数据一致性 99.99%。",
+          label: "修改稿",
+          text: "Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。",
         },
       ],
       loadSpecimenId: "brief",
-      loadLabel: "在工作台试一下 ↑",
-      shareLabel: "复制这段分享",
-      shareText: [
-        "看一个发版简报去 AI 味对照：",
-        "原稿：好的，以下是 Q4 结算引擎升级说明。值得注意的是，本次以异步化为核心抓手，全面赋能商户体验。峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，一致性达 99.99%。",
-        "换了种 AI 味：这绝非一次普通升级，而是结算架构的效率跃迁，性能实现数倍提升。",
-        "改干净：Q4 结算引擎改为全链路异步化后，峰值 TPS 从 1,200 升至 4,800，P99 延迟从 210ms 降至 42ms，数据一致性 99.99%。",
-        "在线试查与一键去味：https://dislop.com/zh/#workbench",
-      ].join("\n"),
+      loadLabel: "在工作台打开 ↑",
+      shareLabel: "复制案例",
+      note: "读者想知道高峰时能处理多少笔交易，以及最慢的那部分请求要等多久。",
     },
     {
       id: "autopsy",
-      kicker: "上一版首屏复盘（句式推销味）",
-      title: "检查报 0 处问题，但我们自己上一版首屏照样像 AI",
+      kicker: "本站首页",
+      title: "删掉“笔一直在你手里”",
       steps: [
         {
           cls: "is-bad",
-          label: "翻车原稿（0 命中，却满屏 AI 味）",
+          label: "旧版",
           text: "把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。",
         },
         {
           cls: "is-good",
-          label: "改回人话",
-          text: "AI 写完的文档、Word、PPT 和网页，经常留着开头寒暄、空话套话、满页字墙或默认紫粉模板。你可以装进本地 Coding Agent 离线运行，也可以在这里切换本地检查与云增强（MCP）模式。",
+          label: "现版",
+          text: "把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。",
         },
       ],
-      note: "毛病不在单个词，在于“三段对称分号推销句 + 假装老校对 + 段尾金句收尾”。这就是为什么单靠脚本标红线不够，必须把写作规矩一起写进 Skill 和 Plugin。",
-      linkHref: "/methodology/brand-and-voice.md",
-      linkLabel: "看完整复盘 →",
-      shareLabel: "复制这段分享",
-      shareText: [
-        "为什么有时候把“赋能”“抓手”删完了，读起来还是满屏 AI 味？",
-        "我们拿自己上一版官网首屏做了次复盘：工具检查报 0 处问题，但三段对称分号推销句 + 校对戏服 + 段尾“笔一直在你手里”金句收尾，一眼还是 AI 写的。",
-        "完整前后对照与去 AI 味方法：https://dislop.com/zh/#cases",
-      ].join("\n"),
+      note: "旧版用了校对员的比喻，却没说贴进来的内部文稿会不会上传。",
+      linkHref: "/cases/dogfood-audit.md",
+      linkLabel: "看本站自查记录 →",
+      shareLabel: "复制案例",
     },
     {
       id: "ui",
-      kicker: "网页与 PPT 模板味",
-      title: "紫粉渐变 + 装饰徽章 + 点不动的空链接",
+      kicker: "网页链接",
+      title: "先让下载按钮能打开报告",
       steps: [
         {
           cls: "is-bad",
-          label: "生成式模板原稿",
-          html: '<code>from-indigo via-purple to-pink</code> 渐变标题 + <code>AI 强力驱动</code> 徽章 + <code>href="#"</code> 假下载按钮。',
+          label: "原稿",
+          html: "按钮写着“下载完整报告”，地址却是 <code>href=&quot;#&quot;</code>。点击只会回到页首。",
         },
         {
           cls: "is-good",
-          label: "改干净",
-          html: "纯色纸面和 1px 分界线、去掉装饰徽章、按钮接上真实报告路径 <code>./report.html</code>。",
+          label: "修改稿",
+          html: "把地址改为 <code>href=&quot;./report.html&quot;</code>，去掉没有依据的“零幻觉保证”。",
         },
       ],
-      note: "同一套引擎也能直接读 .pptx，挑出单页字墙（> 280 字）、要点超过 6 条、文字自动缩排和空泛标题。",
+      note: "示例假设报告在同一目录。换成你的文件后，再点一次确认能打开。配色可以保留。",
       loadSpecimenId: "ui-chrome",
-      loadLabel: "在工作台试一下 ↑",
-      shareLabel: "复制这段分享",
-      shareText: [
-        "AI 写的网页和 PPT 常见老三样：紫粉渐变标题、AI 强力驱动徽章、点不动的 href=\"#\" 空链接，还有单页塞满 300 字的 PPT。",
-        "dislop 可以在浏览器或命令行直接离线挑出这些模板味：https://dislop.com/zh/#cases",
-      ].join("\n"),
+      loadLabel: "在工作台打开 ↑",
+      shareLabel: "复制案例",
     },
   ],
   en: [
     {
       id: "doc",
-      kicker: "Release note (rewrite + number check)",
-      title: "Stripping chat wrappers and hype while keeping every metric exact",
+      kicker: "Release note",
+      title: "Keep throughput and latency separate",
       steps: [
         {
           cls: "is-bad",
-          label: "Original (chat wrapper + buzzwords)",
-          text: "Happy to help! Below is the Q4 settlement note. In today's fast-paced landscape, async queues supercharge throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
+          label: "Draft",
+          text: "Certainly! Here is the Q4 settlement update. Switching to async queues took peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
         },
         {
           cls: "is-trap",
-          label: "Still sounds like AI (dropped numbers + fallback slogan)",
+          label: "Overedited",
           text: "This isn't just an upgrade — it's a new standard for blazing-fast settlement.",
         },
         {
           cls: "is-good",
-          label: "Cleaned up (just the action and numbers)",
-          text: "Switching the Q4 settlement engine to async queues raised peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
+          label: "Revision",
+          text: "In Q4 we switched settlement to async queues. Peak throughput rose from 1,200 to 4,800 TPS. The p99 latency fell from 210ms to 42ms.",
         },
       ],
       loadSpecimenId: "brief",
-      loadLabel: "Try in workbench ↑",
-      shareLabel: "Copy to share",
-      shareText: [
-        "Quick AI-slop before/after:",
-        "Before: Happy to help! Below is the Q4 settlement note. In today's fast-paced landscape, async queues supercharge throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
-        "Still sounds like AI: This isn't just an upgrade — it's a new standard for blazing-fast settlement.",
-        "After: Switching the Q4 settlement engine to async queues raised peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.",
-        "Try drafts offline or run 1-click AI rewrite: https://dislop.com/#workbench",
-      ].join("\n"),
+      loadLabel: "Open in workbench ↑",
+      shareLabel: "Copy example",
+      note: "The slogan drops both measurements. Readers need the peak transaction rate and the wait time for slower requests.",
     },
     {
       id: "autopsy",
-      kicker: "Previous hero audit (pitch cadence)",
-      title: "0 linter findings, yet our own previous hero still sounded like AI",
+      kicker: "Our homepage",
+      title: "Why we cut the closing line",
       steps: [
         {
           cls: "is-bad",
-          label: "Previous hero (0 findings, still pitchy AI)",
+          label: "Previous copy",
           text: "Drop in a draft, deck, or page. Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every number and link. It never rewrites for you—the pen stays in your hand.",
         },
         {
           cls: "is-good",
-          label: "Plain rewrite",
-          text: "AI-written docs, Word files, slides, and web pages often ship with chat replies, stock phrasing, crowded slides, or purple-pink template chrome. Install dislop into your coding agent offline, or switch between local and Cloud MCP checks here.",
+          label: "Current copy",
+          text: "Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.",
         },
       ],
-      note: "Zero buzzwords triggered a rule, yet the 3-part semicolon pitch, editor roleplay, and pull-quote closer still screamed AI. That's why we put plain writing rules into SKILL.md and the Plugin alongside the linter.",
-      linkHref: "/methodology/brand-and-voice.md",
-      linkLabel: "Read full autopsy →",
-      shareLabel: "Copy to share",
-      shareText: [
-        "Why a draft with 0 linter findings can still scream AI:",
-        "Our own previous hero had zero banned buzzwords, yet a 3-part semicolon pitch + editor costume + pull-quote closer ('the pen stays in your hand') still felt synthetic.",
-        "Full before/after & anti-slop Skill/Plugin: https://dislop.com/#cases",
-      ].join("\n"),
+      note: "We promised to check every number but never said where a private draft would go.",
+      linkHref: "/cases/dogfood-audit.md",
+      linkLabel: "Read our site review →",
+      shareLabel: "Copy example",
     },
     {
       id: "ui",
-      kicker: "Web UI & slide templates",
-      title: "Purple-pink gradient + prompt badge + dead href='#' button",
+      kicker: "Web page",
+      title: "Link the button to the report",
       steps: [
         {
           cls: "is-bad",
-          label: "Default generated template",
-          html: '<code>from-indigo via-purple to-pink</code> gradient heading + <code>AI-Powered</code> badge + dead <code>href="#"</code> download button.',
+          label: "Draft",
+          html: "The button says “Download report” but <code>href=&quot;#&quot;</code> sends readers to the top of the page.",
         },
         {
           cls: "is-good",
-          label: "Cleaned up",
-          html: "Flat paper surfaces with 1px rules, no prompt-echo badge, and a working <code>./report.html</code> link.",
+          label: "Revision",
+          html: "Link to <code>href=&quot;./report.html&quot;</code> and remove the unsupported “Zero Hallucination” badge.",
         },
       ],
-      note: "The same zero-dep engine inspects .pptx decks for slide word walls (> 120 words), > 6 bullets, autofit text shrink, and generic 'Overview' titles.",
+      note: "This example assumes the report is beside the page. Open the link to check it. The choice of colors is up to you.",
       loadSpecimenId: "ui-chrome",
-      loadLabel: "Try in workbench ↑",
-      shareLabel: "Copy to share",
-      shareText: [
-        "Classic AI UI & deck slop: indigo-purple-pink gradients, 'AI-Powered' badges, dead href=\"#\" buttons, and 150-word slides.",
-        "dislop catches all of them offline in your browser, CLI, or agent MCP: https://dislop.com/#cases",
-      ].join("\n"),
+      loadLabel: "Open in workbench ↑",
+      shareLabel: "Copy example",
     },
   ],
 };
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "去 AI 味才是真正的生产力！分享一个专用 AI 味检查工具 dislop：整合了 90 条精选去味工具和社区规则，帮你（的 Agent）在文档、网页和 PPT 发出前挑出并改掉 AI 味，一行命令接进 Codex / Claude Code / Cursor / WorkBuddy 等，支持纯本地离线运行。官网：https://dislop.com/zh/ GitHub：https://github.com/dislop-ai/dislop",
-    awesome: "去 AI 味才是真正的生产力！整理了一份 90 条去 AI 味工具与资料清单（Awesome Anti-Slop），涵盖中英文写作规范、Vale / Impeccable 等自动检查器、网页设计规则、PR 治理和论文，支持在线筛选也提供给 Agent 读的 JSON：https://dislop.com/zh/awesome/ （GitHub：https://github.com/dislop-ai/dislop/blob/main/awesome/README.zh-CN.md）",
+    site: "发版说明里容易漏掉待补的链接，PPT 里有时还留着 Markdown 星号。dislop 可以在本地检查这些问题。https://dislop.com/zh/\nhttps://github.com/dislop-ai/dislop",
+    awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "Cutting AI slop is real productivity. Check out dislop — a dedicated linter for AI slop with vetted community rules and 90 curated tools across docs, web UI, and slides. Connects to Codex, Claude Code, Cursor, and office agents in one command and runs offline: https://dislop.com (GitHub: https://github.com/dislop-ai/dislop)",
-    awesome: "Awesome Anti-Slop: 90 verified anti-slop tools, writing guides, UI standards, PR policies, and papers with a browser filter UI and agent-ready JSON: https://dislop.com/awesome/ (GitHub: https://github.com/dislop-ai/dislop/tree/main/awesome)",
+    site: "dislop checks drafts for missing links, leftover chat replies and stray Markdown in slides. Try it in your browser at https://dislop.com/\nhttps://github.com/dislop-ai/dislop",
+    awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
 };
 
 // ---------- Snippets by Language ----------
 
+const CLOUD_MCP_CONFIG = `{
+  "mcpServers": {
+    "dislop": {
+      "type": "http",
+      "url": "https://dislop.com/mcp"
+    }
+  }
+}`;
+
 const SNIPPETS_BY_LANG = {
   zh: {
-    prompt: `# 复制下面这句话发给你的 Agent（自动评估、安装并试跑）：
-请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。
-
-# 装好后日常一句话就能触发全套审校：
-这个 PDF 要 dislop 一轮，包括文案和平面设计`,
+    prompt: I18N.zh["lead.promptText"],
     skill: `# 一行安装跨宿主纯文档 Agent Skill（不含可执行脚本）
-npx skills add dislop-ai/dislop
+npx skills add dislop-ai/dislop --skill dislop
 
 # 兼容 Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy / WorkBuddy：
 # 1. 动笔前按需读取自带的 4 张场景参考卡（skills/dislop/references/*.md）
-# 2. 写完调用 npx dislop check 扫硬伤，PDF 逐页渲染看图审版式，再用 dislop verify 锁死数字与链接`,
+# 2. 用 npx dislop check 检查成稿，用 dislop verify 比对改动。PDF 另需逐页看排版。`,
     plugin: `# 1. Claude Code 插件市场（纯文档 Skill + MCP 配置）
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
@@ -1344,34 +1337,15 @@ npx skills add dislop-ai/dislop
 # 3. 本地离线 stdio MCP（4 个零联网工具：dislop_check / dislop_fix_safe / dislop_verify / dislop_packs）
 # 官方 MCP 注册表标识：io.github.dislop-ai/dislop
 npx --yes --package dislop dislop-mcp`,
-    mcp: `{
-  "mcpServers": {
-    "dislop": {
-      "type": "http",
-      "url": "https://dislop.com/mcp"
-    }
-  }
-}
-// 免登录即可调用确定性规则（0 额度；文本经 HTTPS 传至服务端内存即算即弃，不落盘）。
-// 如需多模型审校、改写与云端文风（每月 30 免费额度），在编辑器走 OAuth 登录，或在下方生成 dslp_... 密钥填入 Authorization 头。`,
-    cloud: `{
-  "mcpServers": {
-    "dislop": {
-      "type": "http",
-      "url": "https://dislop.com/mcp"
-    }
-  }
-}
-// 免登录即可调用确定性规则（0 额度；文本经 HTTPS 传至服务端内存即算即弃，不落盘）。
-// 如需多模型审校、改写与云端文风（每月 30 免费额度），在编辑器走 OAuth 登录，或在下方生成 dslp_... 密钥填入 Authorization 头。`,
-    cli: `# 无需克隆仓库，3 秒体验离线检查 + 自动修补 + 事实闸门闭环
+    cloud: CLOUD_MCP_CONFIG,
+    cli: `# 用内置示例看一次检查、修复和改稿核对
 npx --yes dislop demo --doc-lang zh
 
-# 离线检查当前目录（Node.js 20+ 零依赖，内置 17 套模块化规则包，0 联网）
-npx --yes dislop check .
+# 用 Node.js 20+ 检查当前目录，只运行本地规则
+npx --yes dislop check . --no-llm
 
 # Python 工具链免装 npm 包装器（需本机 Node.js 20+）
-uvx dislop check .
+uvx dislop check . --no-llm
 
 # 仅跑确定性规则包，叠加文体包（tech-doc / essay / wechat-im）并在 warning 时阻断 CI
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
@@ -1379,7 +1353,7 @@ npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 # 逐处交互审阅确定性修复（批量自动写回加 --auto）
 npx --yes dislop fix draft.md
 
-# 改后事实闸门核验，确认数字、单位、网址与限定词无漂移
+# 和 Git 中的原稿对照，检查数字、单位、网址和限定词的变化
 npx --yes dislop verify --git HEAD draft.md
 
 # 查看内置 17 套规则包（5 core / 6 modality / 6 genre）
@@ -1409,17 +1383,13 @@ jobs:
 }`,
   },
   en: {
-    prompt: `# Send this one-line prompt to your Agent (evaluate, install, and run first check):
-Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.
-
-# Once installed, trigger a full pass in one sentence:
-Dislop this PDF — both copy and visual layout.`,
+    prompt: I18N.en["lead.promptText"],
     skill: `# Install the pure-Markdown cross-host Agent Skill (no bundled scripts)
-npx skills add dislop-ai/dislop
+npx skills add dislop-ai/dislop --skill dislop
 
 # Works across Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy:
 # 1. Loads the matching local reference card before drafting (skills/dislop/references/*.md)
-# 2. Runs npx dislop check on copy/links, inspects rendered PDF pages, and locks facts with dislop verify`,
+# 2. Run npx dislop check on the draft and dislop verify after edits. Review each rendered PDF page for layout issues.`,
     plugin: `# 1. Claude Code Plugin marketplace (pure-doc SKILL.md + MCP config)
 /plugin marketplace add dislop-ai/dislop
 /plugin install dislop@dislop-ai
@@ -1430,34 +1400,15 @@ npx skills add dislop-ai/dislop
 # 3. Offline local stdio MCP (4 tools: dislop_check, dislop_fix_safe, dislop_verify, dislop_packs)
 # Official MCP Registry ID: io.github.dislop-ai/dislop
 npx --yes --package dislop dislop-mcp`,
-    mcp: `{
-  "mcpServers": {
-    "dislop": {
-      "type": "http",
-      "url": "https://dislop.com/mcp"
-    }
-  }
-}
-// Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored).
-// For multi-model review, rewrites, and synced voice profiles (30 free credits/mo), sign in via OAuth or add an Authorization: Bearer dslp_... header.`,
-    cloud: `{
-  "mcpServers": {
-    "dislop": {
-      "type": "http",
-      "url": "https://dislop.com/mcp"
-    }
-  }
-}
-// Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored).
-// For multi-model review, rewrites, and synced voice profiles (30 free credits/mo), sign in via OAuth or add an Authorization: Bearer dslp_... header.`,
-    cli: `# Run a 3-second interactive showcase in any folder (check -> fix -> Fact Gate)
+    cloud: CLOUD_MCP_CONFIG,
+    cli: `# Try the built-in example before checking your files
 npx --yes dislop demo
 
-# Check the current folder offline (Node.js 20+ zero dependencies, 17 modular Packs)
-npx --yes dislop check .
+# Check the current folder using local rules (Node.js 20+)
+npx --yes dislop check . --no-llm
 
 # Or invoke from Python toolchains via PyPI wrapper (requires Node.js 20+)
-uvx dislop check .
+uvx dislop check . --no-llm
 
 # Deterministic CI check with opt-in genre pack (tech-doc | essay | social-post)
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
@@ -1465,7 +1416,7 @@ npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 # Review safe deterministic cleanups hunk by hunk (pass --auto to batch-apply)
 npx --yes dislop fix draft.md
 
-# Deterministic Fact Gate verifying numbers, units, and qualifiers against git HEAD
+# Compare numbers, units and qualifiers with the version in Git
 npx --yes dislop verify --git HEAD draft.md
 
 # List all 17 built-in Packs (5 core, 6 modality, 6 genre)
@@ -1562,7 +1513,6 @@ const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pausedDemoSlugs = new Set();
 let activeSpecimenIdx = 0;
 let activeSpecimen = SPECIMENS_BY_LANG[currentLang][0];
 let customRuleTitle = null;
@@ -2587,7 +2537,7 @@ function formatVersionButtonHtml(label, stats) {
 function formatVersionAriaLabel(label, stats, isZh) {
   if (!stats) return label;
   if (stats.total === 0) {
-    return isZh ? `${label}：0 处问题` : `${label}: 0 issues`;
+    return isZh ? `${label}：未命中规则` : `${label}: no matches`;
   }
   if (isZh) {
     return `${label}：${stats.errors} 处硬伤，${stats.warnings} 条建议`;
@@ -3349,7 +3299,7 @@ function renderWorkbench(opts = {}) {
           : "Partially checked · inspect visually";
     summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(covLabel)}</span>`;
   } else if (findings.length === 0) {
-    summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "0 处问题" : "0 issues"}</span>`;
+    summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "未命中规则" : "No matches"}</span>`;
   } else {
     const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "Defect" : "Defects"}`;
     const warnText = isZh ? `${queriesCount} 条建议` : `${queriesCount} ${queriesCount === 1 ? "Suggestion" : "Suggestions"}`;
@@ -3480,6 +3430,7 @@ function renderWorkbench(opts = {}) {
   }
 
   if (findings.length === 0 && skipped.length === 0 && coverageWarnings.length === 0) {
+    const sampleNote = wbPlace === "example" && activeSpecimen?.notes?.[exampleVersion];
     const cleanMsg = isEmptySheet
       ? isZh
         ? "边输入或粘贴正文，这里会实时列出检查结果；也可以直接拖入本地文档或图片。"
@@ -3491,7 +3442,7 @@ function renderWorkbench(opts = {}) {
         : isZh
           ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
           : "No known patterns found by local rules (offline checks target known defects and clichés).";
-    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}">${escapeHtml(cleanMsg)}</div>`);
+    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
 
   orderedFindingEntries.forEach(({ f, idx }) => {
@@ -3803,11 +3754,6 @@ function loadCaseIntoWorkbench(caseObj) {
   loadSpecimenById(caseObj.loadSpecimenId, true);
 }
 
-const CASE_STEP_TAGS = {
-  zh: { "is-bad": "没通过", "is-trap": "没通过", "is-good": "通过" },
-  en: { "is-bad": "rejected", "is-trap": "rejected", "is-good": "passed" },
-};
-
 function renderCases() {
   const grid = document.getElementById("cases-grid");
   if (!grid) return;
@@ -3817,10 +3763,7 @@ function renderCases() {
       const stepsHtml = c.steps
         .map((st) => {
           const body = st.html ? st.html : escapeHtml(st.text);
-          const tag = CASE_STEP_TAGS[currentLang]?.[st.cls] || "";
-          return `<div class="case-step ${escapeHtml(st.cls)}"><span class="case-step-label"><span>${escapeHtml(st.label)}</span>${
-            tag ? `<span class="case-step-tag">${escapeHtml(tag)}</span>` : ""
-          }</span>${body}</div>`;
+          return `<div class="case-step ${escapeHtml(st.cls)}"><span class="case-step-label">${escapeHtml(st.label)}</span>${body}</div>`;
         })
         .join("");
       const noteHtml = c.note ? `<p class="case-note">${escapeHtml(c.note)}</p>` : "";
@@ -3852,7 +3795,10 @@ function renderCases() {
       const caseId = btn.getAttribute("data-share-case");
       const found = cases.find((x) => x.id === caseId);
       if (found) {
-        await copyTextWithFeedback(btn, found.shareText);
+        const card = btn.closest(".case-card");
+        const excerpt = Array.from(card.querySelectorAll("h3, .case-step, .case-note"), (el) => el.innerText);
+        const url = currentLang === "zh" ? "https://dislop.com/zh/#cases" : "https://dislop.com/#cases";
+        await copyTextWithFeedback(btn, [...excerpt, url].join("\n\n"));
       }
     });
   });
@@ -4468,58 +4414,14 @@ function applyI18n(isUserSwitch = false) {
   const strikeEl = document.getElementById("hero-strike-text");
   if (strikeEl) strikeEl.textContent = dict["lead.strike"];
 
-  // Switch demo WebP, GIFs, and reduced-motion posters strictly between ZH and EN assets (v3)
-  const demoAlts = {
-    zh: {
-      "cli-check": "dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0",
-      "fix-verify": "dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0",
-      "workbench-live": "dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异",
-      "ui-slop": "网页组件模板味排查：标出紫粉渐变、胶囊标签墙与空链接，改为 1px 白底版式",
-      "deck-office": "dislop 检查 quarterly-review.pptx：标出裸 Markdown、字墙和 68% 缩排后改为结论页",
-      "agent-workflow": "Agent 闭环工作流：初始化钩子、增量门禁退出码 1、自动修复后复检退出码 0",
-    },
-    en: {
-      "cli-check": "dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup",
-      "fix-verify": "dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit",
-      "workbench-live": "dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff",
-      "ui-slop": "UI template slop check: flagging AI gradient, pill wall, and dead href='#' control",
-      "deck-office": "dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink",
-      "agent-workflow": "Agent workflow loop: Stop hook setup, PR diff gate exit 1, auto-fix, and re-check exit 0",
-    },
-  };
-  document.querySelectorAll("[data-demo-card]").forEach((card) => {
-    const slug = card.getAttribute("data-demo-card");
-    if (!slug) return;
-    const ver = card.getAttribute("data-demo-ver") || "v3";
-    const isPaused = pausedDemoSlugs.has(slug);
-    const isHydrated = !card.hidden || card.getAttribute("data-demo-hydrated") === "1";
-    const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
-    const webpUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
-    const gifUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
-    const posterEl = card.querySelector(`source[data-demo-poster="${slug}"]`);
-    const webpEl = card.querySelector(`source[data-demo-webp="${slug}"]`);
-    const imgEl = card.querySelector(`img[data-demo-gif="${slug}"]`);
-    if (posterEl) {
-      if (isHydrated) posterEl.srcset = posterUrl;
-      else posterEl.setAttribute("data-lazy-srcset", posterUrl);
+  for (const video of document.querySelectorAll("#demos video")) {
+    const card = video.closest("[data-demo-card]");
+    const base = siteAssetUrl(`assets/demos/${card.dataset.demoCard}-${currentLang}-v3`);
+    if (video.getAttribute("src") !== base + ".mp4") {
+      video.poster = base + "-poster.png";
+      video.src = base + ".mp4";
     }
-    if (webpEl) {
-      if (isHydrated) webpEl.srcset = webpUrl;
-      else webpEl.setAttribute("data-lazy-srcset", webpUrl);
-    }
-    if (imgEl) {
-      if (isHydrated) imgEl.src = gifUrl;
-      else imgEl.setAttribute("data-lazy-src", gifUrl);
-      if (demoAlts[currentLang]?.[slug]) imgEl.alt = demoAlts[currentLang][slug];
-    }
-  });
-  document.querySelectorAll("[data-demo-toggle]").forEach((btn) => {
-    const slug = btn.getAttribute("data-demo-toggle");
-    if (!slug) return;
-    const isPaused = pausedDemoSlugs.has(slug);
-    btn.setAttribute("aria-pressed", String(isPaused));
-    btn.setAttribute("aria-label", isPaused ? dict["demos.play"] : dict["demos.pause"]);
-  });
+  }
 
   // Footer agent hint with link
   const agentHintEl = document.querySelector("[data-i18n='footer.agentHint']");
@@ -8411,34 +8313,6 @@ function applyTheme(theme) {
 
 // ---------- Dark-room demo stage: one scene at a time (plain grid until this runs) ----------
 
-function hydrateDemoCard(card) {
-  if (!card || card.getAttribute("data-demo-hydrated") === "1") return;
-  const slug = card.getAttribute("data-demo-card");
-  if (!slug) return;
-  const ver = card.getAttribute("data-demo-ver") || "v3";
-  const isPaused = pausedDemoSlugs.has(slug) || prefersReducedMotion;
-  if (prefersReducedMotion) pausedDemoSlugs.add(slug);
-  const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
-  const webpUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
-  const gifUrl = isPaused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
-  const posterEl = card.querySelector(`source[data-demo-poster="${slug}"]`);
-  const webpEl = card.querySelector(`source[data-demo-webp="${slug}"]`);
-  const imgEl = card.querySelector(`img[data-demo-gif="${slug}"]`);
-  const btn = card.querySelector(`[data-demo-toggle="${slug}"]`);
-  if (posterEl) {
-    posterEl.media = isPaused ? "(prefers-reduced-motion: reduce)" : "not all";
-    posterEl.srcset = posterUrl;
-  }
-  if (webpEl) webpEl.srcset = webpUrl;
-  if (imgEl) imgEl.src = gifUrl;
-  if (btn) {
-    const dict = I18N[currentLang] || I18N.zh;
-    btn.setAttribute("aria-pressed", String(isPaused));
-    btn.setAttribute("aria-label", isPaused ? dict["demos.play"] : dict["demos.pause"]);
-  }
-  card.setAttribute("data-demo-hydrated", "1");
-}
-
 function initDemoStage() {
   const stage = document.querySelector("[data-demo-stage]");
   const rail = stage?.querySelector('[role="tablist"]');
@@ -8458,7 +8332,6 @@ function initDemoStage() {
       const active = card.getAttribute("data-demo-card") === slug;
       card.hidden = !active;
       card.classList.toggle("is-active-demo", active);
-      if (active) hydrateDemoCard(card);
     });
   }
 
@@ -8714,47 +8587,6 @@ function init() {
     });
   }
 
-  // Demo cards: borderless click/keyboard surface swaps animated loop <-> poster (supports reduced-motion override)
-  function setDemoCardPaused(slug, paused) {
-    if (paused) pausedDemoSlugs.add(slug);
-    else pausedDemoSlugs.delete(slug);
-    const dict = I18N[currentLang] || I18N.zh;
-    const card = document.querySelector(`[data-demo-card="${slug}"]`);
-    if (!card) return;
-    const ver = card.getAttribute("data-demo-ver") || "v3";
-    card.setAttribute("data-demo-hydrated", "1");
-    const poster = card.querySelector(`source[data-demo-poster="${slug}"]`);
-    const webp = card.querySelector(`source[data-demo-webp="${slug}"]`);
-    const img = card.querySelector(`img[data-demo-gif="${slug}"]`);
-    const btn = card.querySelector(`[data-demo-toggle="${slug}"]`);
-    const posterUrl = siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}-poster.png`);
-    if (poster) {
-      poster.media = paused ? "(prefers-reduced-motion: reduce)" : "not all";
-      poster.srcset = posterUrl;
-    }
-    if (webp) {
-      webp.srcset = paused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.webp`);
-    }
-    if (img) {
-      img.src = paused ? posterUrl : siteAssetUrl(`assets/demos/${slug}-${currentLang}-${ver}.gif`);
-    }
-    if (btn) {
-      btn.setAttribute("aria-pressed", String(paused));
-      btn.setAttribute("aria-label", paused ? dict["demos.play"] : dict["demos.pause"]);
-    }
-  }
-
-  document.querySelectorAll("[data-demo-toggle]").forEach((btn) => {
-    const slug = btn.getAttribute("data-demo-toggle");
-    const card = btn.closest("[data-demo-card]");
-    if (prefersReducedMotion && slug && (!card || !card.hidden)) {
-      setDemoCardPaused(slug, true);
-    }
-    btn.addEventListener("click", () => {
-      if (!slug) return;
-      setDemoCardPaused(slug, !pausedDemoSlugs.has(slug));
-    });
-  });
   initDemoStage();
 
   document.getElementById("hero-open-wb")?.addEventListener("click", () => {

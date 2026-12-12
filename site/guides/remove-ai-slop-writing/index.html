@@ -43,7 +43,7 @@
       "description": "Why flat banned-word lists push LLMs into 'Not X, but Y' slogans and staccato chains, and how to use the four-step Deletion Test instead.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -162,13 +162,13 @@
           <h1 class="lead-heading" style="max-width:30ch;">How to Remove AI Slop From Writing Without Triggering Second-Order Clichés</h1>
           <div class="article-meta">
             <span>Writing &amp; Editing</span>
-            <span>Updated 2026-12-06</span>
+            <span>Updated 2026-12-12</span>
             <span>7 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>Banning stock words alone forces LLMs to swap buzzwords for second-order templates like 'Not X, but Y' slogans, three-word staccato chains, and moralizing endings. Replace clichés by running the Deletion Test on flagged spans and re-checking after edits.</p>
+            <p>Try deleting the phrase you flagged. If a reader loses a deadline, a limit or an exception, put it back. A contract may need the same term in every clause so each one can stand alone.</p>
           </div>
         </header>
 
@@ -189,7 +189,7 @@
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>Pattern</th><th>Example that slips past word lists</th><th>What to do instead</th></tr></thead><tbody>
 <tr><td><strong>Negation pivot</strong></td><td><code>&quot;This isn't just a linter — it's delivery confidence.&quot;</code></td><td>Delete the negation setup; state what the tool checks</td></tr>
 <tr><td><strong>Staccato slogan run</strong></td><td><code>&quot;Signals drop. Photos vanish. Audits stall.&quot;</code></td><td>Merge into one plain sentence explaining cause and limit</td></tr>
-<tr><td><strong>3-part semicolon pitch</strong></td><td><code>&quot;Validates on input; queues slow jobs; tracks timeouts.&quot;</code></td><td>Break symmetry into plain clauses with uneven lengths</td></tr>
+<tr><td><strong>3-part semicolon pitch</strong></td><td><code>&quot;Validates on input; queues slow jobs; tracks timeouts.&quot;</code></td><td>Keep the sequence if each step documents a different action</td></tr>
 <tr><td><strong>Moralizing ending</strong></td><td><code>&quot;Ultimately, tools matter less than the discipline behind them.&quot;</code></td><td>Stop on the final concrete measurement or action</td></tr>
 </tbody></table></div>
 
@@ -198,40 +198,32 @@
 <p>Grounded in plain-writing standards—<code>ASD-STE100</code>, <code>Digital.gov Plain Language</code>, <code>GOV.UK Style Guide</code>, and <code>Google Technical Writing</code>—use this edit loop instead of synonym swapping:</p>
 
 <ol>
-<li><strong>Strip hard leftovers first</strong>: Remove chat greetings, unfilled <code>[TODO]</code> brackets, and unverified claims such as <code>&quot;studies show&quot;</code> without a source.</li>
-<li><strong>Run the Deletion Test on flagged spans</strong>: Ask what concrete actor, mechanism, number, or boundary disappears if the flagged phrase is deleted.</li>
+<li>Remove leftover chat replies. Fill missing fields from the source or mark what is still unknown.</li>
+<li>Read the sentence without the flagged phrase. Cut it if the reader loses no information.</li>
+<li>Keep repeated terms when they identify the same party in separate clauses. Check each deadline and exception against the original.</li>
+<li>Run <code>dislop check</code> again and use <code>dislop verify</code> to compare the edit with the source. Read any changed condition in context.</li>
 </ol>
 
-<p>- If nothing disappears, delete the span completely. - If a real claim disappears, replace the abstract adjective with the measured fact.</p>
-
-<ol>
-<li><strong>Vary paragraph openings and sentence length</strong>: If three paragraphs in a row open with the same gerund skeleton (<code>&quot;By standardizing...&quot;</code>, <code>&quot;By automating...&quot;</code>, <code>&quot;By surfacing...&quot;</code>), collapse them into direct active statements.</li>
-<li><strong>Re-check after editing</strong>: Run <code>dislop check</code> again to make sure your cleanup didn't introduce a negation pivot or staccato slogan.</li>
-</ol>
-
-<p>Here is a real edit cycle on a field-sync note:</p>
+<p>In this example the draft gives both the storage limit and the condition for syncing. The shorter version loses that condition.</p>
 
 <!-- dislop-quote-start -->
-<pre><code class="language-text">bad:  Signals drop. Photos vanish. Audits stall. It is worth noting that offline sync is a game-changer that unlocks seamless resilience for 120 inspection photos.
+<pre><code class="language-text">bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
 trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.</code></pre>
 <!-- dislop-quote-end -->
 
-<figure class="guide-demo" data-demo-card="workbench-live" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="workbench-live">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="workbench-live" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/workbench-live-en-v3-poster.png" data-demo-poster="workbench-live">
-                <source type="image/webp" srcset="../../assets/demos/workbench-live-en-v3.webp" data-demo-webp="workbench-live">
-                <img src="../../assets/demos/workbench-live-en-v3.gif" alt="dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff" width="1140" height="640" loading="lazy" decoding="async" data-demo-gif="workbench-live">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
+              poster="../../assets/demos/workbench-live-en-v3-poster.png" src="../../assets/demos/workbench-live-en-v3.mp4">
+              <a href="../../assets/demos/workbench-live-en-v3.mp4">Keep the export limit in the release note</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Browser workbench: local check with zero uploads</strong>
+              <strong class="demo-cap-title" id="caption-workbench-live">Keep the export limit in the release note</strong>
             </div>
-            <span class="demo-cap-desc">Paste a draft on dislop.com to inspect Defect and Suggestion marks directly in your browser tab.</span>
+            <span class="demo-cap-desc">Compare the draft and the edit. The export still takes up to 12 minutes for workspaces above 500,000 rows.</span>
           </figcaption>
         </figure>
 
@@ -252,21 +244,18 @@ good: When cellular coverage drops in basement vaults, offline sync queues up to
 npx --yes dislop fix draft.md --auto --no-llm
 npx --yes dislop verify --git HEAD draft.md</code></pre>
 
-<figure class="guide-demo" data-demo-card="fix-verify" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="fix-verify">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="fix-verify" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/fix-verify-en-v3-poster.png" data-demo-poster="fix-verify">
-                <source type="image/webp" srcset="../../assets/demos/fix-verify-en-v3.webp" data-demo-webp="fix-verify">
-                <img src="../../assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="fix-verify">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
+              poster="../../assets/demos/fix-verify-en-v3-poster.png" src="../../assets/demos/fix-verify-en-v3.mp4">
+              <a href="../../assets/demos/fix-verify-en-v3.mp4">The edit changed 8 attempts to 3</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Safe auto-fix &amp; Fact Gate: catch dropped metrics</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify">The edit changed 8 attempts to 3</strong>
             </div>
-            <span class="demo-cap-desc">dislop fix --auto strips safe wrappers in one pass, while dislop verify fails with exit 1 if a rewrite drops or alters any metric.</span>
+            <span class="demo-cap-desc">After dislop fix --auto removes the greeting, a rewrite changes the retry limit and drops the 42 ms median wait. dislop verify flags both changes.</span>
           </figcaption>
         </figure>
 <h2 id="faq">Frequently asked questions</h2>
@@ -367,5 +356,6 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
   </div>
   <script defer src="../../static-ui.js"></script>
 
+  <script type="module" src="../../demo-player.js"></script>
 </body>
 </html>

@@ -3,20 +3,20 @@ content-type: reference-data
 version: 1.3.6
 ---
 
-# Repository Self-Dogfooding Audit
+# How we checked this site
 
-Every Markdown document, SVG brand asset, and HTML/CSS file in `dislop` runs through `dislop check ... --no-llm` in `npm run dogfood` and CI (`--fail-on error` blocking, `--fail-on warning` clean on curated copy).
+We ran `dislop check site/ --no-llm --fail-on warning` and read the flagged passages. The suggestions in `llms-full.txt` point to examples of writing we want readers to recognize. We kept those examples.
 
-## English Contrast
+The homepage needed a separate read. Our old introduction said a proofreader would check every number and link. It left out what happens to a private draft. The new introduction says that local checks run in the browser. Cloud review sends the text to a server.
 
-```text
-bad:  Certainly! In today's fast-paced AI landscape, dislop isn't just a linter — it's a game-changer for quality. Signals drop. Bugs ship. Trust dies. Studies show 80% of teams struggle with slop.
-good: dislop checks AI-written Markdown, HTML/CSS/JSX, Word, and PowerPoint files for chat wrappers, unfilled placeholders, prose clichés, crowded slides, and default AI UI templates.
-```
+## What we check by hand
 
-## Chinese Contrast
+1. Open the release note in the [workbench](https://dislop.com/#workbench). Compare the retry limit, the time window and the retention period before and after editing.
+2. Select the loan terms example. The shorter version replaces a specific deadline with “promptly.” A local style check can miss that change.
+3. Pause a demo on its result. The playback controls should leave the exit code visible, including on a phone.
 
-```text
-bad:  好的，以下是为您撰写的介绍：值得注意的是，dislop 不仅仅是一款检查工具，更是高质量交付的底气。它以确定性规则为重要抓手，全面赋能内容团队实现精准高效、安全可靠、灵活易用的审校闭环。
-good: dislop 把靠谱的写作规矩、网页和 PPT 设计原则、离线检查工具和 90 条精选资源收在一起，覆盖 Markdown、Word、PPT、PDF、图片和网页。
-```
+## 本站自查
+
+首页原来只说校对工具会做什么，没说贴进去的稿子会发到哪里。新版把这件事说清楚了。本地检查在浏览器里完成，使用云端审校才会把稿件发给服务器。
+
+在[中文工作台](https://dislop.com/zh/#workbench)里打开借阅条款，看看“当日闭馆前”改成“及时”后少了什么。即使两版都没触发规则，归还期限也已经变了。

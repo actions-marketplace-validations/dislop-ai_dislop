@@ -1,12 +1,14 @@
 ---
 content-type: reference-data
 version: 1.3.6
-snapshot: 2026-12-06
+snapshot: 2026-12-12
 ---
 
 # dislop — Cutting AI slop is real productivity.
 
-A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>= 20`) micro-kernel. It pairs `17` modular stage-gated Packs (`5 core`, `6 modality`, `6 genre` including `tech-doc`, `essay`, `en/genre/social-post`, and `zh/genre/wechat-im`) with Dual-Track CI enforcement (`Defect` vs. `Suggestion`), Dual Fact Gate verification (`dislop verify`), 3-Tier local-first routing (`local` / `byok` / `cloud`), and 90 curated anti-slop tools across docs, web UI, PDF, `.docx`, `.pptx`, and images.
+Paste a draft into the [workbench](https://dislop.com/#workbench) to find leftover chat replies and unfilled fields. The local check runs in the browser. For files on disk, run `npx --yes dislop check <path> --no-llm` with Node.js (`>= 20`).
+
+The CLI includes `17` rule packs (`5 core`, `6 modality` and `6 genre`). Choose `tech-doc` or `essay` for documents, `en/genre/social-post` for English posts or `zh/genre/wechat-im` for Chinese chat messages. Use `dislop verify` to compare numbers and links after an edit. Check duties, deadlines and exceptions against the original wording.
 
 - Product brief (EN/ZH): https://dislop.com/methodology/product-brief.md
 - Runtime dependencies: 0 (pure-Markdown Skill and offline deterministic CLI run with zero uploads)
@@ -18,7 +20,7 @@ A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>
 - Machine-readable catalog: https://dislop.com/catalog.json
 - Awesome Anti-Slop (90 curated entries): https://dislop.com/awesome/
 
-## Coverage & Honest Boundaries
+## File support
 
 | Target | Formats / Scope | Status |
 |---|---|---|
@@ -29,14 +31,14 @@ A pluggable editorial and artifact linter built on a zero-dependency Node.js (`>
 | Local & Semantic Routing | 3-Tier `local` (Ollama `dislop model pull`), `byok`, `cloud` (`dislop login`), plus `dislop voice` | LIVE `v1.3.6` |
 | Git Diffs & PRs | `--changed`, `--since <ref>`, `action.yml`, & SARIF 2.1.0 | LIVE (diff check) · Roadmap (code AST) |
 
-## Rule Layers
+## How findings affect CI
 
-1. **`Defect` (`error` / `warning`, `Exit Code 1` on `error` by default or `warning` with `--fail-on warning`)**: Deterministic checks in `scripts/*.mjs` flagging leftover chatbot wrappers, unfilled placeholders, local user paths, raw Markdown pasted into `.docx`/`.pptx`, dead `href="#"` controls, and shrunk OOXML autofit text.
-2. **`Suggestion` (`strong` / `moderate` / `hint`, `Exit Code 0`)**: High-restraint editorial probes and lazy-loaded prompts (`en/core/prose`, `zh/core/prose`, `en/modality/slide-deck`, `zh/modality/slide-deck`, `common/modality/web-ui`) that never break CI builds while surfacing hollow framing and template chrome.
+- A `Defect` reports a concrete problem such as an unfilled field or a link to `href="#"`. The default exit code is `1` for an `error`. To include `warning` findings, use `--fail-on warning`.
+- A `Suggestion` calls for editorial judgment. A run with only suggestions exits with code `0`. Repeated labels in a form can make it easier to use.
 
-## Resource Pillars
+## Further reading
 
 - [Methodology](./methodology/index.md): Deletion Test, anti-pattern map, positive divergence, and visual design system.
-- [Cases](./cases/index.md): `bad -> trap -> good` revision contrasts, repository self-dogfooding audit, and 31 non-mainstream design references.
+- [Cases](./cases/index.md): Drafts, overedited versions and revisions, plus a review of this homepage and 31 design references.
 - [Tools](./tools/index.md): Browser workbench, canonical `SKILL.md`, Plugin manifests, CLI, `dislop/sdk`, local stdio MCP, Hooks, and Cloud MCP.
 - [Awesome Anti-Slop](./awesome/index.md): 90 verified anti-slop tools, standards, benchmarks, and policies (`dislop.radar/2`).

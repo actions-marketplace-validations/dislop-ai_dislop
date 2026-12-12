@@ -43,7 +43,7 @@
       "description": "A breakdown of the four layers of AI slop across prose, websites, and slides—backed by empirical benchmarks, Wikipedia's cleanup catalog, and real repository examples.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -159,13 +159,13 @@
           <h1 class="lead-heading" style="max-width:30ch;">What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks</h1>
           <div class="article-meta">
             <span>Fundamentals</span>
-            <span>Updated 2026-12-06</span>
+            <span>Updated 2026-12-12</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>AI slop is unreviewed, low-signal machine output driven by statistical averaging. Beyond banned words like 'delve' and 'tapestry', it shows up as 'Not X, but Y' contrast slogans, purple-pink SaaS web templates, dense PowerPoint word walls, and stray chatbot greetings.</p>
+            <p>In a release note, “a game-changer” tells readers little about a long export. “Up to 12 minutes for workspaces above 500,000 rows” tells them when to wait. Here are similar examples in writing, web pages and slides.</p>
           </div>
         </header>
 
@@ -206,21 +206,18 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.<
 
 <p>Notice that <code>trap</code> removed every obvious buzzword, yet the added contrast slogan (<code>This isn't just...</code>) still reads like generated marketing copy.</p>
 
-<figure class="guide-demo" data-demo-card="workbench-live" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="workbench-live">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="workbench-live" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/workbench-live-en-v3-poster.png" data-demo-poster="workbench-live">
-                <source type="image/webp" srcset="../../assets/demos/workbench-live-en-v3.webp" data-demo-webp="workbench-live">
-                <img src="../../assets/demos/workbench-live-en-v3.gif" alt="dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff" width="1140" height="640" loading="lazy" decoding="async" data-demo-gif="workbench-live">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
+              poster="../../assets/demos/workbench-live-en-v3-poster.png" src="../../assets/demos/workbench-live-en-v3.mp4">
+              <a href="../../assets/demos/workbench-live-en-v3.mp4">Keep the export limit in the release note</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Three states of one note: catching rewritten slogans</strong>
+              <strong class="demo-cap-title" id="caption-workbench-live">Keep the export limit in the release note</strong>
             </div>
-            <span class="demo-cap-desc">Flags leftover chat greetings as Defects, catches 'Not just X — it's Y' fallback slogans as Suggestions, and confirms 12 minutes and 500,000 rows survive in the diff.</span>
+            <span class="demo-cap-desc">Compare the draft and the edit. The export still takes up to 12 minutes for workspaces above 500,000 rows.</span>
           </figcaption>
         </figure>
 
@@ -327,5 +324,6 @@ good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.<
   </div>
   <script defer src="../../static-ui.js"></script>
 
+  <script type="module" src="../../demo-player.js"></script>
 </body>
 </html>

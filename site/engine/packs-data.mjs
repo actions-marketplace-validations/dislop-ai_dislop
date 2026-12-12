@@ -266,7 +266,7 @@ export const PACKS_BY_ID = {
           }
         },
         "exemplar": {
-          "bad": "Signals drop. Photos vanish. Audits stall. Offline sync keeps all 120 inspection photos queued locally.",
+          "bad": "Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.",
           "trap": "Offline sync isn't a fallback — it's field resilience for 120 photos.",
           "good": "When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.",
           "note": {
@@ -321,7 +321,7 @@ export const PACKS_BY_ID = {
           "good": "新版网关单节点支持 8,000 QPS。",
           "note": {
             "en": "Drop unverified four-character adjectives and state throughput plus circuit-breaker behavior.",
-            "zh": "删掉无法证伪的四字套话，保留 8,000 QPS 与熔断阈值。"
+            "zh": "删掉四字套话，保留单节点支持 8,000 QPS 的说明。"
           },
           "source": "original"
         }

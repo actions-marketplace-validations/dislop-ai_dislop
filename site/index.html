@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop — Cutting AI slop is real productivity.</title>
-  <meta name="description" content="Cutting AI slop is real productivity. A pluggable editorial and artifact linter for docs, web UI, PDF, Word, and PowerPoint across 17 modular Packs and 90 curated tools.">
+  <meta name="description" content="Check drafts for leftover chat replies and missing links in your browser. Run dislop locally on web pages, Word files, PowerPoint slides and PDFs.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/">
   <meta property="og:title" content="dislop — Cutting AI slop is real productivity.">
-  <meta property="og:description" content="Dedicated linter for AI slop across docs, web UI, Word, and PowerPoint. Runs offline in your browser, CLI, editor, or coding agent.">
+  <meta property="og:description" content="Check drafts for leftover chat replies and missing links in your browser. Run dislop locally on web pages, Word files, PowerPoint slides and PDFs.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop — Cutting AI slop is real productivity.">
-  <meta name="twitter:description" content="Pluggable editorial and artifact linter for docs, web UI, PDF, Word, and PowerPoint with 17 modular Packs and 90 curated tools.">
+  <meta name="twitter:description" content="Check drafts for leftover chat replies and missing links in your browser. Run dislop locally on web pages, Word files, PowerPoint slides and PDFs.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/">
@@ -82,7 +82,7 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/llms.txt",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Pluggable editorial and artifact linter for docs, web UI, PDF, Word, and PowerPoint (17 modular Packs across 5 core, 6 modality, and 6 genre packs, Dual-Track CI gates, Fact Gate, 90 curated anti-slop tools, 7 guides).",
+      "description": "Check drafts for leftover chat replies and missing links in your browser. Run dislop locally on web pages, Word files, PowerPoint slides and PDFs.",
       "featureList": [
         "Zero-dependency Node.js Micro-Kernel linter with 17 modular Packs (5 core, 6 modality, 6 genre incl. tech-doc, essay, en/genre/social-post, zh/genre/wechat-im) across Markdown, HTML, CSS, JSX, SVG, Word (.docx), PowerPoint (.pptx), and PDF",
         "Dual-Track enforcement separating CI-blocking Defects from non-blocking editorial Suggestions, with GitHub Actions annotations and SARIF output",
@@ -182,12 +182,12 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Cutting AI slop is real productivity.</h1>
-            <p class="lead-sub" data-i18n="lead.sub">A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</p>
+            <p class="lead-sub" data-i18n="lead.sub">Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" class="btn-primary" data-i18n="lead.cta">Try it in the workbench ↓</a>
-            <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">Add to your agent or editor</a>
+            <a href="#workbench" class="btn-primary" data-i18n="lead.cta">Try a draft ↓</a>
+            <a href="#surfaces" class="ctrl-btn" data-i18n="lead.installBtn">Set up dislop</a>
           </div>
         </div>
 
@@ -195,7 +195,7 @@
         <div class="hero-proof" aria-label="Before and after editing example">
           <div class="hero-slip">
             <div class="hero-slip-head">
-              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span><span class="hero-slip-sep">·</span><span>business-brief</span></div>
+              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span></div>
               <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
                 <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">Before</button>
                 <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">After</button>
@@ -205,21 +205,18 @@
               <!-- dislop-quote-start -->
               <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
                 <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-                This release <span class="mark-span mark-warn">leverages a robust, seamless pipeline to streamline</span> webhook recovery, retrying failed deliveries up to 8 times over 24 hours with exponential backoff before routing unrecovered events to a 14-day dead-letter queue. <span class="mark-span mark-warn">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error">[insert docs link]</span>
+                Failed webhooks retry up to 8 times over 24 hours with exponential backoff. After the last failure, events stay in a dead-letter queue for 14 days. <span class="mark-span mark-warn" data-finding-idx="0" title="&quot;Not X, but Y&quot; slogan frame" tabindex="0">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error" data-finding-idx="1" title="Unfilled placeholder" tabindex="0">[insert docs link]</span>
               </div>
               <!-- dislop-quote-end -->
               <div id="hero-proof-feedback">
-                <ul class="hero-proof-notes">
-                  <li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>Unfilled docs placeholder at the end. Add the link or delete the token.</span></li>
-                  <li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Stacked buzzwords like 'seamless' and a 'Not just X — it's Y' closer bury the actual change. State the retry rule directly.</span></li>
-                </ul>
+                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>The docs link is missing. Add the URL or remove the placeholder.</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Cut “peace of mind.” Readers need to know where failed events go.</span></li></ul>
               </div>
             </div>
           </div>
 
           <div class="hero-proof-foot">
-            <span id="hero-proof-meta" data-i18n="hp.meta">Interactive browser preview · 0 uploads</span>
-            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Open in workbench ↓</a>
+            <span id="hero-proof-meta" data-i18n="hp.meta">Checked in this tab</span>
+            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Edit this example ↓</a>
           </div>
         </div>
       </div>
@@ -229,22 +226,22 @@
           <div class="hero-agent-primary">
             <div class="hero-agent-head">
               <svg class="hero-agent-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 14H12.3C16.7 14 19.8 10.9 19.8 7C19.8 4.1 17.8 2.2 15.3 2.2C12.6 2.2 10.8 4.3 10.8 7.3C10.8 12.2 14.6 17.1 20.3 19.4"/></svg>
-              <span class="hero-cli-label" data-i18n="lead.promptLabel">Agent prompt · auto-setup</span>
+              <span class="hero-cli-label" data-i18n="lead.promptLabel">Set up with an agent</span>
             </div>
             <div class="cmd-box is-prompt">
-              <code id="hero-prompt" data-i18n="lead.promptText">Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.</code>
+              <code id="hero-prompt" data-i18n="lead.promptText">Read https://dislop.com/llms.txt. Set up dislop for this project and run a local check on one file. Show me the results before editing.</code>
               <button type="button" class="ctrl-btn is-ink-primary" data-copy-target="hero-prompt" data-i18n="lead.copyPromptBtn">Copy for agent</button>
             </div>
           </div>
           <div class="hero-daily-row">
             <div class="hero-daily-top">
-              <span class="hero-daily-label" data-i18n="lead.dailyLabel">Once installed, just say</span>
+              <span class="hero-daily-label" data-i18n="lead.dailyLabel">Example request</span>
             </div>
             <div class="hero-daily-bubble">
-              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">Dislop this PDF — both copy and visual layout.</code>
+              <code id="hero-daily-prompt" data-i18n="lead.dailyPrompt">Check this PDF with dislop. Open each page and look for clipped text.</code>
               <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-daily-prompt" data-i18n="btn.copy">Copy</button>
             </div>
-            <p class="hero-daily-note" data-i18n="lead.dailyNote">CLI checks copy, /URI links &amp; density → rendered pages checked for layout → dislop verify checks numbers &amp; links.</p>
+            <p class="hero-daily-note" data-i18n="lead.dailyNote">The CLI reads text and links. Check the layout on the rendered pages.</p>
           </div>
         </div>
       </div>
@@ -288,7 +285,7 @@
                   <span data-i18n="wb.versionBefore">Before</span>
                 </button>
                 <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" aria-pressed="false">
-                  <span data-i18n="wb.tryTrap">Still sounds like AI</span>
+                  <span data-i18n="wb.tryTrap">Overedited</span>
                 </button>
                 <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" aria-pressed="false">
                   <span data-i18n="wb.applyClean">After</span>
@@ -448,20 +445,20 @@
     <section id="surfaces" class="section-block band-rule" aria-labelledby="surfaces-heading">
       <div class="surfaces-split">
         <div class="surfaces-intro">
-          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">Run dislop as a Skill, local CLI, or Cloud MCP</h2>
-          <p class="section-desc" data-i18n="surf.desc">Pick the one that matches your tools. Each comes with a copy-ready config.</p>
+          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">Set up dislop</h2>
+          <p class="section-desc" data-i18n="surf.desc">Choose where to run the check. For private drafts, use the local CLI.</p>
           <ol class="setup-ledger">
             <li>
-              <h3 data-i18n="surf.w1Title">Markdown-only Agent Skill</h3>
-              <p data-i18n="surf.w1Desc">Writing, UI, and PDF layout reference cards by genre, with no bundled scripts. Install it in Claude Code, Codex, Cursor, Antigravity, Gemini CLI, or CodeBuddy so the agent reads it before drafting, runs local CLI checks, and locks facts with dislop verify.</p>
+              <h3 data-i18n="surf.w1Title">Writing guidance for agents</h3>
+              <p data-i18n="surf.w1Desc">The Skill gives your agent examples for writing, web pages and document layouts. It contains Markdown only. Install the CLI to check files.</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w2Title">Open-source CLI, PyPI wrapper, stdio MCP &amp; plugins</h3>
-              <p data-i18n="surf.w2Desc">Zero-dependency Node.js 20+ Micro-Kernel (npx dislop, or uvx dislop / pipx run dislop via PyPI) with 17 modular Packs (5 core, 6 modality, 6 genre), interactive dislop fix, local stdio MCP (npx --yes --package dislop dislop-mcp, Official MCP Registry io.github.dislop-ai/dislop), and .dislop.json overrides. Checks docs, HTML, Word, PowerPoint, PDF, and Git diffs offline.</p>
+              <h3 data-i18n="surf.w2Title">Local CLI and MCP</h3>
+              <p data-i18n="surf.w2Desc">Run npx dislop check draft.md --no-llm with Node.js 20+ or use uvx dislop with Python. For local MCP over stdio, set the command to npx --yes --package dislop dislop-mcp.</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w3Title">Official Cloud MCP &amp; web workbench</h3>
-              <p data-i18n="surf.w3Desc">Connect from Claude Cowork, WorkBuddy, Cursor, or your editor. Deterministic checks run with zero sign-in (0 credits; text is sent over HTTPS for in-memory processing and not stored); sign in for 30 free credits/mo to unlock multi-model review, layout-safe Word/PPT rewrites, and synced voice profiles.</p>
+              <h3 data-i18n="surf.w3Title">Cloud MCP</h3>
+              <p data-i18n="surf.w3Desc">Remote MCP sends text to the server. Rule checks need no account or credits. Sign in for 30 free credits a month to review or rewrite drafts.</p>
               <span class="setup-ledger-url">https://dislop.com/mcp</span>
             </li>
           </ol>
@@ -483,11 +480,7 @@
             <button type="button" id="copy-snippet-btn" class="ctrl-btn ctrl-btn-sm is-ink-primary" data-i18n="btn.copy">Copy</button>
           </div>
           <pre class="code-pre" id="snippet-panel" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0"><code id="snippet-code"><!-- BUILD:DEFAULT_SNIPPET -->
-# Send this one-line prompt to your Agent (evaluate, install, and run first check):
-Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.
-
-# Once installed, trigger a full pass in one sentence:
-Dislop this PDF — both copy and visual layout.
+Read https://dislop.com/llms.txt. Set up dislop for this project and run a local check on one file. Show me the results before editing.
 <!-- /BUILD:DEFAULT_SNIPPET --></code></pre>
         </div>
       </div>
@@ -610,56 +603,43 @@ Dislop this PDF — both copy and visual layout.
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">Where cutting buzzwords still leaves AI cadence</h2>
-          <p class="section-desc" data-i18n="cases.desc">After the buzzwords go, models often fall back on 'Not X, but Y' slogans or pitch cadence that passes basic checks with 0 issues. Each case loads straight into the workbench.</p>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">What changed in the edit</h2>
+          <p class="section-desc" data-i18n="cases.desc">Compare three edits. The numbers matter in a release note. On a download page, try the link.</p>
         </div>
-        <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">All contrast cases (.md) →</a>
+        <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More examples (.md) →</a>
       </div>
 
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
         <article class="case-card">
-          <span class="case-kicker">Release note (rewrite + number check)</span>
-          <h3 class="case-title">Stripping chat wrappers and hype while keeping every metric exact</h3>
-          <div class="case-body">
-            <!-- dislop-ignore-next-line chatbot-artifact -- intentional before-edit case example -->
-            <div class="case-step is-bad"><span class="case-step-label"><span>Original (chat wrapper + buzzwords)</span><span class="case-step-tag">rejected</span></span>Happy to help! Below is the Q4 settlement note. In today's fast-paced landscape, async queues supercharge throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.</div>
-            <div class="case-step is-trap"><span class="case-step-label"><span>Still sounds like AI (dropped numbers + fallback slogan)</span><span class="case-step-tag">rejected</span></span>This isn't just an upgrade — it's a new standard for blazing-fast settlement.</div>
-            <div class="case-step is-good"><span class="case-step-label"><span>Cleaned up (just the action and numbers)</span><span class="case-step-tag">passed</span></span>Switching the Q4 settlement engine to async queues raised peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.</div>
-          </div>
-          <div class="case-actions">
-            <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="brief">Try in workbench ↑</button>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy to share</button>
-          </div>
-        </article>
+        <span class="case-kicker">Release note</span>
+        <h3 class="case-title">Keep throughput and latency separate</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>Certainly! Here is the Q4 settlement update. Switching to async queues took peak throughput from 1,200 to 4,800 TPS and cut p99 latency from 210ms to 42ms.</div><div class="case-step is-trap"><span class="case-step-label">Overedited</span>This isn't just an upgrade — it's a new standard for blazing-fast settlement.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>In Q4 we switched settlement to async queues. Peak throughput rose from 1,200 to 4,800 TPS. The p99 latency fell from 210ms to 42ms.</div><p class="case-note">The slogan drops both measurements. Readers need the peak transaction rate and the wait time for slower requests.</p></div>
+        <div class="case-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy example</button>
+        </div>
+      </article>
 
         <article class="case-card">
-          <span class="case-kicker">Previous hero audit (pitch cadence)</span>
-          <h3 class="case-title">0 linter findings, yet our own previous hero still sounded like AI</h3>
-          <div class="case-body">
-            <div class="case-step is-bad"><span class="case-step-label"><span>Previous hero (0 findings, still pitchy AI)</span><span class="case-step-tag">rejected</span></span>Drop in a draft, deck, or page. Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every number and link. It never rewrites for you—the pen stays in your hand.</div>
-            <p class="case-note">Zero buzzwords triggered a rule, yet the 3-part semicolon pitch, editor roleplay, and pull-quote closer still screamed AI. That's why we put plain writing rules into SKILL.md and the Plugin alongside the linter.</p>
-            <div class="case-step is-good"><span class="case-step-label"><span>Plain rewrite</span><span class="case-step-tag">passed</span></span>AI-written docs, Word files, slides, and web pages often ship with chat replies, stock phrasing, crowded slides, or purple-pink template chrome. Install dislop into your coding agent offline, or switch between local and Cloud MCP checks here.</div>
-          </div>
-          <div class="case-actions">
-            <a href="./methodology/brand-and-voice.md" class="ctrl-btn ctrl-btn-sm">Read full autopsy →</a>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy to share</button>
-          </div>
-        </article>
+        <span class="case-kicker">Our homepage</span>
+        <h3 class="case-title">Why we cut the closing line</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Previous copy</span>Drop in a draft, deck, or page. Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every number and link. It never rewrites for you—the pen stays in your hand.</div><div class="case-step is-good"><span class="case-step-label">Current copy</span>Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.</div><p class="case-note">We promised to check every number but never said where a private draft would go.</p></div>
+        <div class="case-actions">
+          <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>
+        </div>
+      </article>
 
         <article class="case-card">
-          <span class="case-kicker">Web UI &amp; slide templates</span>
-          <h3 class="case-title">Purple-pink gradient + prompt badge + dead href='#' button</h3>
-          <div class="case-body">
-            <div class="case-step is-bad"><span class="case-step-label"><span>Default generated template</span><span class="case-step-tag">rejected</span></span><code>from-indigo via-purple to-pink</code> gradient heading + <code>AI-Powered</code> badge + dead <code>href=&quot;#&quot;</code> download button.</div>
-            <div class="case-step is-good"><span class="case-step-label"><span>Cleaned up</span><span class="case-step-tag">passed</span></span>Flat paper surfaces with 1px rules, no prompt-echo badge, and a working <code>./report.html</code> link.</div>
-            <p class="case-note">The same zero-dep engine inspects .pptx decks for slide word walls (&gt; 120 words), &gt; 6 bullets, autofit text shrink, and generic 'Overview' titles.</p>
-          </div>
-          <div class="case-actions">
-            <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui-chrome">Try in workbench ↑</button>
-            <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy to share</button>
-          </div>
-        </article>
+        <span class="case-kicker">Web page</span>
+        <h3 class="case-title">Link the button to the report</h3>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>The button says “Download report” but <code>href="#"</code> sends readers to the top of the page.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>Link to <code>href="./report.html"</code> and remove the unsupported “Zero Hallucination” badge.</div><p class="case-note">This example assumes the report is beside the page. Open the link to check it. The choice of colors is up to you.</p></div>
+        <div class="case-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy example</button>
+        </div>
+      </article>
       </div>
       <!-- dislop-quote-end -->
     </section>
@@ -668,89 +648,77 @@ Dislop this PDF — both copy and visual layout.
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Recorded from real files, Fact Gate, HTML, and decks</h2>
-          <p class="section-desc" data-i18n="demos.desc">Recorded offline from the v1.3.6 engine. Click any clip to pause on a frame.</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Watch a file go through dislop</h2>
+          <p class="section-desc" data-i18n="demos.desc">These clips replay local runs of dislop v1.3.6 on sample files. Pause or scrub to inspect a finding.</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="Choose a demo scene" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">CLI gate</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Fix &amp; Fact Gate</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">Web UI</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">PPTX &amp; DOCX</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-cli-check" aria-selected="true" aria-controls="demo-card-cli-check" data-demo-select="cli-check"><span data-i18n="demos.tab2">CLI check</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Check an edit</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-ui-slop" aria-selected="false" aria-controls="demo-card-ui-slop" tabindex="-1" data-demo-select="ui-slop"><span data-i18n="demos.tab4">Web page</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-deck-office" aria-selected="false" aria-controls="demo-card-deck-office" tabindex="-1" data-demo-select="deck-office"><span data-i18n="demos.tab5">Slides</span></button>
         </div>
 
         <div class="demos-grid">
-        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check" data-demo-ver="v3" data-demo-hydrated="1">
+        <figure class="demo-card" id="demo-card-cli-check" data-demo-card="cli-check">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="cli-check" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/demos/cli-check-en-v3-poster.png" data-demo-poster="cli-check">
-                <source type="image/webp" srcset="./assets/demos/cli-check-en-v3.webp" data-demo-webp="cli-check">
-                <img src="./assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="cli-check">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
+              poster="./assets/demos/cli-check-en-v3-poster.png" src="./assets/demos/cli-check-en-v3.mp4">
+              <a href="./assets/demos/cli-check-en-v3.mp4">Remove the greeting and run again</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c2Title">Offline CLI gate: deterministic Defects block CI</strong>
+              <strong class="demo-cap-title" id="caption-cli-check" data-i18n="demos.c2Title">Remove the greeting and run again</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">Runs dislop check --no-llm locally: objective Defect: error returns exit 1 to block CI, while editorial Suggestions always exit 0.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-fix-verify" data-demo-card="fix-verify" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-fix-verify" data-demo-card="fix-verify" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="fix-verify" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/fix-verify-en-v3-poster.png" data-demo-poster="fix-verify">
-                <source type="image/webp" data-lazy-srcset="./assets/demos/fix-verify-en-v3.webp" data-demo-webp="fix-verify">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="fix-verify">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
+              poster="./assets/demos/fix-verify-en-v3-poster.png" src="./assets/demos/fix-verify-en-v3.mp4">
+              <a href="./assets/demos/fix-verify-en-v3.mp4">The edit changed 8 attempts to 3</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c3Title">Safe auto-fix &amp; Fact Gate: strip wrappers, catch dropped metrics</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">The edit changed 8 attempts to 3</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c3Desc">dislop fix --auto strips safe wrappers in one pass, and dislop verify blocks drifted rewrites with exit 1 whenever a number or unit disappears.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c3Desc">After dislop fix --auto removes the greeting, a rewrite changes the retry limit and drops the 42 ms median wait. dislop verify flags both changes.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-ui-slop" data-demo-card="ui-slop" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="ui-slop" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/ui-slop-en-v3-poster.png" data-demo-poster="ui-slop">
-                <source type="image/webp" data-lazy-srcset="./assets/demos/ui-slop-en-v3.webp" data-demo-webp="ui-slop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/ui-slop-en-v3.gif" alt="UI template slop check: flagging AI gradient, pill wall, and dead href='#' control" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="ui-slop">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-ui-slop"
+              poster="./assets/demos/ui-slop-en-v3-poster.png" src="./assets/demos/ui-slop-en-v3.mp4">
+              <a href="./assets/demos/ui-slop-en-v3.mp4">The report link goes nowhere</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c4Title">Web UI audit: strip gradients &amp; dead controls</strong>
+              <strong class="demo-cap-title" id="caption-ui-slop" data-i18n="demos.c4Title">The report link goes nowhere</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c4Desc">Flags purple-pink gradients, prompt-echo badges, pill walls, and dead href='#' links before switching to a 1px paper card.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c4Desc">The page claims a query takes 18 ms, but the report link points to #. The edit links to ./report.html so readers can check the benchmark.</span>
           </figcaption>
         </figure>
 
-        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office" data-demo-ver="v3" hidden>
+        <figure class="demo-card" id="demo-card-deck-office" data-demo-card="deck-office" hidden>
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="deck-office" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" data-lazy-srcset="./assets/demos/deck-office-en-v3-poster.png" data-demo-poster="deck-office">
-                <source type="image/webp" data-lazy-srcset="./assets/demos/deck-office-en-v3.webp" data-demo-webp="deck-office">
-                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-lazy-src="./assets/demos/deck-office-en-v3.gif" alt="dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="deck-office">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-deck-office"
+              poster="./assets/demos/deck-office-en-v3-poster.png" src="./assets/demos/deck-office-en-v3.mp4">
+              <a href="./assets/demos/deck-office-en-v3.mp4">PowerPoint shrank the text to 68%</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" data-i18n="demos.c5Title">PPTX &amp; DOCX audit: catch walls &amp; shrunk text</strong>
+              <strong class="demo-cap-title" id="caption-deck-office" data-i18n="demos.c5Title">PowerPoint shrank the text to 68%</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c5Desc">Unpacks .pptx slides locally to flag raw Markdown bold syntax, word walls, and 68% autofit shrink before rebuilding a takeaway slide.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c5Desc">The slide still contains literal ** marks. The revised deck splits the figures across slides so the text fits at its original size.</span>
           </figcaption>
         </figure>
         </div>
@@ -762,9 +730,7 @@ Dislop this PDF — both copy and visual layout.
       <div class="section-header">
         <div>
           <h2 class="section-title" data-i18n="cov.title">What it checks, and what it skips</h2>
-          <p class="section-desc" data-i18n="cov.desc">
-            Plain status for each file type. Unreadable archives are marked as skipped instead of 0 issues.
-          </p>
+          <p class="section-desc" data-i18n="cov.desc">If a file cannot be read, it is marked as skipped. Check the rendered pages for layout problems.</p>
         </div>
         <a href="./index.md" data-i18n="cov.readMd">Plain text overview (.md) →</a>
       </div>
@@ -783,31 +749,31 @@ Dislop this PDF — both copy and visual layout.
             <tr>
               <td><strong data-i18n="cov.r1Name">Docs &amp; engineering specs</strong></td>
               <td><code>.md</code>, <code>.mdx</code>, <code>.txt</code></td>
-              <td data-i18n="cov.r1Scope">Chat wrappers, placeholders, buzz-clusters, 'Not X, but Y' frames, 3-part semicolon pitches, rhetorical Q&amp;A, 5-comma chains, flat-cadence filler, PR diff-parrots, and shallow 'human error' root causes.</td>
+              <td data-i18n="cov.r1Scope">Chat replies, unfilled fields and stock phrases. Optional rules cover release notes, incident reports and essays.</td>
               <td data-i18n="status.live">Works now</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r2Name">Word &amp; PowerPoint</strong></td>
               <td><code>.docx</code>, <code>.pptx</code></td>
-              <td data-i18n="cov.r2Scope">Raw Markdown asterisks pasted from chat, prose clichés, crowded slides, &gt; 6 bullets, shrunk autofit text, process-label headlines, and 4+ monotonous bullet slides.</td>
+              <td data-i18n="cov.r2Scope">Markdown left as plain text, crowded slides and text shrunk to fit.</td>
               <td data-i18n="status.live">Works now</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r4Name">Web pages &amp; components</strong></td>
               <td><code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.tsx</code></td>
-              <td data-i18n="cov.r4Scope">Dead href='#' placeholder links, unexplained disabled buttons, purple-pink AI gradients, pill walls, 3-level nested boxes, and prompt-echo badges.</td>
+              <td data-i18n="cov.r4Scope">Missing link targets and disabled controls. Style suggestions cover repeated badges and decorative gradients.</td>
               <td data-i18n="status.live">Works now</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r5Name">Git diffs &amp; PRs</strong></td>
               <td><code>--changed</code>, <code>--since</code></td>
-              <td data-i18n="cov.r5Scope">Checks modified or --since &lt;ref&gt; deliverable files for chat wrappers, placeholders, prose clichés, and UI slop, with SARIF 2.1.0 output. Code AST linting is not built.</td>
+              <td data-i18n="cov.r5Scope">Use --changed for local changes or --since &lt;ref&gt; for a Git comparison. Export SARIF 2.1.0 for code review.</td>
               <td data-i18n="status.partial">Diff checks work; no AST</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r6Name">Personal voice, local Ollama &amp; 3-Tier routing</strong></td>
               <td><code>voice</code>, <code>Ollama</code>, <code>MCP</code></td>
-              <td data-i18n="cov.r6Scope">The CLI supports offline voice baselines (dislop voice), local Ollama small models (dislop model pull), BYOK (--engine byok), and Official Cloud MCP multi-model review.</td>
+              <td data-i18n="cov.r6Scope">Use dislop voice to analyze writing style locally or dislop model pull to download an Ollama model. For remote review, use your own key (--engine byok) or sign in to cloud MCP.</td>
               <td data-i18n="status.live">Works now</td>
             </tr>
           </tbody>
@@ -819,10 +785,8 @@ Dislop this PDF — both copy and visual layout.
     <section id="rules" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="rules.title">Built-in rules across 17 modular packs</h2>
-          <p class="section-desc" data-i18n="rules.desc">
-            You don't need to memorize rules—just hand dislop to your agent or paste into the workbench. Expand the table below whenever you want exact rule details or to test a single rule.
-          </p>
+          <h2 class="section-title" data-i18n="rules.title">Browse workbench rules</h2>
+          <p class="section-desc" data-i18n="rules.desc">Filter by file type or open a rule to see what triggers it. The workbench uses its own browser rules. CLI results can differ.</p>
         </div>
         <a href="./llms-full.txt" data-i18n="rules.readCases">Single-file rule digest (llms-full.txt) →</a>
       </div>
@@ -1018,7 +982,7 @@ Dislop this PDF — both copy and visual layout.
               <td><code>markdown, text, html, docx, pptx</code></td>
               <td><div>Three or more consecutive ultra-short slogan fragments mimic dramatic copywriting cadence.</div><div style="color:var(--ink-2);font-size:0.82rem;margin-top:4px;"><strong>Check: </strong>Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.</div></td>
               <td><div class="ex-stack">
-                 <div class="ex-row-bad"><strong>Before:</strong> <code>Signals drop. Photos vanish. Audits stall. Offline sync keeps all 120 inspection photos queued locally.</code></div>
+                 <div class="ex-row-bad"><strong>Before:</strong> <code>Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.</code></div>
                  <div class="ex-row-trap"><strong>Still sounds like AI:</strong> <code>Offline sync isn't a fallback — it's field resilience for 120 photos.</code></div>
                  <div class="ex-row-good"><strong>After:</strong> <code>When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.</code></div>
                </div></td>
@@ -1724,8 +1688,8 @@ Root cause: human error.</code></div>
     <section id="pricing" class="section-block band-rule" aria-labelledby="pricing-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">Local tools stay free; cloud review uses credits</h2>
-          <p class="section-desc" data-i18n="price.desc">The Skill, CLI, and rules are Apache-2.0 and run offline. Cloud review, rewrites, and remote MCP need a sign-in: 30 free credits a month, and the paid model API does not train on your text.</p>
+          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">Free local checks and cloud pricing</h2>
+          <p class="section-desc" data-i18n="price.desc">Local checks work offline. Remote MCP rule checks send text to the server and require no account. Sign in for cloud review and rewrites with 30 free credits a month.</p>
         </div>
         <a href="./guides/anti-slop-skill-benchmark/" id="pricing-bench-link" data-i18n="price.benchLink">Read 30-draft benchmark →</a>
       </div>
@@ -1740,8 +1704,8 @@ Root cause: human error.</code></div>
           <ul class="pricing-list">
             <li data-i18n="price.t1F1">Pure-Markdown Agent Skill, zero-dep Node.js CLI &amp; local stdio MCP (Apache-2.0)</li>
             <li data-i18n="price.t1F2">All 17 modular Packs (5 core, 6 modality, 6 genre) bundled offline for Markdown, HTML/CSS/JSX/SVG, images, DOCX, PPTX &amp; PDF</li>
-            <li data-i18n="price.t1F3">Dual-Track CI gates (Defect vs. Suggestion), .dislop.json overrides, Fact Gate (verify), Ollama &amp; dislop voice (opt-in Stop hooks off by default)</li>
-            <li data-i18n="price.t1F4">Zero network by default; bring your own key (BYOK) or build custom Packs via dislop/sdk</li>
+            <li data-i18n="price.t1F3">Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.</li>
+            <li data-i18n="price.t1F4">Local checks work offline. A remote model receives text when you choose to use it.</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
             <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">Install Skill / CLI ↑</a>
@@ -1753,11 +1717,11 @@ Root cause: human error.</code></div>
             <h3 data-i18n="price.t2Name">Cloud Free (Remote MCP)</h3>
             <span class="pricing-amount" data-i18n="price.t2Price">$0 · 30 credits / mo</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t2Sub">Sign in with Google, GitHub, or a 6-digit email code—no password or card—for the web workbench and Remote MCP.</p>
+          <p class="pricing-sub" data-i18n="price.t2Sub">Sign in with Google, GitHub or a 6-digit email code. The workbench and remote MCP share your credits. No card required.</p>
           <ul class="pricing-list">
             <li data-i18n="price.t2F1">Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)</li>
-            <li data-i18n="price.t2F2">Cloud Review (1 credit): catches pitch cadence, filler, and clichés with concrete edits</li>
-            <li data-i18n="price.t2F3">Cloud Rewrite (2 credits): plain rewrite that re-checks rules, numbers, and qualifiers</li>
+            <li data-i18n="price.t2F2">Cloud review costs 1 credit and suggests edits for clichés and filler.</li>
+            <li data-i18n="price.t2F3">A rewrite costs 2 credits and includes a check for changed numbers and qualifiers.</li>
             <li data-i18n="price.t2F4">Layout-preserving Word/PPT &amp; voice profiles (2-3 credits): keeps formatting and syncs style to MCP</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
@@ -1849,7 +1813,7 @@ Root cause: human error.</code></div>
         <div>
           <h2 class="section-title" data-i18n="awesome.title">Awesome Anti-Slop: checked tools, guides, and papers</h2>
           <p class="section-desc" data-i18n="awesome.desc">
-            Beyond dislop itself, we maintain a verified directory of anti-slop tools, writing guides, UI rules, PR policies, and papers—including Vale and Impeccable. Every link was checked on 2026-11-21.
+            Start with Vale for prose or Impeccable for web design. The directory also lists writing guides, code review policies and research papers. Links last checked on 2026-11-21.
           </p>
         </div>
         <a href="./awesome/" data-i18n="awesome.openFull">Open full list →</a>
@@ -1966,7 +1930,7 @@ Root cause: human error.</code></div>
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="#top"><img src="./assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span data-i18n="footer.selfAudit">This site passes dislop check site/ with 0 issues.</span>
+        <span data-i18n="footer.selfAudit">We run dislop check site/ and review the examples by hand.</span>
         <span data-i18n="footer.agentHint">For agents, start at <a href="./llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -2010,5 +1974,6 @@ Root cause: human error.</code></div>
     </div>
   </div>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./demo-player.js"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@
       "description": "How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -159,13 +159,13 @@
           <h1 class="lead-heading" style="max-width:30ch;">Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions</h1>
           <div class="article-meta">
             <span>Setup &amp; CI</span>
-            <span>Updated 2026-12-06</span>
+            <span>Updated 2026-12-12</span>
             <span>6 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>The cleanest anti-slop setup splits prevention from verification: load the pure-Markdown Skill before drafting so agents avoid stock templates, then run the offline <code>dislop check</code> CLI locally or on files changed in a PR (<code>--since</code>). For office agents without local shells, connect <code>https://dislop.com/mcp</code>.</p>
+            <p>Use the Skill for drafting guidance. Run <code>dislop check</code> locally on a file, or add <code>--since origin/main</code> to check the files changed in a pull request. Remote MCP sends submitted text to <code>https://dislop.com/mcp</code>.</p>
           </div>
         </header>
 
@@ -211,21 +211,18 @@
 
 <p>For 30 monthly credits on cloud review and rewrite tools, set <code>&quot;url&quot;: &quot;https://dislop.com/mcp/oauth&quot;</code> on hosts that support OAuth 2.1, or keep <code>/mcp</code> and add <code>&quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer dslp_...&quot; }</code> with a free token.</p>
 
-<figure class="guide-demo" data-demo-card="agent-workflow" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="agent-workflow">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="agent-workflow" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/agent-workflow-en-v3-poster.png" data-demo-poster="agent-workflow">
-                <source type="image/webp" srcset="../../assets/demos/agent-workflow-en-v3.webp" data-demo-webp="agent-workflow">
-                <img src="../../assets/demos/agent-workflow-en-v3.gif" alt="Agent workflow loop: Stop hook setup, PR diff gate exit 1, auto-fix, and re-check exit 0" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="agent-workflow">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-agent-workflow"
+              poster="../../assets/demos/agent-workflow-en-v3-poster.png" src="../../assets/demos/agent-workflow-en-v3.mp4">
+              <a href="../../assets/demos/agent-workflow-en-v3.mp4">Check the rollout note in a pull request</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Coding agent loop: Stop hook, diff gate, and auto-fix</strong>
+              <strong class="demo-cap-title" id="caption-agent-workflow">Check the rollout note in a pull request</strong>
             </div>
-            <span class="demo-cap-desc">Configures dislop init --hooks claude, gates changed PR files via --since origin/main --genre tech-doc, and passes re-check with exit 0.</span>
+            <span class="demo-cap-desc">Run dislop init --hooks claude, then check the changed files with --since origin/main. After cutting the greeting, compare the rollout schedule with the draft.</span>
           </figcaption>
         </figure>
 
@@ -252,21 +249,18 @@ jobs:
 
 <pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning</code></pre>
 
-<figure class="guide-demo" data-demo-card="cli-check" data-demo-prefix="../../" data-demo-lang="en" data-demo-ver="v3">
+<figure class="guide-demo" data-demo-card="cli-check">
           <div class="demo-media">
-            <button type="button" class="demo-media-surface" data-demo-toggle="cli-check" aria-pressed="false" aria-label="Pause animation">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/demos/cli-check-en-v3-poster.png" data-demo-poster="cli-check">
-                <source type="image/webp" srcset="../../assets/demos/cli-check-en-v3.webp" data-demo-webp="cli-check">
-                <img src="../../assets/demos/cli-check-en-v3.gif" alt="dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup" width="960" height="500" loading="lazy" decoding="async" data-demo-gif="cli-check">
-              </picture>
-            </button>
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
+              poster="../../assets/demos/cli-check-en-v3-poster.png" src="../../assets/demos/cli-check-en-v3.mp4">
+              <a href="../../assets/demos/cli-check-en-v3.mp4">Remove the greeting and run again</a>
+            </video>
           </div>
           <figcaption class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title">Offline CLI gate: block chat leftovers in CI</strong>
+              <strong class="demo-cap-title" id="caption-cli-check">Remove the greeting and run again</strong>
             </div>
-            <span class="demo-cap-desc">Runs npx dislop check locally: leftover chat wrappers return exit code 1 to block CI, and the cleaned file exits 0.</span>
+            <span class="demo-cap-desc">The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.</span>
           </figcaption>
         </figure>
 <h2 id="faq">Frequently asked questions</h2>
@@ -363,5 +357,6 @@ jobs:
   </div>
   <script defer src="../../static-ui.js"></script>
 
+  <script type="module" src="../../demo-player.js"></script>
 </body>
 </html>
