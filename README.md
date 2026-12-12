@@ -97,6 +97,8 @@ On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks
 
 `dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit. It checks the destinations of web and email links it extracts, even when the link text stays the same.
 
+In contracts and procedures, keep repeated terms and numbered steps consistent. Compare duties and deadlines with the source. A passing `verify` result can miss a change in meaning.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify catching dropped numbers with exit 1 and passing a fact-preserving edit" width="960">
 </p>
@@ -193,8 +195,8 @@ dislop check slop-samples/en.md --no-llm --format agent
   fix: DELETE
 [P6-S1|L11] SUGGESTION(hint,manual) en/core/prose/bold-lead-list-wall
   quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
-  reason: Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.
-  prompt: Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.
+  reason: Four or more items in this list start with a bold label.
+  prompt: Keep labels that readers use to find a term, clause or step. Drop a label only if it repeats the text.
 ```
 
 </details>

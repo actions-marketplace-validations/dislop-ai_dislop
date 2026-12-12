@@ -1,7 +1,8 @@
 import { definePackScripts, maskInlineCode } from "dislop/sdk";
 
 const PURE_FILLER_SENTENCES = [
-  /^In today's (?:fast-paced|rapidly evolving|ever-changing|modern|digital) [^.!?\n]{2,120}[.!?]$/i,
+  // A stock opener alone says nothing about the claim that follows it.
+  /^In today's (?:(?:fast-paced|rapidly evolving|ever-changing|modern) (?:digital )?|digital )(?:world|landscape|age|era),\s+(?:change (?:happens|is constant)|things happen|[a-z]+ matters|[a-z]+(?: [a-z]+)? is a top priority)[.!]$/i,
   /^In conclusion,\s+(?:this|it) (?:represents|marks|is) a (?:significant|major|pivotal|exciting) (?:step forward|milestone|leap forward)[.!?]$/i,
   /^Looking ahead,\s+the possibilities are (?:truly )?(?:endless|limitless|boundless)[.!?]$/i,
 ];
@@ -12,7 +13,7 @@ const THROAT_CLEARING_PREFIXES = [
     label: "throat-clearing opener",
   },
   {
-    re: /^(?:Needless to say,\s+|As you may already know,\s+|At the end of the day,\s+)/i,
+    re: /^(?:Needless to say,\s+|As you may already know,\s+)/i,
     label: "filler preamble",
   },
 ];
@@ -29,13 +30,14 @@ const SINGLE_SEG_SELF_QA_RE =
 const MORALIZING_CLOSER_EN_RE =
   /^(?:Ultimately|At the end of the day|In the final analysis),\s+(?:this|it) (?:serves as a |stands as a |is a |reminds us )?(?:powerful |quiet |timeless )?(?:reminder|testament|lesson|that )[\s\S]*[.!]$/i;
 
-const STACCATO_SHORT_SENT_RE = /^[A-Z][a-z]{1,14}(?:\s+[a-z]{2,12}){1,2}[.!]$/;
-
 const META_NARRATION_RE =
   /\b(?:in this (?:article|post|guide|section|essay|piece),?\s+we(?:'ll| will| are going to|'re going to)?\s+(?:explore|examine|walk through|dive into|break down|cover|discuss|look at)|as we(?:'ve| have) (?:seen|discussed|covered|explored) (?:above|earlier)|to recap what we(?:'ve| have)? covered|let(?:'s| us) (?:break this down|recap what we|take a closer look at|dive into|unpack this))\b/i;
 
 const BOLD_UI_LABEL_EXEMPT_RE =
   /(?:>|->|\u2192|\u203A|\b(?:Cmd|Ctrl|Shift|Alt)\+|^(?:Note|Tip|Warning|Caution|Important|Info|Prerequisite|Prerequisites|Example|Deprecated):?$)/i;
+
+const DEFINITION_OR_DUTY_RE =
+  /^\s*(?:means|refers to)\b|\b(?:shall|may not|must not)\b|\b(?:the|each)\b[^.;]{1,60}\bmust\b/i;
 
 const SECOND_ORDER_SLOGAN_RE =
   /\b(?:isn't|is not) (?:just|merely|simply)\b[\s\S]{1,50}\bit(?:'s| is)\b|\b(?:game-changer|testament to)\b/i;
@@ -93,30 +95,10 @@ export default definePackScripts({
   check(doc, ctx) {
     let consecutiveBoldListItems = 0;
     let boldWallAnchorSeg = null;
-    let staccatoRun = [];
     const metaNarrationHits = [];
-
-    const flushStaccatoRun = () => {
-      if (staccatoRun.length >= 3) {
-        const anchor = staccatoRun[0];
-        ctx.reportSuggestion({
-          ruleId: "staccato-slogan-run",
-          priority: "hint",
-          fixSafety: "manual",
-          actionType: "prompt",
-          targetId: anchor.id,
-          line: anchor.line,
-          originalQuote: staccatoRun.map((s) => s.text).join(" "),
-          reason: `${staccatoRun.length} consecutive 2-to-3-word punchy sentences create a stock AI slogan cadence.`,
-          rewritePrompt: "Merge or expand the staccato clauses into varied, concrete prose.",
-        });
-      }
-      staccatoRun = [];
-    };
 
     for (const seg of doc.segments) {
       if (seg.meta?.isCodeStyle) {
-        flushStaccatoRun();
         consecutiveBoldListItems = 0;
         boldWallAnchorSeg = null;
         continue;
@@ -133,15 +115,6 @@ export default definePackScripts({
             quote: text.slice(metaMatch.index, metaMatch.index + metaMatch[0].length),
           });
         }
-      }
-
-      if (!isHeading && staccatoRun.length > 0 && staccatoRun[0].paragraphId !== seg.paragraphId) {
-        flushStaccatoRun();
-      }
-      if (!isHeading && text.length <= 24 && STACCATO_SHORT_SENT_RE.test(masked)) {
-        staccatoRun.push(seg);
-      } else {
-        flushStaccatoRun();
       }
 
       if (!isHeading && PURE_FILLER_SENTENCES.some((re) => re.test(masked))) {
@@ -245,7 +218,8 @@ export default definePackScripts({
       const pivotMatch = masked.match(
         /^(?:This|It) (?:isn't|is not|wasn't|was not) (?:just|merely|simply) [^—–,;]{2,60}(?:—|–|--|,\s*(?:but(?:\s+rather)?\s+|it(?:'s| is| was)\s+))(.+)$/i,
       );
-      if (pivotMatch) {
+      // In "not merely X, but Y", both X and Y can be substantive.
+      if (pivotMatch && !/,\s*but\s/i.test(masked)) {
         const rhsStart = unmaskedBoundary(text, masked, masked.length - pivotMatch[1].length);
         const rhsRaw = text.slice(rhsStart).trim();
         const isPast = /\bwas(?:n't|\s+not)\b/i.test(masked.slice(0, rhsStart));
@@ -272,7 +246,7 @@ export default definePackScripts({
         const subjPivot = masked.match(
           /^[A-Z][^.!?]{2,50}\s+(?:isn't|is not|wasn't|was not) (?:just|merely|simply) a [^—–,;]{2,40}(?:—|–|--|,\s*(?:but\s+)?)\s*it(?:'s| is| was)\s+(.+)$/i,
         );
-        if (subjPivot) {
+        if (pivotMatch || subjPivot) {
           ctx.reportSuggestion({
             ruleId: "unprompted-negation",
             priority: "strong",
@@ -281,24 +255,23 @@ export default definePackScripts({
             targetId: seg.id,
             line: seg.line,
             originalQuote: seg.text,
-            reason:
-              "Formulaic 'X wasn't just A — it was B' aphorism pivot; rewrite directly around concrete details.",
-            rewritePrompt: "Drop the 'wasn't just' contrast shell and state what the object or event actually did.",
+            reason: "The contrast may add emphasis without clarifying the claim.",
+            rewritePrompt: "Keep both claims if they carry distinct information. Cut only redundant emphasis.",
           });
         }
       }
 
-      if (!isHeading && MORALIZING_CLOSER_EN_RE.test(masked)) {
+      if (!isHeading && MORALIZING_CLOSER_EN_RE.test(masked) && !DEFINITION_OR_DUTY_RE.test(masked)) {
         ctx.reportSuggestion({
           ruleId: "moralizing-closer",
           priority: "moderate",
-          fixSafety: "review",
-          actionType: "delete",
+          fixSafety: "manual",
+          actionType: "prompt",
           targetId: seg.id,
           line: seg.line,
           originalQuote: seg.text,
-          suggestedReplacement: "",
-          reason: "Preachy summary closer adds no concrete takeaway or next step.",
+          reason: "This closing formula can obscure the actual conclusion.",
+          rewritePrompt: "Keep any new fact, condition or next step. Cut the closing sentence only if it adds nothing.",
         });
       }
 
@@ -320,12 +293,14 @@ export default definePackScripts({
       if (seg.id.endsWith("-S1") && (seg.blockKind === "list-item" || !seg.blockKind)) {
         const boldLabel = text.match(/^\*\*([^*\n]{2,40})\*\*\s*[:\u2014-]/);
         const labelInner = boldLabel ? boldLabel[1].trim() : "";
-        const isExemptUiLabel =
+        const isStructuredLabel =
           !boldLabel ||
-          /`|--/.test(labelInner) ||
+          (seg.meta?.listMarker && !/^[-*+]$/.test(seg.meta.listMarker)) ||
+          /`|--|\b\d/.test(labelInner) ||
           BOLD_UI_LABEL_EXEMPT_RE.test(labelInner) ||
           /^(?:click|select|open|press|choose|tap|toggle)\s+\*\*/i.test(text);
-        if (boldLabel && !isExemptUiLabel) {
+        if (boldLabel && !isStructuredLabel) {
+          if (DEFINITION_OR_DUTY_RE.test(text.slice(boldLabel[0].length))) continue;
           consecutiveBoldListItems += 1;
           if (consecutiveBoldListItems === 1) boldWallAnchorSeg = seg;
           if (consecutiveBoldListItems === 4 && boldWallAnchorSeg) {
@@ -337,10 +312,9 @@ export default definePackScripts({
               targetId: boldWallAnchorSeg.id,
               line: boldWallAnchorSeg.line,
               originalQuote: boldWallAnchorSeg.text,
-              reason:
-                "Four or more consecutive '**Label**: description' list items create a mechanical assistant list wall.",
+              reason: "Four or more items in this list start with a bold label.",
               rewritePrompt:
-                "Convert uniform bold-lead bullets into direct sentences or plain list items without bold title prefixes.",
+                "Keep labels that readers use to find a term, clause or step. Drop a label only if it repeats the text.",
             });
           }
         } else {
@@ -352,7 +326,6 @@ export default definePackScripts({
         boldWallAnchorSeg = null;
       }
     }
-    flushStaccatoRun();
 
     if (metaNarrationHits.length >= 2) {
       const first = metaNarrationHits[0];

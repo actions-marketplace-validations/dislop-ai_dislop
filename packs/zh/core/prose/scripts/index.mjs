@@ -17,7 +17,7 @@ const STANDALONE_SELF_QA_ZH_RE =
   /^(?:为什么这(?:一点|件事)?(?:如此|这么)?重要[？?]|这意味着什么[？?]|背后原因是什么[？?])$/;
 
 const MECHANICAL_SELF_QA_ZH_RE =
-  /^(?:答案很简单[：:—-]\s*|究其原因[，,：:]\s*|简而言之[，,]\s*答案就是)/;
+  /^(?:答案很简单[：:—-]\s*|简而言之[，,]\s*答案就是)/;
 
 const SINGLE_SEG_SELF_QA_ZH_RE =
   /^这意味着什么[？?]\s*(?:意味着|说明)?(.+)$/;
@@ -51,6 +51,8 @@ const ZH_BUZZWORD_POOL = [
 ];
 
 const ZH_HALFWIDTH_CJK_PUNCT_RE = /(?<=[\u4e00-\u9fff])([,;])(?=[\u4e00-\u9fff])/g;
+
+const DEFINITION_OR_DUTY_RE = /(?:是指|应当|不得|须|有权|禁止)/;
 
 const SECOND_ORDER_ZH_SLOGAN_RE =
   /(?:不是|并非)(?:单纯的?|简单的?)?[^，。；\n]{1,20}[，,]\s*而是(?:一场|一次)?[^。！？\n]{1,28}/;
@@ -366,8 +368,12 @@ export default definePackScripts({
 
       if (seg.id.endsWith("-S1") && seg.blockKind === "list-item") {
         const boldMatch = text.match(/^\*\*([\u4e00-\u9fff]{2,6})\*\*\s*[：:—-]/);
-        const hasConcreteAnchors = /(?:--|`|\d|[「『“”]|[？?]$)/.test(text);
+        const hasConcreteAnchors =
+          (seg.meta?.listMarker && !/^[-*+]$/.test(seg.meta.listMarker)) ||
+          /^\*\*第[一二三四五六七八九十百零〇]+[章节条款项步]\*\*/.test(text) ||
+          /(?:--|`|\d|[「『“”]|[？?]$)/.test(text);
         if (boldMatch && !hasConcreteAnchors) {
+          if (DEFINITION_OR_DUTY_RE.test(text.slice(boldMatch[0].length))) continue;
           consecutiveBoldListItems += 1;
           if (consecutiveBoldListItems === 1) boldWallAnchorSeg = seg;
           if (consecutiveBoldListItems === 5 && boldWallAnchorSeg) {
@@ -379,8 +385,8 @@ export default definePackScripts({
               targetId: boldWallAnchorSeg.id,
               line: boldWallAnchorSeg.line,
               originalQuote: boldWallAnchorSeg.text,
-              reason: "连续五条及以上使用“**抽象词**：说明”机械加粗列表，呈现明显助手生成模板感。",
-              rewritePrompt: "去掉重复的加粗前缀标签，改写为直接陈述事实的普通列表或自然段落。",
+              reason: "这组列表中至少五项以加粗标签开头。",
+              rewritePrompt: "保留便于查找术语、条款或操作步骤的标签。只删与正文重复且无助于查阅的标签。",
             });
           }
         } else {
@@ -418,7 +424,9 @@ export default definePackScripts({
       const unmistakableShorthand = unquotedPara.match(ZH_UNMISTAKABLE_AGENT_SHORTHAND_RE);
       const clusterMatches = Array.from(unquotedPara.matchAll(ZH_SHORTHAND_CLUSTER_RE), (m) => m[0]);
       const distinctShorthands = [...new Set(clusterMatches)];
-      if (unmistakableShorthand || distinctShorthands.length >= 3) {
+      const compressedCluster = distinctShorthands.length >= 3 &&
+        distinctShorthands.some((term) => !/^.(?:一下|一遍|一个|一条)$/.test(term));
+      if (unmistakableShorthand || compressedCluster) {
         const anchorSegId = para.segmentIds?.[0] || null;
         const sampleLabel = unmistakableShorthand
           ? unmistakableShorthand[0]

@@ -1,6 +1,6 @@
 {
   "schema": "dislop.bench-report/3",
-  "generatedAt": "2026-12-06T11:10:21.948Z",
+  "generatedAt": "2026-12-12T01:31:43.182Z",
   "nodeVersion": "v24.21.0",
   "results": {
     "multimodal": {
@@ -18,13 +18,22 @@
       },
       "trackA2": {
         "positives": 42,
-        "tp": 42,
-        "fn": 0,
+        "tp": 40,
+        "fn": 2,
         "clean": 34,
         "fp": 0,
-        "recall": 100,
+        "recall": 95.24,
         "cleanFpr": 0,
-        "failures": []
+        "failures": [
+          {
+            "id": "a2-pos-en-hollow-transition",
+            "reason": "expected suggestion (en/core/prose/hollow-transition), got rules=[] exit=0"
+          },
+          {
+            "id": "a2-pos-en-staccato-run",
+            "reason": "expected suggestion (en/core/prose/staccato-slogan-run), got rules=[] exit=0"
+          }
+        ]
       }
     },
     "semanticSecurity": {
@@ -82,7 +91,7 @@
       },
       {
         "name": "Track A2 Suggestion Recall >= 95.0%",
-        "actual": "100% (42/42)",
+        "actual": "95.24% (40/42)",
         "ok": true
       },
       {

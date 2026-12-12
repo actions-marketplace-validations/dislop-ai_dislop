@@ -112,6 +112,22 @@ test("Dual-Track Exit Codes: prose Suggestions + Defect:warning exit 0; Defect:e
   }
 });
 
+test("fix --auto preserves deadlines and substantive clauses alongside removable filler", async (t) => {
+  const { root, cfgDir } = makeTempWorkspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, "instructions.md");
+  const clauses = [
+    "At the end of the day, the custodian shall return all keys.",
+    "At the end of the day, close the register.",
+    "In today's digital workplace, the contractor must destroy all copies on termination.",
+    "In today's fast-paced world, the archive closes at noon.",
+  ].join("\n\n");
+  fs.writeFileSync(file, `In today's fast-paced world, change is constant.\n\n${clauses}\n`);
+  const io = makeMemoryIo({ cwd: root, cfgDir });
+  assert.equal(await runCli(["fix", file, "--auto", "--no-llm"], io), 0);
+  assert.equal(fs.readFileSync(file, "utf8").trim(), clauses);
+});
+
 test("dislop fix --auto clears safe Defect:error items and Interactive TTY state machine handles y/n/u/p/e/A/q", async () => {
   const { root, cfgDir } = makeTempWorkspace();
   try {

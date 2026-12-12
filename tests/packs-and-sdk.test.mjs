@@ -186,6 +186,75 @@ test("High-restraint en/core/prose + en/core/artifact-qa + common/core/artifact-
   assert.ok(ruleIds.includes("en/core/prose/unprompted-negation"));
 });
 
+test("definitions and duties can repeat labels without hiding issues in surrounding copy", async () => {
+  for (const lines of [
+    [
+      "- **Order**: means a signed purchase order.",
+      "- **Supplier**: means the party accepting the order.",
+      "- **Notice**: Each party must give written notice.",
+      "- **Assignment**: The supplier shall not assign this agreement.",
+      "",
+      "It is worth noting that the office has moved.",
+    ],
+    [
+      "- **借阅人**：是指持证借阅档案的人员。",
+      "- **申请**：借阅人应当填写借阅单。",
+      "- **保管**：借阅人不得转借原件。",
+      "- **归还**：借阅人须在当日归还原件。",
+      "- **登记**：管理员应当登记归还日期。",
+      "",
+      "值得注意的是，归还处已搬到南门。",
+    ],
+  ]) {
+    const doc = parseDocumentText([...lines, "", "[TBD]"].join("\n"), "draft.md", "md");
+    const findings = await runDeterministicPackChecks(doc, await resolveActivePacks(doc));
+    const ids = findings.map((item) => item.ruleId.split("/").at(-1));
+    assert.ok(!ids.includes("bold-lead-list-wall"), lines[0]);
+    assert.ok(ids.includes("unfilled-placeholder"));
+    assert.ok(ids.includes("throat-clearing"));
+  }
+});
+
+test("numbered clauses keep their labels even in a bulleted list", async () => {
+  for (const lines of [
+    [1, 2, 3, 4].map((n) => `- **Section ${n}**: Payment is due on delivery.`),
+    [..."一二三四五"].map((n) => `- **第${n}条**：开放时间按馆内公告执行。`),
+  ]) {
+    const doc = parseDocumentText(lines.join("\n"), "terms.md", "md");
+    const findings = await runDeterministicPackChecks(doc, await resolveActivePacks(doc));
+    assert.ok(!findings.some((f) => f.ruleId.endsWith("/bold-lead-list-wall")));
+  }
+});
+
+test("numbered steps and checklists keep labels while ordinary bullets still count around a duty", async () => {
+  const items = [
+    "**Access**: Teams must share knowledge.",
+    "**Review**: Teams must welcome feedback.",
+    "**Notice**: Each party shall give written notice.",
+    "**Delivery**: Teams must deliver value.",
+    "**Quality**: Teams must pursue excellence.",
+  ];
+  for (const marker of ["1.", "- [ ]", "-"]) {
+    const doc = parseDocumentText(items.map((item) => `${marker} ${item}`).join("\n"), "list.md", "md");
+    const findings = await runDeterministicPackChecks(doc, await resolveActivePacks(doc));
+    assert.equal(findings.some((f) => f.ruleId.endsWith("/bold-lead-list-wall")), marker === "-");
+  }
+});
+
+test("short instructions stand alone and a two-part claim gets no one-sided rewrite", async () => {
+  const doc = parseDocumentText([
+    "Stop work. Close valves. Notify dispatch.",
+    "It was late. Nobody answered. She went home.",
+    "At the end of the day, it is a reminder that the custodian must return all keys.",
+    "This is not merely a licence, but a transfer of title.",
+  ].join("\n\n"), "draft.md", "md");
+  const findings = await runDeterministicPackChecks(doc, await resolveActivePacks(doc));
+  assert.deepEqual(findings.map((f) => [f.ruleId, f.actionType, f.fixSafety]), [
+    ["en/core/prose/unprompted-negation", "prompt", "manual"],
+  ]);
+  assert.ok(!findings[0].suggestedReplacement);
+});
+
 test("Separated scripts/ and prompts/ across web-ui and slide-deck (en & zh) execute checks and interpolate telemetry hints", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-lang-packs-"));
   try {
@@ -547,11 +616,13 @@ test("zh/core/prose Wave-2 telegraphic verb shorthand, performative metaphors, h
   assert.equal(ruleIds.filter((r) => r === "zh/core/prose/performative-verb-metaphor").length, 1);
   assert.equal(hits.every((h) => h.kind === "suggestion" && h.fixSafety === "manual"), true);
 
-  // 2. Hard-negative clean controls: everyday single-char verbs, <=2 casual shorthands, physical actions, FSM terms, journalism idioms, quoted examples
+  // 2. Casual speech, causal explanations, physical actions, FSM terms and quoted examples
   const cleanDoc = parseDocumentText(
     [
       "我把旧参数删了，换成了本地缓存，跑完 48 条单测后扫描耗时降了 42%。",
       "收到，我先核一下第三季度账单，顺便补一个说明发群里。",
+      "我先捋一下思路，再核一下数字，最后补一个例子，周三下午要用。",
+      "究其原因，是上游限流阈值从 200 调到了 50。",
       "生病了不硬撑，状态机从当前态切到次态时记录一次日志。",
       "焊工把两块 6mm 钢板焊死在支架上，孩子一把撕开快递纸箱。",
       "这份调查戳穿了虚报的库存泡沫，审稿时不要写“把逻辑焊死”或“吃完代码落逻辑”。",

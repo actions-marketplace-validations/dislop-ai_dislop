@@ -647,6 +647,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
     }
 
     let bodyStart = blkStart;
+    let listMarker;
     const firstText = blk[0].text;
     let blockKind = blockEntry.kind === "prose" ? "paragraph" : blockEntry.kind;
 
@@ -656,6 +657,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
         ? firstText.match(/^(\s*(?:[-*+]|\d+\.|[\u2460-\u2473])\s+(?:\[[ xX]\]\s+)?)/)
         : null;
       const prefix = headingPrefix?.[1] || listPrefix?.[1] || "";
+      listMarker = listPrefix?.[1].trim();
       bodyStart += prefix.length;
     }
 
@@ -682,6 +684,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
         blockKind,
         line: segLine,
         text: sp.text,
+        ...(listMarker ? { meta: { listMarker } } : {}),
         locator: {
           kind: "text-span",
           start: absStart,
