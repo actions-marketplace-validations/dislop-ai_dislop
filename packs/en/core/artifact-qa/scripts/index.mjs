@@ -1,10 +1,10 @@
 import { definePackScripts, maskInlineCode } from "dislop/sdk";
 
 const EN_PLACEHOLDER_PATTERNS = [
-  /(?<![A-Za-z])(?:lorem ipsum|dolor sit amet)(?![A-Za-z])/i,
-  /\[(?:insert|add|your|placeholder|enter|fill in)\s+[^\][\n]{1,60}\](?!\s*\()/i,
-  /\[(?:Company Name|Recipient Name|Client Name|Author Name|Project Name|Date|Metric|Link)\](?!\s*\()/i,
-  /(?:Click to add (?:title|subtitle|text|notes))/i,
+  /(?<![A-Za-z])(?:lorem ipsum|dolor sit amet)(?![A-Za-z])/gi,
+  /\[(?:insert|add|your|placeholder|enter|fill in)\s+[^\][\n]{1,60}\](?!\s*\()/gi,
+  /\[(?:Company Name|Recipient Name|Client Name|Author Name|Project Name|Date|Metric|Link)\](?!\s*\()/gi,
+  /(?:Click to add (?:title|subtitle|text|notes))/gi,
 ];
 
 const EN_CHATBOT_DELIVERY_TAIL =
@@ -17,9 +17,21 @@ const EN_CHATBOT_WRAPPER_SENTENCES = [
   ),
   /^Here(?:'s| is) (?:a|the|your|an) (?:(?:revised|updated|draft|polished|rewritten|concise|cleaned-up|clean)\s+(?:(?:Q[1-4]\s+)?(?:[A-Za-z0-9_.-]+\s+){0,3})?(?:draft|version|copy|text|summary|postmortem|rewrite|response|note|notes|memo|update|report|email|outline|checklist)\b[^.!?:]*[:.]|(?:revised|updated|draft|polished|rewritten|concise|cleaned-up)\b[^.!?:]*:)$/i,
   /^As an AI (?:language model|assistant)\b[\s\S]*$|^As an AI,\s*I\s+(?:cannot|can't|do not|don't|am unable|have no|lack)\b[\s\S]*$/i,
-  /^(?:I hope this helps!?|Hope this helps!?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)(?:\s+to\s+(?:this|it|the\s+draft))?[.!?]?|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[.!?]?)$/i,
-  /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[.!?]?$/i,
   /^Would you like me to (?:expand on|refine|adjust|tailor) (?:the tone|the style|any section|this draft|this|the draft|this response|this further|any of these|the length|the format)\b[^?\n]*\?$/i,
+];
+
+// Only closed, context-free phrases are safe to remove in full. The broader
+// patterns above find possible handoffs that may also carry a title or deadline.
+const EN_GREETING_RE = /^(?:Certainly|Sure|Of course|Absolutely|Great question|Happy to help|Glad to help)[!,.:]\s+/i;
+const EN_TITLED_UPDATE_RE = /^(?:Here(?:'s| is)|Below is) (?:the|your|a|an) (?:[a-z-]+ ){1,3}update[.!:]$/i;
+const EN_GENERIC_DELIVERY_RE =
+  /^(?:Here(?:'s| is)|Below is)\s+(?:a|the|your|an)\s+(?:(?:revised|updated|polished|rewritten|concise|cleaned-up|clean|requested|formatted)\s+)?(?:(?:engineering|launch|release|rollout)\s+)?(?:draft|version|copy|text|post|summary|note|notes|memo|update|report|postmortem|outline|email|message|response|reply|rewrite|checklist|specimen|RFC)[.!?:]$/i;
+const EN_PLAIN_WRAPPERS = [
+  /^(?:Certainly|Sure|Of course|Absolutely|Great question|Happy to help|Glad to help)!$/i,
+  /^As an AI (?:language model|assistant), I (?:cannot|can't) access (?:live telemetry|live data|the internet)[.!]?$/i,
+  /^Would you like me to (?:expand on|refine|adjust|tailor) (?:the tone|the style|any section|this draft|this|the draft|this response|this further|any of these|the length|the format)(?: of this draft)?\?$/i,
+  /^(?:(?:I )?hope this helps[.!]?|(?:Please )?let me know if you(?:'d| would) like (?:any )?(?:further |more |additional )?(?:changes|adjustments|edits|modifications|revisions)(?:\s+to\s+(?:this|it|the\s+draft))?[.!?]?|(?:Please )?let me know if you need (?:any(?:thing)? else|any further (?:assistance|help|changes|edits))[.!?]?)$/i,
+  /^Feel free to (?:ask|reach out) if you need (?:any(?:thing)? else|further assistance)[.!?]?$/i,
 ];
 
 const EN_PLAIN_INFORMAL_LMK_RE =
@@ -41,8 +53,7 @@ export default definePackScripts({
       const proseOnly = maskInlineCode(text);
 
       for (const re of EN_PLACEHOLDER_PATTERNS) {
-        const m = proseOnly.match(re);
-        if (m) {
+        for (const m of proseOnly.matchAll(re)) {
           const hitQuote = text.slice(m.index, m.index + m[0].length);
           ctx.reportDefect({
             ruleId: "unfilled-placeholder",
@@ -53,51 +64,46 @@ export default definePackScripts({
             fixSafety: "manual",
             actionType: "prompt",
             reason: "Unfilled English template placeholder or dummy Latin copy left in deliverable.",
-            rewritePrompt: `Supply the real copy in place of '${hitQuote}', or delete the unfinished sentence.`,
+            rewritePrompt: "Fill this field only from a verified source. Keep deadlines, conditions and exceptions in the same sentence. If the value is unknown, list it separately and ask the author before publishing.",
           });
-          break;
         }
       }
 
-      if (
-        !EN_PLAIN_INFORMAL_LMK_RE.test(proseOnly) &&
-        EN_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))
-      ) {
+      if (EN_PLAIN_INFORMAL_LMK_RE.test(proseOnly)) continue;
+      // Match whitespace on the original so a masked code span cannot become part of a deletion.
+      const greeting = text.match(EN_GREETING_RE)?.[0] || "";
+      const lead = text.match(EN_CHATBOT_PREFIX_RE)?.[0];
+      // A label such as "Here is the renewal report:" can name the subject of a genuine email.
+      const prefix = lead && (greeting || /\b(?:your|draft|revised|updated|polished|rewritten|cleaned-up|requested|formatted)\b/i.test(lead))
+        ? lead : null;
+      const plain = EN_PLAIN_WRAPPERS.some((re) => re.test(text));
+      const delivery = (prefix || text).slice(greeting.length).trim();
+      const titled = greeting && EN_TITLED_UPDATE_RE.test(delivery);
+      if (prefix || plain || titled || EN_CHATBOT_WRAPPER_SENTENCES.some((re) => re.test(proseOnly))) {
+        const generic = plain || EN_GENERIC_DELIVERY_RE.test(delivery) || /^Here it is[:.!]?$/i.test(delivery);
+        // A qualified heading may carry the only mention of a release, owner or date.
+        const removable = generic ? (prefix || seg.text) : (titled ? "" : greeting);
         ctx.reportDefect({
           ruleId: "chatbot-artifact",
           severity: "error",
           targetId: seg.id,
           line: seg.line,
-          originalQuote: seg.text,
-          fixSafety: "safe",
-          actionType: "delete",
-          suggestedReplacement: "",
-          reason: "Conversational English assistant wrapper left in the deliverable; safe to delete.",
+          originalQuote: removable || prefix || seg.text,
+          ...(removable ? {
+            fixSafety: "safe",
+            actionType: "delete",
+            suggestedReplacement: "",
+            reason: generic
+              ? "Remove only the assistant's introduction or sign-off."
+              : "Remove the greeting. Keep the subject and any deadline in the remaining text.",
+          } : {
+            fixSafety: "manual",
+            actionType: "prompt",
+            reason: "The assistant's reply may include information the reader needs.",
+            rewritePrompt: "Remove only the aside to the writer. Name the subject in the opening fact or action. Keep names, deadlines, conditions and exceptions. List unknowns separately.",
+          }),
         });
         continue;
-      }
-
-      const prefixMatch = !EN_PLAIN_INFORMAL_LMK_RE.test(proseOnly) ? proseOnly.match(EN_CHATBOT_PREFIX_RE) : null;
-      if (prefixMatch) {
-        const prefixQuote = text.slice(0, prefixMatch[0].length);
-        const hasProtectedFact = /\d|°[CF]|%|https?:\/\//i.test(prefixQuote);
-        ctx.reportDefect({
-          ruleId: "chatbot-artifact",
-          severity: "error",
-          targetId: seg.id,
-          line: seg.line,
-          originalQuote: prefixQuote,
-          fixSafety: hasProtectedFact ? "manual" : "safe",
-          actionType: hasProtectedFact ? "prompt" : "delete",
-          ...(hasProtectedFact
-            ? {
-                rewritePrompt: `Remove the assistant wrapper prefix while preserving any concrete title or identifier in '${prefixQuote.trim()}'.`,
-              }
-            : { suggestedReplacement: "" }),
-          reason: hasProtectedFact
-            ? "Leading conversational assistant wrapper contains a concrete number/identifier; review before deleting."
-            : "Leading conversational assistant wrapper left before real copy; safe to delete prefix.",
-        });
       }
 
       if (EN_REFUSAL_OR_CUTOFF_RE.test(proseOnly)) {
@@ -110,7 +116,7 @@ export default definePackScripts({
           fixSafety: "manual",
           actionType: "prompt",
           reason: "AI refusal or knowledge-cutoff disclaimer pasted into document.",
-          rewritePrompt: "Remove the pasted AI disclaimer and supply verified current information.",
+          rewritePrompt: "Remove the model disclaimer. Keep confirmed facts. List any claims that still need a source separately.",
         });
       }
     }

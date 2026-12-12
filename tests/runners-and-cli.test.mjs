@@ -128,6 +128,79 @@ test("fix --auto preserves deadlines and substantive clauses alongside removable
   assert.equal(fs.readFileSync(file, "utf8").trim(), clauses);
 });
 
+test("agent reports name each missing field and leave the surrounding terms in place", async (t) => {
+  const { root, cfgDir } = makeTempWorkspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, "notice.md");
+  for (const [line, fields, source, ask] of [
+    ["周五 18:00 前联系【待补充：姓名】或【待填写：邮箱】申请延期。已登记的除外。", ["【待补充：姓名】", "【待填写：邮箱】"], /出处/, /向作者确认/],
+    ["Send it to [Recipient Name] at [insert email] by Friday unless you already filed.", ["[Recipient Name]", "[insert email]"], /verified source/, /ask the author/],
+    ["Send it to [TODO: name] or {{backup}} before 6 PM. Keep `[TODO]` as written.", ["[TODO: name]", "{{backup}}"], /verified source/, /ask the author/],
+  ]) {
+    fs.writeFileSync(file, line);
+    const io = makeMemoryIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", file, "--no-llm", "--format", "agent"], io), 1);
+    const report = io.getStdout();
+    assert.equal(report.match(/\/unfilled-placeholder/g)?.length, fields.length);
+    for (const field of fields) assert.ok(report.includes(`quote: "${field}"`), report);
+    assert.match(report, source);
+    assert.match(report, ask);
+    assert.doesNotMatch(report, /删去|delete|remove the unfinished/i);
+    assert.equal(await runCli(["fix", file, "--auto", "--no-llm"], makeMemoryIo({ cwd: root, cfgDir })), 1);
+    assert.equal(fs.readFileSync(file, "utf8"), line);
+  }
+});
+
+test("automatic edits preserve substantive clauses in a chatbot reply or an ordinary introduction", async (t) => {
+  const { root, cfgDir } = makeTempWorkspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, "notice.md");
+  for (const line of [
+    "希望以上内容对您有帮助，已付款订单仍可在本周五 18:00 前退款。",
+    "好的，以下是周五截止的申请说明。",
+    "# 申请办法\n\n好的，以下是更新后的周五申请办法。",
+    "作为一个人工智能，我无法确认联系人，但本周五 18:00 仍是申请截止时间。",
+    "As an AI assistant, I cannot verify the owner, but the deadline is Friday.",
+    "Here is the updated report for Friday at 6 PM.",
+    "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues.",
+  ]) {
+    fs.writeFileSync(file, line);
+    const io = makeMemoryIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["check", file, "--no-llm", "--format", "agent"], io), 1, line);
+    assert.match(io.getStdout(), /DEFECT\(error,manual\).*chatbot-artifact/);
+    assert.match(io.getStdout(), /期限、条件和例外|deadlines, conditions and exceptions/);
+    await runCli(["fix", file, "--auto", "--no-llm"], makeMemoryIo({ cwd: root, cfgDir }));
+    assert.equal(fs.readFileSync(file, "utf8"), line);
+  }
+  for (const normal of [
+    "以下是已付款订单的查询条件：仅限下单人本人查询。",
+    "Here is the renewal report: Existing permits expire on March 31.",
+    "Here is the settlement update. In Q4 we switched to asynchronous queues.",
+  ]) {
+    fs.writeFileSync(file, normal);
+    assert.equal(await runCli(["fix", file, "--auto", "--no-llm"], makeMemoryIo({ cwd: root, cfgDir })), 0);
+    assert.equal(fs.readFileSync(file, "utf8"), normal);
+  }
+});
+
+test("an introduction and stock opener have disjoint edits, including next to inline code", async (t) => {
+  const { root, cfgDir } = makeTempWorkspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, "notice.md");
+  for (const [input, expected] of [
+    ["# 退款申请办法\n\n好的，以下是更新后的退款申请办法。\n\n周五截止。", "# 退款申请办法\n\n周五截止。"],
+    ["好的，以下是为您整理的通知：\n值得注意的是，本周五 18:00 起停止接单，已付款订单仍可查询。", "本周五 18:00 起停止接单，已付款订单仍可查询。"],
+    ["好的，以下是通知：`pnpm` 用户须在周五前升级。", "`pnpm` 用户须在周五前升级。"],
+    ["Certainly, here is your draft: It's worth noting that applications close at 6 PM Friday.", "Applications close at 6 PM Friday."],
+    ["Here is your draft: `pnpm` users have until 6 PM Friday.", "`pnpm` users have until 6 PM Friday."],
+  ]) {
+    fs.writeFileSync(file, input);
+    const io = makeMemoryIo({ cwd: root, cfgDir });
+    assert.equal(await runCli(["fix", file, "--auto", "--no-llm"], io), 0, io.getStdout());
+    assert.equal(fs.readFileSync(file, "utf8").trim(), expected);
+  }
+});
+
 test("dislop fix --auto clears safe Defect:error items and Interactive TTY state machine handles y/n/u/p/e/A/q", async () => {
   const { root, cfgDir } = makeTempWorkspace();
   try {

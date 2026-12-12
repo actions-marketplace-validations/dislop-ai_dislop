@@ -56,7 +56,7 @@ export default definePackScripts({
           line: seg.line,
           originalQuote: seg.text,
           reason: "空洞的汇报黑话页标题没有传递任何当页业务结论或具体进展。",
-          rewritePrompt: "直接用一句话写出当页核心结论或关键指标变化：[填入当页结论或指标结果]",
+          rewritePrompt: "用本页图表能支持的结论做标题。核对时间范围、数值和单位。证据不足时，用具体议题做标题，把待核实的问题另列。",
         });
       }
 

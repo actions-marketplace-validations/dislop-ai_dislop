@@ -9,7 +9,7 @@ const PURE_FILLER_SENTENCES = [
 
 const THROAT_CLEARING_PREFIXES = [
   {
-    re: /^(?:It is (?:worth noting|important to note|essential to remember|crucial to understand) that\s+)/i,
+    re: /^(?:(?:It is|It['’]s) (?:worth noting|important to note|essential to remember|crucial to understand) that\s+)/i,
     label: "throat-clearing opener",
   },
   {
@@ -134,20 +134,22 @@ export default definePackScripts({
       }
 
       if (!isHeading) {
+        // A handoff and a stock opener can share a segment. Edit only the text after the handoff.
+        const body = text.replace(/^(?:(?:Certainly|Sure|Of course|Absolutely|Great question|Happy to help|Glad to help)[!,.:]\s+)?(?:Here(?:'s| is)|Below is)\s+[^.!?:\n`"]{1,64}:\s+/i, "");
         for (const { re, label } of THROAT_CLEARING_PREFIXES) {
-          const m = masked.match(re);
-          if (m && text.length > m[0].length + 8) {
-            const remainder = capitalizeFirst(text.slice(unmaskedBoundary(text, masked, m[0].length)));
+          const m = body.match(re);
+          if (m && body.length > m[0].length + 8) {
+            const remainder = capitalizeFirst(body.slice(m[0].length));
             ctx.reportSuggestion({
               ruleId: "throat-clearing",
               priority: "strong",
               fixSafety: "safe",
               actionType: "replace",
               targetId: seg.id,
-              line: seg.line,
-              originalQuote: seg.text,
+              line: seg.line + text.slice(0, text.length - body.length).split("\n").length - 1,
+              originalQuote: body,
               suggestedReplacement: remainder,
-              reason: `Removes zero-information ${label} so the sentence opens directly on the claim.`,
+              reason: `Start with the claim after the ${label}. Keep its conditions, deadlines and exceptions.`,
             });
             break;
           }
@@ -215,50 +217,22 @@ export default definePackScripts({
         }
       }
 
-      const pivotMatch = masked.match(
-        /^(?:This|It) (?:isn't|is not|wasn't|was not) (?:just|merely|simply) [^—–,;]{2,60}(?:—|–|--|,\s*(?:but(?:\s+rather)?\s+|it(?:'s| is| was)\s+))(.+)$/i,
-      );
-      // In "not merely X, but Y", both X and Y can be substantive.
-      if (pivotMatch && !/,\s*but\s/i.test(masked)) {
-        const rhsStart = unmaskedBoundary(text, masked, masked.length - pivotMatch[1].length);
-        const rhsRaw = text.slice(rhsStart).trim();
-        const isPast = /\bwas(?:n't|\s+not)\b/i.test(masked.slice(0, rhsStart));
-        const direct = /^(?:a|an|the)\b/i.test(rhsRaw)
-          ? `${isPast ? "It was" : "It is"} ${rhsRaw}`
-          : /^it(?:'s|\u2019s)\s+/i.test(rhsRaw)
-            ? `It is ${rhsRaw.replace(/^it(?:'s|\u2019s)\s+/i, "")}`
-            : /^it\s+was\s+/i.test(rhsRaw)
-              ? `It was ${rhsRaw.replace(/^it\s+was\s+/i, "")}`
-              : capitalizeFirst(rhsRaw);
+      // Either side can carry a condition or an independent claim, regardless of punctuation.
+      const pivot =
+        /^(?:This|It) (?:isn't|is not|wasn't|was not) (?:just|merely|simply) [^—–,;]{2,60}(?:—|–|--|,\s*(?:but(?:\s+rather)?\s+|it(?:'s| is| was)\s+)).+$/i.test(masked) ||
+        /^[A-Z][^.!?]{2,50}\s+(?:isn't|is not|wasn't|was not) (?:just|merely|simply) a [^—–,;]{2,40}(?:—|–|--|,\s*(?:but\s+)?)\s*it(?:'s| is| was)\s+.+$/i.test(masked);
+      if (pivot) {
         ctx.reportSuggestion({
           ruleId: "unprompted-negation",
           priority: "strong",
-          fixSafety: "review",
-          actionType: "replace",
+          fixSafety: "manual",
+          actionType: "prompt",
           targetId: seg.id,
           line: seg.line,
           originalQuote: seg.text,
-          suggestedReplacement: direct,
-          reason:
-            "Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.",
+          reason: "The contrast may obscure the change.",
+          rewritePrompt: "Keep both claims if they carry distinct information. Preserve a genuine correction. Otherwise state what changed and keep the original conditions and exceptions.",
         });
-      } else {
-        const subjPivot = masked.match(
-          /^[A-Z][^.!?]{2,50}\s+(?:isn't|is not|wasn't|was not) (?:just|merely|simply) a [^—–,;]{2,40}(?:—|–|--|,\s*(?:but\s+)?)\s*it(?:'s| is| was)\s+(.+)$/i,
-        );
-        if (pivotMatch || subjPivot) {
-          ctx.reportSuggestion({
-            ruleId: "unprompted-negation",
-            priority: "strong",
-            fixSafety: "manual",
-            actionType: "prompt",
-            targetId: seg.id,
-            line: seg.line,
-            originalQuote: seg.text,
-            reason: "The contrast may add emphasis without clarifying the claim.",
-            rewritePrompt: "Keep both claims if they carry distinct information. Cut only redundant emphasis.",
-          });
-        }
       }
 
       if (!isHeading && MORALIZING_CLOSER_EN_RE.test(masked) && !DEFINITION_OR_DUTY_RE.test(masked)) {

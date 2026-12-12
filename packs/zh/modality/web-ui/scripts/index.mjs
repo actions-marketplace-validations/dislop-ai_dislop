@@ -33,7 +33,7 @@ export default definePackScripts({
           fixSafety: "manual",
           actionType: "prompt",
           reason: "前端界面节点中遗留了未替换的组件脚手架假文。",
-          rewritePrompt: `请将“${seg.text}”替换为真实产品界面文案，或移除多余占位节点。`,
+          rewritePrompt: "按实际功能写出读者可以执行的操作。核实不了用途时，单列问题向产品负责人确认，保留原有控件。",
         });
         continue;
       }
@@ -48,7 +48,7 @@ export default definePackScripts({
           line: seg.line,
           originalQuote: seg.text,
           reason: "“开启新纪元 / 全方位重塑 / 一站式赋能”属于典型的生成式落地页空洞口号，无法传达产品具体用途。",
-          rewritePrompt: "直接写清产品解决的具体任务、输入输出或实际节省的步骤：[填入具体产品功能与使用场景]",
+          rewritePrompt: "按实际页面写清用户能做什么、操作后会看到什么。写明适用条件。没有实测依据就别承诺能节省多少时间。",
         });
       }
 
@@ -62,7 +62,7 @@ export default definePackScripts({
           line: seg.line,
           originalQuote: seg.text,
           reason: "“彻底改变了我们团队的协作方式”是高频 AI 编造的客户评价模板句。",
-          rewritePrompt: "替换为真实署名客户的具体使用反馈，或直接移除无出处的证言模块。",
+          rewritePrompt: "核对反馈原文和署名授权。缺少出处或授权时，单列待确认，暂不发布这条评价。",
         });
       }
 

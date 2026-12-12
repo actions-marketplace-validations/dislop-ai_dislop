@@ -3,10 +3,10 @@ import path from "node:path";
 import { definePackScripts, maskInlineCode } from "dislop/sdk";
 
 const UNIVERSAL_PLACEHOLDER_PATTERNS = [
-  /\[(?:TODO|TBD|FIXME|XXX)(?:[:\s][^\][\n]{0,60})?\](?!\s*\()/i,
-  /\[(?:(?:INSERT|ADD|YOUR|PLACEHOLDER|ENTER|FILL_IN|REPLACE)_[A-Z0-9_]{1,40}|(?:COMPANY|CLIENT|RECIPIENT|AUTHOR|PROJECT|USER|PRODUCT)_NAME|PLACEHOLDER)\](?!\s*\()/,
-  /\{\{\s*[A-Za-z_][A-Za-z0-9_.-]{0,40}\s*\}\}/,
-  /<INSERT_[A-Z0-9_]{1,40}>/,
+  /\[(?:TODO|TBD|FIXME|XXX)(?:[:\s][^\][\n]{0,60})?\](?!\s*\()/gi,
+  /\[(?:(?:INSERT|ADD|YOUR|PLACEHOLDER|ENTER|FILL_IN|REPLACE)_[A-Z0-9_]{1,40}|(?:COMPANY|CLIENT|RECIPIENT|AUTHOR|PROJECT|USER|PRODUCT)_NAME|PLACEHOLDER)\](?!\s*\()/g,
+  /\{\{\s*[A-Za-z_][A-Za-z0-9_.-]{0,40}\s*\}\}/g,
+  /<INSERT_[A-Z0-9_]{1,40}>/g,
 ];
 
 const DOMAIN_ACRONYM_BRACKET_ALLOWLIST = new Set([
@@ -118,8 +118,7 @@ export default definePackScripts({
       const proseOnly = maskInlineCode(seg.text);
 
       for (const re of UNIVERSAL_PLACEHOLDER_PATTERNS) {
-        const m = proseOnly.match(re);
-        if (m) {
+        for (const m of proseOnly.matchAll(re)) {
           const hitQuote = seg.text.slice(m.index, m.index + m[0].length);
           const bracketInner = hitQuote.startsWith("[") && hitQuote.endsWith("]")
             ? hitQuote.slice(1, -1).trim().toUpperCase()
@@ -136,9 +135,8 @@ export default definePackScripts({
             fixSafety: "manual",
             actionType: "prompt",
             reason: "Unfilled developer or template token left in deliverable.",
-            rewritePrompt: `Replace '${hitQuote}' with the real value before publishing, or remove the unfinished sentence.`,
+            rewritePrompt: "Fill this field only from a verified source. Keep deadlines, conditions and exceptions in the same sentence. If the value is unknown, list it separately and ask the author before publishing.",
           });
-          break;
         }
       }
 
@@ -452,7 +450,7 @@ export default definePackScripts({
           actionType: "prompt",
           reason: `Unreplaced template placeholder found in DOCX header/footer (${hf.location || "header/footer"}).`,
           rewritePrompt:
-            "Replace the template placeholder in the Word header or footer with the actual title, company, or date.",
+            "Check the source for the title, company or date. Ask the author about missing details. Check each affected header or footer after export.",
         });
       }
     }

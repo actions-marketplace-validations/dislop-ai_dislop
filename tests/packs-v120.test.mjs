@@ -326,6 +326,23 @@ test("v1.2.0 slide-deck: CJK word-wall calibration, PPTX ooxmlSignals, and speak
   );
 });
 
+test("slide title advice keeps units and uses a topic when a result lacks evidence", async () => {
+  for (const [language, text, advice] of [
+    ["en", "Unlocking Synergies", /units.*topic/],
+    ["zh", "顶层设计与生态赋能", /单位.*议题/],
+  ]) {
+    const doc = makeSyntheticDoc({
+      format: "pptx", modality: "slide-deck", language,
+      segments: [{ id: "S1", paragraphId: "P1", line: 1, text, meta: { slideIndex: 1 } }],
+    });
+    const pack = await loadSinglePack(`${language}/modality/slide-deck`);
+    const [item] = await runDeterministicPackChecks(doc, [pack]);
+    assert.ok(item.ruleId.endsWith("/buzzword-slide-headline"));
+    assert.match(item.rewritePrompt, advice);
+    assert.doesNotMatch(item.rewritePrompt, /\[.+\]/);
+  }
+});
+
 test("v1.2.0 prose & genre: isCodeStyle skip, EN meta-narration/bold UI labels, ZH 公众号 & anti-trap restraint, and 16th pack zh/genre/wechat-im", async () => {
   // 1. isCodeStyle segments skipped across prose & genre packs
   const codeStyledDoc = makeSyntheticDoc({

@@ -58,7 +58,7 @@ export default definePackScripts({
           reason:
             "Formulaic executive-deck buzzword title carries zero takeaway information.",
           rewritePrompt:
-            "Replace with a concrete takeaway headline summarizing the slide's main finding: [metric or decision takeaway]",
+            "Use a conclusion supported by this slide. Keep the period, figures and units. If the evidence is inconclusive, name the topic and list the open question separately.",
         });
       }
 

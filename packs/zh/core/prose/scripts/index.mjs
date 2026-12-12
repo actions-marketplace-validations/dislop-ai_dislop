@@ -133,20 +133,22 @@ export default definePackScripts({
       }
 
       if (!isHeading) {
+        // 交稿导语和套话可能在同一段。只改冒号后的正文，避免与导语的修改重叠。
+        const body = text.replace(/^(?:(?:好的|当然可以|当然|没问题)[，,！!]?\s*)?(?:以下是|下面是|这是为您|这里为您|我已经为您)[^\n：:。！？`“「]{0,48}[：:]\s*/, "");
         for (const prefixRe of THROAT_CLEARING_ZH_PREFIXES) {
           // 在原文中匹配句首，避免把紧跟的行内代码当作空格删掉。
-          const m = text.match(prefixRe);
-          if (m && text.length > m[0].length + 6) {
+          const m = body.match(prefixRe);
+          if (m && body.length > m[0].length + 6) {
             ctx.reportSuggestion({
               ruleId: "throat-clearing",
               priority: "moderate",
               fixSafety: "safe",
               actionType: "replace",
               targetId: seg.id,
-              line: seg.line,
-              originalQuote: seg.text,
-              suggestedReplacement: text.slice(m[0].length),
-              reason: "删去无实质信息的句首套话铺垫，直接进入具体陈述。",
+              line: seg.line + text.slice(0, text.length - body.length).split("\n").length - 1,
+              originalQuote: body,
+              suggestedReplacement: body.slice(m[0].length),
+              reason: "从事实写起，保留原有的条件、期限和例外。",
             });
             break;
           }
@@ -200,41 +202,21 @@ export default definePackScripts({
         }
       }
 
-      const pivotMatch = masked.match(
-        /^这(?:不是|并非|绝非)(?:一次|一场)?(?:单纯的?|简单的?|普通的?|仅仅)[^，,；\n]{1,24}[，,]\s*而是(.+)$/,
-      );
-      if (pivotMatch) {
-        const rhsStart = masked.length - pivotMatch[1].length;
-        const rhs = text.slice(rhsStart).trim();
-        const startsWithVerb = /^(?:说明|意味着|代表|要求|体现|把|将|让)/.test(rhs);
+      const pivot =
+        /^这(?:不是|并非|绝非)(?:一次|一场)?(?:单纯的?|简单的?|普通的?|仅仅)[^，,；\n]{1,24}[，,]\s*而是.+$/.test(masked) ||
+        /[^，。；\n]{2,28}(?:不是|并非|绝非)[^，,；\n]{2,18}[，,]\s*而是[^。！？\n]*(?:跃迁|重塑|重构|革命|范式|新纪元|蜕变|升华|真正的意义|岁月里的尊严)[^。！？\n]*[。！？]?$/.test(maskedUnquoted);
+      if (pivot) {
         ctx.reportSuggestion({
           ruleId: "unprompted-negation",
           priority: "strong",
-          fixSafety: "review",
-          actionType: "replace",
+          fixSafety: "manual",
+          actionType: "prompt",
           targetId: seg.id,
           line: seg.line,
           originalQuote: seg.text,
-          suggestedReplacement: startsWithVerb ? rhs : `这是${rhs}`,
-          reason: "移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。",
+          reason: "对比可能遮住了具体的变化。",
+          rewritePrompt: "先核对两边的事实。确实在纠正误解时保留对比。否则写清原来怎样、改了什么，保留条件和例外。",
         });
-      } else {
-        const aphorismPivot = maskedUnquoted.match(
-          /[^，。；\n]{2,28}(?:不是|并非|绝非)[^，,；\n]{2,18}[，,]\s*而是[^。！？\n]*(?:跃迁|重塑|重构|革命|范式|新纪元|蜕变|升华|真正的意义|岁月里的尊严)[^。！？\n]*[。！？]?$/,
-        );
-        if (aphorismPivot) {
-          ctx.reportSuggestion({
-            ruleId: "unprompted-negation",
-            priority: "strong",
-            fixSafety: "manual",
-            actionType: "prompt",
-            targetId: seg.id,
-            line: seg.line,
-            originalQuote: seg.text,
-            reason: "“不是 A，而是 B（拔高/跃迁）”属于典型模板化金句转折，建议改为具体事实陈述。",
-            rewritePrompt: "删去“不是…而是…”抽象升华对比，改为具体细节或可验证事实。",
-          });
-        }
       }
 
       if (!isHeading) {
@@ -250,7 +232,7 @@ export default definePackScripts({
             line: seg.line,
             originalQuote: hitQuote,
             reason: "“这不仅是一次/一场…更是一次/一场…”属于典型宏大拔高排比壳，建议改为具体事实陈述。",
-            rewritePrompt: "删去“不仅是一次…更是一场…”宏大对比句壳，直接写出实际变化和可验证结果。",
+            rewritePrompt: "核对两边各说了什么。保留各自的事实和限制，只去掉重复强调的部分。",
           });
         }
 
@@ -307,13 +289,13 @@ export default definePackScripts({
         ctx.reportSuggestion({
           ruleId: "moralizing-closer",
           priority: "moderate",
-          fixSafety: "review",
-          actionType: "delete",
+          fixSafety: "manual",
+          actionType: "prompt",
           targetId: seg.id,
           line: seg.line,
           originalQuote: seg.text,
-          suggestedReplacement: "",
-          reason: "文末说教或拔高式感叹收尾未补充具体信息或行动建议，删去更利落。",
+          reason: "收尾可能重复了上文。",
+          rewritePrompt: "保留结尾独有的事实、条件和下一步安排。没有新增信息时才省去这句话。",
         });
       }
 
@@ -329,7 +311,7 @@ export default definePackScripts({
           line: seg.line,
           originalQuote: hitQuote,
           reason: "连续堆砌三个及以上空洞四字套话排比，缺乏具体动作或边界信息。",
-          rewritePrompt: "删去四字口号排比串，保留或改写为原文中实际发生的具体改动：[填入具体机制或动作]",
+          rewritePrompt: "根据原文写清谁做了什么、结果怎样。只重复上文的部分可以省去。缺少依据时，另问作者具体改了什么，不编数字。",
         });
       }
 
@@ -417,7 +399,7 @@ export default definePackScripts({
           line: para.line,
           originalQuote: para.text.slice(0, 120),
           reason: `同一段落密集堆砌了 ${hitTerms.length} 个空泛黑话词（${hitTerms.join("、")}），挤占了具体机制描述。`,
-          rewritePrompt: "去掉黑话词，改用具体动作、模块名称或可验证结果描述改动。",
+          rewritePrompt: "用原文里的动作和对象写清改动。没有实测数据就别写成已经取得的效果。",
         });
       }
 

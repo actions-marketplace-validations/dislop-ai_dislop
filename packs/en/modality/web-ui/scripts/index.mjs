@@ -33,7 +33,7 @@ export default definePackScripts({
           fixSafety: "manual",
           actionType: "prompt",
           reason: "Unreplaced English UI scaffold label left inside rendered markup.",
-          rewritePrompt: `Replace '${seg.text}' with real product copy or remove the placeholder element.`,
+          rewritePrompt: "Name the action the control actually performs. If its purpose is unclear, keep the control and ask the product owner separately.",
         });
         continue;
       }
@@ -50,7 +50,7 @@ export default definePackScripts({
           reason:
             "Stock 'AI-Powered / Supercharge Your Workflow' copy echoes the generation prompt instead of stating what the product actually does.",
           rewritePrompt:
-            "State the concrete user task, input/output, or workflow speed-up directly: [specific product capability]",
+            "Describe what the user can do and what happens next. Check the actual flow and state any conditions. Claim a time saving only if it was measured.",
         });
       }
 
@@ -65,7 +65,7 @@ export default definePackScripts({
           originalQuote: seg.text,
           reason: "Generic AI-generated testimonial phrasing signals synthetic social proof.",
           rewritePrompt:
-            "Use a real attributed quote with a concrete outcome, or remove the synthetic testimonial block.",
+            "Check the original quote and permission to attribute it. If either is missing, ask the author and hold the quote back from publication.",
         });
       }
 

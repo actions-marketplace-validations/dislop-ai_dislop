@@ -65,7 +65,7 @@ export default definePackScripts({
           fixSafety: "manual",
           actionType: "prompt",
           reason: `Default slide placeholder ('${ph.text}') left unreplaced on ${slideLabel}.`,
-          rewritePrompt: `Replace '${ph.text}' on ${slideLabel} with real content or remove the unused placeholder frame.`,
+          rewritePrompt: `Check the source for ${slideLabel}. Fill only verified details and ask about missing ones separately. Remove a frame only if it is unused.`,
         });
       }
 

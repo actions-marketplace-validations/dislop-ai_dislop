@@ -186,6 +186,26 @@ test("High-restraint en/core/prose + en/core/artifact-qa + common/core/artifact-
   assert.ok(ruleIds.includes("en/core/prose/unprompted-negation"));
 });
 
+test("editorial prompts keep both sides of a contrast and ask for evidence when copy is missing", async () => {
+  for (const [text, rule, check] of [
+    ["这不是一次普通的延期，而是更改了退款截止日。", "unprompted-negation", /两边的事实/],
+    ["This isn't just a renewal — it's a change to the payment deadline.", "unprompted-negation", /both claims/],
+    ["全面赋能、协同联动、闭环管理。", "four-char-slogan-triad", /原文.*作者/],
+    ["<h1>一站式智能赋能平台</h1>", "prompt-echo-copy", /实际页面.*实测/],
+    ["<h1>Supercharge Your Workflow</h1>", "prompt-echo-copy", /actual flow.*measured/],
+  ]) {
+    const ext = text.startsWith("<") ? "html" : "md";
+    const doc = parseDocumentText(text, `draft.${ext}`, ext);
+    const items = await runDeterministicPackChecks(doc, await resolveActivePacks(doc));
+    const finding = items.find((item) => item.ruleId.endsWith(`/${rule}`));
+    assert.equal(finding?.actionType, "prompt", text);
+    assert.equal(finding.fixSafety, "manual");
+    assert.ok(!finding.suggestedReplacement);
+    assert.match(finding.rewritePrompt, check);
+    assert.doesNotMatch(finding.rewritePrompt, /\[.+\]/);
+  }
+});
+
 test("definitions and duties can repeat labels without hiding issues in surrounding copy", async () => {
   for (const lines of [
     [
