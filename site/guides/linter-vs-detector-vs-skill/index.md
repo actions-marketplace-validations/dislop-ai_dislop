@@ -51,7 +51,7 @@ dislop verify draft.md revised.md
 
 This returns `1` and reports that `14` disappeared. Check the test report to confirm which value is correct.
 
-For a web page, run `dislop check index.html --no-llm --fail-on warning` on your HTML file. A download link with `href="#"` and no click handler triggers an error. Open the corrected link to check that it downloads the right report.
+Give the agent a specific instruction. “Verify p95 latency against the test report. Keep the original unit and direction. If you cannot find the report, flag the value separately and hold the claim for review.”
 
 ## Frequently asked questions
 
@@ -63,9 +63,9 @@ Yes, if the agent can run commands. A skill can include a script or instructions
 
 Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed.
 
-### Will a gradient or a row of badges fail CI?
+### Does a stock opener alone fail the check?
 
-In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check.
+An editorial suggestion does not fail the check. In the example, lead with the measured result. Keep the p95 label, the value of 14 ms and the fact that latency fell.
 
 ## References
 

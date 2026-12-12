@@ -3126,8 +3126,8 @@
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)",
-        "zh": "4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）"
+        "en": "How 4 anti-slop skills revised 30 samples",
+        "zh": "用 30 个样本实测 4 款去 AI 味 Skill"
       },
       "path": "/guides/anti-slop-skill-benchmark/index.md",
       "modalities": [
@@ -3143,22 +3143,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 9019,
-      "approxTokens": 2255,
+      "bytes": 4539,
+      "approxTokens": 1135,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "2e50737e51ca90ceadb03026bb9ec10d010d375f2ecf8be643e6fa4546830c91"
+      "sha256": "f8277021fa94e42b7d9a8d7939bf04c2caa7096d06f663d0ca9c23c2af54e902"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)",
-        "zh": "4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）"
+        "en": "How 4 anti-slop skills revised 30 samples",
+        "zh": "用 30 个样本实测 4 款去 AI 味 Skill"
       },
       "path": "/zh/guides/anti-slop-skill-benchmark/index.md",
       "modalities": [
@@ -3174,14 +3174,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 9040,
-      "approxTokens": 2260,
+      "bytes": 4485,
+      "approxTokens": 1122,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "16bb3d3fa817ea1ec041c2bf5fb096e1c6dc14096f1c1dba508d925258331730"
+      "sha256": "a8da2c421ff91435710a6072bdb29c4f43bbdbda7f6083453f099701c256c58b"
     },
     {
       "id": "guide-deslop-pptx-docx-en",
@@ -3205,14 +3205,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6338,
-      "approxTokens": 1585,
+      "bytes": 5800,
+      "approxTokens": 1450,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "e96f32d32170a02d16bc78c09fbe2f8334ad880026729ddc1a46ed129372997a"
+      "sha256": "dd6383a1c7f8785c3e6cdb77e0a9678df61a9860940eca716fff346cf619b057"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3236,14 +3236,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6375,
-      "approxTokens": 1594,
+      "bytes": 5823,
+      "approxTokens": 1456,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "975af5e12d456c3f449c9da2f055acb6ec7ea7294184f24f82b6d58420e02c27"
+      "sha256": "0e1ef4ef544347fbdc955b770c35ffa7a7bf7748e490f399e40e9e7435100a5d"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
@@ -3267,14 +3267,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3270,
-      "approxTokens": 818,
+      "bytes": 2935,
+      "approxTokens": 734,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "1aabd8809f0a37977defcd97d7352a6d4f3af5e3f87ffe43a8eee3e279e13218"
+      "sha256": "f47e3ca52c57fa201d54a302a7869483fdf6fb7909c338f97fab5e00c73f42f5"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
@@ -3298,14 +3298,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3134,
-      "approxTokens": 784,
+      "bytes": 2777,
+      "approxTokens": 695,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "1694db3090dcab8b6ef0ca558ca0b7e38299be6ee8661d20198f167ba56faca2"
+      "sha256": "ddcabfe2c92fa9cb3487e33e5524245dde046c004a45a7db19ffe79b6cd06b3b"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",
@@ -3329,14 +3329,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3944,
-      "approxTokens": 986,
+      "bytes": 3885,
+      "approxTokens": 972,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "1e10cd5dc94558da46c1a5cea25c7c86fbec3eb89f5e453446a2f5cf84ab6e3c"
+      "sha256": "94d36c213fd991dcd0dd84b0f3251438ca32a5a42ab5eed27d2fb918b2e2401e"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-zh",
@@ -3360,14 +3360,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4045,
-      "approxTokens": 1012,
+      "bytes": 3918,
+      "approxTokens": 980,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "90a9ea8ce4f2ba1d9c9c3d5d48badd43dd2bfcc09f38dfcfd23cef0a3d763f39"
+      "sha256": "4d2790a4fe4915ef3a06926a6ee465a77de0d84bc14c1be2367acee4635bb89f"
     },
     {
       "id": "guide-remove-ai-slop-writing-en",
@@ -3453,14 +3453,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4226,
-      "approxTokens": 1057,
+      "bytes": 4289,
+      "approxTokens": 1073,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "c2df539905b1cd5cd759c0d5f8a083deddc93a6331e289f36724df4c8c1e9e02"
+      "sha256": "3b2ac4451fd9cb2bf7adf50d71df864ac3f07647d90d43369484fa84f6c6f4ab"
     },
     {
       "id": "guide-what-is-ai-slop-zh",
@@ -3484,14 +3484,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4192,
-      "approxTokens": 1048,
+      "bytes": 4261,
+      "approxTokens": 1066,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "4ea18f915fb21302b06827d1f02379195f70c2b979b8619f4ad983132de5e6c3"
+      "sha256": "a5dc01553c5d1281e05b89805be40293ca41316f2c2e6be99a084eb1ee7ab428"
     },
     {
       "id": "roadmap-en",

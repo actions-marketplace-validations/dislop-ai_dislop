@@ -18,8 +18,8 @@ faqs:
     a: "No. A useful timetable can start as an AI draft. Check the route, direction and date against the operator’s schedule before you publish it."
   - q: "Can a word like “delve” prove that AI wrote a page?"
     a: "No. People use that word too. If a sentence promises to explore a subject and the next sentence does it, try cutting the introduction."
-  - q: "Can dislop tell me whether an article is true?"
-    a: "No. It can flag an empty link. You still need to open the source and check whether it supports the claim."
+  - q: "How do I check a claim about most teams?"
+    a: "Ask for the original survey. Check which teams were surveyed, how many answered the question and how many gave that answer. If the survey covered one department, say so."
 ---
 
 [Try a sample report in the workbench](https://dislop.com/#try=unfilled-placeholder) and look for the missing latency figure.
@@ -37,7 +37,7 @@ Start with what a reader came to do. In the bus example, look for the last depar
 | Example | What to check |
 |---|---|
 | A release note calls an export “instant” | Compare the claim with a timed run on a large file. |
-| A download page promises the full report | Follow the link. Does it open the report or send you back to the same page? |
+| A product page promises exports in seconds | Check the timing data along with the file size and row count used in the test. |
 | A slide says sales doubled | Look for the two periods and the sales figure for each. |
 
 In the example below, a CSV export can take up to 12 minutes for workspaces above 500,000 rows. Cutting “up to” turns a maximum into a fixed wait. Cutting the row count makes the limit sound universal.

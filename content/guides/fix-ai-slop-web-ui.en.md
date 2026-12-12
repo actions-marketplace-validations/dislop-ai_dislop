@@ -61,8 +61,8 @@ npx --yes dislop@1.3.8 verify index.html revised.html
 
 In this example, `check` reports no defects and `verify` passes. Neither check confirms the support address.
 
-## Appendix · Troubleshoot a report link
+## 4. Confirm the address before publishing
 
-If “Open report” [takes you to the top of the page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a), look for `href="#"`. Run `npx --yes dislop@1.3.8 check index.html --no-llm` in the page folder. `placeholder-dead-link` flags the placeholder. If `./report.html` triggers `broken-local-link`, check the path and the file.
+Suppose support provides two addresses, one for billing and one for failed exports. Identify which problem this page helps the reader solve. Ask the agent to use the address for that problem.
 
-Press `Tab` to focus the link and `Enter` to open the report. In the [video example](https://dislop.com/assets/demos/ui-slop-en-v3.mp4), the report shows 18 ms. If a [button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) reveals results on the page, try `Enter` and `Space`.
+Compare the address on the page with the one supplied by support. Only then mark the open question as resolved.

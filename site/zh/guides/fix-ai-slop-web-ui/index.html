@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
   <meta property="og:title" content="让 Agent 改好网页上的导出说明 — dislop">
   <meta property="og:description" content="把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="让 Agent 改好网页上的导出说明 — dislop">
   <meta name="twitter:description" content="把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261213a",
       "citation": [
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
         "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
@@ -188,9 +188,9 @@ npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制检查命令">复制</button>
 </div>
 <p>这份改稿的 <code>check</code> 结果是零硬伤，<code>verify</code> 也通过了。支持邮箱仍需另行确认。</p>
-<h2 id="report-link"><span id="1-最先暴露ai-写的-7-个页面特征">附录 · 排查报告链接</span></h2>
-<p id="2-修复报告链接的示例">点“查看报告”却<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">回到页首</a>，先找 <code>href="#"</code>。在网页所在目录运行 <code>npx --yes dislop@1.3.8 check index.html --no-llm</code>，<code>placeholder-dead-link</code> 表示这里用了占位链接。换成 <code>./report.html</code> 后如果报 <code>broken-local-link</code>，核对路径和文件是否存在。</p>
-<p>按 <code>Tab</code> 选中链接，再按回车确认报告能打开。<a id="caption-ui-slop" href="../../../assets/demos/ui-slop-zh-v3.mp4?v=20261213b">演示视频</a>里的报告显示查询耗时 18 ms。如果靠<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">按钮</a>在原页展开结果，再试试回车和空格。</p>
+<h2 id="report-link"><span id="1-最先暴露ai-写的-7-个页面特征">4. 确认邮箱后再交付</span></h2>
+<p id="2-修复报告链接的示例">假设支持团队提供了两个地址，一个处理账单，一个处理导出失败。请先确认这页读者遇到的是哪类问题，再让 Agent 补上对应的地址。</p>
+<p id="caption-ui-slop">把页面上的地址和支持团队提供的原文逐字对照。确认无误后，才从待确认清单中划掉这一项。</p>
 <h2 id="faq">常见问题</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -232,7 +232,7 @@ npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
             <li><a href="#check-html">1. 在工作台检查原稿</a></li>
             <li><a href="#agent-instructions">2. 告诉 Agent 哪些信息要留</a></li>
             <li><a href="#preview-export-time">3. 用手机读一遍改稿</a></li>
-            <li><a href="#report-link">附录 · 排查报告链接</a></li>
+            <li><a href="#report-link">4. 确认邮箱后再交付</a></li>
           </ol>
         </aside>
         </div>

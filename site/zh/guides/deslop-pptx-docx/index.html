@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>在本机检查 Word、PPT 和 PDF 文件 — dislop</title>
-  <meta name="description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
+  <meta name="description" content="给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/guides/deslop-pptx-docx/">
   <meta property="og:title" content="在本机检查 Word、PPT 和 PDF 文件 — dislop">
-  <meta property="og:description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta property="og:description" content="给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="在本机检查 Word、PPT 和 PDF 文件 — dislop">
-  <meta name="twitter:description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta name="twitter:description" content="给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/zh/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/deslop-pptx-docx/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/zh/guides/deslop-pptx-docx/",
       "url": "https://dislop.com/zh/guides/deslop-pptx-docx/",
       "headline": "在本机检查 Word、PPT 和 PDF 文件",
-      "description": "找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。",
+      "description": "给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261213a",
       "citation": [
         "https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs",
         "https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs"
@@ -184,12 +184,10 @@
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check report.docx board.pptx summary.pdf <span style="white-space:nowrap;">--no-llm</span></code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制批量检查命令">复制</button>
 </div>
-<p>用命令行 v1.3.8 检查上面的 Word 示例，会报 <code>raw-markdown-leak</code>，退出码是 <code>1</code>。PPT 缩到 78% 时会触发警告。只有警告时，命令默认返回 <code>0</code>，加上 <code>--fail-on warning</code> 后返回 <code>1</code>。</p>
-<h3 id="slide-density">同一页 PPT，为什么两边提示不同</h3>
-<p>我们用一页 PPT 做了对照。正文是一段没有空格的 320 个汉字，字号缩到了 78%。工作台默认的“PPT 和网页”同时提示文字太密和自动缩字，命令行只报了缩字警告。</p>
-<p>工作台默认在单页超过 280 个汉字时提示文字太密。“管理汇报”的门槛是超过 260 个。对于整页只有一段、没有空格的中文，命令行在 381 至 540 个汉字时给出中等建议，超过 540 个时给出强建议。按空白分隔的词数超过 120 也会触发强建议。建议不影响退出码。</p>
-<p>另一页 PPT 的标题是“Overview”，正文列了 7 条要点。工作台默认会提醒标题太泛、要点过多，命令行只建议精简列表。</p>
-<p id="caption-deck-office">如果 <code>normAutofit</code> 记录的缩放比例低于 80%，请用放映模式检查。样稿里有一页的正文缩到了原字号的 68%，把部分数据移到下一页后恢复了原字号。</p>
+<p>在上面的 Word 示例中，命令行 v1.3.8 会标出 <code>raw-markdown-leak</code>，退出码为 <code>1</code>。改用 Word 的加粗功能后，保存副本，再检查一次。</p>
+<h3 id="slide-density">报价有缺项时，怎么写交付说明</h3>
+<p>假设报价表第 2 页缺少标准版年费，已批准的价目表里只有专业版价格。请 Agent 在工作副本里保留标准版这一行，先别把它发给客户。</p>
+<p id="caption-deck-office">交付时单独说明“第 2 页标准版的年费和币种待确认。请提供标准版的有效价目表。”拿到报价后，再核对这笔费用对应的套餐和计费周期，确认新客户和续费客户的条款仍然分开。</p>
 <h3 id="pdf-coverage">先确认 PDF 读到了多少文字</h3>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-coverage" class="language-bash">dislop check scan.pdf <span style="white-space:nowrap;">--no-llm</span> <span style="white-space:nowrap;">--format</span> json</code></pre>
@@ -223,14 +221,10 @@
         </div>
 <h2 id="related-rules">相关规则</h2>
 <div class="related-strip">
+<a class="related-link-chip" href="../../../zh/rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · 忘了填的占位符</a>
+<a class="related-link-chip" href="../../../zh/rules/chatbot-artifact/"><code>chatbot-artifact</code> · 留在正文里的 AI 寒暄</a>
 <a class="related-link-chip" href="../../../zh/rules/markdown-leak/"><code>markdown-leak</code> · 没渲染的 Markdown 符号</a>
-<a class="related-link-chip" href="../../../zh/rules/slide-word-wall/"><code>slide-word-wall</code> · 单页 PPT 字太多</a>
-<a class="related-link-chip" href="../../../zh/rules/slide-bullet-overload/"><code>slide-bullet-overload</code> · 单页要点超过 6 条</a>
-<a class="related-link-chip" href="../../../zh/rules/slide-autofit-shrink/"><code>slide-autofit-shrink</code> · PPT 文字被硬缩太小</a>
 <a class="related-link-chip" href="../../../zh/rules/slide-weak-topic-title/"><code>slide-weak-topic-title</code> · 幻灯片标题太泛</a>
-<a class="related-link-chip" href="../../../zh/rules/slide-process-not-finding-title/"><code>slide-process-not-finding-title</code> · 汇报标题只写“关于……的分析”</a>
-<a class="related-link-chip" href="../../../zh/rules/pptx-layout-monotony/"><code>pptx-layout-monotony</code> · 连续 4 页纯文字同版式 PPT</a>
-<a class="related-link-chip" href="../../../zh/rules/pdf-visual-layout-slop/"><code>pdf-visual-layout-slop</code> · PDF 纯图幻灯片或字阶扁平</a>
 </div>
 <h2 id="next-guides">延伸阅读</h2>
 <div class="related-strip">
@@ -248,7 +242,7 @@
           <span style="flex:1 1 220px;font-size:0.84rem;">把 <code>.pptx</code>、<code>.docx</code> 或 <code>.pdf</code> 文件直接拖进工作台，就能在浏览器里检查。</span>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[在本机检查 Word、PPT 和 PDF 文件](https://dislop.com/zh/guides/deslop-pptx-docx/) — 找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[在本机检查 Word、PPT 和 PDF 文件](https://dislop.com/zh/guides/deslop-pptx-docx/) — 给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>

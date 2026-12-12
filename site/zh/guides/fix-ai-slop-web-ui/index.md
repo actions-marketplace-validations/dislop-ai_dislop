@@ -50,11 +50,11 @@ npx --yes dislop@1.3.8 verify index.html revised.html
 
 这份改稿的 `check` 结果是零硬伤，`verify` 也通过了。支持邮箱仍需另行确认。
 
-## 附录 · 排查报告链接
+## 4. 确认邮箱后再交付
 
-点“查看报告”却[回到页首](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)，先找 `href="#"`。在网页所在目录运行 `npx --yes dislop@1.3.8 check index.html --no-llm`，`placeholder-dead-link` 表示这里用了占位链接。换成 `./report.html` 后如果报 `broken-local-link`，核对路径和文件是否存在。
+假设支持团队提供了两个地址，一个处理账单，一个处理导出失败。请先确认这页读者遇到的是哪类问题，再让 Agent 补上对应的地址。
 
-按 `Tab` 选中链接，再按回车确认报告能打开。[演示视频](https://dislop.com/assets/demos/ui-slop-zh-v3.mp4?v=20261213b)里的报告显示查询耗时 18 ms。如果靠[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)在原页展开结果，再试试回车和空格。
+把页面上的地址和支持团队提供的原文逐字对照。确认无误后，才从待确认清单中划掉这一项。
 
 ## 常见问题
 

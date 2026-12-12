@@ -43,8 +43,20 @@ test("one rule can need several repairs, but repeated identical advice appears o
   assert.match(brief, /verified citation/);
   assert.doesNotMatch(brief, /\[oaicite|A finding/);
   assert.match(revisionAdvice({ ruleId: "chatbot-artifact", match: "?utm_source=openai" }, "zh").hint, /其他参数和锚点/);
-  assert.match(revisionAdvice({ ruleId: "unsourced-statistic" }, "en").hint, /Never invent/);
   assert.equal(revisionAdvice({ ruleId: "unknown" }, "zh"), null);
+});
+
+test("a claim needs evidence even after the attribution is removed", () => {
+  for (const [lang, source, expected] of [
+    ["zh", "数据显示，团队的平均处理时间缩短了 35%。", [/样本/, /整项判断/, /分母和统计周期/, /复算百分比/]],
+    ["en", "Studies show that response times fell by 35%.", [/sample/, /whole claim/, /denominator/, /Recalculate/, /Never invent/]],
+  ]) {
+    const notes = notesFor(source, lang);
+    assert.deepEqual(notes.map(n => n.ruleId), ["unsourced-attribution", "unsourced-statistic"]);
+    const brief = buildRevisionBrief({ ...draft, lang, notes });
+    for (const pattern of expected) assert.match(brief, pattern);
+    assert.doesNotMatch(brief, /35%|处理时间|response times/);
+  }
 });
 
 test("suggestions stay optional and a clean draft gets no invented edits", () => {

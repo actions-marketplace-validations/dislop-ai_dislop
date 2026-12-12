@@ -11,8 +11,8 @@ import {
   resolveFilePack,
   snapLenToWordBoundary,
 } from "./engine/core.mjs?v=20261212v";
-import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261213b";
-import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212t";
+import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261213c";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261213c";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs?v=20261212v";
 import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261213a";

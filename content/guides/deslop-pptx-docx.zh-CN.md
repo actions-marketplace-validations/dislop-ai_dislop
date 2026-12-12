@@ -3,14 +3,14 @@ slug: "deslop-pptx-docx"
 lang: "zh"
 title: "在本机检查 Word、PPT 和 PDF 文件"
 navTitle: "PPT 与 Word 去模板味"
-description: "找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。"
+description: "给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。"
 summary: "修改前先保留原稿。可以在网页工作台打开文件，也可以用已安装的命令行工具加 `--no-llm` 检查。遇到读不出文字的页面，记得打开原件逐页核对。"
 category: "办公文档与演示"
 published: "2026-11-23"
 updated: "2026-12-12"
 readingMinutes: 4
-keywords: ["Word 文档检查", "PPT 自动缩字", "扫描版 PDF", "Markdown 星号", "dislop verify"]
-relatedRules: ["markdown-leak", "slide-word-wall", "slide-bullet-overload", "slide-autofit-shrink", "slide-weak-topic-title", "slide-process-not-finding-title", "pptx-layout-monotony", "pdf-visual-layout-slop"]
+keywords: ["Word 文档检查", "PPT 报价占位符", "扫描版 PDF", "Markdown 星号", "dislop verify"]
+relatedRules: ["unfilled-placeholder", "chatbot-artifact", "markdown-leak", "slide-weak-topic-title"]
 relatedGuides: ["what-is-ai-slop", "remove-ai-slop-writing", "agent-cli-mcp-tutorial"]
 sources: []
 faqs:
@@ -50,17 +50,13 @@ faqs:
 dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-用命令行 v1.3.8 检查上面的 Word 示例，会报 `raw-markdown-leak`，退出码是 `1`。PPT 缩到 78% 时会触发警告。只有警告时，命令默认返回 `0`，加上 `--fail-on warning` 后返回 `1`。
+在上面的 Word 示例中，命令行 v1.3.8 会标出 `raw-markdown-leak`，退出码为 `1`。改用 Word 的加粗功能后，保存副本，再检查一次。
 
-### 同一页 PPT，为什么两边提示不同
+### 报价有缺项时，怎么写交付说明
 
-我们用一页 PPT 做了对照。正文是一段没有空格的 320 个汉字，字号缩到了 78%。工作台默认的“PPT 和网页”同时提示文字太密和自动缩字，命令行只报了缩字警告。
+假设报价表第 2 页缺少标准版年费，已批准的价目表里只有专业版价格。请 Agent 在工作副本里保留标准版这一行，先别把它发给客户。
 
-工作台默认在单页超过 280 个汉字时提示文字太密。“管理汇报”的门槛是超过 260 个。对于整页只有一段、没有空格的中文，命令行在 381 至 540 个汉字时给出中等建议，超过 540 个时给出强建议。按空白分隔的词数超过 120 也会触发强建议。建议不影响退出码。
-
-另一页 PPT 的标题是“Overview”，正文列了 7 条要点。工作台默认会提醒标题太泛、要点过多，命令行只建议精简列表。
-
-如果 `normAutofit` 记录的缩放比例低于 80%，请用放映模式检查。样稿里有一页的正文缩到了原字号的 68%，把部分数据移到下一页后恢复了原字号。
+交付时单独说明“第 2 页标准版的年费和币种待确认。请提供标准版的有效价目表。”拿到报价后，再核对这笔费用对应的套餐和计费周期，确认新客户和续费客户的条款仍然分开。
 
 ### 先确认 PDF 读到了多少文字
 

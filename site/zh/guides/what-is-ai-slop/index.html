@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/zh/guides/what-is-ai-slop/">
   <meta property="og:title" content="AI slop 是什么？低质 AI 内容和“AI 味”的区别 — dislop">
   <meta property="og:description" content="AI slop 指用 AI 生成的低质量内容。用一份报告试查，看看改稿怎样保留已有的数字，说清还缺哪项数据。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="AI slop 是什么？低质 AI 内容和“AI 味”的区别 — dislop">
   <meta name="twitter:description" content="AI slop 指用 AI 生成的低质量内容。用一份报告试查，看看改稿怎样保留已有的数字，说清还缺哪项数据。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/zh/guides/what-is-ai-slop/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/what-is-ai-slop/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/what-is-ai-slop/">
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261213a",
       "citation": [
         "https://www.merriam-webster.com/dictionary/slop",
         "https://simonwillison.net/2024/May/8/slop/",
@@ -105,10 +105,10 @@
         },
         {
           "@type": "Question",
-          "name": "工作台能核实文章里的事实吗？",
+          "name": "改稿里写了“多数团队”，该怎么核实？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不能。它能标出没填地址的链接。补上网址后，还得点进去，确认原文支持你的说法。"
+            "text": "请作者提供调查原文。核对调查对象、回答这个问题的团队总数，以及给出相同回答的团队数。只调查了一个部门，就在正文里写明范围。"
           }
         }
       ]
@@ -175,7 +175,7 @@
 <h2 id="examples"><span id="2-怎么一眼拆出四类常见-ai-味">2. 拿到一份稿子，先查读者要用的信息</span></h2>
 <div class="table-scroll" tabindex="0"><table><thead><tr><th>示例</th><th>怎么查</th></tr></thead><tbody>
 <tr><td>周报说客服回复时间减半</td><td>找到改动前后的用时，核对两次算的都是首次回复。</td></tr>
-<tr><td>网页写着“下载完整报告”</td><td>点开链接，看能否拿到报告，还是又回到了原来那一页。</td></tr>
+<tr><td>产品页承诺“几秒内导出”</td><td>查实测记录，确认文件大小、行数和等待时间。</td></tr>
 <tr><td>PPT 上写“销量翻番”</td><td>看图上能否找到比较的两段时间和各自的销量。</td></tr>
 </tbody></table></div>
 <p>下面的导出说明里，工作区超过 500,000 行时，导出 CSV 最长要 12 分钟。把“最长”删掉，就像每次都得等足 12 分钟。把行数限制删掉，又会让人以为所有工作区都适用。</p>
@@ -211,8 +211,8 @@
             <p>不能，人也会这样写。试着删掉这几个字，如果后面的提醒依然清楚，就可以直接写提醒。</p>
           </div>
           <div class="faq-item">
-            <h3>工作台能核实文章里的事实吗？</h3>
-            <p>不能。它能标出没填地址的链接。补上网址后，还得点进去，确认原文支持你的说法。</p>
+            <h3>改稿里写了“多数团队”，该怎么核实？</h3>
+            <p>请作者提供调查原文。核对调查对象、回答这个问题的团队总数，以及给出相同回答的团队数。只调查了一个部门，就在正文里写明范围。</p>
           </div>
         </div>
 <h2 id="related-rules">相关规则</h2>
@@ -236,8 +236,8 @@
           <li><a href="https://arxiv.org/html/2406.07016v5">Kobak 等人对生物医学论文摘要用词变化的研究</a></li>
         </ul>
 <div class="guide-cta-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">去工作台试查 →</a>
-          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">复制</button></span>
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#try=unfilled-placeholder">试查一份报告 →</a>
+          <a href="../../../zh/#workbench">检查自己的材料</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
           <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[AI slop 是什么？低质 AI 内容和“AI 味”的区别](https://dislop.com/zh/guides/what-is-ai-slop/) — AI slop 指用 AI 生成的低质量内容。用一份报告试查，看看改稿怎样保留已有的数字，说清还缺哪项数据。</code>

@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/guides/fix-ai-slop-web-ui/">
   <meta property="og:title" content="Ask an agent to clarify export times on a web page — dislop">
   <meta property="og:description" content="Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Ask an agent to clarify export times on a web page — dislop">
   <meta name="twitter:description" content="Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card.png?v=20261213a",
       "citation": [
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
         "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
@@ -188,9 +188,9 @@ npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check commands">Copy</button>
 </div>
 <p>In this example, <code>check</code> reports no defects and <code>verify</code> passes. Neither check confirms the support address.</p>
-<h2 id="report-link"><span id="1-seven-ui-defects-that-scream-generated-template">Appendix · Troubleshoot a report link</span></h2>
-<p id="2-before-and-after-markup">If “Open report” <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">takes you to the top of the page</a>, look for <code>href="#"</code>. Run <code>npx --yes dislop@1.3.8 check index.html --no-llm</code> in the page folder. <code>placeholder-dead-link</code> flags the placeholder. If <code>./report.html</code> triggers <code>broken-local-link</code>, check the path and the file.</p>
-<p>Press <code>Tab</code> to focus the link and <code>Enter</code> to open the report. In the <a id="caption-ui-slop" href="../../assets/demos/ui-slop-en-v3.mp4?v=20261213b">video example</a>, the report shows 18 ms. If a <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">button</a> reveals results on the page, try <code>Enter</code> and <code>Space</code>.</p>
+<h2 id="report-link"><span id="1-seven-ui-defects-that-scream-generated-template">4. Confirm the address before publishing</span></h2>
+<p id="2-before-and-after-markup">Suppose support provides two addresses, one for billing and one for failed exports. Identify which problem this page helps the reader solve. Ask the agent to use the address for that problem.</p>
+<p id="caption-ui-slop">Compare the address on the page with the one supplied by support. Only then mark the open question as resolved.</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -232,7 +232,7 @@ npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
             <li><a href="#check-html">1. Check the original HTML</a></li>
             <li><a href="#agent-instructions">2. Tell the agent what to keep</a></li>
             <li><a href="#preview-export-time">3. Read the page on a phone</a></li>
-            <li><a href="#report-link">Appendix · Troubleshoot a report link</a></li>
+            <li><a href="#report-link">4. Confirm the address before publishing</a></li>
           </ol>
         </aside>
         </div>

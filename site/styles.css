@@ -4852,18 +4852,6 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
   gap: 10px 14px;
 }
 
-.guide-cta-cmd {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  padding: 5px 9px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-input);
-  background-color: var(--sheet);
-  color: var(--ink);
-  overflow-x: auto;
-  max-width: 100%;
-}
-
 .packs-v13-table {
   width: 100%;
   border-collapse: collapse;

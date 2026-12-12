@@ -10,7 +10,7 @@ published: "2026-11-23"
 updated: "2026-12-12"
 readingMinutes: 3
 keywords: ["AI slop linter", "AI text detector", "writing skill", "Vale", "dislop"]
-relatedRules: ["chatbot-artifact", "ui-dead-control"]
+relatedRules: ["chatbot-artifact", "unfilled-placeholder"]
 relatedGuides: ["what-is-ai-slop", "remove-ai-slop-writing", "agent-cli-mcp-tutorial"]
 sources: ["agentskills-spec", "vale-cli", "fast-detect-gpt", "binoculars-detector"]
 faqs:
@@ -18,8 +18,8 @@ faqs:
     a: "Yes, if the agent can run commands. A skill can include a script or instructions to call the linter. Look for the file name and exit code in the run log to confirm that the check ran."
   - q: "Should we replace Vale with dislop?"
     a: "Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed."
-  - q: "Will a gradient or a row of badges fail CI?"
-    a: "In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check."
+  - q: "Does a stock opener alone fail the check?"
+    a: "An editorial suggestion does not fail the check. In the example, lead with the measured result. Keep the p95 label, the value of 14 ms and the fact that latency fell."
 ---
 
 ## 1. Choose by the task
@@ -64,4 +64,4 @@ dislop verify draft.md revised.md
 
 This returns `1` and reports that `14` disappeared. Check the test report to confirm which value is correct.
 
-For a web page, run `dislop check index.html --no-llm --fail-on warning` on your HTML file. A download link with `href="#"` and no click handler triggers an error. Open the corrected link to check that it downloads the right report.
+Give the agent a specific instruction. “Verify p95 latency against the test report. Keep the original unit and direction. If you cannot find the report, flag the value separately and hold the claim for review.”

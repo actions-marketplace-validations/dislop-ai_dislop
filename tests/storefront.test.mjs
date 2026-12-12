@@ -9,6 +9,16 @@ import { runCli } from "../src/cli-main.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+test("the workbench and pattern checks load a single browser engine URL", () => {
+  const coreUrl = (entry) => {
+    const source = new URL("../site/" + entry, import.meta.url);
+    const specifier = fs.readFileSync(source, "utf8").match(/from ["']([^"']*\/core\.mjs[^"']*)["']/);
+    assert.ok(specifier, entry);
+    return new URL(specifier[1], source).href;
+  };
+  assert.equal(coreUrl("app.js"), coreUrl("engine/pattern-engine.mjs"));
+});
+
 // Offline and isolated: no ambient provider keys, throwaway HOME/XDG, deterministic engine only.
 function captureIo(home) {
   let out = "";

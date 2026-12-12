@@ -10,7 +10,7 @@ published: "2026-11-23"
 updated: "2026-12-12"
 readingMinutes: 3
 keywords: ["去 AI 味工具对比", "AI 文本检测器", "写作 Skill", "Vale", "dislop"]
-relatedRules: ["chatbot-artifact", "ui-dead-control"]
+relatedRules: ["chatbot-artifact", "unfilled-placeholder"]
 relatedGuides: ["what-is-ai-slop", "remove-ai-slop-writing", "agent-cli-mcp-tutorial"]
 sources: ["agentskills-spec", "vale-cli", "fast-detect-gpt", "binoculars-detector"]
 faqs:
@@ -18,8 +18,8 @@ faqs:
     a: "可以，前提是 Agent 有权限执行命令。Skill 可以附带脚本，也可以写明如何调用检查器。要确认这次是否真的查了稿，可以在运行记录里找文件名和退出码。"
   - q: "团队已经用了 Vale，还要换成 dislop 吗？"
     a: "现有规则够用就继续用 Vale。可以找一份出过错的更新说明，分别跑一次，看看 dislop 能否找出原有规则漏掉的问题，再决定是否加一道检查。"
-  - q: "网页用了渐变色或一排圆角标签，CI 就会失败吗？"
-    a: "我们用 dislop 1.3.8 分别检查了一个紫粉渐变和四个圆角标签。两次都只收到编辑建议，即使加了 --fail-on warning，退出码也都是 0。同样的检查遇到占位链接则可能失败。"
+  - q: "只剩一句套话，检查会失败吗？"
+    a: "文风建议本身不会让检查失败。像示例里的“值得注意的是”，可以从后面的事实写起。请保留 p95 这个指标、14 ms 这个数值和下降方向。"
 ---
 
 ## 1. 按手头的任务选工具
@@ -64,4 +64,4 @@ dislop verify draft.md revised.md
 
 这次退出码为 `1`，提示原稿中的 `14` 消失了。哪个数字正确，还得查测试报告。
 
-检查网页可以对自己的 HTML 文件运行 `dislop check index.html --no-llm --fail-on warning`。下载链接只写了 `href="#"` 又没绑定点击事件时，检查会报错。补上地址后，点开链接确认能下载到正确的报告。
+给 Agent 的要求可以写成“用测试报告核实 p95 延迟。保留原有单位和下降方向。如果找不到报告，单列要核实的数值，先别发布这条结果。”

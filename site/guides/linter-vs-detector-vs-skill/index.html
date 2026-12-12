@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/guides/linter-vs-detector-vs-skill/">
   <meta property="og:title" content="AI slop linters vs. AI detectors and writing skills — dislop">
   <meta property="og:description" content="Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="AI slop linters vs. AI detectors and writing skills — dislop">
   <meta name="twitter:description" content="Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/guides/linter-vs-detector-vs-skill/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/linter-vs-detector-vs-skill/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/linter-vs-detector-vs-skill/">
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card.png?v=20261213a",
       "citation": [
         "https://agentskills.io/specification",
         "https://github.com/vale-cli/vale",
@@ -106,10 +106,10 @@
         },
         {
           "@type": "Question",
-          "name": "Will a gradient or a row of badges fail CI?",
+          "name": "Does a stock opener alone fail the check?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check."
+            "text": "An editorial suggestion does not fail the check. In the example, lead with the measured result. Keep the p95 label, the value of 14 ms and the fact that latency fell."
           }
         }
       ]
@@ -218,7 +218,7 @@ It is worth noting that p95 latency fell to 14 ms.</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
 </div>
 <p>This returns <code>1</code> and reports that <code>14</code> disappeared. Check the test report to confirm which value is correct.</p>
-<p>For a web page, run <code>dislop check index.html --no-llm --fail-on warning</code> on your HTML file. A download link with <code>href="#"</code> and no click handler triggers an error. Open the corrected link to check that it downloads the right report.</p>
+<p>Give the agent a specific instruction. “Verify p95 latency against the test report. Keep the original unit and direction. If you cannot find the report, flag the value separately and hold the claim for review.”</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -230,14 +230,14 @@ It is worth noting that p95 latency fell to 14 ms.</code></pre>
             <p>Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed.</p>
           </div>
           <div class="faq-item">
-            <h3>Will a gradient or a row of badges fail CI?</h3>
-            <p>In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check.</p>
+            <h3>Does a stock opener alone fail the check?</h3>
+            <p>An editorial suggestion does not fail the check. In the example, lead with the measured result. Keep the p95 label, the value of 14 ms and the fact that latency fell.</p>
           </div>
         </div>
 <h2 id="related-rules">Related rules</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../rules/chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
-<a class="related-link-chip" href="../../rules/ui-dead-control/"><code>ui-dead-control</code> · Dead placeholder link or button</a>
+<a class="related-link-chip" href="../../rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
 </div>
 <h2 id="next-guides">Next guides</h2>
 <div class="related-strip">

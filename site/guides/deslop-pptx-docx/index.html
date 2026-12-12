@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Check Word, PowerPoint and PDF files locally — dislop</title>
-  <meta name="description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
+  <meta name="description" content="Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/deslop-pptx-docx/">
   <meta property="og:title" content="Check Word, PowerPoint and PDF files locally — dislop">
-  <meta property="og:description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta property="og:description" content="Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Check Word, PowerPoint and PDF files locally — dislop">
-  <meta name="twitter:description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta name="twitter:description" content="Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/deslop-pptx-docx/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/guides/deslop-pptx-docx/",
       "url": "https://dislop.com/guides/deslop-pptx-docx/",
       "headline": "Check Word, PowerPoint and PDF files locally",
-      "description": "Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.",
+      "description": "Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card.png?v=20261213a",
       "citation": [
         "https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs",
         "https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs"
@@ -184,12 +184,10 @@
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check report.docx board.pptx summary.pdf <span style="white-space:nowrap;">--no-llm</span></code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy batch check command">Copy</button>
 </div>
-<p>On the Word example, CLI v1.3.8 reports <code>raw-markdown-leak</code> and exits with <code>1</code>. A slide with 78% text scaling triggers a warning. A warning alone returns <code>0</code> by default. Add <code>--fail-on warning</code> to make it return <code>1</code>.</p>
-<h3 id="slide-density">Why the same slide gets different results</h3>
-<p>We tested one slide with 320 Chinese characters in a single paragraph without spaces and 78% text scaling. The default Slides &amp; UI preset flagged both text density and shrinkage. The CLI flagged only shrinkage.</p>
-<p>The browser warns about density above 280 Chinese characters by default, or above 260 in Exec decks. For a single paragraph of unspaced Chinese text, the CLI gives a moderate suggestion at 381–540 characters and a strong one above 540. It also gives a strong suggestion above 120 whitespace-separated words. Suggestions leave the exit code unchanged.</p>
-<p>On another slide, we used “Overview” as the title and added 7 bullet points. The default workbench preset flagged both. The CLI suggested trimming the list.</p>
-<p id="caption-deck-office">If <code>normAutofit</code> records a scale below 80%, preview the slide in Slide Show view. In our sample, the text shrank to 68%. Moving some figures to a second slide restored the original size.</p>
+<p>For the Word example above, CLI v1.3.8 reports <code>raw-markdown-leak</code> and exits with <code>1</code>. Apply bold in Word, save a copy and check it again.</p>
+<h3 id="slide-density">How to report a missing price</h3>
+<p>Suppose page 2 has no annual fee for the Standard plan. The approved price list covers only Pro. Ask the agent to keep the Standard row in the working copy and hold the quote until the price is confirmed.</p>
+<p id="caption-deck-office">Include a separate note to the reviewer. “Page 2 needs the annual fee and currency for Standard. Please provide the current Standard price list.” After filling the gap, check the plan and billing period. Keep new customer terms separate from renewal terms.</p>
 <h3 id="pdf-coverage">Check what dislop could read in a PDF</h3>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-coverage" class="language-bash">dislop check scan.pdf <span style="white-space:nowrap;">--no-llm</span> <span style="white-space:nowrap;">--format</span> json</code></pre>
@@ -223,14 +221,10 @@
         </div>
 <h2 id="related-rules">Related rules</h2>
 <div class="related-strip">
+<a class="related-link-chip" href="../../rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
+<a class="related-link-chip" href="../../rules/chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
 <a class="related-link-chip" href="../../rules/markdown-leak/"><code>markdown-leak</code> · Raw Markdown in Office doc</a>
-<a class="related-link-chip" href="../../rules/slide-word-wall/"><code>slide-word-wall</code> · Slide word wall</a>
-<a class="related-link-chip" href="../../rules/slide-bullet-overload/"><code>slide-bullet-overload</code> · Too many bullets on one slide</a>
-<a class="related-link-chip" href="../../rules/slide-autofit-shrink/"><code>slide-autofit-shrink</code> · Slide text auto-shrunk too small</a>
 <a class="related-link-chip" href="../../rules/slide-weak-topic-title/"><code>slide-weak-topic-title</code> · Generic slide title</a>
-<a class="related-link-chip" href="../../rules/slide-process-not-finding-title/"><code>slide-process-not-finding-title</code> · Process-label slide title instead of takeaway</a>
-<a class="related-link-chip" href="../../rules/pptx-layout-monotony/"><code>pptx-layout-monotony</code> · 4+ consecutive identical bullet slides</a>
-<a class="related-link-chip" href="../../rules/pdf-visual-layout-slop/"><code>pdf-visual-layout-slop</code> · PDF raster slides or flat typography</a>
 </div>
 <h2 id="next-guides">Next guides</h2>
 <div class="related-strip">
@@ -248,7 +242,7 @@
           <span style="flex:1 1 220px;font-size:0.84rem;">Drop a <code>.pptx</code>, <code>.docx</code> or <code>.pdf</code> file onto the workbench to check it in your browser.</span>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Check Word, PowerPoint and PDF files locally](https://dislop.com/guides/deslop-pptx-docx/) — Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Check Word, PowerPoint and PDF files locally](https://dislop.com/guides/deslop-pptx-docx/) — Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>

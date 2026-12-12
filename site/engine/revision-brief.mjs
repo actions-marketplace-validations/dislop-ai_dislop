@@ -29,10 +29,15 @@ export function revisionAdvice(finding, lang) {
       ? { title: "未填的占位符", hint: "只用有出处的信息补全。找不到依据时，把缺项单列为待确认的问题，别猜答案。保留同句里的已知条件。" }
       : { title: "Unfilled placeholder", hint: "Fill the gap only from a verified source. Otherwise, ask for the missing detail separately. Never guess or discard known conditions in the same sentence." };
   }
-  if (id === "unsourced-attribution" || id === "unsourced-statistic") {
+  if (id === "unsourced-attribution") {
     return zh
-      ? { title: "需要核实的出处", hint: "查原始报告，核对这项结论适用于谁、在什么条件下成立。没有依据时，另列待核实的说法，不补造来源。" }
-      : { title: "Source to verify", hint: "Check the original report for the population and conditions behind the claim. Flag an unsupported claim separately. Never invent a source." };
+      ? { title: "需要核实的出处", hint: "查原始报告，根据样本和调查条件写清结论适用于谁。缺少依据时，把整项判断移到待核实问题里，别只删掉引述。" }
+      : { title: "Source to verify", hint: "Check the original report. Limit the claim to the sample and conditions studied. If the evidence is missing, move the whole claim to open questions. Never invent a source." };
+  }
+  if (id === "unsourced-statistic") {
+    return zh
+      ? { title: "需要核实的百分比", hint: "查原始记录，核对分母和统计周期，复算百分比。资料不全就单列待核实的数字和缺少的数据，别猜数值。" }
+      : { title: "Percentage to verify", hint: "Recalculate the percentage from the original counts. Check the denominator and time period. List any missing inputs separately. Never invent a figure." };
   }
   if (id === "en-throat-clearing-opener" || (id === "zh-bureaucratic-padding" && /值得(?:注意|一提)的是/.test(match))) {
     return zh
@@ -41,8 +46,8 @@ export function revisionAdvice(finding, lang) {
   }
   if (id === "zh-bureaucratic-padding" || id === "negation-pivot-frame" || id === "staccato-slogan-run" || id === "zh-four-char-triad") {
     return zh
-      ? { title: "笼统的说法", hint: "用原文已有的事实说明谁做了什么、结果怎样。没有新增信息就省去这句。保留有实际区别的对比。" }
-      : { title: "Vague claim", hint: "Use the evidence in the source to say what changed and for whom. Cut the line only if it adds nothing. Keep meaningful distinctions." };
+      ? { title: "笼统的说法", hint: "用原文已有的事实说明谁做了什么、结果怎样。只去掉空泛的评价，保留同句的数字、条件和有意义的对比。" }
+      : { title: "Vague claim", hint: "Use facts from the source to say what changed and for whom. Cut empty praise. Keep figures, conditions and meaningful comparisons in the same passage." };
   }
   return null;
 }

@@ -37,17 +37,13 @@ For an offline run, install the CLI ahead of time. With Node.js 20 or later, `np
 dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-On the Word example, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. A slide with 78% text scaling triggers a warning. A warning alone returns `0` by default. Add `--fail-on warning` to make it return `1`.
+For the Word example above, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. Apply bold in Word, save a copy and check it again.
 
-### Why the same slide gets different results
+### How to report a missing price
 
-We tested one slide with 320 Chinese characters in a single paragraph without spaces and 78% text scaling. The default Slides & UI preset flagged both text density and shrinkage. The CLI flagged only shrinkage.
+Suppose page 2 has no annual fee for the Standard plan. The approved price list covers only Pro. Ask the agent to keep the Standard row in the working copy and hold the quote until the price is confirmed.
 
-The browser warns about density above 280 Chinese characters by default, or above 260 in Exec decks. For a single paragraph of unspaced Chinese text, the CLI gives a moderate suggestion at 381–540 characters and a strong one above 540. It also gives a strong suggestion above 120 whitespace-separated words. Suggestions leave the exit code unchanged.
-
-On another slide, we used “Overview” as the title and added 7 bullet points. The default workbench preset flagged both. The CLI suggested trimming the list.
-
-If `normAutofit` records a scale below 80%, preview the slide in Slide Show view. In our sample, the text shrank to 68%. Moving some figures to a second slide restored the original size.
+Include a separate note to the reviewer. “Page 2 needs the annual fee and currency for Standard. Please provide the current Standard price list.” After filling the gap, check the plan and billing period. Keep new customer terms separate from renewal terms.
 
 ### Check what dislop could read in a PDF
 

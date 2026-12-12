@@ -17,18 +17,18 @@
     <summary>用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。</summary>
   </entry>
   <entry>
-    <title>4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）</title>
+    <title>用 30 个样本实测 4 款去 AI 味 Skill</title>
     <link href="https://dislop.com/zh/guides/anti-slop-skill-benchmark/"/>
     <id>https://dislop.com/zh/guides/anti-slop-skill-benchmark/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary>先交代口径偏置：第 2 节通过率由 dislop 自身规则打分。从原始输出字符串看，4 款独立 Skill 在 HTML 任务上全部留下了 href=&quot;#&quot; 空链接，stop-slop 在 .pptx XML 里留下了裸 **Summary**: 与 62.5% 缩字参数，3 款原样退回了三分号旧推销句。接入一道 dislop 复检后，英文一次过检率提升 +13.3 个百分点，中文提升 +20.0 个百分点，6 份干净人工对照稿零误伤。</summary>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>15 个中文样本里，Humanizer-zh 单独改稿时有 7 份通过全部检查，配合 dislop 复检时有 10 份通过。通过的改稿里，仍有一句关于“绝大多数团队”的判断缺少调查依据。</summary>
   </entry>
   <entry>
     <title>在本机检查 Word、PPT 和 PDF 文件</title>
     <link href="https://dislop.com/zh/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/zh/guides/deslop-pptx-docx/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。</summary>
+    <summary>给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。</summary>
   </entry>
   <entry>
     <title>让 Agent 改好网页上的导出说明</title>

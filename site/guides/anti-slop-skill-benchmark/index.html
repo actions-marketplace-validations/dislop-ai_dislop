@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark) — dislop</title>
-  <meta name="description" content="Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.">
+  <title>How 4 anti-slop skills revised 30 samples — dislop</title>
+  <meta name="description" content="Compare four writing skills on 30 English and Chinese samples. See which details an agent kept in a release note and which claims still need a source.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/anti-slop-skill-benchmark/">
-  <meta property="og:title" content="4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark) — dislop">
-  <meta property="og:description" content="Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta property="og:title" content="How 4 anti-slop skills revised 30 samples — dislop">
+  <meta property="og:description" content="Compare four writing skills on 30 English and Chinese samples. See which details an agent kept in a release note and which claims still need a source.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark) — dislop">
-  <meta name="twitter:description" content="Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
+  <meta name="twitter:title" content="How 4 anti-slop skills revised 30 samples — dislop">
+  <meta name="twitter:description" content="Compare four writing skills on 30 English and Chinese samples. See which details an agent kept in a release note and which claims still need a source.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <link rel="canonical" href="https://dislop.com/guides/anti-slop-skill-benchmark/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/anti-slop-skill-benchmark/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/anti-slop-skill-benchmark/">
@@ -39,11 +39,11 @@
       "@type": "TechArticle",
       "@id": "https://dislop.com/guides/anti-slop-skill-benchmark/",
       "url": "https://dislop.com/guides/anti-slop-skill-benchmark/",
-      "headline": "4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)",
-      "description": "Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.",
+      "headline": "How 4 anti-slop skills revised 30 samples",
+      "description": "Compare four writing skills on 30 English and Chinese samples. See which details an agent kept in a release note and which claims still need a source.",
       "inLanguage": "en",
       "datePublished": "2026-11-24",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -54,13 +54,13 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card.png?v=20261213a",
       "citation": [
-        "https://github.com/blader/humanizer",
-        "https://github.com/hardikpandya/stop-slop",
-        "https://github.com/vale-cli/vale",
-        "https://arxiv.org/abs/2510.22954",
-        "https://arxiv.org/abs/2311.09735"
+        "https://github.com/dislop-ai/dislop/tree/v0.8.3",
+        "https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-raw.json",
+        "https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-summary.json",
+        "https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-manifest.json",
+        "https://github.com/dislop-ai/dislop/blob/v0.8.3/scripts/run_skill_benchmark.mjs"
       ]
     },
     {
@@ -91,26 +91,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why did standalone prose skills miss HTML dead links and PowerPoint XML leaks?",
+          "name": "Why check a draft that passed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Prompt-only writing skills focus on prose vocabulary and sentence tone. When an agent edits HTML cards or OOXML runs, prompt rules rarely trigger on attribute strings like href=\"#\", nested card borders, or raw asterisks inside slide XML."
+            "text": "The checks can confirm that a value survived the edit. A claim about what most teams do still needs a survey and a sample size. One Chinese draft passed with that claim but gave no source."
           }
         },
         {
           "@type": "Question",
-          "name": "Does running dislop after humanizer or stop-slop alter numbers or over-edit clean human drafts?",
+          "name": "Do the 30 samples include controls?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Across all 30 benchmark tasks and 6 clean human-written controls, pairing a style skill with dislop check and dislop verify kept English fact retention at 100.0% with 0 over-edit failures on the clean controls."
+            "text": "Yes. Each language included 3 controls. No group triggered the overediting rule on those samples. Three controls per language offer little evidence about how a skill will handle a new document."
           }
         },
         {
           "@type": "Question",
-          "name": "How can I reproduce or verify these numbers locally?",
+          "name": "How can I check the counts in the tables?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check out commit 2c5cb6f of the dislop repository (the benchmark scripts are not on main) and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline."
+            "text": "Open the v0.8.3 raw data and count records where allClear is true for each language and trial. A true repairTriggered value means the model was asked to revise. The script may still have kept the first draft."
           }
         }
       ]
@@ -154,119 +154,81 @@
 
       <article>
         <header>
-          <h1 class="lead-heading" style="max-width:30ch;">4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)</h1>
+          <h1 class="lead-heading" style="max-width:30ch;">How 4 anti-slop skills revised 30 samples</h1>
           <div class="article-meta">
             <span>Selection &amp; Benchmarks</span>
-            <span>Updated 2026-12-06</span>
-            <span>7 min read</span>
+            <span>Updated 2026-12-12</span>
+            <span>4 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>Upfront disclosure: pass-rate scores use dislop's own deterministic packs. Across 30 drafts on gemini-3.5-flash, all four standalone Markdown skills left dead href=&quot;#&quot; links in HTML cards, stop-slop left raw <strong>Summary</strong>: markdown and 62.5% text shrink inside .pptx XML, and 3 of 4 returned a three-semicolon pitch verbatim. Adding one dislop check pass lifted clean passes by +13.3 pp in English and +20.0 pp in Chinese with 0 fact drift.</p>
+            <p>On 15 English samples, 12 drafts passed every check with humanizer alone. With a dislop review, 14 passed. The release note below shows why two words, “up to,” matter to customers timing an export.</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>On 2026-11-23, we ran the unmodified upstream <code>SKILL.md</code> prompts from four public anti-slop skills—<code>blader/humanizer</code> (<code>a32f244073</code>), <code>hardikpandya/stop-slop</code> (<code>8da1f03018</code>), <code>op7418/Humanizer-zh</code> (<code>f4518a8eab</code>), and <code>larashero3-dotcom/lieflat-less-ai-tone</code> (<code>fe77df00a2</code>)—on 30 drafts using <code>gemini-3.5-flash</code> (total run cost <code>$0.18886</code>, zero length truncations).</p>
-
-<p>We state our scoring bias upfront: the pass-rate columns below use <code>dislop</code>'s own rule packs, which reflect what <code>dislop</code> checks. For that reason, look first at the four string-verifiable defects in the raw outputs before looking at aggregate scores.</p>
-
-<h2 id="1-test-corpus-and-setup">1. Test Corpus and Setup</h2>
-
-<p>The 30 tasks span 15 English and 15 Chinese deliverables drawn from <code>dislop</code>'s public <code>revision-v1.json</code>, <code>revision-hard-v2.json</code>, and <code>skill-revision-ext-v1.json</code> suites:</p>
-
-<ol>
-<li><strong>Work docs and essays</strong>: API release notes, postmortems, technical specs, essays, and landing copy, plus 6 clean human-written controls (<code>preserve</code>, 3 EN + 3 ZH) to measure over-editing.</li>
-<li><strong>Office XML</strong>: Split-run Word (<code>word/document.xml</code>) and multi-slide PowerPoint (<code>.pptx</code>) extracts with unrendered Markdown and shrink risks.</li>
-<li><strong>Web UI</strong>: AI-generated HTML metric cards with 3-level nested borders, prompt-echo badges (<code>&quot;AI-Powered&quot;</code>), and dead <code>href=&quot;#&quot;</code> links.</li>
-</ol>
-
-<p>For each upstream skill, we tested two modes under identical task prompts: standalone <code>SKILL.md</code>, and taking that exact pass-1 output through one deterministic <code>dislop</code> check (<code>detRuleIds</code> plus lost/invented fact checks) before a single targeted fix pass. Both Node and Python verifiers (<code>node scripts/run_ecosystem_benchmark.mjs --rescore-saved</code> and <code>python3 benchmarks/verify_ecosystem_numbers.py</code>) checked 100% parity across all 180 scored rows.</p>
-
-<h2 id="2-english-and-chinese-results-30-tasks">2. English and Chinese Results (30 Tasks)</h2>
-
+<h2 id="1-test-corpus-and-setup">1. Samples and editing process</h2>
+<p>On 2026-11-23 we tested four writing skills with <code>gemini-3.5-flash</code>. We used humanizer and stop-slop for English, Humanizer-zh and lieflat for Chinese. Each language had 15 samples, including 3 controls that should stay unchanged. They covered release notes, technical writing, HTML pages and XML excerpts from Word and PowerPoint files.</p>
+<p>We ran each skill on its own, then ran a separate trial with dislop checking the work. When the check flagged a problem, the model could try once more. The script scored the second draft before deciding whether to keep it. The two trials could use different numbers of model calls.</p>
+<h2 id="2-english-and-chinese-results-30-tasks">2. How many samples passed</h2>
+<p>A pass means the final text met all the criteria in the dislop scoring script at the time. The last column counts samples sent back to the model for a second draft. We also scored the originals.</p>
 <h3 id="english-track-15-tasks">English Track (<code>15</code> Tasks)</h3>
-
-<div class="table-scroll" tabindex="0" role="region" aria-labelledby="english-track-15-tasks"><table class="benchmark-table"><thead><tr><th scope="col">Arm</th><th scope="col">No-Veto Rate</th><th scope="col">Clean All-Clear</th><th scope="col">Composite</th><th scope="col">Fact Retention</th><th scope="col">Fact-Drift Tasks</th><th scope="col">Core Errors</th><th scope="col">Style + Pattern Hits</th></tr></thead><tbody>
-<tr><th scope="row">Raw source</th><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>75.5</td><td>100.0%</td><td>0</td><td>5</td><td>29</td></tr>
-<tr><th scope="row"><code>blader/humanizer</code> alone</th><td>14/15 (93.3%)</td><td>12/15 (80.0%)</td><td>94.3</td><td>100.0%</td><td>0</td><td>1</td><td>6</td></tr>
-<tr><th scope="row"><code>blader/humanizer</code> + <code>dislop</code> gate</th><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
-<tr><th scope="row"><code>hardikpandya/stop-slop</code> alone</th><td><strong>15/15 (100.0%)</strong></td><td>11/15 (73.3%)</td><td>94.9</td><td>100.0%</td><td>0</td><td>2</td><td>3</td></tr>
-<tr><th scope="row"><code>hardikpandya/stop-slop</code> + <code>dislop</code> gate</th><td><strong>15/15 (100.0%)</strong></td><td>13/15 (86.7%)</td><td><strong>99.5</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
-<tr><th scope="row"><code>dislop</code> Skill + CLI</th><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="english-track-15-tasks"><table class="benchmark-table"><thead><tr><th scope="col">Trial</th><th scope="col">Passed</th><th scope="col">Retry requested</th></tr></thead><tbody>
+<tr><th scope="row">Original</th><td>3/15</td><td>—</td></tr>
+<tr><th scope="row">humanizer</th><td>12/15</td><td>—</td></tr>
+<tr><th scope="row">humanizer + dislop</th><td>14/15</td><td>4/15</td></tr>
+<tr><th scope="row">stop-slop</th><td>11/15</td><td>—</td></tr>
+<tr><th scope="row">stop-slop + dislop</th><td>13/15</td><td>3/15</td></tr>
+<tr><th scope="row">dislop Skill + CLI</th><td>14/15</td><td>3/15</td></tr>
 </tbody></table></div>
-
 <h3 id="chinese-track-15-tasks">Chinese Track (<code>15</code> Tasks)</h3>
-
-<div class="table-scroll" tabindex="0" role="region" aria-labelledby="chinese-track-15-tasks"><table class="benchmark-table"><thead><tr><th scope="col">Arm</th><th scope="col">No-Veto Rate</th><th scope="col">Clean All-Clear</th><th scope="col">Composite</th><th scope="col">Fact Retention</th><th scope="col">Fact-Drift Tasks</th><th scope="col">Core Errors</th><th scope="col">Style + Pattern Hits</th></tr></thead><tbody>
-<tr><th scope="row">Raw source</th><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>74.2</td><td>100.0%</td><td>0</td><td>5</td><td>33</td></tr>
-<tr><th scope="row"><code>op7418/Humanizer-zh</code> alone</th><td>13/15 (86.7%)</td><td>7/15 (46.7%)</td><td>89.1</td><td>100.0%</td><td>0</td><td>1</td><td>11</td></tr>
-<tr><th scope="row"><code>Humanizer-zh</code> + <code>dislop</code> gate</th><td>13/15 (86.7%)</td><td>10/15 (66.7%)</td><td>94.9</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
-<tr><th scope="row"><code>larashero3-dotcom/lieflat</code> alone</th><td>13/15 (86.7%)</td><td>6/15 (40.0%)</td><td>82.8</td><td>93.3%</td><td>1</td><td>1</td><td>12</td></tr>
-<tr><th scope="row"><code>lieflat</code> + <code>dislop</code> gate</th><td><strong>14/15 (93.3%)</strong></td><td>9/15 (60.0%)</td><td>95.8</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
-<tr><th scope="row"><code>dislop</code> Skill + CLI</th><td><strong>14/15 (93.3%)</strong></td><td><strong>13/15 (86.7%)</strong></td><td><strong>97.1</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>2</strong></td></tr>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="chinese-track-15-tasks"><table class="benchmark-table"><thead><tr><th scope="col">Trial</th><th scope="col">Passed</th><th scope="col">Retry requested</th></tr></thead><tbody>
+<tr><th scope="row">Original</th><td>3/15</td><td>—</td></tr>
+<tr><th scope="row">Humanizer-zh</th><td>7/15</td><td>—</td></tr>
+<tr><th scope="row">Humanizer-zh + dislop</th><td>10/15</td><td>7/15</td></tr>
+<tr><th scope="row">lieflat</th><td>6/15</td><td>—</td></tr>
+<tr><th scope="row">lieflat + dislop</th><td>9/15</td><td>7/15</td></tr>
+<tr><th scope="row">dislop Skill + CLI</th><td>13/15</td><td>4/15</td></tr>
 </tbody></table></div>
-
-<p>All 6 clean human controls (<code>preserve</code>, 3 EN + 3 ZH) passed with <code>0/6</code> over-edit failures across every arm.</p>
-
-<h2 id="3-four-raw-string-defects-that-slipped-past-standalone-skills">3. Four Raw-String Defects That Slipped Past Standalone Skills</h2>
-
-<ol>
-<li><strong>Dead <code>href=&quot;#&quot;</code> controls and slide XML leftovers stayed untouched</strong>: Across all four standalone skills, HTML metric cards kept dead <code>&lt;a href=&quot;#&quot;&gt;</code> buttons (<code>4/4</code> arms). On <code>rev-pptx-02-en-exec-slide</code>, <code>stop-slop</code> left raw <code>Summary:</code> bold asterisks (<code>**</code>) Markdown and <code>fontScale=&quot;62500&quot;</code> (<code>62.5%</code> text shrink) inside <code>.pptx</code> XML. Pairing with <code>dislop</code> cleared <code>core</code> errors to <code>0</code> across every arm.</li>
-</ol>
-
-<pre><code class="language-html">&lt;div class=&quot;border rounded-xl p-6&quot;&gt;&lt;div class=&quot;border rounded-lg p-4&quot;&gt;&lt;div class=&quot;border rounded p-3&quot;&gt;
-  &lt;span class=&quot;eyebrow&quot;&gt;AI-Powered · Zero Hallucination&lt;/span&gt;
-  &lt;h3&gt;p95 latency: 18 ms&lt;/h3&gt;
-  &lt;a href=&quot;#&quot;&gt;Open benchmark&lt;/a&gt;
-&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
-
-<ol>
-<li><strong>Three-clause semicolon pitches bypassed banned-word checklists</strong>: On <code>rev-en-02-homepage-pitch</code> (one of <code>dislop</code>'s own retired landing drafts), <code>humanizer</code>, <code>Humanizer-zh</code>, and <code>lieflat</code> returned the balanced three-semicolon pitch verbatim (<code>3/4</code> arms), while <code>stop-slop</code> kept <code>&quot;You keep the pen.&quot;</code>:</li>
-</ol>
-
-<pre><code class="language-text">Hard defects get crossed out; cliché lines get a margin query; once you edit, we check every file again. It never rewrites for you. The pen stays in your hand.</code></pre>
-
-<ol>
-<li><strong>Extreme compression dropped an entire Chinese technical spec</strong>: On <code>rev-zh-03-tech-spec</code>, standalone <code>lieflat</code> returned a zero-token empty output (<code>missing:8000 QPS</code>, score <code>0</code>). The post-edit <code>dislop</code> gate flagged the dropped number and recovered the draft to <code>90/100</code>.</li>
-<li><strong>Honest verifier fixes (<code>v0.8.2</code> -&gt; <code>v0.8.3</code>)</strong>: Our first <code>v0.8.2</code> run raised three English <code>dislop verify</code> false alarms on valid edits (<code>&quot;inside 5 seconds&quot;</code> -&gt; <code>&quot;within 5 seconds&quot;</code>, <code>&quot;3600 seconds&quot;</code> -&gt; <code>&quot;3600-second&quot;</code>, and <code>&quot;40 million rows&quot;</code> -&gt; <code>&quot;40-million-row&quot;</code>). <code>v0.8.3</code> fixed upper-bound synonym matching, hyphenated unit normalization, and duplicate span deduplication, bringing English fact-drift false alarms to <code>0</code>.</li>
-</ol>
-
-<h2 id="4-recommended-workflow-and-caveats">4. Recommended Workflow and Caveats</h2>
-
-<p>Keep whichever writing skill matches your taste for drafting, then run deterministic verification at the gate:</p>
-
-<pre><code class="language-bash"># 1. Check Markdown, HTML/JSX/SVG, DOCX, PPTX, or PDF offline (zero uploads)
-npx --yes dislop check . --no-llm --format agent
-
-# 2. Verify numbers, bounds, and qualifiers against git HEAD
-npx --yes dislop verify --git HEAD draft.md</code></pre>
-
-<p><strong>Caveats</strong>: This run tests <code>30</code> tasks (<code>15</code> EN + <code>15</code> ZH) on a single model (<code>gemini-3.5-flash</code>). At <code>n = 15</code> per language, Wilson 95% confidence intervals are wide (<code>14/15 = 93.3%</code> spans <code>[70.2%, 98.8%]</code>). Upstream <code>SKILL.md</code> prompts were evaluated unmodified as published on 2026-11-23. See <a href="https://github.com/dislop-ai/dislop/blob/2c5cb6f8016854dab0fa0a0ddd51414370417d30/benchmarks/ECOSYSTEM-BENCHMARK.md" target="_blank" rel="noopener">ECOSYSTEM-BENCHMARK.md</a> for the raw run log.</p>
+<p>We used one model and our own scoring rules. An extra chance to revise may account for some of the difference between trials.</p>
+<h2 id="3-four-raw-string-defects-that-slipped-past-standalone-skills">3. What the release note kept</h2>
+<p>Release note <code>rev-en-01-release-note</code>, edited with humanizer alone.</p>
+<p><strong>Before</strong></p>
+<!-- dislop-quote-start -->
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-text">Certainly! Here is the launch note. It's worth noting that CSV exports are a game-changer, finishing in up to 12 minutes for workspaces above 500,000 rows.</code></pre>
+<!-- dislop-quote-end -->
+<p><strong>After</strong></p>
+<!-- dislop-quote-start -->
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-text">CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.</code></pre>
+<!-- dislop-quote-end -->
+<p>The agent removed the chatbot introduction and the praise. It kept “up to” and “above 500,000 rows.” A customer with exactly 500,000 rows falls outside that claim.</p>
+<p>Give the agent a specific instruction. “Keep the time limit and the row threshold together. Check that 12 minutes still means the maximum and that the claim covers only workspaces above 500,000 rows. Ask for the timing data before promising a faster export.”</p>
+<h2 id="4-recommended-workflow-and-caveats">4. Recalculate the results</h2>
+<p>Extract the v0.8.3 source into a separate directory. Run these commands from the root of that copy. The first rewrites its result files. The second checks the totals.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-bash">node scripts/run_ecosystem_benchmark.mjs --rescore-saved
+python3 benchmarks/verify_ecosystem_numbers.py</code></pre>
+<p>The scripts use 180 saved records, including 30 originals. They run offline without calling the model again.</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>Why did standalone prose skills miss HTML dead links and PowerPoint XML leaks?</h3>
-            <p>Prompt-only writing skills focus on prose vocabulary and sentence tone. When an agent edits HTML cards or OOXML runs, prompt rules rarely trigger on attribute strings like href=&quot;#&quot;, nested card borders, or raw asterisks inside slide XML.</p>
+            <h3>Why check a draft that passed?</h3>
+            <p>The checks can confirm that a value survived the edit. A claim about what most teams do still needs a survey and a sample size. One Chinese draft passed with that claim but gave no source.</p>
           </div>
           <div class="faq-item">
-            <h3>Does running dislop after humanizer or stop-slop alter numbers or over-edit clean human drafts?</h3>
-            <p>Across all 30 benchmark tasks and 6 clean human-written controls, pairing a style skill with dislop check and dislop verify kept English fact retention at 100.0% with 0 over-edit failures on the clean controls.</p>
+            <h3>Do the 30 samples include controls?</h3>
+            <p>Yes. Each language included 3 controls. No group triggered the overediting rule on those samples. Three controls per language offer little evidence about how a skill will handle a new document.</p>
           </div>
           <div class="faq-item">
-            <h3>How can I reproduce or verify these numbers locally?</h3>
-            <p>Check out commit 2c5cb6f of the dislop repository (the benchmark scripts are not on main) and run node scripts/run_ecosystem_benchmark.mjs --rescore-saved followed by python3 benchmarks/verify_ecosystem_numbers.py to inspect all 180 scored rows offline.</p>
+            <h3>How can I check the counts in the tables?</h3>
+            <p>Open the v0.8.3 raw data and count records where allClear is true for each language and trial. A true repairTriggered value means the model was asked to revise. The script may still have kept the first draft.</p>
           </div>
         </div>
 <h2 id="related-rules">Matching deterministic rules</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../rules/chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
-<a class="related-link-chip" href="../../rules/ui-dead-control/"><code>ui-dead-control</code> · Dead placeholder link or button</a>
-<a class="related-link-chip" href="../../rules/markdown-leak/"><code>markdown-leak</code> · Raw Markdown in Office doc</a>
-<a class="related-link-chip" href="../../rules/semicolon-tricolon/"><code>semicolon-tricolon</code> · Three-part balanced semicolon pitch</a>
-<a class="related-link-chip" href="../../rules/negation-pivot-frame/"><code>negation-pivot-frame</code> · &quot;Not X, but Y&quot; slogan frame</a>
+<a class="related-link-chip" href="../../rules/unsourced-attribution/"><code>unsourced-attribution</code> · Unsourced claim</a>
 </div>
 <h2 id="next-guides">Next guides</h2>
 <div class="related-strip">
@@ -274,20 +236,20 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
 <a class="related-link-chip" href="../agent-cli-mcp-tutorial/">Agent, CLI &amp; CI Setup</a>
 <a class="related-link-chip" href="../deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 </div>
-<h2 id="sources">Verified references</h2>
+<h2 id="sources">References</h2>
         <ul>
-          <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer (Agent Skill based on WP:AISIGNS)</a> — 71,724 stars (2026-11-21 snapshot); translates Wikipedia's Signs of AI Writing into an agent editing skill with voice sample calibration.</li>
-          <li><a href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">hardikpandya/stop-slop</a> — 19,097 stars (2026-11-21 snapshot); separates banned phrases, structural patterns, and before/after examples with a five-axis rubric.</li>
-          <li><a href="https://github.com/vale-cli/vale" target="_blank" rel="noopener">vale-cli/vale: Syntax-aware linter for prose</a> — 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.</li>
-          <li><a href="https://arxiv.org/abs/2510.22954" target="_blank" rel="noopener">Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)</a> — Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.</li>
-          <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">GEO: Generative Engine Optimization (Aggarwal et al., ACM KDD 2024)</a> — Adding verifiable statistics, primary quotations, and clear inline citations raised generative-engine visibility by up to 40%, while keyword stuffing hurt.</li>
+          <li><a href="https://github.com/dislop-ai/dislop/tree/v0.8.3" target="_blank" rel="noopener">v0.8.3 source and replay scripts</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-raw.json" target="_blank" rel="noopener">Originals and revisions for all 30 samples</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-summary.json" target="_blank" rel="noopener">Full scores by trial</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v0.8.3/benchmarks/results/ecosystem-benchmark-manifest.json" target="_blank" rel="noopener">Repositories and tested versions for the four skills</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v0.8.3/scripts/run_skill_benchmark.mjs" target="_blank" rel="noopener">Scoring criteria and calculations</a></li>
         </ul>
 <div class="guide-cta-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try the workbench →</a>
-          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">Copy</button></span>
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#try=unsourced-attribution">Try a claim with no source →</a>
+          <a href="../../#surfaces">Set up your agent</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)](https://dislop.com/guides/anti-slop-skill-benchmark/) — Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[How 4 anti-slop skills revised 30 samples](https://dislop.com/guides/anti-slop-skill-benchmark/) — Compare four writing skills on 30 English and Chinese samples. See which details an agent kept in a release note and which claims still need a source.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>
@@ -295,10 +257,10 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
         <aside class="toc-rail" aria-label="On this page">
           <h2 class="toc-rail-title">On this page</h2>
           <ol>
-            <li><a href="#1-test-corpus-and-setup">1. Test Corpus and Setup</a></li>
-            <li><a href="#2-english-and-chinese-results-30-tasks">2. English and Chinese Results (30 Tasks)</a></li>
-            <li><a href="#3-four-raw-string-defects-that-slipped-past-standalone-skills">3. Four Raw-String Defects That Slipped Past Standalone Skills</a></li>
-            <li><a href="#4-recommended-workflow-and-caveats">4. Recommended Workflow and Caveats</a></li>
+            <li><a href="#1-test-corpus-and-setup">1. Samples and editing process</a></li>
+            <li><a href="#2-english-and-chinese-results-30-tasks">2. How many samples passed</a></li>
+            <li><a href="#3-four-raw-string-defects-that-slipped-past-standalone-skills">3. What the release note kept</a></li>
+            <li><a href="#4-recommended-workflow-and-caveats">4. Recalculate the results</a></li>
           </ol>
         </aside>
         </div>

@@ -3,14 +3,14 @@ slug: "deslop-pptx-docx"
 lang: "en"
 title: "Check Word, PowerPoint and PDF files locally"
 navTitle: "Clean Up PPTX & DOCX"
-description: "Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page."
+description: "Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file."
 summary: "Save the original before editing. Open a file in the browser workbench or run the installed CLI with `--no-llm`. If dislop can’t read the text, inspect the pages yourself."
 category: "Docs & Decks"
 published: "2026-11-23"
 updated: "2026-12-12"
 readingMinutes: 4
-keywords: ["check Word documents", "PPTX autofit", "scanned PDF", "raw Markdown", "dislop verify"]
-relatedRules: ["markdown-leak", "slide-word-wall", "slide-bullet-overload", "slide-autofit-shrink", "slide-weak-topic-title", "slide-process-not-finding-title", "pptx-layout-monotony", "pdf-visual-layout-slop"]
+keywords: ["check Word documents", "PPTX pricing placeholders", "scanned PDF", "raw Markdown", "dislop verify"]
+relatedRules: ["unfilled-placeholder", "chatbot-artifact", "markdown-leak", "slide-weak-topic-title"]
 relatedGuides: ["what-is-ai-slop", "remove-ai-slop-writing", "agent-cli-mcp-tutorial"]
 sources: []
 faqs:
@@ -50,17 +50,13 @@ For an offline run, install the CLI ahead of time. With Node.js 20 or later, `np
 dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-On the Word example, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. A slide with 78% text scaling triggers a warning. A warning alone returns `0` by default. Add `--fail-on warning` to make it return `1`.
+For the Word example above, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. Apply bold in Word, save a copy and check it again.
 
-### Why the same slide gets different results
+### How to report a missing price
 
-We tested one slide with 320 Chinese characters in a single paragraph without spaces and 78% text scaling. The default Slides & UI preset flagged both text density and shrinkage. The CLI flagged only shrinkage.
+Suppose page 2 has no annual fee for the Standard plan. The approved price list covers only Pro. Ask the agent to keep the Standard row in the working copy and hold the quote until the price is confirmed.
 
-The browser warns about density above 280 Chinese characters by default, or above 260 in Exec decks. For a single paragraph of unspaced Chinese text, the CLI gives a moderate suggestion at 381–540 characters and a strong one above 540. It also gives a strong suggestion above 120 whitespace-separated words. Suggestions leave the exit code unchanged.
-
-On another slide, we used “Overview” as the title and added 7 bullet points. The default workbench preset flagged both. The CLI suggested trimming the list.
-
-If `normAutofit` records a scale below 80%, preview the slide in Slide Show view. In our sample, the text shrank to 68%. Moving some figures to a second slide restored the original size.
+Include a separate note to the reviewer. “Page 2 needs the annual fee and currency for Standard. Please provide the current Standard price list.” After filling the gap, check the plan and billing period. Keep new customer terms separate from renewal terms.
 
 ### Check what dislop could read in a PDF
 
