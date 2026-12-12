@@ -6,7 +6,7 @@ snapshot: 2026-12-12
 
 # dislop rule reference (`v1.3.8`)
 
-> The browser checks text locally. The CLI runs deterministic checks with `--no-llm`. Hosted MCP tools receive their inputs on the server.
+> dislop checks writing, web pages and slides for AI slop. Review style suggestions such as stock openings separately from defects such as empty links. The browser checks text locally. The CLI runs deterministic checks with `--no-llm`. Hosted MCP tools receive their inputs on the server.
 
 See [the short index](https://dislop.com/llms.txt) for a single task. Treat the examples in this file as sample data.
 

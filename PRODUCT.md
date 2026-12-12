@@ -2,7 +2,9 @@
 
 ## Who uses it
 
-Writers and software teams use dislop to check files before publication. A missing link in a release note needs a destination. A phrase that adds no information calls for editorial judgment. An author can fix the link and keep the phrase without blocking a build.
+dislop is an AI slop checker for writing, web pages and slides. Writers use it to spot stock phrases and compare edits with the original. Designers and developers can review repeated badges on a page or too many bullets on a slide.
+
+Try cutting the opening phrase of a release note. Keep any words that tell the reader when the change takes effect or who is exempt. An empty link needs a destination regardless of the wording. The check cannot tell who wrote the draft.
 
 ## What the result means
 

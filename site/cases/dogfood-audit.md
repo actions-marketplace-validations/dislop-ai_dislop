@@ -11,12 +11,12 @@ The [previous homepage](https://github.com/dislop-ai/dislop/blob/v1.3.6/site/ind
 
 ## What we check by hand
 
-1. Switch the [homepage example](https://dislop.com/) to After. The first sentence tells attendees how to keep a recording. Choose “Compare in workbench” and try “Flawed edit.” Both edits get zero style matches. Only the flawed edit loses the 90-day deadline. The CLI catches that loss with `dislop verify`. Read the original to see who can pin a recording.
-2. Select “09 Archive lending rules” in the [workbench](https://dislop.com/#workbench). The flawed edit replaces the return deadline with “promptly.” The workbench flags neither version. `dislop verify` also passes this edit, even though a borrower could now return the documents a day later.
+1. Switch the [homepage example](https://dislop.com/) to After. The first sentence gives the 90-day deadline. The second tells readers who can pin a recording. Choose “Compare edits” and try “Flawed edit.” Both edits get zero style matches. Only the flawed edit loses the deadline. The CLI catches that loss with `dislop verify`. Read the original to see who can pin a recording.
+2. In the [workbench](https://dislop.com/#workbench), choose “Example” and select “Archive lending rules.” The flawed edit replaces the return deadline with “promptly.” The workbench flags neither version. `dislop verify` also passes this edit, even though a borrower could now return the documents a day later.
 3. Pause a demo on its result. The playback controls should leave the exit code visible, including on a phone.
 
 ## 本站自查
 
 首页原来只说校对工具会做什么，没说贴进去的稿子会发到哪里。新版把这件事说清楚了。本地检查在浏览器里完成，使用云端审校才会把稿件发给服务器。
 
-在[中文工作台](https://dislop.com/zh/#workbench)里打开借阅条款，看看“当日闭馆前”改成“及时”后少了什么。即使两版都没触发规则，归还期限也已经变了。
+在[中文工作台](https://dislop.com/zh/#workbench)里选“示例”，打开“条款中需要保留的重复”，看看“当日闭馆前”改成“及时”后少了什么。即使两版都没触发规则，归还期限也已经变了。

@@ -73,13 +73,13 @@
   "resources": [
     {
       "id": "site-index",
-      "title": "dislop checks AI drafts before publication",
+      "title": "dislop checks writing, web pages and slides for AI slop",
       "url": "https://dislop.com/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "site-index-zh",
-      "title": "dislop 在发稿前检查 AI 草稿",
+      "title": "dislop 是文稿、网页和 PPT 的 AI 味检查工具",
       "url": "https://dislop.com/zh/index.md",
       "mediaType": "text/markdown"
     },

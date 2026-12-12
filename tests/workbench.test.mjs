@@ -49,6 +49,22 @@ test("placeholder examples from both READMEs work in the browser without flaggin
   assert.deepEqual(audit("【公司名称】 [Date]: https://example.org"), []);
 });
 
+test("the workbench suggests cutting just the stock opener, even without a defect", () => {
+  const pack = resolveEffectivePack("business-brief", PACKS_BY_ID);
+  const check = (text) => auditText(text, { modality: "markdown", pack }).findings;
+  for (const [opener, policy] of [
+    ["值得注意的是，", "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。"],
+    ["It is worth noting that", " unpinned recordings expire 90 days after the meeting. Only the host can pin a recording."],
+  ]) {
+    const draft = opener + policy;
+    const findings = check(draft);
+    assert.deepEqual(findings.map((f) => [f.kind, f.match]), [["suggestion", opener]]);
+    const { start, end } = findings[0].span;
+    assert.equal(draft.slice(0, start) + draft.slice(end), policy);
+    assert.deepEqual(check(policy.trimStart()), []);
+  }
+});
+
 test("workbench selects a complete chat introduction without touching adjacent facts", () => {
   const pack = resolveEffectivePack("business-brief", PACKS_BY_ID);
   const greetings = (text) => auditText(text, { modality: "markdown", pack }).findings

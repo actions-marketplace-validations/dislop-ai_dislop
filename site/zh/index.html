@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – 文稿、网页和 PPT 的 AI 味检查工具</title>
-  <meta name="description" content="用 dislop 在浏览器中检查文稿里的 AI 客套话、空链接和占位符，无需登录或上传。也能用命令行在本机检查网页、Word、PPT 和 PDF。">
+  <meta name="description" content="用 dislop 给文稿去 AI 味。找出空泛的开场白和生硬的转折，改完对照原稿。浏览器本地检查免费，无需登录或上传。也能用命令行检查网页、Word、PPT 和 PDF。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/">
   <meta property="og:title" content="dislop – 文稿、网页和 PPT 的 AI 味检查工具">
-  <meta property="og:description" content="用 dislop 在浏览器中检查文稿里的 AI 客套话、空链接和占位符，无需登录或上传。也能用命令行在本机检查网页、Word、PPT 和 PDF。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta property="og:description" content="用 dislop 给文稿去 AI 味。找出空泛的开场白和生硬的转折，改完对照原稿。浏览器本地检查免费，无需登录或上传。也能用命令行检查网页、Word、PPT 和 PDF。">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="dislop 命令行检查示例。删去 AI 寒暄，保留 14 ms 的延迟数据。">
+  <meta property="og:image:alt" content="dislop 的 AI 味检查示例。删去寒暄和句首套话，保留 p95 延迟降到 14 ms 的数据。">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:image:alt" content="dislop 命令行检查示例。删去 AI 寒暄，保留 14 ms 的延迟数据。">
+  <meta name="twitter:image:alt" content="dislop 的 AI 味检查示例。删去寒暄和句首套话，保留 p95 延迟降到 14 ms 的数据。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – 文稿、网页和 PPT 的 AI 味检查工具">
-  <meta name="twitter:description" content="用 dislop 在浏览器中检查文稿里的 AI 客套话、空链接和占位符，无需登录或上传。也能用命令行在本机检查网页、Word、PPT 和 PDF。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
+  <meta name="twitter:description" content="用 dislop 给文稿去 AI 味。找出空泛的开场白和生硬的转折，改完对照原稿。浏览器本地检查免费，无需登录或上传。也能用命令行检查网页、Word、PPT 和 PDF。">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212b">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/">
@@ -80,16 +80,16 @@
       "operatingSystem": "macOS, Linux, Windows, Web",
       "softwareVersion": "1.3.8",
       "url": "https://dislop.com/zh/",
-      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212b",
       "installUrl": "https://www.npmjs.com/package/dislop",
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/zh/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "用 dislop 在浏览器中检查文稿里的 AI 客套话、空链接和占位符，无需登录或上传。也能用命令行在本机检查网页、Word、PPT 和 PDF。",
+      "description": "用 dislop 给文稿去 AI 味。找出空泛的开场白和生硬的转折，改完对照原稿。浏览器本地检查免费，无需登录或上传。也能用命令行检查网页、Word、PPT 和 PDF。",
       "featureList": [
-        "在浏览器内检查文稿中的 AI 寒暄、占位符和空链接",
+        "在浏览器里检查文稿的 AI 味，区分套话等措辞建议和空链接等硬伤",
         "本地命令行能检查网页、Word、PPT 和 PDF",
-        "改稿后核对数字和链接，另由作者核对期限与例外",
+        "对照原稿查看数字、时间和链接的变化，由作者核实条件与例外",
         "远程 MCP 会将提交的文本发到 dislop.com"
       ],
       "offers": [
@@ -148,15 +148,15 @@
           <div>
             <!-- dislop-quote-start -->
             <div class="hero-strike-wrap" aria-hidden="true">
-              <del class="hero-strike" id="hero-strike-text">好的，以下是为您润色后的版本。</del>
+              <del class="hero-strike" id="hero-strike-text">值得注意的是，</del>
               <span class="hero-pen-line"></span>
               <svg class="hero-pen-loop" viewBox="306 0 28 40" width="28" height="40" focusable="false">
                 <path class="hero-pen-path" d="M306 26H314C321.9 26 327.5 20.6 327.5 13.6C327.5 8.4 323.9 5 319.4 5C314.6 5 311.4 8.75 311.4 14.15C311.4 22.85 318.1 31.6 328.3 35.8"/>
               </svg>
             </div>
             <!-- dislop-quote-end -->
-            <h1 class="lead-heading" data-i18n="lead.title">发稿前，检查 AI 残留</h1>
-            <p class="lead-sub" data-i18n="lead.sub">粘贴草稿或打开文件，找出多余的寒暄、空链接和占位符。浏览器本地检查免费，不用登录，也不上传稿件。</p>
+            <h1 class="lead-heading" data-i18n="lead.title">给稿子去 AI 味</h1>
+            <p class="lead-sub" data-i18n="lead.sub">粘贴草稿，看看哪些套话可以删。改完对照原稿，核实数字和条件。浏览器本地检查免费，不用登录，也不上传稿件。</p>
           </div>
 
           <div class="hero-cta-row">
@@ -190,7 +190,7 @@
                 </div>
                 <!-- dislop-quote-end -->
                 <div id="hero-proof-feedback">
-                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>“更新说明”没有链接。补上地址，或删掉这句。</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>建议：</strong>删掉“运营节奏的重塑”，保留类目更新的例外。</span></li></ul>
+                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>建议：</strong>删掉第三句套话，保留 30 秒的时限和夜间更新的例外。</span></li><li><span class="hero-note-dot is-error"></span><span><strong>硬伤：</strong>“更新说明”没有链接。补上地址，或删掉这句。</span></li></ul>
                 </div>
               </div>
             </div>
@@ -490,7 +490,7 @@
           <div class="endpoint-row">
             <div class="endpoint-main">
               <a class="endpoint-path" href="../tasks/pre-release-gate.md">/tasks/pre-release-gate.md</a>
-              <div class="endpoint-desc" data-i18n="ep.taskGate">任务卡：发稿前 AI 残留硬伤检查</div>
+              <div class="endpoint-desc" data-i18n="ep.taskGate">任务卡：发稿前检查硬伤</div>
             </div>
           </div>
           <div class="endpoint-row">
@@ -555,7 +555,7 @@
         <article class="case-card">
         <span class="case-kicker">本站首页</span>
         <h3 class="case-title">删掉“笔一直在你手里”</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">旧版</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">现版</span>把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。</div><p class="case-note">旧版用了校对员的比喻，却没说贴进来的内部文稿会不会上传。</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">旧版</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">现版</span>给稿子去 AI 味。粘贴草稿，看看哪些套话可以删。改完对照原稿，核实数字和条件。浏览器本地检查免费，不用登录，也不上传稿件。</div><p class="case-note">旧版用了校对员的比喻，却没说贴进来的内部文稿会不会上传。</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">看本站自查记录 →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">复制案例</button>
@@ -679,7 +679,7 @@
             <tr>
               <td><strong data-i18n="cov.r1Name">文稿与研发文档</strong></td>
               <td><code>.md</code>, <code>.mdx</code>, <code>.txt</code></td>
-              <td data-i18n="cov.r1Scope">残留的对话、漏填的链接和占位符。措辞建议由作者取舍。</td>
+              <td data-i18n="cov.r1Scope">标出空泛的开场白和生硬的转折，删不删由你决定。另查空链接、未填的占位符和对话残留。</td>
             </tr>
             <tr>
               <td><strong data-i18n="cov.r2Name">Word 和 PPT</strong></td>
@@ -1037,7 +1037,7 @@
       <div id="auth-modal-body" class="auth-modal-body"></div>
     </div>
   </div>
-  <script type="module" src="../app.js?v=20261212t"></script>
+  <script type="module" src="../app.js?v=20261212u"></script>
   <script type="module" src="../demo-player.js"></script>
 </body>
 </html>

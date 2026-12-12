@@ -4,13 +4,15 @@ version: 1.3.8
 snapshot: 2026-12-12
 ---
 
-# dislop checks AI drafts before publication
+# dislop checks writing, web pages and slides for AI slop
 
 [Open the browser workbench](https://dislop.com/#workbench) or [read this page in Chinese](https://dislop.com/zh/index.md).
 
-Paste a draft or open a file. The free local check runs in this tab without an account. An empty link such as `[Help]()` needs a destination. A wording suggestion asks for your judgment. Selecting a note takes you to the relevant text.
+To [cut AI slop from a draft](https://dislop.com/guides/remove-ai-slop-writing/), try deleting a stock phrase. In the recording policy example, readers can skip the introductory phrase. They need to know that unpinned recordings expire 90 days after the meeting and only the host can pin one.
 
-After editing pasted text, open “Compare with original”. The workbench underlines figures and links it found in only one version. Read both drafts to catch changes in meaning, such as a reversed condition.
+Paste a draft or open a file. The free local check runs in this tab without a login or upload. Select a note to review the wording. You decide what to cut. An empty link such as `[Help]()` needs a destination. The check cannot establish who wrote the text.
+
+After editing pasted text, open “Compare with original”. The workbench underlines numbers, times and links it found in only one version. Read both drafts to catch changes in meaning, such as a reversed condition.
 
 Copy the revised text before leaving. The original file on disk stays unchanged. You can copy just the review notes for someone with the original. Anyone who has a link created with “Copy link with text” can read the whole draft.
 
@@ -26,9 +28,9 @@ The default CLI check fails on an error. Add `--fail-on warning` to fail on warn
 
 ## What the CLI checks
 
-- Markdown and plain text can contain stray chat replies or unfilled placeholders. Use `--genre` for an optional genre-specific review.
-- For HTML, CSS, JSX, TSX and SVG, check for placeholder links and controls without labels. Try the interactions in a browser as well.
-- For Word and PowerPoint, look for unrendered Markdown and text that shrank to fit a slide.
+- In Markdown and plain text, review stock openings and forced contrasts as well as unfilled fields. Use `--genre` for an optional genre-specific review.
+- In HTML, CSS, JSX, TSX and SVG, review rows of pill labels, decorative gradients and missing link targets. Try the interactions in a browser as well.
+- Check Word and PowerPoint for unrendered Markdown. On slides, review long bullet lists and text that shrank to fit.
 - PDF checks use embedded text. Inspect scans, skipped pages and layout in the rendered document. See the [Office and PDF guide](https://dislop.com/guides/deslop-pptx-docx/).
 
 The CLI includes 17 packs. The browser uses a separate set of [rules](https://dislop.com/rules/). A report with no matches cannot confirm factual accuracy. Compare dates and exceptions against the original.

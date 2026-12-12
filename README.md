@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="dislop marks a chat greeting and an optional opening phrase in a draft reporting 14 ms p95 latency." width="100%">
+    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="An AI slop check in dislop. Cut the greeting and the opening phrase. Keep the finding that p95 latency fell to 14 ms." width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,9 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
 </p>
 
-`dislop` checks AI drafts for leftover chat replies, unfilled fields and empty links before you publish. [Check a draft in your browser](https://dislop.com/#workbench) for free. The local check needs no account and keeps the draft in this tab.
+`dislop` checks writing, web pages and slides for AI slop. It flags stock phrases in a draft. On a page or slide, it can point out rows of pill-shaped labels or a long list of bullet points.
+
+[Check a draft in your browser](https://dislop.com/#workbench) for free. Try cutting a phrase and compare your edit with the original. The local check needs no account and keeps the draft in this tab.
 
 ## Try the example in the banner
 
@@ -47,7 +49,7 @@ npx --yes dislop check draft.md --no-llm
 The [setup guide](https://dislop.com/guides/agent-cli-mcp-tutorial/) covers checking changed files in GitHub Actions and explains which agent configurations send drafts to a remote service.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop catching AI leftovers across Markdown docs, HTML web UI, and PowerPoint .pptx slides offline" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop checking Markdown documents, HTML cards and PowerPoint slides for AI slop offline" width="960">
 </p>
 
 ## What It Checks

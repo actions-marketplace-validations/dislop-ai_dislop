@@ -58,16 +58,18 @@ DARK = {
 
 COPY = {
     "en": {
-        "title": "Check a draft for AI leftovers",
+        "title": "Check for AI slop",
+        "category": "AI slop checker",
         "example": "EXAMPLE",
-        "after": "After removing the AI greeting and filler",
+        "after": "After cutting the greeting and filler",
         "scope": "Docs · Web UI · PDF · DOCX · PPTX  ·  Offline CLI · MCP · Agent Plugins",
         "url": "dislop.com",
     },
     "zh": {
-        "title": "找出草稿里的 AI 客套话",
+        "title": "给稿子去 AI 味",
+        "category": "AI 味检查",
         "example": "示例",
-        "after": "删掉 AI 的开场白和套话后",
+        "after": "删去寒暄和套话后",
         "scope": "文档 · 网页 · PDF · Word · PPT  ·  本地 CLI · MCP · Agent 插件",
         "url": "dislop.com/zh",
     },
@@ -267,6 +269,7 @@ def share_svg(lang: str, sp: dict, m: Measurer, *, github: bool = False) -> str:
         f'  <rect width="{w}" height="{h}" fill="#14171A"/>',
         f'  <rect x="36" y="36" width="{w - 72}" height="{h - 72}" fill="#FFFFFF"/>',
         "  " + logo(x, 77, 1, 52, t["ink"], None),
+        f'  <text x="{x + 253}" y="123" fill="{t["muted"]}" font-family="{sans}" font-size="32" font-weight="500">{escape(c["category"])}</text>',
         f'  <text x="{right}" y="123" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="27" font-weight="600">{escape(c["url"])}</text>',
         f'  <rect x="{x}" y="176" width="{badge}" height="40" fill="{t["ink"]}"/>',
         f'  <text x="{x + badge // 2}" y="204" fill="{t["sheet"]}" font-family="{sans}" text-anchor="middle" font-size="22" font-weight="600">{c["example"]}</text>',

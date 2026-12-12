@@ -1,6 +1,6 @@
 name: "dislop Anti-Slop Check"
 author: "dislop-ai"
-description: "Fail the build on leftover AI chat replies, placeholders, dead links, and raw Markdown in docs, HTML, .docx, .pptx, and PDF."
+description: "Check docs, web pages, and slides for AI slop. Style suggestions never fail the build."
 branding:
   icon: "edit-3"
   color: "red"

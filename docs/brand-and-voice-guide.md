@@ -24,11 +24,11 @@ Strip the performance away and say what the tool actually does:
 
 ```text
 After (plain, direct):
-Catch the AI slop before you send it
-AI-written docs, slides, and web pages often leave behind chat replies, stock phrasing, crowded slides, or purple-pink template chrome. dislop marks what looks off locally so you or your agent can fix it, with optional Cloud MCP rewrites in the workbench.
+Check for AI slop
+Paste a draft to spot filler and compare edits with the original. The free check runs in your browser without a login or upload.
 ```
 
-No metaphors, no quotable mic-drop at the end, and no three-way parallel bundle. A reader knows what it does in three seconds.
+Introduce dislop as an AI slop checker. Show a phrase the reader can cut and a detail the edit should keep. Use empty links and stray chat replies as examples of specific defects. A style check cannot establish authorship.
 
 ---
 
@@ -64,7 +64,7 @@ We aim for the plain clarity of **ASD-STE100** (Simplified Technical English) in
 
 ## 3. Visuals & UI: Keep the Playfulness in the Mark, Keep the Page Clean
 
-Plain copy does not mean a dull interface. The lightness lives in the graphic mark itself, drawn from [assets/logo.svg](../assets/logo.svg): a rounded carbon tile (`#14171A`), a light manuscript line underneath, and a single vermilion round-capped loop (`#F04438`) taking out the extra bit while leaving the rest alone. The struck AI greeting at the top of the homepage shows that action directly so the copy does not have to narrate a "red pen" metaphor.
+Plain copy does not mean a dull interface. The lightness lives in the graphic mark itself, drawn from [assets/logo.svg](../assets/logo.svg): a rounded carbon tile (`#14171A`), a light manuscript line underneath, and a single vermilion round-capped loop (`#F04438`) taking out the extra bit while leaving the rest alone. The homepage shows one possible edit by crossing out `It is worth noting that`. The workbench marks that phrase with a blue dashed underline as a suggestion.
 
 The palette and contrast targets follow the tokens below and [docs/brand/voice.json](./brand/voice.json). Keep `1px` rules, cool neutral paper (`#F6F7F5` / `#FFFFFF`), monotonic dark surfaces (`#0E1012 → #15181C → #1D2127`), no external font CDNs (one self-hosted OFL `Source Serif 4` WOFF2 file is bundled locally for proof specimens only), and `CSP: connect-src 'self'` (zero third-party requests; offline checking stays zero-upload by default). Skip both purple-pink neon gradients and warm-cream terracotta templates.
 

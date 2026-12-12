@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-zh-dark.svg">
-    <img src="./assets/banner-zh-light.svg" alt="dislop 标出草稿里的寒暄和句首套话，保留 p95 延迟降到 14 ms 的数据。" width="100%">
+    <img src="./assets/banner-zh-light.svg" alt="dislop 的 AI 味检查示例。删去寒暄和套话后，保留 p95 延迟降到 14 ms 的数据。" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,9 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 协议"></a>
 </p>
 
-`dislop` 在发稿前检查 AI 草稿里没删干净的寒暄、没填的字段和空链接。你可以[在浏览器里免费查稿](https://dislop.com/zh/#workbench)，无需登录，检查时稿件留在当前标签页。
+`dislop` 是文稿、网页和 PPT 的 AI 味检查工具。它会标出文稿里空泛的开场白。网页上标签成排、幻灯片里要点太多时，它也会提醒你复查。
+
+[在浏览器里免费查稿](https://dislop.com/zh/#workbench)。你可以试着删掉一句套话，再对照原稿看看有没有漏掉条件。本地检查无需登录，稿件留在当前标签页。
 
 ## 试查横幅上的两句话
 
@@ -47,7 +49,7 @@ npx --yes dislop check draft.md --no-llm
 [接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)说明了怎么在 GitHub Actions 里检查变更文件，以及哪些 Agent 配置会把文稿发到远程服务。
 
 <p align="center">
-  <img src="./assets/demos/multimodal-tour-zh-v3.gif" alt="dislop 在本地离线检查 Markdown 文档、HTML 网页卡片与 PowerPoint 幻灯片里的 AI 残留" width="960">
+  <img src="./assets/demos/multimodal-tour-zh-v3.gif" alt="dislop 在本地检查 Markdown 文档、HTML 网页卡片与 PowerPoint 幻灯片里的 AI 味" width="960">
 </p>
 
 ## 它检查哪些文件

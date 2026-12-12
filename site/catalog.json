@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 2874,
-      "approxTokens": 719
+      "bytes": 3138,
+      "approxTokens": 785
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 55917,
-      "approxTokens": 13979
+      "bytes": 56067,
+      "approxTokens": 14017
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -40,8 +40,8 @@
       "pillar": "methodology",
       "kind": "site-mirror",
       "title": {
-        "en": "dislop checks AI drafts before publication",
-        "zh": "dislop 在发稿前检查 AI 草稿"
+        "en": "dislop checks writing, web pages and slides for AI slop",
+        "zh": "dislop 是文稿、网页和 PPT 的 AI 味检查工具"
       },
       "path": "/index.md",
       "modalities": [
@@ -68,8 +68,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2782,
-      "approxTokens": 696,
+      "bytes": 3177,
+      "approxTokens": 795,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -77,15 +77,15 @@
         "mcp",
         "cli"
       ],
-      "sha256": "8d88e3b00bccf1f1ec0f4481c9f95d78acaa7648df45f7423529ed9a32984d00"
+      "sha256": "a3a36d8ee954c8323f0313227c468ea9644cb21b21a301822918844179185476"
     },
     {
       "id": "site-index-zh",
       "pillar": "methodology",
       "kind": "site-mirror",
       "title": {
-        "en": "dislop checks AI drafts before publication",
-        "zh": "dislop 在发稿前检查 AI 草稿"
+        "en": "dislop checks writing, web pages and slides for AI slop",
+        "zh": "dislop 是文稿、网页和 PPT 的 AI 味检查工具"
       },
       "path": "/zh/index.md",
       "modalities": [
@@ -112,8 +112,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2642,
-      "approxTokens": 661,
+      "bytes": 3162,
+      "approxTokens": 791,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -121,7 +121,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "0761f731ccf0a20f035ea11ad7c575c96c7c40284367ac2762e3fe3bca55c885"
+      "sha256": "8e4c74cb641da2e96818011b352359b0940ee45b108e5a3e54043f19d1772249"
     },
     {
       "id": "methodology-index",
@@ -303,8 +303,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2351,
-      "approxTokens": 588,
+      "bytes": 2557,
+      "approxTokens": 640,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -312,7 +312,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "cc3d997920d7d8edda93a75dc9f31b0cfd77d0681f3aba4c9468bac58bde3a2f"
+      "sha256": "f0693c6c053dbff8839b320f1418353f028de9e51d36d098d26e26830846783c"
     },
     {
       "id": "methodology-brand-voice",
@@ -343,13 +343,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 10715,
-      "approxTokens": 2679,
+      "bytes": 10687,
+      "approxTokens": 2672,
       "relatedTools": [
         "browser-workbench",
         "cli"
       ],
-      "sha256": "606f6286facac4d1cb37061771e8439617e92231a4ac6bbe5913b2545b5d6ac5"
+      "sha256": "eb6897a8589090e5c93ad70c033e09d73eeb28b22139ce158b29396844fb6ee2"
     },
     {
       "id": "methodology-design-system",
@@ -488,13 +488,13 @@
         "business-brief",
         "deck-and-ui"
       ],
-      "bytes": 1888,
-      "approxTokens": 472,
+      "bytes": 1975,
+      "approxTokens": 494,
       "relatedTools": [
         "cli",
         "browser-workbench"
       ],
-      "sha256": "4cb34223fd6839f70127f6a7e510557bb1b0645520d14f368d46b497a3575b94"
+      "sha256": "9367d34956d3a63c92674f142f2fd49daf250ae8b1d186802fb5b44da5197bdc"
     },
     {
       "id": "cases-ui-specimens",

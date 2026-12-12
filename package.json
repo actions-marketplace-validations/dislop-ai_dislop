@@ -1,7 +1,7 @@
 {
   "name": "dislop",
   "version": "1.3.8",
-  "description": "Linter for AI slop in docs, web pages, slides, and PDFs. Flags leftover chat replies, placeholders, dead links, raw Markdown in .docx/.pptx, and stock phrasing. Offline, zero runtime dependencies.",
+  "description": "Offline linter for AI slop in Markdown, web pages, Word, PowerPoint, and PDFs. Flags stock phrases and repeated UI patterns. Zero runtime dependencies.",
   "license": "Apache-2.0",
   "homepage": "https://dislop.com",
   "repository": {
