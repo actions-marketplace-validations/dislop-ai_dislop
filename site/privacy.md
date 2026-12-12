@@ -1,18 +1,18 @@
 ---
 content-type: reference-data
 version: 1.3.8
-snapshot: 2026-12-06
+snapshot: 2026-12-12
 ---
 
-# Privacy & Data Boundaries
+# Where your draft goes
 
-`dislop` separates its **open-source offline tools** from its **optional hosted cloud service** so you always know whether text leaves your machine.
+## 1. Local checks
 
-## 1. Open-Source Local Tools (Zero Uploads, Zero Telemetry)
-
-- **Pure-Markdown Agent Skill (`skills/dislop/`, zero scripts)**, **Node.js CLI (`dislop check`, `fix`, `verify`, `voice`, `packs`, `doctor`, `model`)**, **Local Stdio MCP (`dislop mcp` / `dislop-mcp`)**, and the **local rule mode** in the browser workbench run on your machine with zero outbound network uploads by default (`routing: "local"`).
-- Deterministic `--no-llm` checks, `dislop verify`, `dislop packs lint`, and `dislop voice extract` make zero network calls; local dev `dislop worklog` telemetry is opt-in only, disabled by default, automatically suppressed in CI, and stays on disk (`0700`/`0600`).
-- `dislop.com` loads zero third-party fonts, analytics, or external scripts (`Content-Security-Policy: connect-src 'self'`). On page load, the workbench issues one same-origin `GET /api/v1/auth/session` check to detect an existing session cookie and enabled sign-in methods; no draft text or file contents are sent.
+- The installed CLI with `--no-llm` and the local stdio MCP server run their checks on the host machine. Installation and model downloads can use the network. A Markdown Skill supplies instructions. Check the agent host’s own data policy before sharing a private draft.
+- Opening the workbench loads the site and checks your account status at `GET /api/v1/auth/session`. Local checks run in the browser. They need no login and send no draft or file content to the server.
+- A draft normally stays in this tab. Copy edits before reloading or leaving. When you switch languages or follow a sign-in redirect, the workbench may temporarily save the draft in browser storage to restore it on return.
+- Copying notes includes the file name, issue locations and guidance. Copying a link with text encodes the entire draft in the URL fragment. Anyone who gets the link can read that text. Keep sensitive drafts out of shared links.
+- The CLI worklog is opt-in, disabled in CI and stored on disk. Local model review is optional. A remote model receives the text submitted for review.
 
 ## 2. Official Cloud MCP & Web AI (`/api/v1/*` & `/mcp`)
 
@@ -24,7 +24,7 @@ Data is sent to `dislop.com` **only** when you explicitly invoke a hosted endpoi
   - Cloud LLM endpoints require an authenticated browser session (Google OAuth, GitHub OAuth, or Email 6-digit OTP) or a `dslp_*` Bearer token / MCP OAuth 2.1 grant (30 free monthly credits; no unauthenticated anonymous LLM trials).
   - We store your email, optional Google or GitHub subject ID, one-way **SHA-256 hashes** of API keys and sessions (never plaintext keys), any voice cards you explicitly save, and your monthly credit counter.
   - You can revoke individual keys, disconnect OAuth apps, or delete your account self-serve in the Account Hub (`DELETE /api/v1/account`).
-- **Confidential Drafts**: Never send confidential, regulated, or unreleased source documents to any hosted cloud endpoint; use the local offline CLI or pure-Markdown Skill instead.
+- **Confidential Drafts**: Never send confidential, regulated, or unreleased source documents to any hosted cloud endpoint; use the installed CLI with `--no-llm` on an approved device.
 
 ## 3. Contact & Security Disclosures
 

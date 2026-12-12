@@ -24,12 +24,12 @@ Thresholds in the rule list are the workbench's. The v1.3.8 CLI flags slides abo
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.
 - [`markdown-leak`](../rules/markdown-leak.md) (`error`): Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
-- [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
+- [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Checks for empty links, placeholder destinations such as `#`, and buttons missing a label or an explanation for being disabled.
 
 ### Workbench preset `deck-and-ui`
-- [`slide-word-wall`](../rules/slide-word-wall.md) (`warning`): Slide exceeds readable copy budget (> 120 Latin words or > 280 Chinese characters).
+- [`slide-word-wall`](../rules/slide-word-wall.md) (`warning`): The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.
 - [`slide-bullet-overload`](../rules/slide-bullet-overload.md) (`warning`): Slide contains more than 6 bullet items (`maxSlideBullets`), fragmenting visual hierarchy.
-- [`slide-autofit-shrink`](../rules/slide-autofit-shrink.md) (`warning`): PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
+- [`slide-autofit-shrink`](../rules/slide-autofit-shrink.md) (`warning`): PowerPoint recorded an autofit scale below 80% (`fontScale < 80000`). Check the text at presentation size.
 - [`slide-weak-topic-title`](../rules/slide-weak-topic-title.md) (`info`): Content-heavy slide uses a generic topic label (`Overview`, `Background`, `背景`) instead of stating its takeaway.
 - [`ui-ai-gradient`](../rules/ui-ai-gradient.md) (`warning`): Default purple/indigo-to-pink generator gradient or gradient-clipped display headline.
 - [`ui-pill-soup`](../rules/ui-pill-soup.md) (`warning`): Excessive `rounded-full` / `999px` text pills (> 6 per view) turn interface metadata into badge soup.

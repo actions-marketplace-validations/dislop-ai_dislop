@@ -5,77 +5,77 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)
+# Check Word, PowerPoint and PDF files locally
 
-> Look for Markdown left in the document and text that PowerPoint shrank to fit. In the example, one slide uses 68% of the intended font size. Open the revised deck at presentation size to check legibility.
+> Save the original before editing. Open a file in the browser workbench or run the installed CLI with `--no-llm`. If dislop can’t read the text, inspect the pages yourself.
 
-A slide can fit on the canvas and still be hard to read. PowerPoint records automatic text scaling in `normAutofit`. Compare the affected slide with its neighbors before deciding where to move the text.
+## 1. Check one document in your browser
 
-Inspecting the underlying `.docx`, `.pptx`, and `.pdf` structures programmatically catches these defects in one pass.
+Choose “Open file” in the [workbench](https://dislop.com/#workbench). To try it in Word, paste `**Retention**` as plain text into a paragraph and save a `.docx`. The local check flags the asterisks. Delete them and use Word’s Bold command.
 
-## 1. Seven structural defects in AI Office files
+In PowerPoint, look for text that shrank to fit its box. When `normAutofit` records a scale below 80%, check the slide in presentation mode. In the video, the text shrank to 68%. Moving some figures to a second slide restored the original size.
 
-| Rule ID | What shows up in the deck or doc | Why it hurts readers | Clean fix |
-|---|---|---|---|
-| `markdown-leak` | Raw `**key metric**` or `## Heading` in Word or PPTX | Hard delivery bug showing raw chat copy-paste | Strip syntax and apply native bold/heading styles |
-| `slide-word-wall` | More than 120 Latin words on a single PowerPoint slide | Turns a visual slide into an unreadable wall of text | Split the claim or trim to one takeaway plus data |
-| `slide-bullet-overload` | 7 or more bullets packed onto one slide | Hides priority; reads like a raw brainstorm dump | Consolidate to `3–5` sharp points |
-| `slide-autofit-shrink` | `normAutofit` font scale pushed below `80%` | Text shrinks until back-row readers cannot scan it | Cut filler words until body text sits cleanly at scale |
-| `slide-weak-topic-title` | Slide headlines such as `"Overview"` or `"Background"` | Tells the audience the topic, not the takeaway | Replace with a single-sentence conclusion |
-| `slide-process-not-finding-title` | `"Analysis of Q3 Customer Retention"` | Names the activity instead of the finding | Put the metric in the headline (`"Q3 Net Retention Rose from 88% to 94%"`) |
-| `pptx-layout-monotony` | 4+ consecutive slides sharing one identical bullet skeleton | Creates visual fatigue across executive reviews | Convert comparisons or trends into tables or charts |
+[![Split a crowded slide to restore text that PowerPoint shrank to 68%.](https://dislop.com/assets/demos/deck-office-en-v3-poster.png)](https://dislop.com/assets/demos/deck-office-en-v3.mp4)
 
-Compare how an executive deck headline moves from a process label to a hype trap to a concrete finding:
+For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.
 
-```text
-bad:  ## Analysis of Q3 Customer Retention (88% to 94%)
-trap: ## Unlocking the Next-Gen Retention Flywheel
-good: ## Q3 Net Retention Rose from 88% to 94%
-```
+The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
 
-Notice how `trap` dropped the actual numbers (`88% to 94%`) in favor of an empty metaphor (`Retention Flywheel`).
+## 2. Check several files offline
 
-![dislop auditing quarterly-review.pptx for raw markdown leaks, word walls, and 68% autofit shrink](/assets/demos/deck-office-en-v3-poster.png)
-
-## 2. Check Office and PDF files offline
-
-Keep confidential quarterly decks and internal memos on your machine using the zero-upload CLI:
+For an offline run, install the CLI ahead of time. With Node.js 20 or later, `npm install --global dislop@1.3.8` installs the version used here. Installation and the first run of `npx` may need network access. Replace the filenames with your own.
 
 ```bash
-# Check Office and PDF files offline (auto-routes OOXML and slide packs)
-npx --yes dislop check proposal.docx board-deck.pptx summary.pdf
-
-# Check PowerPoint slides with explicit slide-deck packs and warning gate
-npx --yes dislop check board-deck.pptx --pack common/modality/slide-deck,en/modality/slide-deck --no-llm --fail-on warning
+dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-If an archive is corrupted, password-locked, or exported as an unreadable scan with zero selectable text, `dislop` prints `[SKIP]` or a coverage warning (exiting `2` on single-file runs) instead of pretending the file passed with `0` issues.
+On the Word example, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. A slide with 78% text scaling triggers a warning. A warning alone returns `0` by default. Add `--fail-on warning` to make it return `1`.
 
-## 3. Layout-preserving cloud cleanup (optional)
+### Why the same slide gets different results
 
-When you want multi-model prose cleanup that keeps `.docx` Track Changes or `.pptx` master layouts intact:
+We tested one slide with 320 Chinese characters in a single paragraph without spaces and 78% text scaling. The default Slides & UI preset flagged both text density and shrinkage. The CLI flagged only shrinkage.
 
-1. Run local `dislop check` first and fill any missing bracketed numbers manually.
-2. Sign in on the workbench or connect Official Cloud MCP (`https://dislop.com/mcp`) for non-confidential drafts.
-3. Re-run local `dislop check` on the exported file to verify numbers and clean structure held up.
+The browser warns about density above 280 Chinese characters by default, or above 260 in Exec decks. For a single paragraph of unspaced Chinese text, the CLI gives a moderate suggestion at 381–540 characters and a strong one above 540. It also gives a strong suggestion above 120 whitespace-separated words. Suggestions leave the exit code unchanged.
 
-## FAQ
+On another slide, we used “Overview” as the title and added 7 bullet points. The default workbench preset flagged both. The CLI suggested trimming the list.
 
-### Does inspecting a .docx or .pptx in the browser workbench upload the file?
+### Check what dislop could read in a PDF
 
-No. Local checks unzip OOXML entries inside your current browser tab with zero network requests. Files are only sent to the cloud service when you sign in and click a Cloud Review or Cloud Rewrite button.
+```bash
+dislop check scan.pdf --no-llm --format json
+```
 
-### Why flag slides just for having 4 identical bullet layouts in a row?
+A two-page landscape PDF made of images returned `0` with `coverage.status` set to `container-only` and `segmentCount` set to `0`. The CLI read the file structure but could not check the words in the images.
 
-LLM slide generators repeat the same 'Title + 4 bullets' template across consecutive slides instead of switching to comparison tables, timelines, or charts—causing immediate reader fatigue.
+The browser reported two image-only pages. Its [PDF layout rule](https://dislop.com/rules/pdf-visual-layout-slop/) runs only in the workbench. If you see “Coverage” or “Skipped”, inspect the affected pages. Try exporting selectable text from the original or use local OCR and proofread the result.
 
-### Can dislop check landscape PDF decks exported from Keynote or Google Slides?
+## 3. Compare the edited file with the original
 
-Yes. It checks whether pages were flattened into unselectable raster images, whether body typography drops below 9.5pt, and whether 4+ consecutive landscape slides share a flat text-only scale.
+Save the edited deck as `revised.pptx`. Keep `board.pptx` unchanged.
+
+```bash
+dislop verify board.pptx revised.pptx
+```
+
+In our sample, changing 94% to 91% passed `check`. Comparing both files with `verify` caught the missing 94% and the new 91%. We reproduced this in DOCX, PPTX and a PDF with extractable text. On the image-only PDF, `verify` returned `2` because it had no text to compare.
+
+Open the final export at the size your audience will see. Look for cropped labels and overlapping lines. Compare chart values and exceptions with the original even if `verify` passes.
+
+## Frequently asked questions
+
+### Does opening a Word or PowerPoint file upload it?
+
+The workbench checks the file in your browser tab. Cloud review and rewriting send the Office file to the server. For confidential work, stay with local checks.
+
+### Why did a scanned PDF return exit code 0?
+
+CLI v1.3.8 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text.
+
+### Can verify check a chart or a screenshot?
+
+It compares text dislop can extract. For a figure embedded in an image, compare the rendered page with the source data yourself.
 
 ## References
 
-- [Wikipedia: Signs of AI writing (WP:AISIGNS)](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): WikiProject AI Cleanup's living taxonomy of AI prose defects: inflated significance, stock vocabulary, rule-of-three lists, negative parallelisms, chatbot wrappers, and formatting artifacts.
-- [ASD-STE100 Simplified Technical English Specification](https://www.asd-ste100.org/): Aerospace and technical documentation specification enforcing short active sentences, one instruction per sentence, and consistent naming for the same concept.
-- [Digital.gov Plain Language Guide (formerly PlainLanguage.gov)](https://digital.gov/guides/plain-language/): Federal plain-writing rules: front-load key conclusions, use active voice, replace hidden verbs and filler openings with concrete actors and actions.
-- [Stiftung Buchkunst — Best Book Design from all over the World](https://www.stiftung-buchkunst.de): Book proportion, margin choreography, and reading pacing benchmarks directly transferable to PDF reports and presentation decks.
+- [Slide checks in CLI v1.3.8](https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs)
+- [How verify reads files in CLI v1.3.8](https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs)

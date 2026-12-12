@@ -18,8 +18,8 @@ family: hygiene/placeholder
 - ZH: 存在未替换的模板占位符或测试假文。
 
 ## Deletion Test
-- EN: Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.
-- ZH: 发稿前填入真实信息，或者直接删掉这一句，不要留括号占位。
+- EN: Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.
+- ZH: 核实信息后，只替换占位符，保留同一句里的期限和例外。
 
 ## CLI status (v1.3.8)
 - EN example: deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`

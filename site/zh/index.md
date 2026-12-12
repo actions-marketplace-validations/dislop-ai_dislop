@@ -1,0 +1,33 @@
+---
+content-type: reference-data
+version: 1.3.8
+snapshot: 2026-12-12
+---
+
+# dislop 在发稿前检查 AI 草稿
+
+[打开工作台](https://dislop.com/zh/#workbench) · [English](https://dislop.com/index.md)
+
+粘贴草稿或打开文件即可免费检查。浏览器在当前标签页里运行本地规则，无需登录，不上传稿件。`[帮助]()` 这样的空链接需要补上地址。措辞建议由你取舍。
+
+点一条批注，回到原文修改。离开页面前请复制改好的正文，电脑上的原文件不会自动改动。同事已有原稿时，可以只复制批注与位置。使用“复制含正文的链接”时，拿到链接的人都能读到全文。
+
+## 用命令行检查文件
+
+本机需要 Node.js 20 或更高版本。先运行 `npx --yes dislop demo --doc-lang zh` 看一遍示例。检查自己的文件时，把下面的 `draft.md` 换成文件名。`npx` 首次运行可能下载软件包。
+
+```bash
+npx --yes dislop check draft.md --no-llm
+```
+
+默认情况下，错误会让命令返回 `1`。加上 `--fail-on warning`，警告也会阻断检查。只有措辞建议时返回 `0`。命令行内置 17 套规则包，可以用 `--genre` 选择文体。浏览器与命令行的规则有差异，复现 CI 结果请使用相同版本和配置的命令行。
+
+[接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)介绍改稿核对和 GitHub Actions，也说明哪些 Agent 配置会把稿件发给远程服务。免费远程检查同样会发送文本。保密稿应在 Agent 之外的本机终端，用预先安装的 `dislop check draft.md --no-llm` 检查。详见[数据处理说明](https://dislop.com/privacy.md)。
+
+## 不同文件要复核什么
+
+- Markdown 和纯文本可以检查未填的字段、空链接和残留的对话开场白。改完仍要对照原稿核实数字、期限和例外。
+- HTML、CSS、JSX、TSX 和 SVG 可以检查部分界面问题。按钮能否完成操作，需要在浏览器里实测。
+- Word 和 PowerPoint 可以检查裸露的 Markdown 标记和幻灯片自动缩字。PDF 检查依赖内嵌文字，扫描件、跳过的页面和排版请看原件。[文档检查教程](https://dislop.com/zh/guides/deslop-pptx-docx/)演示了如何核对。
+
+[规则与示例](https://dislop.com/zh/rules/) · [中文指南](https://dislop.com/zh/guides/) · [工具清单](https://dislop.com/zh/awesome/) · [Agent 索引](https://dislop.com/llms.txt)

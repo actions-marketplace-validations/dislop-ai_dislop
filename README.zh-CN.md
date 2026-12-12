@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-zh-dark.svg">
-    <img src="./assets/banner-zh-light.svg" alt="dislop — 去 AI 味才是真正的生产力！" width="100%">
+    <img src="./assets/banner-zh-light.svg" alt="dislop 标出草稿里的寒暄和句首套话，保留 p95 延迟降到 14 ms 的数据。" width="100%">
   </picture>
 </p>
 
@@ -24,17 +24,27 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 协议"></a>
 </p>
 
-AI 写出来的文档、网页、PPT 和 PDF，发出去之前常常还留着这些东西：开头一句“好的，以下是为您整理的……”，没人填的 `[TODO]` 或 `[公司名称]`，点了没反应的 `href="#"`，漏进 Word 和 PPT 没渲染的 `**星号**`，被挤到 `68%` 字号的一整页幻灯片文字墙，还有一眼就能认出来的空洞套话。`dislop` 在本地把它们标出来。
+`dislop` 在发稿前检查 AI 草稿里没删干净的寒暄、没填的字段和空链接。你可以[在浏览器里免费查稿](https://dislop.com/zh/#workbench)，无需登录，检查时稿件留在当前标签页。
 
-本机命令行与本地 `stdio` MCP（`dislop-mcp`）装了 Node.js `>= 20` 就能离线运行，没有第三方运行时依赖（Python 环境也可直接跑 `uvx dislop`）。除非你自己开启远程模型（`--engine byok` / `--engine cloud`）或连接远程托管 MCP（`dislop.com/mcp`），文件不会离开当前电脑。
+## 试查横幅上的两句话
+
+在装有 Node.js 20 或更高版本的电脑上运行下面的命令。`npx` 首次运行可能下载软件包。`--no-llm` 只运行本地规则。
 
 ```bash
-# 1. 在任意目录运行自带的本地演示（检查 -> 自动清理 -> 跟原稿核对数字和链接）
+printf '好的，以下是为您整理的草稿。\n值得注意的是，p95 延迟降到了 14 ms。\n' | npx --yes dislop check - --no-llm
+```
+
+第一句是没删的寒暄，算 1 处硬伤。第二句开头的铺垫是 1 条建议。第一次检查退出码为 `1`。只删第一句再查，退出码就变成 `0`。是否删掉第二句的铺垫由你决定，改稿时要保留 `14 ms`。
+
+```bash
+# 试查自带的发版说明
 npx --yes dislop demo --doc-lang zh
 
-# 2. 或直接用管道传入两行 AI 草稿（命中开头客套话返回退出码 1）
-printf '好的，以下是为您整理的发版说明。\n值得注意的是，v2.4 部署重试最多 8 次。\n' | npx --yes dislop check - --no-llm
+# 把 draft.md 换成你的文件名
+npx --yes dislop check draft.md --no-llm
 ```
+
+[接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)说明了怎么在 GitHub Actions 里检查变更文件，以及哪些 Agent 配置会把文稿发到远程服务。
 
 <p align="center">
   <img src="./assets/demos/multimodal-tour-zh-v3.gif" alt="dislop 在本地离线检查 Markdown 文档、HTML 网页卡片与 PowerPoint 幻灯片里的 AI 残留" width="960">
@@ -44,11 +54,11 @@ printf '好的，以下是为您整理的发版说明。\n值得注意的是，v
 
 内置 17 套规则包（`packs/<语言或通用域>/<core|modality|genre>/<名称>`，覆盖 `common/*`、`zh/*`、`en/*`），按传入文件的格式和语言按需加载：
 
-| 文件类型 | 会阻断 CI 的交付硬伤（`Defect`） | 只提醒、不阻断 CI 的文风建议（`Suggestion`，退出码 `0`） |
+| 文件类型 | 交付硬伤（`Defect`，默认只拦截错误） | 只提醒、不阻断 CI 的文风建议（`Suggestion`，退出码 `0`） |
 |---|---|---|
 | **文档与正文**（`.md`、`.mdx`、`.txt`） | 首尾遗留的 AI 客套话、未填的 `[TODO]` / `[公司名称]`、`[oaicite:1]` 内部引用标记、空链接 `[链接]()` 或 `[链接](#)`、本机 `/Users/...` 与 `file://` 路径泄漏 | 删掉也不影响事实的宏大开场白、句首铺垫（“值得注意的是，”）、生硬的“不是……而是……”对比句、机械自问自答，以及按需开启的 `--genre tech-doc \| essay \| wechat-im \| social-post` 体裁规则 |
 | **网页界面**（`.html`、`.css`、`.jsx`、`.tsx`、`.svg`） | `href="#"` / `javascript:void(0)` 空死链、无说明的 `disabled` 禁用按钮、SVG 缺少 `viewBox`、漏在页面上的模板占位符 | 紫粉霓虹 AI 渐变底色、连排 6 个胶囊标签堆砌、照抄提示词的空洞大标题、千篇一律的三列图标卡片 |
-| **幻灯片与 Word**（`.pptx`、`.docx`） | 漏进幻灯片或文档 XML 的裸 `**Markdown**` 与代码围栏、Word 域引用报错（`错误!未找到引用源。`）、PPT 自动缩字至 `<= 75%`（加 `--fail-on warning` 时阻断） | 单页字数过密挤成文字墙、套话式过渡页标题 |
+| **幻灯片与 Word**（`.pptx`、`.docx`） | 漏进幻灯片或文档 XML 的裸 `**Markdown**` 与代码围栏、Word 域引用报错（`错误!未找到引用源。`）、PPT 自动缩字比例低于 `80%`（加 `--fail-on warning` 时阻断） | 单页字数过密挤成文字墙、套话式过渡页标题 |
 | **PDF 与导出图**（`.pdf`、`.png`） | Chrome 等工具导出的 PDF 中无法解码的 Type 3 字符、PDF `/URI` 空死链与 `file://` 本机路径泄漏、乱码豆腐块、PNG 元数据残留生图提示词 | PDF 可提取文本中的套话（说明：`dislop` 直接解析 PDF 内嵌文本流、链接批注和字体表，不对纯图片扫描件做 OCR） |
 
 <details>
@@ -69,7 +79,7 @@ printf '好的，以下是为您整理的发版说明。\n值得注意的是，v
 
 </details>
 
-## 硬伤拦下，文风建议不卡构建
+## 哪些结果会阻断 CI
 
 - **交付硬伤（`Defect`）**：默认 `Defect: error` 未处理时返回退出码 `1`；加上 `--fail-on warning` 后，也会一并拦下 PPT 字号缩到 `68%`、SVG 缺 `viewBox`、Markdown `[链接](#)` 这类 `Defect: warning`。
 - **文风建议（`Suggestion`）**：无论级别（`strong | moderate | hint`）始终返回退出码 `0`，不会因为语气偏好把团队的 CI 挂红。
@@ -260,7 +270,9 @@ jobs:
 
 ## 在编码 Agent 与 MCP 中使用
 
-下面的宿主插件会安装场景 Skills（Antigravity、Claude Code、Codex、Cursor 与 Gemini CLI 含 `5` 项细分技能；腾讯 WorkBuddy / CodeBuddy 含 `1` 项统一路由技能），并同时注册远程 MCP 服务 `https://dislop.com/mcp/oauth`。当远程 MCP 已在会话中激活时，除私有/保密仓库或 `.dislop.json` 明确设置 `"routing": "local"` / `"off"` 的目录会走本机离线命令外，`SKILL.md` 会优先调用已连接的 `dislop_*` MCP 工具（被检文本将发往 `dislop.com`）。如果团队要求严格零出网，请只装纯文档 Skill（`npx --yes skills add dislop-ai/dislop --skill dislop`）或改配本地 `stdio` MCP（`npx --yes --package dislop dislop-mcp`），完整配置见 [llms-install.md](./llms-install.md)。
+处理保密稿时，先安装命令行工具，再在 Agent 之外的本地终端运行 `dislop check draft.md --no-llm`。本地检查免费，无需登录。本地 MCP 服务在本机检查，Agent 宿主仍可能把提示词和工具输出发给模型。
+
+下面的插件会注册 `https://dislop.com/mcp/oauth`。调用远程工具时，被检文本会发往 dislop.com。Antigravity、Claude Code、Codex、Cursor 和 Gemini CLI 各含 5 项场景技能，WorkBuddy 和 CodeBuddy 各含 1 项路由技能。只装 Markdown 说明可用 `npx --yes skills add dislop-ai/dislop --skill dislop`。配置本地 stdio MCP 可用 `npx --yes --package dislop dislop-mcp`。详见[安装选项](./llms-install.md)。
 
 ```bash
 # Google Antigravity

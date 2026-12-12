@@ -14,8 +14,8 @@ family: deck/density
 - Human page: https://dislop.com/rules/slide-autofit-shrink/ · Workbench anchor: https://dislop.com/#rule-slide-autofit-shrink
 
 ## What It Catches
-- EN: PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
-- ZH: 文本框触发 PowerPoint 自动缩排（`fontScale < 80%`），表明文案超出容器容量。
+- EN: PowerPoint recorded an autofit scale below 80% (`fontScale < 80000`). Check the text at presentation size.
+- ZH: PowerPoint 把字号缩到了原来的 80% 以下（`fontScale < 80000`）。请在放映时检查能否看清。
 
 ## Deletion Test
 - EN: Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.

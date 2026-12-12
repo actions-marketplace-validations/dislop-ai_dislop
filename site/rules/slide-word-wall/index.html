@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Slide word wall (slide-word-wall) — dislop</title>
-  <meta name="description" content="Slide word wall: Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).">
+  <meta name="description" content="Slide word wall: The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/slide-word-wall/">
   <meta property="og:title" content="Slide word wall (slide-word-wall) — dislop">
-  <meta property="og:description" content="Slide word wall: Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).">
+  <meta property="og:description" content="Slide word wall: The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Slide word wall (slide-word-wall) — dislop">
-  <meta name="twitter:description" content="Slide word wall: Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).">
+  <meta name="twitter:description" content="Slide word wall: The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
   <link rel="canonical" href="https://dislop.com/rules/slide-word-wall/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/slide-word-wall/">
@@ -138,11 +138,11 @@
             <div class="answer-box-label">How to judge</div>
             <p>Move background narrative to speaker notes or an appendix doc; keep one takeaway headline and &lt;= 3 supporting evidence points on the slide.</p>
           </div>
-          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/modality/slide-deck/slide-word-wall"><strong>CLI status (v1.3.8):</strong> file check. The offline CLI flags this pattern in <code>.pptx</code> files as <code>common/modality/slide-deck/slide-word-wall</code> (Suggestion, strong).</p>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/modality/slide-deck/slide-word-wall"><strong>CLI status (v1.3.8):</strong> file check. The offline CLI flags this pattern in <code>.pptx</code> files as <code>common/modality/slide-deck/slide-word-wall</code> (Suggestion for more than 120 whitespace-separated words or 380 Chinese characters, strong above 120 words or 540 Chinese characters).</p>
         </header>
 
         <h2>What this rule catches</h2>
-        <p>Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</p>
+        <p>The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.</p>
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
@@ -185,7 +185,7 @@
 </div>
         <div class="share-action-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Open workbench →</a>
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[`slide-word-wall`](https://dislop.com/rules/slide-word-wall/): Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[`slide-word-wall`](https://dislop.com/rules/slide-word-wall/): The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>

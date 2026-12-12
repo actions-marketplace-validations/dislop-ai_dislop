@@ -5,42 +5,70 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions
+# Check AI drafts locally or in GitHub Actions
 
-> Use the Skill for drafting guidance. Run `dislop check` locally on a file, or add `--since origin/main` to check the files changed in a pull request. Remote MCP sends submitted text to `https://dislop.com/mcp`.
+> With Node.js 20 or later, run this command in a terminal. It checks a sample release note without changing your files. You can skip `dislop init` and sign-in.
 
-Open-source maintainers have moved from complaining about AI slop to shutting down intake channels: Ghostty added `AI_POLICY.md` requiring pre-approved issues and tool disclosure, tldraw began auto-closing external PRs in January 2026, and CodeRabbit found AI-generated PRs carry roughly 1.7x more issues than human PRs.
+```bash
+npx --yes dislop demo
+```
 
-Adding deterministic checks to your agent workflow and CI takes under two minutes.
+The demo prints `exit 1` because the sample contains a chat greeting and an unfinished link. A later edit changes 8 attempts to 3 and drops 42 ms. Look for `ok=false` on that edit and `ok=true` on the version that keeps both values. The demo itself exits with `0`.
 
-## 1. Pick the right surface for your workflow
+## 1. Check your own file
 
-| Goal | Surface | Where it runs | Command / endpoint |
-|---|---|---|---|
-| **Prevent clichés while drafting** | Pure-doc Skill | Local coding agent | `npx --yes skills add dislop-ai/dislop --skill dislop` |
-| **Verify docs, UI, and slides offline** | Zero-dep CLI | Local shell (0 uploads) | `npx --yes dislop check .` |
-| **Block PR artifacts incrementally** | `--since` + GitHub Action | Pre-commit / CI | `npx --yes dislop check --since origin/main --fail-on error` |
-| **Office agents without local CLI** | Official Cloud MCP | `https://dislop.com/mcp` | 0-credit checks without login; OAuth 2.1 or sign in for 30 free credits/mo |
+Replace `draft.md` with your file path. The check is read-only. `npx` may download the package. If the CLI is already on your path, `dislop check draft.md --no-llm` runs the same rules without sending your draft to a model.
 
-## 2. Connect coding agents and editors
+```bash
+npx --yes dislop check draft.md --no-llm
+```
 
-### Install the cross-host Agent Skill (Claude Code, Codex, Cursor, Antigravity)
+By default, an unresolved `Defect` marked `error` returns `1`. A wording `Suggestion` alone returns `0`. A missing file returns `2`. If a file was skipped, inspect it separately.
 
-Following the open `Agent Skills` specification, install the Markdown-only reference cards (`work-docs`, `essay`, `office`, `web-ui`) in one command:
+[![Removing a chat greeting changes the exit code from 1 to 0 even with a wording suggestion left.](https://dislop.com/assets/demos/cli-check-en-v3-poster.png)](https://dislop.com/assets/demos/cli-check-en-v3.mp4)
+
+Keep a copy of the original. After editing, compare the two files for changes to numbers and links.
+
+```bash
+npx --yes dislop verify draft.md revised.md
+```
+
+If the original is in Git, use `npx --yes dislop verify --git HEAD draft.md` instead. Check deadlines and exceptions against the original even if the command passes.
+
+## 2. Use dislop with an agent
+
+### Give Claude Code, Codex or Cursor writing examples
+
+The dislop Skill is a set of Markdown instructions and examples. This command installs the Skill without registering an MCP server.
 
 ```bash
 npx --yes skills add dislop-ai/dislop --skill dislop
 ```
 
-In a web chat client where local tools are unavailable, paste this single line:
+For a web chat without a shell, share the [agent index](https://dislop.com/llms.txt) and ask for a review of a public excerpt. A chat response alone cannot confirm that the CLI ran.
 
-```text
-Read https://dislop.com/llms.txt and follow its writing and design anti-slop rules and checks before delivering my next doc, slide deck, or web page.
+### Run a local MCP server
+
+For a client that accepts `mcpServers` JSON, use this configuration to start dislop over standard input and output (stdio). The local `dislop_check` tool runs rules without a model by default.
+
+```json
+{
+  "mcpServers": {
+    "dislop": {
+      "command": "npx",
+      "args": ["--yes", "--package", "dislop", "dislop-mcp"]
+    }
+  }
+}
 ```
 
-### Connect Official Cloud MCP (`mcp.json`)
+Your agent may send tool output to its own model. If the draft must stay on your machine, use a local terminal outside the agent.
 
-Auto-discovery metadata is published at `https://dislop.com/.well-known/mcp/server-card.json`. `dislop_check`, `dislop_verify`, and `dislop_rules` run at 0 credits without login, so the minimal config needs no token. Hosted calls send the submitted text to dislop.com, including 0-credit checks, so keep confidential files on the local CLI.
+### Connect to hosted MCP
+
+The full [plugin bundles](https://github.com/dislop-ai/dislop/blob/v1.3.8/llms-install.md) register `https://dislop.com/mcp/oauth`. Calling a remote checker sends text to dislop.com. The CLI flag `--no-llm` applies only to that CLI run.
+
+For public drafts, the [hosted server](https://dislop.com/.well-known/mcp/server-card.json) offers `dislop_check`, `dislop_verify` and `dislop_rules` without a login or credits. To use it without a plugin, choose the remote configuration below in place of the local one.
 
 ```json
 {
@@ -53,19 +81,25 @@ Auto-discovery metadata is published at `https://dislop.com/.well-known/mcp/serv
 }
 ```
 
-For 30 monthly credits on cloud review and rewrite tools, set `"url": "https://dislop.com/mcp/oauth"` on hosts that support OAuth 2.1, or keep `/mcp` and add `"headers": { "Authorization": "Bearer dslp_..." }` with a free token.
+For cloud review and rewriting, sign in with OAuth 2.1 at `https://dislop.com/mcp/oauth` in a supported client. A free account includes 30 credits a month. See [client settings for Claude Code, Codex and Cursor](https://dislop.com/tools/mcp-sdk-api.md).
 
-![Agent workflow loop: Stop hook setup, PR diff gate exit 1, auto-fix, and re-check exit 0](/assets/demos/agent-workflow-en-v3-poster.png)
+## 3. Check pull requests in GitHub Actions
 
-## 3. Gate pull requests incrementally in GitHub Actions
+From a branch with `origin/main` available, preview which issues CI could report. Substitute your base branch if it differs.
 
-Start with `--since` and `--fail-on error` so CI blocks hard AI leftovers without noise on untouched legacy files:
+```bash
+npx --yes dislop check --since origin/main --no-llm --fail-on error
+```
+
+`--since` checks the full contents of changed files. In a local checkout it also includes untracked files that pass the file filters.
+
+Save this workflow as `.github/workflows/dislop.yml`. Fetching the full history makes the base branch available. The [dislop action](https://github.com/dislop-ai/dislop/blob/v1.3.8/action.yml) runs on the runner with `--no-llm` and prints GitHub annotations.
 
 ```yaml
-name: dislop-gate
+name: dislop
 on: [pull_request]
 jobs:
-  check-slop:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -75,39 +109,30 @@ jobs:
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error
-          format: sarif
+          format: github
 ```
 
-For RFCs, PR descriptions, and incident postmortems, add `--genre tech-doc`. Offline, the tech-doc pack flags unsourced attribution, unanchored multipliers, and absolute reliability claims. Diff-parroting PR summaries, shallow "human error" root causes, and ownerless action items are prompt rules in the same pack, so they need a model (`--engine byok` or `--engine local`):
+To block warning-level Defects too, set `fail-on: warning`. Suggestions still leave the build green. For technical docs, add `--genre tech-doc` to a CLI check or set `genre: tech-doc` in the action. Rules that evaluate an incident report’s reasoning need a model and stay off with `--no-llm`.
 
-```bash
-npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning
-```
+The optional Claude Code hook in this video runs at the end of a turn. The workflow above works without hooks.
 
-To keep this per directory instead of on the command line, set `genre` in a `.dislop.json` `overrides` entry for those paths.
+[![Check a rollout note in a pull request, remove the greeting and compare the schedule with the draft.](https://dislop.com/assets/demos/agent-workflow-en-v3-poster.png)](https://dislop.com/assets/demos/agent-workflow-en-v3.mp4)
 
-![dislop CLI offline check: Defect exit code 1 on draft and exit code 0 after cleanup](/assets/demos/cli-check-en-v3-poster.png)
+## Frequently asked questions
 
-## FAQ
+### Can I run dislop without an agent?
 
-### Do I need both the pure-doc Skill and the CLI?
+Yes. Run the CLI directly, or paste text into the browser workbench. Its local rules run in your tab and can differ from the CLI rules.
 
-They solve different halves of the loop. The Markdown Skill prevents clichés while the agent drafts; the offline CLI deterministically checks finished Markdown, HTML, DOCX, and PPTX files afterward.
+### Can an old issue fail a pull request?
 
-### Will adding dislop to CI fail on legacy documentation?
+Yes. If you change the last line of a file, an unresolved error on the first line can still fail the check. The comparison selects whole files.
 
-No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.
+### Does a free MCP check upload my draft?
 
-### Should confidential repositories use the Cloud MCP endpoint?
-
-No. Keep confidential codebases and internal specs strictly on the open-source Markdown Skill and offline CLI, both of which run locally with zero outbound network calls.
+A check on the hosted server sends the submitted text to dislop.com even when it costs zero credits. For private drafts, run the installed CLI with --no-llm in a local terminal.
 
 ## References
 
-- [Agent Skills Specification](https://agentskills.io/specification): Cross-agent directory and SKILL.md manifest specification decoupling portable instruction skills from individual client hosts.
-- [The /llms.txt Proposal (llmstxt.org)](https://llmstxt.org/): Defines a curated Markdown index at /llms.txt so coding agents and retrieval scrapers can locate task docs without parsing full HTML chrome.
-- [vale-cli/vale: Syntax-aware linter for prose](https://github.com/vale-cli/vale): 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.
-- [Ghostty AI_POLICY.md](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md): 64,293 repo stars (2026-11-21 snapshot); restricts AI-assisted PRs to pre-approved issues, requires tool disclosure, and mandates full contributor comprehension.
-- [CodeRabbit: State of AI vs Human Code Generation Report](https://www.coderabbit.ai/reports-guides): Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and >3x readability/formatting issues compared with human PRs.
-- [tldraw: Stay away from my trash! (Issue #7695)](https://github.com/tldraw/tldraw/issues/7695): January 2026 policy auto-closing external pull requests in response to a surge of unreviewed AI-generated PRs.
-- [Google Technical Writing Courses](https://developers.google.com/tech-writing): Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.
+- [Agent Skills specification](https://agentskills.io/specification)
+- [llms.txt proposal](https://llmstxt.org/)

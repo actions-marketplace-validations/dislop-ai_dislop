@@ -7,7 +7,7 @@ version: 1.3.8
 
 Read only the focused document matching your current task:
 
-- [Product Brief (EN/ZH)](./product-brief.md): Core positioning, Micro-Kernel + 17 modular Packs architecture, Dual-Track taxonomy, and 3-Tier routing.
+- [Product brief](./product-brief.md) explains what a check can find and how to read the results.
 - [Deletion Test & Anti-Slop Loop](./deletion-test.md): Why banning flat word lists causes second-order slogans, and how the `prevent -> check -> clean up -> re-check` loop works.
 - [Cross-Modality Anti-Pattern Map](./anti-pattern-map.md): How dislop groups 17 Packs (5 core, 6 modality, 6 genre) across prose, Web UI, SVG, images, Word, PowerPoint, and PDF.
 - [Positive Divergence & Personalization (Draft)](./positive-divergence.md): Keeping structure varied, `dislop.voice/1` offline stylometrics, and `dislop.taste/1` positive design cards.

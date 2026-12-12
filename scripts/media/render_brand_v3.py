@@ -58,20 +58,18 @@ DARK = {
 
 COPY = {
     "en": {
-        "tagline": "Cutting AI slop is real productivity.",
-        "sub": "Flags chat leftovers, stock phrases, and template UI offline.",
+        "title": "Check a draft for AI leftovers",
+        "example": "EXAMPLE",
+        "after": "After removing the AI greeting and filler",
         "scope": "Docs · Web UI · PDF · DOCX · PPTX  ·  Offline CLI · MCP · Agent Plugins",
         "url": "dislop.com",
-        "defect": "Defect",
-        "suggestion": "Suggestion",
     },
     "zh": {
-        "tagline": "去 AI 味才是真正的生产力！",
-        "sub": "离线标出文档、网页和 PPT 里的 AI 残留与套话。",
+        "title": "找出草稿里的 AI 客套话",
+        "example": "示例",
+        "after": "删掉 AI 的开场白和套话后",
         "scope": "文档 · 网页 · PDF · Word · PPT  ·  本地 CLI · MCP · Agent 插件",
         "url": "dislop.com/zh",
-        "defect": "处硬伤",
-        "suggestion": "条建议",
     },
 }
 
@@ -86,21 +84,19 @@ def load_specimen(lang: str) -> dict:
     defect = next(i for i in draft["items"] if i["kind"] == "defect")
     sugg = next(i for i in draft["items"] if i["kind"] == "suggestion")
     assert defect["quote"] == text[0], "specimen line 1 must be the Defect quote"
-    # the Suggestion's safe fix removes a prefix; mark exactly that prefix
     q, r = sugg["quote"], sugg["replacement"]
-    n = 0
-    while n < min(len(q), len(r)) and q[-1 - n].lower() == r[-1 - n].lower():
-        n += 1
-    opener = q[: len(q) - n]
-    if n < len(r):
-        opener = opener[: len(opener) - (len(r) - n)]
-    rest = q[len(opener):]
-    assert opener.strip() and rest.strip() and rest == rest.lstrip(), (opener, rest)
+    clean = next(s for s in rec["steps"] if s["id"] == "clean")
+    edited = rec["inputs"][1]["content"].strip()
+    assert clean["exitCode"] == 0 and not clean["items"], "edited example must pass the local check"
+    assert q == text[1] and r == edited and q.endswith(edited), "expected the safe edit to remove just the opener"
+    opener = q.removesuffix(edited).rstrip()
+    assert opener and edited
     return {
+        "command": "dislop " + " ".join(draft["argv"]),
         "line1": text[0],
         "quote": q,
-        "opener": opener.rstrip(),
-        "rest": rest,
+        "opener": opener,
+        "rest": edited,
         "defect_id": defect["ruleId"],
         "sugg_id": sugg["ruleId"],
         "counts": draft["counts"],
@@ -111,8 +107,8 @@ def load_specimen(lang: str) -> dict:
 def status_line(lang: str, sp: dict) -> str:
     d, s = sp["counts"]["defects"], sp["counts"]["suggestions"]
     if lang == "zh":
-        return f"dislop check  ·  {d} 处硬伤  ·  {s} 条建议"
-    return f"dislop check  ·  {d} Defect{'s' if d != 1 else ''}  ·  {s} Suggestion{'s' if s != 1 else ''}"
+        return f"{d} 处硬伤  ·  {s} 条建议"
+    return f"{d} Defect{'s' if d != 1 else ''}  ·  {s} Suggestion{'s' if s != 1 else ''}"
 
 
 def logo(x: float, y: float, scale: float, word_size: int, ink: str, ring: str | None) -> str:
@@ -163,10 +159,10 @@ class Measurer:
         )
 
 
-def specimen(sp: dict, serif: str, size: int, line1_weight: str, m: Measurer) -> dict:
+def specimen(sp: dict, serif: str, size: int, m: Measurer) -> dict:
     """Measured geometry for the two specimen lines (all widths in user units at `size`)."""
     w1, wo, wr, wq = m.widths([
-        (sp["line1"], serif, size, line1_weight),
+        (sp["line1"], serif, size, "400"),
         (sp["opener"], serif, size, "400"),
         (sp["rest"], serif, size, "400"),
         (sp["quote"], serif, size, "400"),
@@ -175,15 +171,13 @@ def specimen(sp: dict, serif: str, size: int, line1_weight: str, m: Measurer) ->
     return {"w1": w1, "wo": wo, "wr": wr, "rest_dx": wq - wr}
 
 
-def specimen_svg(sp: dict, g: dict, x: float, y1: float, y2: float, serif: str, size: int, t: dict,
-                 line1_weight: str = "400") -> list[str]:
+def specimen_svg(sp: dict, g: dict, x: float, y1: float, y2: float, serif: str, size: int, t: dict) -> list[str]:
     w1, wo, wr, dx = g["w1"], g["wo"], g["wr"], g["rest_dx"]
     assert dx >= wo - 0.5, f"remainder overlaps the opener ({dx:.1f} < {wo:.1f})"
     if sp["quote"][len(sp["opener"])].isspace():  # EN "that p95": the word space must survive every renderer
         assert dx > wo + 1, f"no gap between opener and remainder ({dx:.1f} <= {wo:.1f})"
-    fw = f' font-weight="{line1_weight}"' if line1_weight != "400" else ""
     return [
-        f'<text x="{x}" y="{y1}" fill="{t["dim"]}" font-family="{serif}" font-size="{size}"{fw} '
+        f'<text x="{x}" y="{y1}" fill="{t["dim"]}" font-family="{serif}" font-size="{size}" '
         f'textLength="{w1:.1f}" {PIN} data-specimen="line1">{escape(sp["line1"])}</text>',
         f'<text x="{x}" y="{y2}" fill="{t["ink"]}" font-family="{serif}" font-size="{size}" '
         f'textLength="{wo:.1f}" {PIN} data-specimen="opener">{escape(sp["opener"])}</text>',
@@ -197,10 +191,11 @@ def banner_svg(lang: str, theme: dict, sp: dict, m: Measurer) -> str:
     serif = SERIF_ZH if lang == "zh" else SERIF
     sans_tag = SANS_ZH if lang == "zh" else SANS
     size = 20
-    g = specimen(sp, serif, size, "400", m)
-    (w_scope,) = m.widths([(c["scope"], sans_tag, 14, "400")])
+    g = specimen(sp, serif, size, m)
+    w_title, w_scope = m.widths([(c["title"], sans_tag, 30, "700"), (c["scope"], sans_tag, 14, "400")])
     x = 640
-    title = f"dislop — {c['tagline']}"
+    badge = 62 if lang == "zh" else 88
+    title = f"dislop — {c['title']}"
     y1, y2 = 140, 206
     w1, wo = g["w1"], g["wo"]
     spec = specimen_svg(sp, g, x, y1, y2, serif, size, theme)
@@ -212,11 +207,13 @@ def banner_svg(lang: str, theme: dict, sp: dict, m: Measurer) -> str:
         f'  <rect x="48" y="32" width="1104" height="236" stroke="{theme["rule"]}" stroke-width="1"/>',
         f'  <line x1="600" y1="32" x2="600" y2="268" stroke="{theme["rule"]}" stroke-width="1"/>',
         "  " + logo(88, 76, 0.875, 46, theme["ink"], theme["tile_ring"]),
-        f'  <text x="88" y="184" fill="{theme["ink"]}" font-family="{sans_tag}" font-size="{26 if lang == "zh" else 25}" '
-        f'font-weight="{700 if lang == "zh" else 600}">{escape(c["tagline"])}</text>',
+        f'  <text x="88" y="184" fill="{theme["ink"]}" font-family="{sans_tag}" font-size="30" '
+        f'font-weight="700">{escape(c["title"])}</text>',
         f'  <text x="88" y="218" fill="{theme["muted"]}" font-family="{sans_tag}" font-size="14" xml:space="preserve" '
         f'style="white-space:pre">{escape(c["scope"])}</text>',
-        f'  <text x="{x}" y="84" fill="{theme["muted"]}" font-family="{MONO if lang == "en" else SANS_ZH}" font-size="15" '
+        f'  <rect x="{x}" y="63" width="{badge}" height="28" fill="{theme["ink"]}"/>',
+        f'  <text x="{x + badge // 2}" y="82" fill="{theme["sheet"]}" font-family="{sans_tag}" text-anchor="middle" font-size="15" font-weight="600">{c["example"]}</text>',
+        f'  <text x="{x + badge + 20}" y="83" fill="{theme["muted"]}" font-family="{MONO if lang == "en" else SANS_ZH}" font-size="17" '
         f'xml:space="preserve" style="white-space:pre">{escape(status_line(lang, sp))}</text>',
         # line 1: Defect (chat wrapper) with wash + dele loop
         f'  <rect x="{x - 3}" y="{y1 - 21}" width="{w1 + 6:.1f}" height="29" fill="{theme["red_wash"]}"/>',
@@ -233,90 +230,62 @@ def banner_svg(lang: str, theme: dict, sp: dict, m: Measurer) -> str:
         "",
     ]
     assert x + g["rest_dx"] + g["wr"] < 1140, f"banner line 2 overflows ({lang})"
+    assert 88 + w_title < 600 - 24, f"banner title overflows the left panel ({lang}: {w_title:.0f}px)"
     assert 88 + w_scope < 600 - 24, f"banner scope line overflows the left panel ({lang}: {w_scope:.0f}px)"
     return "\n".join(out)
 
 
-def og_svg(lang: str, sp: dict, m: Measurer) -> str:
+def share_svg(lang: str, sp: dict, m: Measurer, *, github: bool = False) -> str:
+    """Show the original and the exact edit. Keep rule IDs in the accessible description."""
     c = COPY[lang]
     t = LIGHT
-    serif = SERIF_ZH if lang == "zh" else SERIF
-    sans_tag = SANS_ZH if lang == "zh" else SANS
-    size = 36
-    g = specimen(sp, serif, size, "700", m)
+    zh = lang == "zh"
+    serif = SERIF_ZH if zh else SERIF
+    sans = SANS_ZH if zh else SANS
+    label = sans if zh else MONO
+    w, h = (1280, 640) if github else (1200, 630)
+    size = 46 if github else 44
+    g = specimen(sp, serif, size, m)
+    x, right = 96, w - 96
+    y1, y2 = 282, 365
     w1, wo = g["w1"], g["wo"]
-    x = 120
-    y1, y2 = 268, 356
-    title = f"dislop — {c['tagline']}"
-    spec = specimen_svg(sp, g, x, y1, y2, serif, size, t, line1_weight="700")
+    spec = specimen_svg(sp, g, x, y1, y2, serif, size, t)
+    title = f"dislop — {c['title']}"
+    badge = 90 if zh else 136
+    desc = f"{c['after']} — {sp['rest']} ({sp['defect_id']}, {sp['sugg_id']})"
+    status = status_line(lang, sp)
+    w_status, w_command, w_after, w_result = m.widths([
+        (status, label, 25, "400"), (sp["command"], MONO, 22, "400"),
+        (c["after"], sans, 26, "500"), (sp["rest"], sans, 60, "700"),
+    ])
+    assert x + badge + 22 + w_status + 32 < right - w_command, "command runs into issue counts"
+    assert max(w_after, w_result) < right - x, "edited text exceeds safe area"
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="{escape(title)}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" fill="none" role="img" aria-label="{escape(title)}">',
         f"  <title>{escape(title)}</title>",
-        '  <rect width="1200" height="630" fill="#14171A"/>',
-        '  <rect x="60" y="52" width="1080" height="526" fill="#FFFFFF"/>',
-        "  " + logo(120, 96, 0.90625, 44, t["ink"], None),
-        f'  <text x="1080" y="138" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="24" font-weight="600">{escape(c["url"])}</text>',
-        f'  <text x="{x}" y="206" fill="{t["muted"]}" font-family="{MONO if lang == "en" else SANS_ZH}" font-size="20" '
-        f'xml:space="preserve" style="white-space:pre">{escape(status_line(lang, sp))}</text>',
-        f'  <rect x="{x - 4}" y="{y1 - 36}" width="{w1 + 8:.1f}" height="48" fill="{t["red_wash"]}"/>',
+        f"  <desc>{escape(desc)}</desc>",
+        f'  <rect width="{w}" height="{h}" fill="#14171A"/>',
+        f'  <rect x="36" y="36" width="{w - 72}" height="{h - 72}" fill="#FFFFFF"/>',
+        "  " + logo(x, 77, 1, 52, t["ink"], None),
+        f'  <text x="{right}" y="123" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="27" font-weight="600">{escape(c["url"])}</text>',
+        f'  <rect x="{x}" y="176" width="{badge}" height="40" fill="{t["ink"]}"/>',
+        f'  <text x="{x + badge // 2}" y="204" fill="{t["sheet"]}" font-family="{sans}" text-anchor="middle" font-size="22" font-weight="600">{c["example"]}</text>',
+        f'  <text x="{x + badge + 22}" y="205" font-family="{label}" fill="{t["muted"]}" font-size="25" xml:space="preserve" style="white-space:pre">{escape(status)}</text>',
+        f'  <text x="{right}" y="205" text-anchor="end" font-family="{MONO}" font-size="22" fill="{t["muted"]}">{escape(sp["command"])}</text>',
+        f'  <rect x="{x - 4}" y="{y1 - 42}" width="{w1 + 8:.1f}" height="56" fill="{t["red_wash"]}"/>',
         "  " + spec[0],
-        f'  <path data-dele="true" d="{dele_path(x - 2, x + w1 + 24, y1 - 12, 1.45)}" stroke="{t["pen"]}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>',
-        f'  <text x="{x}" y="{y1 + 30}" fill="{t["red"]}" font-family="{MONO}" font-size="16">{escape(sp["defect_id"])}</text>',
-        f'  <rect x="{x - 4}" y="{y2 - 36}" width="{wo + 8:.1f}" height="48" fill="{t["blue_wash"]}"/>',
+        f'  <path data-dele="true" d="{dele_path(x - 2, x + w1 + 32, y1 - 14, 1.7)}" stroke="{t["pen"]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'  <rect x="{x - 4}" y="{y2 - 42}" width="{wo + 8:.1f}" height="56" fill="{t["blue_wash"]}"/>',
         "  " + spec[1],
         "  " + spec[2],
-        f'  <line x1="{x}" y1="{y2 + 9}" x2="{x + wo:.1f}" y2="{y2 + 9}" stroke="{t["blue"]}" stroke-width="3" stroke-dasharray="9 6"/>',
-        f'  <text x="{x}" y="{y2 + 34}" fill="{t["blue"]}" font-family="{MONO}" font-size="16">{escape(sp["sugg_id"])}</text>',
-        f'  <text x="{x}" y="484" fill="{t["ink"]}" font-family="{sans_tag}" font-size="{48 if lang == "zh" else 46}" font-weight="700" '
-        f'letter-spacing="{0 if lang == "zh" else -1}">{escape(c["tagline"])}</text>',
-        f'  <text x="{x}" y="532" fill="{t["muted"]}" font-family="{sans_tag}" font-size="22" font-weight="500">{escape(c["sub"])}</text>',
+        f'  <line x1="{x}" y1="{y2 + 11}" x2="{x + wo:.1f}" y2="{y2 + 11}" stroke="{t["blue"]}" stroke-width="3.5" stroke-dasharray="10 7"/>',
+        f'  <line x1="{x}" y1="410" x2="{right}" y2="410" stroke="{t["rule"]}" stroke-width="2"/>',
+        f'  <text x="{x}" y="458" fill="{t["muted"]}" font-family="{sans}" font-size="26" font-weight="500">{c["after"]}</text>',
+        f'  <text x="{x}" y="530" fill="{t["ink"]}" font-family="{sans}" font-size="60" font-weight="700">{escape(sp["rest"])}</text>',
         "</svg>",
         "",
     ]
-    assert x + g["rest_dx"] + g["wr"] < 1110 and x + w1 + 50 < 1110, f"og line overflows ({lang})"
-    return "\n".join(out)
-
-
-def social_svg(sp: dict, m: Measurer) -> str:
-    """1280x640 GitHub social preview (EN). Content stays inside a 96 px margin (>= 64 px safe area)."""
-    c = COPY["en"]
-    t = LIGHT
-    size = 42
-    g = specimen(sp, SERIF, size, "400", m)
-    tag_size, scope_size = 50, 25
-    w_tag, w_scope = m.widths([(c["tagline"], SANS, tag_size, "700"), (c["scope"], SANS, scope_size, "500")])
-    w1, wo = g["w1"], g["wo"]
-    x, right = 96, 1184
-    y1, y2 = 318, 398
-    d, s = sp["counts"]["defects"], sp["counts"]["suggestions"]
-    spec = specimen_svg(sp, g, x, y1, y2, SERIF, size, t)
-    title = f"dislop — {c['tagline']}"
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" fill="none" role="img" aria-label="{escape(title)}">',
-        f"  <title>{escape(title)}</title>",
-        '  <rect width="1280" height="640" fill="#14171A"/>',
-        '  <rect x="32" y="32" width="1216" height="576" rx="4" fill="#FFFFFF"/>',
-        "  " + logo(x, 84, 1.0, 54, t["ink"], None),
-        f'  <text x="{right}" y="130" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="28" font-weight="600">{escape(c["url"])}</text>',
-        f'  <text x="{x}" y="236" font-family="{MONO}" font-size="26" xml:space="preserve" style="white-space:pre">'
-        f'<tspan fill="{t["muted"]}">dislop check  ·  </tspan><tspan fill="{t["red"]}" font-weight="700">{d} Defect{"s" if d != 1 else ""}</tspan>'
-        f'<tspan fill="{t["muted"]}">  ·  </tspan><tspan fill="{t["blue"]}" font-weight="700">{s} Suggestion{"s" if s != 1 else ""}</tspan></text>',
-        f'  <rect x="{x - 5}" y="{y1 - 40}" width="{w1 + 10:.1f}" height="54" fill="{t["red_wash"]}"/>',
-        "  " + spec[0],
-        f'  <path data-dele="true" d="{dele_path(x - 2, x + w1 + 26, y1 - 14, 1.6)}" stroke="{t["pen"]}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>',
-        f'  <rect x="{x - 5}" y="{y2 - 40}" width="{wo + 10:.1f}" height="54" fill="{t["blue_wash"]}"/>',
-        "  " + spec[1],
-        "  " + spec[2],
-        f'  <line x1="{x}" y1="{y2 + 10}" x2="{x + wo:.1f}" y2="{y2 + 10}" stroke="{t["blue"]}" stroke-width="3.4" stroke-dasharray="10 7"/>',
-        f'  <text x="{x}" y="506" fill="{t["ink"]}" font-family="{SANS}" font-size="{tag_size}" font-weight="700" letter-spacing="-1">{escape(c["tagline"])}</text>',
-        f'  <text x="{x}" y="556" fill="{t["muted"]}" font-family="{SANS}" font-size="{scope_size}" font-weight="500" '
-        f'xml:space="preserve" style="white-space:pre">{escape(c["scope"])}</text>',
-        "</svg>",
-        "",
-    ]
-    for label, end in (("specimen", x + g["rest_dx"] + g["wr"]), ("dele loop", x + w1 + 30), ("tagline", x + w_tag),
-                       ("scope", x + w_scope)):
-        assert end <= right, f"social preview {label} overflows the safe area ({end:.0f} > {right})"
+    assert x + g["rest_dx"] + g["wr"] < right and x + w1 + 40 < right, f"specimen exceeds safe area ({lang})"
     return "\n".join(out)
 
 
@@ -369,11 +338,11 @@ def main() -> int:
                 p.write_text(banner_svg(lang, theme, sp, m), encoding="utf-8")
                 written.append(p)
             og = ASSETS / ("og-card.svg" if lang == "en" else "og-card-zh.svg")
-            og.write_text(og_svg(lang, sp, m), encoding="utf-8")
+            og.write_text(share_svg(lang, sp, m), encoding="utf-8")
             png = og.with_suffix(".png")
             svg_to_png(page, og, png, 1200, 630)
             written += [og, png]
-        render_social_preview(browser, social_svg(load_specimen("en"), m), SOCIAL_PREVIEW)
+        render_social_preview(browser, share_svg("en", load_specimen("en"), m, github=True), SOCIAL_PREVIEW)
         browser.close()
     SITE_ASSETS.mkdir(parents=True, exist_ok=True)
     for p in written:

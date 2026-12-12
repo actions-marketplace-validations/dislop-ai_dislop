@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>点不动的假按钮或空链接 (ui-dead-control) — dislop</title>
-  <meta name="description" content="点不动的假按钮或空链接: AI 生成网页常见的空跳转链接（`href=&quot;#&quot;`）、空按钮或未说明原因的占位禁用按钮。">
+  <meta name="description" content="点不动的假按钮或空链接: 检查空链接、只有 `#` 的占位地址，以及缺少名称或禁用说明的按钮。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/rules/ui-dead-control/">
   <meta property="og:title" content="点不动的假按钮或空链接 (ui-dead-control) — dislop">
-  <meta property="og:description" content="点不动的假按钮或空链接: AI 生成网页常见的空跳转链接（`href=&quot;#&quot;`）、空按钮或未说明原因的占位禁用按钮。">
+  <meta property="og:description" content="点不动的假按钮或空链接: 检查空链接、只有 `#` 的占位地址，以及缺少名称或禁用说明的按钮。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="点不动的假按钮或空链接 (ui-dead-control) — dislop">
-  <meta name="twitter:description" content="点不动的假按钮或空链接: AI 生成网页常见的空跳转链接（`href=&quot;#&quot;`）、空按钮或未说明原因的占位禁用按钮。">
+  <meta name="twitter:description" content="点不动的假按钮或空链接: 检查空链接、只有 `#` 的占位地址，以及缺少名称或禁用说明的按钮。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
   <link rel="canonical" href="https://dislop.com/zh/rules/ui-dead-control/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/ui-dead-control/">
@@ -41,9 +41,9 @@
       "mainEntityOfPage": "https://dislop.com/zh/rules/ui-dead-control/",
       "url": "https://dislop.com/zh/rules/ui-dead-control/",
       "headline": "点不动的假按钮或空链接 (ui-dead-control)",
-      "description": "接上真实链接或交互，或者说明禁用原因；没做的功能直接删掉按钮。",
+      "description": "补上网址，或把链接文字改成普通正文。按钮要有名称，禁用时要说明何时可用。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-12",
       "image": "https://dislop.com/assets/og-card-zh.png",
       "author": {
         "@type": "Organization",
@@ -131,18 +131,19 @@
             <span><code>ui-dead-control</code></span>
             <span>工作台场景：交付底线 (<code>core</code>)</span>
             <span class="sev-tag sev-error">硬伤</span>
-            <span><code>html, jsx</code></span>
+            <span><code>markdown, text, html, jsx</code></span>
             <a href="../../../rules/ui-dead-control.md">Markdown 规则卡</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">判断方法</div>
-            <p>接上真实链接或交互，或者说明禁用原因；没做的功能直接删掉按钮。</p>
+            <p>补上网址，或把链接文字改成普通正文。按钮要有名称，禁用时要说明何时可用。</p>
           </div>
           <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/core/artifact-qa/placeholder-dead-link"><strong>命令行状态（v1.3.8）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>common/core/artifact-qa/placeholder-dead-link</code>（硬伤，error）。</p>
         </header>
 
         <h2>这条规则查什么</h2>
-        <p>AI 生成网页常见的空跳转链接（<code>href=&quot;#&quot;</code>）、空按钮或未说明原因的占位禁用按钮。</p>
+        <p>检查空链接、只有 <code>#</code> 的占位地址，以及缺少名称或禁用说明的按钮。</p>
+        <p>在 Markdown 里，命令行把 <code>[帮助]()</code> 记为错误，<code>[帮助](#)</code> 记为警告。加上 <code>--fail-on warning</code> 后，两种情况都会阻断 CI。检查时不会访问网址。</p>
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
@@ -177,7 +178,7 @@
 </div>
         <div class="share-action-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#try=ui-dead-control">在工作台试试这条规则 →</a>
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`ui-dead-control`](https://dislop.com/zh/rules/ui-dead-control/)：AI 生成网页常见的空跳转链接（`href=&quot;#&quot;`）、空按钮或未说明原因的占位禁用按钮。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`ui-dead-control`](https://dislop.com/zh/rules/ui-dead-control/)：检查空链接、只有 `#` 的占位地址，以及缺少名称或禁用说明的按钮。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>

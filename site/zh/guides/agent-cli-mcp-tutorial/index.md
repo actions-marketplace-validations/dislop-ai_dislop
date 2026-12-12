@@ -5,42 +5,70 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# 把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程
+# 在本机和 GitHub Actions 里检查 AI 文稿
 
-> 写前可以让 Agent 读 Skill 里的示例。写完用 `dislop check` 在本机查文件，检查 PR 时加 `--since origin/main` 只看有改动的文件。远程 MCP 会把提交的文本发到 `https://dislop.com/mcp`。
+> 装好 Node.js 20 或更高版本后，打开终端就能试查一份自带的发版说明。演示不会改动你的文件，无需登录，也不用先运行 `dislop init`。
 
-开源维护者对“AI 水文 PR”的忍耐已经到达临界点。2026 年初，`Ghostty` 通过 `AI_POLICY.md` 强制要求 AI 辅助提交必须先获 Issue 批准并完全理解代码；`tldraw` 一度自动关闭外部 PR；CodeRabbit 实测 AI 生成 PR 平均多出约 1.7 倍问题。
+```bash
+npx --yes dislop demo --doc-lang zh
+```
 
-把去 AI 味检查直接放进日常工具链，分三层接法，1 分钟就能跑起来。
+看到 `exit 1` 说明示例原稿里还有两处硬伤。开头留着 AI 的寒暄，回滚手册也没填链接。第一版改稿把重试上限从 8 次写成了 3 次，还漏了 42 ms 的延迟数据，核对结果是 `ok=false`。保留两项数据后，结果变为 `ok=true`。演示命令本身返回 `0`。
 
-## 1. 一分钟选对接入方式
+## 1. 检查自己的文件
 
-| 使用场景 | 推荐形态 | 运行位置 | 典型命令 / 配置 |
-|---|---|---|---|
-| **动笔前约束 Agent 写作/设计** | 纯文档 Skill | 本地客户端 | `npx --yes skills add dislop-ai/dislop --skill dislop` |
-| **写完后本地查硬伤与套话** | 开源 Node.js CLI（零依赖） | 纯本机离线 | `npx --yes dislop check .` |
-| **Git 提交与 PR 自动拦截** | `--since` + GitHub Actions | 本地 / CI | `npx --yes dislop check --since origin/main --fail-on error` |
-| **办公 Agent 免环境深度审校** | 官方远程 MCP | `https://dislop.com/mcp` | 0 额度基础检查免登录直连；OAuth 2.1 或登录后领每月 30 免费额度 |
+把下面的 `draft.md` 换成文件路径。检查不会改动原稿。`npx` 可能要联网下载软件包。如果已安装命令行工具，直接运行 `dislop check draft.md --no-llm` 就能在本机查稿，不会把稿件发给模型。
 
-## 2. 接进编码 Agent 与编辑器
+```bash
+npx --yes dislop check draft.md --no-llm
+```
 
-### 安装纯文档 Agent Skill（Claude Code / Codex / Cursor / Antigravity）
+按默认设置，有 `error` 级别的硬伤时，命令返回 `1`。如果只剩措辞建议，命令就返回 `0`。找不到文件时会返回 `2`。遇到标为“跳过”的文件，需要另行检查。
 
-依据跨端通用的 `Agent Skills` 规范，一条命令把 4 份按文体拆分的参考卡（工作文档、随笔、办公 PPT、前端网页）装进主流工具：
+[![删掉开场白后，仍有一条措辞建议，退出码已从 1 变成 0。](https://dislop.com/assets/demos/cli-check-zh-v3-poster.png)](https://dislop.com/assets/demos/cli-check-zh-v3.mp4)
+
+先留一份原稿。改完另存为 `revised.md`，再核对两版里的数字和链接。
+
+```bash
+npx --yes dislop verify draft.md revised.md
+```
+
+如果原稿已经提交到 Git，直接改了原文件，可以用 `npx --yes dislop verify --git HEAD draft.md` 和上次提交的版本比对。即使核对通过，也要回原文确认期限和例外条件有没有变化。
+
+## 2. 接入 Agent 前先看稿件会发到哪里
+
+### 给 Claude Code、Codex 或 Cursor 的写作示例
+
+dislop 的 Skill 用 Markdown 写成，里面有写作说明和改稿示例。下面这条命令只安装 Skill，不注册 MCP 服务。
 
 ```bash
 npx --yes skills add dislop-ai/dislop --skill dislop
 ```
 
-如果是网页对话窗不方便装本地包，可以直接发一句：
+网页对话里没有终端时，可以让 Agent 读[资料索引](https://dislop.com/llms.txt)，对照示例看一段公开文稿。只有聊天回复，无法确认命令行检查是否真的跑过。
 
-```text
-先读 https://dislop.com/llms.txt，按里面整理的文案和设计去 AI 味规矩与检查方法，帮我把接下来这份稿子发之前过一遍。
+### 本地 MCP
+
+如果客户端支持 `mcpServers` 格式的 JSON 配置，可以按下面的写法启动本地服务。客户端通过标准输入输出（stdio）与 dislop 通信，`dislop_check` 默认只跑本地规则。
+
+```json
+{
+  "mcpServers": {
+    "dislop": {
+      "command": "npx",
+      "args": ["--yes", "--package", "dislop", "dislop-mcp"]
+    }
+  }
+}
 ```
 
-### 接进远程 MCP（Cursor / Claude Code / Codex）
+Agent 自身可能会把工具返回的原文片段发给模型。如果稿件不能离开本机，请单独打开终端运行命令行检查。
 
-服务端自动发现描述位于 `https://dislop.com/.well-known/mcp/server-card.json`。其中 `dislop_check`、`dislop_verify` 与 `dislop_rules` 免登录 0 额度可用，所以最简配置不用填密钥。托管调用会把提交的文字发到 dislop.com，0 额度的检查也一样；涉密文件请留在本机 CLI 上查。
+### 远程 MCP
+
+安装[完整插件](https://github.com/dislop-ai/dislop/blob/v1.3.8/llms-install.md)会注册 `https://dislop.com/mcp/oauth`。调用远程检查时，提交的文本会发到 dislop.com。命令行里的 `--no-llm` 只对那次命令生效。
+
+检查公开材料时，[远程服务](https://dislop.com/.well-known/mcp/server-card.json)的 `dislop_check`、`dislop_verify` 和 `dislop_rules` 可以免登录使用，不扣额度。如果没有安装插件，想在客户端使用远程服务，可以把上面的本地配置换成下面这段。
 
 ```json
 {
@@ -53,19 +81,25 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 }
 ```
 
-想每月用 30 额度调用云端审校与改稿工具：支持 OAuth 2.1 的客户端把地址改成 `"url": "https://dislop.com/mcp/oauth"`；其他客户端保留 `/mcp`，再加上 `"headers": { "Authorization": "Bearer dslp_..." }` 填入免费密钥。
+要用云端审校和改写，可以在支持 OAuth 2.1 的客户端连接 `https://dislop.com/mcp/oauth` 并登录。免费账号每月有 30 个额度。各客户端的配置写法见[远程服务说明](https://dislop.com/tools/mcp-sdk-api.md)。
 
-![Agent 闭环工作流：初始化钩子、增量门禁退出码 1、自动修复后复检退出码 0](/assets/demos/agent-workflow-zh-v3-poster.png)
+## 3. 在 GitHub Actions 里检查 PR
 
-## 3. 在 Git 钩子与 GitHub Actions 里做增量门禁
+先在本地试查一次。下面假设目标分支是 `main`，且本机已有 `origin/main`。如果分支名不同，请替换成对应的远程分支。
 
-在团队仓库里，推荐先把硬伤（`common/core/artifact-qa` 与 `zh/core/artifact-qa` 报出的 `error`）设为阻塞项，把风格提醒留给作者自决，避免误伤老文件：
+```bash
+npx --yes dislop check --since origin/main --no-llm --fail-on error
+```
+
+`--since` 会选出有改动的文件，检查每一份的全文。在本地运行时，符合筛选条件、尚未纳入 Git 跟踪的文件也会一起检查。
+
+把下面的配置保存为 `.github/workflows/dislop.yml`。`fetch-depth: 0` 让运行环境能读取目标分支。[dislop 的 GitHub Action](https://github.com/dislop-ai/dislop/blob/v1.3.8/action.yml) 在运行任务的机器上加 `--no-llm` 检查文件，用 GitHub 的行内批注标出问题。
 
 ```yaml
-name: dislop-gate
+name: dislop
 on: [pull_request]
 jobs:
-  check-slop:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -75,38 +109,30 @@ jobs:
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error
-          format: sarif
+          format: github
 ```
 
-研发文档、方案评审和故障复盘可以加上 `--genre tech-doc`。离线状态下，这个文体包会标出无出处背书、悬空倍数和绝对安全承诺；复读 diff 的变更说明、把根因归咎于“人为失误”的复盘和没有负责人的改进项属于同一个包里的提示词规则，需要配置模型（`--engine byok` 或 `--engine local`）：
+改成 `fail-on: warning` 后，警告级别的硬伤也会让检查失败，措辞建议仍由作者取舍。检查技术文档时，命令行可以加 `--genre tech-doc`，在 Action 里则写 `genre: tech-doc`。判断故障复盘有没有说清根因需要模型，`--no-llm` 不会运行这类规则。
 
-```bash
-npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning
-```
+视频里还演示了怎样在 Claude Code 每轮结束时检查。这个钩子默认关闭，上面的工作流可以单独使用。
 
-也可以不在命令行里传参，改在 `.dislop.json` 的 `overrides` 里给这些目录配上 `genre`。
-
-![dislop CLI 本地离线检查：原稿硬伤退出码 1，删去寒暄壳后复检退出码 0](/assets/demos/cli-check-zh-v3-poster.png)
+[![在 PR 中检查灰度方案，删掉开场白后核对放量比例和 24 小时的等待期。](https://dislop.com/assets/demos/agent-workflow-zh-v3-poster.png)](https://dislop.com/assets/demos/agent-workflow-zh-v3.mp4)
 
 ## 常见问题
 
-### 纯文档 Skill 和本地 CLI 有什么区别，需要两个都装吗？
+### 不用 Agent 能查稿吗？
 
-Skill 是纯 Markdown 参考卡，不含可执行代码，负责在 Agent 动笔前定好规矩；CLI 是本地确定性检查工具，负责在写完后按行号验真。编码用户建议两个配合用：写前读 Skill，提交前跑 dislop check。
+可以，直接在终端运行 dislop。也可以把文稿贴进网页工作台。本地检查在浏览器标签页里完成，部分规则与命令行不同。
 
-### 在 CI 里跑全仓库检查会不会把老文档全报一遍？
+### 这次只改了文末，为什么文首的老问题也会让 CI 失败？
 
-不会。用 dislop check --since origin/main --fail-on error 只检查本次 PR 改过的文件，而且只在寒暄、空链接和未填占位符这类硬伤上报错，不打扰存量历史文档。
+Git 比对决定查哪些文件。选中文件后，dislop 会从头查到尾。如果第一行还留着会触发 error 的寒暄，检查就会失败。
 
-### 如果我在离线内网环境或处理涉密代码，能接远程 MCP 吗？
+### 免费调用 MCP 会上传稿件吗？
 
-不要接。涉密或内网材料请一律只使用开源纯文档 Skill 和纯本地 CLI（零联网、零上传）；远程 MCP 仅用于非涉密稿件的多模型深度审校与办公文档改写。
+远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。私密稿件请在本机终端运行已安装的 dislop，检查时加上 --no-llm。
 
-## 参考出处
+## 参考资料
 
-- [Agent Skills Specification](https://agentskills.io/specification): Cross-agent directory and SKILL.md manifest specification decoupling portable instruction skills from individual client hosts.
-- [The /llms.txt Proposal (llmstxt.org)](https://llmstxt.org/): Defines a curated Markdown index at /llms.txt so coding agents and retrieval scrapers can locate task docs without parsing full HTML chrome.
-- [vale-cli/vale: Syntax-aware linter for prose](https://github.com/vale-cli/vale): 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.
-- [Ghostty AI_POLICY.md](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md): 64,293 repo stars (2026-11-21 snapshot); restricts AI-assisted PRs to pre-approved issues, requires tool disclosure, and mandates full contributor comprehension.
-- [CodeRabbit: State of AI vs Human Code Generation Report](https://www.coderabbit.ai/reports-guides): Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and >3x readability/formatting issues compared with human PRs.
-- [Google Technical Writing Courses](https://developers.google.com/tech-writing): Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.
+- [Agent Skills 规范](https://agentskills.io/specification)
+- [llms.txt 提案](https://llmstxt.org/)

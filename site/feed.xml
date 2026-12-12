@@ -10,11 +10,11 @@
     <uri>https://dislop.com/</uri>
   </author>
   <entry>
-    <title>Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions</title>
+    <title>Check AI drafts locally or in GitHub Actions</title>
     <link href="https://dislop.com/guides/agent-cli-mcp-tutorial/"/>
     <id>https://dislop.com/guides/agent-cli-mcp-tutorial/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Use the Skill for drafting guidance. Run `dislop check` locally on a file, or add `--since origin/main` to check the files changed in a pull request. Remote MCP sends submitted text to `https://dislop.com/mcp`.</summary>
+    <summary>Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.</summary>
   </entry>
   <entry>
     <title>4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)</title>
@@ -24,11 +24,11 @@
     <summary>Upfront disclosure: pass-rate scores use dislop&apos;s own deterministic packs. Across 30 drafts on gemini-3.5-flash, all four standalone Markdown skills left dead href=&quot;#&quot; links in HTML cards, stop-slop left raw **Summary**: markdown and 62.5% text shrink inside .pptx XML, and 3 of 4 returned a three-semicolon pitch verbatim. Adding one dislop check pass lifted clean passes by +13.3 pp in English and +20.0 pp in Chinese with 0 fact drift.</summary>
   </entry>
   <entry>
-    <title>Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)</title>
+    <title>Check Word, PowerPoint and PDF files locally</title>
     <link href="https://dislop.com/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/guides/deslop-pptx-docx/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Look for Markdown left in the document and text that PowerPoint shrank to fit. In the example, one slide uses 68% of the intended font size. Open the revised deck at presentation size to check legibility.</summary>
+    <summary>Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.</summary>
   </entry>
   <entry>
     <title>Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons</title>

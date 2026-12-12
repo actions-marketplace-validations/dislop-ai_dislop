@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/rules/">
   <meta property="og:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
   <meta property="og:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,17 +19,17 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
   <meta name="twitter:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/rules/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/rules/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/rules/">
-  <script src="../lang-init.js"></script>
+  <script src="../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261212">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,8 +133,8 @@
               <td><a href="./ui-dead-control/"><strong>Dead placeholder link or button</strong></a><div style="margin-top:2px;"><code>ui-dead-control</code></div></td>
               <td><span class="sev-tag sev-error">Defect</span></td>
               <td class="rule-cli-status">deterministic</td>
-              <td><code>html, jsx</code></td>
-              <td>Placeholder <code>href=&quot;#&quot;</code> link, empty button, or unexplained disabled button typical of generated UI mockups.</td>
+              <td><code>markdown, text, html, jsx</code></td>
+              <td>Checks for empty links, placeholder destinations such as <code>#</code>, and buttons missing a label or an explanation for being disabled.</td>
             </tr>
             </tbody>
           </table>
@@ -381,7 +381,7 @@
               <td><span class="sev-tag sev-warning">Suggestion</span></td>
               <td class="rule-cli-status">file check</td>
               <td><code>pptx, pdf</code></td>
-              <td>Slide exceeds readable copy budget (&gt; 120 Latin words or &gt; 280 Chinese characters).</td>
+              <td>The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.</td>
             </tr>
             <tr>
               <td><a href="./slide-bullet-overload/"><strong>Too many bullets on one slide</strong></a><div style="margin-top:2px;"><code>slide-bullet-overload</code></div></td>
@@ -395,7 +395,7 @@
               <td><span class="sev-tag sev-error">Defect</span></td>
               <td class="rule-cli-status">file check</td>
               <td><code>pptx</code></td>
-              <td>PowerPoint <code>normAutofit</code> shrank text below 80% (<code>fontScale &lt; 80000</code>) because copy overflowed its box.</td>
+              <td>PowerPoint recorded an autofit scale below 80% (<code>fontScale &lt; 80000</code>). Check the text at presentation size.</td>
             </tr>
             <tr>
               <td><a href="./slide-weak-topic-title/"><strong>Generic slide title</strong></a><div style="margin-top:2px;"><code>slide-weak-topic-title</code></div></td>
@@ -574,7 +574,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../static-ui.js"></script>
+  <script defer src="../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

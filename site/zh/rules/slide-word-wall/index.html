@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>单页 PPT 字太多 (slide-word-wall) — dislop</title>
-  <meta name="description" content="单页 PPT 字太多: 单页幻灯片可见文字超载（英文 &gt; 120 词或中文 &gt; 280 字），变成文档搬家。">
+  <meta name="description" content="单页 PPT 字太多: 工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/rules/slide-word-wall/">
   <meta property="og:title" content="单页 PPT 字太多 (slide-word-wall) — dislop">
-  <meta property="og:description" content="单页 PPT 字太多: 单页幻灯片可见文字超载（英文 &gt; 120 词或中文 &gt; 280 字），变成文档搬家。">
+  <meta property="og:description" content="单页 PPT 字太多: 工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="单页 PPT 字太多 (slide-word-wall) — dislop">
-  <meta name="twitter:description" content="单页 PPT 字太多: 单页幻灯片可见文字超载（英文 &gt; 120 词或中文 &gt; 280 字），变成文档搬家。">
+  <meta name="twitter:description" content="单页 PPT 字太多: 工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
   <link rel="canonical" href="https://dislop.com/zh/rules/slide-word-wall/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/slide-word-wall/">
@@ -138,11 +138,11 @@
             <div class="answer-box-label">判断方法</div>
             <p>将长篇背景移入演讲者备注或配套文档，画面仅保留 1 句结论标题与不超过 3 条核心论据。</p>
           </div>
-          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/modality/slide-deck/slide-word-wall"><strong>命令行状态（v1.3.8）：</strong>文件检查。离线命令行会在 <code>.pptx</code> 文件里把这种问题标为 <code>common/modality/slide-deck/slide-word-wall</code>（提醒，strong）。命令行在单页超过 380 个汉字时才报字墙，工作台的门槛是 280 个。</p>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/modality/slide-deck/slide-word-wall"><strong>命令行状态（v1.3.8）：</strong>文件检查。离线命令行会在 <code>.pptx</code> 文件里把这种问题标为 <code>common/modality/slide-deck/slide-word-wall</code>。单页超过 380 个汉字时给出一般建议，超过 540 个汉字或 120 个按空白分隔的词时给出强建议。两者都不阻断检查。</p>
         </header>
 
         <h2>这条规则查什么</h2>
-        <p>单页幻灯片可见文字超载（英文 &gt; 120 词或中文 &gt; 280 字），变成文档搬家。</p>
+        <p>工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。</p>
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
@@ -181,7 +181,7 @@
 </div>
         <div class="share-action-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">打开在线工作台 →</a>
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`slide-word-wall`](https://dislop.com/zh/rules/slide-word-wall/)：单页幻灯片可见文字超载（英文 &gt; 120 词或中文 &gt; 280 字），变成文档搬家。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`slide-word-wall`](https://dislop.com/zh/rules/slide-word-wall/)：工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>

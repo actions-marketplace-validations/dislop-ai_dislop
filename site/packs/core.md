@@ -20,8 +20,8 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 - Modalities: `markdown, text, html, jsx, svg, docx, pptx, pdf`
 - EN: Unfilled AI template placeholder or dummy copy.
 - ZH: 存在未替换的模板占位符或测试假文。
-- Deletion Test (EN): Supply the real value before sending, or delete the unfinished line instead of leaving a bracketed marker.
-- Deletion Test (ZH): 发稿前填入真实信息，或者直接删掉这一句，不要留括号占位。
+- Deletion Test (EN): Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.
+- Deletion Test (ZH): 核实信息后，只替换占位符，保留同一句里的期限和例外。
 - CLI (v1.3.8): EN deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`; ZH deterministic · `zh/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 
 ```text
@@ -37,8 +37,8 @@ Atomic card: [unfilled-placeholder.md](../rules/unfilled-placeholder.md)
 - Modalities: `markdown, text, html, jsx, docx, pptx, pdf`
 - EN: Unstripped chatbot wrapper sentence or AI search citation token.
 - ZH: 残留未清理的 AI 对话寒暄壳或检索引用内部标记。
-- Deletion Test (EN): Delete the conversational wrapper or internal citation token completely; start at the actual subject.
-- Deletion Test (ZH): 直接删掉对话寒暄句或内部引用残迹，正文从实际内容开始。
+- Deletion Test (EN): Remove the greeting or leftover citation code. Check where the first factual sentence starts.
+- Deletion Test (ZH): 删掉开头的寒暄或残留的引用标记，保留紧接着的正文。
 - CLI (v1.3.8): EN deterministic · `en/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`; ZH deterministic · `zh/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 
 ```text
@@ -68,11 +68,11 @@ Atomic card: [markdown-leak.md](../rules/markdown-leak.md)
 
 ## `ui-dead-control`
 - Tier: `invariant` · Severity: `error` · Family: `ui/dead-control`
-- Modalities: `html, jsx`
-- EN: Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
-- ZH: AI 生成网页常见的空跳转链接（`href="#"`）、空按钮或未说明原因的占位禁用按钮。
-- Deletion Test (EN): Wire the control to a real destination, explain why it is disabled via `title`/`aria-describedby`, or remove the fake button.
-- Deletion Test (ZH): 接上真实链接或交互，或者说明禁用原因；没做的功能直接删掉按钮。
+- Modalities: `markdown, text, html, jsx`
+- EN: Checks for empty links, placeholder destinations such as `#`, and buttons missing a label or an explanation for being disabled.
+- ZH: 检查空链接、只有 `#` 的占位地址，以及缺少名称或禁用说明的按钮。
+- Deletion Test (EN): Add a real URL or keep the label as plain text. For a button, give it a name and explain when it becomes available.
+- Deletion Test (ZH): 补上网址，或把链接文字改成普通正文。按钮要有名称，禁用时要说明何时可用。
 - CLI (v1.3.8): EN and ZH examples deterministic · `common/core/artifact-qa/placeholder-dead-link` (Defect, error) · `npx --yes dislop check page.html --pack common/core/artifact-qa --no-llm`
 
 ```text

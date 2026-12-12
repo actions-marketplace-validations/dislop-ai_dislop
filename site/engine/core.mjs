@@ -1,6 +1,6 @@
 /**
  * dislop core engine (zero Node.js or DOM globals).
- * Shared identically by Node CLI, Node MCP server, and Browser Workbench (`site/`).
+ * Browser workbench only. The CLI and local MCP server use the Node packs.
  */
 
 export const ENGINE_VERSION = "0.9.1";
@@ -911,6 +911,7 @@ export function buildZones(rawText, modality, options = {}) {
     .replace(/\/\*\s*dislop-[\s\S]*?\*\//gi, preserveLinesBlank)
     .replace(/<(script|style|code|pre|del|kbd)\b[^>]*>[\s\S]*?<\/\1>/gi, preserveLinesBlank);
 
+  let links = uiText;
   let prose = uiText;
   if (modality === "markdown" || modality === "text") {
     // YAML frontmatter
@@ -926,6 +927,7 @@ export function buildZones(rawText, modality, options = {}) {
     } else {
       prose = prose.replace(/^[ \t]*(?:>[ \t]?)+/gm, preserveLinesBlank);
     }
+    links = prose; // Link checks need destinations, with examples and code still masked.
     // Markdown link targets ](url) while keeping visible [label] and opening `(` for link lookahead
     prose = prose.replace(/\]\([^)\n]+\)/g, (m) => "](" + preserveLinesBlank(m.slice(2)));
   }
@@ -954,7 +956,7 @@ export function buildZones(rawText, modality, options = {}) {
     uiText = decodeHtmlEntitiesPreservingLength(uiText);
   }
 
-  return { raw, prose, proseLogical, proseMap, "ui-text": uiText };
+  return { raw, prose, proseLogical, proseMap, links, "ui-text": uiText };
 }
 
 export function isAllowedMatch(matchText, allowList = []) {
@@ -2261,21 +2263,27 @@ function rgbToHsl([r, g, b]) {
   return [h * 60, s * 100, l * 100];
 }
 
-function probeUiDeadControl(rawText) {
-  const clean = rawText
-    .replace(/<!--\s*dislop-quote-start\s*-->[\s\S]*?<!--\s*dislop-quote-end\s*-->/gi, preserveLinesBlank)
-    .replace(/<!--[\s\S]*?-->/g, preserveLinesBlank)
-    .replace(/<(script|style|code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, preserveLinesBlank);
-
+function probeUiDeadControl(clean, modality, raw) {
   const hits = [];
+  if (modality === "markdown" || modality === "text") {
+    // Only literal empty targets or a bare hash. Preserve real fragments and escaped examples.
+    const link = /(?<!\\)\[[^\[\]\r\n]+\]\([ \t]*(#?)[ \t]*\)/g;
+    for (const match of clean.matchAll(link)) {
+      // A masked inline code sample can look like a blank destination.
+      const start = match.index + match[0].lastIndexOf("(") + 1;
+      const end = match.index + match[0].length - 1;
+      if (raw.slice(start, end).trim() !== match[1]) continue;
+      hits.push({ index: match.index, length: match[0].length, severity: match[1] ? "warning" : "error" });
+    }
+  }
   // 1. Dead anchors: <a href="#"> / href="" / href="javascript:..." without click handler
   const anchorRe = /<a\b([^>]*)>/gi;
   let m;
   while ((m = anchorRe.exec(clean)) !== null) {
     const attrs = m[1] || "";
-    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    const hrefMatch = attrs.match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
     const href = hrefMatch ? (hrefMatch[1] ?? hrefMatch[2] ?? "").trim() : null;
-    const hasHandler = /\b(?:onClick|onclick|@click|hx-get|hx-post)\b/.test(attrs);
+    const hasHandler = /\s(?:onclick|@click|hx-get|hx-post|aria-controls|aria-expanded|data-(?:bs-)?toggle)\s*=\s*(?:["'][^"'\s]|\{[^}]+\})|\srole\s*=\s*["']button["']/i.test(attrs);
     if (!hasHandler && (href === "#" || href === "" || (href && /^javascript:/i.test(href)))) {
       hits.push({ index: m.index, length: m[0].length, severity: "error" });
     }
@@ -3049,7 +3057,7 @@ export function auditText(text, { filename = "<memory>", modality = null, pack, 
     } else if (rule.probe === "unsourced-statistic") {
       rawHits = probeUnsourcedStatistic(zoneText, text, useLogicalProse ? zones.proseMap : null);
     } else if (rule.probe === "ui-dead-control") {
-      rawHits = probeUiDeadControl(text);
+      rawHits = probeUiDeadControl(zoneText, mod, text);
     } else if (rule.probe === "ui-ai-gradient") {
       rawHits = probeUiAiGradient(text);
     } else if (rule.probe === "ui-pill-soup") {

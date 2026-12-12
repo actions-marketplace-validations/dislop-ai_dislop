@@ -18,11 +18,11 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 ## `slide-word-wall`
 - Tier: `taste` · Severity: `warning` · Family: `deck/density`
 - Modalities: `pptx, pdf`
-- EN: Slide exceeds readable copy budget (> 120 Latin words or > 280 Chinese characters).
-- ZH: 单页幻灯片可见文字超载（英文 > 120 词或中文 > 280 字），变成文档搬家。
+- EN: The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.
+- ZH: 工作台默认在单页超过 120 个英文单词或 280 个汉字时提醒。
 - Deletion Test (EN): Move background narrative to speaker notes or an appendix doc; keep one takeaway headline and <= 3 supporting evidence points on the slide.
 - Deletion Test (ZH): 将长篇背景移入演讲者备注或配套文档，画面仅保留 1 句结论标题与不超过 3 条核心论据。
-- CLI (v1.3.8): EN and ZH examples file check (.pptx) · `common/modality/slide-deck/slide-word-wall` (Suggestion, strong) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
+- CLI (v1.3.8): EN and ZH examples file check (.pptx) · `common/modality/slide-deck/slide-word-wall` (Suggestion for more than 120 whitespace-separated words or 380 Chinese characters, strong above 120 words or 540 Chinese characters) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
 
 ```text
 bad:  Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.
@@ -52,8 +52,8 @@ Atomic card: [slide-bullet-overload.md](../rules/slide-bullet-overload.md)
 ## `slide-autofit-shrink`
 - Tier: `taste` · Severity: `warning` · Family: `deck/density`
 - Modalities: `pptx`
-- EN: PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
-- ZH: 文本框触发 PowerPoint 自动缩排（`fontScale < 80%`），表明文案超出容器容量。
+- EN: PowerPoint recorded an autofit scale below 80% (`fontScale < 80000`). Check the text at presentation size.
+- ZH: PowerPoint 把字号缩到了原来的 80% 以下（`fontScale < 80000`）。请在放映时检查能否看清。
 - Deletion Test (EN): Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.
 - Deletion Test (ZH): 精简溢出文案或调大文本框尺寸，使正文按 100% 原始字号清晰排布。
 - CLI (v1.3.8): EN and ZH examples file check (.pptx) · `common/modality/slide-deck/slide-autofit-shrink` (Defect, warning) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`

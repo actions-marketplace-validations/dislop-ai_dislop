@@ -1,35 +1,27 @@
 ---
 content-type: reference-data
 version: 1.3.8
+snapshot: 2026-12-12
 ---
 
-# Zero-Install Audit Checklists (When Local CLI/MCP Is Unavailable)
+# Ask an agent to review one file
 
-## One-Line Agent Rollout Prompt
-
-Paste either prompt into your own Agent so it reads [`/llms.txt`](../llms.txt), picks the right surface, installs or configures `dislop`, and runs a first check on your files:
+Use a host approved for your draft. A remote chat service receives the text you give it. These examples ask for a read-only check.
 
 ```text
-Read https://dislop.com/llms.txt, evaluate which dislop setup fits my environment and project (Skill, offline CLI, or Cloud MCP), install and configure it, and run a first check on our files.
+Read https://dislop.com/llms.txt. Check draft.md locally with dislop check draft.md --no-llm. Keep the file unchanged. Report defects with locations, list suggestions separately and mention any skipped content. If the CLI is unavailable, say so.
 ```
 
 ```text
-请阅读 https://dislop.com/llms.txt，结合我当前的环境与项目内容评估最合适的 dislop 接入方式（Skill、本地 CLI 或远程 MCP），完成安装配置并拿现有文件试跑一次。
+请读 https://dislop.com/llms.txt，在本机运行 dislop check draft.md --no-llm。保留原稿，列出硬伤和位置，另列措辞建议和跳过的内容。没有命令行时请说明。
 ```
 
-## Prose & Technical Brief Checklist
+## When you can only review manually
 
-```text
-1. Remove unfilled placeholders and chatbot wrappers.
-2. Cut throat-clearing openers, stock promotional adjectives, and moralizing endings.
-3. Do not replace cut filler with binary negation slogans ("Not X, but Y") or three-word staccato fragments.
-4. Re-check the revised draft locally with: npx --yes dislop check draft.md
-```
+Review the file that will reach the reader. Label the result as a manual review.
 
-## Web UI & Slide Deck Checklist
+- For text, look for chat greetings and unfinished fields. Compare the revision with the source for deadlines, responsibilities and exceptions.
+- For a website, follow each primary action to its result. Check whether the user can recover from a failed action and see what a link will share.
+- For slides, inspect the rendered deck at presentation size. Look for text that shrank or wrapped unexpectedly. Compare any figures with their source.
 
-```text
-1. Verify zero dead controls (<a href="#"> or unexplained disabled buttons).
-2. Avoid default purple-pink neon gradients, "AI-Powered" prompt-echo badges, pill-badge soup (> 6 pills per view), and 3-level nested bordered boxes.
-3. Cap slide copy at <= 120 English words (<= 280 Chinese chars), <= 6 bullets, 100% font scale (no autofit shrink), and a conclusion title instead of "Overview".
-```
+A command result or manual review covers only the content actually inspected.

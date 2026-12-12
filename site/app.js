@@ -1,5 +1,4 @@
 import {
-  analyzeTextProfile,
   auditImageDocument,
   auditOoxmlEntries,
   auditPdfDocument,
@@ -11,12 +10,11 @@ import {
   resolveEffectivePack,
   resolveRegister,
   snapLenToWordBoundary,
-} from "./engine/core.mjs";
-import { auditPatterns } from "./engine/pattern-engine.mjs";
+} from "./engine/core.mjs?v=20261212";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
-import { predictPackWithPocketRouter, setPocketModelBundle } from "./engine/pocket-model.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
-import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs";
+import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212";
 
 const SITE_ROOT_PATH = (() => {
   try {
@@ -30,29 +28,11 @@ function siteAssetUrl(rel) {
   return `${SITE_ROOT_PATH}${String(rel || "").replace(/^\.?\//, "")}`;
 }
 
-let pocketModelReady = false;
-let pocketModelPromise = null;
-function ensurePocketModelLoaded() {
-  if (pocketModelReady) return Promise.resolve(true);
-  if (!pocketModelPromise) {
-    pocketModelPromise = import("./engine/pocket-model-data.mjs")
-      .then((mod) => {
-        if (mod?.POCKET_MODEL_BUNDLE) {
-          setPocketModelBundle(mod.POCKET_MODEL_BUNDLE);
-          pocketModelReady = true;
-        }
-        return pocketModelReady;
-      })
-      .catch(() => false);
-  }
-  return pocketModelPromise;
-}
-
 // ---------- Native Bilingual Copy (Default ZH, Native EN — Zero Translationese) ----------
 
 const I18N = {
   zh: {
-    "page.title": "dislop — 去 AI 味才是真正的生产力！",
+    "page.title": "dislop – 文稿、网页和 PPT 的 AI 味检查工具",
     "nav.skip": "跳至正文",
     "nav.signIn": "登录",
     "nav.cases": "案例",
@@ -69,25 +49,17 @@ const I18N = {
     "btn.copied": "已复制",
 
     "lead.strike": "好的，以下是为您润色后的版本。",
-    "lead.title": "去 AI 味才是真正的生产力！",
-    "lead.sub":
-      "把草稿贴进来，看看哪里还留着 AI 的客套话，哪里忘了填链接。工作台会标出硬伤，措辞建议由你取舍。本地检查不上传稿件。",
-    "lead.promptLabel": "让 Agent 安装",
-    "lead.promptText":
-      "请读 https://dislop.com/llms.txt，为这个项目配置 dislop。选一个文件在本地试查，先给我看结果，保留原稿。",
-    "lead.copyPromptBtn": "复制发给 Agent",
-    "lead.dailyLabel": "用 PDF 试一次",
-    "lead.dailyPrompt": "用 dislop 检查这份 PDF，再逐页查看有没有文字被截断。",
-    "lead.dailyNote":
-      "命令行检查文字和链接。排版要看渲染后的页面。",
-    "lead.cta": "试查一段 ↓",
-    "lead.installBtn": "接入写作工具",
+    "lead.title": "发稿前，检查 AI 残留",
+    "lead.sub": "粘贴草稿或打开文件，找出多余的寒暄、空链接和占位符。浏览器本地检查免费，不用登录，也不上传稿件。",
+    "lead.promptText": "请读 https://dislop.com/llms.txt，用 dislop check 加 --no-llm 在本机检查一个文件。先列出问题，保留原稿，不调用远程服务。",
+    "lead.cta": "检查我的草稿",
+    "lead.installBtn": "接入指南",
 
     "hp.tabBad": "改前",
-    "hp.tabTrap": "换了种 AI 味",
+    "hp.tabTrap": "改过头",
     "hp.tabGood": "改后",
-    "hp.meta": "在当前标签页检查",
-    "hp.openWb": "在工作台编辑 ↓",
+    "hp.meta": "示例 · 本地检查",
+    "hp.openWb": "对照三版改稿 ↓",
 
     "cases.title": "改稿时，哪些内容该留下",
     "cases.desc":
@@ -113,7 +85,7 @@ const I18N = {
     "wb.srcExample": "示例",
     "wb.subhint": "粘贴文字，或把文档 / 网页 / PPT / PDF / 图片拖进稿纸",
     "wb.packLabel": "场景包",
-    "pack.auto": "自动识别",
+    "pack.auto": "按文件类型选择",
     "pack.brief": "工作文档",
     "pack.eng": "研发文档与复盘",
     "pack.reg": "对外合规",
@@ -130,22 +102,20 @@ const I18N = {
     "reg.marketing": "宣传推广",
     "wb.openFile": "打开文件",
     "wb.specimensTitle": "示例",
-    "wb.privacyNote": "本地检查在当前标签页完成。点云端按钮（审校、改写、提炼文风）并登录后，才会经我们的服务端发给付费版 Google Gemini 接口；Google 不拿它训练，我们不存草稿。",
     "wb.jumpNotes": "看批注详情 ↓",
     "wb.mobText": "正文",
     "wb.mobFile": "文件",
     "wb.mobResults": "检查结果",
-    "wb.offlinePill": "规则检查在本地标签页运行",
-    "wb.editHint": "右侧结果实时更新，改完点右上角「查看划线」。",
+    "wb.offlinePill": "本地免费检查 · 不上传稿件",
+    "wb.editHint": "离开前请复制改好的正文。",
     "wb.copyDraft": "复制正文",
-    "wb.shareLink": "分享链接",
-    "wb.copyAgentBrief": "复制给 Agent 改稿",
+    "wb.shareLink": "复制含正文的链接",
+    "wb.copyAgentBrief": "只复制批注与位置",
     "wb.rulesPrefix": "规则",
-    "wb.rhythmPrefix": "句式与细节",
     "wb.versionBefore": "改前",
     "wb.editedTag": "已改动",
     "wb.clearDraft": "清空",
-    "wb.cloudPrivacy": "复制在本机完成；点云端按钮才会经服务端发往付费版 Google Gemini 接口（不用于训练、不存草稿）。",
+    "wb.cloudPrivacy": "云端审校和改写会经 dislop.com 把稿件发给 Google Gemini。云端提取文风会发送你粘贴的样文。",
     "ai.reviewBtn": "云端审校（1 额度）",
     "ai.deslopBtn": "云端改写（2 额度）",
     "ai.trackChanges": "保留 Word 修订标记",
@@ -163,10 +133,9 @@ const I18N = {
     "wb.applyClean": "改后",
     "wb.tryTrap": "改过头",
     "wb.reset": "还原",
-    "wb.voiceTitle": "4 轴节奏与细节体检",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
     "wb.nudgeCloud": "免费登录 · 30 免费额度",
-    "wb.nudgeInstall": "安装 Skill 或 CLI ↓",
+    "wb.nudgeInstall": "本地安装指南",
     "wb.nudgeCopy": "复制发给 Agent",
     "wb.nudgeStar": "GitHub ★",
     "legend.error": "红实线：硬伤（Defect）",
@@ -174,35 +143,35 @@ const I18N = {
 
     "surf.title": "接入 dislop",
     "surf.desc":
-      "根据稿件能否上传选择检查方式。私有文档可以直接用本地命令行。",
-    "surf.readTools": "完整接入文档（.md）→",
+      "保密稿请在 Agent 之外的终端用本机已安装的命令行工具检查。",
+    "surf.readTools": "本地检查与 GitHub Actions 教程 →",
     "surf.w1Title": "给 Agent 的写作指南",
-    "surf.w1Desc": "Skill 收录了文稿、网页和文档排版的修改示例，供 Agent 写作时参考。里面只有 Markdown 文件，检查成稿时另用 CLI。",
-    "surf.w2Title": "本地 CLI 和 MCP",
-    "surf.w2Desc": "用 Node.js 20+ 运行 npx dislop check draft.md --no-llm。Python 环境可用 uvx dislop。编辑器接入本地 MCP 时，启动命令填 npx --yes --package dislop dislop-mcp。",
+    "surf.w1Desc": "Skill 提供改稿示例，插件还会接入远程 MCP。即使使用本地 MCP，Agent 也可能把工具输出发给模型。",
+    "surf.w2Title": "用命令行检查文件",
+    "surf.w2Desc": "把 draft.md 换成你的文件名。命令需要 Node.js 20 或更高版本。npx 可能下载软件包，--no-llm 只运行本地规则。",
     "surf.w3Title": "云端 MCP",
-    "surf.w3Desc": "远程 MCP 会把文本发到服务器。规则检查无需登录，不扣额度。登录后每月有 30 个免费额度，可用于审校和改写。",
+    "surf.w3Desc": "远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。规则检查无需登录。登录后每月有 30 个免费额度，可用于审校和改写。",
     "snip.prompt": "发给 Agent",
     "snip.cloud": "云端 MCP",
     "snip.plugin": "插件",
     "snip.localMcp": "官方 MCP",
     "snip.cli": "命令行",
 
-    "price.title": "本地工具永久免费，云端审校按额度计费",
+    "price.title": "本地检查免费，云端功能怎么收费",
     "price.desc":
       "本地规则可离线运行。远程 MCP 的规则检查免登录，会把文本发到服务器。使用云端审校和改写需登录，每月有 30 个免费额度。",
     "price.benchLink": "看 30 样本实测对比 →",
-    "price.t1Name": "开源本地（Skill + CLI + SDK）",
+    "price.t1Name": "本地检查",
     "price.t1Price": "$0 · 永久免费",
-    "price.t1Sub": "适合稿子不能上传的场景，比如内网和私有仓库。代码和规则都开源。",
-    "price.t1F1": "纯文档 Agent Skill（不含脚本）、Node.js 零依赖 CLI 与本地 stdio MCP（Apache-2.0）",
-    "price.t1F2": "全量内置 17 套模块化规则包（5 core、6 modality、6 genre），离线查 Markdown、HTML/CSS/JSX/SVG、图片、Word、PPT 与 PDF",
+    "price.t1Sub": "在网页工作台粘贴草稿或打开文件即可检查，无需登录，不消耗云端额度。",
+    "price.t1F1": "命令行、SDK、本地 stdio MCP 和纯文档 Skill 按 Apache-2.0 协议开源",
+    "price.t1F2": "命令行内置 17 套规则包，可在本机检查文稿、网页、图片、Word、PPT 和 PDF。",
     "price.t1F3": "可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。",
     "price.t1F4": "本地规则可以离线运行。选择远程模型时，文本会发给相应服务。",
     "price.t1Cta": "安装 Skill / CLI ↑",
     "price.t2Name": "云端免费版（远程 MCP）",
     "price.t2Price": "$0 · 30 额度 / 月",
-    "price.t2Sub": "用邮箱验证码、GitHub 或 Google 登录，不用绑卡。工作台和远程 MCP 共用额度。",
+    "price.t2Sub": "用邮箱验证码、GitHub 或 Google 登录，无需绑卡。工作台的云端功能与远程 MCP 共用额度。",
     "price.t2F1": "直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）",
     "price.t2F2": "云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法",
     "price.t2F3": "云增强改写（2 额度）：自动改写后复检，核对原稿数字与限定词",
@@ -210,7 +179,7 @@ const I18N = {
     "price.t2Cta": "下方免费登录 ↓",
     "price.t3Name": "Pro · 按量包 · Team",
     "price.t3Price": "$12/月 · 开放预约",
-    "price.t3Sub": "经常写选 Pro，每额度比按量省 36%；偶尔用买按量包，额度不过期。",
+    "price.t3Sub": "付费方案暂未开放购买。可以留下邮箱，开放时接收通知。",
     "price.t3F1": "Pro（$12/月 或 $108/年）：1,500 额度/月（单次最长 50,000 字）+ 20 份云端文风",
     "price.t3F2": "按量额度包（$10 / 800 额度）：一次买断不过期，解锁单次 50,000 字上限",
     "price.t3F3": "Team（$29/席位/月）：每席位 5,000 额度 + 50 份团队共享文风与 PR 审核",
@@ -232,8 +201,8 @@ const I18N = {
     "cloud.planCredits": "按量包（$10 / 800 额度 · 永不过期）",
     "cloud.planTeam": "Team（$29/席位 · 团队文风）",
     "cloud.wlBtn": "提交预约",
-    "ep.foldTitle": "给 Agent / 开发者看：静态 Markdown 与 JSON 接口",
-    "ep.foldSub": "/llms.txt · /catalog.json · 任务卡 · 规则卡（纯静态，展开查看）",
+    "ep.foldTitle": "Agent 参考资料",
+    "ep.foldSub": "Markdown 指南、Skill 和 JSON 目录",
     "ep.heading": "给 Agent 读的静态文档（纯 Markdown / JSON）",
     "ep.llms": "Agent 入口索引",
     "ep.catalog": "全部文档的 JSON 目录",
@@ -274,12 +243,12 @@ const I18N = {
     "guides.g2Cat": "前端与视觉 · 6 分钟",
     "guides.g2Title": "前端页面怎么去模板味",
     "guides.g2Desc": "清掉紫粉渐变、卡片套卡片和点不动的假按钮。",
-    "guides.g3Cat": "办公文档与演示 · 6 分钟",
-    "guides.g3Title": "PPT 和 Word 去模板味",
-    "guides.g3Desc": "排查裸星号、单页字墙、自动缩字和空泛标题。",
-    "guides.g4Cat": "工程接入 · 6 分钟",
-    "guides.g4Title": "接进 Agent、编辑器与 CI",
-    "guides.g4Desc": "Skill、本地 CLI、GitHub Actions 增量门禁和远程 MCP 的配置步骤。",
+    "guides.g3Cat": "办公文档与演示 · 4 分钟",
+    "guides.g3Title": "在本机检查 Word、PPT 和 PDF 文件",
+    "guides.g3Desc": "查找未渲染的星号和缩小的字号，识别扫描件里没查到的内容。",
+    "guides.g4Cat": "工程接入 · 4 分钟",
+    "guides.g4Title": "在本机和 GitHub Actions 里检查 AI 文稿",
+    "guides.g4Desc": "用示例试跑，再查自己的文件。接入 Agent 前，先看稿件会发到哪里。",
     "guides.g5Cat": "选型与基准 · 6 分钟",
     "guides.g5Title": "检查器、检测器和写作 Skill 怎么选",
     "guides.g5Desc": "三类工具各能查什么、查不了什么。",
@@ -290,18 +259,11 @@ const I18N = {
     "guides.g7Title": "4 款去 AI 味 Skill 30 样本实测",
     "guides.g7Desc": "Humanizer、stop-slop 与 Humanizer-zh 单独跑通后仍漏掉哪些硬伤。",
 
-    "share.title": "推荐给同事或一起补案例和规则",
-    "share.c1Title": "发给团队",
-    "share.c1Desc": "复制一段直白的介绍，带官网、案例页和工具清单链接，贴进群聊或文档。",
-    "share.copySiteBtn": "复制项目推荐语",
+    "share.title": "把工具介绍给同事",
+    "share.c1Desc": "复制一段项目介绍，附工作台和 GitHub 链接，不包含你的稿件。",
+    "share.copySiteBtn": "复制项目介绍",
     "share.copyCasesBtn": "复制案例页链接",
-    "share.c2Title": "在 GitHub 收藏",
-    "share.c2Desc": "检查引擎、Skill、插件、命令行和工具清单都在同一个仓库。",
-    "share.starCta": "GitHub 点 Star ★",
-    "share.c3Title": "一起补案例、规则和工具",
-    "share.c3Desc": "碰到典型的 AI 味翻车样本，或者好用的工具还没收录，开个 Issue 告诉我们。",
-    "share.roadmapCta": "看路线图 →",
-    "share.issueCta": "投稿案例 / 工具",
+    "share.issueCta": "在 GitHub 提交案例或工具",
 
     "cov.title": "支持哪些文件，哪些还查不了",
     "cov.desc": "读不出的文件会标为跳过。文字是否遮挡、图表是否缺失，还要打开成品看。",
@@ -309,25 +271,24 @@ const I18N = {
     "cov.colTarget": "文件类型",
     "cov.colFormat": "扩展名",
     "cov.colScope": "查什么",
-    "cov.colStatus": "现状",
     "cov.r1Name": "文稿与研发文档",
-    "cov.r1Scope": "遗留的对话、未填字段和套话。可按发版说明、故障复盘、随笔等文体选用额外规则。",
+    "cov.r1Scope": "残留的对话、漏填的链接和占位符。措辞建议由作者取舍。",
     "cov.r2Name": "Word 和 PPT",
     "cov.r2Scope": "未渲染的 Markdown 标记、单页文字过多、为塞进文本框而自动缩小的字号。",
+    "cov.r3Name": "PDF 文件",
+    "cov.r3Scope": "命令行能查可提取的文字和链接地址。文字有没有被截断，要打开文件逐页看。本地检查不做 OCR，扫描件请人工核对。",
     "cov.r4Name": "网页与组件",
     "cov.r4Scope": "没有目标地址的链接、未说明原因的禁用按钮。重复徽章和装饰渐变只作文风建议。",
     "cov.r5Name": "Git 改动与 PR",
     "cov.r5Scope": "用 --changed 检查本地改动，或用 --since <ref> 和指定版本比较。支持导出 SARIF 2.1.0 用于代码评审。",
-    "cov.r6Name": "个人文风与模型选择",
-    "cov.r6Scope": "在本机用 dislop voice 分析文风，用 dislop model pull 下载 Ollama 模型。远程审校可用自己的密钥（--engine byok），也可登录云端 MCP。",
-    "status.live": "可用",
-    "status.partial": "改动检查可用，AST 未做",
+    "cov.r6Name": "模型审校",
+    "cov.r6Scope": "可以在本机运行 Ollama。使用云端审校或外部模型时，提交的内容会发给相应服务。",
     "status.partialVoice": "本地与云端均可用",
     "status.notYet": "还没上线（原型阶段）",
 
     "rules.title": "浏览工作台规则",
     "rules.desc": "按文件类型筛选，展开一条规则就能看正反例。工作台使用浏览器版规则，结果可能和 CLI 不同。",
-    "rules.readCases": "单文件拉取全部规则（llms-full.txt）→",
+    "rules.readCases": "浏览规则目录 →",
     "rules.foldTitle": "展开查看内置规则明细与在线筛选",
     "rules.modAll": "全部格式",
     "rules.sevAll": "全部级别",
@@ -355,7 +316,7 @@ const I18N = {
     "pos.the-type": "中文排印评论，细聊标点挤压、混排细节与出版规范。",
     "pos.arena": "研究者自己攒的视觉线索库：旧印刷、路牌与独立小书。",
 
-    "footer.selfAudit": "本站用 dislop check site/ 自查，示例另做人工复核。",
+    "footer.selfAudit": "网页版和命令行用的规则不同。改完请对照原稿核实。",
     "footer.agentHint": "给 Agent 读的话，从 /llms.txt 开始。",
     "footer.guides": "实用指南",
     "footer.awesome": "工具清单",
@@ -369,7 +330,7 @@ const I18N = {
     "footer.gElsewhere": "外部链接",
   },
   en: {
-    "page.title": "dislop — Cutting AI slop is real productivity.",
+    "page.title": "dislop – AI slop checker for drafts, web pages and slides",
     "nav.skip": "Skip to main content",
     "nav.signIn": "Sign in",
     "nav.cases": "Cases",
@@ -386,25 +347,17 @@ const I18N = {
     "btn.copied": "Copied",
 
     "lead.strike": "Certainly! Here is your polished draft.",
-    "lead.title": "Cutting AI slop is real productivity.",
-    "lead.sub":
-      "Paste a draft to find leftover chat replies and missing links. The workbench marks what needs fixing and leaves wording choices to you. Local checks run in this tab.",
-    "lead.promptLabel": "Set up with an agent",
-    "lead.promptText":
-      "Read https://dislop.com/llms.txt. Set up dislop for this project and run a local check on one file. Show me the results before editing.",
-    "lead.copyPromptBtn": "Copy for agent",
-    "lead.dailyLabel": "Example request",
-    "lead.dailyPrompt": "Check this PDF with dislop. Open each page and look for clipped text.",
-    "lead.dailyNote":
-      "The CLI reads text and links. Check the layout on the rendered pages.",
-    "lead.cta": "Try a draft ↓",
-    "lead.installBtn": "Set up dislop",
+    "lead.title": "Catch AI leftovers before you publish",
+    "lead.sub": "Find leftover chat replies, empty links and unfilled fields. Check a draft for free in your browser without signing in or uploading it.",
+    "lead.promptText": "Read https://dislop.com/llms.txt. Run dislop check with --no-llm on one file locally. Show the issues before editing. Keep the file off remote services.",
+    "lead.cta": "Check my draft",
+    "lead.installBtn": "Setup guide",
 
     "hp.tabBad": "Before",
     "hp.tabTrap": "Flawed edit",
     "hp.tabGood": "After",
-    "hp.meta": "Checked in this tab",
-    "hp.openWb": "Compare in workbench ↓",
+    "hp.meta": "Example · Local check",
+    "hp.openWb": "Compare edits ↓",
 
     "cases.title": "Before and after",
     "cases.desc":
@@ -430,7 +383,7 @@ const I18N = {
     "wb.srcExample": "Example",
     "wb.subhint": "Paste text or drop a Markdown, HTML, SVG, Office, PDF, or image file",
     "wb.packLabel": "Pack",
-    "pack.auto": "Auto-detect",
+    "pack.auto": "Use file type",
     "pack.brief": "Work docs",
     "pack.eng": "Engineering",
     "pack.reg": "Regulated",
@@ -447,22 +400,20 @@ const I18N = {
     "reg.marketing": "Marketing",
     "wb.openFile": "Open file",
     "wb.specimensTitle": "Examples",
-    "wb.privacyNote": "Local checks stay in this tab. Cloud buttons (review, rewrite, style extract) send your draft through our server to the paid Google Gemini API. Google does not train on it, and we do not store it.",
     "wb.jumpNotes": "Jump to notes ↓",
     "wb.mobText": "Text",
     "wb.mobFile": "File",
     "wb.mobResults": "Results",
-    "wb.offlinePill": "Local rules run in this tab",
-    "wb.editHint": "Results update live. Select Show highlights when done.",
+    "wb.offlinePill": "Free local check · No draft uploads",
+    "wb.editHint": "Copy your edits before leaving this tab.",
     "wb.copyDraft": "Copy text",
-    "wb.shareLink": "Share link",
-    "wb.copyAgentBrief": "Copy issues for your agent",
+    "wb.shareLink": "Copy link with text",
+    "wb.copyAgentBrief": "Copy notes without draft text",
     "wb.rulesPrefix": "Rules:",
-    "wb.rhythmPrefix": "Rhythm & detail:",
     "wb.versionBefore": "Before",
     "wb.editedTag": "Edited",
     "wb.clearDraft": "Clear",
-    "wb.cloudPrivacy": "Copying runs on your device. Cloud buttons send this draft via our server to the paid Google Gemini API (no training, not stored).",
+    "wb.cloudPrivacy": "Cloud review and rewriting send your draft to Google Gemini through dislop.com. Cloud style extraction sends your writing samples.",
     "ai.reviewBtn": "Cloud Review (1 credit)",
     "ai.deslopBtn": "Cloud Rewrite (2 credits)",
     "ai.trackChanges": "Keep Word Track Changes",
@@ -480,10 +431,9 @@ const I18N = {
     "wb.applyClean": "After",
     "wb.tryTrap": "Flawed edit",
     "wb.reset": "Reset",
-    "wb.voiceTitle": "4-axis rhythm & detail check",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
     "wb.nudgeCloud": "Sign in · 30 free credits",
-    "wb.nudgeInstall": "Install Skill or CLI ↓",
+    "wb.nudgeInstall": "Local setup guide",
     "wb.nudgeCopy": "Copy for Agent",
     "wb.nudgeStar": "GitHub ★",
     "legend.error": "Red solid: Defect",
@@ -491,14 +441,14 @@ const I18N = {
 
     "surf.title": "Set up dislop",
     "surf.desc":
-      "Choose where to run the check. For private drafts, use the local CLI.",
-    "surf.readTools": "Full setup guide (.md) →",
+      "For private drafts, use the installed CLI in a terminal outside your agent.",
+    "surf.readTools": "Local checks and GitHub Actions tutorial →",
     "surf.w1Title": "Writing guidance for agents",
-    "surf.w1Desc": "The Skill gives your agent examples for writing, web pages and document layouts. It contains Markdown only. Install the CLI to check files.",
-    "surf.w2Title": "Local CLI and MCP",
-    "surf.w2Desc": "Run npx dislop check draft.md --no-llm with Node.js 20+ or use uvx dislop with Python. For local MCP over stdio, set the command to npx --yes --package dislop dislop-mcp.",
+    "surf.w1Desc": "The Skill gives your agent editing examples. Plugins can add hosted MCP. Even with local MCP, the agent may send tool output to a model.",
+    "surf.w2Title": "Check a file from the terminal",
+    "surf.w2Desc": "Replace draft.md with your file path. Use Node.js 20 or later. The npx command may download the package. With --no-llm, only local rules run.",
     "surf.w3Title": "Cloud MCP",
-    "surf.w3Desc": "Remote MCP sends text to the server. Rule checks need no account or credits. Sign in for 30 free credits a month to review or rewrite drafts.",
+    "surf.w3Desc": "Remote MCP sends submitted text to dislop.com, even for free checks. Rule checks need no account. Sign in for 30 monthly credits for review and rewriting.",
     "snip.prompt": "Send to Agent",
     "snip.cloud": "Cloud MCP",
     "snip.plugin": "Plugin",
@@ -509,17 +459,17 @@ const I18N = {
     "price.desc":
       "Local checks work offline. Remote MCP rule checks send text to the server and require no account. Sign in for cloud review and rewrites with 30 free credits a month.",
     "price.benchLink": "Read 30-draft benchmark →",
-    "price.t1Name": "Open Source Local (Skill + CLI + SDK)",
+    "price.t1Name": "Local checks",
     "price.t1Price": "$0 · Forever free",
-    "price.t1Sub": "For drafts that can't leave your machine: offline setups, private repos, and internal docs. All code and rules are open source.",
-    "price.t1F1": "Pure-Markdown Agent Skill, zero-dep Node.js CLI & local stdio MCP (Apache-2.0)",
-    "price.t1F2": "All 17 modular Packs (5 core, 6 modality, 6 genre) bundled offline for Markdown, HTML/CSS/JSX/SVG, images, DOCX, PPTX & PDF",
+    "price.t1Sub": "Paste a draft or open a file in the browser workbench. Local checks need no account and use no cloud credits.",
+    "price.t1F1": "The CLI, SDK, local stdio MCP server and Markdown Skill are available under Apache-2.0.",
+    "price.t1F2": "The CLI includes 17 rule packs for drafts, web pages, images, Word, PowerPoint and PDF files.",
     "price.t1F3": "Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.",
     "price.t1F4": "Local checks work offline. A remote model receives text when you choose to use it.",
     "price.t1Cta": "Install Skill / CLI ↑",
     "price.t2Name": "Cloud Free (Remote MCP)",
     "price.t2Price": "$0 · 30 credits / mo",
-    "price.t2Sub": "Sign in with Google, GitHub or a 6-digit email code. The workbench and remote MCP share your credits. No card required.",
+    "price.t2Sub": "Sign in with Google, GitHub or an email code. Cloud features in the workbench share credits with remote MCP. No card required.",
     "price.t2F1": "Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)",
     "price.t2F2": "Cloud review costs 1 credit and suggests edits for clichés and filler.",
     "price.t2F3": "A rewrite costs 2 credits and includes a check for changed numbers and qualifiers.",
@@ -527,7 +477,7 @@ const I18N = {
     "price.t2Cta": "Sign in below ↓",
     "price.t3Name": "Pro · Credit Packs · Team",
     "price.t3Price": "$12/mo · Waitlist",
-    "price.t3Sub": "If you write often, Pro costs 36% less per credit. If you only need it now and then, credit packs never expire.",
+    "price.t3Sub": "Paid plans are on the waitlist. Leave your email to hear when they open.",
     "price.t3F1": "Pro ($12/mo or $108/yr): 1,500 credits/mo (up to 50,000 chars/call) + 20 cloud voice cards",
     "price.t3F2": "PAYGO Pack ($10 / 800 credits): one-time purchase, never expires, unlocks 50,000 chars/call",
     "price.t3F3": "Team ($29/seat/mo): 5,000 credits/seat + 50 shared brand voice cards & PR review",
@@ -549,8 +499,8 @@ const I18N = {
     "cloud.planCredits": "PAYGO Pack ($10 / 800 credits · never expires)",
     "cloud.planTeam": "Team ($29/seat · shared voice)",
     "cloud.wlBtn": "Join waitlist",
-    "ep.foldTitle": "For Agents & Developers: Static Markdown & JSON Endpoints",
-    "ep.foldSub": "/llms.txt · /catalog.json · task guides · rule cards (click to expand)",
+    "ep.foldTitle": "Agent resources",
+    "ep.foldSub": "Markdown guides, skills and JSON catalogs",
     "ep.heading": "Plain Markdown & JSON pages for agents",
     "ep.llms": "Entry index for agents",
     "ep.catalog": "JSON index of all pages",
@@ -591,12 +541,12 @@ const I18N = {
     "guides.g2Cat": "UI & Visual Craft · 6 min",
     "guides.g2Title": "Fix AI slop in web UI",
     "guides.g2Desc": "Replace purple gradients, pill walls, nested boxes, and dead buttons.",
-    "guides.g3Cat": "Docs & Decks · 6 min",
-    "guides.g3Title": "Clean up AI-made decks and docs",
-    "guides.g3Desc": "Catch raw asterisks, slide word walls, shrunk autofit text, and vague titles.",
-    "guides.g4Cat": "Setup & CI · 6 min",
-    "guides.g4Title": "Add dislop to agents and CI",
-    "guides.g4Desc": "Set up the Skill, offline CLI, GitHub Actions diff gate, and Cloud MCP.",
+    "guides.g3Cat": "Docs & Decks · 4 min",
+    "guides.g3Title": "Check Word, PowerPoint and PDF files locally",
+    "guides.g3Desc": "Check for stray Markdown and small text. See why a scan can return exit code 0.",
+    "guides.g4Cat": "Setup & CI · 4 min",
+    "guides.g4Title": "Check AI drafts locally or in GitHub Actions",
+    "guides.g4Desc": "Try a sample, check your file and see which agent tools send drafts to a server.",
     "guides.g5Cat": "Selection & Benchmarks · 6 min",
     "guides.g5Title": "Linter vs. detector vs. skill",
     "guides.g5Desc": "What each kind of tool can and cannot catch.",
@@ -607,18 +557,11 @@ const I18N = {
     "guides.g7Title": "4 anti-slop skills on 30 drafts",
     "guides.g7Desc": "Raw defects that slipped past Humanizer, stop-slop, and Humanizer-zh before gating.",
 
-    "share.title": "Share with your team, or contribute a case",
-    "share.c1Title": "Send it to your team",
-    "share.c1Desc": "Copy a plain blurb with links to the workbench, the cases, and the Awesome list.",
-    "share.copySiteBtn": "Copy project blurb",
+    "share.title": "Share dislop with your team",
+    "share.c1Desc": "Copy a short introduction with links to the workbench and GitHub. Your draft stays out of the message.",
+    "share.copySiteBtn": "Copy introduction",
     "share.copyCasesBtn": "Copy cases link",
-    "share.c2Title": "Star it on GitHub",
-    "share.c2Desc": "The engine, Skill, plugins, CLI, and Awesome list live in one repo.",
-    "share.starCta": "Star on GitHub ★",
-    "share.c3Title": "Add a case, rule, or tool",
-    "share.c3Desc": "Send a classic AI-slop sample or a tool we missed through a GitHub issue.",
-    "share.roadmapCta": "View Roadmap →",
-    "share.issueCta": "Submit case / tool",
+    "share.issueCta": "Suggest a case or tool on GitHub",
 
     "cov.title": "What it checks, and what it skips",
     "cov.desc": "If a file cannot be read, it is marked as skipped. Check the rendered pages for layout problems.",
@@ -626,25 +569,24 @@ const I18N = {
     "cov.colTarget": "File type",
     "cov.colFormat": "Extensions",
     "cov.colScope": "What gets checked",
-    "cov.colStatus": "Status",
     "cov.r1Name": "Docs & engineering specs",
-    "cov.r1Scope": "Chat replies, unfilled fields and stock phrases. Optional rules cover release notes, incident reports and essays.",
+    "cov.r1Scope": "Leftover chat replies, missing link targets and unfilled fields. Wording suggestions are optional.",
     "cov.r2Name": "Word & PowerPoint",
     "cov.r2Scope": "Markdown left as plain text, crowded slides and text shrunk to fit.",
+    "cov.r3Name": "PDF files",
+    "cov.r3Scope": "The CLI checks extractable text and link targets. Inspect the rendered pages for clipping and review scans by eye. Local checks skip OCR.",
     "cov.r4Name": "Web pages & components",
     "cov.r4Scope": "Missing link targets and disabled controls. Style suggestions cover repeated badges and decorative gradients.",
     "cov.r5Name": "Git diffs & PRs",
     "cov.r5Scope": "Use --changed for local changes or --since <ref> for a Git comparison. Export SARIF 2.1.0 for code review.",
-    "cov.r6Name": "Writing style and model options",
-    "cov.r6Scope": "Use dislop voice to analyze writing style locally or dislop model pull to download an Ollama model. For remote review, use your own key (--engine byok) or sign in to cloud MCP.",
-    "status.live": "Works now",
-    "status.partial": "Diff checks work; no AST",
+    "cov.r6Name": "Model review",
+    "cov.r6Scope": "Use Ollama on your machine. Cloud review and external providers receive the submitted text.",
     "status.partialVoice": "Live offline & cloud",
     "status.notYet": "Not shipped (prototype)",
 
     "rules.title": "Browse workbench rules",
     "rules.desc": "Filter by file type or open a rule to see what triggers it. The workbench uses its own browser rules. CLI results can differ.",
-    "rules.readCases": "Single-file rule digest (llms-full.txt) →",
+    "rules.readCases": "Browse the rule catalog →",
     "rules.foldTitle": "Expand built-in rules and filter online",
     "rules.modAll": "All formats",
     "rules.sevAll": "All levels",
@@ -672,7 +614,7 @@ const I18N = {
     "pos.the-type": "Chinese and multilingual typography critique, CJK punctuation mechanics, and editorial layout standards.",
     "pos.arena": "Research-oriented visual channels for archival print, editorial systems, and signage.",
 
-    "footer.selfAudit": "We run dislop check site/ and review the examples by hand.",
+    "footer.selfAudit": "The browser and CLI use different rules. Review edits against the original.",
     "footer.agentHint": "For agents, start at /llms.txt.",
     "footer.guides": "Guides",
     "footer.awesome": "Awesome list",
@@ -687,46 +629,46 @@ const I18N = {
   },
 };
 
-// ---------- Hero 3-State Proof Card Data (100% Language-Pure, Live Engine Verified) ----------
+// The workbench and homepage share the same draft, edits and editorial notes.
 
 const HERO_PROOF_BY_LANG = {
   zh: {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "商品搜索现已启用增量索引。改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。详见【待补充】。",
-    trap: "商品搜索现已启用增量索引。改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。",
-    good: "商品搜索改用增量索引后，改价和上下架最多 30 秒生效，不用再等凌晨 3 点全量重建。类目调整仍在夜间更新。",
+    bad: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。详见[更新说明]()。",
+    trap: "所有商品信息都能在 30 秒内更新。",
+    good: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。",
     badNotes: [
-      { kind: "error", label: "硬伤：", text: "“待补充”还没有链接。发版前补上地址，或删掉这句。" },
-      { kind: "warn", label: "建议：", text: "“运营节奏的重塑”没有说清哪些变更能在 30 秒内生效。保留前面的例外说明。" },
+      { kind: "error", label: "硬伤：", text: "“更新说明”没有链接。补上地址，或删掉这句。" },
+      { kind: "warn", label: "建议：", text: "删掉“运营节奏的重塑”，保留类目更新的例外。" },
     ],
-    trapVerdict: "去掉了占位符，末句仍在重复前面的结论。",
+    trapVerdict: "这版把“改价和上下架”扩大到了所有商品信息。类目调整仍要等到夜间。",
     goodVerdict: "保留了 30 秒的上限，也交代了例外。调整类目仍要等到夜间。",
   },
   en: {
     filename: "recordings.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "It is important to note that meeting recordings are automatically deleted 90 days after the meeting. Recordings that have been pinned are exempt from this policy. The option to pin a recording is available only to the meeting host. [insert help link]",
-    trap: "Pin any recording you want to keep. All other recordings are deleted automatically.",
-    good: "To keep a recording, ask the meeting host to pin it. Only the host can do that. We automatically delete unpinned recordings 90 days after the meeting.",
+    bad: "It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. [Help]()",
+    trap: "Pin any recording you want to keep. All other recordings expire automatically.",
+    good: "Unpinned recordings expire 90 days after the meeting. Only the host can pin a recording.",
     badNotes: [
-      { kind: "error", label: "Defect: ", text: "The help link is still a placeholder." },
-      { kind: "warn", label: "Suggestion: ", text: "Skip the preamble. Tell attendees who can pin the recording." },
+      { kind: "error", label: "Defect: ", text: "The Help link has no destination. Add a URL or remove it." },
+      { kind: "warn", label: "Suggestion: ", text: "Cut the opening phrase. Keep the 90-day limit." },
     ],
     trapVerdict: "This edit drops the 90-day deadline and tells attendees to do something only the host can do.",
-    goodVerdict: "We put the request first. The 90 days still start on the meeting date.",
+    goodVerdict: "The deadline and the host’s role are intact. Check both against the original.",
   },
 };
 
-// ---------- Language-Pure Workbench Specimens (9 per language) ----------
+// Workbench examples
 
 const SPECIMENS_BY_LANG = {
   zh: [
+    homepageSpecimen("zh", "商品更新说明"),
     {
       id: "brief",
-      num: "01",
       label: "工单分级上线说明",
       pack: "business-brief",
       filename: "weekly-report.md",
@@ -743,7 +685,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "eng-postmortem",
-      num: "02",
       label: "研发 PR 与复盘",
       pack: "engineering-spec",
       filename: "postmortem-412.md",
@@ -771,7 +712,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "ui-chrome",
-      num: "03",
       label: "网页与 SVG 模板味",
       pack: "deck-and-ui",
       filename: "landing-card.html",
@@ -800,7 +740,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "exec-deck",
-      num: "04",
       label: "管理汇报提纲",
       pack: "executive-deck",
       filename: "q3-retention-slides.md",
@@ -830,7 +769,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "stealth-vapor",
-      num: "05",
       label: "缺少依据的进展汇报",
       pack: "business-brief",
       filename: "stealth-vapor.md",
@@ -854,7 +792,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "essay",
-      num: "06",
       label: "随笔与长文",
       pack: "literary-essay",
       filename: "winter-note.md",
@@ -883,7 +820,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "reg-external",
-      num: "07",
       label: "可用性承诺",
       pack: "regulated-comms",
       filename: "security-brief.md",
@@ -894,7 +830,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "clean-nearmiss",
-      num: "08",
       label: "看着像套话，其实不是",
       pack: "business-brief",
       filename: "clean-chinese.md",
@@ -915,7 +850,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "loan-terms",
-      num: "09",
       label: "条款中需要保留的重复",
       pack: "business-brief",
       filename: "loan-terms.md",
@@ -939,9 +873,9 @@ const SPECIMENS_BY_LANG = {
     },
   ],
   en: [
+    homepageSpecimen("en", "Meeting recordings"),
     {
       id: "brief",
-      num: "01",
       label: "CSV export limits",
       pack: "business-brief",
       filename: "launch-note.md",
@@ -958,7 +892,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "eng-postmortem",
-      num: "02",
       label: "Checkout incident",
       pack: "engineering-spec",
       filename: "postmortem-412.md",
@@ -986,7 +919,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "ui-chrome",
-      num: "03",
       label: "Report link",
       pack: "deck-and-ui",
       filename: "hero-card.html",
@@ -1015,7 +947,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "exec-deck",
-      num: "04",
       label: "Q3 retention slide",
       pack: "executive-deck",
       filename: "q3-retention-slides.md",
@@ -1045,7 +976,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "stealth-vapor",
-      num: "05",
       label: "Support queue update",
       pack: "business-brief",
       filename: "support-update.md",
@@ -1069,7 +999,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "essay",
-      num: "06",
       label: "At the ferry terminal",
       pack: "literary-essay",
       filename: "ferry-deck.md",
@@ -1092,7 +1021,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "reg-external",
-      num: "07",
       label: "Uptime commitment",
       pack: "regulated-comms",
       filename: "uptime.md",
@@ -1108,7 +1036,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "clean-nearmiss",
-      num: "08",
       label: "A bug in the catalog importer",
       pack: "business-brief",
       filename: "import-bug.md",
@@ -1129,7 +1056,6 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "loan-terms",
-      num: "09",
       label: "Archive lending rules",
       pack: "business-brief",
       filename: "archive-rules.md",
@@ -1304,12 +1230,12 @@ const CASES_BY_LANG = {
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "发版说明里容易漏掉待补的链接，PPT 里有时还留着 Markdown 星号。dislop 可以在本地检查这些问题。https://dislop.com/zh/\nhttps://github.com/dislop-ai/dislop",
+    site: "发稿前，可以用 dislop 查一遍空链接、未填的占位符和残留的聊天回复。浏览器本地检查免费，无需登录，稿件留在当前标签页。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "dislop checks drafts for missing links, leftover chat replies and stray Markdown in slides. Try it in your browser at https://dislop.com/\nhttps://github.com/dislop-ai/dislop",
+    site: "Check a draft for empty links, unfilled placeholders and leftover chat replies with dislop. The free browser check needs no account and keeps the draft in this tab.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
@@ -1329,43 +1255,14 @@ const CLOUD_MCP_CONFIG = `{
 const SNIPPETS_BY_LANG = {
   zh: {
     prompt: I18N.zh["lead.promptText"],
-    skill: `# 一行安装跨宿主纯文档 Agent Skill（不含可执行脚本）
-npx skills add dislop-ai/dislop --skill dislop
-
-# 兼容 Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy / WorkBuddy：
-# 1. 动笔前按需读取自带的 4 张场景参考卡（skills/dislop/references/*.md）
-# 2. 用 npx dislop check 检查成稿，用 dislop verify 比对改动。PDF 另需逐页看排版。`,
-    plugin: `# 1. Claude Code 插件市场（纯文档 Skill + MCP 配置）
+    skill: `# 安装写作示例，不注册远程 MCP
+npx --yes skills add dislop-ai/dislop --skill dislop`,
+    plugin: `# Claude Code 插件包含远程 MCP 配置。
+# 调用远程工具会把输入发给 dislop.com。
 /plugin marketplace add dislop-ai/dislop
-/plugin install dislop@dislop-ai
-
-# 2. Gemini CLI / Antigravity / Cursor / Codex / CodeBuddy 插件清单已内置：
-# gemini-extension.json · .cursor-plugin/ · .codex-plugin/ · .codebuddy-plugin/
-
-# 3. 本地离线 stdio MCP（4 个零联网工具：dislop_check / dislop_fix_safe / dislop_verify / dislop_packs）
-# 官方 MCP 注册表标识：io.github.dislop-ai/dislop
-npx --yes --package dislop dislop-mcp`,
+/plugin install dislop@dislop-ai`,
     cloud: CLOUD_MCP_CONFIG,
-    cli: `# 用内置示例看一次检查、修复和改稿核对
-npx --yes dislop demo --doc-lang zh
-
-# 用 Node.js 20+ 检查当前目录，只运行本地规则
-npx --yes dislop check . --no-llm
-
-# Python 工具链免装 npm 包装器（需本机 Node.js 20+）
-uvx dislop check . --no-llm
-
-# 仅跑确定性规则包，叠加文体包（tech-doc / essay / wechat-im）并在 warning 时阻断 CI
-npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
-
-# 逐处交互审阅确定性修复（批量自动写回加 --auto）
-npx --yes dislop fix draft.md
-
-# 和 Git 中的原稿对照，检查数字、单位、网址和限定词的变化
-npx --yes dislop verify --git HEAD draft.md
-
-# 查看内置 17 套规则包（5 core / 6 modality / 6 genre）
-npx --yes dislop packs list`,
+    cli: "npx --yes dislop check draft.md --no-llm",
     ci: `name: dislop
 on: [pull_request]
 jobs:
@@ -1392,43 +1289,14 @@ jobs:
   },
   en: {
     prompt: I18N.en["lead.promptText"],
-    skill: `# Install the pure-Markdown cross-host Agent Skill (no bundled scripts)
-npx skills add dislop-ai/dislop --skill dislop
-
-# Works across Claude Code · Codex · Cursor · Antigravity · Gemini CLI · CodeBuddy:
-# 1. Loads the matching local reference card before drafting (skills/dislop/references/*.md)
-# 2. Run npx dislop check on the draft and dislop verify after edits. Review each rendered PDF page for layout issues.`,
-    plugin: `# 1. Claude Code Plugin marketplace (pure-doc SKILL.md + MCP config)
+    skill: `# Install writing examples without registering an MCP server
+npx --yes skills add dislop-ai/dislop --skill dislop`,
+    plugin: `# The Claude Code plugin configures remote MCP.
+# Calling a remote tool sends its input to dislop.com.
 /plugin marketplace add dislop-ai/dislop
-/plugin install dislop@dislop-ai
-
-# 2. Native manifests for Gemini CLI, Antigravity, Cursor, Codex & CodeBuddy:
-# gemini-extension.json · .cursor-plugin/ · .codex-plugin/ · .codebuddy-plugin/
-
-# 3. Offline local stdio MCP (4 tools: dislop_check, dislop_fix_safe, dislop_verify, dislop_packs)
-# Official MCP Registry ID: io.github.dislop-ai/dislop
-npx --yes --package dislop dislop-mcp`,
+/plugin install dislop@dislop-ai`,
     cloud: CLOUD_MCP_CONFIG,
-    cli: `# Try the built-in example before checking your files
-npx --yes dislop demo
-
-# Check the current folder using local rules (Node.js 20+)
-npx --yes dislop check . --no-llm
-
-# Or invoke from Python toolchains via PyPI wrapper (requires Node.js 20+)
-uvx dislop check . --no-llm
-
-# Deterministic CI check with opt-in genre pack (tech-doc | essay | social-post)
-npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
-
-# Review safe deterministic cleanups hunk by hunk (pass --auto to batch-apply)
-npx --yes dislop fix draft.md
-
-# Compare numbers, units and qualifiers with the version in Git
-npx --yes dislop verify --git HEAD draft.md
-
-# List all 17 built-in Packs (5 core, 6 modality, 6 genre)
-npx --yes dislop packs list`,
+    cli: "npx --yes dislop check draft.md --no-llm",
     ci: `name: dislop
 on: [pull_request]
 jobs:
@@ -1496,25 +1364,7 @@ function safeSetStorage(key, value) {
 
 const LANG_SWITCH_DRAFT_KEY = "dislop_lang_switch_draft_v1";
 
-function detectInitialLang() {
-  const staticLang =
-    typeof document !== "undefined" && document.documentElement
-      ? document.documentElement.getAttribute("data-static-lang")
-      : "";
-  try {
-    const param = new URLSearchParams(window.location.search).get("lang");
-    if (param) {
-      const norm = String(param).trim().toLowerCase();
-      if (/^zh\b/.test(norm)) return "zh";
-      if (/^en\b/.test(norm)) return "en";
-    }
-  } catch {
-    // ignore URL parsing errors
-  }
-  return staticLang === "zh" ? "zh" : "en";
-}
-
-let currentLang = detectInitialLang();
+const currentLang = document.documentElement.dataset.staticLang === "zh" ? "zh" : "en";
 let currentTheme = "light";
 let heroProofState = "bad";
 const prefersReducedMotion =
@@ -1522,9 +1372,9 @@ const prefersReducedMotion =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let activeSpecimenIdx = 0;
-let activeSpecimen = SPECIMENS_BY_LANG[currentLang][0];
-let customRuleTitle = null;
-let wbPlace = "example";
+let activeSpecimen = { id: "user-draft", pack: "auto", filename: "my-draft.md", modality: "markdown", bad: "" };
+let customRuleTitle = "user-draft";
+let wbPlace = "draft";
 let wbMobPane = "sheet";
 let exampleVersion = "bad";
 let baselineText = activeSpecimen.bad;
@@ -1534,14 +1384,13 @@ let currentModality = activeSpecimen.modality;
 let currentPackId = activeSpecimen.pack;
 let currentRegister = "auto";
 let lastResolvedPackInfo = { packId: activeSpecimen.pack, source: "specimen" };
-let viewMode = "proof";
+let viewMode = "edit";
 let focusedFindingIdx = -1;
 let expandedFindingIdx = -1;
 let binaryAuditResult = null;
 let lastUploadedFile = null;
 let uploadedOriginalText = null;
 let uploadSeq = 0;
-let rhythmFoldAutoOpened = false;
 const versionCountCache = new Map();
 let savedExampleSlot = null;
 let savedDraftSlot = {
@@ -1562,35 +1411,14 @@ let activeModalityFilter = "all";
 let activeSeverityFilter = "all";
 let activeRuleSearch = "";
 let highlightedRuleId = null;
-let activeSnippet = "prompt";
+let activeSnippet = "cli";
 const copyTimers = new WeakMap();
 
 const BINARY_MODALITIES = new Set(["docx", "pptx", "pdf", "image"]);
-const TEXT_PROSE_MODALITIES = new Set(["markdown", "text"]);
 const UI_CODE_MODALITIES = new Set(["html", "css", "jsx", "tsx", "svg"]);
 
-function resolveWorkbenchPack(packSelection, text, modality) {
-  if (packSelection && packSelection !== "auto") {
-    return { packId: packSelection, source: "manual" };
-  }
-  if (modality && !TEXT_PROSE_MODALITIES.has(modality)) {
-    return { packId: defaultPackForModality(modality), source: "auto-modality" };
-  }
-  if (pocketModelReady && String(text || "").trim().length >= 20) {
-    try {
-      const routed = predictPackWithPocketRouter(text);
-      if (routed?.recommendedPack && PACKS_BY_ID[routed.recommendedPack]) {
-        return {
-          packId: routed.recommendedPack,
-          source: "auto-router",
-          confidence: routed.confidence || 0,
-        };
-      }
-    } catch {
-      // fallback to default modality pack
-    }
-  }
-  return { packId: defaultPackForModality(modality || "markdown"), source: "auto-default" };
+function resolveWorkbenchPack(packSelection, modality) {
+  return packSelection && packSelection !== "auto" ? packSelection : defaultPackForModality(modality);
 }
 
 const PPTX_SKIP_PROSE_RULES = new Set(["unsourced-statistic", "unsourced-attribution"]);
@@ -1654,7 +1482,6 @@ function collectUnifiedOfflineAudit(text, { filename, modality, packId, pack, re
   return {
     findings: rawFindings,
     skipped: baseRes.skipped || [],
-    pocketMl: null,
     effectivePackId: packId,
   };
 }
@@ -1738,9 +1565,16 @@ function getLocalizedExemplar(rule, lang) {
   return rule.exemplar || null;
 }
 
+function rememberDraftBaseline() {
+  if (wbPlace !== "draft" || lastUploadedFile || baselineText || !currentText.trim()) return;
+  baselineText = currentText;
+  if (activeSpecimen?.id === "user-draft") activeSpecimen.bad = currentText;
+}
+
 function setViewMode(mode) {
   viewMode = binaryAuditResult ? "proof" : mode;
   const isProof = viewMode === "proof";
+  if (isProof) rememberDraftBaseline();
   const toggleBtn = document.getElementById("wb-toggle-edit-btn");
   if (toggleBtn) {
     const dict = I18N[currentLang] || I18N.zh;
@@ -1768,11 +1602,23 @@ function setMobileWbPane(pane) {
   }
 }
 
-function syncEditorTextareaHeight() {
-  const ta = document.getElementById("edit-textarea");
-  if (!ta || ta.hidden) return;
-  ta.style.height = "auto";
-  ta.style.height = `${Math.max(260, ta.scrollHeight)}px`;
+// Setting a selection alone can leave it offscreen in a wrapped draft.
+// Measure the prefix in the same type and width, without changing undo history.
+function selectInEditor(editor, { start, end }) {
+  editor.focus({ preventScroll: true });
+  editor.setSelectionRange(start, end);
+  if (editor.scrollHeight > editor.clientHeight) {
+    const probe = editor.cloneNode(false);
+    probe.removeAttribute("id");
+    probe.style.cssText = "position:absolute;visibility:hidden;min-height:0;height:0;overflow:hidden";
+    probe.style.width = editor.clientWidth + "px";
+    probe.value = editor.value.slice(0, start) + "\u200b";
+    editor.after(probe);
+    const offset = probe.scrollHeight;
+    probe.remove();
+    editor.scrollTop = offset - editor.clientHeight / 2;
+  }
+  editor.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 
 function snapshotCurrentToSlot() {
@@ -2093,6 +1939,7 @@ function restoreDraftSlotSnapshot(snap) {
   wbPlace = "draft";
   customRuleTitle = "user-draft";
   currentText = snap.text || "";
+  trackDraftEdits(currentText && currentText !== snap.uploadedOriginalText);
   baselineText = snap.baselineText || "";
   currentFilename = snap.filename || "my-draft.md";
   currentModality = snap.modality || "markdown";
@@ -2156,15 +2003,12 @@ function syncSourceTabsUi() {
 function switchToWorkbenchPlace(nextPlace, opts = {}) {
   const target = nextPlace === "draft" ? "draft" : "example";
   if (target === wbPlace && !opts.force) {
+    if (target === "draft" && binaryAuditResult) setMobileWbPane("sheet");
     if (target === "draft" && !binaryAuditResult) {
       setViewMode("edit");
       setMobileWbPane("sheet");
       renderWorkbench();
-      const ta = document.getElementById("edit-textarea");
-      if (ta) {
-        ta.focus();
-        syncEditorTextareaHeight();
-      }
+      document.getElementById("edit-textarea")?.focus();
     }
     return;
   }
@@ -2208,11 +2052,7 @@ function switchToWorkbenchPlace(nextPlace, opts = {}) {
     updateSpecimenRailSelection();
     renderWorkbench();
     if (shouldEdit) {
-      const ta = document.getElementById("edit-textarea");
-      if (ta) {
-        ta.focus();
-        syncEditorTextareaHeight();
-      }
+      document.getElementById("edit-textarea")?.focus();
     }
   } else {
     const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
@@ -2402,7 +2242,7 @@ function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = foc
 // ---------- Hero 3-State Proof Card Renderer ----------
 
 function renderHeroProof() {
-  const data = HERO_PROOF_BY_LANG[currentLang] || HERO_PROOF_BY_LANG.zh;
+  const data = HERO_PROOF_BY_LANG[currentLang];
   const stageEl = document.getElementById("hero-proof-stage");
   const fbEl = document.getElementById("hero-proof-feedback");
   if (!stageEl || !fbEl) return;
@@ -2411,6 +2251,9 @@ function renderHeroProof() {
   const text = data[heroProofState] || data.bad;
   const audit = auditText(text, { filename: data.filename, modality: data.modality, pack });
   stageEl.innerHTML = renderAnnotatedLine(text, 0, withUtf16Spans(text, audit.findings), -1);
+
+  // The preview is read-only. Interactive marks belong in the workbench.
+  stageEl.querySelectorAll("[tabindex]").forEach((el) => el.removeAttribute("tabindex"));
 
   if (heroProofState === "bad") {
     fbEl.innerHTML = `<ul class="hero-proof-notes">${data.badNotes
@@ -2453,16 +2296,13 @@ function setHeroProofState(nextState) {
 
 // ---------- Workbench Renderers ----------
 
-function homepageSpecimen() {
-  const data = HERO_PROOF_BY_LANG[currentLang] || HERO_PROOF_BY_LANG.zh;
-  return { ...data, id: "hero-proof", notes: { trap: data.trapVerdict, good: data.goodVerdict } };
+function homepageSpecimen(lang, label) {
+  const data = HERO_PROOF_BY_LANG[lang];
+  return { ...data, label, id: "hero-proof", notes: { trap: data.trapVerdict, good: data.goodVerdict } };
 }
 
 function getCustomSpecimenOptionLabel() {
   const isZh = currentLang === "zh";
-  if (customRuleTitle === "hero-proof") {
-    return isZh ? "首页样例" : "Homepage sample";
-  }
   if (customRuleTitle === "case-doc") {
     return isZh ? "来自案例：季度结算说明" : "Q4 settlement update";
   }
@@ -2485,7 +2325,7 @@ function renderSpecimenRail() {
   }
   list.forEach((sp) => {
     const packName = PACK_LABELS[currentLang]?.[sp.pack] || sp.pack;
-    opts.push(`<option value="${escapeHtml(sp.id)}">${escapeHtml(`${sp.num} ${sp.label} · ${packName}`)}</option>`);
+    opts.push(`<option value="${escapeHtml(sp.id)}">${escapeHtml(`${sp.label} · ${packName}`)}</option>`);
   });
   sel.innerHTML = opts.join("");
   if (customLabel) {
@@ -2506,8 +2346,8 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
   const effPackId =
     packIdSelection && packIdSelection !== "auto"
       ? packIdSelection
-      : resolveWorkbenchPack("auto", sp.bad || "", sp.modality || "markdown").packId;
-  const key = `${currentLang}|${sp.id}|${effPackId}|${regOverride || "auto"}|${pocketModelReady ? 1 : 0}|${(sp.bad || "").length}`;
+      : defaultPackForModality(sp.modality);
+  const key = `${currentLang}|${sp.id}|${effPackId}|${regOverride || "auto"}|${(sp.bad || "").length}`;
   if (versionCountCache.has(key)) {
     return versionCountCache.get(key);
   }
@@ -2550,25 +2390,12 @@ function formatVersionButtonHtml(label, stats) {
 function formatVersionAriaLabel(label, stats, isZh) {
   if (!stats) return label;
   if (stats.total === 0) {
-    return isZh ? `${label}：未命中规则` : `${label}: no matches`;
+    return isZh ? `${label} 0 处命中` : `${label} 0 matches`;
   }
   if (isZh) {
-    return `${label}：${stats.errors} 处硬伤，${stats.warnings} 条建议`;
+    return `${label} ${stats.total} 处命中，${stats.errors} 处硬伤，${stats.warnings} 条建议`;
   }
-  return `${label}: ${stats.errors} ${stats.errors === 1 ? "Defect" : "Defects"}, ${stats.warnings} ${stats.warnings === 1 ? "Suggestion" : "Suggestions"}`;
-}
-
-function buildRhythmCellHtml({ label, state, tone, pct, tip }) {
-  const stateCls = tone === "bad" ? " is-bad" : tone === "warn" ? " is-warn" : " is-good";
-  const fillCls = tone === "bad" ? " is-bad" : tone === "warn" ? " is-warn" : "";
-  const clamped = Math.max(6, Math.min(100, Math.round(pct)));
-  return `<div class="rhythm-cell" title="${escapeHtml(tip || "")}">
-    <div class="rhythm-cell-top">
-      <span class="rhythm-label">${escapeHtml(label)}</span>
-      <span class="rhythm-state${stateCls}">${escapeHtml(state)}</span>
-    </div>
-    <div class="rhythm-track" aria-hidden="true"><div class="rhythm-fill${fillCls}" style="width:${clamped}%;"></div></div>
-  </div>`;
+  return `${label} ${stats.total} (${stats.errors} ${stats.errors === 1 ? "Defect" : "Defects"}, ${stats.warnings} ${stats.warnings === 1 ? "Suggestion" : "Suggestions"})`;
 }
 
 const PATTERN_PROBE_META = {
@@ -2786,6 +2613,11 @@ function localizeFindingMatchForUi(matchStr, lang) {
 
 function localizeSkippedReasonForUi(reason, lang) {
   const s = String(reason || "");
+  if (/^Uninspectable PDF: Invalid PDF header/i.test(s)) {
+    return lang === "zh"
+      ? "找不到 PDF 文件头。请用原应用重新导出 PDF，再打开新文件检查。"
+      : "The PDF header is missing. Export a new PDF from the original app and check it again.";
+  }
   if (lang !== "zh" || !s) return s;
   if (s === "Encrypted PDF cannot be audited offline") {
     return "PDF 已加密，无法离线读取正文与排版，已跳过。";
@@ -2815,132 +2647,12 @@ function localizeSkippedReasonForUi(reason, lang) {
     } else if (/decompress|deflate|zip/i.test(detail)) {
       detail = "压缩数据损坏或无法解压";
     }
-    return `无法离线读取该${modLabel}文件：${detail}`;
+    return `无法读取 ${modLabel}，${detail}。`;
   }
   return s;
 }
 
-function renderVoiceMeter(text, modality, isBinary) {
-  const foldEl = document.getElementById("wb-rhythm-fold");
-  const briefEl = document.getElementById("wb-rhythm-brief");
-  const valuesEl = document.getElementById("voice-meter-values");
-  const subEl = document.getElementById("voice-meter-summary");
-  if (!valuesEl) return;
-  const isZh = currentLang === "zh";
-
-  if (isBinary || (modality !== "markdown" && modality !== "text") || !text || !text.trim()) {
-    if (foldEl) foldEl.hidden = true;
-    valuesEl.innerHTML = "";
-    return;
-  }
-
-  const p = analyzeTextProfile(text, { modality });
-  if (p.sentenceCount === 0) {
-    if (foldEl) foldEl.hidden = true;
-    valuesEl.innerHTML = "";
-    return;
-  }
-
-  if (foldEl) foldEl.hidden = false;
-
-  if (subEl) {
-    subEl.textContent = isZh
-      ? `共 ${p.sentenceCount} 句 · 平均句长 ${p.burstiness.meanLength} · 离线计算`
-      : `${p.sentenceCount} ${p.sentenceCount === 1 ? "sentence" : "sentences"} · avg length ${p.burstiness.meanLength} · offline`;
-  }
-
-  const cv = p.burstiness.cv;
-  let cadenceState;
-  let cadenceTone;
-  let cadencePct;
-  if (p.sentenceCount < 2) {
-    cadenceState = isZh ? "单句" : "1 sent";
-    cadenceTone = "warn";
-    cadencePct = 48;
-  } else if (cv >= 0.32) {
-    cadenceState = isZh ? "错落自然" : "Natural";
-    cadenceTone = "good";
-    cadencePct = Math.min(100, 55 + Math.round((cv - 0.32) * 110));
-  } else if (cv >= 0.22) {
-    cadenceState = isZh ? "偏平" : "Even";
-    cadenceTone = "warn";
-    cadencePct = 42;
-  } else {
-    cadenceState = isZh ? "句句等长" : "Monotone";
-    cadenceTone = "bad";
-    cadencePct = 20;
-  }
-
-  const conc = p.concreteness.per100Units;
-  const anchors = p.concreteness.anchorCount;
-  const detailTone = conc >= 3 ? "good" : conc >= 1.5 ? "warn" : "bad";
-  const detailState = isZh ? `${anchors} 处实据` : `${anchors} ${anchors === 1 ? "fact" : "facts"}`;
-  const detailPct = Math.min(100, Math.max(12, Math.round((conc / 6) * 100)));
-
-  const varietyPct = Math.round(p.lexical.mattr * 100);
-  const varietyTone = p.lexical.mattr >= 0.72 ? "good" : p.lexical.mattr >= 0.58 ? "warn" : "bad";
-  const varietyState = `${varietyPct}%`;
-
-  const semi = p.punctuation.maxSemicolonsInSentence;
-  const dash = p.punctuation.emDashPer300;
-  let punctTone = "good";
-  let punctState = isZh ? "克制" : "Clean";
-  let punctPct = 92;
-  if (semi >= 2 || dash > 7) {
-    punctTone = "bad";
-    punctState = semi >= 2 ? (isZh ? "排比分号" : `${semi} semicolons`) : isZh ? "破折号偏密" : "Dash-heavy";
-    punctPct = 26;
-  } else if (dash > 3.5) {
-    punctTone = "warn";
-    punctState = isZh ? "破折号略密" : "Dash watch";
-    punctPct = 55;
-  }
-
-  if (briefEl) {
-    const flags = [];
-    if (cadenceTone === "bad") flags.push(isZh ? "句长均一" : "monotone length");
-    if (punctTone !== "good") flags.push(punctState.toLowerCase ? (isZh ? punctState : punctState.toLowerCase()) : punctState);
-    flags.push(detailState);
-    if (flags.length === 1 && cadenceTone === "good" && punctTone === "good") {
-      briefEl.textContent = isZh ? `错落自然 · ${detailState}` : `natural cadence · ${detailState}`;
-    } else {
-      briefEl.textContent = flags.join(isZh ? " · " : " · ");
-    }
-  }
-
-  valuesEl.innerHTML = [
-    buildRhythmCellHtml({
-      label: isZh ? "句长起伏" : "Cadence",
-      state: cadenceState,
-      tone: cadenceTone,
-      pct: cadencePct,
-      tip: isZh ? "长短句交替越自然，越不容易读出机器匀速感" : "Varied short and long sentences read more naturally than uniform length",
-    }),
-    buildRhythmCellHtml({
-      label: isZh ? "具体细节" : "Details",
-      state: detailState,
-      tone: detailTone,
-      pct: detailPct,
-      tip: isZh ? "数字、时间、单位、代码或配置项等可核对锚点数量" : "Count of checkable numbers, dates, units, paths, and code tokens",
-    }),
-    buildRhythmCellHtml({
-      label: isZh ? "用词变化" : "Variety",
-      state: varietyState,
-      tone: varietyTone,
-      pct: varietyPct,
-      tip: isZh ? "滑动窗口内的词汇丰富度，防止同一套连接词反复打转" : "Sliding-window vocabulary variety across consecutive sentences",
-    }),
-    buildRhythmCellHtml({
-      label: isZh ? "标点克制" : "Punctuation",
-      state: punctState,
-      tone: punctTone,
-      pct: punctPct,
-      tip: isZh ? "检查单句多重分号排比与高频破折号插话" : "Watches for multi-semicolon pitch clauses and heavy em-dash habits",
-    }),
-  ].join("");
-}
-
-let lastRenderedAudit = { findings: [], skipped: [], pocketMl: null, packId: "business-brief" };
+let lastRenderedAudit = { findings: [], skipped: [], packId: "business-brief" };
 let lastUploadedPreviewDataUrl = null;
 
 function formatBytesShort(bytes) {
@@ -2950,71 +2662,61 @@ function formatBytesShort(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+// Keep the reported column on the link. Select a complete, otherwise empty
+// cross-reference when editing, so deleting it cannot leave a dangling "See."
+function editRange(f) {
+  const { start, end } = f.span;
+  if (f.ruleId !== "ui-dead-control" || !f.match?.startsWith("[")) return f.span;
+  const lead = currentText.slice(0, start)
+    .match(/(?:^|[。！？.!?\n])[ \t]*((?:详情见|详见|请参阅|参见|See\b|Refer to\b)[ \t]*)$/i);
+  const stop = currentText.slice(end).match(/^(?:。|\.(?=\s|$)|(?=[ \t]*(?:\n|$)))/);
+  if (!lead || !stop) return f.span;
+  return { start: start - lead[1].length, end: end + stop[0].length };
+}
+
+function findingCopy(f, rule) {
+  if (f.ruleId === "ui-dead-control" && f.match?.startsWith("[")) {
+    return currentLang === "zh"
+      ? { title: "链接缺少网址", hint: "把网址填进圆括号。暂无网址时，改写包含链接的整句话，避免留下“详情见。”这样的残句。" }
+      : { title: "Missing link destination", hint: "Put the URL in parentheses. If you don’t have one, revise the sentence so it still makes sense without the link." };
+  }
+  return {
+    title: getRuleUiTitle(f.ruleId),
+    hint: pickLocalizedField(rule?.deletionTest ?? f.deletionTest),
+  };
+}
+
 function buildAgentFixBrief() {
   const isZh = currentLang === "zh";
   const packId = lastResolvedPackInfo?.packId || currentPackId || "business-brief";
-  const packLabel = PACK_LABELS[currentLang]?.[packId] || packId;
-  const briefOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
-  const effectiveRules = resolveEffectivePack(packId, PACKS_BY_ID, briefOverrideCfg).rules || [];
-  const findings = lastRenderedAudit?.findings || [];
-  const coverageWarnings = lastRenderedAudit?.coverageWarnings || [];
-  const skipped = lastRenderedAudit?.skipped || [];
-
-  const lines = [];
-  if (isZh) {
-    lines.push(`请按以下 dislop 检查结果帮我修改 ${currentFilename || "这份稿件"}（场景包：${packLabel} / ${packId}）：`);
-    if (findings.length === 0 && coverageWarnings.length === 0 && skipped.length === 0) {
-      lines.push("- 当前未发现已知规则问题，请结合实际上下文确认事实与逻辑即可。");
-    } else {
-      findings.forEach((f, idx) => {
-        const title = getRuleUiTitle(f.ruleId, "zh");
-        const locRaw = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
-        const loc = localizeFindingLocationForUi(locRaw, "zh");
-        const sev = isDefectFinding(f) ? "硬伤" : "建议";
-        const ruleDef = effectiveRules.find((r) => r.id === f.ruleId);
-        const dt = pickLocalizedField(ruleDef?.deletionTest ?? f.deletionTest, "zh");
-        lines.push(`${idx + 1}. [${sev}] ${title} (${f.ruleId}) @ ${loc}`);
-        if (f.match) lines.push(`   命中：${localizeFindingMatchForUi(f.match, "zh")}`);
-        if (dt) lines.push(`   改法：${dt}`);
-      });
-      for (const s of skipped) {
-        lines.push(`- [跳过未查] ${s.file || currentFilename || "文件"}：${localizeSkippedReasonForUi(s.reason, "zh")}`);
-      }
-      for (const cw of coverageWarnings) {
-        const pList = Array.isArray(cw.pages) && cw.pages.length ? `第 ${cw.pages.join(", ")} 页` : "部分页面";
-        lines.push(`- [覆盖提示] ${pList}离线未提取出可选文字，请直接目视复核。`);
-      }
-    }
-    if (!binaryAuditResult && currentText.trim()) {
-      lines.push("", "原文：", "```", currentText.slice(0, 6000), "```");
-    }
-    lines.push("", "要求：改掉上述问题，保留原稿所有真实数字、日期、路径与限定词；不要换成“不是……而是……”反转口号或对称分号套话。");
-  } else {
-    lines.push(`Please revise ${currentFilename || "this draft"} based on these dislop findings (pack: ${packLabel} / ${packId}):`);
-    if (findings.length === 0 && coverageWarnings.length === 0 && skipped.length === 0) {
-      lines.push("- No known patterns found; double-check facts and tone in context.");
-    } else {
-      findings.forEach((f, idx) => {
-        const title = getRuleUiTitle(f.ruleId, "en");
-        const loc = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
-        const sev = isDefectFinding(f) ? "Defect" : "Suggestion";
-        const ruleDef = effectiveRules.find((r) => r.id === f.ruleId);
-        const dt = pickLocalizedField(ruleDef?.deletionTest ?? f.deletionTest, "en");
-        lines.push(`${idx + 1}. [${sev}] ${title} (${f.ruleId}) @ ${loc}`);
-        if (f.match) lines.push(`   Match: ${f.match}`);
-        if (dt) lines.push(`   Check: ${dt}`);
-      });
-      for (const s of skipped) {
-        lines.push(`- [Skipped] ${s.file || currentFilename || "file"}: ${s.reason}`);
-      }
-      for (const cw of coverageWarnings) {
-        lines.push(`- [Coverage] ${cw.message}`);
-      }
-    }
-    if (!binaryAuditResult && currentText.trim()) {
-      lines.push("", "Draft:", "```", currentText.slice(0, 6000), "```");
-    }
-    lines.push("", "Constraints: keep every number, date, qualifier, and path intact; do not swap clichés for 'Not X, but Y' slogans or 3-part semicolon pitches.");
+  const rules = resolveEffectivePack(packId, PACKS_BY_ID).rules;
+  const { findings = [], skipped = [], coverageWarnings = [] } = lastRenderedAudit || {};
+  const lines = [
+    isZh
+      ? `请对照原文件 ${currentFilename} 核实以下批注。没有原稿时，只说明需要核实的地方。`
+      : `Check these notes against the original ${currentFilename}. If it is unavailable, list what needs checking.`,
+    isZh
+      ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
+      : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.",
+  ];
+  if (!findings.length && !coverageWarnings.length && !skipped.length) {
+    lines.push(isZh ? "本地规则未命中。" : "No matches in the local check.");
+  }
+  for (const f of findings) {
+    const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
+    const loc = localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang);
+    const level = isDefectFinding(f) ? (isZh ? "硬伤" : "Defect") : (isZh ? "建议" : "Suggestion");
+    lines.push(`- [${level}] ${loc} ${title} (${f.ruleId})`);
+    if (hint) lines.push(`  ${hint}`);
+  }
+  for (const item of skipped) {
+    lines.push(`- [${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
+  }
+  for (const warning of coverageWarnings) {
+    const pages = warning.pages?.join(", ");
+    lines.push(isZh
+      ? `- [未查完] ${pages ? `第 ${pages} 页` : "部分页面"}无法提取文字，请打开原件核对。`
+      : `- [Coverage] ${warning.message}`);
   }
   return lines.join("\n");
 }
@@ -3089,11 +2791,11 @@ function renderBinarySummaryCard(binRes) {
   box.hidden = false;
   box.innerHTML = `
     <div class="binary-summary-head">
-      <strong>${isZh ? "本地文件离线体检（当前标签页内存解析 · 0 上传）" : "Offline local file inspection (parsed in browser memory · 0 uploads)"}</strong>
+      <strong>${isZh ? "本地文件检查" : "Local file check"}</strong>
       <span class="binary-readonly-note">${
         isZh
-          ? "二进制文件只读检查；顶部「编辑原文」与下方云端按钮仅对文本或网页草稿可用。"
-          : "Read-only offline inspection; Edit text and Cloud AI buttons apply only to text or markup drafts."
+          ? "原文件没有改动。请在原应用里修改，再打开文件复查。"
+          : "Your file is unchanged. Edit it in the original app and reopen it to check again."
       }</span>
     </div>
     ${previewHtml}
@@ -3108,9 +2810,7 @@ function renderWorkbench(opts = {}) {
   const dict = I18N[currentLang] || I18N.zh;
   syncSourceTabsUi();
 
-  const packInfo = binaryAuditResult
-    ? { packId: currentPackId === "auto" ? defaultPackForModality(currentModality) : currentPackId, source: currentPackId === "auto" ? "auto-modality" : "manual" }
-    : resolveWorkbenchPack(currentPackId, currentText, currentModality);
+  const packInfo = { packId: resolveWorkbenchPack(currentPackId, currentModality) };
   lastResolvedPackInfo = packInfo;
   const wbOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
   const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID, wbOverrideCfg);
@@ -3132,8 +2832,7 @@ function renderWorkbench(opts = {}) {
   const findings = auditRes.findings || [];
   const skipped = auditRes.skipped || [];
   const coverageWarnings = auditRes.coverageWarnings || [];
-  const pocketMl = auditRes.pocketMl || null;
-  lastRenderedAudit = { findings, skipped, coverageWarnings, pocketMl, packId: packInfo.packId };
+  lastRenderedAudit = { findings, skipped, coverageWarnings, packId: packInfo.packId };
   if (focusedFindingIdx >= findings.length) {
     focusedFindingIdx = -1;
   }
@@ -3175,7 +2874,7 @@ function renderWorkbench(opts = {}) {
   proofView.classList.toggle("is-code", isCodeMod);
   editArea.classList.toggle("is-code", isCodeMod);
   if (editHintEl) {
-    editHintEl.hidden = !(viewMode === "edit" && !binaryAuditResult);
+    editHintEl.hidden = viewMode !== "edit" || !currentText.trim() || Boolean(binaryAuditResult);
   }
   if (mobSheetBtn) {
     mobSheetBtn.textContent = binaryAuditResult ? dict["wb.mobFile"] : dict["wb.mobText"];
@@ -3189,12 +2888,7 @@ function renderWorkbench(opts = {}) {
     clearDraftBtn.hidden = !(wbPlace === "draft" && (Boolean(binaryAuditResult) || Boolean(currentText.trim())));
   }
   if (docPackEl) {
-    const isAuto = currentPackId === "auto";
-    docPackEl.textContent = isAuto
-      ? isZh
-        ? `自动 → ${packLabelText}`
-        : `Auto → ${packLabelText}`
-      : packLabelText;
+    docPackEl.textContent = packLabelText;
   }
   if (docStatsEl) {
     if (binaryAuditResult) {
@@ -3291,12 +2985,14 @@ function renderWorkbench(opts = {}) {
 
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
   const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
-  if (copyAgentBtn) copyAgentBtn.disabled = isEmptySheet;
+  if (copyAgentBtn) copyAgentBtn.hidden = isEmptySheet;
 
   if (mobileCountsEl) {
-    mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0);
-    mobileCountsEl.classList.toggle("is-has-warn", errorsCount === 0 && queriesCount > 0);
-    mobileCountsEl.textContent = isEmptySheet ? "0" : String(findings.length);
+    const partial = skipped.length > 0 || coverageWarnings.length > 0;
+    mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0 || partial);
+    mobileCountsEl.classList.toggle("is-has-warn", !partial && errorsCount === 0 && queriesCount > 0);
+    mobileCountsEl.hidden = isEmptySheet;
+    mobileCountsEl.textContent = partial ? (isZh ? "未查完" : "Incomplete") : String(findings.length);
   }
 
   if (isEmptySheet) {
@@ -3305,7 +3001,7 @@ function renderWorkbench(opts = {}) {
     const covLabel =
       skipped.length > 0
         ? isZh
-          ? `未完成完整检查 · ${skipped.length} 项跳过`
+          ? `检查未完成 · 跳过 ${skipped.length} 项`
           : `Incomplete scan · ${skipped.length} skipped`
         : isZh
           ? "仅检查了部分内容 · 请人工复核"
@@ -3320,13 +3016,6 @@ function renderWorkbench(opts = {}) {
       `<span class="wb-count-item"><span class="swatch-line swatch-error"></span>${escapeHtml(errText)}</span>` +
       `<span class="wb-count-sep">·</span>` +
       `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(warnText)}</span>`;
-  }
-
-  renderVoiceMeter(currentText, currentModality, Boolean(binaryAuditResult));
-  const rhythmFold = document.getElementById("wb-rhythm-fold");
-  if (rhythmFold && rhythmFoldAutoOpened) {
-    rhythmFold.open = false;
-    rhythmFoldAutoOpened = false;
   }
 
   // Render Binary Card, Proof Sheet, or Edit Mode
@@ -3351,7 +3040,6 @@ function renderWorkbench(opts = {}) {
     if (!opts.preserveEditorFocus && editArea.value !== currentText) {
       editArea.value = currentText;
     }
-    syncEditorTextareaHeight();
   } else {
     renderBinarySummaryCard(null);
     proofView.hidden = false;
@@ -3450,15 +3138,15 @@ function renderWorkbench(opts = {}) {
   if (noMatches) {
     const cleanMsg = isEmptySheet
       ? isZh
-        ? "边输入或粘贴正文，这里会实时列出检查结果；也可以直接拖入本地文档或图片。"
-        : "Issues show up here live as you type or paste. You can also drop a local document or image onto the sheet."
+        ? "输入正文后，这里会列出问题。点一条批注即可回到原文修改。"
+        : "Issues appear as you type. Open a note to edit the marked text."
       : wbPlace === "example" && activeSpecimen?.id === "clean-nearmiss" && exampleVersion === "bad"
         ? isZh
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
           : "Delve is the name of a debugger. The tapestry is an object in the collection. The last sentence points to the file that needs fixing."
         : isZh
-          ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
-          : "No known patterns found by local rules (offline checks target known defects and clichés).";
+          ? "本地规则未命中。请对照原稿核实数字、期限和例外。"
+          : "No matches. Check figures, deadlines and exceptions against the source.";
     const noteClass = isEmptySheet ? " is-empty-draft" : sampleNote ? " is-sample" : "";
     cards.push(`<div class="clean-sheet-msg${noteClass}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
@@ -3467,10 +3155,11 @@ function renderWorkbench(opts = {}) {
     const isErr = isDefectFinding(f);
     const isExpanded = orderedFindingEntries.length === 1 || idx === expandedFindingIdx || idx === focusedFindingIdx;
     const ruleDef = (pack.rules || []).find((r) => r.id === f.ruleId);
-    const plainTitle = getRuleUiTitle(f.ruleId, currentLang);
+    const { title: plainTitle, hint: dt } = findingCopy(f, ruleDef);
     const msg = pickLocalizedField(ruleDef?.message ?? f.message, currentLang);
-    const dt = pickLocalizedField(ruleDef?.deletionTest ?? f.deletionTest, currentLang);
-    const ex = ruleDef ? getLocalizedExemplar(ruleDef, currentLang) : f.exemplar;
+    const ex = f.ruleId === "ui-dead-control" && f.match?.startsWith("[")
+      ? null
+      : ruleDef ? getLocalizedExemplar(ruleDef, currentLang) : f.exemplar;
     const locRaw = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
     const loc = localizeFindingLocationForUi(locRaw, currentLang);
     const excerpt = localizeFindingMatchForUi(f.match || "", currentLang);
@@ -3494,16 +3183,9 @@ function renderWorkbench(opts = {}) {
 
     const actionButtons = [];
     if (!binaryAuditResult && f.span) {
-      if (f.ruleId === "chatbot-artifact") {
-        actionButtons.push(
-          `<button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-quick-strip="${idx}">${
-            isZh ? "删掉这句寒暄" : "Strip wrapper"
-          }</button>`
-        );
-      }
       actionButtons.push(
         `<button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-jump-edit="${idx}">${
-          isZh ? "修改这段" : "Edit span"
+          isZh ? "修改这段" : "Edit text"
         }</button>`
       );
       actionButtons.push(
@@ -3550,51 +3232,17 @@ function renderWorkbench(opts = {}) {
 
   notesEl.innerHTML = cards.join("");
 
-  notesEl.querySelectorAll("[data-quick-strip]").forEach((btn) => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const idx = Number(btn.getAttribute("data-quick-strip"));
-      const f = findings[idx];
-      if (!f?.span) return;
-      uploadSeq += 1;
-      clearWorkbenchTransientPanels();
-      let s = f.span.start;
-      let e = f.span.end;
-      while (e < currentText.length && /[：:！!。.，,\s]/.test(currentText[e])) {
-        if (currentText[e] === "\n") {
-          e += 1;
-          break;
-        }
-        e += 1;
-      }
-      currentText = (currentText.slice(0, s) + currentText.slice(e)).replace(/^\n+/, "");
-      if (wbPlace === "example") {
-        exampleVersion = "edited";
-      } else {
-        clearShareHashFromUrlIfPresent();
-      }
-      focusedFindingIdx = -1;
-      expandedFindingIdx = -1;
-      renderWorkbench();
-    });
-  });
-
   notesEl.querySelectorAll("[data-jump-edit]").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       const idx = Number(btn.getAttribute("data-jump-edit"));
       const f = findings[idx];
       if (!f?.span || binaryAuditResult) return;
+      rememberDraftBaseline();
       setMobileWbPane("sheet");
       setViewMode("edit");
       renderWorkbench();
-      editArea.focus();
-      syncEditorTextareaHeight();
-      try {
-        editArea.setSelectionRange(f.span.start, f.span.end);
-      } catch {
-        // ignore selection errors
-      }
+      selectInEditor(editArea, editRange(f));
     });
   });
 
@@ -3679,11 +3327,11 @@ function clearWorkbenchTransientPanels() {
 }
 
 function focusWorkbench() {
-  document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("workbench")?.scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth", block: "start" });
   document.getElementById("wb-heading")?.focus({ preventScroll: true });
 }
 
-function loadSpecimenById(specimenId, scroll = true) {
+function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
   const idx = list.findIndex((s) => s.id === specimenId);
   if (idx === -1) return;
@@ -3694,7 +3342,7 @@ function loadSpecimenById(specimenId, scroll = true) {
   uploadSeq += 1;
   clearWorkbenchTransientPanels();
   wbPlace = "example";
-  exampleVersion = "bad";
+  exampleVersion = version;
   binaryAuditResult = null;
   lastUploadedFile = null;
   lastUploadedBinaryBuffer = null;
@@ -3707,7 +3355,7 @@ function loadSpecimenById(specimenId, scroll = true) {
   currentFilename = sp.filename;
   currentModality = sp.modality;
   baselineText = sp.bad;
-  currentText = sp.bad;
+  currentText = sp[version];
   focusedFindingIdx = -1;
   expandedFindingIdx = -1;
   currentRegister = "auto";
@@ -4097,6 +3745,7 @@ function handleRuleHash() {
   const rulesFold = document.getElementById("rules-fold");
   if (hash === "#rules" && rulesFold) {
     rulesFold.open = true;
+    if (!document.getElementById("rules-tbody").children.length) renderRulesTable();
   }
   if (!hash.startsWith("#rule-")) {
     if (highlightedRuleId) {
@@ -4226,7 +3875,7 @@ async function decodeShareHash(hash) {
   return {
     pack: SHARE_ALLOWED_PACKS.has(parsed.p) ? parsed.p : "auto",
     modality: SHARE_ALLOWED_MODS.has(parsed.m) ? parsed.m : "markdown",
-    text: parsed.t,
+    text: parsed.t.replace(/\r\n?/g, "\n"),
   };
 }
 
@@ -4285,6 +3934,7 @@ async function applyShareHash(hash) {
     };
     baselineText = decoded.text;
     currentText = decoded.text;
+    trackDraftEdits(false);
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     const packSelect = document.getElementById("pack-select");
@@ -4312,7 +3962,7 @@ async function applyShareHash(hash) {
           : "Loaded shared draft locally in this tab. Text stays in the URL hash and is not stored on our server."
       );
     }
-    document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("workbench")?.scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth", block: "start" });
   } catch {
     showShareBanner(
       currentLang === "zh"
@@ -4363,7 +4013,7 @@ function selectSnippetTab(tabBtn, moveFocus = false) {
 
 function renderSnippet() {
   const map = SNIPPETS_BY_LANG[currentLang] || SNIPPETS_BY_LANG.zh;
-  document.getElementById("snippet-code").textContent = map[activeSnippet] || map.prompt;
+  document.getElementById("snippet-code").textContent = map[activeSnippet] || map.cli;
 }
 
 async function copyTextWithFeedback(btn, text) {
@@ -4410,16 +4060,17 @@ async function copyTextWithFeedback(btn, text) {
     copyTimers.delete(btn);
   }, 1200);
   copyTimers.set(btn, timer);
+  return copied;
 }
 
 function updateThemeToggleLabel() {
   const btn = document.getElementById("theme-toggle");
   const dict = I18N[currentLang] || I18N.zh;
   btn.textContent = currentTheme === "dark" ? dict["theme.light"] : dict["theme.dark"];
-  btn.setAttribute("aria-label", currentLang === "zh" ? "切换浅色/深色主题" : "Toggle color theme");
+  btn.setAttribute("aria-label", currentLang === "zh" ? `切换到${btn.textContent}模式` : `${btn.textContent} mode`);
 }
 
-function applyI18n(isUserSwitch = false) {
+function applyI18n() {
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
   const dict = I18N[currentLang] || I18N.zh;
   if (dict["page.title"]) document.title = dict["page.title"];
@@ -4431,15 +4082,6 @@ function applyI18n(isUserSwitch = false) {
   // Update struck opener text safely without touching the sibling SVG path
   const strikeEl = document.getElementById("hero-strike-text");
   if (strikeEl) strikeEl.textContent = dict["lead.strike"];
-
-  for (const video of document.querySelectorAll("#demos video")) {
-    const card = video.closest("[data-demo-card]");
-    const base = siteAssetUrl(`assets/demos/${card.dataset.demoCard}-${currentLang}-v3`);
-    if (video.getAttribute("src") !== base + ".mp4") {
-      video.poster = base + "-poster.png";
-      video.src = base + ".mp4";
-    }
-  }
 
   // Footer agent hint with link
   const agentHintEl = document.querySelector("[data-i18n='footer.agentHint']");
@@ -4480,8 +4122,6 @@ function applyI18n(isUserSwitch = false) {
   const roadmapHref = currentLang === "zh" ? siteAssetUrl("roadmap.zh-CN.md") : siteAssetUrl("roadmap.md");
   const roadmapLink = document.getElementById("footer-roadmap-link");
   if (roadmapLink) roadmapLink.href = roadmapHref;
-  const shareRoadmapLink = document.getElementById("share-roadmap-link");
-  if (shareRoadmapLink) shareRoadmapLink.href = roadmapHref;
 
   const searchEl = document.getElementById("rule-search");
   if (searchEl) {
@@ -4492,8 +4132,8 @@ function applyI18n(isUserSwitch = false) {
   if (editAreaEl) {
     editAreaEl.placeholder =
       currentLang === "zh"
-        ? "在这里粘贴或输入草稿，也可以把 Markdown、网页、SVG、Word、PPT、PDF 或图片拖进稿纸。"
-        : "Paste or type your draft here. You can also drop a Markdown, HTML, SVG, Word, PowerPoint, PDF, or image file onto this sheet.";
+        ? "在这里输入或粘贴草稿，也可以拖入文件。"
+        : "Type or paste a draft here, or drop a file.";
     editAreaEl.setAttribute("aria-label", currentLang === "zh" ? "草稿文本编辑器" : "Draft text editor");
   }
   const mainNavEl = document.querySelector("nav.nav-links");
@@ -4503,10 +4143,6 @@ function applyI18n(isUserSwitch = false) {
   const demoTablistEl = document.querySelector('#demos [role="tablist"]');
   if (demoTablistEl) {
     demoTablistEl.setAttribute("aria-label", currentLang === "zh" ? "选择演示场景" : "Choose a demo scene");
-  }
-  const langToggleBtn = document.getElementById("lang-toggle");
-  if (langToggleBtn) {
-    langToggleBtn.setAttribute("lang", currentLang === "zh" ? "en" : "zh-CN");
   }
   const tokEmailEl = document.getElementById("token-email-input");
   if (tokEmailEl) {
@@ -4541,35 +4177,6 @@ function applyI18n(isUserSwitch = false) {
         : "Paste 1-3 paragraphs you wrote, separated by blank lines...";
   }
 
-  const langBtn = document.getElementById("lang-toggle");
-  langBtn.textContent = currentLang === "zh" ? "EN" : "中文";
-  langBtn.setAttribute("aria-label", currentLang === "zh" ? "Switch to English" : "切换为中文");
-
-  // Swap built-in specimen to native language if user is in Example mode and has not edited it
-  if (isUserSwitch && wbPlace === "example" && !customRuleTitle && exampleVersion !== "edited") {
-    const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
-    const nextSp = nextList[activeSpecimenIdx] || nextList[0];
-    activeSpecimen = nextSp;
-    currentPackId = nextSp.pack;
-    currentFilename = nextSp.filename;
-    currentModality = nextSp.modality;
-    baselineText = nextSp.bad;
-    currentText =
-      exampleVersion === "good" && typeof nextSp.good === "string"
-        ? nextSp.good
-        : exampleVersion === "trap" && typeof nextSp.trap === "string"
-          ? nextSp.trap
-          : nextSp.bad;
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    const packSel = document.getElementById("pack-select");
-    if (packSel) packSel.value = nextSp.pack;
-  }
-
-  if (isUserSwitch) {
-    safeSetStorage("dislop-lang", currentLang);
-    clearWorkbenchTransientPanels();
-  }
 
   updateThemeToggleLabel();
   renderHeroProof();
@@ -4577,9 +4184,14 @@ function applyI18n(isUserSwitch = false) {
   renderSpecimenRail();
   renderWorkbench();
   renderSnippet();
-  renderRulesTable();
+  const rules = document.getElementById("rules-fold");
+  const populateRules = () => {
+    if (rules.open && !document.getElementById("rules-tbody").children.length) renderRulesTable();
+  };
+  rules.addEventListener("toggle", populateRules);
+  populateRules();
   renderCloudAccountState();
-  renderSavedVoiceState(Boolean(isUserSwitch));
+  renderSavedVoiceState();
   syncAiButtonsForBinary();
   document.documentElement.removeAttribute("data-lang-hydrating");
 }
@@ -5245,6 +4857,7 @@ function bindOAuthLinkPersistence(linkEl, getActionFn) {
         const ok = typeof window.confirm === "function" ? window.confirm(msg) : false;
         if (!ok) return;
       }
+      trackDraftEdits(false);
       window.location.assign(href);
     });
   });
@@ -5382,7 +4995,10 @@ async function consumePendingWorkbenchIntent() {
     const vsInput = document.getElementById("voice-samples-input");
     const voiceDrawer = document.getElementById("voice-drawer");
     if (vsInput) vsInput.value = intent.voiceSamples;
-    if (voiceDrawer) voiceDrawer.open = true;
+    if (voiceDrawer) {
+      voiceDrawer.open = true;
+      voiceDrawer.closest(".wb-optional")?.setAttribute("open", "");
+    }
     restoredVoiceSamples = true;
   }
 
@@ -5400,7 +5016,7 @@ async function consumePendingWorkbenchIntent() {
       return true;
     }
     if (restoredActiveView) {
-      document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("workbench")?.scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth", block: "start" });
       pendingCloudAction = intent.action;
       startPendingCloudContinuation();
       return true;
@@ -5613,6 +5229,7 @@ async function startBillingCheckout(planKey = "pro", { seats = 2, triggerBtn = n
       const ok = typeof window.confirm === "function" ? window.confirm(warnMsg) : false;
       if (!ok) return;
     }
+    trackDraftEdits(false);
     window.location.assign(data.url);
   } catch (err) {
     if (outBox) {
@@ -5655,6 +5272,7 @@ async function openBillingPortal(triggerBtn = null) {
       const ok = typeof window.confirm === "function" ? window.confirm(warnMsg) : false;
       if (!ok) return;
     }
+    trackDraftEdits(false);
     window.location.assign(data.url);
   } catch (err) {
     if (outBox) {
@@ -7905,7 +7523,7 @@ async function runCloudAction(kind) {
   const sourceSnapshot = currentText;
   const effectiveCloudPackId =
     !currentPackId || currentPackId === "auto"
-      ? resolveWorkbenchPack("auto", sourceSnapshot, currentModality || "markdown").packId
+      ? defaultPackForModality(currentModality)
       : currentPackId;
   const localPack = resolveEffectivePack(effectiveCloudPackId || "business-brief", PACKS_BY_ID);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
@@ -8031,7 +7649,7 @@ async function runCloudAction(kind) {
       });
     } else {
       cachedHubData.usage = null;
-      const revised = String(data.revised || "");
+      const revised = String(data.revised || "").replace(/\r\n?/g, "\n");
       const localAfterCount = (auditText(revised, { filename: currentFilename || "draft.md", modality: currentModality || "markdown", pack: localPack }).findings || []).length;
       const hasNumDiff = Boolean(data.numericDiff && Array.isArray(data.numericDiff.missing) && Array.isArray(data.numericDiff.added));
       const numDelta = hasNumDiff ? data.numericDiff.missing.length + data.numericDiff.added.length : null;
@@ -8065,6 +7683,7 @@ async function runCloudAction(kind) {
         if (reqId !== aiReqSeq || currentText !== sourceSnapshot) return;
         preRewriteDraft = sourceSnapshot;
         currentText = revised;
+        if (wbPlace === "draft") trackDraftEdits(currentText !== uploadedOriginalText);
         if (wbPlace === "example") exampleVersion = "edited";
         const editEl = document.getElementById("edit-textarea");
         if (editEl) editEl.value = revised;
@@ -8348,6 +7967,8 @@ function initDemoStage() {
     });
     grid.querySelectorAll("[data-demo-card]").forEach((card) => {
       const active = card.getAttribute("data-demo-card") === slug;
+      const video = card.querySelector("video[data-poster]");
+      if (active && video && !video.poster) video.poster = video.dataset.poster;
       card.hidden = !active;
       card.classList.toggle("is-active-demo", active);
     });
@@ -8413,7 +8034,7 @@ function registerWebMcpTools() {
         const input = String(args?.text || "");
         const filename = String(args?.filename || "draft.md");
         const modality = detectModality(filename, input);
-        const packInfo = resolveWorkbenchPack(String(args?.pack || "auto"), input, modality);
+        const packInfo = { packId: resolveWorkbenchPack(args?.pack, modality) };
         const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID);
         const res = collectUnifiedOfflineAudit(input, { filename, modality, packId: packInfo.packId, pack });
         return {
@@ -8436,6 +8057,17 @@ function registerWebMcpTools() {
   }
 }
 
+// Protect in-memory edits without writing a private draft to persistent storage.
+function warnAboutUncopiedDraft(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function trackDraftEdits(changed) {
+  if (changed) window.addEventListener("beforeunload", warnAboutUncopiedDraft);
+  else window.removeEventListener("beforeunload", warnAboutUncopiedDraft);
+}
+
 function init() {
   registerWebMcpTools();
   const savedTheme = safeGetStorage("dislop-theme");
@@ -8448,28 +8080,13 @@ function init() {
     applyTheme(next);
   });
 
-  document.getElementById("lang-toggle").addEventListener("click", () => {
-    const nextLang = currentLang === "zh" ? "en" : "zh";
+  document.getElementById("lang-toggle").addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     snapshotCurrentToSlot();
-    const hreflang = nextLang === "zh" ? "zh-Hans" : "en";
-    const altEl = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
-    let targetPath = nextLang === "zh" ? siteAssetUrl("zh/") : SITE_ROOT_PATH;
-    if (altEl?.getAttribute("href")) {
-      try {
-        targetPath = new URL(altEl.getAttribute("href"), window.location.href).pathname || targetPath;
-      } catch {
-        // keep fallback targetPath
-      }
-    }
-    if (window.location.pathname === targetPath) {
-      safeSetStorage("dislop-lang", nextLang);
-      currentLang = nextLang;
-      applyI18n(true);
-      return;
-    }
-
+    const targetPath = event.currentTarget.pathname || siteAssetUrl(currentLang === "zh" ? "" : "zh/");
     const peerParams = new URLSearchParams(window.location.search || "");
-    if (peerParams.has("lang")) peerParams.set("lang", nextLang);
+    peerParams.delete("lang");
     const peerQs = peerParams.toString();
     const destUrl = `${targetPath}${peerQs ? `?${peerQs}` : ""}${window.location.hash || ""}`;
 
@@ -8506,7 +8123,7 @@ function init() {
     });
 
     if (!needsPersist) {
-      safeSetStorage("dislop-lang", nextLang);
+      trackDraftEdits(false);
       window.location.assign(destUrl);
       return;
     }
@@ -8543,7 +8160,7 @@ function init() {
           return;
         }
       }
-      safeSetStorage("dislop-lang", nextLang);
+      trackDraftEdits(false);
       window.location.assign(destUrl);
     };
 
@@ -8579,7 +8196,15 @@ function init() {
     })();
   });
 
-  // Hero 2-state Proof Card tabs (roving tabindex + arrow keys)
+  // Example versions use roving focus and arrow keys.
+  const preview = document.getElementById("hero-example");
+  if (preview) {
+    const stacked = window.matchMedia("(max-width: 960px)");
+    const syncPreview = () => { preview.open = !stacked.matches; };
+    syncPreview();
+    stacked.addEventListener("change", syncPreview);
+  }
+
   const heroTabsRail = document.getElementById("hero-proof-tabs");
   const heroTabs = heroTabsRail ? Array.from(heroTabsRail.querySelectorAll("[data-hero-state]")) : [];
   heroTabs.forEach((btn) => {
@@ -8607,38 +8232,20 @@ function init() {
 
   initDemoStage();
 
-  document.getElementById("hero-open-wb")?.addEventListener("click", () => {
-    if (wbPlace === "draft") {
-      snapshotCurrentToSlot();
-    }
-    const data = homepageSpecimen();
-    uploadSeq += 1;
-    clearWorkbenchTransientPanels();
-    wbPlace = "example";
-    exampleVersion = heroProofState === "good" ? "good" : heroProofState === "trap" ? "trap" : "bad";
-    lastUploadedFile = null;
-    lastUploadedBinaryBuffer = null;
-    uploadedOriginalText = null;
-    lastUploadedPreviewDataUrl = null;
-    binaryAuditResult = null;
-    customRuleTitle = "hero-proof";
-    activeSpecimen = data;
-    currentPackId = data.pack;
-    currentRegister = "auto";
-    currentFilename = data.filename;
-    currentModality = data.modality;
-    baselineText = data.bad;
-    currentText = data[heroProofState] || data.bad;
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    const packSel = document.getElementById("pack-select");
-    if (packSel) packSel.value = data.pack;
-    const regSel = document.getElementById("register-select");
-    if (regSel) regSel.value = "auto";
-    setViewMode("proof");
-    setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
-    renderWorkbench();
+  document.getElementById("hero-open-wb")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    loadSpecimenById("hero-proof", true, heroProofState);
+  });
+
+  document.getElementById("hero-draft")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    switchToWorkbenchPlace("draft", { focusEditor: true });
+    if (binaryAuditResult) focusWorkbench();
+    else document.getElementById("workbench").scrollIntoView({ block: "start", behavior: "instant" });
+  });
+
+  document.getElementById("hero-file")?.addEventListener("click", () => {
+    document.getElementById("file-picker").click();
   });
 
   document.getElementById("wb-src-example")?.addEventListener("click", () => {
@@ -8689,22 +8296,12 @@ function init() {
   document.getElementById("wb-toggle-edit-btn")?.addEventListener("click", () => {
     if (binaryAuditResult) return;
     if (viewMode === "edit") {
-      if (wbPlace === "draft" && !baselineText && currentText.trim()) {
-        baselineText = currentText;
-        if (activeSpecimen && activeSpecimen.id === "user-draft") {
-          activeSpecimen.bad = currentText;
-        }
-      }
       setViewMode("proof");
       renderWorkbench();
     } else {
       setViewMode("edit");
       renderWorkbench();
-      const ta = document.getElementById("edit-textarea");
-      if (ta) {
-        ta.focus();
-        syncEditorTextareaHeight();
-      }
+      document.getElementById("edit-textarea")?.focus();
     }
   });
 
@@ -8716,16 +8313,7 @@ function init() {
     const lineStart = row ? Number(row.getAttribute("data-line-start")) || 0 : 0;
     setViewMode("edit");
     renderWorkbench();
-    const ta = document.getElementById("edit-textarea");
-    if (ta) {
-      ta.focus();
-      syncEditorTextareaHeight();
-      try {
-        ta.setSelectionRange(lineStart, lineStart);
-      } catch {
-        // ignore selection errors
-      }
-    }
+    selectInEditor(document.getElementById("edit-textarea"), { start: lineStart, end: lineStart });
   });
 
   let isImeComposing = false;
@@ -8771,6 +8359,7 @@ function init() {
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
     currentText = e.target.value;
+    if (wbPlace === "draft") trackDraftEdits(currentText && currentText !== uploadedOriginalText);
     if (wbPlace === "example") {
       exampleVersion = "edited";
     } else {
@@ -8783,7 +8372,6 @@ function init() {
         activeSpecimen.filename = currentFilename;
       }
     }
-    syncEditorTextareaHeight();
     if (isImeComposing) return;
     if (editAuditTimer) clearTimeout(editAuditTimer);
     editAuditTimer = setTimeout(flushLiveEditAudit, 120);
@@ -8796,12 +8384,6 @@ function init() {
       if (editAuditTimer) {
         clearTimeout(editAuditTimer);
         editAuditTimer = null;
-      }
-      if (wbPlace === "draft" && !baselineText && currentText.trim()) {
-        baselineText = currentText;
-        if (activeSpecimen && activeSpecimen.id === "user-draft") {
-          activeSpecimen.bad = currentText;
-        }
       }
       setViewMode("proof");
       renderWorkbench();
@@ -8857,6 +8439,7 @@ function init() {
     currentFilename = currentModality === "html" ? "my-draft.html" : "my-draft.md";
     baselineText = "";
     currentText = "";
+    trackDraftEdits(false);
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     activeSpecimen = {
@@ -8870,11 +8453,7 @@ function init() {
     };
     setViewMode("edit");
     renderWorkbench();
-    const ta = document.getElementById("edit-textarea");
-    if (ta) {
-      ta.focus();
-      syncEditorTextareaHeight();
-    }
+    document.getElementById("edit-textarea")?.focus();
     if (hadContent) {
       showUndoBanner(
         currentLang === "zh" ? "已清空当前草稿。" : "Cleared your draft.",
@@ -8890,6 +8469,7 @@ function init() {
         binaryAuditResult = null;
         baselineText = uploadedOriginalText;
         currentText = uploadedOriginalText;
+        trackDraftEdits(false);
         focusedFindingIdx = -1;
         expandedFindingIdx = -1;
         setViewMode("proof");
@@ -8901,6 +8481,7 @@ function init() {
     }
     if (wbPlace === "draft") {
       currentText = baselineText;
+      trackDraftEdits(Boolean(currentText));
       focusedFindingIdx = -1;
       expandedFindingIdx = -1;
       setViewMode(currentText.trim() ? "proof" : "edit");
@@ -9038,8 +8619,8 @@ function init() {
         };
         nextCurrentText = parsedPdf.encrypted
           ? currentLang === "zh"
-            ? `[PDF 已加密，无法读取内容，已诚实跳过：${file.name}]`
-            : `[Encrypted PDF skipped honestly: ${file.name}]`
+            ? `[PDF 已加密，无法读取内容，已跳过：${file.name}]`
+            : `[Skipped encrypted PDF: ${file.name}]`
           : currentLang === "zh"
             ? `[已在标签页内存检查本地 PDF：${file.name}（共 ${parsedPdf.pageCount} 页）]\n检出：${res.findings.length} 处`
             : `[Inspected local PDF in browser memory: ${file.name} (${parsedPdf.pageCount} pages)]\nFindings: ${res.findings.length}`;
@@ -9051,6 +8632,8 @@ function init() {
         } catch {
           throw new Error("File is not valid UTF-8 text");
         }
+        // The textarea normalizes line endings. Match its offsets for marks, edits and Reset.
+        text = text.replace(/\r\n?/g, "\n");
         nextOriginalText = text;
         nextBaselineText = text;
         nextCurrentText = text;
@@ -9094,6 +8677,7 @@ function init() {
     uploadedOriginalText = nextOriginalText;
     baselineText = nextBaselineText;
     currentText = nextCurrentText;
+    if (autoSelectPack) trackDraftEdits(false);
     activeSpecimen = {
       id: "user-draft",
       pack: currentPackId,
@@ -9125,6 +8709,7 @@ function init() {
     const appliedEl = document.getElementById("wb-applied-banner");
     if (appliedEl) appliedEl.hidden = true;
     await handleUploadedFile(file, true);
+    focusWorkbench();
   });
 
   // Drag-and-drop local files directly onto the workbench sheet (100% offline in RAM)
@@ -9249,7 +8834,9 @@ function init() {
 
   document.getElementById("btn-copy-draft")?.addEventListener("click", async (ev) => {
     if (binaryAuditResult || !currentText.trim()) return;
-    await copyTextWithFeedback(ev.currentTarget, currentText);
+    const copy = currentText;
+    const copied = await copyTextWithFeedback(ev.currentTarget, copy);
+    if (copied && wbPlace === "draft" && copy === currentText) trackDraftEdits(false);
   });
 
   document.getElementById("wb-share-link-btn")?.addEventListener("click", async (ev) => {
@@ -9259,11 +8846,14 @@ function init() {
       const token = await encodeShareHash(currentText, currentPackId, currentModality);
       const shareBase = currentLang === "zh" ? siteAssetUrl("zh/") : SITE_ROOT_PATH;
       const url = `${window.location.origin}${shareBase}#share=${token}`;
-      await copyTextWithFeedback(btn, url);
+      if (!(await copyTextWithFeedback(btn, url))) {
+        showShareBanner(currentLang === "zh" ? "无法复制链接，请检查剪贴板权限。" : "Could not copy the link. Check clipboard permissions.", true);
+        return;
+      }
       showShareBanner(
         currentLang === "zh"
-          ? "已复制离线分享链接：原文只保存在链接 # 后，不上传服务器；只有拿到链接的人看得到。"
-          : "Share link copied. Your text stays inside the # URL hash offline — nothing is uploaded or stored on our server."
+          ? "链接已复制。拿到链接的人都能读到全文，请勿分享私密稿件。"
+          : "Link copied. Anyone with the link can read the full draft. Keep private drafts out of shared links."
       );
     } catch (err) {
       const tooLong = err && err.message === "SHARE_TOO_LONG";
@@ -9281,6 +8871,7 @@ function init() {
   });
 
   document.getElementById("btn-copy-agent-brief")?.addEventListener("click", async (ev) => {
+    if (editAuditTimer) flushLiveEditAudit();
     await copyTextWithFeedback(ev.currentTarget, buildAgentFixBrief());
   });
 
@@ -9362,7 +8953,7 @@ function init() {
     if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) return;
     const wbEl = document.getElementById("workbench");
     if (!wbEl || !active || !wbEl.contains(active)) return;
-    const pasted = ev.clipboardData?.getData("text/plain");
+    const pasted = ev.clipboardData?.getData("text/plain").replace(/\r\n?/g, "\n");
     if (!pasted || !pasted.trim()) return;
     ev.preventDefault();
     if (wbPlace === "example") {
@@ -9396,6 +8987,7 @@ function init() {
     };
     baselineText = pasted;
     currentText = pasted;
+    trackDraftEdits(Boolean(currentText));
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     const packSel = document.getElementById("pack-select");
@@ -9555,6 +9147,7 @@ function init() {
         };
         baselineText = restoredSlot.baselineText;
         currentText = restoredSlot.text;
+        trackDraftEdits(currentText && currentText !== uploadedOriginalText);
         focusedFindingIdx = -1;
         expandedFindingIdx = -1;
         const packSel = document.getElementById("pack-select");
@@ -9564,6 +9157,7 @@ function init() {
       }
     }
     if (stashed.place === "example" && stashed.editedExample) {
+      setViewMode("proof");
       restoredFromLangSwitch = true;
       appliedAny = true;
       const exObj = stashed.editedExample;
@@ -9578,7 +9172,7 @@ function init() {
       } else {
         activeSpecimenIdx = exObj.activeSpecimenIdx ?? 0;
         customRuleTitle = exObj.customRuleTitle || null;
-        activeSpecimen = customRuleTitle === "hero-proof" ? homepageSpecimen() : nextList[activeSpecimenIdx] || nextList[0];
+        activeSpecimen = nextList[activeSpecimenIdx] || nextList[0];
         exampleVersion = nextVer;
         currentPackId =
           nextVer === "edited" && (PACKS_BY_ID[exObj.packId] || exObj.packId === "auto")
@@ -9629,7 +9223,7 @@ function init() {
     // ignore storage restore errors
   }
 
-  applyI18n(false);
+  applyI18n();
 
   try {
     const params = new URLSearchParams(window.location.search || "");
@@ -9829,14 +9423,6 @@ function init() {
   } else {
     handleWorkbenchHash();
   }
-  ensurePocketModelLoaded().then((loaded) => {
-    if (loaded) {
-      versionCountCache.clear();
-      if (!binaryAuditResult) {
-        renderWorkbench();
-      }
-    }
-  });
 }
 
 init();

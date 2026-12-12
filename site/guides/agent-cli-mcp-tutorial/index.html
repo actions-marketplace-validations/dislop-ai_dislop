@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions — dislop</title>
-  <meta name="description" content="How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.">
+  <title>Check AI drafts locally or in GitHub Actions — dislop</title>
+  <meta name="description" content="Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/agent-cli-mcp-tutorial/">
-  <meta property="og:title" content="Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions — dislop">
-  <meta property="og:description" content="How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png">
+  <meta property="og:title" content="Check AI drafts locally or in GitHub Actions — dislop">
+  <meta property="og:description" content="Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions — dislop">
-  <meta name="twitter:description" content="How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
+  <meta name="twitter:title" content="Check AI drafts locally or in GitHub Actions — dislop">
+  <meta name="twitter:description" content="Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/guides/agent-cli-mcp-tutorial/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/agent-cli-mcp-tutorial/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/agent-cli-mcp-tutorial/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/guides/agent-cli-mcp-tutorial/">
-  <script src="../../lang-init.js"></script>
+  <script src="../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=20261212">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,8 +39,8 @@
       "@type": "TechArticle",
       "@id": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
       "url": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
-      "headline": "Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions",
-      "description": "How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.",
+      "headline": "Check AI drafts locally or in GitHub Actions",
+      "description": "Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -54,15 +54,10 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png",
+      "image": "https://dislop.com/assets/og-card.png?v=20261212",
       "citation": [
         "https://agentskills.io/specification",
-        "https://llmstxt.org/",
-        "https://github.com/vale-cli/vale",
-        "https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md",
-        "https://www.coderabbit.ai/reports-guides",
-        "https://github.com/tldraw/tldraw/issues/7695",
-        "https://developers.google.com/tech-writing"
+        "https://llmstxt.org/"
       ]
     },
     {
@@ -93,26 +88,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Do I need both the pure-doc Skill and the CLI?",
+          "name": "Can I run dislop without an agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They solve different halves of the loop. The Markdown Skill prevents clichés while the agent drafts; the offline CLI deterministically checks finished Markdown, HTML, DOCX, and PPTX files afterward."
+            "text": "Yes. Run the CLI directly, or paste text into the browser workbench. Its local rules run in your tab and can differ from the CLI rules."
           }
         },
         {
           "@type": "Question",
-          "name": "Will adding dislop to CI fail on legacy documentation?",
+          "name": "Can an old issue fail a pull request?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons."
+            "text": "Yes. If you change the last line of a file, an unresolved error on the first line can still fail the check. The comparison selects whole files."
           }
         },
         {
           "@type": "Question",
-          "name": "Should confidential repositories use the Cloud MCP endpoint?",
+          "name": "Does a free MCP check upload my draft?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Keep confidential codebases and internal specs strictly on the open-source Markdown Skill and offline CLI, both of which run locally with zero outbound network calls."
+            "text": "A check on the hosted server sends the submitted text to dislop.com even when it costs zero credits. For private drafts, run the installed CLI with --no-llm in a local terminal."
           }
         }
       ]
@@ -144,7 +139,7 @@
         <a href="../../#cloud-token-box" class="ctrl-btn topbar-acct-btn" data-static-acct>Sign in</a>
         <a href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener" class="ctrl-btn gh-ctrl"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="gh-ctrl-label">GitHub ★</span></a>
         <a href="../../zh/guides/agent-cli-mcp-tutorial/" data-lang-switch="zh" class="ctrl-btn" aria-label="切换为中文">中文</a>
-        <button type="button" id="theme-toggle" class="ctrl-btn" aria-label="Toggle color theme">Dark</button>
+        <button type="button" id="theme-toggle" class="ctrl-btn" title="Toggle color theme">Dark</button>
       </div>
     </header>
 
@@ -156,99 +151,33 @@
 
       <article>
         <header>
-          <h1 class="lead-heading" style="max-width:30ch;">Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions</h1>
+          <h1 class="lead-heading" style="max-width:30ch;">Check AI drafts locally or in GitHub Actions</h1>
           <div class="article-meta">
             <span>Setup &amp; CI</span>
             <span>Updated 2026-12-12</span>
-            <span>6 min read</span>
+            <span>4 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
-            <div class="answer-box-label">In short</div>
-            <p>Use the Skill for drafting guidance. Run <code>dislop check</code> locally on a file, or add <code>--since origin/main</code> to check the files changed in a pull request. Remote MCP sends submitted text to <code>https://dislop.com/mcp</code>.</p>
+            <div class="answer-box-label">First run</div>
+            <p>With Node.js 20 or later, run this command in a terminal. It checks a sample release note without changing your files. You can skip <code>dislop init</code> and sign-in.</p>
+            <div class="hero-command" style="margin-top:10px;padding-inline:0;flex-wrap:wrap;">
+              <code id="example-demo" class="language-bash">npx --yes dislop demo</code>
+              <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-demo" aria-label="Copy demo command">Copy</button>
+            </div>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>Open-source maintainers have moved from complaining about AI slop to shutting down intake channels: Ghostty added <code>AI_POLICY.md</code> requiring pre-approved issues and tool disclosure, tldraw began auto-closing external PRs in January 2026, and CodeRabbit found AI-generated PRs carry roughly 1.7x more issues than human PRs.</p>
-
-<p>Adding deterministic checks to your agent workflow and CI takes under two minutes.</p>
-
-<h2 id="1-pick-the-right-surface-for-your-workflow">1. Pick the right surface for your workflow</h2>
-
-<div class="table-scroll" tabindex="0"><table><thead><tr><th>Goal</th><th>Surface</th><th>Where it runs</th><th>Command / endpoint</th></tr></thead><tbody>
-<tr><td><strong>Prevent clichés while drafting</strong></td><td>Pure-doc Skill</td><td>Local coding agent</td><td><code>npx --yes skills add dislop-ai/dislop --skill dislop</code></td></tr>
-<tr><td><strong>Verify docs, UI, and slides offline</strong></td><td>Zero-dep CLI</td><td>Local shell (0 uploads)</td><td><code>npx --yes dislop check .</code></td></tr>
-<tr><td><strong>Block PR artifacts incrementally</strong></td><td><code>--since</code> + GitHub Action</td><td>Pre-commit / CI</td><td><code>npx --yes dislop check --since origin/main --fail-on error</code></td></tr>
-<tr><td><strong>Office agents without local CLI</strong></td><td>Official Cloud MCP</td><td><code>https://dislop.com/mcp</code></td><td>0-credit checks without login; OAuth 2.1 or sign in for 30 free credits/mo</td></tr>
-</tbody></table></div>
-
-<h2 id="2-connect-coding-agents-and-editors">2. Connect coding agents and editors</h2>
-
-<h3 id="install-the-cross-host-agent-skill-claude-code-codex-cursor-antigravity">Install the cross-host Agent Skill (Claude Code, Codex, Cursor, Antigravity)</h3>
-
-<p>Following the open <code>Agent Skills</code> specification, install the Markdown-only reference cards (<code>work-docs</code>, <code>essay</code>, <code>office</code>, <code>web-ui</code>) in one command:</p>
-
-<pre><code class="language-bash">npx --yes skills add dislop-ai/dislop --skill dislop</code></pre>
-
-<p>In a web chat client where local tools are unavailable, paste this single line:</p>
-
-<pre><code class="language-text">Read https://dislop.com/llms.txt and follow its writing and design anti-slop rules and checks before delivering my next doc, slide deck, or web page.</code></pre>
-
-<h3 id="connect-official-cloud-mcp-mcpjson">Connect Official Cloud MCP (<code>mcp.json</code>)</h3>
-
-<p>Auto-discovery metadata is published at <code>https://dislop.com/.well-known/mcp/server-card.json</code>. <code>dislop_check</code>, <code>dislop_verify</code>, and <code>dislop_rules</code> run at 0 credits without login, so the minimal config needs no token. Hosted calls send the submitted text to dislop.com, including 0-credit checks, so keep confidential files on the local CLI.</p>
-
-<pre><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;dislop&quot;: {
-      &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://dislop.com/mcp&quot;
-    }
-  }
-}</code></pre>
-
-<p>For 30 monthly credits on cloud review and rewrite tools, set <code>&quot;url&quot;: &quot;https://dislop.com/mcp/oauth&quot;</code> on hosts that support OAuth 2.1, or keep <code>/mcp</code> and add <code>&quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer dslp_...&quot; }</code> with a free token.</p>
-
-<figure class="guide-demo" data-demo-card="agent-workflow">
-          <div class="demo-media">
-            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-agent-workflow"
-              poster="../../assets/demos/agent-workflow-en-v3-poster.png" src="../../assets/demos/agent-workflow-en-v3.mp4">
-              <a href="../../assets/demos/agent-workflow-en-v3.mp4">Check the rollout note in a pull request</a>
-            </video>
-          </div>
-          <figcaption class="demo-caption">
-            <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-agent-workflow">Check the rollout note in a pull request</strong>
-            </div>
-            <span class="demo-cap-desc">Run dislop init --hooks claude, then check the changed files with --since origin/main. After cutting the greeting, compare the rollout schedule with the draft.</span>
-          </figcaption>
-        </figure>
-
-<h2 id="3-gate-pull-requests-incrementally-in-github-actions">3. Gate pull requests incrementally in GitHub Actions</h2>
-
-<p>Start with <code>--since</code> and <code>--fail-on error</code> so CI blocks hard AI leftovers without noise on untouched legacy files:</p>
-
-<pre><code class="language-yaml">name: dislop-gate
-on: [pull_request]
-jobs:
-  check-slop:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.8
-        with:
-          since: origin/${{ github.base_ref }}
-          fail-on: error
-          format: sarif</code></pre>
-
-<p>For RFCs, PR descriptions, and incident postmortems, add <code>--genre tech-doc</code>. Offline, the tech-doc pack flags unsourced attribution, unanchored multipliers, and absolute reliability claims. Diff-parroting PR summaries, shallow <code>&quot;human error&quot;</code> root causes, and ownerless action items are prompt rules in the same pack, so they need a model (<code>--engine byok</code> or <code>--engine local</code>):</p>
-
-<pre><code class="language-bash">npx --yes dislop check docs/ postmortems/ --genre tech-doc --no-llm --fail-on warning</code></pre>
-
+<p>The demo prints <code>exit 1</code> because the sample contains a chat greeting and an unfinished link. A later edit changes 8 attempts to 3 and drops 42 ms. Look for <code>ok=false</code> on that edit and <code>ok=true</code> on the version that keeps both values. The demo itself exits with <code>0</code>.</p>
+<h2 id="check-file"><span id="1-pick-the-right-surface-for-your-workflow">1. Check your own file</span></h2>
+<p>Replace <code>draft.md</code> with your file path. The check is read-only. <code>npx</code> may download the package. If the CLI is already on your path, <code>dislop check draft.md --no-llm</code> runs the same rules without sending your draft to a model.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop check draft.md --no-llm</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
+</div>
+<p>By default, an unresolved <code>Defect</code> marked <code>error</code> returns <code>1</code>. A wording <code>Suggestion</code> alone returns <code>0</code>. A missing file returns <code>2</code>. If a file was skipped, inspect it separately.</p>
 <figure class="guide-demo" data-demo-card="cli-check">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
@@ -263,22 +192,106 @@ jobs:
             <span class="demo-cap-desc">The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.</span>
           </figcaption>
         </figure>
+<p>Keep a copy of the original. After editing, compare the two files for changes to numbers and links.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">npx --yes dislop verify draft.md revised.md</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
+</div>
+<p>If the original is in Git, use <code>npx --yes dislop verify --git HEAD draft.md</code> instead. Check deadlines and exceptions against the original even if the command passes.</p>
+<h2 id="agents"><span id="2-connect-coding-agents-and-editors">2. Use dislop with an agent</span></h2>
+<h3 id="skill"><span id="install-the-cross-host-agent-skill-claude-code-codex-cursor-antigravity">Give Claude Code, Codex or Cursor writing examples</span></h3>
+<p>The dislop Skill is a set of Markdown instructions and examples. This command installs the Skill without registering an MCP server.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-install-skill" class="language-bash">npx --yes skills add dislop-ai/dislop --skill dislop</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-install-skill" aria-label="Copy Skill install command">Copy</button>
+</div>
+<p>For a web chat without a shell, share the <a href="https://dislop.com/llms.txt">agent index</a> and ask for a review of a public excerpt. A chat response alone cannot confirm that the CLI ran.</p>
+<h3 id="local-mcp">Run a local MCP server</h3>
+<p>For a client that accepts <code>mcpServers</code> JSON, use this configuration to start dislop over standard input and output (stdio). The local <code>dislop_check</code> tool runs rules without a model by default.</p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-stdio" class="language-json">{
+  "mcpServers": {
+    "dislop": {
+      "command": "npx",
+      "args": ["--yes", "--package", "dislop", "dislop-mcp"]
+    }
+  }
+}</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-stdio" aria-label="Copy local MCP configuration">Copy</button>
+</div>
+<p>Your agent may send tool output to its own model. If the draft must stay on your machine, use a local terminal outside the agent.</p>
+<h3 id="hosted-mcp"><span id="connect-official-cloud-mcp-mcpjson">Connect to hosted MCP</span></h3>
+<p>The full <a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/llms-install.md">plugin bundles</a> register <code>https://dislop.com/mcp/oauth</code>. Calling a remote checker sends text to dislop.com. The CLI flag <code>--no-llm</code> applies only to that CLI run.</p>
+<p>For public drafts, the <a href="https://dislop.com/.well-known/mcp/server-card.json">hosted server</a> offers <code>dislop_check</code>, <code>dislop_verify</code> and <code>dislop_rules</code> without a login or credits. To use it without a plugin, choose the remote configuration below in place of the local one.</p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-remote" class="language-json">{
+  "mcpServers": {
+    "dislop": {
+      "type": "http",
+      "url": "https://dislop.com/mcp"
+    }
+  }
+}</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-remote" aria-label="Copy remote MCP configuration">Copy</button>
+</div>
+<p>For cloud review and rewriting, sign in with OAuth 2.1 at <code>https://dislop.com/mcp/oauth</code> in a supported client. A free account includes 30 credits a month. See <a href="https://dislop.com/tools/mcp-sdk-api.md">client settings for Claude Code, Codex and Cursor</a>.</p>
+<h2 id="github-actions"><span id="3-gate-pull-requests-incrementally-in-github-actions">3. Check pull requests in GitHub Actions</span></h2>
+<p>From a branch with <code>origin/main</code> available, preview which issues CI could report. Substitute your base branch if it differs.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-since" class="language-bash">npx --yes dislop check --since origin/main --no-llm --fail-on error</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-since" aria-label="Copy branch check command">Copy</button>
+</div>
+<p><code>--since</code> checks the full contents of changed files. In a local checkout it also includes untracked files that pass the file filters.</p>
+<p>Save this workflow as <code>.github/workflows/dislop.yml</code>. Fetching the full history makes the base branch available. The <a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/action.yml">dislop action</a> runs on the runner with <code>--no-llm</code> and prints GitHub annotations.</p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-workflow" class="language-yaml">name: dislop
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dislop-ai/dislop@v1.3.8
+        with:
+          since: origin/${{ github.base_ref }}
+          fail-on: error
+          format: github</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-workflow" aria-label="Copy GitHub Actions workflow">Copy</button>
+</div>
+<p>To block warning-level Defects too, set <code>fail-on: warning</code>. Suggestions still leave the build green. For technical docs, add <code>--genre tech-doc</code> to a CLI check or set <code>genre: tech-doc</code> in the action. Rules that evaluate an incident report’s reasoning need a model and stay off with <code>--no-llm</code>.</p>
+<p>The optional Claude Code hook in this video runs at the end of a turn. The workflow above works without hooks.</p>
+<figure class="guide-demo" data-demo-card="agent-workflow">
+          <div class="demo-media">
+            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-agent-workflow"
+              poster="../../assets/demos/agent-workflow-en-v3-poster.png" src="../../assets/demos/agent-workflow-en-v3.mp4">
+              <a href="../../assets/demos/agent-workflow-en-v3.mp4">Check the rollout note in a pull request</a>
+            </video>
+          </div>
+          <figcaption class="demo-caption">
+            <div class="demo-cap-head">
+              <strong class="demo-cap-title" id="caption-agent-workflow">Check the rollout note in a pull request</strong>
+            </div>
+            <span class="demo-cap-desc">Run dislop init --hooks claude, then check the changed files with --since origin/main. After cutting the greeting, compare the rollout schedule with the draft.</span>
+          </figcaption>
+        </figure>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>Do I need both the pure-doc Skill and the CLI?</h3>
-            <p>They solve different halves of the loop. The Markdown Skill prevents clichés while the agent drafts; the offline CLI deterministically checks finished Markdown, HTML, DOCX, and PPTX files afterward.</p>
+            <h3>Can I run dislop without an agent?</h3>
+            <p>Yes. Run the CLI directly, or paste text into the browser workbench. Its local rules run in your tab and can differ from the CLI rules.</p>
           </div>
           <div class="faq-item">
-            <h3>Will adding dislop to CI fail on legacy documentation?</h3>
-            <p>No, if you pass --since origin/main --fail-on error. That checks only files changed since origin/main and fails only on hard AI delivery artifacts such as chat wrappers, placeholders, and dead href='#' buttons.</p>
+            <h3>Can an old issue fail a pull request?</h3>
+            <p>Yes. If you change the last line of a file, an unresolved error on the first line can still fail the check. The comparison selects whole files.</p>
           </div>
           <div class="faq-item">
-            <h3>Should confidential repositories use the Cloud MCP endpoint?</h3>
-            <p>No. Keep confidential codebases and internal specs strictly on the open-source Markdown Skill and offline CLI, both of which run locally with zero outbound network calls.</p>
+            <h3>Does a free MCP check upload my draft?</h3>
+            <p>A check on the hosted server sends the submitted text to dislop.com even when it costs zero credits. For private drafts, run the installed CLI with --no-llm in a local terminal.</p>
           </div>
         </div>
-<h2 id="related-rules">Matching deterministic rules</h2>
+<h2 id="related-rules">Related rules</h2>
 <div class="related-strip">
 <a class="related-link-chip" href="../../rules/chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
 <a class="related-link-chip" href="../../rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
@@ -292,22 +305,17 @@ jobs:
 <a class="related-link-chip" href="../deslop-pptx-docx/">Clean Up PPTX &amp; DOCX</a>
 <a class="related-link-chip" href="../linter-vs-detector-vs-skill/">Linter vs. Detector vs. Skill</a>
 </div>
-<h2 id="sources">Verified references</h2>
+<h2 id="sources">References</h2>
         <ul>
-          <li><a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills Specification</a> — Cross-agent directory and SKILL.md manifest specification decoupling portable instruction skills from individual client hosts.</li>
-          <li><a href="https://llmstxt.org/" target="_blank" rel="noopener">The /llms.txt Proposal (llmstxt.org)</a> — Defines a curated Markdown index at /llms.txt so coding agents and retrieval scrapers can locate task docs without parsing full HTML chrome.</li>
-          <li><a href="https://github.com/vale-cli/vale" target="_blank" rel="noopener">vale-cli/vale: Syntax-aware linter for prose</a> — 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.</li>
-          <li><a href="https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md" target="_blank" rel="noopener">Ghostty AI_POLICY.md</a> — 64,293 repo stars (2026-11-21 snapshot); restricts AI-assisted PRs to pre-approved issues, requires tool disclosure, and mandates full contributor comprehension.</li>
-          <li><a href="https://www.coderabbit.ai/reports-guides" target="_blank" rel="noopener">CodeRabbit: State of AI vs Human Code Generation Report</a> — Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and &gt;3x readability/formatting issues compared with human PRs.</li>
-          <li><a href="https://github.com/tldraw/tldraw/issues/7695" target="_blank" rel="noopener">tldraw: Stay away from my trash! (Issue #7695)</a> — January 2026 policy auto-closing external pull requests in response to a surge of unreviewed AI-generated PRs.</li>
-          <li><a href="https://developers.google.com/tech-writing" target="_blank" rel="noopener">Google Technical Writing Courses</a> — Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.</li>
+          <li><a href="https://agentskills.io/specification">Agent Skills specification</a></li>
+          <li><a href="https://llmstxt.org/">llms.txt proposal</a></li>
         </ul>
 <div class="guide-cta-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#surfaces">Set up the Skill, CLI or MCP →</a>
-          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes skills add dislop-ai/dislop --skill dislop</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes skills add dislop-ai/dislop --skill dislop">Copy</button></span>
+          <a href="../../#workbench">Check a draft in your browser</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) — How to combine the pure-Markdown Agent Skill, zero-dependency offline CLI, incremental git-diff PR gates, and Cloud MCP.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Check AI drafts locally or in GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) — Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>
@@ -315,9 +323,9 @@ jobs:
         <aside class="toc-rail" aria-label="On this page">
           <h2 class="toc-rail-title">On this page</h2>
           <ol>
-            <li><a href="#1-pick-the-right-surface-for-your-workflow">1. Pick the right surface for your workflow</a></li>
-            <li><a href="#2-connect-coding-agents-and-editors">2. Connect coding agents and editors</a></li>
-            <li><a href="#3-gate-pull-requests-incrementally-in-github-actions">3. Gate pull requests incrementally in GitHub Actions</a></li>
+            <li><a href="#check-file">1. Check your own file</a></li>
+            <li><a href="#agents">2. Use dislop with an agent</a></li>
+            <li><a href="#github-actions">3. Check pull requests in GitHub Actions</a></li>
           </ol>
         </aside>
         </div>
@@ -328,7 +336,6 @@ jobs:
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../"><img src="../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>This site passes dislop check site/ with 0 issues.</span>
         <span>For agents, start at <a href="../../llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -355,7 +362,7 @@ jobs:
       </nav>
     </footer>
   </div>
-  <script defer src="../../static-ui.js"></script>
+  <script defer src="../../static-ui.js?v=20261212"></script>
 
   <script type="module" src="../../demo-player.js"></script>
 </body>

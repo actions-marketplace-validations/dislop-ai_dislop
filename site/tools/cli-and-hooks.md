@@ -5,19 +5,21 @@ version: 1.3.8
 
 # CLI, Git Diff, Hooks & CI (`v1.3.8`)
 
-## Node.js 20+ Micro-Kernel (Shipped, Zero Dependencies)
+## Local checks with Node.js 20 or later
+
+`npx` may download the package. No `init` step is required. The [setup guide](https://dislop.com/guides/agent-cli-mcp-tutorial/) walks through the sample output.
 
 ```bash
-# Run a 3-second zero-clone showcase (check -> fix -> Fact Gate)
+# Try a sample release note
 npx --yes dislop demo
 
 # Check a folder offline (Exits 1 on unresolved Defect: error; Suggestions Exit 0)
-npx --yes dislop check .
+npx --yes dislop check . --no-llm
 
 # Deterministic check only, treating Defect: warning as CI blocking (optional --genre tech-doc|essay|social-post|wechat-im)
 npx --yes dislop check . --no-llm --genre tech-doc --fail-on warning
 
-# Check only modified git lines or changed files since origin/main
+# Select changed files and check their full contents, including unchanged lines
 npx --yes dislop check --changed --no-llm --format github --report-unused-ignores
 npx --yes dislop check --since origin/main --no-llm --format sarif > dislop.sarif
 
@@ -25,7 +27,7 @@ npx --yes dislop check --since origin/main --no-llm --format sarif > dislop.sari
 npx --yes dislop fix draft.md
 npx --yes dislop fix draft.md --auto
 
-# Deterministic Fact Gate comparing original vs. edited revision (or git HEAD)
+# Compare a revision with the original file or Git version
 npx --yes dislop verify before.md after.md
 npx --yes dislop verify --git HEAD draft.md
 

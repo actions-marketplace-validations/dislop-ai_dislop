@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Slide text auto-shrunk too small (slide-autofit-shrink) — dislop</title>
-  <meta name="description" content="Slide text auto-shrunk too small: PowerPoint `normAutofit` shrank text below 80% (`fontScale &lt; 80000`) because copy overflowed its box.">
+  <meta name="description" content="Slide text auto-shrunk too small: PowerPoint recorded an autofit scale below 80% (`fontScale &lt; 80000`). Check the text at presentation size.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/slide-autofit-shrink/">
   <meta property="og:title" content="Slide text auto-shrunk too small (slide-autofit-shrink) — dislop">
-  <meta property="og:description" content="Slide text auto-shrunk too small: PowerPoint `normAutofit` shrank text below 80% (`fontScale &lt; 80000`) because copy overflowed its box.">
+  <meta property="og:description" content="Slide text auto-shrunk too small: PowerPoint recorded an autofit scale below 80% (`fontScale &lt; 80000`). Check the text at presentation size.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Slide text auto-shrunk too small (slide-autofit-shrink) — dislop">
-  <meta name="twitter:description" content="Slide text auto-shrunk too small: PowerPoint `normAutofit` shrank text below 80% (`fontScale &lt; 80000`) because copy overflowed its box.">
+  <meta name="twitter:description" content="Slide text auto-shrunk too small: PowerPoint recorded an autofit scale below 80% (`fontScale &lt; 80000`). Check the text at presentation size.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
   <link rel="canonical" href="https://dislop.com/rules/slide-autofit-shrink/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/slide-autofit-shrink/">
@@ -142,7 +142,7 @@
         </header>
 
         <h2>What this rule catches</h2>
-        <p>PowerPoint <code>normAutofit</code> shrank text below 80% (<code>fontScale &lt; 80000</code>) because copy overflowed its box.</p>
+        <p>PowerPoint recorded an autofit scale below 80% (<code>fontScale &lt; 80000</code>). Check the text at presentation size.</p>
 
         <h2>Before and after examples</h2>
 <!-- dislop-quote-start -->
@@ -161,7 +161,7 @@
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Autofit below 80% is deterministic proof that text did not fit its layout frame.</p>
+<p class="rule-note"><strong>Edit note:</strong> At a scale of 78% the CLI issues a warning. At 80% it does not. Check the actual slide in both cases.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Point the command at your <code>.pptx</code> file:</p>
@@ -184,7 +184,7 @@
 </div>
         <div class="share-action-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Open workbench →</a>
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[`slide-autofit-shrink`](https://dislop.com/rules/slide-autofit-shrink/): PowerPoint `normAutofit` shrank text below 80% (`fontScale &lt; 80000`) because copy overflowed its box.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[`slide-autofit-shrink`](https://dislop.com/rules/slide-autofit-shrink/): PowerPoint recorded an autofit scale below 80% (`fontScale &lt; 80000`). Check the text at presentation size.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>

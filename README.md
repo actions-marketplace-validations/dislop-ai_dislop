@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="dislop — Cutting AI slop is real productivity." width="100%">
+    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="dislop marks a chat greeting and an optional opening phrase in a draft reporting 14 ms p95 latency." width="100%">
   </picture>
 </p>
 
@@ -24,17 +24,27 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
 </p>
 
-`dislop` is a linter for what AI tools leave behind in a file: a chat opener like `"Certainly, here is your draft"`, an unfilled `[TODO]`, a dead `href="#"` link, raw `**Markdown**` leaked into a `.docx` or `.pptx`, `68%` autofit-shrunk slide text, or stock filler phrasing. It checks Markdown, HTML, CSS, JSX, TSX, SVG, Word, PowerPoint, and PDF files.
+`dislop` checks AI drafts for leftover chat replies, unfilled fields and empty links before you publish. [Check a draft in your browser](https://dislop.com/#workbench) for free. The local check needs no account and keeps the draft in this tab.
 
-The CLI and local stdio MCP (`dislop-mcp`) run offline on Node.js `>= 20` with zero runtime dependencies (also callable via `uvx dislop` on PyPI). Nothing leaves your machine unless you opt into a remote model (`--engine byok` / `--engine cloud`) or connect the hosted MCP endpoint (`dislop.com/mcp`).
+## Try the example in the banner
+
+Run this in a shell with Node.js 20 or later. `npx` may download the package. The `--no-llm` flag runs only local rules.
 
 ```bash
-# 1. Run the built-in offline showcase (check -> auto-fix -> verify facts)
+printf 'Certainly, here is your draft.\nIt is worth noting that p95 latency fell to 14 ms.\n' | npx --yes dislop check - --no-llm
+```
+
+Expect one `Defect` for the greeting and one `Suggestion` for the opening phrase in the second sentence. The command exits with `1`. Remove just the greeting and it exits with `0`. You can decide whether to cut the opening phrase. Keep the `14 ms` measurement.
+
+```bash
+# Try a sample release note
 npx --yes dislop demo
 
-# 2. Or check a 2-line AI draft from stdin (exits 1 on the chat wrapper)
-printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retries stop after 8 attempts.\n' | npx --yes dislop check - --no-llm
+# Replace draft.md with your file path
+npx --yes dislop check draft.md --no-llm
 ```
+
+The [setup guide](https://dislop.com/guides/agent-cli-mcp-tutorial/) covers checking changed files in GitHub Actions and explains which agent configurations send drafts to a remote service.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop catching AI leftovers across Markdown docs, HTML web UI, and PowerPoint .pptx slides offline" width="960">
@@ -44,11 +54,11 @@ printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retr
 
 Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`), loading only the checks needed for the file you pass:
 
-| File format | Examples of objective `Defect`s (fail CI) | Examples of advisory `Suggestion`s (exit `0`) |
+| File format | Delivery defects (errors fail CI by default) | Examples of advisory `Suggestion`s (exit `0`) |
 |---|---|---|
 | **Docs & Prose** (`.md`, `.mdx`, `.txt`) | Stray assistant greetings/closers, `[TODO]` / `[Company Name]` placeholders, `[oaicite:1]` citation tokens, empty `[link]()` or `[link](#)` targets, leaked local `/Users/...` or `file://` paths | Zero-information throat-clearing (`It is worth noting that`), macro filler sentences, unprompted `"Not X, but Y"` framing, mechanical rhetorical Q&A, opt-in `--genre tech-doc \| essay \| social-post \| wechat-im` checks |
 | **Web UI** (`.html`, `.css`, `.jsx`, `.tsx`, `.svg`) | Placeholder `href="#"` / `javascript:void(0)` links, unexplained `disabled` controls, missing `<svg viewBox>`, unescaped raw template tokens | Purple-pink neon AI gradients, 6-badge pill soup, prompt-echo hero headlines (`Supercharge your workflow with AI`), repetitive 3-card icon grids |
-| **Slides & Word** (`.pptx`, `.docx`) | Raw `**Markdown**` or ` ``` ` fences leaked into slide/document XML, broken Word field references (`Error! Reference source not found.`), `<= 75%` autofit-shrunk slide text (`--fail-on warning`) | Slide word-walls exceeding readable deck density, stock transitional slide titles |
+| **Slides & Word** (`.pptx`, `.docx`) | Raw `**Markdown**` or ` ``` ` fences leaked into slide/document XML, broken Word field references (`Error! Reference source not found.`), slide text shrunk below `80%` by PowerPoint autofit (`--fail-on warning`) | Slide word-walls exceeding readable deck density, stock transitional slide titles |
 | **PDF & Images** (`.pdf`, `.png`) | Type 3 glyphs that dislop cannot decode in PDFs from Chrome or other exporters, broken `/URI` placeholder or `file://` links, mojibake/tofu character runs, AI generator metadata markers in PNG chunks | Extracted PDF text prose patterns (note: `dislop` inspects embedded PDF text streams, `/URI` annotations, and font dictionaries rather than running OCR on flattened scans) |
 
 <details>
@@ -69,7 +79,7 @@ Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genr
 
 </details>
 
-## Delivery Bugs Fail CI; Style Notes Do Not
+## Which findings fail CI?
 
 - **Objective delivery bugs (`Defect`)**: `Defect: error` returns Exit Code `1` by default. Passing `--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text, missing `<svg viewBox>`, or placeholder `#` link targets in Markdown.
 - **Editorial style notes (`Suggestion`)**: Always return Exit Code `0` (`strong | moderate | hint`), so prose preferences never break a build.
@@ -93,7 +103,7 @@ Many anti-slop scripts ban ordinary English words (`leverage`, `robust`, `crucia
 
 On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), `123` labeled multimodal samples scored with `dislop`'s own rules via [`scripts/run-benchmark.mjs`](./scripts/run-benchmark.mjs)), the checker reports 0 false positives across `19` Defect clean controls and `34` Suggestion clean controls (including `6` clean controls exercising opt-in `--genre` packs). Because we authored both the rules and the test fixtures, treat those numbers as a regression suite rather than an independent third-party benchmark, and [open a false-positive issue](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml) whenever clean writing gets flagged.
 
-## Safe Auto-Fix & Fact Verification (`fix` + `verify`)
+## Review fixes and compare drafts (`fix` and `verify`)
 
 `dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit. It checks the destinations of web and email links it extracts, even when the link text stays the same.
 
@@ -259,7 +269,9 @@ jobs:
 
 ## Use Inside Coding Agents & MCP
 
-Host plugin bundles install the workflow Skills (`5` focused skills in Antigravity, Claude Code, Codex, Cursor, and Gemini CLI; `1` unified router skill in WorkBuddy / CodeBuddy) and register `https://dislop.com/mcp/oauth` as a remote MCP server. When that hosted MCP server is connected in an agent session, `SKILL.md` calls `dislop_*` MCP tools (sending checked text to `dislop.com`) unless the repository is private/NDA or `.dislop.json` sets `"routing": "local"` or `"off"`. For strict zero-upload / air-gapped use, install pure-Markdown Skills only (`npx --yes skills add dislop-ai/dislop --skill dislop`) or replace the MCP entry with the local stdio server (`npx --yes --package dislop dislop-mcp`); see [llms-install.md](./llms-install.md) for all configurations and MCP Registry listings ([Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dislop) · [Glama](https://glama.ai/mcp/servers/dislop-ai/dislop)).
+For confidential work, run `dislop check draft.md --no-llm` in a terminal outside the agent. Install the CLI first. The check is free and requires no account. A local MCP server keeps the check on your machine, but the agent host may still send prompts and tool results to a model.
+
+Host plugins register `https://dislop.com/mcp/oauth`. Calling hosted tools sends the submitted text to dislop.com. Antigravity, Claude Code, Codex, Cursor and Gemini CLI include five Skills. WorkBuddy and CodeBuddy use one routing Skill. To install only the Markdown instructions, run `npx --yes skills add dislop-ai/dislop --skill dislop`. For local stdio MCP, use `npx --yes --package dislop dislop-mcp`. See the [setup options](./llms-install.md), [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dislop) and [Glama](https://glama.ai/mcp/servers/dislop-ai/dislop).
 
 ```bash
 # Google Antigravity

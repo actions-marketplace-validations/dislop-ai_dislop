@@ -1,33 +1,36 @@
 # dislop
 
-> dislop `v1.3.8` checks drafts, web pages, Word documents, PowerPoint slides and PDFs. Run the CLI locally with Node.js 20+ to keep files on your machine. Remote MCP sends text to the server.
+> dislop v1.3.8 checks files for leftover AI replies, unfilled fields and empty links. It supports English and Chinese. It cannot determine who wrote a document.
 
-## Quick Start & Agent Setup
-1. Evaluate: inspect host (Claude Code, Codex, Cursor, Gemini CLI, or web) and deliverables; pick Skill, CLI, or MCP via [Tools & Setup](https://dislop.com/tools/index.md).
-2. Install: Skill `npx --yes skills add dislop-ai/dislop --skill dislop`; CLI `npx --yes dislop init` (Node 20+ zero dependencies, also via PyPI `uvx dislop` / `pipx run dislop`; agent hooks are off by default); Local stdio MCP `npx --yes --package dislop dislop-mcp`; Remote MCP `https://dislop.com/mcp` (`io.github.dislop-ai/dislop`, 0-credit check without login).
-3. First check: `npx --yes dislop demo` for a local example, or `npx --yes dislop check <path> --no-llm --format agent` before final delivery (add `--genre tech-doc|essay|social-post|wechat-im` when relevant; exit `0`/`1`/`2`), fix `DEFECT`s first, and verify edits with `npx --yes dislop verify --git HEAD <path>`.
+## Check one file
 
-## Start by task
-- [Brief](https://dislop.com/tasks/business-doc.md): AI artifacts, `en/core/prose`, and `en/genre/tech-doc` rules.
-- [Web & slides](https://dislop.com/tasks/web-and-deck.md): `common/modality/web-ui` & `common/modality/slide-deck` rules and tokens.
-- [Essay](https://dislop.com/tasks/editorial-writing.md): `en/core/prose` & `en/genre/essay` narrative guardrails and contrasts.
-- [Pre-release gate](https://dislop.com/tasks/pre-release-gate.md): Objective `common/core/artifact-qa` `error` checks, `--format github` / SARIF, `--since` PR diff gating, and opt-in end-of-turn `Stop` hooks (off by default).
+- [Browser workbench](https://dislop.com/#workbench) runs local checks for free, without a login or a draft upload. The browser and CLI have different rule sets.
+- [CLI and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) explains the sample run. Use Node.js 20 or later. Try `npx --yes dislop demo` or check one file with `npx --yes dislop check draft.md --no-llm --format agent`. No `init` step is required. `npx` may download the package.
+- A `Defect` marked `error` returns 1 by default. Add `--fail-on warning` to include warnings. Suggestions alone return 0. Check the report for skipped files.
+- After editing, run `dislop verify --git HEAD draft.md` if the source is in Git. Compare deadlines, duties and exceptions with the original even when verification passes.
 
-## Browse by topic
-- [Guides (EN & ZH)](https://dislop.com/guides/): 7 tutorials (ZH at `/zh/guides/`).
-- [Product Brief](https://dislop.com/methodology/product-brief.md): Micro-kernel positioning, Dual-Track taxonomy, and 3-Tier routing.
-- [Methodology](https://dislop.com/methodology/index.md): Plain writing guide and visual tokens.
-- [Cases & Refs](https://dislop.com/cases/index.md): Contrasts and 31 design references.
-- [Tools & Setup](https://dislop.com/tools/index.md): Skill, CLI, Plugin, local stdio MCP, Cloud MCP.
-- [Awesome Anti-Slop](https://dislop.com/awesome/index.md): 90 tools & papers (`/awesome/index.json`).
-- [Roadmap](https://dislop.com/roadmap.md): Active tracks and collaboration.
+## Choose a connection
 
-## Machine index & discovery
-- [MCP Server Card](https://dislop.com/.well-known/mcp/server-card.json): `/mcp` discovery (10 tools).
-- [Agent Skills Index](https://dislop.com/.well-known/agent-skills/index.json): `SKILL.md` & card sha256.
-- [JSON Catalog](https://dislop.com/catalog.json): `dislop.catalog/1` manifest with sha256.
-- [Agent Skill](https://dislop.com/tools/skill.md): `SKILL.md` mirror (`v1.3.8`).
-- [Cloud MCP & API](https://dislop.com/tools/mcp-sdk-api.md): Remote MCP, OAuth 2.1, HTTP API, `dislop/sdk`.
-- [Rule Packs](https://dislop.com/packs/core.md): Built-in packs & `/rules/<id>.md` cards.
-- [Single-Fetch Bundle](https://dislop.com/llms-full.txt): Reference rule cards without fixtures.
-- [Privacy](https://dislop.com/privacy.md): Local-first offline boundaries and Cloud MCP policy.
+- [Privacy](https://dislop.com/privacy.md) explains what leaves the device. For private files run the installed CLI with `--no-llm` outside the agent. With local stdio MCP, the agent host can still send tool output to a model.
+- [Agent setup](https://dislop.com/tools/index.md) covers Markdown Skills, plugins and MCP. A Skill supplies instructions. Check the agent host’s data policy before sharing text with it.
+- [Remote MCP and API](https://dislop.com/tools/mcp-sdk-api.md) receive submitted inputs at dislop.com, including free checks. Some plugins configure this server.
+
+## Find examples
+
+- [English overview](https://dislop.com/index.md) and [中文使用说明](https://dislop.com/zh/index.md)
+- [Guides](https://dislop.com/guides/) and [中文接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)
+- [Office files and scanned PDFs](https://dislop.com/guides/deslop-pptx-docx/) and [中文文档检查教程](https://dislop.com/zh/guides/deslop-pptx-docx/)
+- [Business documents](https://dislop.com/tasks/business-doc.md)
+- [Web pages and slides](https://dislop.com/tasks/web-and-deck.md)
+- [Essays](https://dislop.com/tasks/editorial-writing.md)
+- [Checks before release](https://dislop.com/tasks/pre-release-gate.md)
+- [Rule examples](https://dislop.com/rules/) and [workbench presets](https://dislop.com/packs/core.md)
+- [How to interpret results](https://dislop.com/methodology/product-brief.md) and [editing examples](https://dislop.com/cases/index.md)
+- [Related tools and research](https://dislop.com/awesome/index.md)
+
+## Machine-readable resources
+
+- [Resource catalog with SHA-256 hashes](https://dislop.com/catalog.json)
+- [Agent Skills index](https://dislop.com/.well-known/agent-skills/index.json)
+- [MCP server card](https://dislop.com/.well-known/mcp/server-card.json)
+- [Full rule reference](https://dislop.com/llms-full.txt)

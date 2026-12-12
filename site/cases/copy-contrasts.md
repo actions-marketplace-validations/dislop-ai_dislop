@@ -63,7 +63,7 @@ good: Key Milestone: Ship v0.2 parser before Friday.
 
 ### `ui-dead-control` (error)
 
-Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
+Checks for empty links, placeholder destinations such as `#`, and buttons missing a label or an explanation for being disabled.
 
 ```text
 bad:  <a href="#" class="btn">Download report</a>
@@ -216,7 +216,7 @@ good: The brass-rimmed station clock stopped at 4:10, right before the snow, whi
 
 ### `slide-word-wall` (warning)
 
-Slide exceeds readable copy budget (> 120 Latin words or > 280 Chinese characters).
+The default workbench preset flags slides with more than 120 Latin words or 280 Chinese characters.
 
 ```text
 bad:  Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.
@@ -236,7 +236,7 @@ good: Split into two slides, commercial terms (pricing, billing, SLA) and rollou
 
 ### `slide-autofit-shrink` (warning)
 
-PowerPoint `normAutofit` shrank text below 80% (`fontScale < 80000`) because copy overflowed its box.
+PowerPoint recorded an autofit scale below 80% (`fontScale < 80000`). Check the text at presentation size.
 
 ```text
 bad:  <a:normAutofit fontScale="62500" lnSpcReduction="20000"/> on body placeholder

@@ -2,10 +2,13 @@
 
 Use this guide to install and verify `dislop` in Claude Code, OpenAI Codex, Cursor, Google Antigravity, Gemini CLI, WorkBuddy / CodeBuddy, Cline, or Roo Code.
 
-## Privacy & Transport Choice Up Front
+## Where the draft goes
 
-- **100% local & air-gapped**: Use the pure-Markdown Skills (`npx --yes skills add dislop-ai/dislop --skill dislop`) with the offline CLI (`npx --yes dislop check --no-llm`), or register the local stdio MCP server (`dislop-mcp` in Section 2). Zero bytes leave your machine.
-- **Plugin bundles (Skills + Hosted Cloud MCP)**: The host plugin manifests in Section 1 install the workflow Skills (5 skills in Antigravity, Claude Code, Codex, Cursor, and Gemini CLI; 1 unified router skill in WorkBuddy / CodeBuddy) and register `https://dislop.com/mcp/oauth`. When that remote MCP server is connected, `SKILL.md` calls `dislop_*` MCP tools (sending checked text to `dislop.com`) unless the workspace is private/NDA or `.dislop.json` sets `"routing": "local"` or `"off"`. For strict zero-upload operation across every workspace, use the pure-Markdown Skills or local stdio MCP above instead.
+For a first check on a private file, use `dislop check draft.md --no-llm` with the installed CLI. To try the tool before choosing an integration, run `npx --yes dislop demo` with Node.js 20 or later. Package managers may download files during setup.
+
+- **Local CLI and stdio MCP** run the checks on the host machine. See Section 2 for `dislop-mcp`.
+- **Markdown Skills** provide instructions. Installing just the Skill with `npx --yes skills add dislop-ai/dislop --skill dislop` registers no MCP endpoint. Check the agent host’s own data policy before giving it a private draft.
+- **Plugin bundles** can register `https://dislop.com/mcp/oauth`. Calls to hosted tools send their inputs to dislop.com, including free checks. Use the local CLI directly if the draft must stay on the device.
 
 ## 1. Host Plugin Install (Local Skills + Optional Hosted OAuth 2.1 MCP)
 
@@ -101,11 +104,11 @@ npx --yes dislop check README.md --no-llm --format agent
 
 Exit codes:
 
-- `0`: Clean pass (zero unresolved `Defect: error` items; prose `Suggestion`s never fail CI)
+- `0`: No blocking findings under the current threshold. Read any skipped-file notices.
 - `1`: Unresolved `Defect: error` found (or fact drift detected by `dislop verify`)
 - `2`: Invalid CLI arguments, configuration error, or unreadable file
 
-After editing a tracked file, verify that numbers, units, URLs, code spans, proper nouns, and metric directions stayed intact:
+After editing a tracked file, compare it with the version in Git. Review reported changes and check the meaning of deadlines and exceptions yourself.
 
 ```bash
 npx --yes dislop verify --git HEAD README.md

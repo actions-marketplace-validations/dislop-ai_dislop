@@ -26,8 +26,10 @@
     if (themeToggle) {
       if (lang === "en") {
         themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
+        themeToggle.setAttribute("aria-label", themeToggle.textContent + " theme");
       } else {
         themeToggle.textContent = theme === "dark" ? "浅色" : "深色";
+        themeToggle.setAttribute("aria-label", "切换为" + themeToggle.textContent + "主题");
       }
     }
   }
@@ -47,6 +49,9 @@
   }
 
   document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+    var toEnglish = el.getAttribute("data-lang-switch") === "en";
+    el.lang = toEnglish ? "en" : "zh-CN";
+    el.setAttribute("aria-label", toEnglish ? "EN – English" : "中文");
     var baseHref = el.getAttribute("href") || "";
     function buildStatefulHref() {
       if (!baseHref) return baseHref;
@@ -71,21 +76,8 @@
       var nextHref = buildStatefulHref();
       if (nextHref) el.setAttribute("href", nextHref);
     }
-    function persistTarget() {
-      syncHref();
-      var target = el.getAttribute("data-lang-switch");
-      if (target === "en" || target === "zh") {
-        try {
-          window.localStorage.setItem("dislop-lang", target);
-        } catch (_) {
-          // Ignore storage failures
-        }
-      }
-    }
     syncHref();
     window.addEventListener("hashchange", syncHref);
-    el.addEventListener("click", persistTarget);
-    el.addEventListener("auxclick", persistTarget);
   });
 
   function hasSignedInHint() {
@@ -124,28 +116,23 @@
     }
   }
 
-  function flashCopied(btn, orig) {
-    btn.textContent = lang === "en" ? "Copied" : "已复制";
-    window.setTimeout(function () {
-      btn.textContent = orig;
-    }, 1600);
-  }
-
-  function copyWithFeedback(btn, text) {
+  var copyTimers = new WeakMap();
+  async function copyWithFeedback(btn, text) {
     if (!text) return;
-    var orig = btn.textContent;
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text).then(
-        function () {
-          flashCopied(btn, orig);
-        },
-        function () {
-          if (fallbackCopyText(text)) flashCopied(btn, orig);
-        }
-      );
-      return;
+    var copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (_) {
+      copied = fallbackCopyText(text);
     }
-    if (fallbackCopyText(text)) flashCopied(btn, orig);
+    if (!copyTimers.has(btn)) btn.dataset.label = btn.textContent;
+    window.clearTimeout(copyTimers.get(btn));
+    btn.textContent = lang === "en" ? (copied ? "Copied" : "Copy failed") : (copied ? "已复制" : "复制失败");
+    copyTimers.set(btn, window.setTimeout(function () {
+      btn.textContent = btn.dataset.label;
+      copyTimers.delete(btn);
+    }, 1600));
   }
 
   document.querySelectorAll("[data-copy-target]").forEach(function (btn) {

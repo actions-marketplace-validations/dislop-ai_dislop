@@ -3,32 +3,30 @@ content-type: reference-data
 version: 1.3.8
 ---
 
-# dislop Product Brief
+# dislop product brief
+
+## Who uses it
+
+Writers and software teams use dislop to check files before publication. A missing link in a release note needs a destination. A phrase that adds no information calls for editorial judgment. An author can fix the link and keep the phrase without blocking a build.
+
+## What the result means
+
+The CLI reports concrete defects separately from wording suggestions. Deterministic pack checks alone can report a `Defect`. An error fails the default check. A warning only blocks a run with `--fail-on warning`. A `Suggestion` can come from a local rule or an optional model review and never fails CI on its own.
+
+A quiet report still needs a reader. If an edit changes who can approve an exception, the new text can pass every rule. `dislop verify` compares a revision with its source for changes such as missing numbers and links. Read the two versions together to check duties and exceptions. Look at rendered slides and pages, especially when the report says it skipped content.
+
+## Where to start
+
+- [Browser workbench](https://dislop.com/#workbench). Paste text or open a file. Local checks need no login. The browser has its own rule set, so use the CLI to reproduce a CI result.
+- [Command line and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/). Run `npx --yes dislop demo` with Node.js 20 or later. Then run `dislop check draft.md --no-llm` with the installed CLI. The Python launcher also needs Node.js.
+- [Agent setup](https://dislop.com/tools/index.md). The Markdown Skill provides examples. The local stdio MCP server runs on the same machine as its host. Using a hosted MCP tool sends its inputs to the server. The agent host has its own data policy.
+
+## How checks are built
+
+The Node.js kernel handles document parsing, locations, configuration and reporting. The 17 bundled packs live under `packs/<scope-or-lang>/<core|modality|genre>/<name>`. They contain the rules and examples. English and Chinese prose packs have separate tests. Keep generic checks narrow so a technical term or a repeated form label alone cannot fail a build.
+
+Use `dislop packs list` to inspect the installed packs. Run `dislop packs lint <path>` on a custom pack. The SDK is available as `dislop/sdk`.
 
 ## Slogan
 
 Cutting AI slop is real productivity.
-
-## Positioning
-
-**Pluggable Editorial & Artifact Linter.** Built on a Node.js (`>= 20`) micro-kernel for coding agents, office agents, CI pipelines, and human writers. Catches objective delivery defects and AI-sounding scaffolding across docs, web UI, slides, and Office documents before publication.
-
-## Architectural Pillars
-
-1. **Micro-Kernel + Multi-Modal Packs (`dislop/sdk`)**:
-   - Core owns document coordinate parsing (`DocumentModel`), untrusted repo vs. user config layering (`overrides`, declarative `.dislop/rules.json`, `extraPacks`), immutable safety invariants, the Dual Fact Gate, 3-Tier LLM routing (`local`, `auto`, `cloud`, `byok`, `off`), lossless OOXML patching, and CI exit-code arbitration (`--fail-on none|error|warning`).
-   - Rules and modality probes live in pluggable Packs organized by scope/language and scenario (`packs/common/*`, `packs/en/*`, `packs/zh/*`), validated via `dislop packs lint <path>`.
-2. **Dual-Track Taxonomy (`Defect` vs. `Suggestion`)**:
-   - Editorial prose findings are `Suggestion`s (`strong | moderate | hint`) and never block CI (`Exit Code 0`).
-   - Objective delivery bugs (placeholders, chatbot residue, broken links, raw Markdown leaks in `.docx`/`.pptx`) are `Defect`s (`error | warning`) emitted strictly by deterministic `pack.check()` hooks (`Exit Code 1` on unresolved `Defect: error`).
-3. **Local-First Default with Optional Semantic Tiers**:
-   - Runs locally with zero network uploads by default (`--engine local`), while prompting users and agents toward Tier 1 Official Cloud (`dislop login`), Tier 2 BYOK/Loopback (`--engine byok`), or Tier 3 Managed Local Models (`dislop model pull`) for deeper semantic review.
-4. **High-Restraint Editorial Discipline & Strict Single-Language Purity**:
-   - Built-in prose packs flag only zero-information scaffolding and self-contained syntactic AI tics—never nagging authors over ordinary abstract verbs when repository context is unavailable.
-   - English and Chinese packs, prompts, and documentation stay strictly separated into single-language files and directory levels.
-
-## Product Surfaces
-
-1. **Agent Skills (`skills/`)**: Pure-Markdown genre reference cards read before drafting and paired with `dislop check --format agent` + `dislop verify`.
-2. **Node.js CLI, SDK & Local MCP (`bin/dislop.mjs`, `bin/dislop-mcp.mjs`, `dislop/sdk`)**: Local-first checker, interactive `git add -p` hunk reviewer (`dislop fix`), batch safe fixer (`dislop fix --auto`), standalone Fact Gate verifier (`dislop verify`), and local stdio MCP server.
-3. **Official Cloud Service (`dislop.com`)**: Hosted multi-model review and layout-preserving Office workflows.

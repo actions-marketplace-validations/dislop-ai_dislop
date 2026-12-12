@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3228,
-      "approxTokens": 807
+      "bytes": 2874,
+      "approxTokens": 719
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 55623,
-      "approxTokens": 13906
+      "bytes": 55328,
+      "approxTokens": 13832
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -40,8 +40,8 @@
       "pillar": "methodology",
       "kind": "site-mirror",
       "title": {
-        "en": "dislop — Linter for AI Slop",
-        "zh": "dislop — AI 味检查工具"
+        "en": "dislop checks AI drafts before publication",
+        "zh": "dislop 在发稿前检查 AI 草稿"
       },
       "path": "/index.md",
       "modalities": [
@@ -57,7 +57,50 @@
         "image"
       ],
       "languages": [
-        "en",
+        "en"
+      ],
+      "packs": [
+        "core",
+        "business-brief",
+        "engineering-spec",
+        "regulated-comms",
+        "literary-essay",
+        "deck-and-ui",
+        "executive-deck"
+      ],
+      "bytes": 2571,
+      "approxTokens": 643,
+      "relatedTools": [
+        "browser-workbench",
+        "skill",
+        "plugin",
+        "mcp",
+        "cli"
+      ],
+      "sha256": "b0058d8e0d2ca474edad8b704355befa31a950dd5ea9b7020b436495a3b6d302"
+    },
+    {
+      "id": "site-index-zh",
+      "pillar": "methodology",
+      "kind": "site-mirror",
+      "title": {
+        "en": "dislop checks AI drafts before publication",
+        "zh": "dislop 在发稿前检查 AI 草稿"
+      },
+      "path": "/zh/index.md",
+      "modalities": [
+        "markdown",
+        "text",
+        "html",
+        "css",
+        "jsx",
+        "svg",
+        "docx",
+        "pptx",
+        "pdf",
+        "image"
+      ],
+      "languages": [
         "zh"
       ],
       "packs": [
@@ -69,8 +112,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3619,
-      "approxTokens": 905,
+      "bytes": 2442,
+      "approxTokens": 611,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -78,7 +121,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "710c5b3ec429dfc9f94a16cc3992ccd1f45fca5b34aef381131a0b9254adc929"
+      "sha256": "216e7580db5cc8216a730c3f8518eb424513b0f4ae31337258cda3ec3980c546"
     },
     {
       "id": "methodology-index",
@@ -111,15 +154,15 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 1091,
-      "approxTokens": 273,
+      "bytes": 1037,
+      "approxTokens": 259,
       "relatedTools": [
         "skill",
         "plugin",
         "cli",
         "mcp"
       ],
-      "sha256": "8662ac3de93f5a53241f73decb98a3d82f44bca15297647799f5aa2e7c2813bb"
+      "sha256": "80b1061d28b1ba7f818bc989947e0362079907e04144d7356bdb0859fe0c785c"
     },
     {
       "id": "methodology-deletion-test",
@@ -260,8 +303,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2790,
-      "approxTokens": 698,
+      "bytes": 2351,
+      "approxTokens": 588,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -269,7 +312,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "3e87447f7500ea7b318f6abdef12ae5362cdb381f16662db207f172c369df7ad"
+      "sha256": "cc3d997920d7d8edda93a75dc9f31b0cfd77d0681f3aba4c9468bac58bde3a2f"
     },
     {
       "id": "methodology-brand-voice",
@@ -300,13 +343,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 10673,
-      "approxTokens": 2668,
+      "bytes": 10715,
+      "approxTokens": 2679,
       "relatedTools": [
         "browser-workbench",
         "cli"
       ],
-      "sha256": "2d1d55fdac06c3e4b1c24fa204e6c6227b51c9c3266af99846c3c588f66db847"
+      "sha256": "606f6286facac4d1cb37061771e8439617e92231a4ac6bbe5913b2545b5d6ac5"
     },
     {
       "id": "methodology-design-system",
@@ -412,14 +455,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 12362,
-      "approxTokens": 3091,
+      "bytes": 12404,
+      "approxTokens": 3101,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "82c02aa782c4d49ff6cbf654eb58bba3c2833ab5ce904a970a0b939be894dd73"
+      "sha256": "6a593caeb646c07d7130447bf571597b1577c09ddca0b78d1aa897591ad3baa5"
     },
     {
       "id": "cases-dogfood-audit",
@@ -514,8 +557,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 4129,
-      "approxTokens": 1032,
+      "bytes": 1824,
+      "approxTokens": 456,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -523,7 +566,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "6877a68f0c896ffd270153cdb715c34acfd5e954bef796a8eadfad3efa770b97"
+      "sha256": "d953cfdffa773be053623532f97b0663edb6a1ebd46a8fe2af699e47b2a12dc1"
     },
     {
       "id": "tools-skill",
@@ -900,13 +943,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 1574,
-      "approxTokens": 394,
+      "bytes": 1350,
+      "approxTokens": 338,
       "relatedTools": [
         "browser-workbench",
         "skill"
       ],
-      "sha256": "65301d570ece7e6efaaf2cb046988be9354c775dfa20aeecba60c2e3bb8462ca"
+      "sha256": "78511ba50c0d332d8f5e39b045809172070cb29da083672de8c8990ba62ef666"
     },
     {
       "id": "tools-cli-hooks",
@@ -940,12 +983,12 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3322,
-      "approxTokens": 831,
+      "bytes": 3434,
+      "approxTokens": 859,
       "relatedTools": [
         "cli"
       ],
-      "sha256": "7ceff7acbcbeefe88ed9c4b68d31b95e388115a06a1b7a8fe62c079eaee1fae3"
+      "sha256": "d6223ac26528348a2195be0037de364f78264f23c6e8de7881a9d6dc52b3a6d2"
     },
     {
       "id": "tools-mcp-sdk-api",
@@ -1006,14 +1049,14 @@
         "zh"
       ],
       "packs": [],
-      "bytes": 2955,
-      "approxTokens": 739,
+      "bytes": 2911,
+      "approxTokens": 728,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "e33ba442032020126eaea4d4c673b318fb159a3ef96819e296e3f4de1382ad7d"
+      "sha256": "5202aa3d070fc0c2673d71f77886e76e62085ff86fd069dda3ae7fa576a012ed"
     },
     {
       "id": "pack-core",
@@ -1043,14 +1086,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5578,
-      "approxTokens": 1395,
+      "bytes": 5585,
+      "approxTokens": 1396,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "59f72a1a4551a77dcf87f3c01df917f2d8d7411500210df4d8d5d84ad6310327"
+      "sha256": "d3e1210a9d7dd5239f05052b7b63f50f79919960073d8e6a56182b0efa3ee7b9"
     },
     {
       "id": "pack-business-brief",
@@ -1202,14 +1245,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 20417,
-      "approxTokens": 5104,
+      "bytes": 20547,
+      "approxTokens": 5137,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9b78b21a1cbccc658be141ee2a7ae5f9638a82350292a44aa24b6aec0ccf48e9"
+      "sha256": "63c0e3d516c3c90062bc9b70497a862fffa8b98b48c65605545e37083f67d565"
     },
     {
       "id": "pack-executive-deck",
@@ -1246,8 +1289,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: unfilled-placeholder",
-        "zh": "规则：unfilled-placeholder"
+        "en": "Unfilled placeholder (unfilled-placeholder)",
+        "zh": "忘了填的占位符（unfilled-placeholder）"
       },
       "path": "/rules/unfilled-placeholder.md",
       "modalities": [
@@ -1267,22 +1310,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 1452,
-      "approxTokens": 363,
+      "bytes": 1448,
+      "approxTokens": 362,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "225f160e3f826d9ff1574aa57b00d6cf331f07374cb5ea9edcc0d6ad89c1de74"
+      "sha256": "bf159ddcf47d1d402e48777a6fbb1cc7db7022ca919b3bc67b33ca4ce37b5f75"
     },
     {
       "id": "rule-chatbot-artifact",
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: chatbot-artifact",
-        "zh": "规则：chatbot-artifact"
+        "en": "Chatbot greeting (chatbot-artifact)",
+        "zh": "留在正文里的 AI 寒暄（chatbot-artifact）"
       },
       "path": "/rules/chatbot-artifact.md",
       "modalities": [
@@ -1301,22 +1344,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 1444,
-      "approxTokens": 361,
+      "bytes": 1430,
+      "approxTokens": 358,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "2d2e07eb70e66dd188cb8dbd3db94ffb0d471d5a1612c8c059d87e52f04933ce"
+      "sha256": "11d937d5fc4ed3bcb238ff80a8aac0e01456013e1a773173e78b541a0b6e3a97"
     },
     {
       "id": "rule-markdown-leak",
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: markdown-leak",
-        "zh": "规则：markdown-leak"
+        "en": "Raw Markdown in Office doc (markdown-leak)",
+        "zh": "没渲染的 Markdown 符号（markdown-leak）"
       },
       "path": "/rules/markdown-leak.md",
       "modalities": [
@@ -1345,11 +1388,13 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-dead-control",
-        "zh": "规则：ui-dead-control"
+        "en": "Dead placeholder link or button (ui-dead-control)",
+        "zh": "点不动的假按钮或空链接（ui-dead-control）"
       },
       "path": "/rules/ui-dead-control.md",
       "modalities": [
+        "markdown",
+        "text",
         "html",
         "jsx"
       ],
@@ -1360,22 +1405,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 1332,
-      "approxTokens": 333,
+      "bytes": 1522,
+      "approxTokens": 381,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a0bfa826bba33a6d1e9c8893300964d5c7cbf735a7915cdd282e8421a28c930e"
+      "sha256": "730e42d4e32feeb39fb7033fdc77c39c777604ab15185e8621c14813d8bcc628"
     },
     {
       "id": "rule-en-throat-clearing-opener",
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: en-throat-clearing-opener",
-        "zh": "规则：en-throat-clearing-opener"
+        "en": "Throat-clearing opener (en-throat-clearing-opener)",
+        "zh": "英文铺垫开场白（en-throat-clearing-opener）"
       },
       "path": "/rules/en-throat-clearing-opener.md",
       "modalities": [
@@ -1405,8 +1450,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: en-cliche-lexicon",
-        "zh": "规则：en-cliche-lexicon"
+        "en": "Stock AI buzzword (en-cliche-lexicon)",
+        "zh": "英文高频套词（en-cliche-lexicon）"
       },
       "path": "/rules/en-cliche-lexicon.md",
       "modalities": [
@@ -1436,8 +1481,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-bureaucratic-padding",
-        "zh": "规则：zh-bureaucratic-padding"
+        "en": "Chinese bureaucratic padding (zh-bureaucratic-padding)",
+        "zh": "公文黑话与空泛词（zh-bureaucratic-padding）"
       },
       "path": "/rules/zh-bureaucratic-padding.md",
       "modalities": [
@@ -1467,8 +1512,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: negation-pivot-frame",
-        "zh": "规则：negation-pivot-frame"
+        "en": "\"Not X, but Y\" slogan frame (negation-pivot-frame)",
+        "zh": "“不是 A，而是 B”套句（negation-pivot-frame）"
       },
       "path": "/rules/negation-pivot-frame.md",
       "modalities": [
@@ -1499,8 +1544,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: staccato-slogan-run",
-        "zh": "规则：staccato-slogan-run"
+        "en": "Staccato slogan chain (staccato-slogan-run)",
+        "zh": "英文短句口号连发（staccato-slogan-run）"
       },
       "path": "/rules/staccato-slogan-run.md",
       "modalities": [
@@ -1531,8 +1576,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-four-char-triad",
-        "zh": "规则：zh-four-char-triad"
+        "en": "Chinese four-character triad (zh-four-char-triad)",
+        "zh": "四字排比串（zh-four-char-triad）"
       },
       "path": "/rules/zh-four-char-triad.md",
       "modalities": [
@@ -1562,8 +1607,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: unsourced-attribution",
-        "zh": "规则：unsourced-attribution"
+        "en": "Unsourced claim (unsourced-attribution)",
+        "zh": "没写明出处的“研究表明”（unsourced-attribution）"
       },
       "path": "/rules/unsourced-attribution.md",
       "modalities": [
@@ -1594,8 +1639,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: bold-lead-list-wall",
-        "zh": "规则：bold-lead-list-wall"
+        "en": "Bold-lead bullet wall (bold-lead-list-wall)",
+        "zh": "满屏“加粗词 + 冒号”清单（bold-lead-list-wall）"
       },
       "path": "/rules/bold-lead-list-wall.md",
       "modalities": [
@@ -1623,8 +1668,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: cooccurrence-slop-cluster",
-        "zh": "规则：cooccurrence-slop-cluster"
+        "en": "Buzzword cluster in fact-free paragraph (cooccurrence-slop-cluster)",
+        "zh": "低事实段落堆叠空泛动词（cooccurrence-slop-cluster）"
       },
       "path": "/rules/cooccurrence-slop-cluster.md",
       "modalities": [
@@ -1655,8 +1700,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: semicolon-tricolon",
-        "zh": "规则：semicolon-tricolon"
+        "en": "Three-part balanced semicolon pitch (semicolon-tricolon)",
+        "zh": "三段对称分号推销句（semicolon-tricolon）"
       },
       "path": "/rules/semicolon-tricolon.md",
       "modalities": [
@@ -1687,8 +1732,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: rhetorical-qa-cadence",
-        "zh": "规则：rhetorical-qa-cadence"
+        "en": "Self-answered rhetorical Q&A (rhetorical-qa-cadence)",
+        "zh": "自问自答式营销设问（rhetorical-qa-cadence）"
       },
       "path": "/rules/rhetorical-qa-cadence.md",
       "modalities": [
@@ -1719,8 +1764,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: comma-chain-runon",
-        "zh": "规则：comma-chain-runon"
+        "en": "Five-comma run-on chain (comma-chain-runon)",
+        "zh": "五连逗号一逗到底长句（comma-chain-runon）"
       },
       "path": "/rules/comma-chain-runon.md",
       "modalities": [
@@ -1750,8 +1795,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: narrative-sandwich-frame",
-        "zh": "规则：narrative-sandwich-frame"
+        "en": "Macro-trend opener or future-gazing closer (narrative-sandwich-frame)",
+        "zh": "趋势帽开场与展望帽收尾（narrative-sandwich-frame）"
       },
       "path": "/rules/narrative-sandwich-frame.md",
       "modalities": [
@@ -1781,8 +1826,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: template-skeleton-echo",
-        "zh": "规则：template-skeleton-echo"
+        "en": "Repeated paragraph-opener skeleton (template-skeleton-echo)",
+        "zh": "连续三段同构句首填表腔（template-skeleton-echo）"
       },
       "path": "/rules/template-skeleton-echo.md",
       "modalities": [
@@ -1812,8 +1857,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: low-burstiness-vapor",
-        "zh": "规则：low-burstiness-vapor"
+        "en": "Flat sentence rhythm with zero concrete facts (low-burstiness-vapor)",
+        "zh": "句长齐平且缺具体事实（low-burstiness-vapor）"
       },
       "path": "/rules/low-burstiness-vapor.md",
       "modalities": [
@@ -1841,8 +1886,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-dev-jargon",
-        "zh": "规则：zh-dev-jargon"
+        "en": "Chinese dev/product buzzword cluster (zh-dev-jargon)",
+        "zh": "中文研发与产品自嗨黑话（zh-dev-jargon）"
       },
       "path": "/rules/zh-dev-jargon.md",
       "modalities": [
@@ -1872,8 +1917,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-exclamation",
-        "zh": "规则：zh-exclamation"
+        "en": "Chinese hype exclamation marks (zh-exclamation)",
+        "zh": "中文正文鸡血感叹号（zh-exclamation）"
       },
       "path": "/rules/zh-exclamation.md",
       "modalities": [
@@ -1903,8 +1948,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-mega-sentence",
-        "zh": "规则：zh-mega-sentence"
+        "en": "Chinese mega run-on sentence (zh-mega-sentence)",
+        "zh": "中文超长一逗到底单句（zh-mega-sentence）"
       },
       "path": "/rules/zh-mega-sentence.md",
       "modalities": [
@@ -1933,8 +1978,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: unsourced-statistic",
-        "zh": "规则：unsourced-statistic"
+        "en": "Unsourced percentage claim (unsourced-statistic)",
+        "zh": "无基线/出处的百分比宣称（unsourced-statistic）"
       },
       "path": "/rules/unsourced-statistic.md",
       "modalities": [
@@ -1965,8 +2010,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: eng-pr-diff-parrot",
-        "zh": "规则：eng-pr-diff-parrot"
+        "en": "Empty AI PR diff summary (eng-pr-diff-parrot)",
+        "zh": "空泛的 AI 提交摘要壳（eng-pr-diff-parrot）"
       },
       "path": "/rules/eng-pr-diff-parrot.md",
       "modalities": [
@@ -1994,8 +2039,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: eng-shallow-root-cause",
-        "zh": "规则：eng-shallow-root-cause"
+        "en": "Stop-thinking 'human error' root cause (eng-shallow-root-cause)",
+        "zh": "复盘止步于“人为失误”（eng-shallow-root-cause）"
       },
       "path": "/rules/eng-shallow-root-cause.md",
       "modalities": [
@@ -2024,8 +2069,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: eng-vague-action-item",
-        "zh": "规则：eng-vague-action-item"
+        "en": "Unowned wishful action item (eng-vague-action-item)",
+        "zh": "无指标无负责人的改进项（eng-vague-action-item）"
       },
       "path": "/rules/eng-vague-action-item.md",
       "modalities": [
@@ -2054,8 +2099,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: reg-unsubstantiated-superlative",
-        "zh": "规则：reg-unsubstantiated-superlative"
+        "en": "Unsubstantiated '100% / zero-risk' claim (reg-unsubstantiated-superlative)",
+        "zh": "绝对化承诺与极限合规词（reg-unsubstantiated-superlative）"
       },
       "path": "/rules/reg-unsubstantiated-superlative.md",
       "modalities": [
@@ -2086,8 +2131,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: reg-unanchored-multiplier",
-        "zh": "规则：reg-unanchored-multiplier"
+        "en": "Multiplier claim without baseline (reg-unanchored-multiplier)",
+        "zh": "无基线的悬空倍数宣称（reg-unanchored-multiplier）"
       },
       "path": "/rules/reg-unanchored-multiplier.md",
       "modalities": [
@@ -2118,8 +2163,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-essay-moralizing-ending",
-        "zh": "规则：zh-essay-moralizing-ending"
+        "en": "Chinese moralizing ending (zh-essay-moralizing-ending)",
+        "zh": "段尾说教式升华（zh-essay-moralizing-ending）"
       },
       "path": "/rules/zh-essay-moralizing-ending.md",
       "modalities": [
@@ -2148,8 +2193,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: en-essay-moralizing-ending",
-        "zh": "规则：en-essay-moralizing-ending"
+        "en": "Moralizing ending (en-essay-moralizing-ending)",
+        "zh": "英文段尾升华（en-essay-moralizing-ending）"
       },
       "path": "/rules/en-essay-moralizing-ending.md",
       "modalities": [
@@ -2178,8 +2223,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: literary-negation-pivot",
-        "zh": "规则：literary-negation-pivot"
+        "en": "Aphorism \"not X, but Y\" (literary-negation-pivot)",
+        "zh": "金句腔“不是……而是……”（literary-negation-pivot）"
       },
       "path": "/rules/literary-negation-pivot.md",
       "modalities": [
@@ -2209,8 +2254,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: excessive-em-dash-density",
-        "zh": "规则：excessive-em-dash-density"
+        "en": "Too many em-dashes (excessive-em-dash-density)",
+        "zh": "破折号太密（excessive-em-dash-density）"
       },
       "path": "/rules/excessive-em-dash-density.md",
       "modalities": [
@@ -2240,8 +2285,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: zh-halfwidth-punctuation",
-        "zh": "规则：zh-halfwidth-punctuation"
+        "en": "Half-width punctuation in Chinese (zh-halfwidth-punctuation)",
+        "zh": "中文里混了半角标点（zh-halfwidth-punctuation）"
       },
       "path": "/rules/zh-halfwidth-punctuation.md",
       "modalities": [
@@ -2270,8 +2315,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: literary-semicolon-tricolon",
-        "zh": "规则：literary-semicolon-tricolon"
+        "en": "Lyrical three-part semicolon balance (literary-semicolon-tricolon)",
+        "zh": "散文三段分号排比腔（literary-semicolon-tricolon）"
       },
       "path": "/rules/literary-semicolon-tricolon.md",
       "modalities": [
@@ -2301,8 +2346,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: literary-rhetorical-qa",
-        "zh": "规则：literary-rhetorical-qa"
+        "en": "Essay rhetorical self-Q&A (literary-rhetorical-qa)",
+        "zh": "随笔自问自答抒情腔（literary-rhetorical-qa）"
       },
       "path": "/rules/literary-rhetorical-qa.md",
       "modalities": [
@@ -2332,8 +2377,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: literary-narrative-frame",
-        "zh": "规则：literary-narrative-frame"
+        "en": "Sweeping era opener in personal essay (literary-narrative-frame)",
+        "zh": "随笔时代大帽子与升华尾（literary-narrative-frame）"
       },
       "path": "/rules/literary-narrative-frame.md",
       "modalities": [
@@ -2363,8 +2408,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: slide-word-wall",
-        "zh": "规则：slide-word-wall"
+        "en": "Slide word wall (slide-word-wall)",
+        "zh": "单页 PPT 字太多（slide-word-wall）"
       },
       "path": "/rules/slide-word-wall.md",
       "modalities": [
@@ -2378,22 +2423,22 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1522,
-      "approxTokens": 381,
+      "bytes": 1632,
+      "approxTokens": 408,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "eff974f19372ab7d4d88eb26e8d620f4a34b0187059cb01e96a16dd302f2878b"
+      "sha256": "39341a79a22c13f01f55dad4ec3c984a1e7a644b3830b608bfd58f4c3b206ae9"
     },
     {
       "id": "rule-slide-bullet-overload",
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: slide-bullet-overload",
-        "zh": "规则：slide-bullet-overload"
+        "en": "Too many bullets on one slide (slide-bullet-overload)",
+        "zh": "单页要点超过 6 条（slide-bullet-overload）"
       },
       "path": "/rules/slide-bullet-overload.md",
       "modalities": [
@@ -2420,8 +2465,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: slide-autofit-shrink",
-        "zh": "规则：slide-autofit-shrink"
+        "en": "Slide text auto-shrunk too small (slide-autofit-shrink)",
+        "zh": "PPT 文字被硬缩太小（slide-autofit-shrink）"
       },
       "path": "/rules/slide-autofit-shrink.md",
       "modalities": [
@@ -2434,22 +2479,22 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1406,
-      "approxTokens": 352,
+      "bytes": 1426,
+      "approxTokens": 357,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "8b8651e36b144f967b09c4e1fec30173b3d08e3647e86d5526372189315693c0"
+      "sha256": "41610be007eed4aa3fb60630d9731831e0a4a4c5145344e771d7ee11f220f996"
     },
     {
       "id": "rule-slide-weak-topic-title",
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: slide-weak-topic-title",
-        "zh": "规则：slide-weak-topic-title"
+        "en": "Generic slide title (slide-weak-topic-title)",
+        "zh": "幻灯片标题太泛（slide-weak-topic-title）"
       },
       "path": "/rules/slide-weak-topic-title.md",
       "modalities": [
@@ -2476,8 +2521,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-ai-gradient",
-        "zh": "规则：ui-ai-gradient"
+        "en": "Default purple-pink AI gradient (ui-ai-gradient)",
+        "zh": "默认紫粉霓虹渐变（ui-ai-gradient）"
       },
       "path": "/rules/ui-ai-gradient.md",
       "modalities": [
@@ -2508,8 +2553,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-pill-soup",
-        "zh": "规则：ui-pill-soup"
+        "en": "Pill-badge soup (ui-pill-soup)",
+        "zh": "满屏胶囊小标签（ui-pill-soup）"
       },
       "path": "/rules/ui-pill-soup.md",
       "modalities": [
@@ -2537,8 +2582,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-box-in-box",
-        "zh": "规则：ui-box-in-box"
+        "en": "Three-level nested boxes (ui-box-in-box)",
+        "zh": "框套框套框（三层套盒）（ui-box-in-box）"
       },
       "path": "/rules/ui-box-in-box.md",
       "modalities": [
@@ -2566,8 +2611,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-prompt-echo-badge",
-        "zh": "规则：ui-prompt-echo-badge"
+        "en": "Prompt-echo marketing badge (ui-prompt-echo-badge)",
+        "zh": "把提示词印成了界面徽章（ui-prompt-echo-badge）"
       },
       "path": "/rules/ui-prompt-echo-badge.md",
       "modalities": [
@@ -2596,8 +2641,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-glow-blob-chrome",
-        "zh": "规则：ui-glow-blob-chrome"
+        "en": "Ambient glow orbs & pulsing dots (ui-glow-blob-chrome)",
+        "zh": "霓虹光晕球与闪烁圆点（ui-glow-blob-chrome）"
       },
       "path": "/rules/ui-glow-blob-chrome.md",
       "modalities": [
@@ -2627,8 +2672,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-emoji-icon-chrome",
-        "zh": "规则：ui-emoji-icon-chrome"
+        "en": "Decorative emoji UI chrome (ui-emoji-icon-chrome)",
+        "zh": "界面标题堆砌通用 Emoji（ui-emoji-icon-chrome）"
       },
       "path": "/rules/ui-emoji-icon-chrome.md",
       "modalities": [
@@ -2657,8 +2702,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: ui-template-card-grid",
-        "zh": "规则：ui-template-card-grid"
+        "en": "Icon-tile grid & fake window dots (ui-template-card-grid)",
+        "zh": "彩色图标方块与假窗口三点（ui-template-card-grid）"
       },
       "path": "/rules/ui-template-card-grid.md",
       "modalities": [
@@ -2686,8 +2731,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: svg-layout-slop",
-        "zh": "规则：svg-layout-slop"
+        "en": "SVG missing viewBox or text overlap (svg-layout-slop)",
+        "zh": "SVG 缺 viewBox 或文字重叠（svg-layout-slop）"
       },
       "path": "/rules/svg-layout-slop.md",
       "modalities": [
@@ -2714,8 +2759,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: image-ai-workflow-residue",
-        "zh": "规则：image-ai-workflow-residue"
+        "en": "Image AI workflow residue & provenance (image-ai-workflow-residue)",
+        "zh": "图片残留生成参数或来源标识（image-ai-workflow-residue）"
       },
       "path": "/rules/image-ai-workflow-residue.md",
       "modalities": [
@@ -2742,8 +2787,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: image-ai-palette-slop",
-        "zh": "规则：image-ai-palette-slop"
+        "en": "PNG neon purple palette or plastic sheen (image-ai-palette-slop)",
+        "zh": "PNG 霓虹紫粉或高饱和塑料质感（image-ai-palette-slop）"
       },
       "path": "/rules/image-ai-palette-slop.md",
       "modalities": [
@@ -2770,8 +2815,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: pdf-visual-layout-slop",
-        "zh": "规则：pdf-visual-layout-slop"
+        "en": "PDF raster slides or flat typography (pdf-visual-layout-slop)",
+        "zh": "PDF 纯图幻灯片或字阶扁平（pdf-visual-layout-slop）"
       },
       "path": "/rules/pdf-visual-layout-slop.md",
       "modalities": [
@@ -2798,8 +2843,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: slide-process-not-finding-title",
-        "zh": "规则：slide-process-not-finding-title"
+        "en": "Process-label slide title instead of takeaway (slide-process-not-finding-title)",
+        "zh": "汇报标题只写“关于……的分析”（slide-process-not-finding-title）"
       },
       "path": "/rules/slide-process-not-finding-title.md",
       "modalities": [
@@ -2827,8 +2872,8 @@
       "pillar": "cases",
       "kind": "rule",
       "title": {
-        "en": "Rule: pptx-layout-monotony",
-        "zh": "规则：pptx-layout-monotony"
+        "en": "4+ consecutive identical bullet slides (pptx-layout-monotony)",
+        "zh": "连续 4 页纯文字同版式 PPT（pptx-layout-monotony）"
       },
       "path": "/rules/pptx-layout-monotony.md",
       "modalities": [
@@ -2873,15 +2918,15 @@
         "core",
         "business-brief"
       ],
-      "bytes": 5908,
-      "approxTokens": 1477,
+      "bytes": 5929,
+      "approxTokens": 1482,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "040ade60d8911d929ce237c0babfa39f50644bbbd4fa1cc149f55b31520929a6"
+      "sha256": "8185160e1dfd4e2f9c48ef5af52f146e1cab4d9f58add0ff2a37ff4274cb629d"
     },
     {
       "id": "task-web-and-deck",
@@ -2907,15 +2952,15 @@
         "core",
         "deck-and-ui"
       ],
-      "bytes": 5372,
-      "approxTokens": 1343,
+      "bytes": 5414,
+      "approxTokens": 1354,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "2ea16e38df49ade95af90e91ccbed7c678a5f14297c2711d4e00d85fb9e8c2a6"
+      "sha256": "0c151b9e628af5b026b8c7594b8efc2a6531b28eeab0be0505fd0c412c9016cc"
     },
     {
       "id": "task-editorial-writing",
@@ -2940,15 +2985,15 @@
         "core",
         "literary-essay"
       ],
-      "bytes": 3745,
-      "approxTokens": 936,
+      "bytes": 3766,
+      "approxTokens": 942,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "41bb16663b65c2c86e6baa186e1d2a03b7f6095b76ecc11933439372198d8586"
+      "sha256": "4af89ab57ed897fbdbd951d0a024bd7718710c2aac6d69805d1804d2070155de"
     },
     {
       "id": "task-pre-release-gate",
@@ -2977,13 +3022,13 @@
       "packs": [
         "core"
       ],
-      "bytes": 1398,
-      "approxTokens": 350,
+      "bytes": 1419,
+      "approxTokens": 355,
       "relatedTools": [
         "cli",
         "mcp"
       ],
-      "sha256": "7cd9e1b3b88476679e64c086badb42d6ea195ebad25beca1cded52a67c1ced9f"
+      "sha256": "40a3ac45e17116ac1d7ef9c17b4d0e6742719ddfc3bb315291aa924db41f0281"
     },
     {
       "id": "awesome-anti-slop-md",
@@ -3019,8 +3064,8 @@
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions",
-        "zh": "把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程"
+        "en": "Check AI drafts locally or in GitHub Actions",
+        "zh": "在本机和 GitHub Actions 里检查 AI 文稿"
       },
       "path": "/guides/agent-cli-mcp-tutorial/index.md",
       "modalities": [
@@ -3036,22 +3081,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 6525,
-      "approxTokens": 1631,
+      "bytes": 5853,
+      "approxTokens": 1463,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "e97889526a59aba2b1eb140b16c52e0f83964e003d4cc4fc2541e3e992a26db2"
+      "sha256": "8ff47a7999b12ef48e5dbca5a52173c2a9007257664ff4527c19a8d83cd55484"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Adding an AI Slop Linter to Claude Code, Codex, Cursor, and GitHub Actions",
-        "zh": "把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程"
+        "en": "Check AI drafts locally or in GitHub Actions",
+        "zh": "在本机和 GitHub Actions 里检查 AI 文稿"
       },
       "path": "/zh/guides/agent-cli-mcp-tutorial/index.md",
       "modalities": [
@@ -3067,14 +3112,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6638,
-      "approxTokens": 1660,
+      "bytes": 6281,
+      "approxTokens": 1570,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "925ec8669a3ef4e1e2cb1b500762464b1383ad5b8cca7cb5dde97ad22eeeefdb"
+      "sha256": "5aadd546b085fc7e250fc88545a71ecf3c2510fdd7df2934394b78f2e33108c1"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-en",
@@ -3143,8 +3188,8 @@
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)",
-        "zh": "AI 生成的 PPT 和 Word 怎么去模板味：字墙、自动缩字和伪结论标题排查教程"
+        "en": "Check Word, PowerPoint and PDF files locally",
+        "zh": "在本机检查 Word、PPT 和 PDF 文件"
       },
       "path": "/guides/deslop-pptx-docx/index.md",
       "modalities": [
@@ -3160,22 +3205,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 5732,
-      "approxTokens": 1433,
+      "bytes": 5002,
+      "approxTokens": 1251,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "35cb34619f37058c59748ff3d4f023b24af83fcdb5801290b27e00f5e7031457"
+      "sha256": "3267aef96026d07a67df01efe15f515e97d1945ee5601d59183f38f74d84eca9"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Cleaning Up AI-Generated PowerPoint Decks and Word Docs (PPTX / DOCX / PDF)",
-        "zh": "AI 生成的 PPT 和 Word 怎么去模板味：字墙、自动缩字和伪结论标题排查教程"
+        "en": "Check Word, PowerPoint and PDF files locally",
+        "zh": "在本机检查 Word、PPT 和 PDF 文件"
       },
       "path": "/zh/guides/deslop-pptx-docx/index.md",
       "modalities": [
@@ -3191,14 +3236,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6963,
-      "approxTokens": 1741,
+      "bytes": 5185,
+      "approxTokens": 1296,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "ac71c1043ba43de4a0651931a92781c6944ca993499fce974a2a7e42d4191f48"
+      "sha256": "666fce1c057aac9a056c8f474721f6efa2621e894b54126559e6830e3d55b779"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",

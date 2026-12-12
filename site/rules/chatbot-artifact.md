@@ -18,8 +18,8 @@ family: hygiene/chat-residue
 - ZH: 残留未清理的 AI 对话寒暄壳或检索引用内部标记。
 
 ## Deletion Test
-- EN: Delete the conversational wrapper or internal citation token completely; start at the actual subject.
-- ZH: 直接删掉对话寒暄句或内部引用残迹，正文从实际内容开始。
+- EN: Remove the greeting or leftover citation code. Check where the first factual sentence starts.
+- ZH: 删掉开头的寒暄或残留的引用标记，保留紧接着的正文。
 
 ## CLI status (v1.3.8)
 - EN example: deterministic · `en/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`

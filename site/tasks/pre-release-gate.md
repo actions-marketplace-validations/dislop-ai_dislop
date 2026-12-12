@@ -13,7 +13,7 @@ Use this bundle when gating pull requests, release docs, or agent-produced Offic
 - [`unfilled-placeholder`](../rules/unfilled-placeholder.md) (`error`): Unfilled AI template placeholder or dummy copy.
 - [`chatbot-artifact`](../rules/chatbot-artifact.md) (`error`): Unstripped chatbot wrapper sentence or AI search citation token.
 - [`markdown-leak`](../rules/markdown-leak.md) (`error`): Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
-- [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Placeholder `href="#"` link, empty button, or unexplained disabled button typical of generated UI mockups.
+- [`ui-dead-control`](../rules/ui-dead-control.md) (`error`): Checks for empty links, placeholder destinations such as `#`, and buttons missing a label or an explanation for being disabled.
 
 ## 2. Incremental CI & Local Verification
 

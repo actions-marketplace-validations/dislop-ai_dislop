@@ -50,7 +50,7 @@ const I18N = {
     "awesome.colMeta": "星标 · 最近更新",
     "awesome.contrastNote":
       "说明：「检测与规避研究（仅供对照）」收录概率型 AI 文本检测器和规避工具，只作对照参考。dislop 只清理文案和设计里的 AI 味，不用于规避披露规则。",
-    "footer.snapshot": `核验日期：${SNAPSHOT_DATE} · 离线运行，不发外网请求`,
+    "footer.snapshot": `核验日期：${SNAPSHOT_DATE} · 在本页筛选，不上传搜索词`,
     "footer.home": "返回首页",
     "footer.json": "JSON 数据",
     "theme.dark": "深色",
@@ -91,7 +91,7 @@ const I18N = {
     "awesome.colMeta": "Stars · last push",
     "awesome.contrastNote":
       "Note: Contrast Watch lists probabilistic AI-text detectors and bypass tools for reference only. dislop flags AI slop in writing and design; it is not for evading disclosure policies.",
-    "footer.snapshot": `Checked ${SNAPSHOT_DATE} · Runs offline with no outbound requests`,
+    "footer.snapshot": `Checked ${SNAPSHOT_DATE} · Filtering runs in this tab`,
     "footer.home": "Back to dislop",
     "footer.json": "JSON",
     "theme.dark": "Dark",
@@ -240,7 +240,7 @@ function renderTable() {
         e.hasDeterministicCheck ? ` · <span style="color:var(--ink-2);font-weight:600;">${autoTag}</span>` : ""
       }</div></td>
         <td>${escapeHtml(displaySummary)}</td>
-        <td style="font-family:var(--font-mono);font-size:0.74rem;white-space:nowrap;text-align:right;">${escapeHtml(metaParts.join(" · ") || "—")}</td>
+        <td>${escapeHtml(metaParts.join(" · ") || "—")}</td>
       </tr>`;
     })
     .join("");
@@ -253,26 +253,12 @@ function applyTheme(theme) {
   const btn = document.getElementById("theme-toggle");
   if (btn) {
     btn.textContent = theme === "dark" ? I18N[currentLang]["theme.light"] : I18N[currentLang]["theme.dark"];
+    btn.setAttribute("aria-label", currentLang === "zh" ? "切换为" + btn.textContent + "主题" : btn.textContent + " theme");
   }
 }
 
-function applyLanguage(lang, isUserSwitch = false) {
+function applyLanguage(lang) {
   const isZhStaticPage = document.documentElement.getAttribute("data-static-lang") === "zh";
-  if (isUserSwitch) {
-    safeSetStorage("dislop-lang", lang);
-    const peerParams = new URLSearchParams(window.location.search || "");
-    if (peerParams.has("lang")) peerParams.set("lang", lang);
-    const peerQs = peerParams.toString();
-    const peerSuffix = `${peerQs ? `?${peerQs}` : ""}${window.location.hash || ""}`;
-    if (isZhStaticPage && lang === "en") {
-      window.location.href = `../../awesome/${peerSuffix}`;
-      return;
-    }
-    if (!isZhStaticPage && lang === "zh") {
-      window.location.href = `../zh/awesome/${peerSuffix}`;
-      return;
-    }
-  }
   currentLang = lang;
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.title = I18N[lang]["page.title"];
@@ -328,16 +314,7 @@ function applyLanguage(lang, isUserSwitch = false) {
   if (t2) t2.href = `${langPrefix}guides/remove-ai-slop-writing/`;
   if (t3) t3.href = `${langPrefix}guides/fix-ai-slop-web-ui/`;
 
-  const langBtn = document.getElementById("lang-toggle");
-  if (langBtn) {
-    langBtn.textContent = lang === "zh" ? "EN" : "中文";
-    langBtn.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切换为中文");
-  }
-
-  const themeBtn = document.getElementById("theme-toggle");
-  if (themeBtn) {
-    themeBtn.textContent = currentTheme === "dark" ? I18N[lang]["theme.light"] : I18N[lang]["theme.dark"];
-  }
+  applyTheme(currentTheme);
 
   const searchEl = document.getElementById("awesome-search");
   if (searchEl) {
@@ -361,15 +338,17 @@ function applyLanguage(lang, isUserSwitch = false) {
 function init() {
   const savedTheme = safeGetStorage("dislop-theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  currentTheme = savedTheme || (prefersDark ? "dark" : "light");
 
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
     applyTheme(currentTheme === "dark" ? "light" : "dark");
   });
 
-  document.getElementById("lang-toggle")?.addEventListener("click", () => {
-    applyLanguage(currentLang === "zh" ? "en" : "zh", true);
-  });
+  const peer = document.getElementById("lang-toggle");
+  if (peer) {
+    peer.search = window.location.search;
+    peer.hash = window.location.hash;
+  }
 
   document.getElementById("awesome-search")?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";

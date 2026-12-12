@@ -10,11 +10,11 @@
     <uri>https://dislop.com/zh/</uri>
   </author>
   <entry>
-    <title>把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程</title>
+    <title>在本机和 GitHub Actions 里检查 AI 文稿</title>
     <link href="https://dislop.com/zh/guides/agent-cli-mcp-tutorial/"/>
     <id>https://dislop.com/zh/guides/agent-cli-mcp-tutorial/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>写前可以让 Agent 读 Skill 里的示例。写完用 `dislop check` 在本机查文件，检查 PR 时加 `--since origin/main` 只看有改动的文件。远程 MCP 会把提交的文本发到 `https://dislop.com/mcp`。</summary>
+    <summary>用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。</summary>
   </entry>
   <entry>
     <title>4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）</title>
@@ -24,11 +24,11 @@
     <summary>先交代口径偏置：第 2 节通过率由 dislop 自身规则打分。从原始输出字符串看，4 款独立 Skill 在 HTML 任务上全部留下了 href=&quot;#&quot; 空链接，stop-slop 在 .pptx XML 里留下了裸 **Summary**: 与 62.5% 缩字参数，3 款原样退回了三分号旧推销句。接入一道 dislop 复检后，英文一次过检率提升 +13.3 个百分点，中文提升 +20.0 个百分点，6 份干净人工对照稿零误伤。</summary>
   </entry>
   <entry>
-    <title>AI 生成的 PPT 和 Word 怎么去模板味：字墙、自动缩字和伪结论标题排查教程</title>
+    <title>在本机检查 Word、PPT 和 PDF 文件</title>
     <link href="https://dislop.com/zh/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/zh/guides/deslop-pptx-docx/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>先查文档里有没有残留的 Markdown 星号，再看 PowerPoint 有没有偷偷缩小字号。演示里的第 4 页缩到了原字号的 68%。把数字拆到几页后，再用放映模式检查能否看清。</summary>
+    <summary>查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。</summary>
   </entry>
   <entry>
     <title>Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮</title>

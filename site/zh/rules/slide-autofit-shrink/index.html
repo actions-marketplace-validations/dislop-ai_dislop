@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>PPT 文字被硬缩太小 (slide-autofit-shrink) — dislop</title>
-  <meta name="description" content="PPT 文字被硬缩太小: 文本框触发 PowerPoint 自动缩排（`fontScale &lt; 80%`），表明文案超出容器容量。">
+  <meta name="description" content="PPT 文字被硬缩太小: PowerPoint 把字号缩到了原来的 80% 以下（`fontScale &lt; 80000`）。请在放映时检查能否看清。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/rules/slide-autofit-shrink/">
   <meta property="og:title" content="PPT 文字被硬缩太小 (slide-autofit-shrink) — dislop">
-  <meta property="og:description" content="PPT 文字被硬缩太小: 文本框触发 PowerPoint 自动缩排（`fontScale &lt; 80%`），表明文案超出容器容量。">
+  <meta property="og:description" content="PPT 文字被硬缩太小: PowerPoint 把字号缩到了原来的 80% 以下（`fontScale &lt; 80000`）。请在放映时检查能否看清。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="PPT 文字被硬缩太小 (slide-autofit-shrink) — dislop">
-  <meta name="twitter:description" content="PPT 文字被硬缩太小: 文本框触发 PowerPoint 自动缩排（`fontScale &lt; 80%`），表明文案超出容器容量。">
+  <meta name="twitter:description" content="PPT 文字被硬缩太小: PowerPoint 把字号缩到了原来的 80% 以下（`fontScale &lt; 80000`）。请在放映时检查能否看清。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
   <link rel="canonical" href="https://dislop.com/zh/rules/slide-autofit-shrink/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/slide-autofit-shrink/">
@@ -142,7 +142,7 @@
         </header>
 
         <h2>这条规则查什么</h2>
-        <p>文本框触发 PowerPoint 自动缩排（<code>fontScale &lt; 80%</code>），表明文案超出容器容量。</p>
+        <p>PowerPoint 把字号缩到了原来的 80% 以下（<code>fontScale &lt; 80000</code>）。请在放映时检查能否看清。</p>
 
         <h2>原句与改法对照</h2>
 <!-- dislop-quote-start -->
@@ -157,7 +157,7 @@
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>改法要点：</strong> 低于 80% 的自动缩排是文案撑破版面的确定性证据。</p>
+<p class="rule-note"><strong>改法要点：</strong> 缩放比例为 78% 时，命令行会给出警告。正好 80% 时不会。两种情况都要看实际放映效果。</p>
 
         <h2>命令行运行</h2>
         <p>对你的 <code>.pptx</code> 文件运行：</p>
@@ -180,7 +180,7 @@
 </div>
         <div class="share-action-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">打开在线工作台 →</a>
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`slide-autofit-shrink`](https://dislop.com/zh/rules/slide-autofit-shrink/)：文本框触发 PowerPoint 自动缩排（`fontScale &lt; 80%`），表明文案超出容器容量。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[`slide-autofit-shrink`](https://dislop.com/zh/rules/slide-autofit-shrink/)：PowerPoint 把字号缩到了原来的 80% 以下（`fontScale &lt; 80000`）。请在放映时检查能否看清。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>
