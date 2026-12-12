@@ -87,19 +87,17 @@ Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genr
 
 </details>
 
-### What `dislop` Leaves Alone
+### When to keep the wording
 
-Many anti-slop scripts ban ordinary English words (`leverage`, `robust`, `crucial`, `seamless`) or grade steady sentence lengths with burstiness formulas. Engineers and writers used those words long before LLMs, and noisy word blacklists train teams to turn linters off.
+“Existing permits remain valid until March 31” gives readers an exception. Keep it even if it repeats a verb from the previous sentence. Defined terms in a contract and numbered steps in a procedure also benefit from repetition.
 
-- Default prose packs only flag zero-information filler that can be deleted safely or self-contained AI syntactic shells.
-- Grounded technical and domain claims stay untouched, even when they use abstract verbs.
-- Genre checks (`--genre tech-doc`, `--genre essay`, `--genre social-post`, and `--genre wechat-im` for Chinese IM) stay opt-in so an RFC is never graded like an essay or a social post.
+Genre checks are optional. Use `--genre tech-doc` for technical documents, `--genre essay` for essays, `--genre social-post` for social posts or `--genre wechat-im` for Chinese WeChat messages.
 
-On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks/REPORT.md), `123` labeled multimodal samples scored with `dislop`'s own rules via [`scripts/run-benchmark.mjs`](./scripts/run-benchmark.mjs)), the checker reports 0 false positives across `19` Defect clean controls and `34` Suggestion clean controls (including `6` clean controls exercising opt-in `--genre` packs). Because we authored both the rules and the test fixtures, treat those numbers as a regression suite rather than an independent third-party benchmark, and [open a false-positive issue](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml) whenever clean writing gets flagged.
+The [offline benchmark](./benchmarks/REPORT.md) has 123 samples. The checker returned no false positives on 19 clean defect controls and 34 clean suggestion controls. The maintainers wrote both the rules and the samples for [regression testing](./scripts/run-benchmark.mjs). You can [report a false positive](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml) with a redacted example.
 
 ## Review fixes and compare drafts (`fix` and `verify`)
 
-`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`) for the author to confirm. `dislop verify` compares an edit with the original or `git HEAD`. It can flag changes to numbers, units, percentages, URLs, inline code and proper nouns. It can also catch a metric attributed to the wrong subject or a change in direction. It checks the destinations of web and email links it extracts, even when the link text stays the same.
+Keep the original. Preview edits marked `safe` with `dislop fix draft.md --auto --dry-run --no-llm` before applying them to a copy. `dislop verify` compares two files or checks a revision against `git HEAD`. It checks numbers, units, link destinations and inline code. It can also flag some changes in who a metric refers to and whether it rose or fell.
 
 In the [archive example](https://dislop.com/cases/copy-contrasts.md), changing “before the archive closes on the day of checkout” to “promptly” passes `verify`. The edit loses the same-day deadline. Compare duties and deadlines with the original and keep repeated terms when each clause needs to stand on its own.
 
@@ -107,100 +105,30 @@ In the [archive example](https://dislop.com/cases/copy-contrasts.md), changing �
   <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify catching dropped numbers with exit 1 and passing a fact-preserving edit" width="960">
 </p>
 
-Running against [`slop-samples/en.md`](./slop-samples/en.md):
+### Keep the deadline when the contact is missing
 
-```bash
-dislop fix slop-samples/en.md --auto --dry-run --no-llm
-```
-
-```diff
---- a/slop-samples/en.md
-+++ b/slop-samples/en.md
-@@ -1,9 +1,7 @@
--Certainly! Here is a polished draft of your Q3 database migration postmortem.
--
- # Q3 Storage Tier Migration Notes
- 
--In today's rapidly evolving digital landscape, infrastructure reliability is a top priority. Based on the notes you shared, I have organized the key findings for [Company Name] below [oaicite:1].
-+Based on the notes you shared, I have organized the key findings for [Company Name] below.
- 
--It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
-+PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`. Why does this matter? Connection pooling via `--pool-mode=transaction` cut idle memory overhead by 64% without dropping active sessions.
- 
- This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline. Review the [incident timeline](#) or open the [on-call runbook]() before Friday, and assign follow-up verification to [TODO: confirm incident owner].
-@@ -16,6 +14,3 @@
- Option A: Roll out pooler settings to EU shards on Tuesday. / Option B: Hold EU rollout until after the billing freeze. Mention the Q3 error-budget burn rate here once SRE signs off.
- 
--Looking ahead, the possibilities are truly endless.
--
--I hope this helps! Let me know if you'd like any further adjustments.
-```
-
-<details>
-<summary>Show full deterministic report on <code>slop-samples/en.md</code> (<code>8 defects, 6 suggestions</code>)</summary>
-
-```bash
-dislop check slop-samples/en.md --no-llm --format agent
-```
+**Before**
 
 ```text
-# dislop file=slop-samples/en.md engine=deterministic defects=8 suggestions=6
-[P1-S1|L1] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Certainly! Here is a polished draft of your Q3 database migration postmortem."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,safe) common/core/artifact-qa/chatbot-citation-leak
-  quote: "[oaicite:1]"
-  reason: Internal AI search/citation token leaked into output text.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,manual) en/core/artifact-qa/unfilled-placeholder
-  quote: "[Company Name]"
-  reason: Unfilled English template placeholder or dummy Latin copy left in deliverable.
-  prompt: Supply the real copy in place of '[Company Name]', or delete the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/unfilled-placeholder
-  quote: "[TODO: confirm incident owner]"
-  reason: Unfilled developer or template token left in deliverable.
-  prompt: Replace '[TODO: confirm incident owner]' with the real value before publishing, or remove the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/empty-link-target
-  quote: "[on-call runbook]()"
-  reason: Link has an empty destination URL.
-  prompt: Provide a valid destination URL or unwrap the link.
-[P12-S1|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "I hope this helps!"
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P12-S2|L20] DEFECT(error,safe) en/core/artifact-qa/chatbot-artifact
-  quote: "Let me know if you'd like any further adjustments."
-  reason: Conversational English assistant wrapper left in the deliverable; safe to delete.
-  fix: DELETE
-[P5-S2|L9] DEFECT(warning,manual) common/core/artifact-qa/placeholder-dead-link
-  quote: "[incident timeline](#)"
-  reason: Placeholder non-navigating link target '#'.
-  prompt: Wire a real destination URL or use a <button type="button"> control.
-[P3-S1|L5] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "In today's rapidly evolving digital landscape, infrastructure reliability is a top priority."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P4-S1|L7] SUGGESTION(strong,safe) en/core/prose/throat-clearing
-  quote: "It is worth noting that PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-  reason: Removes zero-information throat-clearing opener so the sentence opens directly on the claim.
-  fix: "PostgreSQL p95 query latency dropped from 142ms to 18ms across 4 read replicas in `{{cluster_region}}`."
-[P5-S1|L9] SUGGESTION(strong,review) en/core/prose/unprompted-negation
-  quote: "This isn't just a configuration tweak — it's a new reliability baseline for our checkout pipeline."
-  reason: Formulaic 'Not just X — it's Y' contrast shell; state the actual point directly without theatrical negation.
-  fix: "It is a new reliability baseline for our checkout pipeline."
-[P11-S1|L18] SUGGESTION(strong,safe) en/core/prose/hollow-transition
-  quote: "Looking ahead, the possibilities are truly endless."
-  reason: Zero-information macro filler sentence; deleting it preserves all factual claims and causal links.
-  fix: DELETE
-[P4-S2|L7] SUGGESTION(moderate,review) en/core/prose/rhetorical-self-qa
-  quote: "Why does this matter?"
-  reason: Removes mechanical assistant rhetorical bridge question so the answer states the point directly.
-  fix: DELETE
-[P6-S1|L11] SUGGESTION(hint,manual) en/core/prose/bold-lead-list-wall
-  quote: "**Faster Failover**: Automated promotion finished in 9 seconds during chaos drills."
-  reason: Four or more items in this list start with a bold label.
-  prompt: Keep labels that readers use to find a term, clause or step. Drop a label only if it repeats the text.
+It is worth noting that you must send the application to [Recipient Name] by 6 PM on Friday. If you already applied, you do not need to resubmit.
+```
+
+**After**
+
+Send your application by 6 PM on Friday. If you already applied, you do not need to resubmit.
+
+**Confirm before sending**
+
+Who receives the application? Ask the organizer for the name and submission method and add them to the notice before it goes out.
+
+<details>
+<summary>Run the full sample locally</summary>
+
+From the repository root, check the [English sample](./slop-samples/en.md), then preview the edits. Both commands leave the source intact. The CLI report quotes the draft, so review it before sharing.
+
+```bash
+node ./bin/dislop.mjs check slop-samples/en.md --no-llm --format agent
+node ./bin/dislop.mjs fix slop-samples/en.md --auto --dry-run --no-llm
 ```
 
 </details>

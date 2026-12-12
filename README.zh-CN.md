@@ -87,19 +87,17 @@ npx --yes dislop verify draft.md revised.md
 
 </details>
 
-### 它明确不查什么
+### 哪些措辞值得保留
 
-不少去 AI 味脚本靠禁用词表（一看到“赋能”“显著”“核心”就报错）或句子长短方差公式来判稿。真人写技术方案和业务邮件本来也会用这些词，误报一多，大家很快就会把工具关掉。
+“已付款订单仍可查询”说明了例外。即使它和前一句用了相同的动词，也应保留。合同里的术语、规程里的步骤编号同样如此。单凭一个抽象动词，无法判断一句话有没有说清事实。
 
-- 默认正文规则只标“整句删掉也不丢任何事实的空话”和“结构固定的 AI 套话句式”。
-- 只要句子落在了具体数字、代码或业务动作上，不会因为用了某个抽象动词就报警。
-- 体裁规则（`--genre tech-doc`、`--genre essay`、`--genre wechat-im`、`--genre social-post`）全部按需开启，技术方案不会按散文标准审，微信短消息也不会按长公文来判。
+按需选择文体规则。技术文档用 `--genre tech-doc`，文章用 `--genre essay`，微信消息用 `--genre wechat-im`，社交平台短帖用 `--genre social-post`。
 
-在仓库自带的 123 份多模态标注样本（[benchmarks/REPORT.md](./benchmarks/REPORT.md)，由 [`scripts/run-benchmark.mjs`](./scripts/run-benchmark.mjs) 用 `dislop` 自身规则跑分）里，53 份不该报警的干净人类稿（19 份硬伤对照、34 份文风对照，含 6 份显式指定 `--genre` 的样本）误报数为 0。因为规则和样本都是我们自己写的，这组数字只作防回退回归测试，不算第三方独立评测；如果你发现正常的句子被误报，欢迎直接[提一条误报反馈](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml)。
+[离线基准](./benchmarks/REPORT.md)共 123 份样本。在 19 份硬伤对照和 34 份建议对照中都没有误报。样本和规则均由项目维护者编写，用于[回归测试](./scripts/run-benchmark.mjs)。遇到误报可以[提交脱敏例句](https://github.com/dislop-ai/dislop/issues/new?template=bug_report.yml)。
 
 ## 自动清理与改稿核对（`fix` + `verify`）
 
-`dislop fix --auto` 只单轮删掉经过校验的 `safe` 项（首尾客套话、`[oaicite:1]`、整句空话和“值得注意的是，”这类句首铺垫），把 `[公司名称]`、`[TODO: ...]` 等缺项留给作者核实。改完稿后运行 `dislop verify`，跟原稿或 `git HEAD` 比一遍，检查数字、单位、百分比、网址、行内代码、专有名词、指标归属和增减方向有没有被改丢或写反。即使链接文字没变，它也会核对从文件中提取到的目标网址和邮箱地址。
+先保留原件。用 `dislop fix draft.md --auto --dry-run --no-llm` 预览标为 `safe` 的改动，再决定是否在副本上执行。`dislop verify` 可以对比两个文件，也可以和 `git HEAD` 比较。它会检查数字、单位、链接目标和行内代码等信息，也能提示部分指标归属和增减方向的变化。
 
 合同和规程里，同一术语应当用同一种写法，步骤编号也要保留。`verify` 通过后仍要对照原文看谁负什么责任、何时履行。删掉“当日闭馆前”这样的期限，工具可能察觉不到。
 
@@ -107,100 +105,28 @@ npx --yes dislop verify draft.md revised.md
   <img src="./assets/demos/fix-verify-zh-v3.gif" alt="dislop fix --auto 自动清理与 dislop verify 改稿核对：拦下改丢数字的坏改写，放行事实完整的改稿" width="960">
 </p>
 
-对仓库里的中文样本 [`slop-samples/zh-CN.md`](./slop-samples/zh-CN.md) 预览自动清理差异：
+### 负责人没填，截止时间要留
 
-```bash
-dislop fix slop-samples/zh-CN.md --auto --dry-run --no-llm
-```
-
-```diff
---- a/slop-samples/zh-CN.md
-+++ b/slop-samples/zh-CN.md
-@@ -1,9 +1,7 @@
--当然可以！以下是为您润色后的第三季度存储集群迁移复盘报告。
--
- # 第三季度存储层迁移复盘纪要
- 
--在当今数字化转型加速推进的时代浪潮下，这一举措无疑具有举足轻重的战略意义。根据您提供的会议纪要，我已将 [公司名称]（合作方某某科技）的核心发现梳理如下 [oaicite:1]。
-+根据您提供的会议纪要，我已将 [公司名称]（合作方某某科技）的核心发现梳理如下。
- 
--值得注意的是，PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。为什么这一点如此重要？通过 `--pool-mode=transaction` 启用事务级连接池后，空闲连接内存开销降低了 64%，且未中断任何活跃会话。
-+PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。为什么这一点如此重要？通过 `--pool-mode=transaction` 启用事务级连接池后，空闲连接内存开销降低了 64%，且未中断任何活跃会话。
- 
- 这不是一次简单的参数微调，而是核心结账链路可靠性基线的重建。请在周五前查阅 [故障时间线](#) 或打开 [值班应急手册]()，并将后续压测核验指派给 [TODO: 确认故障负责人]。
-@@ -13,6 +11,3 @@
- 方案 A：周二将连接池参数灰度至欧洲分片。 / 方案 B：等账单冻结窗口结束后再推欧洲分片。待 SRE 团队签字确认后在此处补上第三季度错误预算消耗率。
- 
--展望未来，我们将继续砥砺前行，构筑更加稳健的数字底座！
--
--希望以上内容对您有所帮助！如果您需要进一步调整，请随时告诉我。
-```
-
-<details>
-<summary>展开 <code>slop-samples/zh-CN.md</code> 的完整离线检查输出（<code>8 处硬伤，6 条建议</code>）</summary>
-
-```bash
-dislop check slop-samples/zh-CN.md --no-llm --format agent
-```
+**改前**
 
 ```text
-# dislop file=slop-samples/zh-CN.md engine=deterministic defects=8 suggestions=6
-[P1-S1|L1] DEFECT(error,safe) zh/core/artifact-qa/chatbot-artifact
-  quote: "当然可以！以下是为您润色后的第三季度存储集群迁移复盘报告。"
-  reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,safe) common/core/artifact-qa/chatbot-citation-leak
-  quote: "[oaicite:1]"
-  reason: Internal AI search/citation token leaked into output text.
-  fix: DELETE
-[P3-S2|L5] DEFECT(error,manual) zh/core/artifact-qa/unfilled-placeholder
-  quote: "[公司名称]"
-  reason: 正文中存在未替换的中文模板占位符或默认假文。
-  prompt: 发稿前请将“[公司名称]”替换为真实信息，或直接删去该未完成句。
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/unfilled-placeholder
-  quote: "[TODO: 确认故障负责人]"
-  reason: Unfilled developer or template token left in deliverable.
-  prompt: Replace '[TODO: 确认故障负责人]' with the real value before publishing, or remove the unfinished sentence.
-[P5-S2|L9] DEFECT(error,manual) common/core/artifact-qa/empty-link-target
-  quote: "[值班应急手册]()"
-  reason: Link has an empty destination URL.
-  prompt: Provide a valid destination URL or unwrap the link.
-[P9-S1|L17] DEFECT(error,safe) zh/core/artifact-qa/chatbot-artifact
-  quote: "希望以上内容对您有所帮助！"
-  reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。
-  fix: DELETE
-[P9-S2|L17] DEFECT(error,safe) zh/core/artifact-qa/chatbot-artifact
-  quote: "如果您需要进一步调整，请随时告诉我。"
-  reason: 正文中遗留了 AI 对话寒暄开场或客套收尾壳，可直接安全删除。
-  fix: DELETE
-[P5-S2|L9] DEFECT(warning,manual) common/core/artifact-qa/placeholder-dead-link
-  quote: "[故障时间线](#)"
-  reason: Placeholder non-navigating link target '#'.
-  prompt: Wire a real destination URL or use a <button type="button"> control.
-[P3-S1|L5] SUGGESTION(strong,safe) zh/core/prose/hollow-transition
-  quote: "在当今数字化转型加速推进的时代浪潮下，这一举措无疑具有举足轻重的战略意义。"
-  reason: 零信息增量的宏大叙事套话，执行破坏性删除测试后不影响上下文事实与因果推进。
-  fix: DELETE
-[P5-S1|L9] SUGGESTION(strong,review) zh/core/prose/unprompted-negation
-  quote: "这不是一次简单的参数微调，而是核心结账链路可靠性基线的重建。"
-  reason: 移除无前文语境支撑的“不是…而是…”伪深刻对比壳，直接陈述后半句内容。
-  fix: "这是核心结账链路可靠性基线的重建。"
-[P8-S1|L15] SUGGESTION(strong,safe) zh/core/prose/hollow-transition
-  quote: "展望未来，我们将继续砥砺前行，构筑更加稳健的数字底座！"
-  reason: 零信息增量的宏大叙事套话，执行破坏性删除测试后不影响上下文事实与因果推进。
-  fix: DELETE
-[P4-S1|L7] SUGGESTION(moderate,safe) zh/core/prose/throat-clearing
-  quote: "值得注意的是，PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。"
-  reason: 删去无实质信息的句首套话铺垫，直接进入具体陈述。
-  fix: "PostgreSQL 在 `{{cluster_region}}` 区域的 4 个只读副本上 p95 查询延迟从 142ms 降至 18ms。"
-[P4-S2|L7] SUGGESTION(moderate,review) zh/core/prose/rhetorical-self-qa
-  quote: "为什么这一点如此重要？"
-  reason: 移除机械的助手式自问过渡句，让后一句直接给出结论。
-  fix: DELETE
-[P6-S1|L11] SUGGESTION(moderate,manual) zh/core/prose/four-char-slogan-triad
-  quote: "全面赋能、协同联动、闭环管理"
-  reason: 连续堆砌三个及以上空洞四字套话排比，缺乏具体动作或边界信息。
-  prompt: 删去四字口号排比串，保留或改写为原文中实际发生的具体改动：[填入具体机制或动作]
+值得注意的是，请在本周五 18:00 前把申请交给【待补充：负责人】。已经登记的无需再次提交。
+```
+
+**改后**
+
+请在本周五 18:00 前提交申请。已经登记的无需再次提交。
+
+**发布前待确认**　谁负责接收申请？请向组织者核实姓名和提交方式，补进通知后再发。
+
+<details>
+<summary>用仓库里的完整样本复现检查</summary>
+
+在仓库根目录运行下面的命令。第一条列出[中文样本](./slop-samples/zh-CN.md)中的问题和改法，第二条预览差异。两条都保留原文件。命令行报告含原文片段，分享前请检查内容。
+
+```bash
+node ./bin/dislop.mjs check slop-samples/zh-CN.md --no-llm --format agent
+node ./bin/dislop.mjs fix slop-samples/zh-CN.md --auto --dry-run --no-llm
 ```
 
 </details>

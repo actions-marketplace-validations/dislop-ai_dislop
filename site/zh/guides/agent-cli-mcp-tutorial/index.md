@@ -64,7 +64,7 @@ npx --yes dislop verify draft.md revised.md
 
 如果原稿已经提交到 Git，直接改了原文件，可以用 `npx --yes dislop verify --git HEAD draft.md` 和上次提交的版本比对。即使核对通过，也要回原文确认期限和例外条件有没有变化。
 
-[![删掉开场白后，仍有一条措辞建议，退出码已从 1 变成 0。](https://dislop.com/assets/demos/cli-check-zh-v3-poster.png)](https://dislop.com/assets/demos/cli-check-zh-v3.mp4)
+[![删掉开场白后，仍有一条措辞建议，退出码已从 1 变成 0。](https://dislop.com/assets/demos/cli-check-zh-v3-poster.png?v=20261213b)](https://dislop.com/assets/demos/cli-check-zh-v3.mp4?v=20261213b)
 
 ## 2. 接入 Agent 前先看稿件会发到哪里
 

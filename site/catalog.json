@@ -3081,14 +3081,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7276,
-      "approxTokens": 1819,
+      "bytes": 7300,
+      "approxTokens": 1825,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "4b42329a077d494191f107b739e1ccd68175db21ad6dc2dc0271a5c9b31c5827"
+      "sha256": "bee51f757c356257611ae8c25790d40f5be33f807b8569bc35ff88179829181c"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-zh",
@@ -3112,14 +3112,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7472,
-      "approxTokens": 1868,
+      "bytes": 7496,
+      "approxTokens": 1874,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "9f9de9b5a3aeea8759a985d0323965d595cef40b5f5a6f5835e7d0109464b5fa"
+      "sha256": "fc0941c55ab905995c29ef904548c7e72413c76babda9ae131c1682079f88d8c"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-en",
@@ -3267,14 +3267,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3258,
-      "approxTokens": 815,
+      "bytes": 3270,
+      "approxTokens": 818,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "611e9617ad60dda3286b4ddb673c4cc781667c62b791a9b818dc98947801d264"
+      "sha256": "1aabd8809f0a37977defcd97d7352a6d4f3af5e3f87ffe43a8eee3e279e13218"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
@@ -3298,14 +3298,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 3122,
-      "approxTokens": 781,
+      "bytes": 3134,
+      "approxTokens": 784,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "7d56646fe65b9685c47d7481c1378685ce7e5c02fba5f82132b21d4a89d685f4"
+      "sha256": "1694db3090dcab8b6ef0ca558ca0b7e38299be6ee8661d20198f167ba56faca2"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",

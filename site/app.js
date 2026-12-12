@@ -11,7 +11,7 @@ import {
   resolveFilePack,
   snapLenToWordBoundary,
 } from "./engine/core.mjs?v=20261212v";
-import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261212w";
+import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261213b";
 import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212t";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs?v=20261212v";
@@ -1019,13 +1019,13 @@ const CASES_BY_LANG = {
         {
           cls: "is-good",
           label: "After",
-          text: "In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
+          text: "In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
         },
       ],
       loadSpecimenId: "brief",
       loadLabel: "Open in workbench ↑",
       shareLabel: "Copy example",
-      note: "Give throughput and latency a sentence each. Keep the units, the p99 label and both sets of measurements.",
+      note: "The greeting names the subject. Move it into the first sentence. Keep the units and report throughput and p99 latency separately.",
     },
     {
       id: "autopsy",

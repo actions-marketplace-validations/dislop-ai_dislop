@@ -64,7 +64,7 @@ For this example, the revised file returns `0` and `verify` passes. Read both ve
 
 If you edited `draft.md` in place and committed the original, use `npx --yes dislop verify --git HEAD draft.md` instead. Check deadlines and exceptions by hand even when verification passes.
 
-[![Removing a chat greeting changes the exit code from 1 to 0 even with a wording suggestion left.](https://dislop.com/assets/demos/cli-check-en-v3-poster.png)](https://dislop.com/assets/demos/cli-check-en-v3.mp4)
+[![Removing a chat greeting changes the exit code from 1 to 0 even with a wording suggestion left.](https://dislop.com/assets/demos/cli-check-en-v3-poster.png?v=20261213b)](https://dislop.com/assets/demos/cli-check-en-v3.mp4?v=20261213b)
 
 ## 2. Use dislop with an agent
 

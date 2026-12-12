@@ -19,10 +19,10 @@ const draft = {
 test("a handoff gives the agent locations and editing guidance without copying the original", () => {
   for (const [lang, source, expected, withheld] of [
     ["en", "Certainly, here is your draft.\nIt is worth noting that applications close at 6 PM on Friday.\nContact: [Recipient Name].",
-      [/1:1 Chatbot introduction/, /2:1 Stock opening/, /3:10 Unfilled placeholder/, /Never guess/, /exceptions/, /open questions separately/],
+      [/1:1 Chatbot introduction/, /move it into the opening sentence/, /2:1 Stock opening/, /3:10 Unfilled placeholder/, /Never guess/, /exceptions/, /open questions separately/],
       /Certainly|worth noting|applications|6 PM|Friday|Recipient/],
     ["zh", "好的，以下是通知：\n值得注意的是，本周五 18:00 起停止接单，已付款订单仍可查询。\n负责人：【待补充】。",
-      [/1:1 正文里的 AI 导语/, /2:1 句首的套话/, /3:5 未填的占位符/, /有出处/, /别猜/, /例外/, /待确认的问题另列/],
+      [/1:1 正文里的 AI 导语/, /把它带进正文/, /2:1 句首的套话/, /3:5 未填的占位符/, /有出处/, /别猜/, /例外/, /待确认的问题另列/],
       /好的|值得注意|周五|18:00|已付款|负责人|待补充/],
   ]) {
     const notes = notesFor(source, lang);

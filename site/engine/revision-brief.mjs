@@ -21,8 +21,8 @@ export function revisionAdvice(finding, lang) {
         : { title: "Chatbot sign-off", hint: "Remove the assistant’s closing offer. Keep any real contact details and next steps for the reader." };
     }
     return zh
-      ? { title: "正文里的 AI 导语", hint: "去掉助手对提问者说的话。从第一条事实或读者要做的事写起，保留原文的主语。" }
-      : { title: "Chatbot introduction", hint: "Remove the assistant’s reply to the writer. Start with the first fact or action for the reader. Keep the subject clear." };
+      ? { title: "正文里的 AI 导语", hint: "从事实或读者要做的事写起。主题如果只在 AI 导语里出现，就把它带进正文，再去掉寒暄。" }
+      : { title: "Chatbot introduction", hint: "Lead with a fact or an action for the reader. If only the greeting names the subject, move it into the opening sentence before cutting the greeting." };
   }
   if (id === "unfilled-placeholder") {
     return zh

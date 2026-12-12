@@ -54,7 +54,7 @@ npx --yes dislop@1.3.8 verify index.html revised.html
 
 点“查看报告”却[回到页首](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)，先找 `href="#"`。在网页所在目录运行 `npx --yes dislop@1.3.8 check index.html --no-llm`，`placeholder-dead-link` 表示这里用了占位链接。换成 `./report.html` 后如果报 `broken-local-link`，核对路径和文件是否存在。
 
-按 `Tab` 选中链接，再按回车确认报告能打开。[演示视频](https://dislop.com/assets/demos/ui-slop-zh-v3.mp4)里的报告显示查询耗时 18 ms。如果靠[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)在原页展开结果，再试试回车和空格。
+按 `Tab` 选中链接，再按回车确认报告能打开。[演示视频](https://dislop.com/assets/demos/ui-slop-zh-v3.mp4?v=20261213b)里的报告显示查询耗时 18 ms。如果靠[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)在原页展开结果，再试试回车和空格。
 
 ## 常见问题
 

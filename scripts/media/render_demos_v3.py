@@ -90,7 +90,7 @@ L10N = {
         "suggestion": ("Suggestion", "Suggestions"),
         "terminal": "Terminal",
         "facts_kept": "Facts kept",
-        "cli_steps": ["Check", "Delete wrapper", "Rerun"],
+        "cli_steps": ["Check", "Remove greeting", "Rerun"],
         "fix_steps": ["fix --auto", "verify: drift", "verify: clean"],
         "ui_steps": ["Check", "Rewrite", "Rerun"],
         "deck_steps": ["Check", "Rebuild slide", "Rerun"],
@@ -128,7 +128,7 @@ L10N = {
         "suggestion": ("条建议", "条建议"),
         "terminal": "终端",
         "facts_kept": "事实保留",
-        "cli_steps": ["检查", "删掉寒暄", "复查"],
+        "cli_steps": ["检查", "去掉导语", "复查"],
         "fix_steps": ["自动修复", "拦截改丢", "放行改稿"],
         "ui_steps": ["检查", "改写", "复查"],
         "deck_steps": ["检查", "重做这页", "复查"],
@@ -666,13 +666,17 @@ def scene_cli_check(cap: Captures, lang: str):
     term = Term()
     t_typed = term.cmd(s1["command"], T_CMD1, gone="0,6.9")
     t_out = t_typed + 0.35
-    t_end1 = term.out(s1["stdoutLines"], t_out, gone="0,6.9")
+    # Keep the original quote and fix legible in the narrow terminal excerpt.
+    def excerpt(step):
+        return [line for line in step["stdoutLines"] if not line.lstrip().startswith("Reason:")]
+
+    t_end1 = term.out(excerpt(s1), t_out, gone="0,6.9")
     T_MARK = t_out + 0.25
     T_STEP2 = 6.2
     T_CMD2 = 7.0
     t_typed2 = term.cmd(s2["command"], T_CMD2, gone="6.9,")
     t_out2 = t_typed2 + 0.35
-    t_end2 = term.out(s2["stdoutLines"], t_out2, gone="6.9,")
+    t_end2 = term.out(excerpt(s2), t_out2, gone="6.9,")
     T_VERDICT = t_end2 + 0.2
     DUR = round(T_VERDICT + 3.4, 2)
 
@@ -686,7 +690,7 @@ def scene_cli_check(cap: Captures, lang: str):
     l1 = wrap_spans(draft[0], [(defect["quote"], "mk mk-d strike", f'data-mark="{T_MARK:.2f},0.5" data-strike="{T_STEP2:.2f},0.5"')])
     T_GONE = T_STEP2 + 0.55
     ms = (
-        '<div class="ms">'
+        '<div class="ms" style="text-wrap:balance">'
         f'<div class="no collapse" data-collapse="{T_STEP2 + 0.55:.2f},0.45" data-h="56">1</div>'
         f'<div class="tx collapse" data-collapse="{T_STEP2 + 0.55:.2f},0.45" data-h="56">{l1}</div>'
         f'<div class="no"><span data-gone="0,{T_GONE + 0.45:.2f}">2</span><span data-gone="{T_GONE + 0.45:.2f},">1</span></div>'
@@ -715,7 +719,7 @@ def scene_cli_check(cap: Captures, lang: str):
     )
     termcard = (
         f'<div class="card term" style="left:364px;top:56px;width:576px;height:424px">'
-        f'<div class="card-hd"><span>~/acme-api</span><span>{esc(t["terminal"])}</span></div>'
+        f'<div class="card-hd"><span>~/acme-api</span><span>{"终端摘录" if lang == "zh" else "Terminal excerpt"}</span></div>'
         f"{term.html(56)}</div>"
     )
     bar = topbar(lang, t["cli_steps"], [(0, T_STEP2), (T_STEP2, T_CMD2), (T_CMD2, None)])
@@ -865,10 +869,14 @@ def findings_list(items: list[dict], lang: str, t0: float, step: float = 0.18, f
     for idx, it in enumerate(items, 1):
         kind = "d" if it["kind"] == "defect" else "s"
         sev = (it.get("severity") or it.get("priority") or "").upper()
+        quote = it["quote"]
+        # The marker covers the group, so show its common class instead of singling out one badge.
+        if it["ruleId"].endswith("/pill-badge-soup") and "rounded-full" in quote:
+            quote = "rounded-full"
         rows.append(
             f'<li class="fi {kind}" data-show="{t:.2f}" data-fade="{fade}"><span class="n">{idx}</span><div>'
             f'<div class="rid"><span class="sev">{esc(sev)}</span>{esc(it["ruleId"])}</div>'
-            f'<div class="q">{esc(short_quote(it["quote"]))}</div></div></li>'
+            f'<div class="q">{esc(short_quote(quote))}</div></div></li>'
         )
         t += step
     return f'<ul class="flist">{"".join(rows)}</ul>', t
