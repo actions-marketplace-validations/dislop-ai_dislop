@@ -21,7 +21,7 @@ export default definePackScripts({
     for (const seg of doc.segments) {
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
-      const isStatusGlyph = /^[\u2713-\u2718\u26A0\u2610-\u2612]/u.test(text);
+      const isStatusGlyph = /^[\u2705\u2713-\u2718\u274C\u274E\u26A0\u2610-\u2612\u{1F7E0}-\u{1F7EB}\u{1F534}\u{1F535}]/u.test(text);
 
       if (ZH_PLACEHOLDER_UI_COPY.test(masked)) {
         ctx.reportDefect({
@@ -87,8 +87,8 @@ export default definePackScripts({
         targetId: first.id,
         line: first.line,
         originalQuote: first.text,
-        reason: `页面中连续 ${emojiPrefixedSegs.length} 个标题或卡片以装饰性 Emoji 开头，呈现明显的模板生成痕迹。`,
-        rewritePrompt: "去掉卡片标题前缀的装饰 Emoji，保持干净的纯文字排版或统一线性图标。",
+        reason: `有 ${emojiPrefixedSegs.length} 处文字以表情符号开头，检查这些符号是否抢了标题的注意力。`,
+        rewritePrompt: "先去掉一个装饰前缀对照阅读，保留帮助识别状态或快速定位的符号。",
       });
     }
   },

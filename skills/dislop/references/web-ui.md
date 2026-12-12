@@ -5,14 +5,14 @@ CLI check: `dislop check <dir> --format agent` (do not pass `--pack common/modal
 
 ## Rules & Fixes
 
-1. **Respect existing design systems & references**: Existing project design tokens, components, and selected visual references take precedence for aesthetic decisions. Clear all `Defect`s (`error` and `warning`), treat `Suggestion`s critically, and disable intentional brand or status-table rules per directory via `.dislop.json` `overrides`.
+1. **Start with the task.** Open the actual component in its existing design system. Locate the main action and the information needed to choose it. Fix `Defect` items before reviewing visual suggestions.
 2. **Clear objective `Defect`s first**:
    - `error`: `placeholder-dead-link` (`<a href="#">`), `empty-link-target` (`href=""`), `placeholder-ui-copy`, `broken-local-link`, `local-path-leak`.
    - `warning`: `unexplained-disabled-button` (`<button disabled>` without `title`, `aria-label`, `aria-describedby`, or loading/script wiring) and `svg-missing-viewbox`.
-3. **Cut unmotivated AI boilerplate (`Suggestion`)**: Avoid unprompted purple-pink/cyan neon gradients (`neon-ai-gradient`), floating `blur-3xl` glow orbs (`glow-blob-backdrop`), `4+` non-table `rounded-full` decorative pills (`pill-badge-soup`), `3+` stacked non-overlay `backdrop-blur` panels (`glassmorphism-overuse`), decorative emoji headings (`emoji-feature-grid`), and marketing fluff (`prompt-echo-copy`, `synthetic-testimonial-cliche`, `fabricated-stat-tile`, `redundant-feature-card-echo`, `verbose-cta-label`).
+3. **Compare the render.** Hide one competing layer at the same viewport size. A row of badges that repeats the title may push choices out of view. Keep labels that distinguish selection, availability or status. Gradients, blur and repeated icons can carry brand identity or meaning. Counts alone cannot settle a `Suggestion`.
 4. **Keep structure and opening views purposeful**: Open tools, dashboards, and docs directly on workspace or content rather than behind a full-screen marketing banner; verify long pages below the fold and at mobile widths. Align metrics with `tabular-nums`, keep working layout and tokens intact when editing existing UI, and never wrap a snippet prompt in a full `<!DOCTYPE html>` shell unless asked.
 5. **Keep UI copy exact**: State only requested labels, counts, states, and existing routes without inventing headings or file names.
-6. **Respect non-UI graphic deliverables (posters, infographics, architecture diagrams)**: Standalone posters are not slide decks—never recommend moving text to speaker notes; diagram connectors and cycle arrows are structural graph edges, never treat them as nested `box-in-box` UI chrome.
+6. **Check the medium.** For a poster, view a thumbnail and see what the image or lettering tells you about the subject. Then check the details at delivery size. Preserve graph edges and legends. For UI, test the control and its recovery path. Source inspection cannot prove visual hierarchy or interaction.
 
 ## Directory Override Example
 

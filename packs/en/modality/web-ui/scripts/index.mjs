@@ -21,7 +21,7 @@ export default definePackScripts({
     for (const seg of doc.segments) {
       const text = seg.text.trim();
       const masked = maskInlineCode(text);
-      const isStatusGlyph = /^[\u2713-\u2718\u26A0\u2610-\u2612]/u.test(text);
+      const isStatusGlyph = /^[\u2705\u2713-\u2718\u274C\u274E\u26A0\u2610-\u2612\u{1F7E0}-\u{1F7EB}\u{1F534}\u{1F535}]/u.test(text);
 
       if (EN_PLACEHOLDER_UI_COPY.test(masked)) {
         ctx.reportDefect({
@@ -90,9 +90,9 @@ export default definePackScripts({
         targetId: first.id,
         line: first.line,
         originalQuote: first.text,
-        reason: `${emojiPrefixedSegs.length} UI headings/labels start with decorative emojis, a common AI component-generator pattern.`,
+        reason: `${emojiPrefixedSegs.length} labels start with emoji. Check whether the symbols compete with the text.`,
         rewritePrompt:
-          "Strip leading decorative emojis from card headings or replace them with consistent SVG icons.",
+          "Keep symbols that identify a state or help readers scan. Try removing one decorative prefix and compare the headings.",
       });
     }
   },

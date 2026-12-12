@@ -595,7 +595,7 @@
       "expected": "slop",
       "expectedKind": "suggestion",
       "expectedRuleIds": ["common/modality/web-ui/neon-ai-gradient", "common/modality/web-ui/glow-blob-backdrop"],
-      "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\"><stop offset=\"0%\" stop-color=\"#8b5cf6\"/><stop offset=\"100%\" stop-color=\"#ec4899\"/></linearGradient><filter id=\"b\"><feGaussianBlur stdDeviation=\"24\"/></filter></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/></svg>"
+      "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><defs><linearGradient id=\"g\"><stop offset=\"0%\" stop-color=\"#8b5cf6\"/><stop offset=\"100%\" stop-color=\"#ec4899\"/></linearGradient><filter id=\"b\"><feGaussianBlur stdDeviation=\"24\"/></filter></defs><rect width=\"400\" height=\"200\" fill=\"url(#g)\"/><circle cx=\"80\" cy=\"90\" r=\"60\" fill=\"#ec4899\" filter=\"url(#b)\"/></svg>"
     },
     {
       "id": "a2-pos-css-heavy-blur",

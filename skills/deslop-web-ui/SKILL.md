@@ -1,18 +1,15 @@
 ---
 name: deslop-web-ui
-description: Inspect HTML, CSS, JSX, TSX, and SVG files for dead placeholder links, unexplained disabled buttons, pill-badge soup, and stock neon gradients.
+description: Inspect HTML, CSS, JSX, TSX, and SVG files for delivery defects and visual clutter. Inspect rendered UI, posters and diagrams.
 ---
 
 # deslop-web-ui
 
 Use when reviewing or cleaning frontend components, landing pages, dashboards, or SVGs.
 
-## Workflow
+## Review the actual design
 
-1. Run the multi-modal UI & artifact check (omit `--pack common/modality/web-ui` alone so default `common/core/artifact-qa` dead-link checks still run):
-   ```bash
-   npx --yes dislop check <ui-dir-or-file> --format agent
-   ```
-2. Clear all `DEFECT` items first: empty links, `<a href="#">` placeholder links, placeholder UI copy (`error`), unexplained `<button disabled>` controls, and missing `<svg viewBox>` (`warning`).
-3. Review `SUGGESTION` items (`common/modality/web-ui`, `en/modality/web-ui`, `zh/modality/web-ui`) against the project's existing design system and selected visual references: trim unmotivated purple-pink/cyan neon gradients, blur-orb backdrops, `4+` non-table `rounded-full` pills, stacked non-overlay `backdrop-blur` panels, and hollow hype copy. Disable intentional brand or status-table rules per directory in `.dislop.json` `overrides`.
-4. Re-run `npx --yes dislop check <ui-dir-or-file> --format agent` before committing.
+1. Identify the task, the viewing size and the project’s existing style. Open the screen or graphic. Run `dislop check <path> --no-llm --format agent` locally with default packs. Fix `DEFECT` items such as dead links, placeholders, unexplained disabled controls and missing SVG viewBox attributes.
+2. For each visual `SUGGESTION`, locate what gets harder to read or do. Compare one change at the same size. Remove badges that repeat a heading and crowd out choices. Preserve useful grouping, filters, status cues, brand colors and diagram edges.
+3. Check posters at thumbnail and reading size. For UI, follow the main action on a narrow screen and try a recovery state. Source checks cannot see all CSS, dynamic content or pixels.
+4. Edit the source, repeat the check and run `dislop verify <before> <after>`. Inspect the render and confirm actual links, labels and behavior.

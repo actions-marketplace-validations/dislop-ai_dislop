@@ -5,14 +5,14 @@
 
 ## 常见问题与改法
 
-1. **优先服从既有设计系统与选定参考**：项目原有的组件、样式令牌和选定的真实产品参考决定视觉方向与外观取舍。交付前必须清零 `Defect`，`Suggestion` 按实际设计意图批判取舍；确实属于品牌或业务表所需的样式，在项目 `.dislop.json` 的 `overrides` 按目录关闭对应规则。
+1. **先看任务。** 在项目原有设计里打开真实界面，找出主操作和做决定所需的信息。修复 `Defect` 后，在画面里判断 `Suggestion`。
 2. **清零客观硬伤（`Defect`）**：
    - `error`：`placeholder-dead-link`（`<a href="#">`）、`empty-link-target`（空 `href=""`）、`placeholder-ui-copy`（占位假文）、`broken-local-link`、`local-path-leak`。
    - `warning`：`unexplained-disabled-button`（缺少 `title`、`aria-label`、`aria-describedby`、加载状态或脚本绑定的 `<button disabled>`）与 `svg-missing-viewbox`。
-3. **清理无根据的模板装饰与套话（`Suggestion`）**：去掉无品牌依据的紫粉/紫青霓虹渐变（`neon-ai-gradient`）、弥散发光光斑（`glow-blob-backdrop`）、表格外 `4` 个及以上装饰性 `rounded-full` 胶囊（`pill-badge-soup`）、`3` 处及以上非浮层叠放的毛玻璃面板（`glassmorphism-overuse`）、标题前置装饰 Emoji（`emoji-feature-grid`），以及空洞口号和同义重复文案（`prompt-echo-copy`、`synthetic-testimonial-cliche`、`fabricated-stat-tile`、`redundant-card-subcopy`、`verbose-cta-label`）。
+3. **同尺寸对照。** 试着隐藏一层最抢眼的装饰。若一排标签只重复标题，还把选项挤出首屏，可以删。帮助辨认选中、余量或状态的标签要留。颜色、虚化、图标和重复图形可以承担品牌识别或表达，数量本身不决定去留。
 4. **首屏贴合用途并保留正常结构**：工具、看板与文档直接进入工作区或正文，不用全屏营销横幅挡住核心内容；长网页在桌面首屏外同步核查滚动后的下方区块与窄屏排版。用 `tabular-nums` 对齐数字，改旧页面时保留本来正常的布局与样式令牌，不把局部组件片段套成整页 `<!DOCTYPE html>` 壳。
 5. **界面文案直说数字和路径**：只写需求给出的文案标签、计数、状态与真实路径，不塞宣传口号，不自己编维护时间或导出文件名。
-6. **区分网页组件与海报、信息图、架构流程图**：单张海报或信息图不是演示文稿，不要建议“挪进演讲备注”；架构图和流程图里的连线与回路箭头属于结构关系，不要误判成多层套盒边框。
+6. **按载体复看。** 海报缩成缩略图，看主图或字形能否传达主题，再按交付尺寸核对细节。保留图解的连线和图例。界面亲自操作，试一次出错后如何恢复。源码检查无法证明构图或交互成立。
 
 ## 按目录关闭冲突规则示例
 

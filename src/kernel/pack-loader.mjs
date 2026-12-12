@@ -198,7 +198,7 @@ export function interpolateRoleHint(template, doc) {
   return template
     .replace(/\{\{\s*uiSummary\s*\}\}/g, () => {
       const ui = doc?.artifacts?.uiSignals || {};
-      return `UI telemetry: pillBadges=${(ui.pillBadges || []).length}, gradients=${(ui.purplePinkGradients || []).length}, links=${(doc?.artifacts?.links || []).length}.`;
+      return `UI telemetry: roundedLabels=${(ui.pillBadges || []).length}, gradients=${(ui.purplePinkGradients || []).length}, links=${(doc?.artifacts?.links || []).length}.`;
     })
     .replace(/\{\{\s*deckSummary\s*\}\}/g, () => {
       const slides = doc?.artifacts?.deckSignals?.slides || [];

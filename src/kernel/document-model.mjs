@@ -1039,14 +1039,34 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     }
   }
 
-  const svgBlurRe = /<feGaussianBlur\b[^>]*\bstdDeviation\s*=\s*["']?(?:1[2-9]|[2-9]\d|\d{3,})\b[^>]*>/gi;
-  while ((m = svgBlurRe.exec(rawSource)) !== null) {
-    glowBlobs.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
+  const filterRefs = new Set(Array.from(
+    rawSource.matchAll(/\bfilter\s*(?:=\s*["']|:)\s*url\(\s*["']?#([^)'"]+)["']?\s*\)/gi),
+    (match) => match[1].trim(),
+  ));
+  const svgBlurRe = /<feGaussianBlur\b[^>]*\bstdDeviation\s*=\s*["']?(?:1[2-9]|[2-9]\d|\d{3,})\b[^>]*>/i;
+  for (const filter of rawSource.matchAll(/<filter\b[^>]*\bid\s*=\s*["']([^"']+)["'][^>]*>[\s\S]*?<\/filter>/gi)) {
+    const blur = svgBlurRe.exec(filter[0]);
+    if (!blur) continue;
+    const offset = filter.index + blur.index;
+    glowBlobs.push({
+      text: blur[0], offset, line: offsetToLine(ls, offset), referenced: filterRefs.has(filter[1]),
+    });
   }
 
   const tableCellRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["td", "th"]);
-  const pillRe =
-    /<(?:span|div)\b([^>]*class(?:Name)?=["'][^"']*\brounded-full\b[^"']*["'][^>]*)>([^<]{1,40})<\/(?:span|div)>/gi;
+  const controlRanges = buildTagBodyRanges(rawSource, ["button", "label", "a", "select", "summary"]);
+  const styleRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["style"]);
+  // Record literal radii on simple local classes and inline styles. No computed CSS.
+  const radiusByClass = new Map();
+  const radiusOf = (css) => css?.match(/(?:^|;)\s*border-radius\s*:\s*([^;]+)/i)?.[1].trim();
+  for (const [start, end] of styleRanges) {
+    const css = rawSource.slice(start, end).replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const rule of css.matchAll(/(?:^|(?<=}))\s*\.([\w-]+)\s*\{([^{}]*)\}/g)) {
+      const radius = radiusOf(rule[2]);
+      if (radius) radiusByClass.set(rule[1], radius);
+    }
+  }
+  const pillRe = /<(?:span|div)\b([^>]*)>([^<]{1,40})<\/(?:span|div)>/gi;
   while ((m = pillRe.exec(rawSource)) !== null) {
     if (isOffsetInRanges(m.index, tableCellRanges)) {
       continue;
@@ -1056,6 +1076,9 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     }
     const classMatch = m[1].match(/\bclass(?:Name)?=["']([^"']*)["']/i);
     const cls = classMatch ? classMatch[1] : "";
+    const inline = m[1].match(/\sstyle\s*=\s*["']([^"']*)["']/i)?.[1];
+    const radius = radiusOf(inline) ?? cls.split(/\s+/).map((name) => radiusByClass.get(name)).find(Boolean);
+    if (!radius && !/\brounded-full\b/.test(cls)) continue;
     const inner = m[2].trim();
     const isSquareAvatar =
       /\bw-(\d+(?:\.\d+)?)\b[^\n"']*\bh-\1\b/.test(cls) ||
@@ -1064,7 +1087,10 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     if (!inner || isSquareAvatar || /^[A-Z]{1,2}$/.test(inner)) {
       continue;
     }
-    pillBadges.push({ text: m[0], offset: m.index, line: offsetToLine(ls, m.index) });
+    pillBadges.push({
+      text: m[0], offset: m.index, line: offsetToLine(ls, m.index),
+      inControl: isOffsetInRanges(m.index, controlRanges), borderRadius: radius,
+    });
   }
 
   for (const btn of extractButtonElements(rawSource)) {
@@ -1175,7 +1201,6 @@ function collectUiSignals(rawSource, format, scriptText = "", lineStarts = null)
     }
   }
 
-  const styleRanges = format === "css" || format === "svg" ? [] : buildTagBodyRanges(rawSource, ["style"]);
   const backdropBlurRe =
     /\bbackdrop-blur(?:-(?:sm|md|lg|xl|2xl|3xl))?\b|backdrop-filter\s*:\s*blur\(/gi;
   let backdropBlurCount = 0;
@@ -2254,6 +2279,7 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, op
       ? /<w:t(?:\s+[^>]*)?>([\s\S]*?)<\/w:t>|(<w:(?:br|cr)\b[^>]*\/?>)|(<w:tab\b[^>]*\/?>)/g
       : /<a:t(?:\s+[^>]*)?>([\s\S]*?)<\/a:t>|(<a:br\b[^>]*\/?>)/g;
 
+  const tables = nsPrefix === "a" ? buildTagBodyRanges(xml, ["a:tbl"]) : [];
   const sldNumRanges = [];
   if (skipSldNumShapes) {
     const spRe = /<p:sp\b[\s\S]*?<\/p:sp>/g;
@@ -2307,6 +2333,7 @@ function parseOoxmlParagraphsFromXml(xml, entryName, nsPrefix, bCounterStart, op
     const hasFieldXml = nsPrefix === "w" ? /<w:(?:fldChar|fldSimple|instrText)\b/i.test(pXml) : false;
     const meta = {};
     if (zone) meta.zone = zone;
+    if (isOffsetInRanges(pm.index, tables)) meta.inTable = true;
     if (isCodeStyle) meta.isCodeStyle = true;
     if (hasFieldXml) meta.hasFieldXml = true;
     if (speakerNoteSlideIndex !== null) {
@@ -2766,6 +2793,7 @@ function parseOoxmlDocument(buffer, filePath, format) {
     const slideText = res.paragraphs.map((p) => p.text).join(" ");
     const words = slideText.trim() ? slideText.trim().split(/\s+/).length : 0;
     const cjkCount = (slideText.match(/[\u4e00-\u9fff]/g) || []).length;
+    const tableText = res.paragraphs.filter((p) => p.meta?.inTable).map((p) => p.text).join(" ");
     const bulletMatches = xml.match(/<a:bu(?:Char|AutoNum)\b/g);
     const bulletCount = bulletMatches ? bulletMatches.length : 0;
     const autofitMatch = xml.match(/<a:normAutofit\b[^>]*\bfontScale="(\d+)"/i);
@@ -2779,6 +2807,8 @@ function parseOoxmlDocument(buffer, filePath, format) {
       title: res.paragraphs[0]?.text || "",
       wordCount: words,
       cjkCount,
+      tableWordCount: tableText.trim() ? tableText.trim().split(/\s+/).length : 0,
+      tableCjkCount: (tableText.match(/[\u4e00-\u9fff]/g) || []).length,
       bulletCount,
       autofitFontScale,
     });

@@ -4,6 +4,28 @@ function resolveSignalLine(signal) {
   return typeof signal?.line === "number" && signal.line > 0 ? { line: signal.line } : {};
 }
 
+// Count siblings, not badges scattered across rows, filters or separate components.
+function largestBadgeRun(badges, source) {
+  let run = [];
+  let longest = [];
+  for (const badge of badges) {
+    const px = badge.borderRadius?.match(/^(\d+)px$/i);
+    const otherRadius = badge.borderRadius && (!px || Number(px[1]) < 999);
+    if (otherRadius || badge.inControl || /\b(?:role|aria-pressed|aria-selected|aria-checked|tabindex|onclick)\s*=/i.test(badge.text)) {
+      run = [];
+      continue;
+    }
+    const last = run.at(-1);
+    if (last && source) {
+      const gap = source.slice(last.offset + last.text.length, badge.offset).trim();
+      if (gap && !/^<\/li>\s*<li(?:\s+class(?:Name)?=["'][^"']*["'])?>$/i.test(gap)) run = [];
+    }
+    run.push(badge);
+    if (run.length > longest.length) longest = run;
+  }
+  return longest;
+}
+
 export default definePackScripts({
   check(doc, ctx) {
     const ui = doc.uiSignals || doc.artifacts?.uiSignals;
@@ -110,9 +132,9 @@ export default definePackScripts({
         fixSafety: "manual",
         actionType: "prompt",
         originalQuote: String(first.text || "").slice(0, 100),
-        reason: "Stock purple-to-pink gradient strongly signals default AI-generated landing page chrome.",
+        reason: "This gradient pairs purple or indigo with pink or cyan. Check what the contrast highlights.",
         rewritePrompt:
-          "Verify whether this purple-pink/cyan gradient belongs to the project's design system; if decorative boilerplate, align it with existing brand tokens or disable this rule in .dislop.json.",
+          "Keep brand colors and data scales. Compare a quieter background only if the gradient competes with the main text or action.",
       });
     }
 
@@ -125,29 +147,32 @@ export default definePackScripts({
         fixSafety: "manual",
         actionType: "prompt",
         originalQuote: String(first.text || "bg-clip-text text-transparent").slice(0, 100),
-        reason: "Gradient-clipped transparent headline text is a recognizable stock AI landing-page trope.",
+        reason: "Gradient text can lose contrast at the lighter end of the headline.",
         rewritePrompt:
           "Confirm whether gradient headline typography belongs to the brand system; otherwise switch to solid high-contrast heading text.",
       });
     }
 
-    if ((ui.glowBlobs || []).length > 0) {
-      const first = ui.glowBlobs[0];
+    const firstGlow = (ui.glowBlobs || []).find((item) =>
+      item.referenced !== false && !/\bin\s*=\s*["']SourceAlpha["']/i.test(item.text)
+    );
+    if (firstGlow) {
       ctx.reportSuggestion({
         ruleId: "glow-blob-backdrop",
         priority: "hint",
-        ...resolveSignalLine(first),
+        ...resolveSignalLine(firstGlow),
         fixSafety: "manual",
         actionType: "prompt",
-        originalQuote: String(first.text || "").slice(0, 100),
-        reason: "Blurred floating glow-orb backdrop is a recognizable stock AI UI trope.",
+        originalQuote: String(firstGlow.text || "").slice(0, 100),
+        reason: "A large blur may draw attention away from foreground content.",
         rewritePrompt:
-          "Verify whether this blurred backdrop orb belongs to the brand system; remove decorative boilerplate or disable this rule in .dislop.json.",
+          "Compare the render with this effect hidden. Keep shadows, artwork and depth cues that help distinguish the subject.",
       });
     }
 
-    if ((ui.pillBadges || []).length >= 4) {
-      const first = ui.pillBadges[0];
+    const badges = largestBadgeRun(ui.pillBadges || [], doc.rawSource);
+    if (badges.length >= 4) {
+      const first = badges[0];
       ctx.reportSuggestion({
         ruleId: "pill-badge-soup",
         priority: "moderate",
@@ -155,9 +180,9 @@ export default definePackScripts({
         fixSafety: "manual",
         actionType: "prompt",
         originalQuote: String(first.text || "").slice(0, 100),
-        reason: `Dense cluster of ${ui.pillBadges.length} rounded-full pill badges creates visual clutter.`,
+        reason: `${badges.length} adjacent rounded labels appear in the source. Check which ones need emphasis in the render.`,
         rewritePrompt:
-          "Confirm whether each rounded-full badge carries distinct semantic state; simplify decorative tags into plain typography or disable this rule for status-heavy directories in .dislop.json.",
+          "Keep states, filters and useful categories. Compare the group without labels that merely repeat the heading.",
       });
     }
 
@@ -170,7 +195,7 @@ export default definePackScripts({
         fixSafety: "manual",
         actionType: "prompt",
         originalQuote: String(first.text || "uppercase tracking-wider").slice(0, 100),
-        reason: `Page repeats ${ui.eyebrowKickers.length} uppercase tracked eyebrow kickers above section headings, creating stock AI landing-page chrome.`,
+        reason: `Found ${ui.eyebrowKickers.length} uppercase labels above headings. Check whether they repeat the heading or help readers navigate.`,
         rewritePrompt:
           "Drop decorative eyebrow kickers where the heading already states the section topic; keep only meaningful metadata or numbering.",
       });
@@ -188,7 +213,7 @@ export default definePackScripts({
         fixSafety: "manual",
         actionType: "prompt",
         originalQuote: `backdrop-blur (${ui.backdropBlurCount} regions)`,
-        reason: `Page stacks ${ui.backdropBlurCount} frosted-glass backdrop-blur panels, a common AI UI template default.`,
+        reason: `Found ${ui.backdropBlurCount} backdrop blur declarations. Check the rendered text over these surfaces.`,
         rewritePrompt:
           "Confirm whether stacked backdrop-blur panels match the project's design system; reserve blur for intentional surfaces or overlays, or disable this rule in .dislop.json.",
       });

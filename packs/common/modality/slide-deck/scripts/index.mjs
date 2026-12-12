@@ -18,9 +18,11 @@ export default definePackScripts({
           });
         }
 
-        const isEnWall = slide.wordCount > 120;
-        const isStrongCjkWall = slide.cjkCount > 540;
-        const isModerateCjkWall = !isEnWall && !isStrongCjkWall && slide.cjkCount > 380;
+        const words = slide.wordCount - (slide.tableWordCount || 0);
+        const cjk = slide.cjkCount - (slide.tableCjkCount || 0);
+        const isEnWall = words > 120;
+        const isStrongCjkWall = cjk > 540;
+        const isModerateCjkWall = !isEnWall && !isStrongCjkWall && cjk > 380;
         if (isEnWall || isStrongCjkWall || isModerateCjkWall) {
           ctx.reportSuggestion({
             ruleId: "slide-word-wall",
@@ -29,8 +31,8 @@ export default definePackScripts({
             actionType: "prompt",
             targetId: slide.firstSegmentId,
             originalQuote: slide.title || `Slide ${slide.index}`,
-            reason: `Slide ${slide.index} packs ${slide.wordCount} words (${slide.cjkCount} CJK chars), creating a dense slide wall.`,
-            rewritePrompt: `Distill Slide ${slide.index} to key takeaways or split dense prose across two slides.`,
+            reason: `Slide ${slide.index} has ${words} words (${cjk} CJK characters)${slide.tableWordCount ? " outside native tables" : ""}. Check whether the main point is easy to find.`,
+            rewritePrompt: `Cut repeated explanations on slide ${slide.index}. Keep comparisons and their units together. Check the rendered slide at its intended size.`,
           });
         }
 

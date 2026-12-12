@@ -35,7 +35,7 @@ Pick the single reference card matching the **language of the text you are writi
 Run a check when a callable `dislop` tool is active in your session. For private, confidential, or NDA repositories—or whenever a repo's `.dislop.json` sets `"routing": "local"` or `"off"`—use the local `dislop` CLI (`--engine local`) or local stdio `dislop mcp` rather than hosted `dislop_*` remote tools (which upload text to `dislop.com`):
 1. Call `dislop_check` first (0 credits, passing `genre: "tech-doc" | "essay" | "social-post" | "wechat-im"` when applicable), apply `dislop_review` on drafts that will reach people, revise in project context, and verify with `dislop_verify`.
 2. If the local `dislop` CLI is already installed on the machine (see https://dislop.com for setup instructions), run `dislop check <path> --genre tech-doc|essay|social-post|wechat-im --format agent` before final delivery and finish with `dislop verify --git HEAD <path>`.
-3. For `.pdf` or visual deliverables needing both copy and graphic layout review: check text and link defects first, inspect rendered pages for typography, contrast, and layout hierarchy (or call `dislop_visual_review`), then re-export from source and run `dislop_verify`.
+3. For UI, posters, graphics and documents, inspect the actual render at its intended size. Hide one suspected distraction and compare the same content. Preserve intentional motifs, data labels, controls and state cues. Revise the source, re-export, verify the text and check the actual result. A clean source scan cannot establish visual quality.
 4. Otherwise, review your draft against Sections 2–3 and the loaded reference card.
 
 Always return the finished document or copy itself—never reply with only a tool name, shell command, or file path.
