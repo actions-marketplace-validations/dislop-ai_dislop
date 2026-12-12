@@ -4863,7 +4863,7 @@ function extractLeadingQualifier(cleanScan, numStart, lookbackChars = 24) {
   return { qualifier, spanStart };
 }
 
-export function extractProtectedFacts(text, { modality = "markdown", keepMode = false } = {}) {
+export function extractProtectedFacts(text, { modality = "markdown", keepMode = false, clockPeriods = false } = {}) {
   const raw = String(text || "");
   if (!raw.trim() || modality === "css") return [];
   const lineStarts = buildLineStarts(raw);
@@ -4987,20 +4987,38 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
   }
 
   cleanScan = maskOccupied();
+  const noteDate = (match, canonical) => {
+    const { qualifier, spanStart: start } = extractLeadingQualifier(cleanScan, match.index);
+    const end = match.index + match[0].length;
+    claim({ kind: "date", raw: raw.slice(start, end).trim(), canonical, qualifier, span: { start, end } });
+  };
+
+  // In the visual comparison only, keep AM/PM with the hour. Never infer a day or time zone.
+  if (clockPeriods) {
+    const clock = (hour, pm, minutes = 0, seconds = "") =>
+      (hour % 12 + (pm ? 12 : 0)) + ":" + String(minutes).padStart(2, "0") + seconds;
+    const enClock = /(?<![\w.])(?<!\d:)(1[0-2]|0?[1-9])(?::([0-5]\d)(:[0-5]\d)?)?[ \t\u00a0\u202f]*([ap])(?:m\b|\.[ \t]?m\b\.?)/gi;
+    for (const time of cleanScan.matchAll(enClock)) {
+      const [, hour, minute, second, period] = time;
+      noteDate(time, clock(Number(hour), period.toLowerCase() === "p", minute, second));
+    }
+    const readNumber = text => /^\d+$/.test(text) ? Number(text) : parseChineseNumeral(text);
+    const zhClock = /(上午|下午|早上|晚上|中午|凌晨|[昨今明][早晚])[ \t]*(1[0-2]|0?[1-9]|十[一二]?|[一二两三四五六七八九])[ \t]*(?:[:：]([0-5]\d)(:[0-5]\d)?|[点时](?:[ \t]*(?:(半)|([0-5]?\d|[零一二三四五六七八九十]{1,3})[ \t]*分))?)/g;
+    for (const time of cleanScan.matchAll(zhClock)) {
+      const [, period, number, minute, second, half, count] = time;
+      const hour = readNumber(number);
+      const minutes = half ? 30 : count ? readNumber(count) : minute;
+      // Keep relative days and ambiguous noon or midnight phrases literal.
+      if (hour === 12 || period === "中午" || /[早晚]$/.test(period)) noteDate(time, time[0].replace(/[ \t]/g, ""));
+      else noteDate(time, clock(hour, period === "下午" || period === "晚上", minutes, second));
+    }
+  }
+
   const dateTimeRe =
     /(?:(?<![A-Za-z0-9_.])(?:19|20)\d{2}[-/.年]\s*(?:0?[1-9]|1[0-2])[-/.月]\s*(?:0?[1-9]|[12]\d|3[01])\s*[日号]?(?!(?:\.[0-9]|[A-Za-z0-9_/-]))|(?<![A-Za-z0-9_.])(?:0?[1-9]|[12]\d|3[01])[/.](?:0?[1-9]|[12]\d|3[01])[/.](?:19|20)\d{2}(?!(?:\.[0-9]|[A-Za-z0-9_/-]))|(?<![A-Za-z0-9_.])(?:0?[1-9]|1[0-2])\/(?:0?[1-9]|[12]\d|3[01])(?!(?:\.[0-9]|[A-Za-z0-9_./]))|(?:0?[1-9]|1[0-2])\s*月\s*(?:0?[1-9]|[12]\d|3[01])\s*[日号]|(?<![A-Za-z0-9_:])(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?![A-Za-z0-9_:]))/g;
   while ((m = dateTimeRe.exec(cleanScan)) !== null) {
-    const dtStart = m.index;
-    const dtEnd = m.index + m[0].length;
-    const { qualifier, spanStart } = extractLeadingQualifier(cleanScan, dtStart);
     const canonical = /:/.test(m[0]) ? m[0].trim() : canonicalizeDateToken(m[0]);
-    claim({
-      kind: "date",
-      raw: raw.slice(spanStart, dtEnd).trim(),
-      canonical,
-      qualifier,
-      span: { start: spanStart, end: dtEnd },
-    });
+    noteDate(m, clockPeriods ? canonical.replace(/^0(?=\d:)/, "") : canonical);
   }
 
   // Non-clock ratios like `3:1` or `16:9`
@@ -5095,7 +5113,7 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
 // Highlight values unique to one draft. This makes no claim about what a number refers to.
 export function draftComparisonSpans(before, after, modality = "markdown") {
   const sides = [before, after].map((text) =>
-    extractProtectedFacts(text, { modality }).filter((f) => f.kind !== "code")
+    extractProtectedFacts(text, { modality, clockPeriods: true }).filter((f) => f.kind !== "code")
   );
   const key = (f) => JSON.stringify([f.kind, f.canonical, f.qualifier]);
   const values = sides.map((side) => new Set(side.map(key)));

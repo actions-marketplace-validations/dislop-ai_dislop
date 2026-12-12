@@ -9,8 +9,8 @@ import {
   extractVoiceProfileOffline,
   resolveEffectivePack,
   snapLenToWordBoundary,
-} from "./engine/core.mjs?v=20261212s";
-import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212s";
+} from "./engine/core.mjs?v=20261212t";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212t";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
 import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212r";
@@ -3204,10 +3204,12 @@ function renderWorkbench(opts = {}) {
   });
 
   const canCompare = wbPlace === "draft" && !binaryAuditResult && baselineText && baselineText !== currentText;
+  const previous = canCompare && opts.preserveEditorFocus ? notesEl.querySelector(".draft-comparison") : null;
+  const comparisonFocus = previous?.contains(document.activeElement) ? document.activeElement.localName : null;
   if (canCompare) {
     cards.push(`<details class="draft-comparison">
       <summary>${isZh ? "对照原稿与改稿" : "Compare with original"}</summary>
-      <p hidden>${isZh ? "下划线标出只在其中一版找到的数字或链接。" : "Underlines show figures or links found in only one version."}</p>
+      <p hidden>${isZh ? "下划线标出只在一版中出现的数字、时间或链接。" : "Underlines mark numbers, times or links found in only one draft."}</p>
       <strong>${isZh ? "原稿" : "Original"}</strong><pre></pre>
       <strong>${isZh ? "改稿" : "Current draft"}</strong><pre></pre>
       <button type="button" class="ctrl-btn ctrl-btn-sm" data-i18n="wb.copyDraft" ${isEmptySheet ? "hidden" : ""}>${dict["wb.copyDraft"]}</button>
@@ -3225,6 +3227,9 @@ function renderWorkbench(opts = {}) {
     comparison.querySelector("p").hidden = !original.length && !current.length;
   });
   comparison?.querySelector("button")?.addEventListener("click", copyCurrentDraft);
+  // Keep a comparison the reader opened while typing. A new file starts closed.
+  if (previous?.open) comparison.open = true;
+  if (comparisonFocus) comparison.querySelector(comparisonFocus)?.focus({ preventScroll: true });
 
   notesEl.querySelectorAll("[data-jump-edit]").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
@@ -8326,6 +8331,10 @@ function init() {
     if (binaryAuditResult || isImeComposing) return;
     renderWorkbench({ preserveEditorFocus: true });
   };
+  const queueLiveEditAudit = () => {
+    if (editAuditTimer) clearTimeout(editAuditTimer);
+    editAuditTimer = setTimeout(flushLiveEditAudit, 120);
+  };
 
   editTextareaEl?.addEventListener("compositionstart", () => {
     isImeComposing = true;
@@ -8333,7 +8342,8 @@ function init() {
 
   editTextareaEl?.addEventListener("compositionend", () => {
     isImeComposing = false;
-    flushLiveEditAudit();
+    // Firefox can dispatch the final input just after compositionend.
+    queueLiveEditAudit();
   });
 
   editTextareaEl?.addEventListener("paste", () => {
@@ -8370,9 +8380,7 @@ function init() {
         activeSpecimen.filename = currentFilename;
       }
     }
-    if (isImeComposing) return;
-    if (editAuditTimer) clearTimeout(editAuditTimer);
-    editAuditTimer = setTimeout(flushLiveEditAudit, 120);
+    if (!isImeComposing) queueLiveEditAudit();
   });
 
   editTextareaEl?.addEventListener("keydown", (e) => {

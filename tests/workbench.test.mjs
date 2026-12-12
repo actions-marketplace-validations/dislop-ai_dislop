@@ -77,9 +77,12 @@ test("workbench selects a complete chat introduction without touching adjacent f
   }
 });
 
-test("draft comparison preserves offsets and compares qualifiers and URLs only where they occur", () => {
-  const marks = (before, after) => draftComparisonSpans(before, after)
+function marks(before, after) {
+  return draftComparisonSpans(before, after)
     .map((spans, i) => spans.map(({ start, end }) => [before, after][i].slice(start, end)));
+}
+
+test("draft comparison preserves offsets and compares qualifiers and URLs only where they occur", () => {
   assert.deepEqual(marks("📎 最多 30 秒，本周五 18:00。", "📎 30 秒，本周五 19:00。"), [
     ["最多 30 秒", "18:00"], ["30 秒", "19:00"],
   ]);
@@ -90,6 +93,23 @@ test("draft comparison preserves offsets and compares qualifiers and URLs only w
   ), [["https://example.org/q1"], ["https://example.org/q2"]]);
   // A visual prompt cannot determine who a deadline applies to.
   assert.deepEqual(marks("Existing teams only on March 4.", "All teams on March 4."), [[], []]);
+});
+
+test("draft comparison keeps the time of day with the hour", () => {
+  for (const [a, b] of [
+    ["6 PM", "6 AM"], ["12 a.m.", "12 p.m."], ["6:15am", "6:15pm"],
+    ["上午六点", "下午六点"], ["明早 6 点", "明晚 6 点"], ["下午两点半", "下午两点"],
+    ["晚上12点", "中午12点"], ["中午十一点", "23:00"],
+  ]) {
+    assert.deepEqual(marks("📎 " + a, "📎 " + b), [[a], [b]]);
+  }
+  for (const [a, b] of [
+    ["6 PM", "18:00"], ["12:07 a.m.", "00:07"], ["12:07 PM", "12:07"],
+    ["上午 6 点 00 分", "06:00"], ["下午三点三十分", "15:30"], ["下午 3 点半", "下午3:30"],
+    ["`6 AM`", "`6 PM`"], ["6 PMs", "6 AMs"], ["6\nPM update", "6\nAM update"],
+  ]) {
+    assert.deepEqual(marks(a, b), [[], []]);
+  }
 });
 
 test("workbench distinguishes unread text from a clean document", () => {
