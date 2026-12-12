@@ -13,8 +13,8 @@ export const PACKS_BY_ID = {
       "zh": "商业方案与技术简报"
     },
     "summary": {
-      "en": "Flags throat-clearing openers, bureaucratic padding, second-order negation pivots ('Not X, but Y'), staccato slogan chains, four-character triads, and unsourced claims.",
-      "zh": "检出铺垫废话、空洞套话、二阶对比口号（“不是 A，而是 B”）、断句口号链、四字排比串与无出处归因。"
+      "en": "Check for filler and claims that need a source.",
+      "zh": "留意多余的开场白和缺少出处的说法。"
     },
     "modalities": [
       "markdown",
@@ -913,8 +913,8 @@ export const PACKS_BY_ID = {
           "pdf"
         ],
         "patterns": [
-          "(?:^|\\n)\\s*(?:Certainly|Sure|Absolutely|Of course|Happy to help|Glad to help)[!,.]?\\s+(?:[Hh]ere(?:'s|(?:\\s+it)?\\s+is|\\s+are)|[Bb]elow is)\\b(?:[ \\t]+(?:a|an|the|your)[ \\t]+(?:(?:revised|updated|polished|rewritten|cleaned[- ]up|requested|formatted)[ \\t]+)?(?:(?:release|launch|rollout|engineering|project|meeting|settlement)[ \\t]+)?(?:draft|note|notes|memo|report|summary|update|response|reply|email|message|outline|post|copy|rewrite|checklist|version|text)[.:!?])",
-          "(?:^|\\n)[ \\t]*Here(?:'s| is| are)[ \\t]+(?:a|an|the|your)[ \\t]+(?:revised|updated|polished|cleaned[- ]up|rewritten)[ \\t]+(?:(?:release|launch|rollout|engineering|project|meeting)[ \\t]+)?(?:draft|note|notes|memo|report|summary|update|response|reply|email|message|outline|post|copy|rewrite|checklist|version|text)[.:!?]",
+          "(?:^|\\n)\\s*(?:Certainly|Sure|Absolutely|Of course|Happy to help|Glad to help)[!,.]?\\s+(?:Here(?:['’]s|(?:\\s+it)?\\s+is|\\s+are)|Below is)\\b(?:[ \\t]+(?:a|an|the|your)[ \\t]+(?:(?:revised|updated|polished|rewritten|cleaned[- ]up|requested|formatted)[ \\t]+(?:version[ \\t]+of[ \\t]+(?:your|the)[ \\t]+)?)?(?:(?:release|launch|rollout|engineering|project|meeting|settlement)[ \\t]+)?(?:announcement|draft|note|notes|memo|report|summary|update|response|reply|email|message|outline|post|copy|rewrite|checklist|version|text)[.:!?])",
+          "(?:^|\\n)[ \\t]*Here(?:['’]s| is| are)[ \\t]+(?:a|an|the|your)[ \\t]+(?:revised|updated|polished|cleaned[- ]up|rewritten)[ \\t]+(?:version[ \\t]+of[ \\t]+(?:your|the)[ \\t]+)?(?:(?:release|launch|rollout|engineering|project|meeting)[ \\t]+)?(?:announcement|draft|note|notes|memo|report|summary|update|response|reply|email|message|outline|post|copy|rewrite|checklist|version|text)[.:!?]",
           "(?:^|\\n|[.!?]\\s+)\\s*As an AI(?:\\s+(?:language model|assistant))?(?:\\s*,|\\s+(?:I|we|my|here)\\b|\\s*$)",
           "\\bAs an AI (?:language model|assistant)\\b",
           "\\bAs an AI\\s*,\\s*(?:I|we|my)\\b",
@@ -1022,8 +1022,8 @@ export const PACKS_BY_ID = {
       "zh": "演示文稿、Web 界面与平面视觉"
     },
     "summary": {
-      "en": "Flags PowerPoint and PDF slide word-walls, autofit text shrink, generic titles, Web UI neon gradients, glow orbs, emoji chrome, icon-tile grids, SVG layout defects, and raster image AI workflow/palette slop.",
-      "zh": "检查 PPT 与横版 PDF 文字墙、自动缩排、空泛标题，以及网页里的紫粉渐变、霓虹光球、Emoji 图标堆砌、模板卡格、SVG 排版缺陷和图片工作流残留与塑料配色。"
+      "en": "Check crowded slides or look for links that go nowhere in a web page.",
+      "zh": "留意幻灯片里挤成一团的文字，或网页上缺少目标地址的链接。"
     },
     "modalities": [
       "html",
@@ -1506,8 +1506,8 @@ export const PACKS_BY_ID = {
       "zh": "研发文档、PR 与故障复盘"
     },
     "summary": {
-      "en": "Catches empty AI PR summaries, stop-thinking 'human error' postmortem labels, and unowned wishful action items alongside core and brief checks.",
-      "zh": "在技术文档与简报检查之上，专门拦截空洞的 AI 代码提交总结、把事故归结为“人为失误”的止步归因，以及无负责人无指标的许愿式改进项。"
+      "en": "Look for incident reports that stop at “human error” and follow-ups without an owner.",
+      "zh": "检查复盘是否只写了“人为失误”，后续措施有没有负责人。"
     },
     "modalities": [
       "markdown",
@@ -1643,8 +1643,8 @@ export const PACKS_BY_ID = {
       "zh": "汇报 PPT 与管理层简报"
     },
     "summary": {
-      "en": "Enforces conclusion-first slide headlines and flags monotonous multi-slide bullet skeletons on top of core deck and UI hygiene.",
-      "zh": "在演示文稿与界面规范之上，检查非结论式“过程名词”幻灯片标题与连续同骨架纯文字页。"
+      "en": "Check whether slide titles state a finding and whether four slides in a row repeat the same text layout.",
+      "zh": "检查标题是否说清结论，以及是否连续四页都用同一种纯文字版式。"
     },
     "modalities": [
       "markdown",
@@ -1681,8 +1681,8 @@ export const PACKS_BY_ID = {
           "zh": "标题只写了“关于……的分析/汇报”这类过程标签，没有直接亮出本页结论。"
         },
         "deletionTest": {
-          "en": "Replace 'Analysis of X' with the one-sentence answer your audience should remember if they read only the headline.",
-          "zh": "如果听众只扫一眼标题，最该记住哪一个结论或变化数字？直接拿那句话当标题。"
+          "en": "State the finding in the title. Check that the slide supports it.",
+          "zh": "把这一页的结论写进标题，再核实它能否从图表或正文中得出。"
         },
         "exemplar": {
           "bad": "## 关于三季度新客首周流失率（34% 降至 19%）的分析汇报",
@@ -1741,8 +1741,8 @@ export const PACKS_BY_ID = {
       "zh": "散文随笔与深度非虚构"
     },
     "summary": {
-      "en": "Protects concrete observation and voice against moralizing paragraph endings, second-order negation pivots, em-dash saturation, and half-width Chinese punctuation.",
-      "zh": "克制段尾升华说教、二阶对比金句、破折号过密与中文半角标点混排，保留具体细节与自然语感。"
+      "en": "Review formulaic endings and repeated sentence patterns. Keep details that belong to the writer.",
+      "zh": "留意段末说教和重复句式，保留作者亲历的细节。"
     },
     "modalities": [
       "markdown",
@@ -2067,8 +2067,8 @@ export const PACKS_BY_ID = {
       "zh": "对外发布与严谨合规"
     },
     "summary": {
-      "en": "Flags unsubstantiated absolute claims ('100% secure', 'zero risk') and floating hype multipliers ('10x faster' with no baseline) in external docs.",
-      "zh": "面向对外公告、客户方案与合规审校，拦截绝对化极限承诺（“零风险”“绝对安全”“行业第一”）及无基线倍增夸大（“效率提升数倍”）。"
+      "en": "Check absolute promises and claims of improvement that leave out the baseline.",
+      "zh": "留意绝对化的承诺。声称效果翻倍时，写清跟什么比。"
     },
     "modalities": [
       "markdown",

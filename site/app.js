@@ -5,16 +5,15 @@ import {
   auditText,
   defaultPackForModality,
   detectModality,
+  draftComparisonSpans,
   extractVoiceProfileOffline,
-  getScenarioStrategy,
   resolveEffectivePack,
-  resolveRegister,
   snapLenToWordBoundary,
-} from "./engine/core.mjs?v=20261212";
-import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212";
+} from "./engine/core.mjs?v=20261212r";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212r";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
-import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212";
+import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212r";
 
 const SITE_ROOT_PATH = (() => {
   try {
@@ -235,26 +234,26 @@ const I18N = {
     "stat.det": "个可自动检查",
     "stat.zh": "条中文 / 多语种",
     "guides.title": "写作、网页、PPT 与工程接入指南",
-    "guides.desc": "每篇都带可复制的命令和前后对照，按手上的活挑一篇读。",
+    "guides.desc": "从一份具体的文件开始。对照修改前后的内容，看看哪些步骤能在本机完成。",
     "guides.all": "全部指南 →",
-    "guides.g1Cat": "写作与改稿 · 7 分钟",
+    "guides.g1Cat": "写作与改稿 · 3 分钟",
     "guides.g1Title": "中文写作怎么去 AI 味",
-    "guides.g1Desc": "别只靠禁词表，用删除测试避开换汤不换药的二阶套话。",
-    "guides.g2Cat": "前端与视觉 · 6 分钟",
-    "guides.g2Title": "前端页面怎么去模板味",
-    "guides.g2Desc": "清掉紫粉渐变、卡片套卡片和点不动的假按钮。",
+    "guides.g1Desc": "删掉开场白，保留导出时间上限和重试条件。",
+    "guides.g2Cat": "前端与视觉 · 2 分钟",
+    "guides.g2Title": "网页里的报告链接打不开",
+    "guides.g2Desc": "比较空链接、缺失的文件和点了没反应的按钮。",
     "guides.g3Cat": "办公文档与演示 · 4 分钟",
     "guides.g3Title": "在本机检查 Word、PPT 和 PDF 文件",
     "guides.g3Desc": "查找未渲染的星号和缩小的字号，识别扫描件里没查到的内容。",
     "guides.g4Cat": "工程接入 · 4 分钟",
     "guides.g4Title": "在本机和 GitHub Actions 里检查 AI 文稿",
     "guides.g4Desc": "用示例试跑，再查自己的文件。接入 Agent 前，先看稿件会发到哪里。",
-    "guides.g5Cat": "选型与基准 · 6 分钟",
-    "guides.g5Title": "检查器、检测器和写作 Skill 怎么选",
-    "guides.g5Desc": "三类工具各能查什么、查不了什么。",
-    "guides.g6Cat": "基础识别 · 6 分钟",
-    "guides.g6Title": "AI 味长什么样",
-    "guides.g6Desc": "从词面套话、二阶句式到模板网页与 PPT 的四层信号。",
+    "guides.g5Cat": "选型与基准 · 3 分钟",
+    "guides.g5Title": "检查器、AI 检测器和写作 Skill 怎么选",
+    "guides.g5Desc": "用一份更新说明区分硬伤和可选的措辞建议。",
+    "guides.g6Cat": "基础识别 · 3 分钟",
+    "guides.g6Title": "AI slop 是什么",
+    "guides.g6Desc": "用一篇漏了末班车时间的攻略，区分内容质量和作者身份。",
     "guides.g7Cat": "评测基准 · 7 分钟",
     "guides.g7Title": "4 款去 AI 味 Skill 30 样本实测",
     "guides.g7Desc": "Humanizer、stop-slop 与 Humanizer-zh 单独跑通后仍漏掉哪些硬伤。",
@@ -533,26 +532,26 @@ const I18N = {
     "stat.det": "automated tools",
     "stat.zh": "zh / multilingual",
     "guides.title": "Practical guides for prose, web UI, decks, and CI",
-    "guides.desc": "Each guide comes with copy-ready commands and before/after examples.",
+    "guides.desc": "Start with a file you need to check. Compare the edits and see which steps you can run locally.",
     "guides.all": "All guides →",
-    "guides.g1Cat": "Writing & Editing · 7 min",
+    "guides.g1Cat": "Writing & Editing · 3 min",
     "guides.g1Title": "Remove AI slop from writing",
-    "guides.g1Desc": "Skip flat banned-word lists and use the deletion test to avoid second-order clichés.",
-    "guides.g2Cat": "UI & Visual Craft · 6 min",
-    "guides.g2Title": "Fix AI slop in web UI",
-    "guides.g2Desc": "Replace purple gradients, pill walls, nested boxes, and dead buttons.",
+    "guides.g1Desc": "Drop the opener. Keep the time limit and the retry condition.",
+    "guides.g2Cat": "UI & Visual Craft · 2 min",
+    "guides.g2Title": "Fix a broken report link",
+    "guides.g2Desc": "Test the link, check the file path and try the button with a keyboard.",
     "guides.g3Cat": "Docs & Decks · 4 min",
     "guides.g3Title": "Check Word, PowerPoint and PDF files locally",
     "guides.g3Desc": "Check for stray Markdown and small text. See why a scan can return exit code 0.",
     "guides.g4Cat": "Setup & CI · 4 min",
     "guides.g4Title": "Check AI drafts locally or in GitHub Actions",
     "guides.g4Desc": "Try a sample, check your file and see which agent tools send drafts to a server.",
-    "guides.g5Cat": "Selection & Benchmarks · 6 min",
-    "guides.g5Title": "Linter vs. detector vs. skill",
-    "guides.g5Desc": "What each kind of tool can and cannot catch.",
-    "guides.g6Cat": "Fundamentals · 6 min",
-    "guides.g6Title": "What AI slop looks like",
-    "guides.g6Desc": "Four layers of signals across prose, web pages, and slides.",
+    "guides.g5Cat": "Selection & Benchmarks · 3 min",
+    "guides.g5Title": "Linters, AI detectors and writing skills",
+    "guides.g5Desc": "See which finding stops a release and which edit is optional.",
+    "guides.g6Cat": "Fundamentals · 3 min",
+    "guides.g6Title": "What is AI slop?",
+    "guides.g6Desc": "A travel guide leaves out the last bus time. See what that tells you about the writing.",
     "guides.g7Cat": "Benchmarks · 7 min",
     "guides.g7Title": "4 anti-slop skills on 30 drafts",
     "guides.g7Desc": "Raw defects that slipped past Humanizer, stop-slop, and Humanizer-zh before gating.",
@@ -1383,7 +1382,6 @@ let currentFilename = activeSpecimen.filename;
 let currentModality = activeSpecimen.modality;
 let currentPackId = activeSpecimen.pack;
 let currentRegister = "auto";
-let lastResolvedPackInfo = { packId: activeSpecimen.pack, source: "specimen" };
 let viewMode = "edit";
 let focusedFindingIdx = -1;
 let expandedFindingIdx = -1;
@@ -1486,43 +1484,23 @@ function collectUnifiedOfflineAudit(text, { filename, modality, packId, pack, re
   };
 }
 
-// ---------- Local Rhythm Stats ----------
-
-function computeStylometrics(text, modality) {
-  if (!text || modality === "html" || modality === "css" || modality === "svg") {
-    return null;
+function renderComparedText(el, text, spans) {
+  let offset = 0;
+  el.replaceChildren();
+  for (const { start, end } of spans) {
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(start, end);
+    el.append(text.slice(offset, start), mark);
+    offset = end;
   }
-  const stripped = text
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`[^`\n]+`/g, " ")
-    .replace(/https?:\/\/\S+/g, " ");
-  const rawSents = stripped
-    .split(/(?<=[。！？])|(?<=[.!?])\s+|\n+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 2);
+  el.append(text.slice(offset));
+}
 
-  if (rawSents.length === 0) return null;
-
-  const lengths = rawSents
-    .map((s) => {
-      const han = (s.match(/[\u4E00-\u9FFF]/g) || []).length;
-      const latin = (s.match(/[A-Za-z0-9]+/g) || []).length;
-      return han + latin;
-    })
-    .filter((n) => n > 0);
-
-  if (lengths.length === 0) return null;
-  const mean = lengths.reduce((a, b) => a + b, 0) / lengths.length;
-  const variance = lengths.reduce((acc, v) => acc + (v - mean) ** 2, 0) / lengths.length;
-  const cv = mean > 0 ? Math.sqrt(variance) / mean : 0;
-  const emDashes = (stripped.match(/——|—/g) || []).length;
-
-  return {
-    sentences: lengths.length,
-    meanLen: mean.toFixed(1),
-    cv: lengths.length >= 2 ? cv.toFixed(2) : "—",
-    emDashes,
-  };
+async function copyCurrentDraft(ev) {
+  if (binaryAuditResult || !currentText.trim()) return;
+  const copy = currentText;
+  const copied = await copyTextWithFeedback(ev.currentTarget, copy);
+  if (copied && wbPlace === "draft" && copy === currentText) trackDraftEdits(false);
 }
 
 // ---------- Helpers ----------
@@ -2686,22 +2664,32 @@ function findingCopy(f, rule) {
   };
 }
 
+function coverageMessage(warning) {
+  if (currentLang !== "zh") return warning.message;
+  const pages = warning.pages?.join("、");
+  if (warning.code === "no-docx-body-text") return "没读到正文。请用 Word 打开原件，查看内容是否在图片里。";
+  if (warning.code === "no-pptx-body-text") return `第 ${pages} 页没读到正文。请在 PowerPoint 里核对图片、表格和图表。`;
+  return `PDF 第 ${pages} 页没读到文字。请打开原件逐页核对，或重新导出可选中文字的 PDF。`;
+}
+
 function buildAgentFixBrief() {
   const isZh = currentLang === "zh";
-  const packId = lastResolvedPackInfo?.packId || currentPackId || "business-brief";
+  const packId = lastRenderedAudit.packId;
   const rules = resolveEffectivePack(packId, PACKS_BY_ID).rules;
   const { findings = [], skipped = [], coverageWarnings = [] } = lastRenderedAudit || {};
+  if (!findings.length && !coverageWarnings.length && !skipped.length) {
+    return isZh
+      ? `${currentFilename} 本地规则未命中。请对照原稿核实数字、期限和例外。`
+      : `${currentFilename} — No matches in the local check. Check figures, deadlines and exceptions against the original.`;
+  }
   const lines = [
     isZh
       ? `请对照原文件 ${currentFilename} 核实以下批注。没有原稿时，只说明需要核实的地方。`
       : `Check these notes against the original ${currentFilename}. If it is unavailable, list what needs checking.`,
-    isZh
-      ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
-      : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.",
   ];
-  if (!findings.length && !coverageWarnings.length && !skipped.length) {
-    lines.push(isZh ? "本地规则未命中。" : "No matches in the local check.");
-  }
+  if (findings.length) lines.push(isZh
+    ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
+    : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.");
   for (const f of findings) {
     const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
     const loc = localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang);
@@ -2713,10 +2701,7 @@ function buildAgentFixBrief() {
     lines.push(`- [${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
   }
   for (const warning of coverageWarnings) {
-    const pages = warning.pages?.join(", ");
-    lines.push(isZh
-      ? `- [未查完] ${pages ? `第 ${pages} 页` : "部分页面"}无法提取文字，请打开原件核对。`
-      : `- [Coverage] ${warning.message}`);
+    lines.push(`- [${isZh ? "未查完" : "Coverage"}] ${coverageMessage(warning)}`);
   }
   return lines.join("\n");
 }
@@ -2732,17 +2717,15 @@ function renderBinarySummaryCard(binRes) {
   const isZh = currentLang === "zh";
   const meta = binRes.binaryMeta || {};
   const rows = [];
-  rows.push([isZh ? "文件名" : "File", meta.filename || currentFilename || "—"]);
   rows.push([
     isZh ? "格式 / 大小" : "Format / Size",
     `${localizeBinaryModalityLabel(meta.modality || currentModality || "", isZh)} · ${formatBytesShort(meta.sizeBytes)}`,
   ]);
   if (meta.modality === "pptx") {
     rows.push([isZh ? "幻灯片页数" : "Slides", String(meta.slideCount ?? 0)]);
-    rows.push([isZh ? "检查范围" : "Scope", isZh ? "放映顺序文字、字墙、要点条数、自动缩排、标题与连续同版式" : "Slide text, word-walls, >6 bullets, autofit shrink, generic titles, 4+ layout monotony"]);
+    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按放映顺序检查文本框。请在放映时查看文字有没有截断或重叠，并核对图表数字。" : "Checks text boxes in slide order. In Slide Show, look for clipped or overlapping text and check the figures in charts."]);
   } else if (meta.modality === "docx") {
-    rows.push([isZh ? "XML 部件" : "XML parts", String(meta.xmlCount ?? 0)]);
-    rows.push([isZh ? "检查范围" : "Scope", isZh ? "合并段落、未渲染 Markdown 符号与正文套话（按段落定位）" : "Merged runs, raw Markdown asterisks, prose clichés (by paragraph)"]);
+    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按非空段落检查正文。请在 Word 里核对页眉、图片和分页。" : "Checks the body paragraph by paragraph, skipping blanks. Review headers, images and page breaks in Word."]);
   } else if (meta.modality === "pdf") {
     const pgCount = meta.pageCount ?? 0;
     const pgLabel = isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
@@ -2770,14 +2753,8 @@ function renderBinarySummaryCard(binRes) {
       ]);
     }
   }
-  if (Array.isArray(binRes.coverageWarnings) && binRes.coverageWarnings.length > 0) {
-    const pagesList = binRes.coverageWarnings.flatMap((cw) => cw.pages || []);
-    rows.push([
-      isZh ? "文字提取" : "Text extraction",
-      isZh
-        ? `第 ${pagesList.length ? pagesList.join("、") : "部分"} 页未读出可选文本，建议直接目视复核`
-        : `0 selectable characters extracted on page(s) ${pagesList.length ? pagesList.join(", ") : "?"}; inspect visually`,
-    ]);
+  for (const warning of binRes.coverageWarnings || []) {
+    rows.push([isZh ? "文字提取" : "Text extraction", coverageMessage(warning)]);
   }
   if (meta.error) {
     rows.push([isZh ? "读取异常" : "Read error", localizeSkippedReasonForUi(`Uninspectable ${meta.modality || "file"}: ${meta.error}`, currentLang)]);
@@ -2811,15 +2788,9 @@ function renderWorkbench(opts = {}) {
   syncSourceTabsUi();
 
   const packInfo = { packId: resolveWorkbenchPack(currentPackId, currentModality) };
-  lastResolvedPackInfo = packInfo;
   const wbOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
   const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID, wbOverrideCfg);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
-  const regResolved = resolveRegister(binaryAuditResult ? "" : currentText || "", {
-    filename: currentFilename || "draft.md",
-    flagRegister: regOverride,
-  });
-  const strategy = getScenarioStrategy({ packId: packInfo.packId, register: regResolved.register });
   const auditRes = binaryAuditResult
     ? binaryAuditResult
     : collectUnifiedOfflineAudit(currentText, {
@@ -2861,13 +2832,8 @@ function renderWorkbench(opts = {}) {
   const draftTitleEl = document.getElementById("wb-draft-title");
   const clearDraftBtn = document.getElementById("btn-clear-draft");
   const scenarioHintEl = document.getElementById("wb-scenario-hint");
-  if (scenarioHintEl) {
-    const langTag = isZh ? "zh" : "en";
-    scenarioHintEl.innerHTML =
-      isZh
-        ? `<span><strong>当前策略 · ${escapeHtml(strategy.label[langTag])}</strong>：${escapeHtml(strategy.cut[langTag])}</span><span><strong>保护</strong>：${escapeHtml(strategy.protect[langTag])}</span><span><strong>防改偏</strong>：${escapeHtml(strategy.avoid[langTag])}</span>`
-        : `<span><strong>Strategy · ${escapeHtml(strategy.label[langTag])}</strong>: ${escapeHtml(strategy.cut[langTag])}</span><span><strong>Protect</strong>: ${escapeHtml(strategy.protect[langTag])}</span><span><strong>Avoid</strong>: ${escapeHtml(strategy.avoid[langTag])}</span>`;
-  }
+  if (scenarioHintEl) scenarioHintEl.textContent = pickLocalizedField(PACKS_BY_ID[packInfo.packId]?.summary);
+  document.getElementById("wb-doc-meta").hidden = Boolean(binaryAuditResult);
 
   setViewMode(viewMode);
   const isCodeMod = UI_CODE_MODALITIES.has(currentModality);
@@ -2977,8 +2943,8 @@ function renderWorkbench(opts = {}) {
     shareLinkBtn.hidden = Boolean(binaryAuditResult);
     shareLinkBtn.disabled = Boolean(binaryAuditResult || !currentText.trim());
   }
-  if (prevBtn) prevBtn.disabled = findings.length === 0;
-  if (nextBtn) nextBtn.disabled = findings.length === 0;
+  if (prevBtn) prevBtn.hidden = findings.length < 2;
+  if (nextBtn) nextBtn.hidden = findings.length < 2;
 
   const errorsCount = findings.filter((f) => isDefectFinding(f)).length;
   const queriesCount = findings.length - errorsCount;
@@ -3119,11 +3085,7 @@ function renderWorkbench(opts = {}) {
   }
 
   for (const cw of coverageWarnings) {
-    const pList = Array.isArray(cw.pages) && cw.pages.length ? cw.pages.join(isZh ? "、" : ", ") : "";
-    const covMsg =
-      isZh
-        ? `PDF ${pList ? `第 ${pList} 页` : "部分页面"}包含字体或压缩内容，但离线未能提取出可选文字，请直接目视核对或改用可复制文本导出。`
-        : cw.message;
+    const covMsg = coverageMessage(cw);
     cards.push(`<div class="note-card is-expanded is-sev-skip">
       <div class="note-head"><span class="sev-tag sev-warning">${isZh ? "覆盖提示" : "Coverage"}</span><span class="note-loc">${escapeHtml(cw.file || currentFilename || "PDF")}</span></div>
       <div class="note-why">${escapeHtml(covMsg)}</div>
@@ -3145,8 +3107,8 @@ function renderWorkbench(opts = {}) {
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
           : "Delve is the name of a debugger. The tapestry is an object in the collection. The last sentence points to the file that needs fixing."
         : isZh
-          ? "本地规则未命中。请对照原稿核实数字、期限和例外。"
-          : "No matches. Check figures, deadlines and exceptions against the source.";
+          ? "请对照原稿核实数字、期限和例外。"
+          : "Check figures, deadlines and exceptions against the original.";
     const noteClass = isEmptySheet ? " is-empty-draft" : sampleNote ? " is-sample" : "";
     cards.push(`<div class="clean-sheet-msg${noteClass}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
@@ -3162,7 +3124,7 @@ function renderWorkbench(opts = {}) {
       : ruleDef ? getLocalizedExemplar(ruleDef, currentLang) : f.exemplar;
     const locRaw = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
     const loc = localizeFindingLocationForUi(locRaw, currentLang);
-    const excerpt = localizeFindingMatchForUi(f.match || "", currentLang);
+    const excerpt = localizeFindingMatchForUi(f.match || "", currentLang).replace(/^Title: "(.+)"$/, "$1");
     const focusedCls = idx === focusedFindingIdx ? " is-focused" : "";
     const stateCls = isExpanded ? " is-expanded" : " is-compact";
     const dotCls = isErr ? "is-error" : "is-warn";
@@ -3230,7 +3192,28 @@ function renderWorkbench(opts = {}) {
     </article>`);
   });
 
+  const canCompare = wbPlace === "draft" && !binaryAuditResult && baselineText && baselineText !== currentText;
+  if (canCompare) {
+    cards.push(`<details class="draft-comparison">
+      <summary>${isZh ? "对照原稿与改稿" : "Compare with original"}</summary>
+      <p hidden>${isZh ? "下划线标出只在其中一版找到的数字或链接。" : "Underlines show figures or links found in only one version."}</p>
+      <strong>${isZh ? "原稿" : "Original"}</strong><pre></pre>
+      <strong>${isZh ? "改稿" : "Current draft"}</strong><pre></pre>
+      <button type="button" class="ctrl-btn ctrl-btn-sm" data-i18n="wb.copyDraft" ${isEmptySheet ? "hidden" : ""}>${dict["wb.copyDraft"]}</button>
+    </details>`);
+  }
   notesEl.innerHTML = cards.join("");
+  // Keep the two drafts in memory. Only lay out their text on demand.
+  const comparison = notesEl.querySelector(".draft-comparison");
+  comparison?.addEventListener("toggle", () => {
+    const [before, after] = comparison.querySelectorAll("pre");
+    if (!comparison.open || !comparison.isConnected) return;
+    const [original, current] = draftComparisonSpans(baselineText, currentText, currentModality);
+    renderComparedText(before, baselineText, original);
+    renderComparedText(after, currentText, current);
+    comparison.querySelector("p").hidden = !original.length && !current.length;
+  });
+  comparison?.querySelector("button")?.addEventListener("click", copyCurrentDraft);
 
   notesEl.querySelectorAll("[data-jump-edit]").forEach((btn) => {
     btn.addEventListener("click", (ev) => {
@@ -3311,6 +3294,10 @@ function renderWorkbench(opts = {}) {
 // ---------- Real Cases Showcase (Language-Pure + Interactive Load & Share) ----------
 
 function clearWorkbenchTransientPanels() {
+  for (const id of ["btn-copy-draft", "btn-copy-agent-brief", "wb-share-link-btn"]) {
+    const button = document.getElementById(id);
+    if (copyTimers.has(button)) resetCopyFeedback(button);
+  }
   aiReqSeq += 1;
   preRewriteDraft = null;
   const aiPanel = document.getElementById("ai-result-panel");
@@ -4016,6 +4003,13 @@ function renderSnippet() {
   document.getElementById("snippet-code").textContent = map[activeSnippet] || map.cli;
 }
 
+function resetCopyFeedback(btn) {
+  clearTimeout(copyTimers.get(btn));
+  btn.textContent = I18N[currentLang]?.[btn.dataset.i18n] || btn.dataset.origLabel || I18N[currentLang]["btn.copy"];
+  delete btn.dataset.origLabel;
+  copyTimers.delete(btn);
+}
+
 async function copyTextWithFeedback(btn, text) {
   let copied = false;
   if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -4047,19 +4041,12 @@ async function copyTextWithFeedback(btn, text) {
   } else {
     btn.dataset.origLabel = btn.textContent;
   }
-  const origLabel = btn.dataset.origLabel || I18N[currentLang]["btn.copy"];
   btn.textContent = copied
     ? I18N[currentLang]["btn.copied"]
     : currentLang === "zh"
       ? "复制失败"
       : "Copy failed";
-  const timer = setTimeout(() => {
-    const i18nKey = btn.getAttribute("data-i18n");
-    btn.textContent = (i18nKey && I18N[currentLang]?.[i18nKey]) || origLabel;
-    delete btn.dataset.origLabel;
-    copyTimers.delete(btn);
-  }, 1200);
-  copyTimers.set(btn, timer);
+  copyTimers.set(btn, setTimeout(() => resetCopyFeedback(btn), 1200));
   return copied;
 }
 
@@ -4289,8 +4276,6 @@ function syncAiButtonsForBinary() {
     ? "PDF 仅在当前浏览器标签页离线检查；上传图片可做云端视觉审校，上传 .docx / .pptx 或粘贴文字可使用云端审校与改写。"
     : "PDF files run offline only. Upload PNG/JPEG/WebP for Cloud Visual Review, or .docx/.pptx/text for Cloud Review & Rewrite.";
   const isEmptyTextDraft = !isBin && !currentText.trim();
-  const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
-  if (copyAgentBtn) copyAgentBtn.disabled = isEmptyTextDraft;
   for (const btn of [revBtn, desBtn]) {
     if (!btn) continue;
     if (isOfflineOnlyBin) {
@@ -8261,6 +8246,8 @@ function init() {
   });
 
   document.getElementById("wb-mob-notes-btn")?.addEventListener("click", () => {
+    rememberDraftBaseline();
+    if (editAuditTimer) flushLiveEditAudit();
     setMobileWbPane("notes");
   });
 
@@ -8462,30 +8449,21 @@ function init() {
     }
   });
 
-  document.getElementById("btn-reset")?.addEventListener("click", async () => {
+  document.getElementById("btn-reset")?.addEventListener("click", () => {
     clearWorkbenchTransientPanels();
-    if (wbPlace === "draft" && lastUploadedFile) {
-      if (uploadedOriginalText !== null) {
-        binaryAuditResult = null;
-        baselineText = uploadedOriginalText;
-        currentText = uploadedOriginalText;
-        trackDraftEdits(false);
-        focusedFindingIdx = -1;
-        expandedFindingIdx = -1;
-        setViewMode("proof");
-        renderWorkbench();
-      } else {
-        await handleUploadedFile(lastUploadedFile, false);
-      }
-      return;
-    }
     if (wbPlace === "draft") {
+      if (binaryAuditResult) return;
+      const previous = cloneDraftSlotSnapshot();
       currentText = baselineText;
-      trackDraftEdits(Boolean(currentText));
+      trackDraftEdits(Boolean(currentText && currentText !== uploadedOriginalText));
       focusedFindingIdx = -1;
       expandedFindingIdx = -1;
       setViewMode(currentText.trim() ? "proof" : "edit");
       renderWorkbench();
+      showUndoBanner(
+        currentLang === "zh" ? "已还原原稿。" : "Restored the original.",
+        () => restoreDraftSlotSnapshot(previous)
+      );
       return;
     }
     uploadSeq += 1;
@@ -8522,7 +8500,9 @@ function init() {
     }
     const token = ++uploadSeq;
     const isBinaryMod = BINARY_MODALITIES.has(mod);
-    const nextPackId = autoSelectPack
+    // Reopening a revision in the same format should rerun the chosen rules.
+    const sameFormat = wbPlace === "draft" && lastUploadedFile && mod === currentModality;
+    const nextPackId = autoSelectPack && !sameFormat
       ? isBinaryMod || UI_CODE_MODALITIES.has(mod)
         ? defaultPackForModality(mod)
         : "auto"
@@ -8565,7 +8545,6 @@ function init() {
             filename: file.name,
             sizeBytes: file.size,
             slideCount,
-            xmlCount: Object.keys(entries).length,
           },
         };
         nextCurrentText =
@@ -8690,7 +8669,7 @@ function init() {
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     setViewMode("proof");
-    setMobileWbPane("sheet");
+    if (autoSelectPack) setMobileWbPane("sheet");
     updateSpecimenRailSelection();
     renderWorkbench();
     if (hadReplacedDraft) {
@@ -8832,12 +8811,7 @@ function init() {
     });
   });
 
-  document.getElementById("btn-copy-draft")?.addEventListener("click", async (ev) => {
-    if (binaryAuditResult || !currentText.trim()) return;
-    const copy = currentText;
-    const copied = await copyTextWithFeedback(ev.currentTarget, copy);
-    if (copied && wbPlace === "draft" && copy === currentText) trackDraftEdits(false);
-  });
+  document.getElementById("btn-copy-draft")?.addEventListener("click", copyCurrentDraft);
 
   document.getElementById("wb-share-link-btn")?.addEventListener("click", async (ev) => {
     if (binaryAuditResult || !currentText.trim()) return;

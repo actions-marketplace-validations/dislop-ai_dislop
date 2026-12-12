@@ -19,6 +19,8 @@ In PowerPoint, look for text that shrank to fit its box. When `normAutofit` reco
 
 For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.
 
+Open the revised deck in the same tab to run the same rules again. Choose “Copy notes without draft text” to give a colleague the slide numbers to check. In our test, slide 2 contained only a picture. The notes identified the slide and left the text in the picture for us to check.
+
 The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
 
 ## 2. Check several files offline

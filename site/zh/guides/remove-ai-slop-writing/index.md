@@ -5,88 +5,76 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# 中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话
+# 中文写作去 AI 味，先试着删掉半句话
 
-> 试着删掉标出的半句话，再看读者少知道了什么。期限、上限和例外都要留。合同里几条义务分别写明同一主体，方便单独引用，也可以照原文保留。
+> 删掉半句话再读一遍。如果读者会漏掉一个事实，或因此做出不同的决定，就把它放回去。下面这份导出说明里，开场白可以删，重试条件得留着。
 
-很多人给 AI 下过一条常见指令：“帮我润色这段话，不要用常见公文黑话，也不要有 AI 味。”结果模型交回来一段字面上看不出敏感词、读起来却像朋友圈海报或发布会演讲稿的文字。
+## 1. 先试着删掉开场白
 
-问题出在 **简单禁词表会逼出二阶模板**。Padmakumar & He（ICLR 2024，[arXiv:2309.05196](https://arxiv.org/abs/2309.05196)）和 Doshi & Hauser（*Science Advances*，2024）的实证研究都说明，经过人类偏好对齐的模型天然倾向于高概率、安全、对称的表达。堵住词面词汇之后，它会立刻退回另一套结构套话。
-
-## 1. 禁词表失效后，模型最常换上的 4 种壳
-
-对比社区项目 `op7418/Humanizer-zh`、`MrGeDiao/shuorenhua` 和 `hylarucoder/ai-flavor-remover` 总结的中文样本，模型换壳时主要落进下面四类句式：
-
-| 问题类型 | 表面看着没违规，实际长这样 | 为什么还是 AI 味 |
-|---|---|---|
-| **“不是 A，而是 B”反转句** | `这不是一次架构调整，而是研发效率的跃迁。` | 否定一个没人质疑的稻草人，再接空洞大词 |
-| **四字排比串** | `具备精准高效、安全可靠、灵活易用的特点。` | 三个四字形容词凑齐节奏，不交代具体指标 |
-| **三段分号推销句** | `前端校验输入；后端拆进队列；监控追踪超时。` | 三个动作各有用途，按执行顺序写就可以保留 |
-| **段尾金句与道德升华** | `工具只是起点，真正的护城河一直在团队手里。` | 非要在结尾写一句供人截图的抽象总结 |
-
-另外还有一个中文高频细节：正文里混入英文半角逗号 `,`、半角括号 `()` 或一段塞进 5 个以上破折号 `——`，这通常来自大模型把英文结构直接套进中文。按 `GB/T 15834—2011` 标点符号规范清理后，页面立刻会清爽很多。
-
-## 2. 怎么用“删除测试”改回平实人话
-
-参考航空与技术写作规范 `ASD-STE100` 的原则（一句只说一件事、同一概念不来回换词），我们把改稿拆成四步，每步只动有问题的局部：
-
-1. 删掉对话开场白。遇到占位符，先查原始材料，缺数据就写明缺什么。
-2. 把标出的半句话遮住读一遍。如果读者没少知道任何事，就删掉它。
-3. 逐条核对主体、期限和例外。两条规定都写“借阅人”，单独摘录时也能看出谁承担义务，保留重复更清楚。
-4. 再用 `dislop check` 查一遍，用 `dislop verify` 对照改动。遇到条件变化，回原稿读完整句。
-
-下面这份网关上线说明已经给出了单节点压测结果和超时条件。改稿只用原稿里有的数字。
+**原稿**
 
 ```text
-bad:  值得注意的是，新网关会按错误率自动熔断，单节点压测达到 8,000 QPS，上游超时 2 秒自动降级，具备安全可靠、精准高效、灵活易用的特性。
-trap: 本次网关改造不是一次简单升级，而是稳定性的底气：安全可靠，高并发无忧。
-good: 新网关按错误率自动熔断，上游超时 2 秒自动降级。单节点压测达到 8,000 QPS。
+值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。只有状态显示“失败”时才能重试。
 ```
 
-![dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异](/assets/demos/workbench-live-zh-v3-poster.png)
+**改稿**
 
-## 3. 长文写作不靠后改，靠先换骨架
+```text
+工作区超过 500,000 行时，导出最多需要 12 分钟。只有状态显示“失败”时才能重试。
+```
 
-除了事后用检查工具把关，动笔前就可以避免所有稿子长成一个模板。Zhang 等人（2025，[arXiv:2510.01171](https://arxiv.org/abs/2510.01171)）提出的 Verbalized Sampling 思路，本质上是打破单一“最像答案”的起手式。写中文工作文稿或随笔时，可以根据文体挑四种具体骨架，而不用默认“背景 → 意义 → 优势 → 展望”四件套：
+删掉“值得注意的是”，读者照样知道要等多久、何时可以重试。可以把两版分别贴到[网页工作台](https://dislop.com/zh/#workbench)的“我的草稿”里。浏览器会在原稿中标出这句开场白。
 
-| 骨架名称 | 行文顺序 |
-|---|---|
-| 决策记录 | 一句话结论 → 实测样本与指标 → 已知限制 → 下一步负责人与时间 |
-| 排障复盘 | 异常现象 → 当初误判的原因 → 真实根因 → 改了哪行配置或代码 |
-| 产品/技术说明 | 能做什么与支持格式 → 明确不做什么 → 常见报错与退出码 → 最小可运行命令 |
-| 随笔/现场笔记 | 具体时间、地点和实物细节 → 当事人原话或观察 → 停在最后一个具体画面上 |
+## 2. 看看读者会怎么做
 
-如果想把整套中文规则跑在本地文稿上、自动清理安全寒暄壳并核对改后数字，在终端运行：
+假设工作区有 600,000 行数据。导出任务已运行 8 分钟，状态仍显示“运行中”，读者应该继续等。等到状态变成“失败”，才可以重试。
+
+“最多”要留。删掉它，12 分钟听起来就像每次都要花的时间。“超过 500,000 行”也要留，原稿没说数据量更小的工作区需要等多久。
+
+如果把最后一句缩成“12 分钟后重试”，即使上一次导出还在运行，读者也会照着说明再提交一次。
+
+[![对照两版导出说明，核对时间上限和适用范围。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4)
+
+再试一句现场记录。“断网后，最多可在本机暂存 120 张照片，直到恢复连接。”删掉“在本机”，读者就不知道照片存在哪里。删掉“直到恢复连接”，读者就不知道能存到什么时候。
+
+## 3. 对照原稿检查改动
+
+在浏览器里粘贴原稿，删掉开场白，再把 12 改成 2。打开“对照原稿与改稿”，手机上先点“检查结果”。两版里变动的时间会带下划线。把 12 改回来，再逐句核对谁可以重试、什么时候可以重试。
+
+把原稿保存为 `draft.md`，改稿另存为 `revised.md`。装好 dislop v1.3.8 后，在这两个文件所在的目录打开终端。
 
 ```bash
-npx --yes dislop check draft.md --no-llm
-npx --yes dislop fix draft.md --auto --no-llm
-npx --yes dislop verify --git HEAD draft.md
+dislop check draft.md --no-llm
 ```
 
-![dislop fix --auto 自动剥壳与 dislop verify 事实闸门：拦截漏掉数字的坏改写，干净改稿通过退出码 0](/assets/demos/fix-verify-zh-v3-poster.png)
+命令行会建议删掉开场白，返回 `0`。网页和命令行用的规则不同，其他建议可能有差别。还没准备好文件时，也可以先试[接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)里的自带样稿。
+
+```bash
+dislop verify draft.md revised.md
+```
+
+上面的改稿能通过核对。把改稿里的 12 改成 2，再运行 `verify`，它会指出少了数字 12，返回 `1`。
+
+把 12 改回去，再把“只有状态显示‘失败’时才能重试”改成“除非状态显示‘失败’，否则就重试”。我们用 v1.3.8 测试，这版也通过了。把“运行中”代入两句话再读，原稿让你等，改稿却让你重试，意思正好相反。
+
+[![另一份改稿把重试上限从 8 次改成 3 次，还漏掉了 42 ms 的等待时间。](https://dislop.com/assets/demos/fix-verify-zh-v3-poster.png)](https://dislop.com/assets/demos/fix-verify-zh-v3.mp4)
 
 ## 常见问题
 
-### 为什么用“不要用 AI 味词汇”提示词，改出来还是有股味？
+### 用禁词表能去掉 AI 味吗？
 
-因为大模型习惯在字数和修辞强度上做补偿：一旦你禁止它写抽象黑话，它就会改写成对称反转口号或三个四字词排比，继续维持浮夸语气。
+禁词表能帮你找到值得再读一遍的词。删掉“最多”之后，时间上限就可能被读成固定耗时，这种变化要回到原句里判断。
 
-### 技术文档和周报里的“不是……而是……”一定不能用吗？
+### 重复的词都要换掉吗？
 
-不是。如果是在纠偏真实事实（例如“报错不在网关，而在配置 `loader.py` 第 42 行”），这是正常陈述；只有先立一个虚稻草人再拔高抽象名词时（比如把工具拔高成某种空洞概念），才属于 AI 套句。
+如果两条操作说明可能被单独引用，重复写清同一个状态名更方便读者对照界面。换个近义词，反而容易让人以为有两种状态。
 
-### 中文标点混用半角符号也算 AI 味吗？
+### 检查没发现问题，能证明是人写的吗？
 
-很多大模型训练语料混杂机翻文本，经常在中文句子里夹半角逗号、括号或过多破折号。对照国标 GB/T 15834—2011 统一改成全角中文标点并控制破折号数量，可读性会明显提升。
+不能。检查结果只说明当前启用的规则没有命中，无法判断这份稿子是谁写的。
 
-## 参考出处
+## 延伸资料
 
-- [Does Writing with Language Models Reduce Content Diversity? (ICLR 2024)](https://arxiv.org/abs/2309.05196): Feedback-tuned models (RLHF) reduce collective lexical and content diversity compared with unaided human writing.
-- [Generative artificial intelligence enhances creativity but reduces the diversity of novel content (Science Advances 2024)](https://doi.org/10.1126/sciadv.adn5290): Controlled short-story experiments showed AI ideas improved individual ratings while making stories across writers significantly more similar to one another.
-- [Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/abs/2510.01171): Prompting models to verbalize a distribution of candidate outputs mitigates RLHF typicality bias without retraining.
-- [ASD-STE100 Simplified Technical English Specification](https://www.asd-ste100.org/): Aerospace and technical documentation specification enforcing short active sentences, one instruction per sentence, and consistent naming for the same concept.
-- [op7418/Humanizer-zh: 中文去 AI 味写作技能](https://github.com/op7418/Humanizer-zh): 23,450 星标（2026-11-21 快照）；针对中文写作里的套话、公文腔与翻译腔整理对照清单，适合作为写作前提示参考。
-- [MrGeDiao/shuorenhua: 中文“说人话”去黑话提示规范](https://github.com/MrGeDiao/shuorenhua): 2,726 星标（2026-11-21 快照）；拆解互联网汇报与技术文档里的“抓手”“赋能”“闭环”等黑话，改回直白人话。
-- [hylarucoder/ai-flavor-remover: 中文长文与文档去 AI 味规则集](https://github.com/hylarucoder/ai-flavor-remover): 1,208 星标（2026-11-21 快照）；按中文常见长文结构归纳套路开头、自问自答和道德升华结尾。
-- [GB/T 15834—2011 标点符号用法（国家标准全文公开系统）](https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7569AD3A7E05397BE0A0AB82A): 规定中文正文应使用全角中文标点、控制感叹号与破折号使用边界，为中文文档排查半角标点混用和破折号过密提供客观依据。
+- [Google 技术写作课中的删词练习](https://developers.google.com/tech-writing/one/short-sentences)
+- [Padmakumar 与 He 的议论文协作写作研究](https://arxiv.org/abs/2309.05196)
+- [Doshi 与 Hauser 关于短篇故事创意的实验](https://doi.org/10.1126/sciadv.adn5290)

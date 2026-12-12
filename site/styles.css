@@ -191,6 +191,7 @@ a:hover {
 }
 
 section[id],
+.article-prose :is(h2, h3, h4, span)[id],
 #cloud-token-box,
 #cloud-waitlist-box,
 #cli-mcp,
@@ -1350,22 +1351,9 @@ html[lang^="zh"] .lead-sub {
 }
 
 .workbench-scenario-hint {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 0;
-  font-size: 0.77rem;
+  font-size: 0.81rem;
   line-height: 1.5;
   color: var(--ink-2);
-}
-
-.workbench-scenario-hint:empty {
-  display: none;
-}
-
-.workbench-scenario-hint strong {
-  color: var(--ink);
-  font-weight: 600;
 }
 
 .pack-select,
@@ -3049,24 +3037,48 @@ html[lang^="zh"] .editor-textarea {
   background-color: var(--sheet);
 }
 
+.draft-comparison {
+  padding: 0 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+
+.draft-comparison summary {
+  padding-block: 12px;
+  color: var(--mark-warn);
+  cursor: pointer;
+}
+
+.draft-comparison p {
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+
+.draft-comparison mark {
+  color: inherit;
+  background: var(--mark-warn-wash);
+  text-decoration: underline var(--mark-warn) 2px;
+  text-underline-offset: 3px;
+}
+
+.draft-comparison button {
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+
+.draft-comparison pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  margin: 4px 0 16px;
+}
+
 .clean-sheet-msg {
   padding: 20px 16px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   line-height: 1.55;
-  color: var(--ok);
-}
-
-.clean-sheet-msg.is-sample,
-.clean-sheet-msg.is-empty-draft {
   color: var(--ink-2);
-}
-
-.clean-sheet-msg.is-ml-warn {
-  color: var(--mark-warn);
-  background-color: var(--mark-warn-wash);
-  border-left: 3px solid var(--mark-warn);
-  padding: 12px 14px;
 }
 
 /* Demos 2-column Architectural Grid */
@@ -4367,6 +4379,7 @@ html[lang^="zh"] .case-step {
 .article-prose {
   min-width: 0;
   max-width: 68ch;
+  overflow-wrap: anywhere;
   font-size: 0.98rem;
   line-height: 1.72;
   color: var(--ink);
@@ -4420,6 +4433,8 @@ html[lang^="zh"] .article-prose {
 
 .article-prose pre {
   margin: 14px 0 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 12px 14px;
   border: 1px solid var(--rule);
   background-color: var(--inset);
@@ -4468,6 +4483,36 @@ html[lang^="zh"] .article-prose {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--ink-3);
+}
+
+.benchmark-table th[scope="row"] {
+  font: inherit;
+  color: inherit;
+  border-color: var(--rule);
+}
+
+.table-scroll:has(> .benchmark-table) {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: 7.5rem;
+}
+
+.benchmark-table thead th:not(:first-child) {
+  scroll-snap-align: start;
+}
+
+.benchmark-table :is(th, td):not(:first-child) {
+  padding-inline: 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  min-width: 7.5rem;
+  width: 7.5rem;
+  background: var(--sheet);
+  box-shadow: 1px 0 var(--rule);
 }
 
 .answer-box {
@@ -4634,7 +4679,7 @@ html[lang^="zh"] .article-prose {
 
 .rule-contrast-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   background-color: var(--sheet);
@@ -4683,6 +4728,14 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
 
 .rule-contrast-cell.is-good .rule-contrast-label {
   color: var(--ok);
+}
+
+.label-preview {
+  display: block;
+  max-width: 100%;
+  fill: var(--ink);
+  font: 22px var(--font-sans);
+  margin: 0 0 12px;
 }
 
 .rule-contrast-cell pre {
@@ -4942,6 +4995,7 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
 
 @media (max-width: 980px) {
   section[id],
+  .article-prose :is(h2, h3, h4, span)[id],
   #cloud-token-box,
   #cloud-waitlist-box,
   #cli-mcp,
@@ -5055,11 +5109,6 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     position: static;
     order: -1;
   }
-  .article-prose table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
   .guide-grid,
   .awesome-triage-grid,
   .rule-contrast-grid {
@@ -5080,6 +5129,7 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     border-bottom: none;
   }
   section[id],
+  .article-prose :is(h2, h3, h4, span)[id],
   #cloud-token-box,
   #cloud-waitlist-box,
   #cli-mcp,
@@ -5329,6 +5379,7 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     border: none;
   }
   #coverage .table-scroll,
+  .article-prose .table-scroll,
   .table-scroll:has(> .matrix-table),
   .table-scroll:has(> .packs-v13-table) {
     overflow-x: auto;

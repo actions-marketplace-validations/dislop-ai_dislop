@@ -3505,6 +3505,7 @@ function decodeXmlEntities(str) {
 export function auditOoxmlEntries(entries, { filename, modality, pack, config = {}, register = null }) {
   const findings = [];
   const skipped = [];
+  const coverageWarnings = [];
   const rulesById = new Map((pack.rules || []).map((r) => [r.id, r]));
 
   if (modality === "docx") {
@@ -3540,7 +3541,14 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         findings.push({ ...f, modality: "docx", location: `para ${paraIndex}`, line: paraIndex });
       }
     }
-    return { findings, skipped };
+    if (!paraIndex) {
+      coverageWarnings.push({
+        file: filename,
+        code: "no-docx-body-text",
+        message: "No body text could be read. Open the document in Word and check the original, including any images.",
+      });
+    }
+    return { findings, skipped, coverageWarnings };
   }
 
   if (modality === "pptx") {
@@ -3583,6 +3591,7 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
     const processTitleRule = rulesById.get("slide-process-not-finding-title");
     const monotonyRule = rulesById.get("pptx-layout-monotony");
     const thresholds = pack.thresholds || {};
+    const unreadableSlides = [];
     let prevLayoutSig = null;
     let layoutRunCount = 0;
 
@@ -3639,6 +3648,9 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
       }
 
       const fullSlideText = slideParagraphs.join("\n");
+      if (!isHidden && !fullSlideText && /<p:(?:pic|graphicFrame)\b|<a:blip\b/.test(xml)) {
+        unreadableSlides.push(slideNum);
+      }
       if (mdLeakRule && (/\*\*[^*\n]{1,80}\*\*/.test(fullSlideText) || /^#{1,6}[ \t]+\S/m.test(fullSlideText))) {
         findings.push(makeFinding({ rule: mdLeakRule, filename, modality, location: `slide ${slideNum}`, line: slideNum, match: fullSlideText.slice(0, 90) }));
       }
@@ -3711,7 +3723,16 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
       }
     });
 
-    return { findings, skipped };
+    if (unreadableSlides.length) {
+      const label = unreadableSlides.length === 1 ? "slide" : "slides";
+      coverageWarnings.push({
+        file: filename,
+        code: "no-pptx-body-text",
+        pages: unreadableSlides,
+        message: `No body text could be read on ${label} ${unreadableSlides.join(", ")}. Check images, tables and charts in PowerPoint.`,
+      });
+    }
+    return { findings, skipped, coverageWarnings };
   }
 
   return { findings, skipped };
@@ -3988,17 +4009,16 @@ export function auditPdfDocument(parsedPdf, { filename, pack, config = {}, regis
   const unreadablePages = [];
   for (const p of pages) {
     const emptyText = !(p.text || "").trim();
-    const isRasterSlide = p.isLandscape && (p.textOpCount || 0) === 0 && (p.imageCount || 0) >= 1;
-    if (emptyText && !isRasterSlide && (p.hasFonts || parsedPdf.hasFonts || parsedPdf.hasCompressedStreams || (p.fontSizes?.length || 0) > 0)) {
+    if (emptyText && (p.imageCount || p.hasFonts || parsedPdf.hasFonts || parsedPdf.hasCompressedStreams || p.fontSizes?.length)) {
       unreadablePages.push(p.pageNum || 1);
     }
   }
-  if (unreadablePages.length > 0 && !(rasterOnlyLandscapeCount >= 2 && unreadablePages.length === pages.length)) {
+  if (unreadablePages.length) {
     coverageWarnings.push({
       file: filename,
       code: "unreadable-pdf-text",
       pages: unreadablePages,
-      message: `PDF contains fonts or streams on page(s) ${unreadablePages.join(", ")} with 0 selectable characters extracted; inspect visually or via pdftotext.`,
+      message: `No text could be read on PDF ${unreadablePages.length === 1 ? "page" : "pages"} ${unreadablePages.join(", ")}. Open the original to check these pages.`,
     });
   }
 
@@ -4841,14 +4861,15 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
   const raw = String(text || "");
   if (!raw.trim() || modality === "css") return [];
   const lineStarts = buildLineStarts(raw);
+  const prefix = buildCodePointPrefix(raw);
   const items = [];
-  const occupied = [];
+  const occupied = new Uint8Array(raw.length);
 
-  const overlaps = (start, end) => occupied.some(([a, b]) => start < b && end > a);
   const claim = (item) => {
-    if (overlaps(item.span.start, item.span.end)) return;
-    occupied.push([item.span.start, item.span.end]);
-    const { line, col } = offsetToLineCol(raw, lineStarts, item.span.start);
+    const { start, end } = item.span;
+    for (let i = start; i < end; i++) if (occupied[i]) return;
+    occupied.fill(1, start, end);
+    const { line, col } = offsetToLineCol(raw, lineStarts, start, prefix);
     items.push({ ...item, line, col });
   };
 
@@ -4901,9 +4922,7 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
   const proseScan = normalizeFactScanText(blankMarkupForFactScan(raw, modality));
   const maskOccupied = () => {
     const chars = proseScan.split("");
-    for (const [s, e] of occupied) {
-      for (let i = s; i < e && i < chars.length; i += 1) chars[i] = " ";
-    }
+    for (const { span } of items) chars.fill(" ", span.start, span.end);
     return chars.join("");
   };
 
@@ -5043,11 +5062,10 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
     const token = m[0].trim();
 
     // Ignore numbered list markers like `1. ` or `2) ` strictly at the start of a line
-    const lineStartIdx = cleanScan.lastIndexOf("\n", numStart - 1) + 1;
-    const isLineLead = cleanScan.slice(lineStartIdx, numStart).trim() === "";
-    const afterSlice = cleanScan.slice(numEnd, numEnd + 2);
-    if (isLineLead && /^\d+$/.test(token) && /^[.)、](?:\s|$)/.test(afterSlice)) {
-      continue;
+    if (/^\d+$/.test(token) && /^[.)、](?:\s|$)/.test(cleanScan.slice(numEnd, numEnd + 2))) {
+      let prev = numStart - 1;
+      while (prev >= 0 && cleanScan[prev] !== "\n" && /\s/.test(cleanScan[prev])) prev--;
+      if (prev < 0 || cleanScan[prev] === "\n") continue;
     }
 
     const { qualifier: preQual, spanStart } = extractLeadingQualifier(cleanScan, numStart);
@@ -5066,6 +5084,16 @@ export function extractProtectedFacts(text, { modality = "markdown", keepMode = 
 
   items.sort((a, b) => a.span.start - b.span.start);
   return items;
+}
+
+// Highlight values unique to one draft. This makes no claim about what a number refers to.
+export function draftComparisonSpans(before, after, modality = "markdown") {
+  const sides = [before, after].map((text) =>
+    extractProtectedFacts(text, { modality }).filter((f) => f.kind !== "code")
+  );
+  const key = (f) => JSON.stringify([f.kind, f.canonical, f.qualifier]);
+  const values = sides.map((side) => new Set(side.map(key)));
+  return sides.map((side, i) => side.filter((f) => !values[1 - i].has(key(f))).map((f) => f.span));
 }
 
 export function verifyRevision(beforeText, afterText, { modality = "markdown", allowAdded = false } = {}) {

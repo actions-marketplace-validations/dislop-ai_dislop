@@ -5,92 +5,76 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# How to Remove AI Slop From Writing Without Triggering Second-Order Clichés
+# How to remove AI slop from writing with a deletion test
 
-> Try deleting the phrase you flagged. If a reader loses a deadline, a limit or an exception, put it back. A contract may need the same term in every clause so each one can stand alone.
+> Delete one phrase and read the sentence again. If the reader loses a fact or would act differently, put it back. In this export note, you can cut the opener and keep the retry condition.
 
-Ask an LLM to rewrite a draft without stock words like `delve` or `leverage`, and it usually drops those tokens right away—then hands back a dramatic slogan instead:
+## 1. Cut the opener
 
-```text
-bad:  This isn't just an export script. It's clarity at scale. Fast. Reliable. Unstoppable.
-```
-
-Empirical studies explain why. Padmakumar & He (ICLR 2024, [arXiv:2309.05196](https://arxiv.org/abs/2309.05196)) and Doshi & Hauser (*Science Advances*, 2024) showed that RLHF-tuned models compress writing toward high-probability, familiar framing. Blocking surface nouns without changing sentence structure simply displaces the slop one level deeper.
-
-## 1. Where second-order slop hides
-
-Community skills such as `blader/humanizer` (71,724 stars) and `hardikpandya/stop-slop` (19,097 stars), along with `WP:AISIGNS`, converge on four displacement patterns that appear right after deleting cliché words:
-
-| Pattern | Example that slips past word lists | What to do instead |
-|---|---|---|
-| **Negation pivot** | `"This isn't just a linter — it's delivery confidence."` | Delete the negation setup; state what the tool checks |
-| **Staccato slogan run** | `"Signals drop. Photos vanish. Audits stall."` | Merge into one plain sentence explaining cause and limit |
-| **3-part semicolon pitch** | `"Validates on input; queues slow jobs; tracks timeouts."` | Keep the sequence if each step documents a different action |
-| **Moralizing ending** | `"Ultimately, tools matter less than the discipline behind them."` | Stop on the final concrete measurement or action |
-
-## 2. The four-step Deletion Test
-
-Grounded in plain-writing standards—`ASD-STE100`, `Digital.gov Plain Language`, `GOV.UK Style Guide`, and `Google Technical Writing`—use this edit loop instead of synonym swapping:
-
-1. Remove leftover chat replies. Fill missing fields from the source or mark what is still unknown.
-2. Read the sentence without the flagged phrase. Cut it if the reader loses no information.
-3. Keep repeated terms when they identify the same party in separate clauses. Check each deadline and exception against the original.
-4. Run `dislop check` again and use `dislop verify` to compare the edit with the source. Read any changed condition in context.
-
-In this example the draft gives both the storage limit and the condition for syncing. The shorter version loses that condition.
+**Draft**
 
 ```text
-bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
-trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
-good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
+It is worth noting that exports can take up to 12 minutes for workspaces with more than 500,000 rows. Retry only if the status is Failed.
 ```
 
-![dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff](/assets/demos/workbench-live-en-v3-poster.png)
+**Edit**
 
-## 3. Better structures before you draft
+```text
+Exports can take up to 12 minutes for workspaces with more than 500,000 rows. Retry only if the status is Failed.
+```
 
-If you draft with an agent, pick an explicit structural skeleton upfront instead of letting the model default to *"Background -> Benefits -> Conclusion."* Inspired by Verbalized Sampling ([arXiv:2510.01171](https://arxiv.org/abs/2510.01171)), four compact shapes cover most engineering and business writing:
+The first five words tell readers to pay attention. Cutting them leaves the instructions intact. Try both versions in the [local workbench](https://dislop.com/#workbench). Paste one at a time into “My draft”. The browser flags the opener in the first version.
 
-| Skeleton | Sequence |
-|---|---|
-| Decision Ledger | 1-sentence decision → sample size & metrics → known limitation → owner & date |
-| Mechanism Teardown | observed anomaly → wrong initial guess → underlying cause → bounded fix |
-| Technical Spec | capability table → explicit non-goals → failure modes & exit codes → minimal command |
-| Field Note | time, place, and physical detail → direct quote or observation → stop on the last concrete detail |
+## 2. Test what the reader would do
 
-Run deterministic prose checks, strip safe wrappers, and verify that every number and unit stayed intact before publishing:
+Imagine an export with 600,000 rows. Eight minutes in, the status still says Running. The reader should wait. If the status changes to Failed, the reader can retry.
+
+Keep “up to”. Without it, 12 minutes sounds like the expected duration. Keep “more than 500,000 rows” too. The note gives no estimate for smaller workspaces.
+
+Replacing the last sentence with “Retry after 12 minutes” would tell the reader to submit another request even if the first one is still running.
+
+[![Compare the export note with the edit and check the time limit.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4)
+
+Try the same test on a field note. “Offline sync stores up to 120 photos locally until the device reconnects.” Cutting “locally” hides where the photos are. Cutting “until the device reconnects” hides how long they stay there.
+
+## 3. Check the edit against the original
+
+In the browser, paste the draft, cut the opener and change 12 to 2. Open “Compare with original” in the notes. On a phone, tap “Results” first. The workbench underlines the two different time limits. Restore 12 and check when the reader can retry.
+
+Save the draft as `draft.md` and the edit as `revised.md`. With dislop v1.3.8 installed, run these commands in the folder containing both files.
 
 ```bash
-npx --yes dislop check draft.md --no-llm
-npx --yes dislop fix draft.md --auto --no-llm
-npx --yes dislop verify --git HEAD draft.md
+dislop check draft.md --no-llm
 ```
 
-![dislop fix --auto and dislop verify Fact Gate catching dropped numbers with exit 1 and passing clean edit](/assets/demos/fix-verify-en-v3-poster.png)
+The CLI suggests cutting the opener and exits with `0`. The browser and CLI use different rules, so their other suggestions can differ. The [setup guide](https://dislop.com/guides/agent-cli-mcp-tutorial/) includes a sample you can run without preparing any files.
 
-## FAQ
+```bash
+dislop verify draft.md revised.md
+```
 
-### Why does telling an LLM 'avoid AI clichés' still produce synthetic prose?
+The edit above passes. Change 12 to 2 in the edit and rerun `verify`. It reports the missing 12 and returns `1`.
 
-Post-trained models compensate for banned adjectives by switching to dramatic contrast frames (`Not just X — it's Y`), short staccato three-word bursts, or neat 3-part semicolon sentences.
+Restore 12 and change “Retry only if the status is Failed” to “Retry unless the status is Failed”. In v1.3.8 that edit also passed. Read both instructions with the status set to Running. The new one tells the reader to retry, reversing the original rule.
 
-### Does dislop flag legitimate factual contrasts like 'The bug is not in parser.py, but in loader.py'?
+[![A second example catches a retry limit changed from 8 to 3 and a missing 42 ms wait.](https://dislop.com/assets/demos/fix-verify-en-v3-poster.png)](https://dislop.com/assets/demos/fix-verify-en-v3.mp4)
 
-No. Specific file, number, and mechanism corrections are preserved. The rule targets strawman negation pivots that contrast an empty label with an abstract noun ('Not just a tool — peace of mind').
+## Frequently asked questions
 
-### Do flat banned-word lists cause false positives on technical terms?
+### Can a list of banned words remove AI slop?
 
-Yes. Naive word lists routinely flag real nouns such as Delve (the Go debugger), wool tapestry, or legitimate domain terms. Context-aware rules keep literal nouns intact.
+Use a list to find phrases worth reading again. It can’t tell you whether deleting “up to” turns a time limit into a promise.
 
-## References
+### Should I remove repeated words?
 
-- [Does Writing with Language Models Reduce Content Diversity? (ICLR 2024)](https://arxiv.org/abs/2309.05196): Feedback-tuned models (RLHF) reduce collective lexical and content diversity compared with unaided human writing.
-- [Generative artificial intelligence enhances creativity but reduces the diversity of novel content (Science Advances 2024)](https://doi.org/10.1126/sciadv.adn5290): Controlled short-story experiments showed AI ideas improved individual ratings while making stories across writers significantly more similar to one another.
-- [Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/abs/2510.01171): Prompting models to verbalize a distribution of candidate outputs mitigates RLHF typicality bias without retraining.
-- [Wikipedia: Signs of AI writing (WP:AISIGNS)](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): WikiProject AI Cleanup's living taxonomy of AI prose defects: inflated significance, stock vocabulary, rule-of-three lists, negative parallelisms, chatbot wrappers, and formatting artifacts.
-- [ASD-STE100 Simplified Technical English Specification](https://www.asd-ste100.org/): Aerospace and technical documentation specification enforcing short active sentences, one instruction per sentence, and consistent naming for the same concept.
-- [Digital.gov Plain Language Guide (formerly PlainLanguage.gov)](https://digital.gov/guides/plain-language/): Federal plain-writing rules: front-load key conclusions, use active voice, replace hidden verbs and filler openings with concrete actors and actions.
-- [GOV.UK Content and Style Guide](https://www.gov.uk/guidance/style-guide): Bans empty corporate padding and buzzwords ('deliver', 'key', 'going forward') in favor of direct user-facing verbs and verifiable dates/numbers.
-- [Google Technical Writing Courses](https://developers.google.com/tech-writing): Engineering writing guidance prioritizing short sentences, clear actors, explicit scope boundaries, and lists/tables over wall-of-text paragraphs.
-- [blader/humanizer (Agent Skill based on WP:AISIGNS)](https://github.com/blader/humanizer): 71,724 stars (2026-11-21 snapshot); translates Wikipedia's Signs of AI Writing into an agent editing skill with voice sample calibration.
-- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop): 19,097 stars (2026-11-21 snapshot); separates banned phrases, structural patterns, and before/after examples with a five-axis rubric.
+Keep a repeated name or status label when a reader might see either instruction on its own. A synonym can make one status look like two.
+
+### Does a clean check prove a person wrote the text?
+
+No. A clean result means the active rules found no matches. It tells you nothing about who wrote the draft.
+
+## Further reading
+
+- [Google Technical Writing on cutting unnecessary words](https://developers.google.com/tech-writing/one/short-sentences)
+- [Padmakumar and He on diversity in co-written essays](https://arxiv.org/abs/2309.05196)
+- [Doshi and Hauser on story ideas and creativity](https://doi.org/10.1126/sciadv.adn5290)

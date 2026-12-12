@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>SVG missing viewBox or text overlap (svg-layout-slop) — dislop</title>
-  <meta name="description" content="SVG missing viewBox or text overlap: SVG graphic has structural generation defects: missing `viewBox` on a large canvas, overlapping `&lt;text&gt;` coordinates, or &gt;= 2 orphaned `&lt;defs&gt;` entries.">
+  <title>Fix overlapping SVG labels and a missing viewBox — dislop</title>
+  <meta name="description" content="Adding a viewBox can leave two labels on top of each other. Compare the label positions in two versions of a 640 × 360 SVG.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/svg-layout-slop/">
-  <meta property="og:title" content="SVG missing viewBox or text overlap (svg-layout-slop) — dislop">
-  <meta property="og:description" content="SVG missing viewBox or text overlap: SVG graphic has structural generation defects: missing `viewBox` on a large canvas, overlapping `&lt;text&gt;` coordinates, or &gt;= 2 orphaned `&lt;defs&gt;` entries.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png">
+  <meta property="og:title" content="Fix overlapping SVG labels and a missing viewBox — dislop">
+  <meta property="og:description" content="Adding a viewBox can leave two labels on top of each other. Compare the label positions in two versions of a 640 × 360 SVG.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="SVG missing viewBox or text overlap (svg-layout-slop) — dislop">
-  <meta name="twitter:description" content="SVG missing viewBox or text overlap: SVG graphic has structural generation defects: missing `viewBox` on a large canvas, overlapping `&lt;text&gt;` coordinates, or &gt;= 2 orphaned `&lt;defs&gt;` entries.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
+  <meta name="twitter:title" content="Fix overlapping SVG labels and a missing viewBox — dislop">
+  <meta name="twitter:description" content="Adding a viewBox can leave two labels on top of each other. Compare the label positions in two versions of a 640 × 360 SVG.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/rules/svg-layout-slop/">
-  <script src="../../lang-init.js"></script>
+  <script src="../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/markdown" href="../../rules/svg-layout-slop.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
       "@id": "https://dislop.com/rules/svg-layout-slop/",
       "mainEntityOfPage": "https://dislop.com/rules/svg-layout-slop/",
       "url": "https://dislop.com/rules/svg-layout-slop/",
-      "headline": "SVG missing viewBox or text overlap (svg-layout-slop)",
-      "description": "Add an explicit `viewBox`, separate `\u003ctext>` coordinates cleanly, and delete unused gradients or filters from `\u003cdefs>`.",
+      "headline": "Fix overlapping SVG labels and a missing viewBox",
+      "description": "Adding a viewBox can leave two labels on top of each other. Compare the label positions in two versions of a 640 × 360 SVG.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
-      "image": "https://dislop.com/assets/og-card.png",
+      "dateModified": "2026-12-12",
+      "image": "https://dislop.com/assets/og-card.png?v=20261212",
       "author": {
         "@type": "Organization",
         "@id": "https://dislop.com/#organization",
@@ -126,7 +126,7 @@
 
       <article class="article-prose">
         <header>
-          <h1 class="lead-heading" style="max-width:28ch;">SVG missing viewBox or text overlap</h1>
+          <h1 class="lead-heading" style="max-width:28ch;">Fix overlapping SVG labels and a missing viewBox</h1>
           <div class="article-meta">
             <span><code>svg-layout-slop</code></span>
             <span>Workbench preset: Slide Deck, Web UI &amp; Graphic Layout (<code>deck-and-ui</code>)</span>
@@ -135,36 +135,45 @@
             <a href="../../rules/svg-layout-slop.md">Markdown card</a>
           </div>
           <div class="answer-box">
-            <div class="answer-box-label">How to judge</div>
-            <p>Add an explicit <code>viewBox</code>, separate <code>&lt;text&gt;</code> coordinates cleanly, and delete unused gradients or filters from <code>&lt;defs&gt;</code>.</p>
+            <div class="answer-box-label">How to fix it</div>
+            <p>Check where each label starts. Here the two positions differ by just 2 units on each axis. Add the missing <code>viewBox</code> and move the second label down.</p>
           </div>
-          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox"><strong>CLI status (v1.3.8):</strong> deterministic. The offline CLI flags the original example below as <code>common/modality/web-ui/svg-missing-viewbox</code> (Defect, warning). The CLI reports the missing <code>viewBox</code>; overlapping labels are checked in the browser workbench only.</p>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox">CLI v1.3.8 reports a <code>svg-missing-viewbox</code> warning here. Adding just the <code>viewBox</code> clears the warning and leaves the labels overlapping.</p>
         </header>
 
-        <h2>What this rule catches</h2>
-        <p>SVG graphic has structural generation defects: missing <code>viewBox</code> on a large canvas, overlapping <code>&lt;text&gt;</code> coordinates, or &gt;= 2 orphaned <code>&lt;defs&gt;</code> entries.</p>
+        <h2>How to check label positions</h2>
+        <p>Open the original SVG in the browser workbench. It checks for nearby text coordinates, a missing <code>viewBox</code> on a large canvas and unused entries in <code>&lt;defs&gt;</code>. Coordinates alone cannot tell you how wide a label is. Read the diagram at its final size.</p>
 
-        <h2>Before and after examples</h2>
-<!-- dislop-quote-start -->
+        <h2>Label detail and full SVG source</h2>
+        <!-- dislop-quote-start -->
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></pre>
-          </div>
-          <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Flawed edit</div>
-            <pre><code>&lt;svg viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;u1&quot;/&gt;&lt;linearGradient id=&quot;u2&quot;/&gt;&lt;/defs&gt;&lt;rect width=&quot;640&quot; height=&quot;360&quot;/&gt;&lt;/svg&gt;</code></pre>
+            <div class="rule-contrast-label">Overlapping labels</div>
+            <svg class="label-preview" role="img" aria-label="Step 1 and Step 2 overlap" viewBox="20 18 180 100" width="180" height="100"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
+            <pre><code>&lt;svg
+     xmlns=&quot;http://www.w3.org/2000/svg&quot;
+     width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;
+  &lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;Step 2&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">Clean version</div>
-            <pre><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;&lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;Step 2&lt;/text&gt;&lt;/svg&gt;</code></pre>
+            <div class="rule-contrast-label">Separate labels</div>
+            <svg class="label-preview" role="img" aria-label="Step 1 and Step 2 are on separate lines" viewBox="20 18 180 100" width="180" height="100"><text x="40" y="50">Step 1</text><text x="40" y="96">Step 2</text></svg>
+            <pre><code>&lt;svg
+     xmlns=&quot;http://www.w3.org/2000/svg&quot;
+     viewBox=&quot;0 0 640 360&quot;
+     width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;Step 1&lt;/text&gt;
+  &lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;Step 2&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Non-icon SVGs need a responsive <code>viewBox</code>, non-overlapping text coordinates, and zero orphaned <code>&lt;defs&gt;</code> bloat.</p>
+        <p class="rule-note">Keep the 640 × 360 proportions. Move the second label from <code>(42, 52)</code> to <code>(40, 96)</code> so the left edges line up. These positions are specific to this diagram.</p>
 
-        <h2>Run locally via CLI</h2>
-        <p>Save the original example as <code>figure.svg</code>, then run:</p>
+        <h2>Check the file locally</h2>
+        <p>Save the first example as <code>figure.svg</code>. The warning alone returns <code>0</code>. Append <code>--fail-on warning</code> to the command below to make it return <code>1</code>.</p>
         <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
@@ -195,7 +204,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../"><img src="../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>This site passes dislop check site/ with 0 issues.</span>
         <span>For agents, start at <a href="../../llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -222,7 +230,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../../static-ui.js"></script>
+  <script defer src="../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

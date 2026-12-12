@@ -1,49 +1,67 @@
 ---
 slug: "linter-vs-detector-vs-skill"
 lang: "zh"
-title: "去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比"
+title: "去 AI 味工具对比：检查器、AI 检测器与写作 Skill"
 navTitle: "去 AI 味工具对比"
-description: "对比概率型 AI 文本检测器（Fast-DetectGPT、Pangram、朱雀）、纯提示词 Skill（Humanizer-zh、stop-slop）与确定性检查器（Vale、dislop）的能力边界。"
-summary: "概率型 AI 检测器只能告诉你“疑似度 82%”，却不指明哪句有问题；纯写作 Skill 能提前压住套话，但模型写嗨了还是会漏；确定性检查器（如 Vale、dislop）负责在发稿前按行标出硬伤和句式模板，三者分工不同、不能互相替代。"
+description: "用同一份更新说明比较三类工具的用途。跟着示例运行 dislop，看看哪一行会让 CI 失败，哪一处改动由编辑决定。"
+summary: "想知道稿子里哪一行值得改，可以用检查器。希望模型照着团队以往的更新说明写初稿，可以把样稿放进写作 Skill。AI 检测器估计一段文字是否由模型生成，单凭分数决定不了哪句该删。"
 category: "选型与基准"
 published: "2026-11-23"
-updated: "2026-11-23"
-readingMinutes: 6
-keywords: ["去AI味工具对比", "AI检测器准吗", "确定性检查器", "Humanizer-zh", "Vale", "Fast-DetectGPT"]
-relatedRules: ["low-burstiness-vapor", "cooccurrence-slop-cluster", "negation-pivot-frame", "chatbot-artifact", "ui-dead-control"]
+updated: "2026-12-12"
+readingMinutes: 3
+keywords: ["去 AI 味工具对比", "AI 文本检测器", "写作 Skill", "Vale", "dislop"]
+relatedRules: ["chatbot-artifact", "ui-dead-control"]
 relatedGuides: ["what-is-ai-slop", "remove-ai-slop-writing", "agent-cli-mcp-tutorial"]
-sources: ["fast-detect-gpt", "binoculars-detector", "pangram-ai-detection", "tencent-zhuque-detect", "vale-cli", "op7418-humanizer-zh", "hardikpandya-stop-slop", "anthropic-frontend-design", "pbakaus-impeccable", "jiang-artificial-hivemind-2025"]
+sources: ["agentskills-spec", "vale-cli", "fast-detect-gpt", "binoculars-detector"]
 faqs:
-  - q: "为什么不能直接用 AI 文本检测器当去 AI 味工具？"
-    a: "Fast-DetectGPT、Binoculars 或腾讯朱雀算的是词元概率分布，最后给一个整体概率分。不仅存在把书面正式中文误判成 AI 的风险，而且不告诉你具体哪句是空话、哪页 PPT 字太挤，也没法修网页里的 href=\"#\"。"
-  - q: "Vale 和 dislop 都是确定性检查器，该用哪一个？"
-    a: "如果团队已经有成熟的英文技术文档风格库并重度依赖自定义 YAML 词典，Vale 非常合适；如果需要开箱即用同时排查中英文二阶 AI 句式、Tailwind 网页模板味、SVG、Word/PPT 和 PDF，dislop 覆盖面更全，且两者可以在 CI 里并行运行。"
-  - q: "有了 Humanizer-zh 或 stop-slop 这种 Skill，为什么还要配本地检查？"
-    a: "Skill 本质上是喂给大模型的文字提示，遇到长上下文或切回英文/表格时模型仍可能漏网。用 Skill 管住“写前习惯”，再用确定性检查器管住“交付底线”，才能真正把问题拦在发出之前。"
+  - q: "写作 Skill 也能调用检查器吗？"
+    a: "可以，前提是 Agent 有权限执行命令。Skill 可以附带脚本，也可以写明如何调用检查器。要确认这次是否真的查了稿，可以在运行记录里找文件名和退出码。"
+  - q: "团队已经用了 Vale，还要换成 dislop 吗？"
+    a: "现有规则够用就继续用 Vale。可以找一份出过错的更新说明，分别跑一次，看看 dislop 能否找出原有规则漏掉的问题，再决定是否加一道检查。"
+  - q: "网页用了渐变色或一排圆角标签，CI 就会失败吗？"
+    a: "我们用 dislop 1.3.8 分别检查了一个紫粉渐变和四个圆角标签。两次都只收到编辑建议，即使加了 --fail-on warning，退出码也都是 0。同样的检查遇到占位链接则可能失败。"
 ---
 
-在社区里搜“去 AI 味工具”，经常会同时搜出三类完全不同的东西：写着“检测 AI 率”的网页检测器、贴给 Claude/Codex 的 Markdown Skill，以及跑在命令行里的静态检查器。
+## 1. 按手头的任务选工具
 
-把三类工具混为一谈，往往买错或配错流水线。我们整理了 [90 条核验工具清单](/zh/awesome/) 的真实分类，先把这三类工具的输入、输出和短板摆在桌面上。
+| 要解决的问题 | 可以怎么做 |
+|---|---|
+| 让新稿沿用团队写更新说明的习惯 | 在[写作 Skill](https://agentskills.io/specification) 里放一篇已发布的样稿，要求模型先写实测变化。 |
+| 统一产品名称的写法 | 用 [Vale](https://github.com/vale-cli/vale) 检查团队词表里的术语。 |
+| 找出误贴进更新说明的聊天寒暄 | 用 dislop 检查文件，查看行号和命中的规则。 |
+| 研究一段文字是否可能由模型生成 | 先看检测器如何定义分数，再解读结果。 |
 
-## 1. 三类工具能力对照表
+## 2. 怎么看 AI 检测分数
 
-| 工具类型 | 代表项目 | 它输出什么 | 擅长解决的问题 | 明显短板 |
-|---|---|---|---|---|
-| **概率型 AI 检测器** | Fast-DetectGPT、Binoculars、Pangram、腾讯朱雀 | 整篇文本的“AI 概率分”（如 0–100%） | 学术或内容平台做统计抽样参考 | 不给出具体行号和改法，易受模型版本漂移影响，不看网页与 PPT |
-| **写作 / 设计 Skill** | `Humanizer-zh`、`stop-slop`、`frontend-design`、`Impeccable` | 注入大模型上下文的写作/审美规范 | 在模型动笔阶段压低套话和模板味 | 依赖模型自觉遵守，长对话后易遗忘，无法做 0/1 门禁 |
-| **确定性静态检查器** | `Vale`、`textlint`、`dislop` | 精确文件、行号、规则 ID 与退出码 | 本地/CI 100% 可复现拦截硬伤、套句与页面/PPT 缺陷 | 不替代人工核对业务事实准确性 |
+[Fast-DetectGPT](https://github.com/baoguangsheng/fast-detect-gpt) 的示例给出一个估算概率。[Binoculars](https://github.com/ahans30/Binoculars) 则把分数与阈值比较，再给文本分类。把这两个分数都读成百分比会造成误解。
 
-## 2. 常见疑问：AI 检测器高分，等于“有 AI 味”吗？
+同一句寒暄，误贴进更新说明就该删，引用客服对话原文时却可能需要保留。编辑要看这句话在文中起什么作用。
 
-不一定。很多人类写的标准行业规范、招投标说明和正式新闻稿，因为用词整齐、信息密度克制，在概率型检测器里也会拿到不低的分数；反过来，拿同义词乱洗稿虽然有时能骗过统计检测器，读者一眼还是觉得像机器写的（比如删掉了禁用词，却满屏“不是……而是……”反转句）。
+## 3. 实测一份更新说明
 
-因此，`dislop` 在工具清单里把概率型检测器和规避工具单独隔离在“检测与规避研究（仅供对照）”里，定位非常明确：**我们只帮你把残留、空话和模板排版清理干净，不去做针对检测系统的对抗伪装。**
+把下面两行保存为 `draft.md`。
 
-## 3. 不同人的最小实用组合
+```text
+好的，以下是为您整理的草稿。
+值得注意的是，p95 延迟降到了 14 ms。
+```
 
-1. **个人文字创作者 / 编辑**：写前参考 `Humanizer-zh` 或 `stop-slop` 建好写作骨架，定稿前贴进官网工作台本地检查，0 命中再发。
-2. **前端与全栈开发者**：在 Claude Code / Cursor 里加载 `frontend-design` 或 `Impeccable` 负责出稿审美，再把 `npx --yes dislop check . --fail-on error` 放进 Git 预提交或 PR 门禁。
-3. **技术文档与多语种团队**：英文技术文档已有 `Vale` 规范的可以继续保留，同时叠加 `dislop` 补齐中文公文腔、二阶句式以及 `.docx`/`.pptx`/`.pdf` 办公文件检查。
+[安装 dislop](https://dislop.com/zh/#surfaces) 后，在文件所在目录运行下面的命令。检查在本机完成，不会改动原稿。
 
-想看完整 90 个工具的星标、更新日期和协议对比，可以直接打开 [去 AI 味工具清单（Awesome Anti-Slop）](/zh/awesome/) 在线筛选。
+```bash
+dislop check draft.md --no-llm --fail-on warning
+```
+
+在 dislop 1.3.8 中，第 1 行的寒暄触发 `chatbot-artifact` 错误，退出码为 `1`，运行这条命令的 CI 步骤会失败。第 2 行的句首套话触发 `throat-clearing`，只给编辑建议。
+
+保留原稿，只把第 2 行复制到 `revised.md`，再运行 `dislop check revised.md --no-llm --fail-on warning`。退出码变成 `0`，建议还在。加上 `--fail-on warning` 会让警告级别的硬伤也触发失败，编辑建议仍由你决定是否采纳。
+
+删去套话后，剩下“p95 延迟降到了 14 ms。”试着在 `revised.md` 里故意把这句写成“p95 延迟降到了 41 ms。”单独检查改稿，退出码仍是 `0`。这时可以对照原稿查数字。
+
+```bash
+dislop verify draft.md revised.md
+```
+
+这次退出码为 `1`，提示原稿中的 `14` 消失了。哪个数字正确，还得查测试报告。
+
+检查网页可以对自己的 HTML 文件运行 `dislop check index.html --no-llm --fail-on warning`。下载链接只写了 `href="#"` 又没绑定点击事件时，检查会报错。补上地址后，点开链接确认能下载到正确的报告。

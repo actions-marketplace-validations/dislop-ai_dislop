@@ -29,7 +29,7 @@
   <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-  <link rel="stylesheet" href="../styles.css?v=20261212">
+  <link rel="stylesheet" href="../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,44 +65,44 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Check AI drafts locally or in GitHub Actions",
-          "url": "https://dislop.com/guides/agent-cli-mcp-tutorial/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)",
-          "url": "https://dislop.com/guides/anti-slop-skill-benchmark/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "Check Word, PowerPoint and PDF files locally",
           "url": "https://dislop.com/guides/deslop-pptx-docx/"
         },
         {
           "@type": "ListItem",
+          "position": 2,
+          "name": "How to remove AI slop from writing with a deletion test",
+          "url": "https://dislop.com/guides/remove-ai-slop-writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is AI slop? Examples of low-quality AI content",
+          "url": "https://dislop.com/guides/what-is-ai-slop/"
+        },
+        {
+          "@type": "ListItem",
           "position": 4,
-          "name": "Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons",
+          "name": "Fix a broken report link in AI-generated HTML",
           "url": "https://dislop.com/guides/fix-ai-slop-web-ui/"
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026",
-          "url": "https://dislop.com/guides/linter-vs-detector-vs-skill/"
+          "name": "Check AI drafts locally or in GitHub Actions",
+          "url": "https://dislop.com/guides/agent-cli-mcp-tutorial/"
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "How to Remove AI Slop From Writing Without Triggering Second-Order Clichés",
-          "url": "https://dislop.com/guides/remove-ai-slop-writing/"
+          "name": "AI slop linters vs. AI detectors and writing skills",
+          "url": "https://dislop.com/guides/linter-vs-detector-vs-skill/"
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "name": "What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks",
-          "url": "https://dislop.com/guides/what-is-ai-slop/"
+          "name": "4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)",
+          "url": "https://dislop.com/guides/anti-slop-skill-benchmark/"
         }
       ]
     }
@@ -144,21 +144,9 @@
       </nav>
       <h1 class="lead-heading" style="max-width:26ch;">Anti-slop guides &amp; tutorials</h1>
       <p class="section-desc">
-        Field guides covering prose, web UI, PowerPoint decks, agent setups, and linter selection—each grounded in verifiable sources and runnable commands.
+        Start with a file you need to check. Compare the edits and see which steps you can run locally.
       </p>
       <div class="guide-grid">
-          <article class="guide-card">
-            <div class="guide-card-cat">Setup &amp; CI · 4 min read</div>
-            <h2><a href="./agent-cli-mcp-tutorial/">Check AI drafts locally or in GitHub Actions</a></h2>
-            <p>Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.</p>
-            <div class="guide-card-foot"><a href="./agent-cli-mcp-tutorial/">Read guide →</a><span>Updated 2026-12-12</span></div>
-          </article>
-          <article class="guide-card">
-            <div class="guide-card-cat">Selection &amp; Benchmarks · 7 min read</div>
-            <h2><a href="./anti-slop-skill-benchmark/">4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)</a></h2>
-            <p>Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.</p>
-            <div class="guide-card-foot"><a href="./anti-slop-skill-benchmark/">Read guide →</a><span>Updated 2026-11-24</span></div>
-          </article>
           <article class="guide-card">
             <div class="guide-card-cat">Docs &amp; Decks · 4 min read</div>
             <h2><a href="./deslop-pptx-docx/">Check Word, PowerPoint and PDF files locally</a></h2>
@@ -166,28 +154,40 @@
             <div class="guide-card-foot"><a href="./deslop-pptx-docx/">Read guide →</a><span>Updated 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">UI &amp; Visual Craft · 6 min read</div>
-            <h2><a href="./fix-ai-slop-web-ui/">Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons</a></h2>
-            <p>How to catch and replace the 7 most common AI-generated frontend templates—purple gradients, pill walls, nested boxes, and href='#' dead buttons—before shipping.</p>
-            <div class="guide-card-foot"><a href="./fix-ai-slop-web-ui/">Read guide →</a><span>Updated 2026-11-23</span></div>
+            <div class="guide-card-cat">Writing &amp; Editing · 3 min read</div>
+            <h2><a href="./remove-ai-slop-writing/">How to remove AI slop from writing with a deletion test</a></h2>
+            <p>Compare a draft with a shorter edit. See why “up to 12 minutes” matters and how to check your changes locally with dislop.</p>
+            <div class="guide-card-foot"><a href="./remove-ai-slop-writing/">Read guide →</a><span>Updated 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">Selection &amp; Benchmarks · 6 min read</div>
-            <h2><a href="./linter-vs-detector-vs-skill/">AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026</a></h2>
-            <p>Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).</p>
-            <div class="guide-card-foot"><a href="./linter-vs-detector-vs-skill/">Read guide →</a><span>Updated 2026-11-23</span></div>
+            <div class="guide-card-cat">Fundamentals · 3 min read</div>
+            <h2><a href="./what-is-ai-slop/">What is AI slop? Examples of low-quality AI content</a></h2>
+            <p>AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.</p>
+            <div class="guide-card-foot"><a href="./what-is-ai-slop/">Read guide →</a><span>Updated 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">Writing &amp; Editing · 7 min read</div>
-            <h2><a href="./remove-ai-slop-writing/">How to Remove AI Slop From Writing Without Triggering Second-Order Clichés</a></h2>
-            <p>Why flat banned-word lists push LLMs into 'Not X, but Y' slogans and staccato chains, and how to use the four-step Deletion Test instead.</p>
-            <div class="guide-card-foot"><a href="./remove-ai-slop-writing/">Read guide →</a><span>Updated 2026-11-23</span></div>
+            <div class="guide-card-cat">UI &amp; Visual Craft · 2 min read</div>
+            <h2><a href="./fix-ai-slop-web-ui/">Fix a broken report link in AI-generated HTML</a></h2>
+            <p>Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.</p>
+            <div class="guide-card-foot"><a href="./fix-ai-slop-web-ui/">Read guide →</a><span>Updated 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">Fundamentals · 6 min read</div>
-            <h2><a href="./what-is-ai-slop/">What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks</a></h2>
-            <p>A breakdown of the four layers of AI slop across prose, websites, and slides—backed by empirical benchmarks, Wikipedia's cleanup catalog, and real repository examples.</p>
-            <div class="guide-card-foot"><a href="./what-is-ai-slop/">Read guide →</a><span>Updated 2026-11-23</span></div>
+            <div class="guide-card-cat">Setup &amp; CI · 4 min read</div>
+            <h2><a href="./agent-cli-mcp-tutorial/">Check AI drafts locally or in GitHub Actions</a></h2>
+            <p>Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.</p>
+            <div class="guide-card-foot"><a href="./agent-cli-mcp-tutorial/">Read guide →</a><span>Updated 2026-12-12</span></div>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-cat">Selection &amp; Benchmarks · 3 min read</div>
+            <h2><a href="./linter-vs-detector-vs-skill/">AI slop linters vs. AI detectors and writing skills</a></h2>
+            <p>Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.</p>
+            <div class="guide-card-foot"><a href="./linter-vs-detector-vs-skill/">Read guide →</a><span>Updated 2026-12-12</span></div>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-cat">Selection &amp; Benchmarks · 7 min read</div>
+            <h2><a href="./anti-slop-skill-benchmark/">4 Anti-Slop Agent Skills Tested on 30 Real Drafts (2026 Benchmark)</a></h2>
+            <p>Live 30-task benchmark comparing humanizer, stop-slop, Humanizer-zh, lieflat, and dislop across Markdown, HTML UI cards, Word, and PowerPoint XML.</p>
+            <div class="guide-card-foot"><a href="./anti-slop-skill-benchmark/">Read guide →</a><span>Updated 2026-11-24</span></div>
           </article>
       </div>
     </section>
@@ -196,7 +196,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../"><img src="../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>This site passes dislop check site/ with 0 issues.</span>
         <span>For agents, start at <a href="../llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">

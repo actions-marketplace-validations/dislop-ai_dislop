@@ -31,31 +31,31 @@
     <summary>查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。</summary>
   </entry>
   <entry>
-    <title>Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮</title>
+    <title>修好 AI 生成网页里打不开的报告链接</title>
     <link href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/zh/guides/fix-ai-slop-web-ui/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>先点一下“查看报告”。如果点完只回到页首，就要修链接。渐变色和状态标签可以保留，重点看文字能否读清、标签能否帮人找到所需的信息。</summary>
+    <summary>用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。</summary>
   </entry>
   <entry>
-    <title>去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比</title>
+    <title>去 AI 味工具对比：检查器、AI 检测器与写作 Skill</title>
     <link href="https://dislop.com/zh/guides/linter-vs-detector-vs-skill/"/>
     <id>https://dislop.com/zh/guides/linter-vs-detector-vs-skill/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>写前想让模型参考样稿，可以用 Skill。写完要找出哪句触发了规则，可以用 Vale 或 dislop。检测器给出的概率，不能告诉你一句话该不该删。</summary>
+    <summary>用同一份更新说明比较三类工具的用途。跟着示例运行 dislop，看看哪一行会让 CI 失败，哪一处改动由编辑决定。</summary>
   </entry>
   <entry>
-    <title>中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话</title>
+    <title>中文写作去 AI 味，先试着删掉半句话</title>
     <link href="https://dislop.com/zh/guides/remove-ai-slop-writing/"/>
     <id>https://dislop.com/zh/guides/remove-ai-slop-writing/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>试着删掉标出的半句话，再看读者少知道了什么。期限、上限和例外都要留。合同里几条义务分别写明同一主体，方便单独引用，也可以照原文保留。</summary>
+    <summary>对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。</summary>
   </entry>
   <entry>
-    <title>什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱</title>
+    <title>AI slop 是什么？低质 AI 内容和“AI 味”的区别</title>
     <link href="https://dislop.com/zh/guides/what-is-ai-slop/"/>
     <id>https://dislop.com/zh/guides/what-is-ai-slop/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>“效率革命”没有告诉一线运维人员要等多久。“故障恢复时间最多 45 秒”给出了上限。看文稿、网页和幻灯片时，可以先找这种占了位置却没说清事情的内容。</summary>
+    <summary>AI slop 指用 AI 生成的低质量内容。用一份少了关键数字的报告试查，看看为什么两版改稿都没触发规则，却只有一版说清了事实。</summary>
   </entry>
 </feed>

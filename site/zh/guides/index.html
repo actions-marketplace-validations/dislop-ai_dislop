@@ -29,7 +29,7 @@
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
-  <link rel="stylesheet" href="../../styles.css?v=20261212">
+  <link rel="stylesheet" href="../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,44 +65,44 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "在本机和 GitHub Actions 里检查 AI 文稿",
-          "url": "https://dislop.com/zh/guides/agent-cli-mcp-tutorial/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）",
-          "url": "https://dislop.com/zh/guides/anti-slop-skill-benchmark/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "在本机检查 Word、PPT 和 PDF 文件",
           "url": "https://dislop.com/zh/guides/deslop-pptx-docx/"
         },
         {
           "@type": "ListItem",
+          "position": 2,
+          "name": "中文写作去 AI 味，先试着删掉半句话",
+          "url": "https://dislop.com/zh/guides/remove-ai-slop-writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI slop 是什么？低质 AI 内容和“AI 味”的区别",
+          "url": "https://dislop.com/zh/guides/what-is-ai-slop/"
+        },
+        {
+          "@type": "ListItem",
           "position": 4,
-          "name": "Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮",
+          "name": "修好 AI 生成网页里打不开的报告链接",
           "url": "https://dislop.com/zh/guides/fix-ai-slop-web-ui/"
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比",
-          "url": "https://dislop.com/zh/guides/linter-vs-detector-vs-skill/"
+          "name": "在本机和 GitHub Actions 里检查 AI 文稿",
+          "url": "https://dislop.com/zh/guides/agent-cli-mcp-tutorial/"
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话",
-          "url": "https://dislop.com/zh/guides/remove-ai-slop-writing/"
+          "name": "去 AI 味工具对比：检查器、AI 检测器与写作 Skill",
+          "url": "https://dislop.com/zh/guides/linter-vs-detector-vs-skill/"
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "name": "什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱",
-          "url": "https://dislop.com/zh/guides/what-is-ai-slop/"
+          "name": "4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）",
+          "url": "https://dislop.com/zh/guides/anti-slop-skill-benchmark/"
         }
       ]
     }
@@ -144,21 +144,9 @@
       </nav>
       <h1 class="lead-heading" style="max-width:26ch;">去 AI 味实用指南与教程</h1>
       <p class="section-desc">
-        覆盖文稿写作、前端界面、PPT 与 Word 排版、Agent 接入和工具选型的实操教程。每篇都带正反句对照、可直接运行的命令和一手出处。
+        从一份具体的文件开始。对照修改前后的内容，看看哪些步骤能在本机完成。
       </p>
       <div class="guide-grid">
-          <article class="guide-card">
-            <div class="guide-card-cat">工程接入 · 4 分钟</div>
-            <h2><a href="./agent-cli-mcp-tutorial/">在本机和 GitHub Actions 里检查 AI 文稿</a></h2>
-            <p>用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。</p>
-            <div class="guide-card-foot"><a href="./agent-cli-mcp-tutorial/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
-          </article>
-          <article class="guide-card">
-            <div class="guide-card-cat">选型与基准 · 7 分钟</div>
-            <h2><a href="./anti-slop-skill-benchmark/">4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）</a></h2>
-            <p>同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。</p>
-            <div class="guide-card-foot"><a href="./anti-slop-skill-benchmark/">阅读指南 →</a><span>更新于 2026-11-24</span></div>
-          </article>
           <article class="guide-card">
             <div class="guide-card-cat">办公文档与演示 · 4 分钟</div>
             <h2><a href="./deslop-pptx-docx/">在本机检查 Word、PPT 和 PDF 文件</a></h2>
@@ -166,28 +154,40 @@
             <div class="guide-card-foot"><a href="./deslop-pptx-docx/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">前端与视觉 · 6 分钟</div>
-            <h2><a href="./fix-ai-slop-web-ui/">Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮</a></h2>
-            <p>拆解 Claude Code、Cursor 等生成前端页面时最常犯的 7 个模板毛病，给出 CSS/HTML 改法与自动化检查命令。</p>
-            <div class="guide-card-foot"><a href="./fix-ai-slop-web-ui/">阅读指南 →</a><span>更新于 2026-11-23</span></div>
+            <div class="guide-card-cat">写作与改稿 · 3 分钟</div>
+            <h2><a href="./remove-ai-slop-writing/">中文写作去 AI 味，先试着删掉半句话</a></h2>
+            <p>对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。</p>
+            <div class="guide-card-foot"><a href="./remove-ai-slop-writing/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">选型与基准 · 6 分钟</div>
-            <h2><a href="./linter-vs-detector-vs-skill/">去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比</a></h2>
-            <p>对比概率型 AI 文本检测器（Fast-DetectGPT、Pangram、朱雀）、纯提示词 Skill（Humanizer-zh、stop-slop）与确定性检查器（Vale、dislop）的能力边界。</p>
-            <div class="guide-card-foot"><a href="./linter-vs-detector-vs-skill/">阅读指南 →</a><span>更新于 2026-11-23</span></div>
+            <div class="guide-card-cat">基础识别 · 3 分钟</div>
+            <h2><a href="./what-is-ai-slop/">AI slop 是什么？低质 AI 内容和“AI 味”的区别</a></h2>
+            <p>AI slop 指用 AI 生成的低质量内容。用一份少了关键数字的报告试查，看看为什么两版改稿都没触发规则，却只有一版说清了事实。</p>
+            <div class="guide-card-foot"><a href="./what-is-ai-slop/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">写作与改稿 · 7 分钟</div>
-            <h2><a href="./remove-ai-slop-writing/">中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话</a></h2>
-            <p>为什么只禁“抓手”“赋能”会把文章改成“不是 A，而是 B”反转腔，以及如何用四步删除测试写出干净的中文工作文档与长文。</p>
-            <div class="guide-card-foot"><a href="./remove-ai-slop-writing/">阅读指南 →</a><span>更新于 2026-11-23</span></div>
+            <div class="guide-card-cat">前端与视觉 · 2 分钟</div>
+            <h2><a href="./fix-ai-slop-web-ui/">修好 AI 生成网页里打不开的报告链接</a></h2>
+            <p>用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。</p>
+            <div class="guide-card-foot"><a href="./fix-ai-slop-web-ui/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
           </article>
           <article class="guide-card">
-            <div class="guide-card-cat">基础识别 · 6 分钟</div>
-            <h2><a href="./what-is-ai-slop/">什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱</a></h2>
-            <p>拆解中文写作、前端网页和 Word/PPT 里常见的四层 AI 味信号，附上行业研究数据与可落地的判断方法。</p>
-            <div class="guide-card-foot"><a href="./what-is-ai-slop/">阅读指南 →</a><span>更新于 2026-11-23</span></div>
+            <div class="guide-card-cat">工程接入 · 4 分钟</div>
+            <h2><a href="./agent-cli-mcp-tutorial/">在本机和 GitHub Actions 里检查 AI 文稿</a></h2>
+            <p>用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。</p>
+            <div class="guide-card-foot"><a href="./agent-cli-mcp-tutorial/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-cat">选型与基准 · 3 分钟</div>
+            <h2><a href="./linter-vs-detector-vs-skill/">去 AI 味工具对比：检查器、AI 检测器与写作 Skill</a></h2>
+            <p>用同一份更新说明比较三类工具的用途。跟着示例运行 dislop，看看哪一行会让 CI 失败，哪一处改动由编辑决定。</p>
+            <div class="guide-card-foot"><a href="./linter-vs-detector-vs-skill/">阅读指南 →</a><span>更新于 2026-12-12</span></div>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-cat">选型与基准 · 7 分钟</div>
+            <h2><a href="./anti-slop-skill-benchmark/">4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准）</a></h2>
+            <p>同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。</p>
+            <div class="guide-card-foot"><a href="./anti-slop-skill-benchmark/">阅读指南 →</a><span>更新于 2026-11-24</span></div>
           </article>
       </div>
     </section>
@@ -196,7 +196,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../zh/"><img src="../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>这个页面自己也跑过 dislop check site/，0 处问题。</span>
         <span>给 Agent 读的话，从 <a href="../../llms.txt">/llms.txt</a> 开始。</span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">

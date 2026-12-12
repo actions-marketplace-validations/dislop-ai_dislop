@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dislop.com/zh/guides/anti-slop-skill-benchmark/">
   <meta property="og:title" content="4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准） — dislop">
   <meta property="og:description" content="同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,18 +19,18 @@
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="4 款去 AI 味 Skill 跑 30 份真实稿件的实测记录（2026 基准） — dislop">
   <meta name="twitter:description" content="同一模型下对比 humanizer、stop-slop、Humanizer-zh、lieflat 与 dislop 在 Markdown、网页组件、Word 与 PPT XML 上的 30 份实测数据。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/guides/anti-slop-skill-benchmark/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/anti-slop-skill-benchmark/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/anti-slop-skill-benchmark/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/guides/anti-slop-skill-benchmark/">
-  <script src="../../../lang-init.js"></script>
+  <script src="../../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../../zh/feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
-  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,7 +54,7 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card-zh.png",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
       "citation": [
         "https://github.com/blader/humanizer",
         "https://github.com/hardikpandya/stop-slop",
@@ -190,24 +190,24 @@
 
 <h3 id="中文测试集15-份">中文测试集（<code>15</code> 份）</h3>
 
-<div class="table-scroll" tabindex="0"><table><thead><tr><th>测试组</th><th>无硬破绽拦截率</th><th>一次全部通过率</th><th>综合分</th><th>事实保留率</th><th>事实漂移样本数</th><th>硬伤数</th><th>套话与结构命中数</th></tr></thead><tbody>
-<tr><td>原稿基线</td><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>74.2</td><td>100.0%</td><td>0</td><td>5</td><td>33</td></tr>
-<tr><td>单用 <code>op7418/Humanizer-zh</code></td><td>13/15 (86.7%)</td><td>7/15 (46.7%)</td><td>89.1</td><td>100.0%</td><td>0</td><td>1</td><td>11</td></tr>
-<tr><td><code>Humanizer-zh</code> + <code>dislop</code> 复检</td><td>13/15 (86.7%)</td><td>10/15 (66.7%)</td><td>94.9</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
-<tr><td>单用 <code>larashero3-dotcom/lieflat</code></td><td>13/15 (86.7%)</td><td>6/15 (40.0%)</td><td>82.8</td><td>93.3%</td><td>1</td><td>1</td><td>12</td></tr>
-<tr><td><code>lieflat</code> + <code>dislop</code> 复检</td><td><strong>14/15 (93.3%)</strong></td><td>9/15 (60.0%)</td><td>95.8</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
-<tr><td><code>dislop</code> Skill + CLI 闭环</td><td><strong>14/15 (93.3%)</strong></td><td><strong>13/15 (86.7%)</strong></td><td><strong>97.1</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>2</strong></td></tr>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="中文测试集15-份"><table class="benchmark-table"><thead><tr><th scope="col">测试组</th><th scope="col">无硬破绽拦截率</th><th scope="col">一次全部通过率</th><th scope="col">综合分</th><th scope="col">事实保留率</th><th scope="col">事实漂移样本数</th><th scope="col">硬伤数</th><th scope="col">套话与结构命中数</th></tr></thead><tbody>
+<tr><th scope="row">原稿基线</th><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>74.2</td><td>100.0%</td><td>0</td><td>5</td><td>33</td></tr>
+<tr><th scope="row">单用 <code>op7418/Humanizer-zh</code></th><td>13/15 (86.7%)</td><td>7/15 (46.7%)</td><td>89.1</td><td>100.0%</td><td>0</td><td>1</td><td>11</td></tr>
+<tr><th scope="row"><code>Humanizer-zh</code> + <code>dislop</code> 复检</th><td>13/15 (86.7%)</td><td>10/15 (66.7%)</td><td>94.9</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
+<tr><th scope="row">单用 <code>larashero3-dotcom/lieflat</code></th><td>13/15 (86.7%)</td><td>6/15 (40.0%)</td><td>82.8</td><td>93.3%</td><td>1</td><td>1</td><td>12</td></tr>
+<tr><th scope="row"><code>lieflat</code> + <code>dislop</code> 复检</th><td><strong>14/15 (93.3%)</strong></td><td>9/15 (60.0%)</td><td>95.8</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>3</td></tr>
+<tr><th scope="row"><code>dislop</code> Skill + CLI 闭环</th><td><strong>14/15 (93.3%)</strong></td><td><strong>13/15 (86.7%)</strong></td><td><strong>97.1</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>2</strong></td></tr>
 </tbody></table></div>
 
 <h3 id="英文测试集15-份">英文测试集（<code>15</code> 份）</h3>
 
-<div class="table-scroll" tabindex="0"><table><thead><tr><th>测试组</th><th>无硬破绽拦截率</th><th>一次全部通过率</th><th>综合分</th><th>事实保留率</th><th>事实漂移样本数</th><th>硬伤数</th><th>套话与结构命中数</th></tr></thead><tbody>
-<tr><td>原稿基线</td><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>75.5</td><td>100.0%</td><td>0</td><td>5</td><td>29</td></tr>
-<tr><td>单用 <code>blader/humanizer</code></td><td>14/15 (93.3%)</td><td>12/15 (80.0%)</td><td>94.3</td><td>100.0%</td><td>0</td><td>1</td><td>6</td></tr>
-<tr><td><code>humanizer</code> + <code>dislop</code> 复检</td><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
-<tr><td>单用 <code>hardikpandya/stop-slop</code></td><td><strong>15/15 (100.0%)</strong></td><td>11/15 (73.3%)</td><td>94.9</td><td>100.0%</td><td>0</td><td>2</td><td>3</td></tr>
-<tr><td><code>stop-slop</code> + <code>dislop</code> 复检</td><td><strong>15/15 (100.0%)</strong></td><td>13/15 (86.7%)</td><td><strong>99.5</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
-<tr><td><code>dislop</code> Skill + CLI 闭环</td><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="英文测试集15-份"><table class="benchmark-table"><thead><tr><th scope="col">测试组</th><th scope="col">无硬破绽拦截率</th><th scope="col">一次全部通过率</th><th scope="col">综合分</th><th scope="col">事实保留率</th><th scope="col">事实漂移样本数</th><th scope="col">硬伤数</th><th scope="col">套话与结构命中数</th></tr></thead><tbody>
+<tr><th scope="row">原稿基线</th><td>13/15 (86.7%)</td><td>3/15 (20.0%)</td><td>75.5</td><td>100.0%</td><td>0</td><td>5</td><td>29</td></tr>
+<tr><th scope="row">单用 <code>blader/humanizer</code></th><td>14/15 (93.3%)</td><td>12/15 (80.0%)</td><td>94.3</td><td>100.0%</td><td>0</td><td>1</td><td>6</td></tr>
+<tr><th scope="row"><code>humanizer</code> + <code>dislop</code> 复检</th><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
+<tr><th scope="row">单用 <code>hardikpandya/stop-slop</code></th><td><strong>15/15 (100.0%)</strong></td><td>11/15 (73.3%)</td><td>94.9</td><td>100.0%</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><th scope="row"><code>stop-slop</code> + <code>dislop</code> 复检</th><td><strong>15/15 (100.0%)</strong></td><td>13/15 (86.7%)</td><td><strong>99.5</strong></td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+<tr><th scope="row"><code>dislop</code> Skill + CLI 闭环</th><td>14/15 (93.3%)</td><td><strong>14/15 (93.3%)</strong></td><td>97.3</td><td><strong>100.0%</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td>2</td></tr>
 </tbody></table></div>
 
 <p>中英文共 <code>6</code> 份干净人工对照稿在全部测试组上均保持 <code>0/6</code> 过度改写失误。</p>
@@ -311,7 +311,6 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../../zh/"><img src="../../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>这个页面自己也跑过 dislop check site/，0 处问题。</span>
         <span>给 Agent 读的话，从 <a href="../../../llms.txt">/llms.txt</a> 开始。</span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">
@@ -338,7 +337,7 @@ npx --yes dislop verify --git HEAD draft.md</code></pre>
       </nav>
     </footer>
   </div>
-  <script defer src="../../../static-ui.js"></script>
+  <script defer src="../../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

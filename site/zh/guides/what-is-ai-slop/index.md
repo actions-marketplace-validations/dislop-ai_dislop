@@ -5,73 +5,62 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# 什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱
+# AI slop 是什么？低质 AI 内容和“AI 味”的区别
 
-> “效率革命”没有告诉一线运维人员要等多久。“故障恢复时间最多 45 秒”给出了上限。看文稿、网页和幻灯片时，可以先找这种占了位置却没说清事情的内容。
+> AI slop 指用 AI 生成的低质量内容，常常成批发布。比如一篇号称列出末班车时间的乘车攻略，通篇都在夸交通便利，却没写几点发车。读者能看出它缺了什么，单凭文风判断不了谁写的。
 
-收到一份 AI 帮忙起草的周报、网页或 PPT 时，很多人第一眼会觉得“说得都对，但一眼假”。程序员和写作者通常把这种未经认真审阅、直接堆出来的内容叫做 **AI 味（AI slop）**。
+[在工作台试查一份报告](https://dislop.com/zh/#try=unfilled-placeholder)。两版改稿都没触发规则，其中一版却凭空多了个好消息。
 
-2024 年 5 月，开发者 Simon Willison 在一篇讨论文章里把类比垃圾邮件（spam）的未经审阅 AI 产物定名为 slop。到了 2025—2026 年，这个问题已经从博客蔓延到科研文献、开源仓库和办公交付物里。
+## 1. “AI 味”和低质量有什么区别
 
-## 1. 行业里看到的真实规模
+说一段话有“AI 味”，可能只是觉得句式太整齐，读着像套话。判断一篇乘车攻略有没有用，可以先查时刻表。比如它列了末班车时间，却把去程和回程弄反了。哪怕文字很自然，照着走也会误车。
 
-AI 味是经过对齐微调的模型按高概率均值生成的默认习惯，很少只出现在某一个词上：
+[韦氏词典](https://www.merriam-webster.com/dictionary/slop)给 slop 的释义里提到，这类低质内容往往是批量生成的。[Simon Willison](https://simonwillison.net/2024/May/8/slop/) 则谈到收件人的感受。如果发件人连 AI 写了什么都没看就转发给你，核实内容的活儿就落到了你头上。
 
-1. **科研论文用词偏移**：Kobak 等人在 *Science Advances*（[arXiv:2406.07016](https://arxiv.org/abs/2406.07016)，2025）统计了 1,500 万篇 PubMed 摘要，估算出 2024 年至少 13.5% 的生物医学摘要带有明显的模型超额词汇，比例远高于往年基线。
-2. **模型之间高度趋同**：NeurIPS 2025 论文 *Artificial Hivemind*（[arXiv:2510.22954](https://arxiv.org/abs/2510.22954)）用 Infinity-Chat 数据集对比了多个主流模型，发现不同模型面对开放问题时不仅自重复，彼此给出的句式和套路也非常接近。
-3. **开源协作被水文拖垮**：2026 年 1 月，curl 维护者 Daniel Stenberg 宣布关闭漏洞赏金计划，原因是大量 AI 生成的低质量漏洞报告把有效率从 15% 以上拉低到 5% 以下；CodeRabbit（2025）对真实开源 PR 的统计也发现，AI 生成的 PR 平均出现 10.83 个问题，约为人工 PR（6.45 个）的 1.7 倍。
+图片和视频也可能有同样的问题。比如一批 AI 生成的景点短视频，地名换了，画面里却始终是同一座虚构的古桥。
 
-## 2. 怎么一眼拆出四类常见 AI 味
+## 2. 拿到一份稿子，先查读者要用的信息
 
-不管是文档、网页还是汇报 PPT，AI 味主要集中在这四层：
+| 示例 | 怎么查 |
+|---|---|
+| 周报说客服回复时间减半 | 找到改动前后的用时，核对两次算的都是首次回复。 |
+| 网页写着“下载完整报告” | 点开链接，看能否拿到报告，还是又回到了原来那一页。 |
+| PPT 上写“销量翻番” | 看图上能否找到比较的两段时间和各自的销量。 |
 
-| 层级 | 中文里最常见的样子 | 为什么必须优先清掉 |
-|---|---|---|
-| **交付残留硬伤** | 开头留着“好的，以下是润色后版本”、没填的 `【待补充】`、贴进 Word 的 `**加粗**`、网页 `href="#"` 死链接 | 一眼暴露没自己看一遍就往外发，属于硬伤 |
-| **词面套话与黑话** | “值得注意的是”“抓手”“全面赋能”“形成闭环”“显著提升” | 把具体的操作主体和改动动作糊成抽象词 |
-| **二阶句式与节奏** | “不是 X，而是 Y”反转口号、三段分号对称排比、四字套话连串、自问自答、段尾金句升华 | 只删禁词不改结构时，模型立刻换成这类演出来的强调句 |
-| **网页与 PPT 模板** | Tailwind 紫粉霓虹渐变、满屏圆角胶囊标签、三层框套框、PPT 单页塞满纯字、自动缩字、`概述/背景` 标题 | 每一份不同主题的页面长成同一个模板脸，信息反而不突出 |
+下面的导出说明里，工作区超过 500,000 行时，导出 CSV 最长要 12 分钟。把“最长”删掉，就像每次都得等足 12 分钟。把行数限制删掉，又会让人以为所有工作区都适用。
 
-下面是一段上线说明从原稿到换壳、再到改干净的真实对照：
+[![对照两版导出说明，确认最长 12 分钟的限制仍然只适用于超过 500,000 行的工作区。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4)
 
-```text
-bad:  好的，以下是修改后的上线说明。值得注意的是，本次改造以队列分级为重要抓手，全面赋能一线运维团队，故障恢复时间最多 45 秒。
-trap: 队列分级已经落地，故障恢复时间最多 45 秒。这不是一次简单的升级，而是一场效率革命。
-good: 这次改造给队列分了级，一线运维团队的故障恢复时间最多 45 秒。
-```
+## 3. 在工作台试查一份缺了数字的报告
 
-第二句 `trap` 里把抽象黑话全删掉了，但读起来依然像推广文案，原因就在“这不是……而是……”把正常技术事实硬拔成了空口号。
+[打开 dislop 工作台里的示例](https://dislop.com/zh/#try=unfilled-placeholder)。原稿写了第三季度清分覆盖 14 条通道，延迟数据却还没填。工作台会把这个空缺标为硬伤。
 
-![dislop.com 浏览器离线工作台操作实录：切换原稿、二阶反转口号与干净稿并核对差异](/assets/demos/workbench-live-zh-v3-poster.png)
+点“改过头”，结果显示“未命中规则”。空缺消失了，句子却变成了“第三季度清分在 14 条通道上表现大幅提升”。原稿里没有能证明表现提升的数据。
 
-## 3. 先查哪一层最省时间
+再点“改后”，仍然没有命中规则。这版保留了 14 条通道，明说延迟数据暂缺。读者知道报告还缺什么，可以去找原始记录。
 
-1. **先把交付底线清干净**：删掉寒暄壳、占位符、Word/PPT 里的裸星号和空链接。如果用 `dislop check .`，这一层由 `common/core/artifact-qa` 和 `zh/core/artifact-qa` 规则包负责，默认作为 `error` 硬伤拦住。
-2. **再看保留信息**：对着标出来的套话或反转句，只问自己一句“删掉这半句之后，读者会少知道哪个数字、机制或边界？”没有新增信息就直接砍掉。
-3. **最后过一遍排版与标点**：中文正文检查有没有误夹英文半角逗号括号、每页 PPT 有没有退化成字墙、网页有没有堆无用装饰渐变。
+要[检查自己的稿子](https://dislop.com/zh/#workbench)，选“我的草稿”，粘贴一段文字即可。浏览器本地检查免费，无需登录，不上传稿件。改完请对照原稿复核。
 
-想立刻测试手头的文字、Markdown、Word、PPT 或 HTML，可以直接用 `npx --yes dislop check .` 在本地离线扫一遍，也可以打开首页工作台粘贴试查。
+## 4. 研究能说明什么
+
+[Kobak 等人](https://arxiv.org/html/2406.07016v5)分析了 PubMed 收录的 1,500 多万篇英文论文摘要的用词变化，估计在 2024 年的样本中，至少 13.5% 的摘要经过大语言模型处理。这个比例无法说明多少摘要质量差，研究者也明确说过，这种方法无法识别哪篇摘要用过模型。
 
 ## 常见问题
 
-### 删掉公文黑话和空泛动词之后，为什么文章还是像 AI 写的？
+### 用过 AI 的文章都算 AI slop 吗？
 
-因为模型会退回结构模板。禁用高频套词后，大模型最常见的替代写法是“不是 A，而是 B”反转口号、三段工整分号排比和段尾升华总结，这些同样可以通过句法规则标出来。
+不一定。用 AI 把时刻表整理成乘车指南，再对照运营方的公告核实车次、方向和日期，照样能帮读者赶上末班车。
 
-### 哪些文件最容易混进 AI 味残留？
+### 看到“值得注意的是”能认定文章是 AI 写的吗？
 
-最常见的是从对话窗口直接复制粘贴的内容：文稿开头的对话寒暄、Word 和 PPT 里没渲染的星号加粗符号、忘了替换的括号占位文字，以及网页里点不动的 `href="#"` 空按钮。
+不能，人也会这样写。试着删掉这几个字，如果后面的提醒依然清楚，就可以直接写提醒。
 
-### AI 味问题有多普遍，有实证数据吗？
+### 工作台能核实文章里的事实吗？
 
-有。Kobak 等人在 Science Advances（2025，n=1,500 万篇 PubMed 摘要）通过超额词汇测算，2024 年至少 13.5% 的生物医学摘要经过 LLM 处理；CodeRabbit 实测（2025）也显示，AI 生成的代码 PR 平均多出约 1.7 倍问题（10.83 个对比人类 6.45 个）。
+不能。它能标出没填地址的链接。补上网址后，还得点进去，确认原文支持你的说法。
 
 ## 参考出处
 
-- [Simon Willison: Slop is the new name for unwanted AI-generated content](https://simonwillison.net/2024/May/8/slop/): Published 2024-05-08; popularized 'slop' for unsolicited, unreviewed AI-generated content by analogy to email spam.
-- [Wikipedia: Signs of AI writing (WP:AISIGNS)](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): WikiProject AI Cleanup's living taxonomy of AI prose defects: inflated significance, stock vocabulary, rule-of-three lists, negative parallelisms, chatbot wrappers, and formatting artifacts.
-- [Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances 2025)](https://arxiv.org/abs/2406.07016): Analyzed 15M PubMed abstracts and estimated at least 13.5% of 2024 biomedical abstracts were processed with LLMs (lower bound), marked by excess words like 'delve', 'intricate', and 'pivotal'.
-- [Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)](https://arxiv.org/abs/2510.22954): Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.
-- [op7418/Humanizer-zh: 中文去 AI 味写作技能](https://github.com/op7418/Humanizer-zh): 23,450 星标（2026-11-21 快照）；针对中文写作里的套话、公文腔与翻译腔整理对照清单，适合作为写作前提示参考。
-- [Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/): Published 2026-01-26; ended curl's bug bounty effective 2026-01-31 after low-quality AI-generated reports pushed valid report rates from >15% down below 5%.
-- [CodeRabbit: State of AI vs Human Code Generation Report](https://www.coderabbit.ai/reports-guides): Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and >3x readability/formatting issues compared with human PRs.
+- [韦氏词典对 slop 的释义](https://www.merriam-webster.com/dictionary/slop)
+- [Simon Willison 谈未经审阅就发给他人的 AI 内容](https://simonwillison.net/2024/May/8/slop/)
+- [Kobak 等人对生物医学论文摘要用词变化的研究](https://arxiv.org/html/2406.07016v5)

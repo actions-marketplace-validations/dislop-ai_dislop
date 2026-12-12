@@ -5,73 +5,62 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks
+# What is AI slop? Examples of low-quality AI content
 
-> In a release note, “a game-changer” tells readers little about a long export. “Up to 12 minutes for workspaces above 500,000 rows” tells them when to wait. Here are similar examples in writing, web pages and slides.
+> AI slop is low-quality content generated with AI, often in bulk. A travel guide that praises the local bus service but never gives the promised timetable is one example. The missing times tell you what to fix. They can’t tell you who wrote the guide.
 
-Open an unedited draft from an LLM and you rarely see broken grammar. Instead, you see the same smooth filler, the same contrast slogans, and the same purple-gradient hero cards across completely unrelated projects. Developers and editors call this **AI slop**.
+[Try a sample report in the workbench](https://dislop.com/#try=unfilled-placeholder) to see two edits that both pass the check. One invents a result.
 
-Simon Willison popularized the term in May 2024 as an analogy to email spam: unsolicited, unreviewed AI-generated material pushed downstream onto readers and maintainers. By 2026, documented cases span peer-reviewed journals, open-source security trackers, product UIs, and internal slide decks.
+## 1. What counts as AI slop
 
-## 1. Measured impact across writing and code
+[Merriam-Webster](https://www.merriam-webster.com/dictionary/slop) emphasizes poor quality and mass production. [Simon Willison](https://simonwillison.net/2024/May/8/slop/) describes the experience of receiving AI output that nobody took the time to review.
 
-AI slop is not caused by one sloppy prompt. Post-training rewards safe, average phrasing that repeats across runs and vendors:
+The term can apply to pictures and video too. Imagine a series of AI-generated travel clips that use the same invented skyline for every city. Someone planning a trip could mistake those buildings for landmarks.
 
-1. **Academic literature drift**: Analyzing 15 million PubMed abstracts, Kobak et al. (*Science Advances*, [arXiv:2406.07016](https://arxiv.org/abs/2406.07016), 2025) estimated at least 13.5% of 2024 biomedical abstracts reflected LLM processing through excess vocabulary such as *delve*, *intricate*, and *pivotal*.
-2. **Cross-model homogenization**: In *Artificial Hivemind* (NeurIPS 2025, [arXiv:2510.22954](https://arxiv.org/abs/2510.22954)), researchers tested models on the Infinity-Chat dataset and documented both intra-model repetition and strong inter-model convergence—meaning switching providers does not automatically restore distinct voice.
-3. **Maintainer fatigue in open source**: On January 26, 2026, curl maintainer Daniel Stenberg shut down curl's bug bounty program after AI-generated junk reports pulled valid report rates from above 15% down below 5%. Separately, CodeRabbit's 2025 benchmark reported AI-authored PRs averaging 10.83 issues compared with 6.45 for human PRs (~1.7x higher).
+## 2. How to spot a problem you can fix
 
-## 2. The four layers of AI slop
+Start with what a reader came to do. In the bus example, look for the last departure in your direction. A timetable for the opposite direction can be more misleading than a blank page.
 
-Most real-world artifacts break down into four distinct layers tracked by Wikipedia's *Signs of AI writing* (`WP:AISIGNS`) and EQ-Bench Slop Score:
+| Example | What to check |
+|---|---|
+| A release note calls an export “instant” | Compare the claim with a timed run on a large file. |
+| A download page promises the full report | Follow the link. Does it open the report or send you back to the same page? |
+| A slide says sales doubled | Look for the two periods and the sales figure for each. |
 
-| Layer | What it looks like | Why teams catch it first |
-|---|---|---|
-| **Hard delivery artifacts** | `"Certainly! Here is..."`, `[INSERT METRIC]`, `**bold**` asterisks in `.docx`/`.pptx`, `<a href="#">` buttons | Proves nobody reviewed the output before sending |
-| **Stock lexicon & padding** | `"It is worth noting that"`, `"game-changer"`, `"leverage"`, `"seamless"`, `"robust"` | Replaces concrete actors and mechanisms with PR fluff |
-| **Second-order cadence** | `"It's not X — it's Y"`, `"Signals drop. Photos vanish. Trust dies."`, 3-part semicolon pitches | Happens right after banning stock words without changing structure |
-| **Template UI & deck sprawl** | Indigo-to-pink gradients, 8+ pill badges per card, 140-word PowerPoint walls, `"Overview"` slide titles | Makes distinct products and quarterly updates look identical |
+In the example below, a CSV export can take up to 12 minutes for workspaces above 500,000 rows. Cutting “up to” turns a maximum into a fixed wait. Cutting the row count makes the limit sound universal.
 
-Look at how a release note fails at layer 1, shifts into layer 3 when edited carelessly, and finally lands clean:
+[![Compare two edits of a CSV export notice. Keep the 12-minute limit and the condition that it applies above 500,000 rows.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4)
 
-```text
-bad:  Certainly! Here is the launch note. It's worth noting that CSV exports are a game-changer, finishing in up to 12 minutes for workspaces above 500,000 rows.
-trap: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows. This isn't just an upgrade — it's a new standard.
-good: CSV exports finish in up to 12 minutes for workspaces above 500,000 rows.
-```
+## 3. Try a check on a sample report
 
-Notice that `trap` removed every obvious buzzword, yet the added contrast slogan (`This isn't just...`) still reads like generated marketing copy.
+[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). The original says the test covered 14 gateways but leaves a placeholder for the latency figure. The workbench marks that gap as a defect.
 
-![dislop.com browser workbench capture: checking draft, 2nd-order slop, clean copy, and diff](/assets/demos/workbench-live-en-v3-poster.png)
+Choose **Flawed edit**. The placeholder is gone and the workbench shows “No matches.” The new sentence claims that performance improved dramatically, even though the draft supplied no evidence of an improvement.
 
-## 3. A practical order for cleaning drafts
+Choose **After**. This version keeps the 14 gateways and says the report gives no latency figure. It also gets no matches. Only this version tells readers what the test report left out.
 
-1. **Block core artifacts first**: Strip stray chat wrappers, placeholders, unrendered Markdown in Office files, and dead UI links. In `dislop`, the `common/core/artifact-qa` pack and its language-specific `artifact-qa` packs report these as `error` Defects.
-2. **Apply the Deletion Test**: For every flagged phrase or contrast frame, ask what specific number, mechanism, or boundary remains if you delete it. If nothing is lost, cut the span.
-3. **Verify layout and visual craft**: Check slide density (`<= 120` words per slide), heading clarity, and CSS/HTML restraint before shipping.
+To [check your own draft](https://dislop.com/#workbench), paste a paragraph into “My draft.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.
 
-Run `npx --yes dislop check .` locally with zero network calls to see which layers appear in your current repo or docs.
+## 4. What the research measured
 
-## FAQ
+[Kobak and colleagues](https://arxiv.org/html/2406.07016v5) tracked changes in word use across more than 15 million English-language abstracts in PubMed. They estimated that authors used language models to write or edit at least 13.5% of the 2024 abstracts in their sample. The study didn’t rate the quality of those abstracts. The authors say their method cannot identify which individual abstracts passed through a model.
 
-### Why does writing still sound like AI after I delete words like 'delve' and 'leverage'?
+## Frequently asked questions
 
-When models lose cliché nouns and verbs, post-trained RLHF habits shift to structural templates—especially 'Not just X — it's Y' contrast slogans, three-word staccato chains, and moralizing final sentences.
+### Does using AI automatically make an article slop?
 
-### What are the fastest AI delivery leftovers to catch before shipping?
+No. A useful timetable can start as an AI draft. Check the route, direction and date against the operator’s schedule before you publish it.
 
-Check for leftover chat replies, unfilled bracketed placeholders (`TODO` markers), raw Markdown asterisks pasted into Word or PowerPoint, and dead `href="#"` placeholder buttons in web pages.
+### Can a word like “delve” prove that AI wrote a page?
 
-### Is there hard evidence on how widespread AI slop has become?
+No. People use that word too. If a sentence promises to explore a subject and the next sentence does it, try cutting the introduction.
 
-Yes. Kobak et al. ([arXiv:2406.07016](https://arxiv.org/abs/2406.07016), Science Advances 2025, n=15M PubMed abstracts) measured excess-vocabulary shifts showing at least 13.5% of 2024 biomedical abstracts reflected LLM processing. In software, CodeRabbit (2025) found AI-generated pull requests averaged 10.83 issues vs. 6.45 in human PRs.
+### Can dislop tell me whether an article is true?
+
+No. It can flag an empty link. You still need to open the source and check whether it supports the claim.
 
 ## References
 
-- [Simon Willison: Slop is the new name for unwanted AI-generated content](https://simonwillison.net/2024/May/8/slop/): Published 2024-05-08; popularized 'slop' for unsolicited, unreviewed AI-generated content by analogy to email spam.
-- [Wikipedia: Signs of AI writing (WP:AISIGNS)](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): WikiProject AI Cleanup's living taxonomy of AI prose defects: inflated significance, stock vocabulary, rule-of-three lists, negative parallelisms, chatbot wrappers, and formatting artifacts.
-- [Delving into LLM-assisted writing in biomedical publications through excess vocabulary (Science Advances 2025)](https://arxiv.org/abs/2406.07016): Analyzed 15M PubMed abstracts and estimated at least 13.5% of 2024 biomedical abstracts were processed with LLMs (lower bound), marked by excess words like 'delve', 'intricate', and 'pivotal'.
-- [Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)](https://arxiv.org/abs/2510.22954): Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.
-- [EQ-Bench Slop Score](https://eqbench.com/slop-score.html): Public composite index (60% slop words + 25% 'not X but Y' contrast frames + 15% overused trigrams) measuring LLM output templating.
-- [Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/): Published 2026-01-26; ended curl's bug bounty effective 2026-01-31 after low-quality AI-generated reports pushed valid report rates from >15% down below 5%.
-- [CodeRabbit: State of AI vs Human Code Generation Report](https://www.coderabbit.ai/reports-guides): Measured AI-generated PRs averaging ~1.7x more issues (10.83 vs 6.45), 75% more logic errors, and >3x readability/formatting issues compared with human PRs.
+- [Merriam-Webster’s definition of “slop”](https://www.merriam-webster.com/dictionary/slop)
+- [Simon Willison on unwanted AI-generated content](https://simonwillison.net/2024/May/8/slop/)
+- [Kobak and colleagues on vocabulary changes in biomedical abstracts](https://arxiv.org/html/2406.07016v5)

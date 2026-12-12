@@ -79,6 +79,7 @@ good: Cluster B migrates on November 24 at 02:00 UTC.
 - Why: Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.
 - Deletion Test: Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.
 - CLI (v1.3.8): EN and ZH examples file check (.docx) · `common/core/artifact-qa/raw-markdown-leak` (Defect, error) · `npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm`
+- Example: In the DOCX and PPTX samples, `**Key Milestone**` in plain text triggers an error and returns `1`. Native bold without the asterisks returns `0`. Check that the deadline still says “before Friday”. Keep literal Markdown if it is the subject of a tutorial.
 ```text
 bad:  **Key Milestone**: Ship v0.2 parser before Friday.
 trap: Key Milestone — a game-changing v0.2 parser ships Friday.
@@ -562,9 +563,10 @@ good: <ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>
 - Why: SVG graphic has structural generation defects: missing `viewBox` on a large canvas, overlapping `<text>` coordinates, or >= 2 orphaned `<defs>` entries.
 - Deletion Test: Add an explicit `viewBox`, separate `<text>` coordinates cleanly, and delete unused gradients or filters from `<defs>`.
 - CLI (v1.3.8): EN and ZH examples deterministic · `common/modality/web-ui/svg-missing-viewbox` (Defect, warning) · `npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm`
+- Example: For this 640 × 360 SVG, the warning alone returns `0` or `1` with `--fail-on warning`. Adding only `viewBox` clears the CLI warning. The workbench still flags the two labels at `(40, 50)` and `(42, 52)`. Move the second to `(40, 96)` and inspect the rendered file.
 ```text
-bad:  <svg width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
-trap: <svg viewBox="0 0 640 360" width="640" height="360"><defs><linearGradient id="u1"/><linearGradient id="u2"/></defs><rect width="640" height="360"/></svg>
+bad:  <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
+trap: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
 good: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><text x="40" y="50">Step 1</text><text x="40" y="96">Step 2</text></svg>
 ```
 

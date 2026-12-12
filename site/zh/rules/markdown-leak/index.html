@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>没渲染的 Markdown 符号 (markdown-leak) — dislop</title>
-  <meta name="description" content="没渲染的 Markdown 符号: Word 或 PowerPoint 文本中残留未渲染的原始 Markdown 标记（如 `**加粗**` 或 `## 标题`）。">
+  <title>去掉 Word 和 PPT 里没渲染的 Markdown 符号 — dislop</title>
+  <meta name="description" content="如果 Word 或 PPT 里直接显示星号，改用原生加粗。用本地命令复查文件，并核实加粗范围和截止时间。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/rules/markdown-leak/">
-  <meta property="og:title" content="没渲染的 Markdown 符号 (markdown-leak) — dislop">
-  <meta property="og:description" content="没渲染的 Markdown 符号: Word 或 PowerPoint 文本中残留未渲染的原始 Markdown 标记（如 `**加粗**` 或 `## 标题`）。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta property="og:title" content="去掉 Word 和 PPT 里没渲染的 Markdown 符号 — dislop">
+  <meta property="og:description" content="如果 Word 或 PPT 里直接显示星号，改用原生加粗。用本地命令复查文件，并核实加粗范围和截止时间。">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="没渲染的 Markdown 符号 (markdown-leak) — dislop">
-  <meta name="twitter:description" content="没渲染的 Markdown 符号: Word 或 PowerPoint 文本中残留未渲染的原始 Markdown 标记（如 `**加粗**` 或 `## 标题`）。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta name="twitter:title" content="去掉 Word 和 PPT 里没渲染的 Markdown 符号 — dislop">
+  <meta name="twitter:description" content="如果 Word 或 PPT 里直接显示星号，改用原生加粗。用本地命令复查文件，并核实加粗范围和截止时间。">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/rules/markdown-leak/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/markdown-leak/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/rules/markdown-leak/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/rules/markdown-leak/">
-  <script src="../../../lang-init.js"></script>
+  <script src="../../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../../zh/feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/markdown" href="../../../rules/markdown-leak.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
-  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
       "@id": "https://dislop.com/zh/rules/markdown-leak/",
       "mainEntityOfPage": "https://dislop.com/zh/rules/markdown-leak/",
       "url": "https://dislop.com/zh/rules/markdown-leak/",
-      "headline": "没渲染的 Markdown 符号 (markdown-leak)",
-      "description": "去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。",
+      "headline": "去掉 Word 和 PPT 里没渲染的 Markdown 符号",
+      "description": "如果 Word 或 PPT 里直接显示星号，改用原生加粗。用本地命令复查文件，并核实加粗范围和截止时间。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-06",
-      "image": "https://dislop.com/assets/og-card-zh.png",
+      "dateModified": "2026-12-12",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
       "author": {
         "@type": "Organization",
         "@id": "https://dislop.com/#organization",
@@ -126,7 +126,7 @@
 
       <article class="article-prose">
         <header>
-          <h1 class="lead-heading" style="max-width:28ch;">没渲染的 Markdown 符号</h1>
+          <h1 class="lead-heading" style="max-width:28ch;">去掉 Word 和 PPT 里没渲染的 Markdown 符号</h1>
           <div class="article-meta">
             <span><code>markdown-leak</code></span>
             <span>工作台场景：交付底线 (<code>core</code>)</span>
@@ -135,32 +135,32 @@
             <a href="../../../rules/markdown-leak.md">Markdown 规则卡</a>
           </div>
           <div class="answer-box">
-            <div class="answer-box-label">判断方法</div>
-            <p>去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。</p>
+            <div class="answer-box-label">改法</div>
+            <p>看最终文件里的字。如果正文真的显示 <code>**核心节点**</code>，删掉两边的星号，选中“核心节点”再加粗。标点和截止时间留在原处。</p>
           </div>
-          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak"><strong>命令行状态（v1.3.8）：</strong>文件检查。离线命令行会在 <code>.docx</code> 文件里把这种问题标为 <code>common/core/artifact-qa/raw-markdown-leak</code>（硬伤，error）。</p>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak">命令行 v1.3.8 检查下面两版 Word 和 PowerPoint 样本。原稿都报 <code>raw-markdown-leak</code> 错误，返回 <code>1</code>。改用原生加粗后都返回 <code>0</code>。</p>
         </header>
 
-        <h2>这条规则查什么</h2>
-        <p>Word 或 PowerPoint 文本中残留未渲染的原始 Markdown 标记（如 <code>**加粗**</code> 或 <code>## 标题</code>）。</p>
+        <h2>什么时候保留星号</h2>
+        <p>如果文档在教人写 Markdown，读者需要看到这些符号。保留示例，人工复核这条提示。修改普通文稿时也要检查实际版面，删掉星号本身不会让文字加粗。</p>
 
-        <h2>原句与改法对照</h2>
-<!-- dislop-quote-start -->
+        <h2>同一句话在文档里的显示效果</h2>
+        <!-- dislop-quote-start -->
         <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>**核心节点**：周五前完成 v0.2 解析器上线。</code></pre>
+            <div class="rule-contrast-label">原稿里的星号</div>
+            <pre>**核心节点**：周五前完成 v0.2 解析器上线。</pre>
           </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>核心节点：周五前完成 v0.2 解析器上线（在 Word/PPT 里直接加粗）。</code></pre>
+            <div class="rule-contrast-label">用原生格式加粗</div>
+            <pre><strong>核心节点</strong>：周五前完成 v0.2 解析器上线。</pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>改法要点：</strong> 在 Office 文档中使用原生字体加粗，不保留裸露的星号。</p>
+        <p class="rule-note">把“周五前”缩成“周五”会改变截止时间。只改格式，保留 v0.2 和原定期限。</p>
 
-        <h2>命令行运行</h2>
-        <p>对你的 <code>.docx</code> 文件运行：</p>
+        <h2>在本机检查</h2>
+        <p>把 <code>report.docx</code> 换成自己的文件名。检查幻灯片时，换成对应的 <code>.pptx</code> 文件。请在原应用里修改并重新打开文件核对版面。</p>
         <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
@@ -187,7 +187,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../../zh/"><img src="../../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>这个页面自己也跑过 dislop check site/，0 处问题。</span>
         <span>给 Agent 读的话，从 <a href="../../../llms.txt">/llms.txt</a> 开始。</span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">
@@ -214,7 +213,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../../../static-ui.js"></script>
+  <script defer src="../../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

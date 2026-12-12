@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>SVG 缺 viewBox 或文字重叠 (svg-layout-slop) — dislop</title>
-  <meta name="description" content="SVG 缺 viewBox 或文字重叠: SVG 平面图形存在生成式结构缺陷：大画布缺失 `viewBox`、文字坐标重叠或 `&lt;defs&gt;` 中残留 2 处及以上孤立未用定义。">
+  <title>SVG 文字重叠和缺少 viewBox 怎么改 — dislop</title>
+  <meta name="description" content="给 SVG 补上 viewBox 后，两行文字仍可能重叠。对照两个 640 × 360 的示例，检查标签坐标和缩放效果。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/rules/svg-layout-slop/">
-  <meta property="og:title" content="SVG 缺 viewBox 或文字重叠 (svg-layout-slop) — dislop">
-  <meta property="og:description" content="SVG 缺 viewBox 或文字重叠: SVG 平面图形存在生成式结构缺陷：大画布缺失 `viewBox`、文字坐标重叠或 `&lt;defs&gt;` 中残留 2 处及以上孤立未用定义。">
-  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta property="og:title" content="SVG 文字重叠和缺少 viewBox 怎么改 — dislop">
+  <meta property="og:description" content="给 SVG 补上 viewBox 后，两行文字仍可能重叠。对照两个 640 × 360 的示例，检查标签坐标和缩放效果。">
+  <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="SVG 缺 viewBox 或文字重叠 (svg-layout-slop) — dislop">
-  <meta name="twitter:description" content="SVG 缺 viewBox 或文字重叠: SVG 平面图形存在生成式结构缺陷：大画布缺失 `viewBox`、文字坐标重叠或 `&lt;defs&gt;` 中残留 2 处及以上孤立未用定义。">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png">
+  <meta name="twitter:title" content="SVG 文字重叠和缺少 viewBox 怎么改 — dislop">
+  <meta name="twitter:description" content="给 SVG 补上 viewBox 后，两行文字仍可能重叠。对照两个 640 × 360 的示例，检查标签坐标和缩放效果。">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/rules/svg-layout-slop/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/rules/svg-layout-slop/">
-  <script src="../../../lang-init.js"></script>
+  <script src="../../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../../zh/feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/markdown" href="../../../rules/svg-layout-slop.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg">
-  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
       "@id": "https://dislop.com/zh/rules/svg-layout-slop/",
       "mainEntityOfPage": "https://dislop.com/zh/rules/svg-layout-slop/",
       "url": "https://dislop.com/zh/rules/svg-layout-slop/",
-      "headline": "SVG 缺 viewBox 或文字重叠 (svg-layout-slop)",
-      "description": "补齐显式 `viewBox`，拉开重叠文字坐标，并清理 `\u003cdefs>` 里未被引用的冗余渐变与滤镜。",
+      "headline": "SVG 文字重叠和缺少 viewBox 怎么改",
+      "description": "给 SVG 补上 viewBox 后，两行文字仍可能重叠。对照两个 640 × 360 的示例，检查标签坐标和缩放效果。",
       "inLanguage": "zh-CN",
-      "dateModified": "2026-12-06",
-      "image": "https://dislop.com/assets/og-card-zh.png",
+      "dateModified": "2026-12-12",
+      "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
       "author": {
         "@type": "Organization",
         "@id": "https://dislop.com/#organization",
@@ -126,7 +126,7 @@
 
       <article class="article-prose">
         <header>
-          <h1 class="lead-heading" style="max-width:28ch;">SVG 缺 viewBox 或文字重叠</h1>
+          <h1 class="lead-heading" style="max-width:28ch;">SVG 文字重叠和缺少 viewBox 怎么改</h1>
           <div class="article-meta">
             <span><code>svg-layout-slop</code></span>
             <span>工作台场景：PPT 和网页 (<code>deck-and-ui</code>)</span>
@@ -135,32 +135,45 @@
             <a href="../../../rules/svg-layout-slop.md">Markdown 规则卡</a>
           </div>
           <div class="answer-box">
-            <div class="answer-box-label">判断方法</div>
-            <p>补齐显式 <code>viewBox</code>，拉开重叠文字坐标，并清理 <code>&lt;defs&gt;</code> 里未被引用的冗余渐变与滤镜。</p>
+            <div class="answer-box-label">改法</div>
+            <p>先看两行文字从哪里开始。两处坐标只差 2 个单位。给画布补上 <code>viewBox</code> 后，还要把第二行移到第一行下方。</p>
           </div>
-          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox"><strong>命令行状态（v1.3.8）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>common/modality/web-ui/svg-missing-viewbox</code>（硬伤，warning）。命令行只报缺少 <code>viewBox</code>；文字重叠只在浏览器工作台里检查。</p>
+          <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="common/modality/web-ui/svg-missing-viewbox">命令行 v1.3.8 对这个文件报 <code>svg-missing-viewbox</code> 警告。只补 <code>viewBox</code>，警告就会消失，文字仍然重叠。</p>
         </header>
 
-        <h2>这条规则查什么</h2>
-        <p>SVG 平面图形存在生成式结构缺陷：大画布缺失 <code>viewBox</code>、文字坐标重叠或 <code>&lt;defs&gt;</code> 中残留 2 处及以上孤立未用定义。</p>
+        <h2>怎么检查文字重叠</h2>
+        <p>在浏览器工作台打开原稿。它能提示坐标过近的文字，也会检查画布是否缺少 <code>viewBox</code> 和 <code>&lt;defs&gt;</code> 里是否有多处未用的定义。它没有测量实际字形。请按发布时的尺寸打开图，确认文字都能读清。</p>
 
-        <h2>原句与改法对照</h2>
-<!-- dislop-quote-start -->
+        <h2>两版 SVG 的标签局部和完整代码</h2>
+        <!-- dislop-quote-start -->
         <div class="rule-contrast-grid">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">原句（会标出问题）</div>
-            <pre><code>&lt;svg width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;步骤二&lt;/text&gt;&lt;/svg&gt;</code></pre>
+            <div class="rule-contrast-label">两个标签叠在一起</div>
+            <svg class="label-preview" role="img" aria-label="步骤一与步骤二的文字重叠" viewBox="20 18 180 100" width="180" height="100"><text x="40" y="50">步骤一</text><text x="42" y="52">步骤二</text></svg>
+            <pre><code>&lt;svg
+     xmlns=&quot;http://www.w3.org/2000/svg&quot;
+     width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;
+  &lt;text x=&quot;42&quot; y=&quot;52&quot;&gt;步骤二&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
           </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">改干净的版本</div>
-            <pre><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 360&quot; width=&quot;640&quot; height=&quot;360&quot;&gt;&lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;&lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;步骤二&lt;/text&gt;&lt;/svg&gt;</code></pre>
+            <div class="rule-contrast-label">拉开标签间距</div>
+            <svg class="label-preview" role="img" aria-label="步骤一与步骤二分行显示" viewBox="20 18 180 100" width="180" height="100"><text x="40" y="50">步骤一</text><text x="40" y="96">步骤二</text></svg>
+            <pre><code>&lt;svg
+     xmlns=&quot;http://www.w3.org/2000/svg&quot;
+     viewBox=&quot;0 0 640 360&quot;
+     width=&quot;640&quot; height=&quot;360&quot;&gt;
+  &lt;text x=&quot;40&quot; y=&quot;50&quot;&gt;步骤一&lt;/text&gt;
+  &lt;text x=&quot;40&quot; y=&quot;96&quot;&gt;步骤二&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>改法要点：</strong> 非小图标画布应声明 <code>viewBox</code>、保证文字坐标不碰撞，并删去未被引用的 <code>&lt;defs&gt;</code>。</p>
+        <p class="rule-note">保留画布的 640 × 360 比例。把第二个标签的起点从 <code>(42, 52)</code> 移到 <code>(40, 96)</code>，与第一行左对齐。坐标只适用于这张图。</p>
 
-        <h2>命令行运行</h2>
-        <p>把上面的原句存成 <code>figure.svg</code>，然后运行：</p>
+        <h2>在本机检查</h2>
+        <p>把第一版存为 <code>figure.svg</code>。默认情况下，单条警告返回 <code>0</code>。要让警告也返回 <code>1</code>，在下面的命令末尾加上 <code>--fail-on warning</code>。</p>
         <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">复制</button></div>
 
         <h2>相关教程</h2>
@@ -191,7 +204,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../../zh/"><img src="../../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>这个页面自己也跑过 dislop check site/，0 处问题。</span>
         <span>给 Agent 读的话，从 <a href="../../../llms.txt">/llms.txt</a> 开始。</span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">
@@ -218,7 +230,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../../../static-ui.js"></script>
+  <script defer src="../../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

@@ -31,31 +31,31 @@
     <summary>Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.</summary>
   </entry>
   <entry>
-    <title>Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons</title>
+    <title>Fix a broken report link in AI-generated HTML</title>
     <link href="https://dislop.com/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/guides/fix-ai-slop-web-ui/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Click the report link first. If it leads to the top of the page, fix the address. Keep a gradient or a status badge if the text stays legible and the badge helps readers find a status.</summary>
+    <summary>Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.</summary>
   </entry>
   <entry>
-    <title>AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026</title>
+    <title>AI slop linters vs. AI detectors and writing skills</title>
     <link href="https://dislop.com/guides/linter-vs-detector-vs-skill/"/>
     <id>https://dislop.com/guides/linter-vs-detector-vs-skill/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Use a writing Skill to guide a draft. Use a linter such as Vale or dislop to locate a passage that matches a rule. A detector score estimates authorship and offers little help deciding whether to keep that passage.</summary>
+    <summary>Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.</summary>
   </entry>
   <entry>
-    <title>How to Remove AI Slop From Writing Without Triggering Second-Order Clichés</title>
+    <title>How to remove AI slop from writing with a deletion test</title>
     <link href="https://dislop.com/guides/remove-ai-slop-writing/"/>
     <id>https://dislop.com/guides/remove-ai-slop-writing/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Try deleting the phrase you flagged. If a reader loses a deadline, a limit or an exception, put it back. A contract may need the same term in every clause so each one can stand alone.</summary>
+    <summary>Compare a draft with a shorter edit. See why “up to 12 minutes” matters and how to check your changes locally with dislop.</summary>
   </entry>
   <entry>
-    <title>What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks</title>
+    <title>What is AI slop? Examples of low-quality AI content</title>
     <link href="https://dislop.com/guides/what-is-ai-slop/"/>
     <id>https://dislop.com/guides/what-is-ai-slop/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>In a release note, “a game-changer” tells readers little about a long export. “Up to 12 minutes for workspaces above 500,000 rows” tells them when to wait. Here are similar examples in writing, web pages and slides.</summary>
+    <summary>AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.</summary>
   </entry>
 </feed>

@@ -10,6 +10,8 @@ snapshot: 2026-12-12
 
 Paste a draft or open a file. The free local check runs in this tab without an account. An empty link such as `[Help]()` needs a destination. A wording suggestion asks for your judgment. Selecting a note takes you to the relevant text.
 
+After editing pasted text, open “Compare with original”. The workbench underlines figures and links it found in only one version. Read both drafts to catch changes in meaning, such as a reversed condition.
+
 Copy the revised text before leaving. The original file on disk stays unchanged. You can copy just the review notes for someone with the original. Anyone who has a link created with “Copy link with text” can read the whole draft.
 
 ## Check a file from the terminal

@@ -25,8 +25,8 @@
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 55328,
-      "approxTokens": 13832
+      "bytes": 55917,
+      "approxTokens": 13979
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -68,8 +68,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2571,
-      "approxTokens": 643,
+      "bytes": 2782,
+      "approxTokens": 696,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -77,7 +77,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "b0058d8e0d2ca474edad8b704355befa31a950dd5ea9b7020b436495a3b6d302"
+      "sha256": "8d88e3b00bccf1f1ec0f4481c9f95d78acaa7648df45f7423529ed9a32984d00"
     },
     {
       "id": "site-index-zh",
@@ -112,8 +112,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2442,
-      "approxTokens": 611,
+      "bytes": 2642,
+      "approxTokens": 661,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -121,7 +121,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "216e7580db5cc8216a730c3f8518eb424513b0f4ae31337258cda3ec3980c546"
+      "sha256": "0761f731ccf0a20f035ea11ad7c575c96c7c40284367ac2762e3fe3bca55c885"
     },
     {
       "id": "methodology-index",
@@ -1374,14 +1374,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 1247,
-      "approxTokens": 312,
+      "bytes": 1821,
+      "approxTokens": 455,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "ce4d03007d39eeab9d4e94c9d5b6f7213722a9a245263a6873418e2c2fcedd66"
+      "sha256": "acfe58a3b0365f273893a928ae82cd1a07f9601bbc65b786b15ad3918ef4fd76"
     },
     {
       "id": "rule-ui-dead-control",
@@ -2745,14 +2745,14 @@
       "packs": [
         "deck-and-ui"
       ],
-      "bytes": 1686,
-      "approxTokens": 422,
+      "bytes": 2356,
+      "approxTokens": 589,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "9688858e939b2e50ea5d9e55894fefc6a1ade72817caa643b3b299d09e39e5e7"
+      "sha256": "558dd28abdfbb55728c59acd4df19f4b8875516760ff3d3398336b9d394141dd"
     },
     {
       "id": "rule-image-ai-workflow-residue",
@@ -3205,14 +3205,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5002,
-      "approxTokens": 1251,
+      "bytes": 5289,
+      "approxTokens": 1322,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "3267aef96026d07a67df01efe15f515e97d1945ee5601d59183f38f74d84eca9"
+      "sha256": "5fcd60e3a5417c2dd038e3e88072cdba27896ac747a8a4b444999974875a0c1e"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3236,22 +3236,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 5185,
-      "approxTokens": 1296,
+      "bytes": 5480,
+      "approxTokens": 1370,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "666fce1c057aac9a056c8f474721f6efa2621e894b54126559e6830e3d55b779"
+      "sha256": "1988b6c6a1a89a6a73034d8e482d5cadefbfab78ebc4a629aa9c19b37da7fd75"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons",
-        "zh": "Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮"
+        "zh": "修好 AI 生成网页里打不开的报告链接",
+        "en": "Fix a broken report link in AI-generated HTML"
       },
       "path": "/guides/fix-ai-slop-web-ui/index.md",
       "modalities": [
@@ -3267,22 +3267,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 5982,
-      "approxTokens": 1496,
+      "bytes": 2714,
+      "approxTokens": 679,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "1df447f7487f14ef7fd82299d79053eeed990d67c64f55a0dfb923a31cd409de"
+      "sha256": "9c76b5128449fd08b991f1683d242598f81e5999a70b2f1533e2d59bacf6807c"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons",
-        "zh": "Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮"
+        "zh": "修好 AI 生成网页里打不开的报告链接",
+        "en": "Fix a broken report link in AI-generated HTML"
       },
       "path": "/zh/guides/fix-ai-slop-web-ui/index.md",
       "modalities": [
@@ -3298,22 +3298,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 6223,
-      "approxTokens": 1556,
+      "bytes": 2704,
+      "approxTokens": 676,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "ac350a7aaff96aadcf7696f1ee21d46b15194bdcba650d3bb2f28f4966acb193"
+      "sha256": "3db3e1cd588b57b66b4e6d59dbc73d7b5552cc7d37aac57dc5bbaa30c34c8c6e"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026",
-        "zh": "去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比"
+        "zh": "去 AI 味工具对比：检查器、AI 检测器与写作 Skill",
+        "en": "AI slop linters vs. AI detectors and writing skills"
       },
       "path": "/guides/linter-vs-detector-vs-skill/index.md",
       "modalities": [
@@ -3329,22 +3329,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 6024,
-      "approxTokens": 1506,
+      "bytes": 3944,
+      "approxTokens": 986,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "24a64664654e86ef5a665a7a90b4f9863a9b0bfab2dba337b37058d93a46a091"
+      "sha256": "1e10cd5dc94558da46c1a5cea25c7c86fbec3eb89f5e453446a2f5cf84ab6e3c"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026",
-        "zh": "去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比"
+        "zh": "去 AI 味工具对比：检查器、AI 检测器与写作 Skill",
+        "en": "AI slop linters vs. AI detectors and writing skills"
       },
       "path": "/zh/guides/linter-vs-detector-vs-skill/index.md",
       "modalities": [
@@ -3360,22 +3360,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 6656,
-      "approxTokens": 1664,
+      "bytes": 4045,
+      "approxTokens": 1011,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "47e5edeebf8398d01341b520251a4dbbe12f30156ec81aca6a3cc318c5deb1f3"
+      "sha256": "90a9ea8ce4f2ba1d9c9c3d5d48badd43dd2bfcc09f38dfcfd23cef0a3d763f39"
     },
     {
       "id": "guide-remove-ai-slop-writing-en",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "How to Remove AI Slop From Writing Without Triggering Second-Order Clichés",
-        "zh": "中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话"
+        "zh": "中文写作去 AI 味，先试着删掉半句话",
+        "en": "How to remove AI slop from writing with a deletion test"
       },
       "path": "/guides/remove-ai-slop-writing/index.md",
       "modalities": [
@@ -3391,22 +3391,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 7807,
-      "approxTokens": 1952,
+      "bytes": 4131,
+      "approxTokens": 1033,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "0bf5959c4f742a834fd8fced6080870879f32e906c5c12c9e883407081e80563"
+      "sha256": "675e3c8b7969f246915cd2179ebb15a4344658ca46a010a2fae92589062bc3fb"
     },
     {
       "id": "guide-remove-ai-slop-writing-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "How to Remove AI Slop From Writing Without Triggering Second-Order Clichés",
-        "zh": "中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话"
+        "zh": "中文写作去 AI 味，先试着删掉半句话",
+        "en": "How to remove AI slop from writing with a deletion test"
       },
       "path": "/zh/guides/remove-ai-slop-writing/index.md",
       "modalities": [
@@ -3422,22 +3422,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 8149,
-      "approxTokens": 2037,
+      "bytes": 4184,
+      "approxTokens": 1046,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "0e7dcc7f27de84e933da05c6bc45a8860e56e57c9a63b3b38b3bf1541ddc381b"
+      "sha256": "ef4728a68957650afb6c91379f3790e1bbfaf8e98ead7cd7454a318862f35f7b"
     },
     {
       "id": "guide-what-is-ai-slop-en",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks",
-        "zh": "什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱"
+        "zh": "AI slop 是什么？低质 AI 内容和“AI 味”的区别",
+        "en": "What is AI slop? Examples of low-quality AI content"
       },
       "path": "/guides/what-is-ai-slop/index.md",
       "modalities": [
@@ -3453,22 +3453,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 7597,
-      "approxTokens": 1899,
+      "bytes": 4358,
+      "approxTokens": 1090,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "07a95e77925e48c78f24b56e41efdc4222c36b1a09b9369fd1f6440f91b1a1cb"
+      "sha256": "2ce4bd4e5d071cef25118f91b9c406389742ed4ea28834c90aafb687125eeb0e"
     },
     {
       "id": "guide-what-is-ai-slop-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "en": "What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks",
-        "zh": "什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱"
+        "zh": "AI slop 是什么？低质 AI 内容和“AI 味”的区别",
+        "en": "What is AI slop? Examples of low-quality AI content"
       },
       "path": "/zh/guides/what-is-ai-slop/index.md",
       "modalities": [
@@ -3484,14 +3484,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7711,
-      "approxTokens": 1928,
+      "bytes": 4341,
+      "approxTokens": 1085,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "0e10ee17addccd0471f059d51c78875aa3575a5b4991562775198be0d0efaf7d"
+      "sha256": "91d54cfb050e69500a3af310205b85ac2229dd6cd9da60d96a5c2c9875962fbc"
     },
     {
       "id": "roadmap-en",

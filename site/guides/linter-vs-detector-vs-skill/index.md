@@ -5,58 +5,71 @@ updated: 2026-12-12
 version: 1.3.8
 ---
 
-# AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026
+# AI slop linters vs. AI detectors and writing skills
 
-> Use a writing Skill to guide a draft. Use a linter such as Vale or dislop to locate a passage that matches a rule. A detector score estimates authorship and offers little help deciding whether to keep that passage.
+> To find a line to edit, use a linter. To show an agent how your team writes release notes, give it a writing skill with examples. An AI detector estimates whether a model generated the text. Its score alone can’t tell you which line to cut.
 
-Search for anti-slop tooling and three very different categories show up side by side: probabilistic AI-text detectors, Markdown instruction skills (`SKILL.md`), and deterministic static linters.
+## 1. Choose by the task
 
-Each solves a different problem. Using the wrong category—such as plugging a probabilistic detector into a pull-request check—creates false positives without telling anyone how to fix the draft. Based on our [90-entry Awesome Anti-Slop directory](/awesome/), here is how the three approaches compare.
+| What you need | Where to start |
+|---|---|
+| Draft a release note in your team’s voice | Put an approved note in a [writing skill](https://agentskills.io/specification). Ask the agent to lead with the measured change. |
+| Keep product names consistent | Use [Vale](https://github.com/vale-cli/vale) with your team’s vocabulary. |
+| Catch a chat greeting left in a release note | Run dislop on the file. It shows the line and the rule that matched. |
+| Study whether a passage may be machine-generated | Check how the detector defines its score before interpreting it. |
 
-## 1. Side-by-side comparison
+## 2. What a detector score means
 
-| Category | Representative tools | Output | Best used for | Key limitation |
-|---|---|---|---|---|
-| **Probabilistic AI detectors** | Fast-DetectGPT, Binoculars, Pangram | Single likelihood score (0–100%) | Statistical auditing on suspicious submissions | No actionable edits; false positives on formal prose; ignores UI & PPTX |
-| **Markdown Agent Skills** | `blader/humanizer`, `hardikpandya/stop-slop`, `frontend-design`, `Impeccable` | Context rules loaded before generation | Steering prose and UI taste upfront | Non-deterministic; agents forget rules over long sessions |
-| **Deterministic linters** | `Vale`, `textlint`, `dislop` | Exact file, line, rule ID, exit code | Offline pre-commit, PR gates, and Office/UI checks | Checks structure and phrasing, not factual truth |
+The [Fast-DetectGPT](https://github.com/baoguangsheng/fast-detect-gpt) demo reports an estimated probability. [Binoculars](https://github.com/ahans30/Binoculars) compares a score with a threshold to assign a label. Reading both numbers as percentages would be misleading.
 
-## 2. Why probabilistic detection scores miss the point
+For an editor, a greeting might be a stray line in a release note or part of a quote in a support transcript. The document’s purpose determines whether to keep it.
 
-A piece of writing can score "low AI probability" after random paraphrasing while still reading like synthetic filler packed with `"Not just X — it's Y"` slogans. Conversely, formal compliance documents often trigger detectors despite being written cleanly by humans.
+## 3. Check a release note
 
-That is why `/awesome/` isolates detectors and adversarial bypass tools in **Contrast Watch (Reference Only)**. Cleaning AI slop means removing leftover greetings, hollow jargon, dead links, and unreadable slides—not gaming a classifier.
+Save these two lines as `draft.md`.
 
-## 3. Practical pairings by team
+```text
+Certainly, here is your draft.
+It is worth noting that p95 latency fell to 14 ms.
+```
 
-1. **Solo writers & editors**: Load `humanizer` or `stop-slop` while drafting, then run a quick check in the offline browser workbench or `npx --yes dislop check` before publishing.
-2. **Frontend & full-stack engineers**: Pair `frontend-design` or `Impeccable` for UI direction with `dislop check site/ --no-llm --fail-on warning` in CI to catch purple gradients, pill walls, and `href="#"` placeholders.
-3. **Documentation teams**: Keep `Vale` for house terminology if you already have rulesets, and layer `dislop` for second-order cadence checks, Chinese localization, and `.docx`/`.pptx`/`.pdf` deliverables.
+With [dislop installed](https://dislop.com/#surfaces), run this command in the same directory. It checks the file locally and leaves it unchanged.
 
-Browse all 90 verified tools, star counts, licenses, and automated-check flags in [Awesome Anti-Slop](/awesome/).
+```bash
+dislop check draft.md --no-llm --fail-on warning
+```
 
-## FAQ
+In dislop 1.3.8, line 1 triggers a `chatbot-artifact` error. The command returns `1`, so a CI step running this command fails. Line 2 gets a `throat-clearing` Suggestion for the opening phrase.
 
-### Why aren't AI text detectors like Pangram or Fast-DetectGPT enough to remove AI slop?
+Keep the original. Copy line 2 into `revised.md` and run `dislop check revised.md --no-llm --fail-on warning`. It returns `0`. The suggestion remains. The `--fail-on warning` option makes warning-level Defects fail the check. Suggestions stay optional.
 
-Detectors estimate token likelihood and output an overall score. They do not pinpoint vague claims, second-order contrast slogans, dead HTML buttons, or unreadable PowerPoint word walls.
+A shorter version would read “p95 latency fell to 14 ms.” Now try a typo. Replace the contents of `revised.md` with “p95 latency fell to 41 ms.” The same check returns `0` again. Compare the files to catch the missing value.
+
+```bash
+dislop verify draft.md revised.md
+```
+
+This returns `1` and reports that `14` disappeared. Check the test report to confirm which value is correct.
+
+For a web page, run `dislop check index.html --no-llm --fail-on warning` on your HTML file. A download link with `href="#"` and no click handler triggers an error. Open the corrected link to check that it downloads the right report.
+
+## Frequently asked questions
+
+### Can a writing skill run a linter?
+
+Yes, if the agent can run commands. A skill can include a script or instructions to call the linter. Look for the file name and exit code in the run log to confirm that the check ran.
 
 ### Should we replace Vale with dislop?
 
-If your docs team already maintains custom Vale YAML vocabularies for English prose, keep Vale. Add dislop when you also need zero-config coverage for second-order AI cadence, Chinese prose, HTML/CSS/JSX templates, SVG, DOCX, and PPTX.
+Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed.
 
-### If we already installed a writing skill like humanizer or stop-slop, why run a linter too?
+### Will a gradient or a row of badges fail CI?
 
-Skills are prompt instructions, so agents still drift when context windows fill up or when editing tables and HTML. Skills guide drafting; deterministic linters enforce exit codes before merge.
+In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check.
 
 ## References
 
-- [Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text](https://github.com/baoguangsheng/fast-detect-gpt): Probabilistic conditional-probability curvature detector for flagging likely machine-generated text; useful as a statistical reference, not a rewrite guide.
-- [Binoculars: Zero-Shot Detection of LLM-Generated Text](https://github.com/ahans30/Binoculars): Compares perplexity and cross-perplexity between two observer models to classify machine-generated passages.
-- [Pangram AI Detection](https://pangram.com/): Commercial AI-text classifier cited in Substack's creator-reaction discussions; probabilistic scores do not tell writers which phrase or slide defect to edit.
-- [vale-cli/vale: Syntax-aware linter for prose](https://github.com/vale-cli/vale): 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.
-- [blader/humanizer (Agent Skill based on WP:AISIGNS)](https://github.com/blader/humanizer): 71,724 stars (2026-11-21 snapshot); translates Wikipedia's Signs of AI Writing into an agent editing skill with voice sample calibration.
-- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop): 19,097 stars (2026-11-21 snapshot); separates banned phrases, structural patterns, and before/after examples with a five-axis rubric.
-- [anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design): 198,134 repo stars (2026-11-21 snapshot); warns coding agents against generic SaaS palettes, purple gradients, and default AI card grids.
-- [pbakaus/impeccable: Design rules & /audit workflow for AI-built UI](https://github.com/pbakaus/impeccable): 114,155 stars (2026-11-21 snapshot); packages frontend anti-slop design rules, 7 domain references, and commands like /audit and /polish.
-- [Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)](https://arxiv.org/abs/2510.22954): Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.
+- [Agent Skills specification](https://agentskills.io/specification)
+- [Vale style rules and vocabulary](https://github.com/vale-cli/vale)
+- [Fast-DetectGPT demo](https://github.com/baoguangsheng/fast-detect-gpt)
+- [Binoculars scoring and prediction](https://github.com/ahans30/Binoculars)

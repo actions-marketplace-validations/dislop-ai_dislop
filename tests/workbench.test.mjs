@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { auditText, resolveEffectivePack } from "../site/engine/core.mjs";
+import { auditOoxmlEntries, auditPdfDocument, auditText, draftComparisonSpans, resolveEffectivePack } from "../site/engine/core.mjs";
 import { PACKS_BY_ID } from "../site/engine/packs-data.mjs";
 
 function controls(text, modality = "markdown") {
@@ -56,15 +56,65 @@ test("workbench selects a complete chat introduction without touching adjacent f
   for (const [intro, fact] of [
     ["Certainly, here is your draft.", "The deadline is Friday at 6 PM."],
     ["Sure! Here are the revised notes:", "Active contracts are exempt."],
+    ["Sure, here’s a revised version of your announcement.", "The pilot starts on March 4."],
+    ["Here's a polished version of the release note:", "Current users keep access."],
+    ["Of course, here’s your announcement.", "New teams can apply on April 10."],
     ["好的，以下是为您整理的通知。", "本周五 18:00 停止接单。"],
     ["以下是为您修改后的上线说明：", "已付款订单仍可查询。"],
   ]) {
     assert.deepEqual(greetings(intro + fact), [intro]);
     assert.deepEqual(greetings("> " + intro + fact), []);
   }
-  for (const fact of ["Certainly, here is how the invoice is calculated.", "以下是本周五的调整。", "Here is the report from July."]) {
+  for (const fact of [
+    "Certainly, here is how the invoice is calculated.",
+    "以下是本周五的调整。",
+    "Here is the report from July.",
+    "Here’s a revised version of the agreement signed on Friday.",
+    "Here’s your announcement.",
+    "Here is the revised version of the announcement from March 4.",
+  ]) {
     assert.deepEqual(greetings(fact), []);
   }
+});
+
+test("draft comparison preserves offsets and compares qualifiers and URLs only where they occur", () => {
+  const marks = (before, after) => draftComparisonSpans(before, after)
+    .map((spans, i) => spans.map(({ start, end }) => [before, after][i].slice(start, end)));
+  assert.deepEqual(marks("📎 最多 30 秒，本周五 18:00。", "📎 30 秒，本周五 19:00。"), [
+    ["最多 30 秒", "18:00"], ["30 秒", "19:00"],
+  ]);
+  assert.deepEqual(marks("March 4. April 10.", "March 3. April 10."), [["4"], ["3"]]);
+  assert.deepEqual(marks(
+    "Up to 30 days. [FAQ](https://example.org/q1) `10`",
+    "At most 30 days. [FAQ](https://example.org/q2) `20`"
+  ), [["https://example.org/q1"], ["https://example.org/q2"]]);
+  // A visual prompt cannot determine who a deadline applies to.
+  assert.deepEqual(marks("Existing teams only on March 4.", "All teams on March 4."), [[], []]);
+});
+
+test("workbench distinguishes unread text from a clean document", () => {
+  const pack = resolveEffectivePack("deck-and-ui", PACKS_BY_ID);
+  const word = (para) => auditOoxmlEntries({ "word/document.xml": `<w:p>${para}</w:p>` }, {
+    filename: "scan.docx", modality: "docx", pack,
+  });
+  assert.equal(word("<w:drawing/>").coverageWarnings[0].code, "no-docx-body-text");
+  assert.equal(word("<w:t>Agenda</w:t>").coverageWarnings.length, 0);
+  const slides = auditOoxmlEntries({
+    "ppt/slides/slide1.xml": "<p:sp><a:p><a:t>Agenda</a:t></a:p></p:sp>",
+    "ppt/slides/slide2.xml": "<p:pic><a:blip/></p:pic>",
+    "ppt/slides/slide3.xml": '<p:sld show="0"><p:pic/></p:sld>',
+    "ppt/slides/slide4.xml": "<p:sld/>",
+    "ppt/slides/slide5.xml": "<p:graphicFrame><a:tbl/></p:graphicFrame>",
+  }, { filename: "slides.pptx", modality: "pptx", pack });
+  assert.deepEqual(slides.coverageWarnings[0].pages, [2, 5]);
+  assert.equal(slides.findings.length, 0);
+  assert.equal(slides.skipped.length, 1);
+  const scan = auditPdfDocument({ pages: [
+    { pageNum: 1, text: "Page one" },
+    { pageNum: 2, isLandscape: true, imageCount: 1, textOpCount: 0, text: "" },
+    { pageNum: 3, isLandscape: false, imageCount: 1, textOpCount: 0, text: "" },
+  ] }, { filename: "scan.pdf", pack });
+  assert.deepEqual(scan.coverageWarnings[0].pages, [2, 3]);
 });
 
 test("published discovery files refer to the same resources and exact bytes", () => {

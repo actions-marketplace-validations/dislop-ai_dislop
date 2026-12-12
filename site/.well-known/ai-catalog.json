@@ -661,49 +661,49 @@
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
-      "title": "Fixing AI Slop in Web UI: Beyond Purple Gradients, Pill Soup, and Dead Buttons",
+      "title": "Fix a broken report link in AI-generated HTML",
       "url": "https://dislop.com/guides/fix-ai-slop-web-ui/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
-      "title": "Vibe Coding 前端页面怎么去 AI 味：告别紫粉渐变、卡片套卡片和假按钮",
+      "title": "修好 AI 生成网页里打不开的报告链接",
       "url": "https://dislop.com/zh/guides/fix-ai-slop-web-ui/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",
-      "title": "AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026",
+      "title": "AI slop linters vs. AI detectors and writing skills",
       "url": "https://dislop.com/guides/linter-vs-detector-vs-skill/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-zh",
-      "title": "去 AI 味工具怎么选：确定性检查器、AI 检测器与写作 Skill 对比",
+      "title": "去 AI 味工具对比：检查器、AI 检测器与写作 Skill",
       "url": "https://dislop.com/zh/guides/linter-vs-detector-vs-skill/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-remove-ai-slop-writing-en",
-      "title": "How to Remove AI Slop From Writing Without Triggering Second-Order Clichés",
+      "title": "How to remove AI slop from writing with a deletion test",
       "url": "https://dislop.com/guides/remove-ai-slop-writing/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-remove-ai-slop-writing-zh",
-      "title": "中文写作怎么去 AI 味：别用禁词表，用删除测试避开二阶套话",
+      "title": "中文写作去 AI 味，先试着删掉半句话",
       "url": "https://dislop.com/zh/guides/remove-ai-slop-writing/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-what-is-ai-slop-en",
-      "title": "What Is AI Slop? A 2026 Field Guide Across Prose, Web UI, and Slide Decks",
+      "title": "What is AI slop? Examples of low-quality AI content",
       "url": "https://dislop.com/guides/what-is-ai-slop/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "guide-what-is-ai-slop-zh",
-      "title": "什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱",
+      "title": "AI slop 是什么？低质 AI 内容和“AI 味”的区别",
       "url": "https://dislop.com/zh/guides/what-is-ai-slop/index.md",
       "mediaType": "text/markdown"
     },

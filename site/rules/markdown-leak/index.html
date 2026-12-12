@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Raw Markdown in Office doc (markdown-leak) — dislop</title>
-  <meta name="description" content="Raw Markdown in Office doc: Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.">
+  <title>Remove visible Markdown marks in Word and PowerPoint — dislop</title>
+  <meta name="description" content="If readers can see asterisks around bold text, use native formatting in Word or PowerPoint. Check the file locally and compare it with the original.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/markdown-leak/">
-  <meta property="og:title" content="Raw Markdown in Office doc (markdown-leak) — dislop">
-  <meta property="og:description" content="Raw Markdown in Office doc: Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png">
+  <meta property="og:title" content="Remove visible Markdown marks in Word and PowerPoint — dislop">
+  <meta property="og:description" content="If readers can see asterisks around bold text, use native formatting in Word or PowerPoint. Check the file locally and compare it with the original.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="Raw Markdown in Office doc (markdown-leak) — dislop">
-  <meta name="twitter:description" content="Raw Markdown in Office doc: Raw Markdown syntax (`**bold**` or `## heading`) pasted unrendered into Word or PowerPoint.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
+  <meta name="twitter:title" content="Remove visible Markdown marks in Word and PowerPoint — dislop">
+  <meta name="twitter:description" content="If readers can see asterisks around bold text, use native formatting in Word or PowerPoint. Check the file locally and compare it with the original.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/rules/markdown-leak/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/markdown-leak/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/rules/markdown-leak/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/rules/markdown-leak/">
-  <script src="../../lang-init.js"></script>
+  <script src="../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/markdown" href="../../rules/markdown-leak.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
       "@id": "https://dislop.com/rules/markdown-leak/",
       "mainEntityOfPage": "https://dislop.com/rules/markdown-leak/",
       "url": "https://dislop.com/rules/markdown-leak/",
-      "headline": "Raw Markdown in Office doc (markdown-leak)",
-      "description": "Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.",
+      "headline": "Remove visible Markdown marks in Word and PowerPoint",
+      "description": "If readers can see asterisks around bold text, use native formatting in Word or PowerPoint. Check the file locally and compare it with the original.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
-      "image": "https://dislop.com/assets/og-card.png",
+      "dateModified": "2026-12-12",
+      "image": "https://dislop.com/assets/og-card.png?v=20261212",
       "author": {
         "@type": "Organization",
         "@id": "https://dislop.com/#organization",
@@ -126,7 +126,7 @@
 
       <article class="article-prose">
         <header>
-          <h1 class="lead-heading" style="max-width:28ch;">Raw Markdown in Office doc</h1>
+          <h1 class="lead-heading" style="max-width:28ch;">Remove visible Markdown marks in Word and PowerPoint</h1>
           <div class="article-meta">
             <span><code>markdown-leak</code></span>
             <span>Workbench preset: AI Delivery Artifacts (<code>core</code>)</span>
@@ -135,36 +135,32 @@
             <a href="../../rules/markdown-leak.md">Markdown card</a>
           </div>
           <div class="answer-box">
-            <div class="answer-box-label">How to judge</div>
-            <p>Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.</p>
+            <div class="answer-box-label">How to fix it</div>
+            <p>Look at the final document. If you see <code>**Key Milestone**</code> on the page, remove the asterisks and apply bold to the two words in Word or PowerPoint. Keep the deadline.</p>
           </div>
-          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak"><strong>CLI status (v1.3.8):</strong> file check. The offline CLI flags this pattern in <code>.docx</code> files as <code>common/core/artifact-qa/raw-markdown-leak</code> (Defect, error).</p>
+          <p class="rule-tier-note" data-tier="binary" data-mechanism="script" data-rule-ref="common/core/artifact-qa/raw-markdown-leak">CLI v1.3.8 reports <code>raw-markdown-leak</code> and exits with <code>1</code> on both the Word and PowerPoint samples below. Both return <code>0</code> after the formatting change.</p>
         </header>
 
-        <h2>What this rule catches</h2>
-        <p>Raw Markdown syntax (<code>**bold**</code> or <code>## heading</code>) pasted unrendered into Word or PowerPoint.</p>
+        <h2>When to keep the asterisks</h2>
+        <p>A Markdown tutorial may need to show the literal asterisks. Keep them in that example and review the finding yourself. For ordinary prose, check the formatting in the final file. Removing the marks alone leaves plain text.</p>
 
-        <h2>Before and after examples</h2>
-<!-- dislop-quote-start -->
+        <h2>What the reader sees</h2>
+        <!-- dislop-quote-start -->
         <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">Original (flagged)</div>
-            <pre><code>**Key Milestone**: Ship v0.2 parser before Friday.</code></pre>
-          </div>
-          <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Flawed edit</div>
-            <pre><code>Key Milestone — a game-changing v0.2 parser ships Friday.</code></pre>
+            <div class="rule-contrast-label">Visible asterisks</div>
+            <pre>**Key Milestone**: Ship v0.2 parser before Friday.</pre>
           </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">Clean version</div>
-            <pre><code>Key Milestone: Ship v0.2 parser before Friday.</code></pre>
+            <div class="rule-contrast-label">Native bold</div>
+            <pre><strong>Key Milestone</strong>: Ship v0.2 parser before Friday.</pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> Apply native run bolding in DOCX/PPTX rather than pasting raw Markdown asterisks.</p>
+        <p class="rule-note">Keep “before Friday” and v0.2. Changing “before Friday” to “on Friday” changes the deadline.</p>
 
-        <h2>Run locally via CLI</h2>
-        <p>Point the command at your <code>.docx</code> file:</p>
+        <h2>Check the file locally</h2>
+        <p>Replace <code>report.docx</code> with your own file name. For slides, use the <code>.pptx</code> file. Make edits in the original application, then reopen the file to inspect the layout.</p>
         <div class="code-copy-bar"><pre><code id="rule-cli-cmd">npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm</code></pre><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="rule-cli-cmd">Copy</button></div>
 
         <h2>Related guides</h2>
@@ -191,7 +187,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../"><img src="../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>This site passes dislop check site/ with 0 issues.</span>
         <span>For agents, start at <a href="../../llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -218,7 +213,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../../static-ui.js"></script>
+  <script defer src="../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>

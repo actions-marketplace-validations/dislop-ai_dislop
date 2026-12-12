@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026 — dislop</title>
-  <meta name="description" content="Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).">
+  <title>AI slop linters vs. AI detectors and writing skills — dislop</title>
+  <meta name="description" content="Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/linter-vs-detector-vs-skill/">
-  <meta property="og:title" content="AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026 — dislop">
-  <meta property="og:description" content="Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png">
+  <meta property="og:title" content="AI slop linters vs. AI detectors and writing skills — dislop">
+  <meta property="og:description" content="Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026 — dislop">
-  <meta name="twitter:description" content="Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png">
+  <meta name="twitter:title" content="AI slop linters vs. AI detectors and writing skills — dislop">
+  <meta name="twitter:description" content="Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/guides/linter-vs-detector-vs-skill/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/linter-vs-detector-vs-skill/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/guides/linter-vs-detector-vs-skill/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/guides/linter-vs-detector-vs-skill/">
-  <script src="../../lang-init.js"></script>
+  <script src="../../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="../../feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/markdown" href="./index.md" title="Markdown Mirror">
   <link rel="alternate" type="text/plain" href="../../llms.txt" title="LLMs Resource Index">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles.css?v=20261212r">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,8 +39,8 @@
       "@type": "TechArticle",
       "@id": "https://dislop.com/guides/linter-vs-detector-vs-skill/",
       "url": "https://dislop.com/guides/linter-vs-detector-vs-skill/",
-      "headline": "AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026",
-      "description": "Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).",
+      "headline": "AI slop linters vs. AI detectors and writing skills",
+      "description": "Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -54,17 +54,12 @@
         "name": "dislop",
         "url": "https://dislop.com/"
       },
-      "image": "https://dislop.com/assets/og-card.png",
+      "image": "https://dislop.com/assets/og-card.png?v=20261212",
       "citation": [
-        "https://github.com/baoguangsheng/fast-detect-gpt",
-        "https://github.com/ahans30/Binoculars",
-        "https://pangram.com/",
+        "https://agentskills.io/specification",
         "https://github.com/vale-cli/vale",
-        "https://github.com/blader/humanizer",
-        "https://github.com/hardikpandya/stop-slop",
-        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
-        "https://github.com/pbakaus/impeccable",
-        "https://arxiv.org/abs/2510.22954"
+        "https://github.com/baoguangsheng/fast-detect-gpt",
+        "https://github.com/ahans30/Binoculars"
       ]
     },
     {
@@ -95,10 +90,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why aren't AI text detectors like Pangram or Fast-DetectGPT enough to remove AI slop?",
+          "name": "Can a writing skill run a linter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Detectors estimate token likelihood and output an overall score. They do not pinpoint vague claims, second-order contrast slogans, dead HTML buttons, or unreadable PowerPoint word walls."
+            "text": "Yes, if the agent can run commands. A skill can include a script or instructions to call the linter. Look for the file name and exit code in the run log to confirm that the check ran."
           }
         },
         {
@@ -106,15 +101,15 @@
           "name": "Should we replace Vale with dislop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If your docs team already maintains custom Vale YAML vocabularies for English prose, keep Vale. Add dislop when you also need zero-config coverage for second-order AI cadence, Chinese prose, HTML/CSS/JSX templates, SVG, DOCX, and PPTX."
+            "text": "Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed."
           }
         },
         {
           "@type": "Question",
-          "name": "If we already installed a writing skill like humanizer or stop-slop, why run a linter too?",
+          "name": "Will a gradient or a row of badges fail CI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Skills are prompt instructions, so agents still drift when context windows fill up or when editing tables and HTML. Skills guide drafting; deterministic linters enforce exit codes before merge."
+            "text": "In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check."
           }
         }
       ]
@@ -158,68 +153,89 @@
 
       <article>
         <header>
-          <h1 class="lead-heading" style="max-width:30ch;">AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026</h1>
+          <h1 class="lead-heading" style="max-width:30ch;">AI slop linters vs. AI detectors and writing skills</h1>
           <div class="article-meta">
             <span>Selection &amp; Benchmarks</span>
             <span>Updated 2026-12-12</span>
-            <span>6 min read</span>
+            <span>3 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>Use a writing Skill to guide a draft. Use a linter such as Vale or dislop to locate a passage that matches a rule. A detector score estimates authorship and offers little help deciding whether to keep that passage.</p>
+            <p>To find a line to edit, use a linter. To show an agent how your team writes release notes, give it a writing skill with examples. An AI detector estimates whether a model generated the text. Its score alone can’t tell you which line to cut.</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>Search for anti-slop tooling and three very different categories show up side by side: probabilistic AI-text detectors, Markdown instruction skills (<code>SKILL.md</code>), and deterministic static linters.</p>
-
-<p>Each solves a different problem. Using the wrong category—such as plugging a probabilistic detector into a pull-request check—creates false positives without telling anyone how to fix the draft. Based on our <a href="/awesome/">90-entry Awesome Anti-Slop directory</a>, here is how the three approaches compare.</p>
-
-<h2 id="1-side-by-side-comparison">1. Side-by-side comparison</h2>
-
-<div class="table-scroll" tabindex="0"><table><thead><tr><th>Category</th><th>Representative tools</th><th>Output</th><th>Best used for</th><th>Key limitation</th></tr></thead><tbody>
-<tr><td><strong>Probabilistic AI detectors</strong></td><td>Fast-DetectGPT, Binoculars, Pangram</td><td>Single likelihood score (0–100%)</td><td>Statistical auditing on suspicious submissions</td><td>No actionable edits; false positives on formal prose; ignores UI &amp; PPTX</td></tr>
-<tr><td><strong>Markdown Agent Skills</strong></td><td><code>blader/humanizer</code>, <code>hardikpandya/stop-slop</code>, <code>frontend-design</code>, <code>Impeccable</code></td><td>Context rules loaded before generation</td><td>Steering prose and UI taste upfront</td><td>Non-deterministic; agents forget rules over long sessions</td></tr>
-<tr><td><strong>Deterministic linters</strong></td><td><code>Vale</code>, <code>textlint</code>, <code>dislop</code></td><td>Exact file, line, rule ID, exit code</td><td>Offline pre-commit, PR gates, and Office/UI checks</td><td>Checks structure and phrasing, not factual truth</td></tr>
-</tbody></table></div>
-
-<h2 id="2-why-probabilistic-detection-scores-miss-the-point">2. Why probabilistic detection scores miss the point</h2>
-
-<p>A piece of writing can score &quot;low AI probability&quot; after random paraphrasing while still reading like synthetic filler packed with <code>&quot;Not just X — it's Y&quot;</code> slogans. Conversely, formal compliance documents often trigger detectors despite being written cleanly by humans.</p>
-
-<p>That is why <code>/awesome/</code> isolates detectors and adversarial bypass tools in <strong>Contrast Watch (Reference Only)</strong>. Cleaning AI slop means removing leftover greetings, hollow jargon, dead links, and unreadable slides—not gaming a classifier.</p>
-
-<h2 id="3-practical-pairings-by-team">3. Practical pairings by team</h2>
-
-<ol>
-<li><strong>Solo writers &amp; editors</strong>: Load <code>humanizer</code> or <code>stop-slop</code> while drafting, then run a quick check in the offline browser workbench or <code>npx --yes dislop check</code> before publishing.</li>
-<li><strong>Frontend &amp; full-stack engineers</strong>: Pair <code>frontend-design</code> or <code>Impeccable</code> for UI direction with <code>dislop check site/ --no-llm --fail-on warning</code> in CI to catch purple gradients, pill walls, and <code>href=&quot;#&quot;</code> placeholders.</li>
-<li><strong>Documentation teams</strong>: Keep <code>Vale</code> for house terminology if you already have rulesets, and layer <code>dislop</code> for second-order cadence checks, Chinese localization, and <code>.docx</code>/<code>.pptx</code>/<code>.pdf</code> deliverables.</li>
-</ol>
-
-<p>Browse all 90 verified tools, star counts, licenses, and automated-check flags in <a href="/awesome/">Awesome Anti-Slop</a>.</p>
+<h2 id="choose"><span id="1-side-by-side-comparison">1. Choose by the task</span></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft a release note in your team’s voice</td>
+<td>Put an approved note in a <a href="https://agentskills.io/specification">writing skill</a>. Ask the agent to lead with the measured change.</td>
+</tr>
+<tr>
+<td>Keep product names consistent</td>
+<td>Use <a href="https://github.com/vale-cli/vale">Vale</a> with your team’s vocabulary.</td>
+</tr>
+<tr>
+<td>Catch a chat greeting left in a release note</td>
+<td>Run dislop on the file. It shows the line and the rule that matched.</td>
+</tr>
+<tr>
+<td>Study whether a passage may be machine-generated</td>
+<td>Check how the detector defines its score before interpreting it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="detector-scores"><span id="2-why-probabilistic-detection-scores-miss-the-point">2. What a detector score means</span></h2>
+<p>The <a href="https://github.com/baoguangsheng/fast-detect-gpt">Fast-DetectGPT</a> demo reports an estimated probability. <a href="https://github.com/ahans30/Binoculars">Binoculars</a> compares a score with a threshold to assign a label. Reading both numbers as percentages would be misleading.</p>
+<p>For an editor, a greeting might be a stray line in a release note or part of a quote in a support transcript. The document’s purpose determines whether to keep it.</p>
+<h2 id="release-note"><span id="3-practical-pairings-by-team">3. Check a release note</span></h2>
+<p>Save these two lines as <code>draft.md</code>.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-draft" class="language-text">Certainly, here is your draft.
+It is worth noting that p95 latency fell to 14 ms.</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-draft" aria-label="Copy sample release note">Copy</button>
+</div>
+<p>With <a href="https://dislop.com/#surfaces">dislop installed</a>, run this command in the same directory. It checks the file locally and leaves it unchanged.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check draft.md --no-llm --fail-on warning</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
+</div>
+<p>In dislop 1.3.8, line 1 triggers a <code>chatbot-artifact</code> error. The command returns <code>1</code>, so a CI step running this command fails. Line 2 gets a <code>throat-clearing</code> Suggestion for the opening phrase.</p>
+<p>Keep the original. Copy line 2 into <code>revised.md</code> and run <code>dislop check revised.md --no-llm --fail-on warning</code>. It returns <code>0</code>. The suggestion remains. The <code>--fail-on warning</code> option makes warning-level Defects fail the check. Suggestions stay optional.</p>
+<p>A shorter version would read “p95 latency fell to 14 ms.” Now try a typo. Replace the contents of <code>revised.md</code> with “p95 latency fell to 41 ms.” The same check returns <code>0</code> again. Compare the files to catch the missing value.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">dislop verify draft.md revised.md</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
+</div>
+<p>This returns <code>1</code> and reports that <code>14</code> disappeared. Check the test report to confirm which value is correct.</p>
+<p>For a web page, run <code>dislop check index.html --no-llm --fail-on warning</code> on your HTML file. A download link with <code>href="#"</code> and no click handler triggers an error. Open the corrected link to check that it downloads the right report.</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>Why aren't AI text detectors like Pangram or Fast-DetectGPT enough to remove AI slop?</h3>
-            <p>Detectors estimate token likelihood and output an overall score. They do not pinpoint vague claims, second-order contrast slogans, dead HTML buttons, or unreadable PowerPoint word walls.</p>
+            <h3>Can a writing skill run a linter?</h3>
+            <p>Yes, if the agent can run commands. A skill can include a script or instructions to call the linter. Look for the file name and exit code in the run log to confirm that the check ran.</p>
           </div>
           <div class="faq-item">
             <h3>Should we replace Vale with dislop?</h3>
-            <p>If your docs team already maintains custom Vale YAML vocabularies for English prose, keep Vale. Add dislop when you also need zero-config coverage for second-order AI cadence, Chinese prose, HTML/CSS/JSX templates, SVG, DOCX, and PPTX.</p>
+            <p>Keep Vale if its rules cover your needs. Before adding dislop, try both on a past release with a known mistake and check whether dislop catches anything your existing rules missed.</p>
           </div>
           <div class="faq-item">
-            <h3>If we already installed a writing skill like humanizer or stop-slop, why run a linter too?</h3>
-            <p>Skills are prompt instructions, so agents still drift when context windows fill up or when editing tables and HTML. Skills guide drafting; deterministic linters enforce exit codes before merge.</p>
+            <h3>Will a gradient or a row of badges fail CI?</h3>
+            <p>In separate dislop 1.3.8 tests, a purple-to-pink gradient and four rounded badges each produced a Suggestion. Both checks returned 0 even with --fail-on warning. A placeholder link can fail the same check.</p>
           </div>
         </div>
-<h2 id="related-rules">Matching deterministic rules</h2>
+<h2 id="related-rules">Related rules</h2>
 <div class="related-strip">
-<a class="related-link-chip" href="../../rules/low-burstiness-vapor/"><code>low-burstiness-vapor</code> · Flat sentence rhythm with zero concrete facts</a>
-<a class="related-link-chip" href="../../rules/cooccurrence-slop-cluster/"><code>cooccurrence-slop-cluster</code> · Buzzword cluster in fact-free paragraph</a>
-<a class="related-link-chip" href="../../rules/negation-pivot-frame/"><code>negation-pivot-frame</code> · &quot;Not X, but Y&quot; slogan frame</a>
 <a class="related-link-chip" href="../../rules/chatbot-artifact/"><code>chatbot-artifact</code> · Chatbot greeting</a>
 <a class="related-link-chip" href="../../rules/ui-dead-control/"><code>ui-dead-control</code> · Dead placeholder link or button</a>
 </div>
@@ -229,24 +245,19 @@
 <a class="related-link-chip" href="../remove-ai-slop-writing/">Remove AI Slop From Writing</a>
 <a class="related-link-chip" href="../agent-cli-mcp-tutorial/">Agent, CLI &amp; CI Setup</a>
 </div>
-<h2 id="sources">Verified references</h2>
+<h2 id="sources">References</h2>
         <ul>
-          <li><a href="https://github.com/baoguangsheng/fast-detect-gpt" target="_blank" rel="noopener">Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text</a> — Probabilistic conditional-probability curvature detector for flagging likely machine-generated text; useful as a statistical reference, not a rewrite guide.</li>
-          <li><a href="https://github.com/ahans30/Binoculars" target="_blank" rel="noopener">Binoculars: Zero-Shot Detection of LLM-Generated Text</a> — Compares perplexity and cross-perplexity between two observer models to classify machine-generated passages.</li>
-          <li><a href="https://pangram.com/" target="_blank" rel="noopener">Pangram AI Detection</a> — Commercial AI-text classifier cited in Substack's creator-reaction discussions; probabilistic scores do not tell writers which phrase or slide defect to edit.</li>
-          <li><a href="https://github.com/vale-cli/vale" target="_blank" rel="noopener">vale-cli/vale: Syntax-aware linter for prose</a> — 6,413 stars (2026-11-21 snapshot); deterministic prose linter for Markdown, HTML, and AsciiDoc built around configurable YAML style rules.</li>
-          <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer (Agent Skill based on WP:AISIGNS)</a> — 71,724 stars (2026-11-21 snapshot); translates Wikipedia's Signs of AI Writing into an agent editing skill with voice sample calibration.</li>
-          <li><a href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">hardikpandya/stop-slop</a> — 19,097 stars (2026-11-21 snapshot); separates banned phrases, structural patterns, and before/after examples with a five-axis rubric.</li>
-          <li><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener">anthropics/skills — frontend-design</a> — 198,134 repo stars (2026-11-21 snapshot); warns coding agents against generic SaaS palettes, purple gradients, and default AI card grids.</li>
-          <li><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable: Design rules &amp; /audit workflow for AI-built UI</a> — 114,155 stars (2026-11-21 snapshot); packages frontend anti-slop design rules, 7 domain references, and commands like /audit and /polish.</li>
-          <li><a href="https://arxiv.org/abs/2510.22954" target="_blank" rel="noopener">Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (NeurIPS 2025)</a> — Using the Infinity-Chat dataset, demonstrated both intra-model repetition and inter-model homogeneity across different LLM families.</li>
+          <li><a href="https://agentskills.io/specification">Agent Skills specification</a></li>
+          <li><a href="https://github.com/vale-cli/vale">Vale style rules and vocabulary</a></li>
+          <li><a href="https://github.com/baoguangsheng/fast-detect-gpt">Fast-DetectGPT demo</a></li>
+          <li><a href="https://github.com/ahans30/Binoculars">Binoculars scoring and prediction</a></li>
         </ul>
 <div class="guide-cta-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Try the workbench →</a>
-          <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">Copy</button></span>
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#surfaces">Set up the Skill, CLI or MCP →</a>
+          <a href="../../#workbench">Check a draft in your browser</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[AI Slop Linter vs. AI Detectors vs. Prompt Skills: How to Choose in 2026](https://dislop.com/guides/linter-vs-detector-vs-skill/) — Comparing probabilistic AI detectors (Fast-DetectGPT, Binoculars, Pangram), Markdown skills (humanizer, stop-slop, Impeccable), and deterministic linters (Vale, dislop).</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[AI slop linters vs. AI detectors and writing skills](https://dislop.com/guides/linter-vs-detector-vs-skill/) — Compare what each tool tells you about a draft. Run dislop on a release note to see which line fails CI and which edit is optional.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>
@@ -254,9 +265,9 @@
         <aside class="toc-rail" aria-label="On this page">
           <h2 class="toc-rail-title">On this page</h2>
           <ol>
-            <li><a href="#1-side-by-side-comparison">1. Side-by-side comparison</a></li>
-            <li><a href="#2-why-probabilistic-detection-scores-miss-the-point">2. Why probabilistic detection scores miss the point</a></li>
-            <li><a href="#3-practical-pairings-by-team">3. Practical pairings by team</a></li>
+            <li><a href="#choose">1. Choose by the task</a></li>
+            <li><a href="#detector-scores">2. What a detector score means</a></li>
+            <li><a href="#release-note">3. Check a release note</a></li>
           </ol>
         </aside>
         </div>
@@ -267,7 +278,6 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="../../"><img src="../../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span>This site passes dislop check site/ with 0 issues.</span>
         <span>For agents, start at <a href="../../llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -294,7 +304,7 @@
       </nav>
     </footer>
   </div>
-  <script defer src="../../static-ui.js"></script>
+  <script defer src="../../static-ui.js?v=20261212"></script>
 
 </body>
 </html>
