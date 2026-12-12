@@ -362,7 +362,7 @@ export default definePackScripts({
         });
       }
 
-      const type3Fonts = pdf.type3Fonts || [];
+      const type3Fonts = (pdf.type3Fonts || []).filter((font) => font.hasUnmappedGlyphs);
       if (type3Fonts.length > 0) {
         const names = Array.from(new Set(type3Fonts.map((f) => String(f?.name || "Type3")))).slice(0, 5);
         const firstPage = type3Fonts.find((f) => f?.page)?.page;
@@ -374,9 +374,9 @@ export default definePackScripts({
           originalQuote: `/Subtype /Type3 (${names.join(", ")})`.slice(0, 120),
           fixSafety: "manual",
           actionType: "prompt",
-          reason: `PDF embeds ${type3Fonts.length} Type 3 font(s) (${names.join(", ")}), which often fail print preflight, search, or copy-paste compliance checks.`,
+          reason: `Some Type 3 glyphs (${names.join(", ")}) could not be decoded. Search and copy may omit text.`,
           rewritePrompt:
-            "Use outline TrueType/OpenType (CID Type0 / CIDFontType2) fonts before exporting the PDF.",
+            "Copy the affected text from the PDF and compare it with the source. If characters are missing, export with a font that includes a Unicode mapping.",
         });
       }
 

@@ -3,6 +3,7 @@ import test from "node:test";
 import zlib from "node:zlib";
 import { parseDocumentBuffer, parseDocumentText } from "../src/kernel/document-model.mjs";
 import { buildZipArchive, normalizePdfGlyphSpacing } from "../src/kernel/ooxml-binary.mjs";
+import { loadSinglePack, runDeterministicPackChecks } from "../src/kernel/pack-loader.mjs";
 
 function buildPdfBuffer(objs, { infoObjNum = null } = {}) {
   const parts = [Buffer.from("%PDF-1.4\n", "ascii")];
@@ -109,6 +110,31 @@ test("PDF glyph-spacing normalization collapses Chrome/Playwright ASCII & CJK ru
   assert.equal(doc.paragraphs.length, 2, "Vertical jump > 1.45*lineHeight should split into P1 and P2");
   assert.equal(doc.paragraphs[0].text, "Please [TODO]");
   assert.equal(doc.paragraphs[1].text, "\u7dda\u4e0a\u958b\u6236");
+});
+
+test("PDF Type 3 warnings locate unmapped glyphs on the affected page", async () => {
+  const stream = (text) => ({ dict: `<< /Length ${text.length} >>`, stream: text });
+  const page = (id) => `<< /Type /Page /Parent 2 0 R /Contents ${id} 0 R >>`;
+  const pdf = buildPdfBuffer([
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Count 2 /Kids [3 0 R 4 0 R] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
+    page(8), page(9),
+    "<< /Type /Font /Subtype /Type3 /BaseFont /Mapped /ToUnicode 7 0 R >>",
+    "<< /Type /Font /Subtype /Type3 /BaseFont /Unused >>",
+    stream("1 begincodespacerange\n<00> <FF>\nendcodespacerange\n1 beginbfchar\n<01> <4E2D>\nendbfchar"),
+    stream("BT /F1 12 Tf <01> Tj ET"),
+    stream("BT /F1 12 Tf [<0102>] TJ ET"),
+  ]);
+  const doc = parseDocumentBuffer(pdf, "report.pdf");
+  assert.equal(doc.segments[0].text, "\u4E2D");
+  const pack = await loadSinglePack("common/core/artifact-qa");
+  const findings = await runDeterministicPackChecks(doc, [pack]);
+  const warnings = findings.filter((f) => f.ruleId.endsWith("/pdf-type3-font"));
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0].line, 2);
+  assert.equal(warnings[0].severity, "warning");
+  assert.match(warnings[0].originalQuote, /Mapped/);
+  assert.doesNotMatch(warnings[0].originalQuote, /Unused/);
 });
 
 test("PDF parser resolves indirect /Contents & /Annots arrays, anchors stream after >>, and populates pdfSignals (Specimen 7)", () => {

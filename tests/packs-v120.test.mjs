@@ -102,7 +102,7 @@ test("v1.2.0 artifact-qa: empty hydrated anchors, [ALL_CAPS] domain acronyms, in
         { type: "GoToR", target: "appendix.pdf", page: 1 },
         { type: "Launch", target: "/usr/local/bin/open", page: 2 },
       ],
-      type3Fonts: [{ name: "F9-Bitmap", page: 1 }],
+      type3Fonts: [{ name: "F9-Bitmap", page: 1, hasUnmappedGlyphs: true }],
       titleMetadata: "http://localhost:3000/preview",
       mojibakePages: [{ page: 2, count: 4, sample: "\uFFFD\uFFFD\uFFFD\uFFFD" }],
       emptyPages: [],

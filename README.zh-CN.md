@@ -49,7 +49,7 @@ printf '好的，以下是为您整理的发版说明。\n值得注意的是，v
 | **文档与正文**（`.md`、`.mdx`、`.txt`） | 首尾遗留的 AI 客套话、未填的 `[TODO]` / `[公司名称]`、`[oaicite:1]` 内部引用标记、空链接 `[链接]()` 或 `[链接](#)`、本机 `/Users/...` 与 `file://` 路径泄漏 | 删掉也不影响事实的宏大开场白、句首铺垫（“值得注意的是，”）、生硬的“不是……而是……”对比句、机械自问自答，以及按需开启的 `--genre tech-doc \| essay \| wechat-im \| social-post` 体裁规则 |
 | **网页界面**（`.html`、`.css`、`.jsx`、`.tsx`、`.svg`） | `href="#"` / `javascript:void(0)` 空死链、无说明的 `disabled` 禁用按钮、SVG 缺少 `viewBox`、漏在页面上的模板占位符 | 紫粉霓虹 AI 渐变底色、连排 6 个胶囊标签堆砌、照抄提示词的空洞大标题、千篇一律的三列图标卡片 |
 | **幻灯片与 Word**（`.pptx`、`.docx`） | 漏进幻灯片或文档 XML 的裸 `**Markdown**` 与代码围栏、Word 域引用报错（`错误!未找到引用源。`）、PPT 自动缩字至 `<= 75%`（加 `--fail-on warning` 时阻断） | 单页字数过密挤成文字墙、套话式过渡页标题 |
-| **PDF 与导出图**（`.pdf`、`.png`） | Chrome 打印 PDF 漏嵌字体或回退异常、PDF `/URI` 空死链与 `file://` 本机路径泄漏、乱码豆腐块、PNG 元数据残留生图提示词 | PDF 可提取文本中的套话（说明：`dislop` 直接解析 PDF 内嵌文本流、链接批注和字体表，不对纯图片扫描件做 OCR） |
+| **PDF 与导出图**（`.pdf`、`.png`） | Chrome 等工具导出的 PDF 中无法解码的 Type 3 字符、PDF `/URI` 空死链与 `file://` 本机路径泄漏、乱码豆腐块、PNG 元数据残留生图提示词 | PDF 可提取文本中的套话（说明：`dislop` 直接解析 PDF 内嵌文本流、链接批注和字体表，不对纯图片扫描件做 OCR） |
 
 <details>
 <summary>查看网页检查 → 改写 → 复查演示（<code>hero-card.html</code>）</summary>
@@ -95,7 +95,7 @@ printf '好的，以下是为您整理的发版说明。\n值得注意的是，v
 
 ## 自动清理与改稿核对（`fix` + `verify`）
 
-`dislop fix --auto` 只单轮删掉经过校验的 `safe` 项（首尾客套话、`[oaicite:1]`、整句空话和“值得注意的是，”这类句首铺垫），把 `[公司名称]`、`[TODO: ...]` 和空链接留给作者自己补。改完稿后运行 `dislop verify`，跟原稿或 `git HEAD` 比一遍，检查数字、单位、百分比、网址、行内代码、专有名词、指标归属和增减方向有没有被改丢或写反：
+`dislop fix --auto` 只单轮删掉经过校验的 `safe` 项（首尾客套话、`[oaicite:1]`、整句空话和“值得注意的是，”这类句首铺垫），把 `[公司名称]`、`[TODO: ...]` 和空链接留给作者自己补。改完稿后运行 `dislop verify`，跟原稿或 `git HEAD` 比一遍，检查数字、单位、百分比、网址、行内代码、专有名词、指标归属和增减方向有没有被改丢或写反。即使链接文字没变，它也会核对从文件中提取到的目标网址和邮箱地址。
 
 <p align="center">
   <img src="./assets/demos/fix-verify-zh-v3.gif" alt="dislop fix --auto 自动清理与 dislop verify 改稿核对：拦下改丢数字的坏改写，放行事实完整的改稿" width="960">

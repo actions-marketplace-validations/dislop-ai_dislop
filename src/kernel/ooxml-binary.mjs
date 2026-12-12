@@ -571,7 +571,7 @@ function lookupRangeCMap(ranges, code, byteLen) {
   return "";
 }
 
-function decodeHexViaToUnicode(hexLower, toUnicode) {
+function decodeHexViaToUnicode(hexLower, { toUnicode, type3Signal }) {
   let out = "";
   let pos = 0;
   const codespaces = toUnicode.codespaces || [];
@@ -587,8 +587,9 @@ function decodeHexViaToUnicode(hexLower, toUnicode) {
           const key = hexLower.slice(pos, pos + hLen);
           const codeVal = parseInt(key, 16);
           if (codeVal >= cs.start && codeVal <= cs.end) {
-            if (toUnicode.map.has(key)) out += toUnicode.map.get(key);
-            else if (toUnicode.ranges?.length > 0) out += lookupRangeCMap(toUnicode.ranges, codeVal, cs.byteLen);
+            const text = toUnicode.map.get(key) ?? lookupRangeCMap(toUnicode.ranges, codeVal, cs.byteLen);
+            if (!text && type3Signal) type3Signal.hasUnmappedGlyphs = true;
+            out += text;
             pos += hLen;
             consumed = hLen;
             csMatched = true;
@@ -620,7 +621,10 @@ function decodeHexViaToUnicode(hexLower, toUnicode) {
         }
       }
     }
-    if (!matched && !consumed) pos += stepMin;
+    if (!matched && !consumed) {
+      if (type3Signal) type3Signal.hasUnmappedGlyphs = true;
+      pos += stepMin;
+    }
   }
   return out;
 }
@@ -631,7 +635,7 @@ function decodePdfHexWithFont(hexRaw, fontEntry) {
   const padded = (clean.length % 2 === 1 ? `${clean}0` : clean).toLowerCase();
   if (/^feff/.test(padded) && padded.length >= 8) return decodeUtf16BeHex(padded);
   if (fontEntry?.toUnicode && (fontEntry.toUnicode.map.size > 0 || (fontEntry.toUnicode.ranges?.length || 0) > 0)) {
-    return decodeHexViaToUnicode(padded, fontEntry.toUnicode);
+    return decodeHexViaToUnicode(padded, fontEntry);
   }
   if (fontEntry?.differences && fontEntry.differences.size > 0) {
     let out = "";
@@ -639,10 +643,14 @@ function decodePdfHexWithFont(hexRaw, fontEntry) {
       const code = parseInt(padded.slice(i, i + 2), 16);
       if (fontEntry.differences.has(code)) out += fontEntry.differences.get(code);
       else if (!fontEntry.isCustomGlyph && code >= 0x20 && code <= 0x7e) out += String.fromCharCode(code);
+      else if (fontEntry.type3Signal) fontEntry.type3Signal.hasUnmappedGlyphs = true;
     }
     return out;
   }
-  if (fontEntry?.isCustomGlyph) return "";
+  if (fontEntry?.isCustomGlyph) {
+    if (fontEntry.type3Signal) fontEntry.type3Signal.hasUnmappedGlyphs = true;
+    return "";
+  }
   return decodePdfHexString(hexRaw);
 }
 
@@ -651,23 +659,9 @@ function decodePdfLiteralWithFont(raw, fontEntry) {
   if (bytesStr.length >= 4 && bytesStr.charCodeAt(0) === 0xfe && bytesStr.charCodeAt(1) === 0xff) {
     return decodePdfUnicodeLiteral(raw);
   }
-  if (fontEntry?.toUnicode && (fontEntry.toUnicode.map.size > 0 || (fontEntry.toUnicode.ranges?.length || 0) > 0)) {
-    let hex = "";
-    for (let i = 0; i < bytesStr.length; i += 1) {
-      hex += (bytesStr.charCodeAt(i) & 0xff).toString(16).padStart(2, "0");
-    }
-    return decodeHexViaToUnicode(hex, fontEntry.toUnicode);
+  if (fontEntry?.toUnicode || fontEntry?.differences || fontEntry?.isCustomGlyph) {
+    return decodePdfHexWithFont(Buffer.from(bytesStr, "latin1").toString("hex"), fontEntry);
   }
-  if (fontEntry?.differences && fontEntry.differences.size > 0) {
-    let out = "";
-    for (let i = 0; i < bytesStr.length; i += 1) {
-      const code = bytesStr.charCodeAt(i) & 0xff;
-      if (fontEntry.differences.has(code)) out += fontEntry.differences.get(code);
-      else if (!fontEntry.isCustomGlyph && code >= 0x20 && code <= 0x7e) out += String.fromCharCode(code);
-    }
-    return out;
-  }
-  if (fontEntry?.isCustomGlyph) return "";
   return bytesStr;
 }
 
@@ -1024,7 +1018,7 @@ function stripInlineImagesLinear(streamText) {
   return out.join("");
 }
 
-function resolvePageFontMap(resText, objects, fontCache) {
+function resolvePageFontMap(resText, objects, fontCache, pageType3Fonts) {
   const fontMap = new Map();
   const fontRefs = [];
   for (const inlineM of resText.matchAll(/\/Font\s*<<([\s\S]*?)>>/g)) {
@@ -1072,6 +1066,14 @@ function resolvePageFontMap(resText, objects, fontCache) {
     const entry = { toUnicode, differences, isCustomGlyph, isMono, isType3, baseFont, objNum: fObjNum };
     fontCache.set(fObjNum, entry);
     fontMap.set(alias, entry);
+  }
+  // Share the font definition across pages, but record decoding gaps on the page that used it.
+  for (const [alias, font] of fontMap) {
+    if (!font.isType3) continue;
+    if (!pageType3Fonts.has(font.objNum)) {
+      pageType3Fonts.set(font.objNum, { name: font.baseFont || alias, hasUnmappedGlyphs: false });
+    }
+    fontMap.set(alias, { ...font, type3Signal: pageType3Fonts.get(font.objNum) });
   }
   return fontMap;
 }
@@ -1278,7 +1280,7 @@ export function normalizePdfGlyphSpacing(text) {
 function parsePdfContentStream(
   streamText,
   fontMap = new Map(),
-  { xObjectMap = new Map(), objects = new Map(), fontCache = new Map(), visitedForms = new Set(), depth = 0 } = {},
+  { xObjectMap, objects, fontCache, pageType3Fonts, visitedForms, depth },
 ) {
   const cleaned = stripInlineImagesLinear(streamText);
   const textParts = [];
@@ -1590,7 +1592,7 @@ function parsePdfContentStream(
               const formStream = formDecoded.text;
               if (formStream) {
                 const formResText = extractOwnResourcesText(formObj.dictRaw, objects);
-                const ownFonts = resolvePageFontMap(formResText, objects, fontCache);
+                const ownFonts = resolvePageFontMap(formResText, objects, fontCache, pageType3Fonts);
                 const mergedFonts = new Map([...fontMap, ...ownFonts]);
                 const ownXObjs = resolvePageXObjectMap(formResText, objects);
                 const mergedXObjs = new Map([...xObjectMap, ...ownXObjs]);
@@ -1600,6 +1602,7 @@ function parsePdfContentStream(
                   xObjectMap: mergedXObjs,
                   objects,
                   fontCache,
+                  pageType3Fonts,
                   visitedForms: nextVisited,
                   depth: depth + 1,
                 });
@@ -1908,27 +1911,14 @@ export function inspectPdfBuffer(buffer) {
   const externalActions = [];
   const seenExternalActions = new Set();
   const type3Fonts = [];
-  const seenType3Fonts = new Set();
-  const seenType3ObjNums = new Set();
 
   const pages = orderedPageObjs.map((pageObj, idx) => {
     const pageIndex = idx + 1;
     const [width, height] = inheritedMediaBox.get(pageObj.objNum) || [612, 792];
     const resText = inheritedResources.get(pageObj.objNum) || extractOwnRes(pageObj.dictRaw);
-    const fontMap = resolvePageFontMap(resText, objects, fontCache);
+    const pageType3Fonts = new Map();
+    const fontMap = resolvePageFontMap(resText, objects, fontCache, pageType3Fonts);
     const xObjectMap = resolvePageXObjectMap(resText, objects);
-
-    for (const [alias, fEntry] of fontMap.entries()) {
-      if (fEntry.isType3) {
-        const name = fEntry.baseFont || alias || "Type3";
-        const k = `${name}:${pageIndex}`;
-        if (!seenType3Fonts.has(k)) {
-          seenType3Fonts.add(k);
-          seenType3ObjNums.add(fEntry.objNum);
-          type3Fonts.push({ name, page: pageIndex });
-        }
-      }
-    }
 
     const annotRefs = resolvePdfRefArray(pageObj.dictRaw, "Annots", objects);
     for (const aNum of annotRefs) {
@@ -1973,9 +1963,11 @@ export function inspectPdfBuffer(buffer) {
       xObjectMap,
       objects,
       fontCache,
+      pageType3Fonts,
       visitedForms: new Set(),
       depth: 0,
     });
+    for (const font of pageType3Fonts.values()) type3Fonts.push({ ...font, page: pageIndex });
     pageStreamDecodeErrors += parsed.streamDecodeErrors || 0;
     const wordCount = parsed.text.trim() ? parsed.text.trim().split(/\s+/).length : 0;
     const cjkCount = (parsed.text.match(/[\u4e00-\u9fff]/g) || []).length;
@@ -1996,14 +1988,6 @@ export function inspectPdfBuffer(buffer) {
     if (!visitedUriObjNums.has(obj.objNum)) {
       extractPdfUriValuesFromText(obj.dictRaw, 1, seenLinks, pdfLinks);
       extractPdfExternalActionsFromDict(obj.dictRaw, undefined, objects, seenExternalActions, externalActions);
-    }
-    if (!seenType3ObjNums.has(obj.objNum) && /\/Subtype\s*\/Type3\b/.test(obj.dictRaw || "")) {
-      const bf = (obj.dictRaw || "").match(/\/BaseFont\s*\/([^\s/[\]()<>]+)/);
-      const name = bf ? bf[1] : `Type3-obj-${obj.objNum}`;
-      if (!seenType3Fonts.has(`${name}:`)) {
-        seenType3Fonts.add(`${name}:`);
-        type3Fonts.push({ name });
-      }
     }
   }
 

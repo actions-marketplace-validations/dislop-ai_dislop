@@ -85,6 +85,25 @@ test("en/core/prose replacements keep technical leading tokens and capitalize or
   });
 });
 
+test("zh/core/prose auto-fix keeps leading inline code even when the identifier occurs again", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-inline-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, "draft.md");
+  const draft = [
+    "值得注意的是，`--retry` 只在首次连接失败时生效。",
+    "需要指出的是， `p95` 表示过去一分钟的 p95 延迟。",
+    "`值得注意的是，` 这段代码要保留。",
+  ];
+  fs.writeFileSync(file, draft.join("\n\n") + "\n");
+  const cap = captureIo(dir);
+  assert.equal(await runCli(["fix", file, "--auto", "--no-llm"], cap.io), 0, cap.stderr);
+  assert.equal(fs.readFileSync(file, "utf8"), [
+    "`--retry` 只在首次连接失败时生效。",
+    "`p95` 表示过去一分钟的 p95 延迟。",
+    draft[2],
+  ].join("\n\n") + "\n");
+});
+
 test("npm tarball stays under 300 KB and ships no GIF/PNG/WebP media", () => {
   // release.yml runs `rm -f README.*.md` before `npm pack`; mirror that on a temp copy of the packed file list.
   const listing = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {

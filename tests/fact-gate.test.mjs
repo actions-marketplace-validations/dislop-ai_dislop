@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseDocumentText } from "../src/kernel/document-model.mjs";
 import {
   applyDualFactGate,
+  extractProtectedFacts,
   verifyBaselineFacts,
   verifyDocumentRevision,
 } from "../src/kernel/fact-gate.mjs";
@@ -39,6 +40,25 @@ test("Kernel Baseline Fact Gate preserves numbers, units, URLs, inline code, and
   );
   assert.equal(droppedCode.ok, false);
   assert.match(droppedCode.summary, /--dry-run/);
+});
+
+test("verify keeps code examples and comparisons separate from surrounding HTML", () => {
+  const draft = [
+    "| Use ` ``` ` for fences and `<svg viewBox>` for the icon. | Show `Error! Try again.` |",
+    "| Keep `<= 75%` and `--auto`. | See the notes below. |",
+    "<details>Read the draft.</details>",
+    "Compare against `HEAD`.",
+  ].join("\n");
+  const doc = parseDocumentText(draft, "guide.md");
+  assert.equal(doc.segments.filter((s) => s.blockKind === "table-cell").length, 4);
+  const text = doc.segments.map((s) => s.text).join("\n");
+  assert.deepEqual(extractProtectedFacts(text).codeSpans, [
+    "```", "<svg viewBox>", "Error! Try again.", "<= 75%", "--auto", "HEAD",
+  ]);
+  assert.equal(verifyDocumentRevision(text, text.replace("draft", "guide")).ok, true);
+  assert.equal(verifyDocumentRevision(text, text.replace("--auto", "--quiet")).ok, false);
+  // A new table cell starts a sentence even if the preceding cell has no final period.
+  assert.deepEqual(extractProtectedFacts("Font settings\n  Embedded fonts in MySQL reports").properNouns, ["MySQL"]);
 });
 
 test("Step 5 applyDualFactGate downgrades unsafe LLM replacements and pack.verifyFix rejections to fixSafety: 'manual'", async () => {

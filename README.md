@@ -49,7 +49,7 @@ Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genr
 | **Docs & Prose** (`.md`, `.mdx`, `.txt`) | Stray assistant greetings/closers, `[TODO]` / `[Company Name]` placeholders, `[oaicite:1]` citation tokens, empty `[link]()` or `[link](#)` targets, leaked local `/Users/...` or `file://` paths | Zero-information throat-clearing (`It is worth noting that`), macro filler sentences, unprompted `"Not X, but Y"` framing, mechanical rhetorical Q&A, opt-in `--genre tech-doc \| essay \| social-post \| wechat-im` checks |
 | **Web UI** (`.html`, `.css`, `.jsx`, `.tsx`, `.svg`) | Placeholder `href="#"` / `javascript:void(0)` links, unexplained `disabled` controls, missing `<svg viewBox>`, unescaped raw template tokens | Purple-pink neon AI gradients, 6-badge pill soup, prompt-echo hero headlines (`Supercharge your workflow with AI`), repetitive 3-card icon grids |
 | **Slides & Word** (`.pptx`, `.docx`) | Raw `**Markdown**` or ` ``` ` fences leaked into slide/document XML, broken Word field references (`Error! Reference source not found.`), `<= 75%` autofit-shrunk slide text (`--fail-on warning`) | Slide word-walls exceeding readable deck density, stock transitional slide titles |
-| **PDF & Images** (`.pdf`, `.png`) | Unembedded or fallback Chrome print-to-PDF fonts, broken `/URI` placeholder or `file://` links, mojibake/tofu character runs, AI generator metadata markers in PNG chunks | Extracted PDF text prose patterns (note: `dislop` inspects embedded PDF text streams, `/URI` annotations, and font dictionaries rather than running OCR on flattened scans) |
+| **PDF & Images** (`.pdf`, `.png`) | Type 3 glyphs that dislop cannot decode in PDFs from Chrome or other exporters, broken `/URI` placeholder or `file://` links, mojibake/tofu character runs, AI generator metadata markers in PNG chunks | Extracted PDF text prose patterns (note: `dislop` inspects embedded PDF text streams, `/URI` annotations, and font dictionaries rather than running OCR on flattened scans) |
 
 <details>
 <summary>Watch Web UI check → rewrite → rerun demo (<code>hero-card.html</code>)</summary>
@@ -95,7 +95,7 @@ On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks
 
 ## Safe Auto-Fix & Fact Verification (`fix` + `verify`)
 
-`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit:
+`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit. It checks the destinations of web and email links it extracts, even when the link text stays the same.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/fix-verify-en-v3.gif" alt="dislop fix --auto and dislop verify catching dropped numbers with exit 1 and passing a fact-preserving edit" width="960">

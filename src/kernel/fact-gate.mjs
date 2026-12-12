@@ -164,13 +164,16 @@ function parseChineseNumeral(str) {
   return null;
 }
 
+const INLINE_CODE_RE = /(?<!`)(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)/g;
+const CODE_OR_TAG_RE = new RegExp(`${INLINE_CODE_RE.source}|</?[a-zA-Z][^<>]*>`, "g");
+
 function stripMarkupForFacts(text) {
   const raw = String(text || "");
   if (!/<[a-zA-Z/][^>]*>/.test(raw)) return raw;
   return raw
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+    .replace(CODE_OR_TAG_RE, (match) => match.startsWith("`") ? match : " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
@@ -224,15 +227,14 @@ export function extractProtectedFacts(text) {
   // 1. Inline code spans
   const codeSpans = [];
   const codeMask = new Uint8Array(input.length);
-  const codeRe = /`+([^`]+)`+/g;
-  let m;
-  while ((m = codeRe.exec(input)) !== null) {
-    codeSpans.push(m[1].trim());
+  for (const m of input.matchAll(INLINE_CODE_RE)) {
+    codeSpans.push(m[2].trim());
     codeMask.fill(1, m.index, m.index + m[0].length);
   }
 
   // 2. URLs (http://, https://, mailto:)
   const urlRe = /\b(?:https?:\/\/|mailto:)[^\s)>\]"']+/gi;
+  let m;
   while ((m = urlRe.exec(input)) !== null) {
     if (codeMask[m.index]) continue;
     const cleanUrl = m[0].replace(/[.,;:!?]+$/, "");
@@ -356,7 +358,8 @@ export function extractProtectedFacts(text) {
     const beforeSlice = beforeRaw.trimEnd();
     const isBoundaryStart =
       beforeSlice.length === 0 ||
-      /[.!?\u3002\uff01\uff1f:\uff1a"\u201c\u201d'(\[\n\r\-*•·\u2014\u2013\/]$/.test(beforeSlice) ||
+      /[\r\n]/.test(beforeRaw.slice(beforeSlice.length)) ||
+      /[.!?\u3002\uff01\uff1f:\uff1a"\u201c\u201d'(\[\-*•·\u2014\u2013\/]$/.test(beforeSlice) ||
       /\*\*$/.test(beforeSlice);
 
     const isAllCapsOrMixed =
@@ -455,7 +458,11 @@ function missingProperNouns(origNouns, candNouns, candRaw) {
  * When `checkFabrication` is true (used on automated LLM `suggestedReplacement`s), also blocks
  * newly injected URLs, inline code spans, or fabricated numbers absent from `originalText`.
  */
-export function verifyBaselineFacts(originalText, candidateText, { checkFabrication = false } = {}) {
+export function verifyBaselineFacts(
+  originalText,
+  candidateText,
+  { checkFabrication = false, beforeUrls = [], afterUrls = [] } = {},
+) {
   const orig = extractProtectedFacts(originalText);
   const cand = extractProtectedFacts(candidateText);
   const origRaw = stripMarkupForFacts(originalText);
@@ -478,11 +485,16 @@ export function verifyBaselineFacts(originalText, candidateText, { checkFabricat
     reasons.push(`changed quantity-unit pairing(s): ${missingPairs.join(", ")}`);
   }
 
-  const missingUrls = orig.urls.filter(
-    (u) => !cand.urls.includes(u) && !hasBoundedToken(candRaw, u, "[A-Za-z0-9_./:?&#%=-]"),
-  );
-  if (missingUrls.length > 0) {
-    reasons.push(`dropped URL(s): ${missingUrls.join(", ")}`);
+  // Visible text can still contain the old address after a hyperlink changes.
+  const missingUrls = new Set(setMissing(beforeUrls, afterUrls));
+  const retainedUrls = new Set([...cand.urls, ...afterUrls]);
+  for (const url of orig.urls) {
+    if (!retainedUrls.has(url) && !hasBoundedToken(candRaw, url, "[A-Za-z0-9_./:?&#%=-]")) {
+      missingUrls.add(url);
+    }
+  }
+  if (missingUrls.size > 0) {
+    reasons.push(`dropped URL(s): ${[...missingUrls].join(", ")}`);
   }
 
   const missingCode = orig.codeSpans.filter(
@@ -787,8 +799,8 @@ function detectSubjectBindingSwaps(sourceText, revisedText) {
 /**
  * Standalone revision verification used by `dislop verify <before> <after>` and local MCP `dislop_verify`.
  */
-export function verifyDocumentRevision(beforeText, afterText) {
-  const factCheck = verifyBaselineFacts(beforeText, afterText);
+export function verifyDocumentRevision(beforeText, afterText, { beforeUrls, afterUrls } = {}) {
+  const factCheck = verifyBaselineFacts(beforeText, afterText, { beforeUrls, afterUrls });
   const secondOrderSlopHits = [];
 
   const regressions = [

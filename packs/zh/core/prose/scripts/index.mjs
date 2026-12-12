@@ -132,7 +132,8 @@ export default definePackScripts({
 
       if (!isHeading) {
         for (const prefixRe of THROAT_CLEARING_ZH_PREFIXES) {
-          const m = masked.match(prefixRe);
+          // 在原文中匹配句首，避免把紧跟的行内代码当作空格删掉。
+          const m = text.match(prefixRe);
           if (m && text.length > m[0].length + 6) {
             ctx.reportSuggestion({
               ruleId: "throat-clearing",
@@ -181,9 +182,8 @@ export default definePackScripts({
           });
         }
       } else if (!isHeading) {
-        const singleQa = masked.match(SINGLE_SEG_SELF_QA_ZH_RE);
+        const singleQa = text.match(SINGLE_SEG_SELF_QA_ZH_RE);
         if (singleQa) {
-          const rhsStart = masked.length - singleQa[1].length;
           ctx.reportSuggestion({
             ruleId: "rhetorical-self-qa",
             priority: "moderate",
@@ -192,7 +192,7 @@ export default definePackScripts({
             targetId: seg.id,
             line: seg.line,
             originalQuote: seg.text,
-            suggestedReplacement: text.slice(rhsStart),
+            suggestedReplacement: singleQa[1],
             reason: "去掉机械的“这意味着什么？”自问自答壳，直接写出具体影响。",
           });
         }

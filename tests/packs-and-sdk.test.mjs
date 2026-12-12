@@ -319,6 +319,36 @@ test("Strict single-language separation across all pack.json, scripts/*.mjs, and
   }
 });
 
+test("verify compares link destinations independently of visible copy and text retention", async (t) => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-link-verify-"));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const verify = async (before, after, expectedExit) => {
+    let output = "";
+    const code = await runVerifyCommand([before, after], { json: true }, {
+      cwd, env: { DISLOP_TEST_MODE: "1" }, stdout: { write: (s) => { output += s; } },
+    });
+    const result = JSON.parse(output);
+    assert.equal(code, expectedExit, output);
+    assert.equal(result.retentionRatio, 1);
+    return result.droppedFacts;
+  };
+  const page = (url) => `<p>See the <a href="${url}">release notes</a>.</p>`;
+  const url = "https://example.org/notes?a=1&b=2";
+  fs.writeFileSync(path.join(cwd, "before.html"), page(url.replace("&", "&amp;")));
+  fs.writeFileSync(path.join(cwd, "after.html"), page(url));
+  assert.deepEqual(await verify("before.html", "after.html", 0), []);
+  fs.writeFileSync(path.join(cwd, "after.html"), page("https://example.org/draft"));
+  assert.deepEqual(await verify("before.html", "after.html", 1), [`dropped URL(s): ${url}`]);
+
+  const docx = (target) => buildZipArchive({
+    "word/document.xml": '<w:document><w:body><w:p><w:hyperlink r:id="rId1"><w:r><w:t>Contact us</w:t></w:r></w:hyperlink></w:p></w:body></w:document>',
+    "word/_rels/document.xml.rels": `<Relationships><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${target}" TargetMode="External"/></Relationships>`,
+  });
+  fs.writeFileSync(path.join(cwd, "before.docx"), docx("mailto:ops@example.org"));
+  fs.writeFileSync(path.join(cwd, "after.docx"), docx("mailto:other@example.org"));
+  assert.deepEqual(await verify("before.docx", "after.docx", 1), ["dropped URL(s): mailto:ops@example.org"]);
+});
+
 test("Custom URI schemes, .html/.md fallback, Gemini thought filtering, and verify --git on binary OOXML", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "dislop-uri-git-"));
   try {

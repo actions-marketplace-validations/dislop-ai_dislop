@@ -224,6 +224,9 @@ function parseHtmlAttributes(attrStr) {
   return attrs;
 }
 
+// Match equal backtick runs so a literal fence inside a code span stays inside it.
+const INLINE_CODE_RE = /(?<!`)(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)/g;
+
 /**
  * Split a prose slice into sentence spans `[{ relStart, relEnd, text }]` while protecting
  * inline code spans, Markdown links, decimals, and common English abbreviations.
@@ -233,15 +236,13 @@ export function splitParagraphIntoSentences(slice) {
   const protectedMask = new Uint8Array(len);
 
   // Protect inline code `...`
-  const codeRe = /`+[^`]+`+/g;
-  let m;
-  while ((m = codeRe.exec(slice)) !== null) {
+  for (const m of slice.matchAll(INLINE_CODE_RE)) {
     protectedMask.fill(1, m.index, m.index + m[0].length);
   }
 
   // Protect Markdown links [label](url) and raw URLs
   const linkRe = /\[[^\]]*\]\([^)\n]*\)|https?:\/\/[^\s)>\]]+/g;
-  while ((m = linkRe.exec(slice)) !== null) {
+  for (const m of slice.matchAll(linkRe)) {
     protectedMask.fill(1, m.index, m.index + m[0].length);
   }
 
@@ -396,20 +397,16 @@ function applySuppressionDirectives(rawText, masked, excludeMask = null) {
 
 function splitMarkdownTableRow(rowText, rowStart) {
   const cells = [];
-  let inCode = false;
+  const maskedRow = rowText.replace(INLINE_CODE_RE, (span) => " ".repeat(span.length));
   let cellStart = 0;
   const len = rowText.length;
   for (let i = 0; i < len; i += 1) {
-    const ch = rowText[i];
-    if (ch === "`") {
-      inCode = !inCode;
-      continue;
-    }
+    const ch = maskedRow[i];
     if (ch === "\\" && i + 1 < len) {
       i += 1;
       continue;
     }
-    if (!inCode && ch === "|") {
+    if (ch === "|") {
       const rawCell = rowText.slice(cellStart, i);
       const lead = rawCell.match(/^\s*/)[0].length;
       const trail = rawCell.match(/\s*$/)[0].length;
@@ -465,8 +462,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
     }
 
     const directiveExcludeMask = new Uint8Array(masked);
-    const inlineCodeRe = /(?<!`)(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)/g;
-    while ((m = inlineCodeRe.exec(rawText)) !== null) {
+    for (const m of rawText.matchAll(INLINE_CODE_RE)) {
       if (!directiveExcludeMask[m.index]) {
         directiveExcludeMask.fill(1, m.index, m.index + m[0].length);
       }
@@ -715,9 +711,7 @@ function parseMarkdownOrText(rawText, filePath, format) {
   // 5. Extract Markdown links outside masked regions & inline code
   if (format === "md" || format === "mdx") {
     const inlineCodeMask = new Uint8Array(masked);
-    const icRe = /`+[^`]+`+/g;
-    let im;
-    while ((im = icRe.exec(rawText)) !== null) {
+    for (const im of rawText.matchAll(INLINE_CODE_RE)) {
       inlineCodeMask.fill(1, im.index, im.index + im[0].length);
     }
 

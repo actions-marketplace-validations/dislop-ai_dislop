@@ -1,49 +1,23 @@
 import { execFileSync } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { DislopConfigError, resolveLayeredConfig } from "../kernel/config.mjs";
-import { detectFormatFromPath, parseDocumentFile, parseDocumentText } from "../kernel/document-model.mjs";
+import { decodeXmlEntities, parseDocumentBuffer, parseDocumentFile } from "../kernel/document-model.mjs";
 import { verifyDocumentRevision } from "../kernel/fact-gate.mjs";
 import { buildVerifyWorklogEntry, recordWorklogEntry } from "../runtime/worklog.mjs";
 
-function extractComparableText(filePath) {
-  const doc = parseDocumentFile(filePath);
-  if (doc.segments.length > 0) {
-    return doc.segments.map((s) => s.text).join("\n");
-  }
-  const ext = path.extname(filePath).toLowerCase();
-  if ([".pdf", ".docx", ".pptx", ".png", ".jpg", ".jpeg", ".webp", ".gif"].includes(ext)) {
+function extractRevision(doc) {
+  const text = doc.segments.length ? doc.segments.map((s) => s.text).join("\n") : doc.rawSource;
+  if (typeof text !== "string") {
     throw new DislopConfigError(
-      `Unable to extract inspectable text segments from binary file '${filePath}'. Cannot verify unextractable binary artifacts.`,
+      `Unable to extract inspectable text segments from binary file '${doc.filePath}'. Cannot verify unextractable binary artifacts.`,
     );
   }
-  return fs.readFileSync(filePath, "utf8");
-}
-
-function extractComparableTextFromBuffer(buf, targetPath) {
-  const fmt = detectFormatFromPath(targetPath);
-  if (fmt === "docx" || fmt === "pptx" || fmt === "pdf") {
-    const tmpFile = path.join(
-      os.tmpdir(),
-      `dislop-verify-${process.pid}-${crypto.randomBytes(4).toString("hex")}.${fmt}`,
-    );
-    fs.writeFileSync(tmpFile, buf);
-    try {
-      return extractComparableText(tmpFile);
-    } finally {
-      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
-    }
-  }
-  const text = buf.toString("utf8");
-  if (fmt) {
-    const doc = parseDocumentText(text, targetPath, fmt);
-    if (doc.segments.length > 0) {
-      return doc.segments.map((s) => s.text).join("\n");
-    }
-  }
-  return text;
+  // Keep destinations separate so long URLs cannot hide a truncated draft.
+  const urls = doc.links
+    .map(({ url, locator }) => (locator?.kind === "html-span" ? decodeXmlEntities(url) : url).trim())
+    .filter((url) => /^(?:https?:\/\/|mailto:)/i.test(url));
+  return { text, urls };
 }
 
 /**
@@ -54,8 +28,7 @@ export async function runVerifyCommand(positionals, flags, io = {}) {
   const { cwd = process.cwd(), env = process.env, stdout = process.stdout } = io;
   const startedAt = Date.now();
 
-  let beforeText = "";
-  let afterText = "";
+  let before, after;
   let label = "";
 
   if (flags.git !== undefined && flags.git !== false) {
@@ -94,8 +67,8 @@ export async function runVerifyCommand(positionals, flags, io = {}) {
         `Could not read '${relGitPath}' at git ref '${gitRef}': ${err.message}`,
       );
     }
-    beforeText = extractComparableTextFromBuffer(beforeBuf, absTarget);
-    afterText = extractComparableText(absTarget);
+    before = extractRevision(parseDocumentBuffer(beforeBuf, absTarget));
+    after = extractRevision(parseDocumentFile(absTarget));
     label = `${gitRef}:${relGitPath} -> ${targetArg}`;
   } else {
     if (positionals.length < 2) {
@@ -111,12 +84,15 @@ export async function runVerifyCommand(positionals, flags, io = {}) {
     if (!fs.existsSync(afterPath)) {
       throw new DislopConfigError(`After file not found: '${positionals[1]}'`);
     }
-    beforeText = extractComparableText(beforePath);
-    afterText = extractComparableText(afterPath);
+    before = extractRevision(parseDocumentFile(beforePath));
+    after = extractRevision(parseDocumentFile(afterPath));
     label = `${positionals[0]} -> ${positionals[1]}`;
   }
 
-  const verification = verifyDocumentRevision(beforeText, afterText);
+  const verification = verifyDocumentRevision(before.text, after.text, {
+    beforeUrls: before.urls,
+    afterUrls: after.urls,
+  });
   const payload = {
     schema: "dislop.verify/1",
     target: label,
