@@ -14,6 +14,8 @@ A `Defect` marked `error` blocks a default CLI run. A wording suggestion alone d
 
 ## Use dislop with an agent
 
+In the workbench, select “Copy instructions for your agent”. The clipboard contains file names, locations and editing guidance. The draft stays out. Paste the instructions into a chat that already has the source. Ask for the edited copy first and unresolved questions separately. [Try the editing prompts](./prompts.md).
+
 | Task | Starting point | What happens to the text |
 |---|---|---|
 | Review a file on disk | [CLI](./cli-and-hooks.md) with `--no-llm` | The installed CLI runs local rules. |
@@ -24,7 +26,6 @@ A `Defect` marked `error` blocks a default CLI run. A wording suggestion alone d
 
 ## More options
 
-- [Prompts for manual review](./prompts.md)
 - [SDK and hosted API](./mcp-sdk-api.md)
 - [Where data goes](../privacy.md)
 - [Rule examples](../rules/)

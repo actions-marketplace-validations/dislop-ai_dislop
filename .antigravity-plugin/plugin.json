@@ -3,12 +3,12 @@
   "name": "dislop",
   "displayName": "dislop",
   "version": "1.3.8",
-  "description": "Linter for AI slop in docs, web pages, slides, and Office files. Installs Skills for the offline CLI plus the hosted dislop MCP for optional model review, and checks that edits keep every number and link intact.",
+  "description": "Remove AI slop from Office documents and web pages. Ask your agent to flag missing facts and recheck numbers and conditions against the original. Includes Skills for the offline CLI and hosted MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Check my draft for delivery defects and AI scaffolding while keeping every number and link intact",
-    "Audit my docs and slides for placeholders, raw Markdown leaks, and word-walls",
-    "Review this HTML or JSX page for dead links, unexplained disabled buttons, neon gradients, and pill soup"
+    "Show me which chat replies and filler to cut from this Markdown draft. Keep the deadlines and exceptions.",
+    "Check my report and slides for placeholders. Ask me to confirm missing names or dates before you edit.",
+    "Compare the UI copy in this HTML or JSX file with the original. Flag changes to numbers or eligibility rules."
   ],
   "author": {
     "name": "dislop-ai",

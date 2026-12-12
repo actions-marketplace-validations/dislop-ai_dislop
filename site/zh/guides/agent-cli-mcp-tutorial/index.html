@@ -170,14 +170,47 @@
 
         <div class="article-shell">
           <div class="article-prose">
-<p>看到 <code>exit 1</code> 说明示例原稿里还有两处硬伤。开头留着 AI 的寒暄，回滚手册也没填链接。第一版改稿把重试上限从 8 次写成了 3 次，还漏了 42 ms 的延迟数据，核对结果是 <code>ok=false</code>。保留两项数据后，结果变为 <code>ok=true</code>。演示命令本身返回 <code>0</code>。</p>
+<p><code>exit 1</code> 是样稿的检查结果。核对时，<code>ok=false</code> 提醒你数字有变，保留 8 次重试上限和 42 ms 的延迟数据后显示 <code>ok=true</code>。演示命令本身返回 <code>0</code>。<code>npx</code> 首次运行可能要联网下载软件包。</p>
 <h2 id="check-file"><span id="1-一分钟选对接入方式">1. 检查自己的文件</span></h2>
-<p>把下面的 <code>draft.md</code> 换成文件路径。检查不会改动原稿。<code>npx</code> 可能要联网下载软件包。如果已安装命令行工具，直接运行 <code>dislop check draft.md --no-llm</code> 就能在本机查稿，不会把稿件发给模型。</p>
+<p>把下面四行存成 <code>draft.md</code>，在<a href="../../../zh/#workbench">工作台</a>打开文件。浏览器会在本地检查。</p>
+<p><strong>改前</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-before" class="language-text">好的，以下是为您整理的上线说明。
+这不是一次简单的提速，而是运营节奏的重塑。
+改价和上下架最多 30 秒生效。类目调整仍在夜间更新。
+平均生效时间为【待补充】。</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="复制示例原稿">复制</button>
+</div>
+<!-- dislop-quote-end -->
+<p>点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。工作台不会替你发送。请选一个已获授权、能读取 <code>draft.md</code> 的 Agent。</p>
+<p>把修改要求粘贴到对话框里，补上这段话再发送。</p>
+<p>“先删掉对话导语，把提速的套话换成原稿里能核对的时限。改稿另存为 <code>revised.md</code>。缺少出处的数字别猜，在回复里单列待确认的问题。”</p>
+<p><strong>改后</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-text">改价和上下架最多 30 秒生效。类目调整仍在夜间更新。</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-after" aria-label="复制示例改稿">复制</button>
+</div>
+<!-- dislop-quote-end -->
+<p><strong>待确认问题</strong>　平均生效时间是多少？哪份测试报告有记录？</p>
+<p>在终端运行本地检查。检查不会改动原稿。如果已安装命令行工具，直接运行 <code>dislop check draft.md --no-llm</code> 就能在本机查稿，不会把稿件发给模型。</p>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop check draft.md --no-llm</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制检查命令">复制</button>
 </div>
 <p>按默认设置，有 <code>error</code> 级别的硬伤时，命令返回 <code>1</code>。如果只剩措辞建议，命令就返回 <code>0</code>。找不到文件时会返回 <code>2</code>。遇到标为“跳过”的文件，需要另行检查。</p>
+<p>这份商品更新说明的原稿会报两处硬伤和一条建议。再查一遍改稿，然后拿两份文件做比对。</p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-recheck" class="language-bash">npx --yes dislop check revised.md --no-llm</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-recheck" aria-label="复制复查命令">复制</button>
+</div>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">npx --yes dislop verify draft.md revised.md</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="复制核对命令">复制</button>
+</div>
+<p>这份改稿的检查返回 <code>0</code>，<code>verify</code> 也通过了。对照原文再确认一次，最多 30 秒生效的只有改价和上下架，类目调整仍在夜间更新。这个上限不能当成平均用时。</p>
+<p>如果原稿已经提交到 Git，直接改了原文件，可以用 <code>npx --yes dislop verify --git HEAD draft.md</code> 和上次提交的版本比对。即使核对通过，也要回原文确认期限和例外条件有没有变化。</p>
 <figure class="guide-demo" data-demo-card="cli-check">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
@@ -192,12 +225,6 @@
             <span class="demo-cap-desc">稿子里留着对话开场白，命令返回 1。删掉这句再查，仍有一条措辞建议，退出码已变为 0。</span>
           </figcaption>
         </figure>
-<p>先留一份原稿。改完另存为 <code>revised.md</code>，再核对两版里的数字和链接。</p>
-<div class="code-copy-bar">
-  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">npx --yes dislop verify draft.md revised.md</code></pre>
-  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="复制核对命令">复制</button>
-</div>
-<p>如果原稿已经提交到 Git，直接改了原文件，可以用 <code>npx --yes dislop verify --git HEAD draft.md</code> 和上次提交的版本比对。即使核对通过，也要回原文确认期限和例外条件有没有变化。</p>
 <h2 id="agents"><span id="2-接进编码-agent-与编辑器">2. 接入 Agent 前先看稿件会发到哪里</span></h2>
 <h3 id="skill"><span id="安装纯文档-agent-skillclaude-code-codex-cursor-antigravity">给 Claude Code、Codex 或 Cursor 的写作示例</span></h3>
 <p>dislop 的 Skill 用 Markdown 写成，里面有写作说明和改稿示例。下面这条命令只安装 Skill，不注册 MCP 服务。</p>

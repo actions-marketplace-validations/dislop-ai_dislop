@@ -31,11 +31,11 @@
     <summary>Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.</summary>
   </entry>
   <entry>
-    <title>Fix a broken report link in AI-generated HTML</title>
+    <title>Ask an agent to clarify export times on a web page</title>
     <link href="https://dislop.com/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/guides/fix-ai-slop-web-ui/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.</summary>
+    <summary>Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.</summary>
   </entry>
   <entry>
     <title>AI slop linters vs. AI detectors and writing skills</title>

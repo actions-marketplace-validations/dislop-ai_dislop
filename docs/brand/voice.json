@@ -13,7 +13,7 @@
     "license": "Apache-2.0",
     "source": "original"
   },
-  "targetAudience": "People checking work before they send it to a client, share it with a team or publish it.",
+  "targetAudience": "People reviewing a draft with an agent before they share it with a client or publish it.",
   "persona": {
     "visualMark": "dele (₰, #F04438 on #14171A charcoal ink stage)",
     "firstPersonAllowed": false,
@@ -119,11 +119,11 @@
   "positiveSkeletons": [
     {
       "id": "S1-plain-problem-and-tool",
-      "name": "Concrete problem, what the tool does, how to verify",
+      "name": "A flagged passage, instructions for the agent and a check against the original",
       "sequence": [
-        "Name the concrete defect or example",
-        "State plainly what dislop marks without rewriting",
-        "Show the verify check or command"
+        "Show the chat reply, placeholder or filler in context",
+        "Tell the agent what to cut, what to keep and which missing values need confirmation",
+        "Check the revision and compare numbers and conditions with the original"
       ],
       "antiRepetitionMaxConsecutiveDocs": 2
     },
@@ -153,13 +153,13 @@
       "lang": "en",
       "skeletonId": "S1-plain-problem-and-tool",
       "source": "original",
-      "text": "dislop marks what looks off locally so you or your agent can fix it, then checks that your numbers and links stayed intact."
+      "text": "Ask your agent to remove the chat greeting and flag any missing dates for you to confirm. Compare the revised deadline and its exceptions with the original."
     },
     {
       "lang": "zh",
-      "skeletonId": "S2-release-note",
+      "skeletonId": "S1-plain-problem-and-tool",
       "source": "original",
-      "text": "还读不了的：加密 PDF，以及需要解压正文的 PDF 内容。这两种都会直接报跳过。"
+      "text": "请 Agent 删掉通知开头的套话。没填的日期单独列出，等作者确认。改完对照原稿，看期限和适用条件有没有变。"
     }
   ],
   "antiSecondOrderConvergence": {

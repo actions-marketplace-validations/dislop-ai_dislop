@@ -1,6 +1,6 @@
 {
   "name": "dislop-ai",
-  "description": "dislop 官方插件源（面向腾讯 WorkBuddy 与 CodeBuddy 的文稿、网页与 PPT 检查插件）",
+  "description": "dislop 官方插件源，供腾讯 WorkBuddy 和 CodeBuddy 在发布前检查文稿里的 AI 味。",
   "owner": {
     "name": "dislop-ai",
     "email": "hello@dislop.com",
@@ -11,8 +11,8 @@
     {
       "name": "dislop",
       "source": "./integrations/workbuddy",
-      "description": "对外发布前检查 AI 味。找出邮件和方案里的套话，检查网页和 PPT 的排版。改完对照原稿核对数字、单位和链接。",
-      "description_en": "Linter for AI slop in docs, web pages, slides, and Office files with Agent Skills and OAuth 2.1 MCP.",
+      "description": "发布前先去 AI 味。让 Agent 删掉报告和 PPT 里的对话开头和套话，标出忘填的占位符。改完对照原稿核实数字和适用条件。插件接入远程 MCP。",
+      "description_en": "Use Agent Skills to remove AI slop from Office drafts. Flag chat replies and unfilled placeholders. Recheck numbers and conditions against the original. Includes hosted MCP with OAuth 2.1.",
       "version": "1.3.8",
       "category": "效率工具",
       "author": {

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-dark.svg">
-    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="An AI slop check in dislop. Cut the greeting and the opening phrase. Keep the finding that p95 latency fell to 14 ms." width="100%">
+    <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/banner-light.svg" alt="An AI slop check in dislop. The edit keeps the p95 label and the result that latency fell to 14 ms." width="100%">
   </picture>
 </p>
 
@@ -24,67 +24,59 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
 </p>
 
-Use `dislop` to check for AI slop before you share your work. It flags filler in emails and reports. On a web page or slide, it can point out rows of pill-shaped labels or a long list of bullet points.
+**Remove AI slop before you publish.** Use `dislop` to flag chat replies, filler and placeholders in emails, reports, slides and web pages. Give your agent specific edits, keep the original conditions and flag missing details for confirmation.
 
-[Check text or open a file in your browser](https://dislop.com/#workbench) for free. Try cutting a phrase and compare your edit with the original. The local check needs no account and keeps the draft in this tab.
+[Check a draft in your browser](https://dislop.com/#workbench) for free. The local check keeps the draft in your tab and needs no account.
+
+Click **Copy instructions for your agent**. The clipboard includes the filename and issue locations but omits the draft text. Review the instructions and paste them into an agent that has the original. The button never sends instructions or edits your file.
 
 ## Try the example in the banner
 
-Run this in a shell with Node.js 20 or later. `npx` may download the package. The `--no-llm` flag runs only local rules.
+**EXAMPLE** · Run this in a shell with Node.js 20 or later. `npx` may download the package. The `--no-llm` flag runs only local rules.
 
 ```bash
 printf 'Certainly, here is your draft.\nIt is worth noting that p95 latency fell to 14 ms.\n' | npx --yes dislop check - --no-llm
 ```
 
-Expect one `Defect` for the greeting and one `Suggestion` for the opening phrase in the second sentence. The command exits with `1`. Remove just the greeting and it exits with `0`. You can decide whether to cut the opening phrase. Keep the `14 ms` measurement.
+The greeting is a `Defect`. The opening phrase on the next line gets a `Suggestion`. The command exits with `1`. Remove just the greeting and it exits with `0`.
+
+**Example instructions for your agent**
+
+“Lead with the result. Keep the p95 label and say latency fell to `14 ms`. The draft gives no starting value, so leave out the percentage change.”
 
 ```bash
 # Try a sample release note
 npx --yes dislop demo
 
-# Replace draft.md with your file path
+# Keep draft.md and save your edit as revised.md
 npx --yes dislop check draft.md --no-llm
+npx --yes dislop check revised.md --no-llm
+npx --yes dislop verify draft.md revised.md
 ```
+
+Compare the conditions and exceptions with the original yourself.
 
 The [setup guide](https://dislop.com/guides/agent-cli-mcp-tutorial/) covers checking changed files in GitHub Actions and explains which agent configurations send drafts to a remote service.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop checking Markdown documents, HTML cards and PowerPoint slides for AI slop offline" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/workbench-live-en-v3.gif" alt="CSV export notice before and after editing. The 12-minute limit still applies to workspaces with more than 500,000 rows." width="960">
 </p>
 
 ## What It Checks
 
 Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genre>/<name>` (`common/*`, `en/*`, `zh/*`), loading only the checks needed for the file you pass:
 
-| File format | Delivery defects (errors fail CI by default) | Examples of advisory `Suggestion`s (exit `0`) |
+| Material | What to look for | What to ask your agent to do |
 |---|---|---|
-| **Docs & Prose** (`.md`, `.mdx`, `.txt`) | Stray assistant greetings/closers, `[TODO]` / `[Company Name]` placeholders, `[oaicite:1]` citation tokens, empty `[link]()` or `[link](#)` targets, leaked local `/Users/...` or `file://` paths | Zero-information throat-clearing (`It is worth noting that`), macro filler sentences, unprompted `"Not X, but Y"` framing, mechanical rhetorical Q&A, opt-in `--genre tech-doc \| essay \| social-post \| wechat-im` checks |
-| **Web UI** (`.html`, `.css`, `.jsx`, `.tsx`, `.svg`) | Placeholder `href="#"` / `javascript:void(0)` links, unexplained `disabled` controls, missing `<svg viewBox>`, unescaped raw template tokens | Purple-pink neon AI gradients, 6-badge pill soup, prompt-echo hero headlines (`Supercharge your workflow with AI`), repetitive 3-card icon grids |
-| **Slides & Word** (`.pptx`, `.docx`) | Raw `**Markdown**` or ` ``` ` fences leaked into slide/document XML, broken Word field references (`Error! Reference source not found.`), slide text shrunk below `80%` by PowerPoint autofit (`--fail-on warning`) | Slide word-walls exceeding readable deck density, stock transitional slide titles |
-| **PDF & Images** (`.pdf`, `.png`) | Type 3 glyphs that dislop cannot decode in PDFs from Chrome or other exporters, broken `/URI` placeholder or `file://` links, mojibake/tofu character runs, AI generator metadata markers in PNG chunks | Extracted PDF text prose patterns (note: `dislop` inspects embedded PDF text streams, `/URI` annotations, and font dictionaries rather than running OCR on flattened scans) |
-
-<details>
-<summary>Watch Web UI check → rewrite → rerun demo (<code>hero-card.html</code>)</summary>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/ui-slop-en-v3.gif" alt="dislop checking hero-card.html for dead href=# link, neon gradient, and pill badge soup, then rerunning clean" width="960">
-</p>
-
-</details>
-
-<details>
-<summary>Watch PowerPoint check → rebuild slide → rerun demo (<code>quarterly-review.pptx</code>)</summary>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/deck-office-en-v3.gif" alt="dislop catching raw Markdown leak and 68% autofit text shrink on slide 4 of quarterly-review.pptx" width="960">
-</p>
-
-</details>
+| Email, notices and reports (`.md`, `.mdx`, `.txt`) | Chat replies, stock openings and missing names or dates | Lead with the reader’s next step. Keep deadlines and exceptions. Confirm names and dates from the source. |
+| Web pages and components (`.html`, `.css`, `.jsx`, `.tsx`, `.svg`) | Headlines that repeat the prompt and placeholder copy | Say what the reader can do. Test the action and its conditions on the page. |
+| Slides and Word files (`.pptx`, `.docx`) | Chat replies, placeholders and raw Markdown | Check figures against the source table. Keep units, footnotes and qualifiers attached to the claim. |
+| PDFs and images (`.pdf`, `.png`) | Filler in readable text and prompts in image metadata | Edit the source, export it again and inspect the file your reader will see. |
 
 ## Which findings fail CI?
 
-- **Objective delivery bugs (`Defect`)**: `Defect: error` returns Exit Code `1` by default. Passing `--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text, missing `<svg viewBox>`, or placeholder `#` link targets in Markdown.
-- **Editorial style notes (`Suggestion`)**: Always return Exit Code `0` (`strong | moderate | hint`), so prose preferences never break a build.
+- A `Defect` marked `error` returns `1` by default. With `--fail-on warning`, warnings also block the run.
+- A `Suggestion` calls for editorial judgment. Suggestions alone return `0`.
 
 <details>
 <summary>Watch CLI exit-code walkthrough (<code>exit 1</code> on chat wrapper → <code>exit 0</code> after cleanup)</summary>
@@ -107,7 +99,7 @@ On the repository's offline benchmark suite ([benchmarks/REPORT.md](./benchmarks
 
 ## Review fixes and compare drafts (`fix` and `verify`)
 
-`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`, empty links) for the author. `dislop verify` compares an edited file against the original or `git HEAD` to confirm that numbers, units, percentages, URLs, inline code spans, proper nouns, subject-to-metric bindings, and polarity survived the edit. It checks the destinations of web and email links it extracts, even when the link text stays the same.
+`dislop fix --auto` strips verified `safe` wrappers, `[oaicite:1]` tokens, macro filler sentences, and throat-clearing prefixes in a single pass while leaving manual placeholders (`[Company Name]`, `[TODO: ...]`) for the author to confirm. `dislop verify` compares an edit with the original or `git HEAD`. It can flag changes to numbers, units, percentages, URLs, inline code and proper nouns. It can also catch a metric attributed to the wrong subject or a change in direction. It checks the destinations of web and email links it extracts, even when the link text stays the same.
 
 In the [archive example](https://dislop.com/cases/copy-contrasts.md), changing “before the archive closes on the day of checkout” to “promptly” passes `verify`. The edit loses the same-day deadline. Compare duties and deadlines with the original and keep repeated terms when each clause needs to stand on its own.
 
@@ -216,11 +208,11 @@ dislop check slop-samples/en.md --no-llm --format agent
 ## Quick Start & CI
 
 ```bash
-# 1. Read-only check on a folder (offline by default, zero uploads; or via PyPI: uvx dislop check .)
-npx --yes dislop check .
+# 1. Run local rules on a folder (via PyPI: uvx dislop check . --no-llm)
+npx --yes dislop check . --no-llm
 
-# 2. Compact output for coding and writing agents, with opt-in genre pack
-npx --yes dislop check docs/ --genre tech-doc --format agent
+# 2. Include technical writing rules. The agent report can quote the draft.
+npx --yes dislop check docs/ --genre tech-doc --no-llm --format agent
 
 # 3. Interactive hunk-by-hunk review in terminal (y/n/e/p/a/A/s/u/q)
 npx --yes dislop fix draft.md
@@ -228,7 +220,7 @@ npx --yes dislop fix draft.md
 # 4. Non-interactive batch cleanup of verified safe items with .bak backup
 npx --yes dislop fix draft.md --auto --backup
 
-# 5. Verify a revised draft preserved numbers, units, links, and code against git HEAD
+# 5. Compare numbers, units, links and code with the version in git HEAD
 npx --yes dislop verify --git HEAD draft.md
 
 # 6. Check only changed files since origin/main with GitHub workflow annotations
@@ -236,15 +228,6 @@ npx --yes dislop check --since origin/main --no-llm --format github --report-unu
 ```
 
 The [browser workbench](https://dislop.com) opens Word documents, slide decks, PDFs and web pages. Local checks run in this tab without a login or upload.
-
-<details>
-<summary>Watch Browser Workbench proofing walkthrough</summary>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/workbench-live-en-v3.gif" alt="CSV export notice before and after editing. The 12-minute limit still applies to workspaces with more than 500,000 rows." width="960">
-</p>
-
-</details>
 
 ### Use in GitHub Actions CI
 
@@ -324,10 +307,10 @@ Deterministic script packs (`--no-llm`) catch objective delivery `Defect`s and s
 ## CLI Reference
 
 ```text
-dislop demo [--doc-lang en|zh] [--json]     Run a zero-clone showcase (check -> auto-fix -> verify facts)
+dislop demo [--doc-lang en|zh] [--json]     Try a sample release note and compare edits
 dislop check <files/globs... | -> [options] Read-only linter (`-` reads stdin with `--stdin-filename`; `--changed` / `--since <ref>` scans git diffs)
 dislop fix <files/globs...> [options]       Interactive TTY hunk review, or batch safe fixes (`--auto`)
-dislop verify <before> <after> [--json]     Verify edits preserved facts, qualifiers, polarity, links, and metrics
+dislop verify <before> <after> [--json]     Check for changes in numbers, qualifiers, polarity, links and metrics
 dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
 dislop hook [--fail-on error|warning]       Opt-in agent hook runner (off by default; Stop hook default; stdin or `--tool-event <json>`)
 dislop init [--global] [--voice <glob>] [--hooks claude|codex|cursor [--mode stop|post-tool]]  Initialize config or opt-in agent hooks

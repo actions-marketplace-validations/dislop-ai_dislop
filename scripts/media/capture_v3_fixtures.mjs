@@ -613,7 +613,8 @@ function main() {
   const text = JSON.stringify(captures, null, 2) + "\n";
   if (process.argv.includes("--check")) {
     const prev = readFileSync(OUT, "utf8");
-    const strip = (s) => s.replace(/"gitHead": "[^"]*"/, "");
+    // A source archive has no Git metadata. Compare all captured inputs and outputs in either case.
+    const strip = (s) => s.replace(/^  "gitHead": (?:"[0-9a-f]+"|null),$/m, "");
     if (strip(prev) !== strip(text)) {
       console.error("captures.json is stale: re-run node scripts/media/capture_v3_fixtures.mjs");
       process.exit(1);

@@ -859,15 +859,15 @@ export const PACKS_BY_ID = {
           "zh": "存在未替换的模板占位符或测试假文。"
         },
         "deletionTest": {
-          "en": "Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.",
-          "zh": "核实信息后，只替换占位符，保留同一句里的期限和例外。"
+          "en": "Fill the gap from a verified source. Otherwise, ask for the missing detail separately. Preserve known deadlines and exceptions.",
+          "zh": "用有出处的信息补全。没有依据就把缺项单列为待确认的问题，保留同句里的期限和例外。"
         },
         "exemplar": {
           "bad": "The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].",
-          "good": "The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.",
+          "good": "The Q3 settlement test covered 14 gateways. The p95 latency still needs confirmation.",
           "note": {
-            "en": "The missing figure tells you what to check. The draft does not say whether anyone measured it.",
-            "zh": "尚未测出的数据直说待补，或填入实测数值，不要留括号占位。"
+            "en": "Ask for the original measurements. The blank alone cannot tell you whether the team measured latency.",
+            "zh": "原稿没填数值，无法判断有没有测过。发布前先查原始记录。"
           },
           "source": "original"
         }
@@ -2115,7 +2115,7 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "第三季度清分覆盖 14 条通道，p95 延迟见【待补充】。",
-      "good": "第三季度清分覆盖 14 条通道，p95 延迟数据暂缺。"
+      "good": "第三季度清分覆盖 14 条通道，p95 延迟尚待核实。"
     }
   },
   "chatbot-artifact": {

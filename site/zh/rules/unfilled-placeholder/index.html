@@ -41,7 +41,7 @@
       "mainEntityOfPage": "https://dislop.com/zh/rules/unfilled-placeholder/",
       "url": "https://dislop.com/zh/rules/unfilled-placeholder/",
       "headline": "忘了填的占位符 (unfilled-placeholder)",
-      "description": "核实信息后，只替换占位符，保留同一句里的期限和例外。",
+      "description": "用有出处的信息补全。没有依据就把缺项单列为待确认的问题，保留同句里的期限和例外。",
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-12",
       "image": "https://dislop.com/assets/og-card-zh.png?v=20261212",
@@ -136,7 +136,7 @@
           </div>
           <div class="answer-box">
             <div class="answer-box-label">判断方法</div>
-            <p>核实信息后，只替换占位符，保留同一句里的期限和例外。</p>
+            <p>用有出处的信息补全。没有依据就把缺项单列为待确认的问题，保留同句里的期限和例外。</p>
           </div>
           <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="zh/core/artifact-qa/unfilled-placeholder"><strong>命令行状态（v1.3.8）：</strong>确定性规则。离线命令行会把下面的原句标为 <code>zh/core/artifact-qa/unfilled-placeholder</code>（硬伤，error）。</p>
         </header>
@@ -153,11 +153,11 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">改后</div>
-            <pre><code>第三季度清分覆盖 14 条通道，p95 延迟数据暂缺。</code></pre>
+            <pre><code>第三季度清分覆盖 14 条通道，p95 延迟尚待核实。</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>改法要点：</strong> 尚未测出的数据直说待补，或填入实测数值，不要留括号占位。</p>
+<p class="rule-note"><strong>改法要点：</strong> 原稿没填数值，无法判断有没有测过。发布前先查原始记录。</p>
 
         <h2>命令行运行</h2>
         <p>把上面的原句存成 <code>draft.md</code>，然后运行：</p>

@@ -24,19 +24,23 @@ faqs:
 
 ## 1. Check one document in your browser
 
-Choose “Open file” in the [workbench](https://dislop.com/#workbench). To try it in Word, paste `**Retention**` as plain text into a paragraph and save a `.docx`. The local check flags the asterisks. Delete them and use Word’s Bold command.
+Choose “Open file” in the [workbench](https://dislop.com/#workbench) and open a PowerPoint proposal. The workbench checks table cells. If the annual fee still reads `[TODO]`, the note tells you which slide to open.
 
-The workbench also checks text in PowerPoint tables. If a price list still contains `[TODO]`, the note gives the slide number. If the slide refers to a missing chart file, reinsert the chart in PowerPoint.
+Select “Copy instructions for your agent” and paste the result into your agent’s chat. The instructions include the filename, issue locations and editing guidance. They leave out the draft text. Make sure your agent can read the original and the approved price list. Add any terms that apply to this proposal.
 
-In PowerPoint, look for text that shrank to fit its box. When `normAutofit` records a scale below 80%, check the slide in presentation mode. In the video, the text shrank to 68%. Moving some figures to a second slide restored the original size.
+**Example · Pricing instructions**
 
-![Split a crowded slide to restore text that PowerPoint shrank to 68%.](demo:deck-office)
+> Match each plan to the approved price list and fill in the annual fee and currency. Keep “New customers only” and “Renewals follow the existing contract.” If the price is missing, flag the proposal as incomplete and ask for the approved rate. Never borrow another plan’s price. Return the revision first, then list open questions by slide and plan name.
+
+To try the Word check, paste `**Retention**` as plain text into a paragraph and save a `.docx`. The local check flags the asterisks. Ask your agent to remove them, apply Word’s Bold formatting and keep the metric name and value unchanged.
 
 For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.
 
-Choose “Copy notes without draft text” before opening the revised deck. Open the revision in the same tab to keep your settings. Copy the new notes and compare the slide counts and settings at the top. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.
-
 The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
+
+Open the revised deck in the same tab to keep your settings. Copy the instructions again and compare the slide counts and settings at the top. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.
+
+If the workbench reports a missing chart file, reinsert the chart in PowerPoint and check the figures before exporting the PDF.
 
 ## 2. Check several files offline
 
@@ -56,6 +60,8 @@ The browser warns about density above 280 Chinese characters by default, or abov
 
 On another slide, we used “Overview” as the title and added 7 bullet points. The default workbench preset flagged both. The CLI suggested trimming the list.
 
+If `normAutofit` records a scale below 80%, preview the slide in Slide Show view. In our sample, the text shrank to 68%. Moving some figures to a second slide restored the original size.
+
 ### Check what dislop could read in a PDF
 
 ```bash
@@ -65,6 +71,8 @@ dislop check scan.pdf --no-llm --format json
 A two-page landscape PDF made of images returned `0` with `coverage.status` set to `container-only` and `segmentCount` set to `0`. The CLI read the file structure but could not check the words in the images.
 
 The browser reported two image-only pages. Its [PDF layout rule](https://dislop.com/rules/pdf-visual-layout-slop/) runs only in the workbench. If you see “Coverage” or “Skipped”, inspect the affected pages. Try exporting selectable text from the original or use local OCR and proofread the result.
+
+For PDF edits, give your agent the page number and ask it to revise the Word or PowerPoint source. Compare numbers in images with the original data. List any unverified figures separately.
 
 ## 3. Compare the edited file with the original
 

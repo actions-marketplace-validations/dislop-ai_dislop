@@ -31,11 +31,11 @@
     <summary>找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。</summary>
   </entry>
   <entry>
-    <title>修好 AI 生成网页里打不开的报告链接</title>
+    <title>让 Agent 改好网页上的导出说明</title>
     <link href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/zh/guides/fix-ai-slop-web-ui/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。</summary>
+    <summary>把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。</summary>
   </entry>
   <entry>
     <title>去 AI 味工具对比：检查器、AI 检测器与写作 Skill</title>

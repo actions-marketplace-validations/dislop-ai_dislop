@@ -33,7 +33,7 @@ Keep “up to”. Without it, 12 minutes sounds like the expected duration. Keep
 
 The last sentence tells the reader to wait for the Failed status before submitting another request.
 
-[![Compare the export note with the edit and check the time limit.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4)
+[![Compare the export note with the edit and check the time limit.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png?v=20261212w)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4?v=20261212w)
 
 Try the same test on a field note. “Offline sync stores up to 120 photos locally until the device reconnects.” Cutting “locally” hides where the photos are. Cutting “until the device reconnects” hides how long they stay there.
 

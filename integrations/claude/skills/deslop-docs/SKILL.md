@@ -1,16 +1,18 @@
 ---
 name: deslop-docs
-description: Audit Markdown docs, READMEs, RFCs, and release notes for delivery Defects and editorial anti-slop Suggestions using dislop.
+description: Check and revise documentation, release notes and reports. Give readers the facts, keep conditions and ask for missing details.
 ---
 
 # deslop-docs
 
-Use when drafting, cleaning, or checking Markdown documentation, technical RFCs, postmortems, READMEs, release notes, or briefs.
+Use the intended audience and original document. If asked only for a review, return findings and proposed edits by location without changing the file.
 
 ## Workflow
 
-1. When drafting, lead with a concrete subject, verifiable numbers, and one claim per sentence rather than relying on negative word blocklists.
-2. Run `dislop_check` (passing `genre: "tech-doc" | "essay" | "wechat-im"` when applicable, and `dislop_review` when deeper genre diagnostics are needed) on the draft before rewriting, or run an installed local `dislop check <path> --genre tech-doc --format agent`.
-3. Fix objective `DEFECT` items first (stray chatbot wrappers, leaked `[oaicite:N]` citations, unfilled `[TODO]` placeholders, broken relative links).
-4. Apply `SUGGESTION` items with restraint: delete zero-information throat-clearing or macro filler, and unwrap unprompted `"Not X, but Y"` framing without inventing facts.
-5. Before final delivery, call `dislop_verify` (or an installed local `dislop verify --git HEAD <path>`) to confirm your revision kept every number, unit, URL, inline code span, and proper noun intact.
+1. Run `dislop check <path> --genre tech-doc --no-llm --format agent` locally. Select the genre that fits the document.
+2. Start with the change, decision or action. Remove replies addressed to the writer. Keep the subject, including a product name that only appeared in the introduction.
+3. Resolve `Defect` items first. Confirm missing values and citations from the supplied material. If a field is unresolved, keep any known deadline or exception beside it and list the question outside the revised copy.
+4. Consider each `Suggestion` in context. Replace filler with evidence from the source. Keep accurate language and useful repetition.
+5. Run the same check again. Use `dislop verify <before> <after>` or `dislop verify --git HEAD <path>` when HEAD is the original. Compare who can act and when. Return the edited text and separate questions for the author.
+
+When an authorized MCP connection is available, `dislop_check` and `dislop_verify` can perform the corresponding checks. The hosted server receives the submitted material. Use the local CLI for private files.

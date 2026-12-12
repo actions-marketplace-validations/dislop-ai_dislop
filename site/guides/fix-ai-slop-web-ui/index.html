@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Fix a broken report link in AI-generated HTML — dislop</title>
-  <meta name="description" content="Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.">
+  <title>Ask an agent to clarify export times on a web page — dislop</title>
+  <meta name="description" content="Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/fix-ai-slop-web-ui/">
-  <meta property="og:title" content="Fix a broken report link in AI-generated HTML — dislop">
-  <meta property="og:description" content="Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.">
+  <meta property="og:title" content="Ask an agent to clarify export times on a web page — dislop">
+  <meta property="og:description" content="Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="Fix a broken report link in AI-generated HTML — dislop">
-  <meta name="twitter:description" content="Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.">
+  <meta name="twitter:title" content="Ask an agent to clarify export times on a web page — dislop">
+  <meta name="twitter:description" content="Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
@@ -39,8 +39,8 @@
       "@type": "TechArticle",
       "@id": "https://dislop.com/guides/fix-ai-slop-web-ui/",
       "url": "https://dislop.com/guides/fix-ai-slop-web-ui/",
-      "headline": "Fix a broken report link in AI-generated HTML",
-      "description": "Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.",
+      "headline": "Ask an agent to clarify export times on a web page",
+      "description": "Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -89,18 +89,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can the browser workbench tell if the report file exists?",
+          "name": "Can I publish the page if the check passes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The browser workbench catches the # placeholder in this example. If you open only index.html in the workbench, it cannot see whether report.html exists beside it. Run the CLI in that folder to check the file path."
+            "text": "The address is still missing. A clean check means the placeholder is gone. If readers need a way to contact support, confirm the address, add it and preview the page again."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need to remove gradients and rounded corners?",
+          "name": "Does the workbench send my HTML to the agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Keep them if the result is easy to read. If part of the number disappears against a gradient, try a solid background behind the number and check again."
+            "text": "No. You decide where to paste the instructions. Only give the agent access to files you’re allowed to share."
           }
         }
       ]
@@ -144,7 +144,7 @@
 
       <article>
         <header>
-          <h1 class="lead-heading" style="max-width:30ch;">Fix a broken report link in AI-generated HTML</h1>
+          <h1 class="lead-heading" style="max-width:30ch;">Ask an agent to clarify export times on a web page</h1>
           <div class="article-meta">
             <span>UI &amp; Visual Craft</span>
             <span>Updated 2026-12-12</span>
@@ -153,60 +153,59 @@
           </div>
           <div class="answer-box">
             <div class="answer-box-label">In short</div>
-            <p>If “Open report” takes you back to the top of the page, check where the link points. Link to the actual report or remove the link until the report is ready.</p>
+            <p>Keep the row count next to the 12-minute limit so readers know when it applies. If the agent can’t verify the support email address, have it ask for the address separately.</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>A page says a query took 18 ms. The reader clicks “Open report” to check the number and stays on the same page.</p>
-<h2 id="1-seven-ui-defects-that-scream-generated-template">1. Reproduce the broken link</h2>
-<p>Save this line as <code>index.html</code> in an empty folder. Open it in a browser and click the link.</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;a href="#"&gt;Open report&lt;/a&gt;</code></pre>
-<p>The <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"><code>#</code> in this link</a> points to the top of this page. Run this command in the same folder. The first run may download dislop.</p>
-<div class="code-copy-bar">
-  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop@1.3.8 check index.html --no-llm</code></pre>
-  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
+<h2 id="check-html">1. Check the original HTML</h2>
+<p>Save the example as <code>index.html</code> and open it in the <a href="../../#workbench">workbench</a>.</p>
+<p><strong>Before</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-before" class="language-html">&lt;p&gt;It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.&lt;/p&gt;&lt;p&gt;Support: [insert email].&lt;/p&gt;</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="Copy original HTML">Copy</button>
 </div>
-<p>Look for <code>placeholder-dead-link</code> on line 1. The command exits with code <code>1</code>.</p>
-<h2 id="2-before-and-after-markup">2. Point to the report file</h2>
-<p>Replace the line in <code>index.html</code> and run the same command again.</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;a href="./report.html"&gt;Open report&lt;/a&gt;</code></pre>
-<p>Now you get <code>broken-local-link</code> and exit code <code>1</code>. The file is still missing. Save this sample as <code>report.html</code> beside <code>index.html</code>.</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;h1&gt;Query benchmark&lt;/h1&gt;&lt;p&gt;18 ms&lt;/p&gt;</code></pre>
-<p>Run the check again. This example now exits with code <code>0</code>. Reload <code>index.html</code>, press <code>Tab</code> to focus the link and press <code>Enter</code>. Check that the report opens and shows 18 ms.</p>
-<figure class="guide-demo" data-demo-card="ui-slop">
-          <div class="demo-media">
-            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-ui-slop"
-              poster="../../assets/demos/ui-slop-en-v3-poster.png" src="../../assets/demos/ui-slop-en-v3.mp4">
-              <a href="../../assets/demos/ui-slop-en-v3.mp4">The report link goes nowhere</a>
-            </video>
-          </div>
-          <figcaption class="demo-caption">
-            <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-ui-slop">The report link goes nowhere</strong>
-            </div>
-            <span class="demo-cap-desc">The page claims a query takes 18 ms, but the report link points to #. The edit links to ./report.html so readers can check the benchmark.</span>
-          </figcaption>
-        </figure>
-<h2 id="3-keep-pages-grounded-without-heavy-frameworks">3. Test what readers can do</h2>
-<p>To reveal results on the same page, use a <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">button</a>. In our test, a “Show results” button passed the static check both with and without a click handler. Focus the button, press <code>Enter</code> or <code>Space</code> and check that the result appears.</p>
-<p>Open the page on a phone. Check that the number and its unit stay together. If extra padding pushes “ms” onto a line of its own, try removing one wrapper and check again.</p>
+<!-- dislop-quote-end -->
+<p>The workbench flags the empty support address as a defect. It also suggests dropping the opening phrase so readers get to the export time sooner.</p>
+<h2 id="agent-instructions">2. Tell the agent what to keep</h2>
+<p>Click “Copy instructions for your agent”. This copies the file name, issue locations and editing notes. The clipboard won’t include the HTML. Paste the notes into a chat with an agent that can read <code>index.html</code> and add this request.</p>
+<p>“Start with CSV exports. Keep the row threshold and the maximum wait. Add the support address only if you can cite an approved source. Otherwise, ask for it separately in your reply. Save the edited HTML as <code>revised.html</code>.”</p>
+<p><strong>After</strong></p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-html">&lt;p&gt;CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.&lt;/p&gt;</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-after" aria-label="Copy edited HTML">Copy</button>
+</div>
+<p><strong>Question for the editor</strong></p>
+<p>Which support address should appear on this page, and where can I verify it?</p>
+<h2 id="preview-export-time"><span id="3-keep-pages-grounded-without-heavy-frameworks">3. Read the page on a phone</span></h2>
+<p>Preview <code>revised.html</code> at phone width. Check that the whole sentence fits. The estimate applies only to workspaces with more than 500,000 rows. Exactly 500,000 falls outside that range. “Up to” means an export can finish sooner.</p>
+<p>Recheck the file in the workbench or run the CLI locally. The first <code>npx</code> call may download dislop.</p>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop@1.3.8 check revised.html --no-llm
+npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check commands">Copy</button>
+</div>
+<p>In this example, <code>check</code> reports no defects and <code>verify</code> passes. Neither check confirms the support address.</p>
+<h2 id="report-link"><span id="1-seven-ui-defects-that-scream-generated-template">Appendix · Troubleshoot a report link</span></h2>
+<p id="2-before-and-after-markup">If “Open report” <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">takes you to the top of the page</a>, look for <code>href="#"</code>. Run <code>npx --yes dislop@1.3.8 check index.html --no-llm</code> in the page folder. <code>placeholder-dead-link</code> flags the placeholder. If <code>./report.html</code> triggers <code>broken-local-link</code>, check the path and the file.</p>
+<p>Press <code>Tab</code> to focus the link and <code>Enter</code> to open the report. In the <a id="caption-ui-slop" href="../../assets/demos/ui-slop-en-v3.mp4">video example</a>, the report shows 18 ms. If a <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">button</a> reveals results on the page, try <code>Enter</code> and <code>Space</code>.</p>
 <h2 id="faq">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>Can the browser workbench tell if the report file exists?</h3>
-            <p>The browser workbench catches the # placeholder in this example. If you open only index.html in the workbench, it cannot see whether report.html exists beside it. Run the CLI in that folder to check the file path.</p>
+            <h3>Can I publish the page if the check passes?</h3>
+            <p>The address is still missing. A clean check means the placeholder is gone. If readers need a way to contact support, confirm the address, add it and preview the page again.</p>
           </div>
           <div class="faq-item">
-            <h3>Do I need to remove gradients and rounded corners?</h3>
-            <p>Keep them if the result is easy to read. If part of the number disappears against a gradient, try a solid background behind the number and check again.</p>
+            <h3>Does the workbench send my HTML to the agent?</h3>
+            <p>No. You decide where to paste the instructions. Only give the agent access to files you’re allowed to share.</p>
           </div>
         </div>
 <h2 id="related-rules">Related workbench rules</h2>
 <div class="related-strip">
-<a class="related-link-chip" href="../../rules/ui-dead-control/"><code>ui-dead-control</code> · Dead placeholder link or button</a>
-<a class="related-link-chip" href="../../rules/ui-ai-gradient/"><code>ui-ai-gradient</code> · Default purple-pink AI gradient</a>
+<a class="related-link-chip" href="../../rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · Unfilled placeholder</a>
+<a class="related-link-chip" href="../../rules/en-throat-clearing-opener/"><code>en-throat-clearing-opener</code> · Throat-clearing opener</a>
 </div>
 <h2 id="next-guides">Next guides</h2>
 <div class="related-strip">
@@ -219,10 +218,10 @@
           <li><a href="https://github.com/pbakaus/impeccable">Impeccable UI review tools</a></li>
         </ul>
 <div class="guide-cta-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#try=ui-dead-control">Try a placeholder link in the workbench →</a>
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Check your HTML in the workbench →</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Fix a broken report link in AI-generated HTML](https://dislop.com/guides/fix-ai-slop-web-ui/) — Use dislop to find a placeholder link or a missing report file in HTML. Then test the page with a keyboard and check the result on a phone.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Ask an agent to clarify export times on a web page](https://dislop.com/guides/fix-ai-slop-web-ui/) — Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>
@@ -230,9 +229,10 @@
         <aside class="toc-rail" aria-label="On this page">
           <h2 class="toc-rail-title">On this page</h2>
           <ol>
-            <li><a href="#1-seven-ui-defects-that-scream-generated-template">1. Reproduce the broken link</a></li>
-            <li><a href="#2-before-and-after-markup">2. Point to the report file</a></li>
-            <li><a href="#3-keep-pages-grounded-without-heavy-frameworks">3. Test what readers can do</a></li>
+            <li><a href="#check-html">1. Check the original HTML</a></li>
+            <li><a href="#agent-instructions">2. Tell the agent what to keep</a></li>
+            <li><a href="#preview-export-time">3. Read the page on a phone</a></li>
+            <li><a href="#report-link">Appendix · Troubleshoot a report link</a></li>
           </ol>
         </aside>
         </div>

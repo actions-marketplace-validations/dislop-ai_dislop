@@ -1,23 +1,23 @@
 ---
 name: dislop
-display_name: dislop 去AI味与文稿审校
+display_name: dislop 对外材料 AI 味检查
 display_name_en: dislop Anti-Slop Linter
-description: "起草或修改周报、商业方案、公文通知、公众号长文、专栏随笔、述职 PPT（.pptx）、Word 报告（.docx）、PDF 及网页界面时使用：清除 AI 寒暄残留、未填占位符、空洞公文套话和模板化页面，同时严格保留所有数字、单位、限定词与链接。"
-description_zh: "审校周报、商业方案、公众号文章、述职 PPT、Word 与网页原型：清除 AI 寒暄壳、未填占位符、公文套话与死链，严守数字、单位与链接零丢失。"
-description_en: "Audit docs, articles, slides, Word files, and web UI to remove AI slop, unfilled placeholders, and dead links while keeping every number and link intact."
+description: "对外发送邮件、报告、PPT 或网页前检查 AI 味。按原稿改写套话，核实占位符，保留数字和例外。"
+description_zh: "检查 AI 导语、套话和占位符。让 Agent 根据原始资料改稿，单独列出需要确认的内容。"
+description_en: "Review outgoing material for chat replies, filler and unfinished fields. Edit against the source and flag details that still need confirmation."
 examples_zh:
-  - "审校这篇公众号草稿，删掉开头的客套寒暄、空泛背景铺垫和升华结尾，保留所有数据和案例"
-  - "把这份周报和商业方案改得平实直接，拆掉公文套话与未填占位符，核对金额和百分比零丢失"
-  - "检查这份述职 PPT、Word 报告和落地页原型，清理裸露的 Markdown 星号、单页字墙与空死链"
+  - "只检查这份公告，按位置列出对读者有影响的问题和改法，原稿保持不动。"
+  - "把这份周报改成读者能据此安排工作的版本。核对负责人和截止时间，缺的资料单独问我。"
+  - "改好导出说明，保留适用条件和最长等待时间。对照原始记录检查 PPT 和网页的说法。"
 examples_en:
-  - "Audit this article to remove AI filler, grand intros, and pull-quote closers while keeping every fact intact"
-  - "Rewrite this weekly report and proposal in plain prose, clear placeholders, and verify all figures stay intact"
-  - "Check my slides, Word report, and web prototype for raw Markdown leaks, word-walls, and dead links"
+  - "Review this notice without editing it. Give me locations and specific changes."
+  - "Revise this report. Check owners and deadlines against my notes and ask about any missing details separately."
+  - "Keep the export limit tied to the right workspaces. Compare the claims on the slide and web page."
 version: 1.3.8
 author: "dislop-ai"
 ---
 
-# dislop 去AI味与文稿审校技能
+# dislop 对外材料 AI 味检查
 
 在起草新稿或修改存量交付物之前，先按当前任务的**文档体裁**读取对应的中文场景参考卡：
 
@@ -30,23 +30,20 @@ author: "dislop-ai"
 | 述职汇报 PPT（`.pptx`）、Word 方案与标书（`.docx`）、PDF 与排版长图 | `@references/office.md` | 正文裸露 `**星号**` / `## 井号`、`[配图建议]` 泄漏、空洞章节标题、单页字墙缩字、末页口号 |
 | 活动落地页、小程序/Web 原型、管理后台、数据看板（HTML/CSS/JSX/SVG） | `@references/web-ui.md` | `<a href="#">` 空死链、无提示禁用按钮、无品牌依据的紫粉霓虹渐变、弥散光斑、胶囊墙 |
 
-## 二、起草新文稿准则
+## 二、先确定交付内容
 
-1. **具体主语、可核验数字、一句只讲一件事**：第一句直接落到具体业务模块、时间节点、金额或指标，让句长随表达自然错开，靠具体事实立住文章，而不靠堆砌禁用词表避雷。
-2. **句句有出处**：所有因果判断、数据和完成度均须对应已知素材或仓库文件，严禁脑补未提及的收益，也不得擅自升级确定性（例如把素材里的`预计`改成`已实现`）。
-3. **保留边界限定词、禁留正文占位符**：原样保留`实测`、`预计`、`约`、`上限`、`截至`等限定词；缺失信息在文末单独列出待确认问题，不在正文里留 `[公司名称]`、`[TODO]` 或 `[待补充]`。
+确认读者、用途和原始资料。工作台复制的修改要求里有位置和改法，正文要另看原件。没有原件就先索取。只要求检查时，按位置列出问题和具体改法，原稿保持不动。要求改稿时，保留原件用于核对。
 
-## 三、修改存量稿件准则
+## 三、按原稿修改
 
-1. **克制下刀，保住人味**：原稿中本就平实通顺的句子、行业专有术语和作者个人口吻保持不动，绝不因为含普通抽象动词就整段重写。
-2. **先清客观交付硬伤（`Defect`）**：优先删净 AI 对话头尾客套壳（如 `当然可以！以下是……`、`希望以上内容对您有所帮助！`）、内部引用残片（`[oaicite:1]`）、未填括号占位符、空死链，以及漏进 `.docx`/`.pptx`/`.html` 的裸 Markdown 符号。
-3. **精准剔除套话而不换二阶口号（`Suggestion`）**：删去删掉后不影响任何事实的过渡废话与拔高收尾，拆解无语境铺垫的`不是 X，而是 Y`、`不仅…更是…`句壳；严禁把旧套话替换成生硬的三字短句口号。
-4. **事实与数字严守恒（Fact Gate）**：修改前后逐一核对数字、金额、百分比、单位、增减方向、网址、行内代码与专有名词，确保零遗漏、零篡改。
+1. 从读者要做的事或需要知道的事实写起。保留作者的语气、准确的专业词、原话和方便单独引用的重复说明。
+2. 先处理硬伤。去掉 AI 对提问者说的话，把只在导语里出现的主语带回正文。引用和未填的占位符只从可靠资料补全。缺少依据时，保留同句已知信息，把问题单独列出。
+3. 按语境取舍措辞建议。有事实支撑就写清谁做了什么，省去没有信息的套话。保留必要的更正和例外。别把预计结果写成实测数据。
+4. 对照原件逐项核实数字、单位、时间、变化方向、网址、代码和专有名词。例如，工作区超过 500,000 行时导出最多需要 12 分钟。前者是适用条件，后者是上限。平均耗时还需要另查数据。
 
-## 四、工具联动与核验方式
+## 四、复核与交付
 
-涉及私有、保密或签署 NDA 的仓库（或仓库 `.dislop.json` 配置了 `"routing": "local"` / `"off"`）时，优先走本机离线 `dislop` CLI 或本地 stdio `dislop mcp`，不通过云端 `dislop_*` 连接器上传正文：
-
-1. **已连接 `dislop` 云端连接器时**：先调 `dislop_check`（0 积分，按需传入 `genre: "tech-doc" | "essay" | "wechat-im"`）做确定性排查，按需调 `dislop_review` 获取多模型语体诊断（登录支持国内常用邮箱 6 位验证码直连或 GitHub 账号授权，原文零落盘、不用于训练），改完后调 `dislop_verify` 核验事实守恒。
-2. **本机具备命令行工具时（可选离线零出网）**：若已安装 Node.js 20+，在最终交付前可通过国内镜像运行 `npx --yes --registry=https://registry.npmmirror.com dislop check <路径> --genre tech-doc --no-llm --format agent`（公众号/专栏用 `--genre essay`，微信/群聊短文案用 `--genre wechat-im`），改稿后运行 `dislop verify` 复核。
-3. **始终交付干净成品**：直接输出修改定稿后的完整正文或代码，不要只回复工具名、命令或规则编号。
+1. 本机已安装 dislop 时，改前改后分别运行 `dislop check <路径> --no-llm --format agent`。按文体可加 `--genre tech-doc`、`--genre essay` 或 `--genre wechat-im`。Node.js 20 及以上也可以用 `npx --yes --registry=https://registry.npmmirror.com dislop`，首次运行可能下载软件包。
+2. 保密材料或项目规定本地检查时，使用本机命令行。用远程 `dislop_check`、`dislop_verify` 会把提交内容发到服务器，需要先确认材料可以外发。Agent 客户端也可能把工具输出发给模型。
+3. 用 `dislop verify <原稿> <改稿>` 比较两版。只有 HEAD 就是原稿时才用 `dislop verify --git HEAD <路径>`。读一遍条件和例外，核对谁能做什么。查看实际导出的文档、网页或幻灯片。缺少工具或有内容跳过时，说明实查范围。
+4. 先交付改好的正文或文件，另列发布前需要确认的问题。

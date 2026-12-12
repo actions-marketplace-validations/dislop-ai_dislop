@@ -810,6 +810,7 @@ a.ctrl-btn {
 }
 
 .hero-slip .hero-proof-stage {
+  text-wrap: balance;
   border: none;
   padding: 18px 18px 16px 0;
   flex: 1;
@@ -1041,6 +1042,7 @@ html[lang^="zh"] .mark-pillar-title {
 }
 
 .lead-sub {
+  text-wrap: pretty;
   margin: 0;
   font-size: 1rem;
   line-height: 1.66;
@@ -1995,6 +1997,13 @@ html[lang^="zh"] .editor-textarea {
   min-height: 36px;
   padding: 7px 14px;
   font-size: 0.84rem;
+}
+
+.wb-brief-help {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
 .wb-optional > summary {

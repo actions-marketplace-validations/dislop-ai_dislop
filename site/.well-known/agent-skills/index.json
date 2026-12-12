@@ -5,20 +5,20 @@
     {
       "name": "dislop",
       "type": "skill-md",
-      "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
+      "description": "Check or revise material before sharing it. Use for emails, reports, documentation, release notes, web pages, slides and Office files. Replace filler with evidence, flag missing details and check the revision against the source.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:c411e23240bdc597e4b0ead966edf3b5da96e98604d90077f25720151db82486",
+      "digest": "sha256:896203c0f87fc41507c4be9f19e6ccc0937c2e1935f86cc818c4e91e86192adc",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
           "name": "work-docs",
           "url": "https://dislop.com/tools/references/work-docs.md",
-          "digest": "sha256:a7d2ff5f998078e4359827188e7014cdbea84709c78be0d54b98f91c46c2b0da"
+          "digest": "sha256:ea5b6b56d9f31a69d3f7cfd4e52ca24477a34f4dbbd13978ff3fa174bc091186"
         },
         {
           "name": "work-docs.zh-CN",
           "url": "https://dislop.com/tools/references/work-docs.zh-CN.md",
-          "digest": "sha256:3e856e2d63f0dd2a246f6d192201de46771745de4456e8f4d0ffecea9d7c72fc"
+          "digest": "sha256:bd962cf27e25a3d2dd249a2a78e1e709c07a35b0110853f6185553ad4fc52e96"
         },
         {
           "name": "essay",
@@ -55,33 +55,33 @@
     {
       "name": "deslop-docs",
       "type": "skill-md",
-      "description": "Audit Markdown docs, READMEs, RFCs, and release notes for delivery Defects and editorial anti-slop Suggestions using dislop.",
+      "description": "Check and revise documentation, release notes and reports. Give readers the facts, keep conditions and ask for missing details.",
       "url": "https://dislop.com/tools/skills/deslop-docs.md",
-      "digest": "sha256:b09f188b72e6e810d45148bb831d0c67396aa749090ae2ee77679674864950c0",
+      "digest": "sha256:cd11a3f6d099b64fa2c69640b798894735c68cc477770ff07771ba37f367c675",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-docs"
     },
     {
       "name": "deslop-slides-docx",
       "type": "skill-md",
-      "description": "Check Word (.docx), PowerPoint (.pptx), PDF, and raster image deliverables offline for raw Markdown leaks, placeholders, and slide overflow.",
+      "description": "Review Word, PowerPoint, PDF and image exports. Check placeholders, compare claims with source data and inspect the rendered result.",
       "url": "https://dislop.com/tools/skills/deslop-slides-docx.md",
-      "digest": "sha256:f1832dcc66dcdefe4697e0d4efbbe95493ff12965045051d8da6d8e69a10ce36",
+      "digest": "sha256:2ff0985718ff3a408986c08332ece25a103478c8e2d83f2cfacdc7a5d83978cb",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-slides-docx"
     },
     {
       "name": "deslop-web-ui",
       "type": "skill-md",
-      "description": "Inspect HTML, CSS, JSX, TSX, and SVG files for dead placeholder links, unexplained disabled buttons, pill-badge soup, and stock neon gradients.",
+      "description": "Inspect HTML, CSS, JSX, TSX, and SVG files for delivery defects and visual clutter. Inspect rendered UI, posters and diagrams.",
       "url": "https://dislop.com/tools/skills/deslop-web-ui.md",
-      "digest": "sha256:0b22483c72a93fb748e08ee1a6ff144e569aba1cd65a09ebcf5ba64828c935df",
+      "digest": "sha256:59100ded70d7c15a85e95253c72b15142f43e6600c429a19763b58cf4e7e9f51",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-web-ui"
     },
     {
       "name": "deslop-verify",
       "type": "skill-md",
-      "description": "Verify revised drafts against original text or git HEAD to catch dropped numbers, units, URLs, code spans, proper nouns, and second-order AI slogans.",
+      "description": "Compare revised work with the actual original. Check changed numbers, units and links, then read for shifts in meaning.",
       "url": "https://dislop.com/tools/skills/deslop-verify.md",
-      "digest": "sha256:49635f27e88f809ebf13b72870788b68fa048a6e1dc58711dea8c2bb1936ae0c",
+      "digest": "sha256:9a36d10a65cf712bc1e3c9dbaebc032bc195810190e7ddceade266e87ad2b47b",
       "install": "npx --yes skills add dislop-ai/dislop --skill deslop-verify"
     }
   ]

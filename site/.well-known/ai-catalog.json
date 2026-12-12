@@ -37,7 +37,7 @@
       "identifier": "urn:air:dislop.com:skills:dislop",
       "displayName": "dislop Agent Skills Index",
       "type": "application/agent-skills-index+json",
-      "description": "Pure-Markdown agent skills for docs, essays, web UI, Word, and PowerPoint.",
+      "description": "Agent instructions for revising documents, web pages and slides. Replace filler with evidence, flag missing information and check the revision against the original.",
       "url": "https://dislop.com/.well-known/agent-skills/index.json",
       "tags": [
         "skills",
@@ -46,7 +46,8 @@
       ],
       "representativeQueries": [
         "install anti-slop skill for Claude Code or Codex",
-        "avoid AI clichés when drafting web UI or slide decks"
+        "give an agent instructions to remove AI slop from a report or slide deck",
+        "revise an email without losing deadlines or inventing missing information"
       ]
     },
     {

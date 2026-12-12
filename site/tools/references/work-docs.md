@@ -1,12 +1,12 @@
 # Work Docs, Technical Specs & Regulated Comms
 
 Scope: READMEs, PRDs, RFCs, PR descriptions, postmortems, release notes, CLI help and error copy, emails, and regulated notices.
-CLI check: `dislop check <path> --genre tech-doc --format agent` (verify edits via `dislop verify --git HEAD <path>`).
+CLI check: `dislop check <path> --genre tech-doc --no-llm --format agent` (verify edits via `dislop verify --git HEAD <path>`).
 
 ## Rules & Fixes
 
-1. **Strip chat wrappers, citations, placeholders & broken links (`chatbot-artifact`, `chatbot-citation-leak`, `unfilled-placeholder`, `broken-local-link`, `disguised-placeholder-prose`, `unchosen-draft-options`)**: Delete opening conversational scaffolding, `[oaicite:1]` leaks, `[TBD]` markers, author-facing reminders, and unchosen `Option A / Option B` branches; start directly on the ticket, release, or decision.
-2. **Cut macro preambles, throat-clearing & future-gazing (`hollow-transition`, `throat-clearing`, `moralizing-closer`)**: Check what follows `"In today's fast-paced world..."`, `"It is worth noting that..."` or `"Looking ahead..."`. Keep the full claim and any deadline. Only delete a whole sentence if it adds nothing.
+1. **Resolve chatbot replies and missing information.** Start with the decision or action. Move the subject into the first sentence if it appeared only in the introduction. Verify citations and missing fields against the source. Ask about unresolved owners, dates or measurements separately.
+2. **Turn filler into useful information.** Find the task or fact behind a stock phrase. Keep the deadline, scope and exception together. Cut the whole sentence only if it adds nothing.
 3. **Break low-fact buzzword clusters (`cooccurrence-hype-cluster`, `stealth-vapor`)**: Replace stacked filler verbs (`harnesses`, `elevate`, `streamline`, `unlock potential`) with the exact mechanism stated in the notes.
 4. **Keep PRs, CLI copy & postmortems factual (`unprompted-negation`, `rhetorical-self-qa`)**: Copy owners, flags, thresholds, and due dates verbatim; list missing ones as open questions. State the missing check or recovery step directly instead of writing `"This isn't just X — it's Y"` or `"Why does this matter?"`.
 5. **Cut absolute claims & unanchored multipliers**: Delete unproven absolutes (`"always guaranteed"`, `"never fails"`) and bare multipliers (`"5x speed gain"`); cite a standard or baseline only when present in the source, and keep hedging words like `projected` intact.
@@ -15,8 +15,11 @@ CLI check: `dislop check <path> --genre tech-doc --format agent` (verify edits v
 
 ## Before and after
 
-- **Before**: ``Good afternoon! Attached is a summary of our harbor dredge pump ticket: the PR leverages robust filter-screen inspection to run 5x faster with fail-safe uptime every 72 hours.``
-- **After**: ``The harbor dredge pump ticket uses filter-screen inspection every 72 hours.``
+**Before** · `Certainly, here is your draft. It is worth noting that applications close at 6 PM on Friday. Existing permits remain valid until March 31. Contact: [Recipient Name].`
+
+**After** · `Applications close at 6 PM on Friday. Existing permits remain valid until March 31.`
+
+Ask the publisher separately who should be named as the contact. Fill the field only after confirming the name.
 
 ## Keep These Intact
 

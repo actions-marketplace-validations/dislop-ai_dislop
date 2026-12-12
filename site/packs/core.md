@@ -20,13 +20,13 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 - Modalities: `markdown, text, html, jsx, svg, docx, pptx, pdf`
 - EN: Unfilled AI template placeholder or dummy copy.
 - ZH: 存在未替换的模板占位符或测试假文。
-- Deletion Test (EN): Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.
-- Deletion Test (ZH): 核实信息后，只替换占位符，保留同一句里的期限和例外。
+- Deletion Test (EN): Fill the gap from a verified source. Otherwise, ask for the missing detail separately. Preserve known deadlines and exceptions.
+- Deletion Test (ZH): 用有出处的信息补全。没有依据就把缺项单列为待确认的问题，保留同句里的期限和例外。
 - CLI (v1.3.8): EN deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`; ZH deterministic · `zh/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 
 ```text
 bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
-good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
+good: The Q3 settlement test covered 14 gateways. The p95 latency still needs confirmation.
 ```
 
 Atomic card: [unfilled-placeholder.md](../rules/unfilled-placeholder.md)

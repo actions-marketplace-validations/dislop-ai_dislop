@@ -8,13 +8,16 @@ snapshot: 2026-12-12
 
 [Open the browser workbench](https://dislop.com/#workbench) or [read this page in Chinese](https://dislop.com/zh/index.md).
 
-Check an email before you send it or open a report, a web page or a slide deck. To [cut AI slop from a draft](https://dislop.com/guides/remove-ai-slop-writing/), try deleting a stock phrase. In the recording policy example, readers can skip the introductory phrase. They need to know that unpinned recordings expire 90 days after the meeting and only the host can pin one.
+Use dislop to [remove AI slop](https://dislop.com/guides/remove-ai-slop-writing/) from emails, reports, slides and web pages before you share them. It flags chatbot replies, filler and unfilled placeholders. Checks run for free in this tab without a login or upload. The results cannot establish authorship.
 
-The free local check runs in this tab without a login or upload. Select a note to review the wording. You decide what to cut. An empty link such as `[Help]()` needs a destination. The check cannot establish who wrote the text.
+## Give your agent the edit
 
-After editing pasted text, open “Compare with original”. The workbench underlines numbers, times and links it found in only one version. Read both drafts to catch changes in meaning, such as a reversed condition.
+1. Paste text or open a file. Select a note to see the location and proposed change. Fix defects first and decide which suggestions fit the context.
+2. Select “Copy instructions for your agent” and paste them into a chat with an agent that has the original. The instructions include file names, locations and advice. They omit the draft. Anyone with a link created using “Copy link with text” can read the whole draft.
+3. Ask for a separate revision. Have the agent fill gaps from verified sources and list open questions outside the copy.
+4. Paste revised text back into the same editor and open “Compare with original”. The workbench underlines numbers, times and links that appear in only one draft. Read the conditions and exceptions in both. Copy the revision before leaving. The original file on disk stays unchanged.
 
-Copy the revised text before leaving. The original file on disk stays unchanged. You can copy just the review notes for someone with the original. Anyone who has a link created with “Copy link with text” can read the whole draft.
+In the recording policy example, only the host can pin a recording. Unpinned recordings expire 90 days after the meeting. Ask the support team for its address before publishing the policy.
 
 ## Check a file from the terminal
 
@@ -29,9 +32,10 @@ The default CLI check fails on an error. Add `--fail-on warning` to fail on warn
 ## Supported files
 
 - In Markdown and plain text, review stock openings and forced contrasts as well as unfilled fields. Use `--genre` for an optional genre-specific review.
-- In HTML, CSS, JSX, TSX and SVG, review rows of pill labels, decorative gradients and missing link targets. Try the interactions in a browser as well.
-- Check Word and PowerPoint for unrendered Markdown. The browser also checks text in PowerPoint tables and flags slides that refer to missing chart files.
-- The browser checks readable PDF text and empty links by page. See the [Office and PDF guide](https://dislop.com/guides/deslop-pptx-docx/).
+- The workbench accepts HTML, CSS, JSX, TSX and SVG. In this [help page example](https://dislop.com/guides/fix-ai-slop-web-ui/), compare the export limit with the condition that triggers it.
+- Check Word and PowerPoint for unfilled fields and unrendered Markdown. The browser also checks text in PowerPoint tables.
+- Check readable PDF text by page and open the original to review the flagged passages. See the [Office and PDF guide](https://dislop.com/guides/deslop-pptx-docx/).
+
 - Check PNG, JPEG and WebP metadata for prompts and generation settings.
 
 The CLI includes 17 packs. The browser uses a separate set of [rules](https://dislop.com/rules/). A report with no matches cannot confirm factual accuracy. Compare dates and exceptions against the original.

@@ -31,7 +31,7 @@ Unfilled AI template placeholder or dummy copy.
 
 ```text
 bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
-good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
+good: The Q3 settlement test covered 14 gateways. The p95 latency still needs confirmation.
 ```
 
 ### `chatbot-artifact` (error)

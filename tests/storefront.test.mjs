@@ -200,7 +200,16 @@ test("README media assets exist, details tags balance, and action/templates stay
     const rawMatches = [...md.matchAll(/https:\/\/raw\.githubusercontent\.com\/dislop-ai\/dislop\/main\/(assets\/[^\s"')>]+)/g)];
     const relMatches = [...md.matchAll(/(?:src|srcset)="\.\/(assets\/[^\s"')>]+)"/g)];
     const assetRefs = [...rawMatches.map((m) => m[1]), ...relMatches.map((m) => m[1])];
-    assert.ok(assetRefs.length >= 8, `${rel}: expected banner + multimodal-tour + demo asset references`);
+    const lang = rel === "README.md" ? "en" : "zh";
+    const banner = lang === "en" ? "banner" : "banner-zh";
+    const demos = ["workbench-live", "cli-check", "fix-verify", "agent-workflow"];
+    for (const expected of [
+      `assets/${banner}-light.svg`, `assets/${banner}-dark.svg`,
+      ...demos.map((slug) => `assets/demos/${slug}-${lang}-v3.gif`),
+    ]) {
+      assert.ok(assetRefs.includes(expected), `${rel}: missing ${expected}`);
+    }
+    assert.equal(assetRefs.find((ref) => ref.endsWith(".gif")), `assets/demos/workbench-live-${lang}-v3.gif`);
     for (const a of assetRefs) {
       assert.ok(fs.existsSync(path.join(ROOT, a)), `${rel}: referenced asset missing on disk: ${a}`);
     }

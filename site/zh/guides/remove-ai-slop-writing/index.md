@@ -33,7 +33,7 @@ version: 1.3.8
 
 最后一句写清了重试条件。只有看到“失败”才重试，可以避免重复提交同一项任务。
 
-[![对照两版导出说明，核对时间上限和适用范围。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4)
+[![对照两版导出说明，核对时间上限和适用范围。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png?v=20261212w)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4?v=20261212w)
 
 再试一句现场记录。“断网后，最多可在本机暂存 120 张照片，直到恢复连接。”删掉“在本机”，读者就不知道照片存在哪里。删掉“直到恢复连接”，读者就不知道能存到什么时候。
 

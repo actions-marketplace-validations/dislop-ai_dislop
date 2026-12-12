@@ -29,15 +29,15 @@ Start with what a reader came to do. In the bus example, look for the last depar
 
 In the example below, a CSV export can take up to 12 minutes for workspaces above 500,000 rows. Cutting “up to” turns a maximum into a fixed wait. Cutting the row count makes the limit sound universal.
 
-[![Compare a CSV export notice before and after editing. Keep the 12-minute limit and the condition that it applies above 500,000 rows.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4)
+[![Compare a CSV export notice before and after editing. Keep the 12-minute limit and the condition that it applies above 500,000 rows.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png?v=20261212w)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4?v=20261212w)
 
 ## 3. Try a check on a sample report
 
-[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). Look for the two places where the report needs a number.
+[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). Look for the two measurements and see which one is missing.
 
 Read **Before**. The Q3 test covered 14 gateways. The workbench flags the placeholder where the p95 latency should be.
 
-Now read **After**. The count stays at 14. The next sentence reads “The report gives no p95 latency figure.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.
+Now read **After**. The count stays at 14. The next sentence reads “The p95 latency still needs confirmation.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.
 
 To [check your own draft](https://dislop.com/#workbench), paste a paragraph into “My work.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.
 

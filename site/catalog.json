@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3239,
-      "approxTokens": 810
+      "bytes": 3927,
+      "approxTokens": 982
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 51901,
-      "approxTokens": 12976
+      "bytes": 52313,
+      "approxTokens": 13079
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -68,8 +68,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3288,
-      "approxTokens": 822,
+      "bytes": 3631,
+      "approxTokens": 908,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -77,7 +77,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "97deab3305f44c795e5b93a5889519a115993fc812e6a0ad3a9b31545c5bb749"
+      "sha256": "aa5cf779c7250e526dd78576821f3b9ba6752935210d70297d85b11080f591e7"
     },
     {
       "id": "site-index-zh",
@@ -112,8 +112,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3379,
-      "approxTokens": 845,
+      "bytes": 3310,
+      "approxTokens": 828,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -121,7 +121,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "383cd030ab807b3fdf9f338a44e8ab3bddfa3ee249ce0cece4daeaa6870d75d6"
+      "sha256": "5e09e55c3895921dd488ce69e2c9973a0ab37e3ba8785a8529b32f4ee361306a"
     },
     {
       "id": "methodology-index",
@@ -155,7 +155,7 @@
         "executive-deck"
       ],
       "bytes": 1037,
-      "approxTokens": 259,
+      "approxTokens": 260,
       "relatedTools": [
         "skill",
         "plugin",
@@ -303,8 +303,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2609,
-      "approxTokens": 653,
+      "bytes": 2897,
+      "approxTokens": 725,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -312,7 +312,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "33187fd491072724ed3933c6795ef8a68e1f5b8b766ef80af71b0cd56191e585"
+      "sha256": "8ec49cbaa78a381e8a3cf877de8ec4a37513d71c5b270f93a7bb7895f1f5383d"
     },
     {
       "id": "methodology-brand-voice",
@@ -343,13 +343,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 10846,
-      "approxTokens": 2712,
+      "bytes": 11125,
+      "approxTokens": 2782,
       "relatedTools": [
         "browser-workbench",
         "cli"
       ],
-      "sha256": "920fc083095d7ff4f977700e75728288ed7c6988fbbc549b442ebbf18eeb5bc0"
+      "sha256": "3b04a237a6008af4b0f03a35d8e14b7db35820368bcc9e34b02a3cf541fb6441"
     },
     {
       "id": "methodology-design-system",
@@ -415,7 +415,7 @@
         "executive-deck"
       ],
       "bytes": 433,
-      "approxTokens": 108,
+      "approxTokens": 109,
       "relatedTools": [
         "browser-workbench",
         "cli",
@@ -455,14 +455,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 10274,
+      "bytes": 10276,
       "approxTokens": 2569,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "379696e8f84b7194cd239979569175dff1c9311c707576268f5711de93e44fb8"
+      "sha256": "6eb8461468fe03153aac01fc4ca770310c9a320032c178eb189088f0c9da1e45"
     },
     {
       "id": "cases-dogfood-audit",
@@ -488,13 +488,13 @@
         "business-brief",
         "deck-and-ui"
       ],
-      "bytes": 1805,
-      "approxTokens": 452,
+      "bytes": 2077,
+      "approxTokens": 520,
       "relatedTools": [
         "cli",
         "browser-workbench"
       ],
-      "sha256": "5dc7f5c9fcfba8267832036cafb878ef8ccdb83ff99a4ea2a845561c329d83af"
+      "sha256": "2c7047d0fb604bc2df885b08c0246129388895b6391b67fc373dd913d5b8f3b9"
     },
     {
       "id": "cases-ui-specimens",
@@ -557,8 +557,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 1824,
-      "approxTokens": 456,
+      "bytes": 2106,
+      "approxTokens": 527,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -566,15 +566,15 @@
         "cli",
         "mcp"
       ],
-      "sha256": "d953cfdffa773be053623532f97b0663edb6a1ebd46a8fe2af699e47b2a12dc1"
+      "sha256": "328909bf673427960889fb265c68d0ded6c9921d70cfea21a502c17804633316"
     },
     {
       "id": "tools-skill",
       "pillar": "tools",
       "kind": "skill",
       "title": {
-        "en": "dislop Agent Skill Workflow (SKILL.md)",
-        "zh": "dislop Agent 技能剧本（SKILL.md）"
+        "en": "dislop instructions for agents (SKILL.md)",
+        "zh": "dislop 的 Agent 修改指南（SKILL.md）"
       },
       "path": "/tools/skill.md",
       "modalities": [
@@ -601,14 +601,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3936,
-      "approxTokens": 984,
+      "bytes": 3942,
+      "approxTokens": 986,
       "relatedTools": [
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "c411e23240bdc597e4b0ead966edf3b5da96e98604d90077f25720151db82486"
+      "sha256": "896203c0f87fc41507c4be9f19e6ccc0937c2e1935f86cc818c4e91e86192adc"
     },
     {
       "id": "tools-skill-ref-work-docs",
@@ -640,13 +640,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3045,
-      "approxTokens": 762,
+      "bytes": 2900,
+      "approxTokens": 725,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "a7d2ff5f998078e4359827188e7014cdbea84709c78be0d54b98f91c46c2b0da"
+      "sha256": "ea5b6b56d9f31a69d3f7cfd4e52ca24477a34f4dbbd13978ff3fa174bc091186"
     },
     {
       "id": "tools-skill-ref-work-docs.zh-CN",
@@ -678,13 +678,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2942,
-      "approxTokens": 736,
+      "bytes": 2810,
+      "approxTokens": 703,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "3e856e2d63f0dd2a246f6d192201de46771745de4456e8f4d0ffecea9d7c72fc"
+      "sha256": "bd962cf27e25a3d2dd249a2a78e1e709c07a35b0110853f6185553ad4fc52e96"
     },
     {
       "id": "tools-skill-ref-essay",
@@ -919,8 +919,8 @@
       "pillar": "tools",
       "kind": "prompts",
       "title": {
-        "en": "Zero-Install Prompt Snippets for External Agents",
-        "zh": "零安装轻量审校提示片段"
+        "en": "Agent prompts for revision or review",
+        "zh": "给 Agent 的改稿和审阅提示词"
       },
       "path": "/tools/prompts.md",
       "modalities": [
@@ -943,13 +943,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 1350,
-      "approxTokens": 338,
+      "bytes": 2377,
+      "approxTokens": 595,
       "relatedTools": [
         "browser-workbench",
         "skill"
       ],
-      "sha256": "78511ba50c0d332d8f5e39b045809172070cb29da083672de8c8990ba62ef666"
+      "sha256": "445960782a7071178abbac12122646566c73535db797671f53a7371c6c15aa9e"
     },
     {
       "id": "tools-cli-hooks",
@@ -1086,14 +1086,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5286,
-      "approxTokens": 1322,
+      "bytes": 5349,
+      "approxTokens": 1338,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "0600170aecf66ca9d849e09ee673cd4aacd32f4f596b614f85f0de45e73dbdaa"
+      "sha256": "fe12cec1491b17875fe2af0abf45edb37f0bf1704dac693060029d5091924c18"
     },
     {
       "id": "pack-business-brief",
@@ -1310,14 +1310,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 1386,
-      "approxTokens": 347,
+      "bytes": 1449,
+      "approxTokens": 363,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "d278a5d565cf9ff63d3f5c2d315ffd7950b8518c15488dc4d827f098ab6d794c"
+      "sha256": "6c3074f9b51ecc98147e939719f00c293bb5ff9b44c909ef902e48e79e4b49b6"
     },
     {
       "id": "rule-chatbot-artifact",
@@ -3053,7 +3053,7 @@
       ],
       "packs": [],
       "bytes": 22413,
-      "approxTokens": 5603,
+      "approxTokens": 5604,
       "relatedTools": [
         "browser-workbench"
       ],
@@ -3081,14 +3081,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5853,
-      "approxTokens": 1463,
+      "bytes": 7276,
+      "approxTokens": 1819,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "8ff47a7999b12ef48e5dbca5a52173c2a9007257664ff4527c19a8d83cd55484"
+      "sha256": "4b42329a077d494191f107b739e1ccd68175db21ad6dc2dc0271a5c9b31c5827"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-zh",
@@ -3112,14 +3112,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 6281,
-      "approxTokens": 1570,
+      "bytes": 7472,
+      "approxTokens": 1868,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "5aadd546b085fc7e250fc88545a71ecf3c2510fdd7df2934394b78f2e33108c1"
+      "sha256": "9f9de9b5a3aeea8759a985d0323965d595cef40b5f5a6f5835e7d0109464b5fa"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-en",
@@ -3205,14 +3205,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5603,
-      "approxTokens": 1401,
+      "bytes": 6338,
+      "approxTokens": 1585,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "8ba13dcb22d6ae500f9d870f2aaaaa8a7e7a3b5f466d67cf583a58a26a93c078"
+      "sha256": "e96f32d32170a02d16bc78c09fbe2f8334ad880026729ddc1a46ed129372997a"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3236,22 +3236,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 5762,
-      "approxTokens": 1441,
+      "bytes": 6375,
+      "approxTokens": 1594,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "389367a3689bdf5763dbfe121efcd381f37a17b45db7c38ac3e79abecd54ec63"
+      "sha256": "975af5e12d456c3f449c9da2f055acb6ec7ea7294184f24f82b6d58420e02c27"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "zh": "修好 AI 生成网页里打不开的报告链接",
-        "en": "Fix a broken report link in AI-generated HTML"
+        "zh": "让 Agent 改好网页上的导出说明",
+        "en": "Ask an agent to clarify export times on a web page"
       },
       "path": "/guides/fix-ai-slop-web-ui/index.md",
       "modalities": [
@@ -3267,22 +3267,22 @@
       "packs": [
         "core"
       ],
-      "bytes": 2714,
-      "approxTokens": 679,
+      "bytes": 3258,
+      "approxTokens": 815,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "9c76b5128449fd08b991f1683d242598f81e5999a70b2f1533e2d59bacf6807c"
+      "sha256": "611e9617ad60dda3286b4ddb673c4cc781667c62b791a9b818dc98947801d264"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
       "pillar": "methodology",
       "kind": "guide",
       "title": {
-        "zh": "修好 AI 生成网页里打不开的报告链接",
-        "en": "Fix a broken report link in AI-generated HTML"
+        "zh": "让 Agent 改好网页上的导出说明",
+        "en": "Ask an agent to clarify export times on a web page"
       },
       "path": "/zh/guides/fix-ai-slop-web-ui/index.md",
       "modalities": [
@@ -3298,14 +3298,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 2704,
-      "approxTokens": 676,
+      "bytes": 3122,
+      "approxTokens": 781,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "3db3e1cd588b57b66b4e6d59dbc73d7b5552cc7d37aac57dc5bbaa30c34c8c6e"
+      "sha256": "7d56646fe65b9685c47d7481c1378685ce7e5c02fba5f82132b21d4a89d685f4"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",
@@ -3361,7 +3361,7 @@
         "core"
       ],
       "bytes": 4045,
-      "approxTokens": 1011,
+      "approxTokens": 1012,
       "relatedTools": [
         "cli",
         "skill",
@@ -3391,14 +3391,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4080,
-      "approxTokens": 1020,
+      "bytes": 4104,
+      "approxTokens": 1026,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "8ffcdbbc04d031d834a91b4b73826167d0ebe75715cf824d2eb14fd0116a402a"
+      "sha256": "1ffb6ef592d0c66b532efbc0339012bc9a91f356e3f8426092c5cae260138e31"
     },
     {
       "id": "guide-remove-ai-slop-writing-zh",
@@ -3422,14 +3422,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4166,
-      "approxTokens": 1042,
+      "bytes": 4190,
+      "approxTokens": 1048,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "c35c22ea0415182a0d4b5d25841c99870a23a33a5f0980e38e13aae0f6c19ada"
+      "sha256": "a18a393536ad544e59f716ca73ceca04521bf0dc68bddb8f01aa5e1f9ba91ccd"
     },
     {
       "id": "guide-what-is-ai-slop-en",
@@ -3453,14 +3453,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4197,
-      "approxTokens": 1050,
+      "bytes": 4226,
+      "approxTokens": 1057,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "99e808e06f6f45821fcbab49c40c07af50d02ed8c02858144b13b4dac501b803"
+      "sha256": "c2df539905b1cd5cd759c0d5f8a083deddc93a6331e289f36724df4c8c1e9e02"
     },
     {
       "id": "guide-what-is-ai-slop-zh",
@@ -3484,14 +3484,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 4168,
-      "approxTokens": 1042,
+      "bytes": 4192,
+      "approxTokens": 1048,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "c3b4f74547329326f678bf28167b6f06af1afcb188d648a286736a7cb78d8e13"
+      "sha256": "4ea18f915fb21302b06827d1f02379195f70c2b979b8619f4ad983132de5e6c3"
     },
     {
       "id": "roadmap-en",

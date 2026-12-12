@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-zh-dark.svg">
-    <img src="./assets/banner-zh-light.svg" alt="dislop 的 AI 味检查示例。删去寒暄和套话后，保留 p95 延迟降到 14 ms 的数据。" width="100%">
+    <img src="./assets/banner-zh-light.svg" alt="dislop 的 AI 味检查示例。核对改稿是否仍写明 p95 延迟降到了 14 ms。" width="100%">
   </picture>
 </p>
 
@@ -24,67 +24,59 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 协议"></a>
 </p>
 
-用 `dislop` 给对外材料去 AI 味。发邮件或交付报告前，先看哪些套话可以删。检查网页和 PPT 时，它还会标出成排的徽章、要点过多的幻灯片等设计问题。
+**发布前先去 AI 味。** 用 `dislop` 找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。让 Agent 根据原稿修改，保留适用条件和例外，单独列出还要确认的内容。
 
-[在浏览器里免费检查](https://dislop.com/zh/#workbench)。你可以试着删掉一句套话，再对照原稿看看有没有漏掉条件。本地检查无需登录，稿件留在当前标签页。
+[在浏览器里免费检查](https://dislop.com/zh/#workbench)，无需登录。稿件留在当前标签页。
+
+点「**复制给 Agent 的修改要求**」。复制内容带文件名和问题位置，不含正文。检查后，手动粘贴给已有原稿的 Agent。按钮不会自动发送，也不会改稿。
 
 ## 试查横幅上的两句话
 
-在装有 Node.js 20 或更高版本的电脑上运行下面的命令。`npx` 首次运行可能下载软件包。`--no-llm` 只运行本地规则。
+**构造示例** · 在装有 Node.js 20 或更高版本的电脑上运行下面的命令。`npx` 首次运行可能下载软件包。`--no-llm` 只运行本地规则。
 
 ```bash
 printf '好的，以下是为您整理的草稿。\n值得注意的是，p95 延迟降到了 14 ms。\n' | npx --yes dislop check - --no-llm
 ```
 
-第一句是没删的寒暄，算 1 处硬伤。第二句开头的铺垫是 1 条建议。第一次检查退出码为 `1`。只删第一句再查，退出码就变成 `0`。是否删掉第二句的铺垫由你决定，改稿时要保留 `14 ms`。
+第一句是残留的对话开头，算 1 处硬伤。第二句开头的套话是 1 条建议。第一次检查退出码为 `1`。只删第一句再查，退出码就变成 `0`。
+
+**给 Agent 的修改要求**
+
+“直接写 p95 延迟降到了 `14 ms`。保留指标、单位和下降方向。原稿没给起始值，别算降幅。”
 
 ```bash
 # 试查自带的发版说明
 npx --yes dislop demo --doc-lang zh
 
-# 把 draft.md 换成你的文件名
+# 保留原稿 draft.md，改稿另存为 revised.md
 npx --yes dislop check draft.md --no-llm
+npx --yes dislop check revised.md --no-llm
+npx --yes dislop verify draft.md revised.md
 ```
+
+最后对照原稿，看适用条件和例外有没有变。
 
 [接入教程](https://dislop.com/zh/guides/agent-cli-mcp-tutorial/)说明了怎么在 GitHub Actions 里检查变更文件，以及哪些 Agent 配置会把文稿发到远程服务。
 
 <p align="center">
-  <img src="./assets/demos/multimodal-tour-zh-v3.gif" alt="dislop 在本地检查 Markdown 文档、HTML 网页卡片与 PowerPoint 幻灯片里的 AI 味" width="960">
+  <img src="./assets/demos/workbench-live-zh-v3.gif" alt="导出说明改前和改后。改稿保留了超过 500,000 行的适用条件和最长 12 分钟的时限。" width="960">
 </p>
 
 ## 它检查哪些文件
 
 内置 17 套规则包（`packs/<语言或通用域>/<core|modality|genre>/<名称>`，覆盖 `common/*`、`zh/*`、`en/*`），按传入文件的格式和语言按需加载：
 
-| 文件类型 | 交付硬伤（`Defect`，默认只拦截错误） | 只提醒、不阻断 CI 的文风建议（`Suggestion`，退出码 `0`） |
+| 材料 | 常见问题 | 给 Agent 的修改要求 |
 |---|---|---|
-| **文档与正文**（`.md`、`.mdx`、`.txt`） | 首尾遗留的 AI 客套话、未填的 `[TODO]` / `[公司名称]`、`[oaicite:1]` 内部引用标记、空链接 `[链接]()` 或 `[链接](#)`、本机 `/Users/...` 与 `file://` 路径泄漏 | 删掉也不影响事实的宏大开场白、句首铺垫（“值得注意的是，”）、生硬的“不是……而是……”对比句、机械自问自答，以及按需开启的 `--genre tech-doc \| essay \| wechat-im \| social-post` 体裁规则 |
-| **网页界面**（`.html`、`.css`、`.jsx`、`.tsx`、`.svg`） | `href="#"` / `javascript:void(0)` 空死链、无说明的 `disabled` 禁用按钮、SVG 缺少 `viewBox`、漏在页面上的模板占位符 | 紫粉霓虹 AI 渐变底色、连排 6 个胶囊标签堆砌、照抄提示词的空洞大标题、千篇一律的三列图标卡片 |
-| **幻灯片与 Word**（`.pptx`、`.docx`） | 漏进幻灯片或文档 XML 的裸 `**Markdown**` 与代码围栏、Word 域引用报错（`错误!未找到引用源。`）、PPT 自动缩字比例低于 `80%`（加 `--fail-on warning` 时阻断） | 单页字数过密挤成文字墙、套话式过渡页标题 |
-| **PDF 与导出图**（`.pdf`、`.png`） | Chrome 等工具导出的 PDF 中无法解码的 Type 3 字符、PDF `/URI` 空死链与 `file://` 本机路径泄漏、乱码豆腐块、PNG 元数据残留生图提示词 | PDF 可提取文本中的套话（说明：`dislop` 直接解析 PDF 内嵌文本流、链接批注和字体表，不对纯图片扫描件做 OCR） |
-
-<details>
-<summary>查看网页检查 → 改写 → 复查演示（<code>hero-card.html</code>）</summary>
-
-<p align="center">
-  <img src="./assets/demos/ui-slop-zh-v3.gif" alt="dislop 检查 hero-card.html 里的空死链、紫粉霓虹渐变与胶囊标签堆砌，改写后复查通过" width="960">
-</p>
-
-</details>
-
-<details>
-<summary>查看 PPT 检查 → 重排单页 → 复查演示（<code>quarterly-review.pptx</code>）</summary>
-
-<p align="center">
-  <img src="./assets/demos/deck-office-zh-v3.gif" alt="dislop 查出 quarterly-review.pptx 第 4 页遗留的裸 Markdown 星号与 68% 自动缩字" width="960">
-</p>
-
-</details>
+| 邮件、通知和报告（`.md`、`.mdx`、`.txt`） | AI 导语、句首套话、忘填的姓名或日期 | 从读者要做的事写起，保留截止时间和例外。姓名和日期要有出处。 |
+| 网页和组件（`.html`、`.css`、`.jsx`、`.tsx`、`.svg`） | 复述提示词的标题、模板里的示例文案 | 写清读者在页面上能完成什么，核对实际操作和条件。 |
+| 幻灯片和 Word（`.pptx`、`.docx`） | 报告里留下的对话、占位符和裸 Markdown | 根据原始记录补全数据，把单位、脚注和限定词一起带回正文。 |
+| PDF 和图片（`.pdf`、`.png`） | 可提取文字里的套话、图片元数据里的提示词 | 修改源文件，重新导出，再看读者拿到的成品。 |
 
 ## 哪些结果会阻断 CI
 
-- **交付硬伤（`Defect`）**：默认 `Defect: error` 未处理时返回退出码 `1`；加上 `--fail-on warning` 后，也会一并拦下 PPT 字号缩到 `68%`、SVG 缺 `viewBox`、Markdown `[链接](#)` 这类 `Defect: warning`。
-- **文风建议（`Suggestion`）**：无论级别（`strong | moderate | hint`）始终返回退出码 `0`，不会因为语气偏好把团队的 CI 挂红。
+- `Defect` 表示交付硬伤。默认遇到 `error` 返回 `1`，加上 `--fail-on warning` 后，`warning` 也会阻断检查。
+- `Suggestion` 是措辞或设计建议。只有建议时返回 `0`，请结合读者和上下文取舍。
 
 <details>
 <summary>查看命令行退出码演示（带客套话退出码 <code>1</code> → 删掉后退出码 <code>0</code>）</summary>
@@ -107,7 +99,7 @@ npx --yes dislop check draft.md --no-llm
 
 ## 自动清理与改稿核对（`fix` + `verify`）
 
-`dislop fix --auto` 只单轮删掉经过校验的 `safe` 项（首尾客套话、`[oaicite:1]`、整句空话和“值得注意的是，”这类句首铺垫），把 `[公司名称]`、`[TODO: ...]` 和空链接留给作者自己补。改完稿后运行 `dislop verify`，跟原稿或 `git HEAD` 比一遍，检查数字、单位、百分比、网址、行内代码、专有名词、指标归属和增减方向有没有被改丢或写反。即使链接文字没变，它也会核对从文件中提取到的目标网址和邮箱地址。
+`dislop fix --auto` 只单轮删掉经过校验的 `safe` 项（首尾客套话、`[oaicite:1]`、整句空话和“值得注意的是，”这类句首铺垫），把 `[公司名称]`、`[TODO: ...]` 等缺项留给作者核实。改完稿后运行 `dislop verify`，跟原稿或 `git HEAD` 比一遍，检查数字、单位、百分比、网址、行内代码、专有名词、指标归属和增减方向有没有被改丢或写反。即使链接文字没变，它也会核对从文件中提取到的目标网址和邮箱地址。
 
 合同和规程里，同一术语应当用同一种写法，步骤编号也要保留。`verify` 通过后仍要对照原文看谁负什么责任、何时履行。删掉“当日闭馆前”这样的期限，工具可能察觉不到。
 
@@ -216,11 +208,11 @@ dislop check slop-samples/zh-CN.md --no-llm --format agent
 ## 快速上手与 CI 接入
 
 ```bash
-# 1. 只读检查当前目录（默认离线运行，不上传文件；Python 环境可跑 uvx dislop check .）
-npx --yes dislop check .
+# 1. 用本地规则检查当前目录（Python 环境可跑 uvx dislop check . --no-llm）
+npx --yes dislop check . --no-llm
 
-# 2. 按体裁输出紧凑结果供 Agent 读取（支持 tech-doc / essay / wechat-im / social-post）
-npx --yes dislop check docs/ --genre tech-doc --format agent
+# 2. 加查技术文档或微信消息。供 Agent 读取的报告可能带原文片段
+npx --yes dislop check docs/ --genre tech-doc --no-llm --format agent
 npx --yes dislop check reply.txt --genre wechat-im --no-llm
 
 # 3. 在终端逐块交互审阅并修改（支持 y/n/e/p/a/A/s/u/q 快捷键）
@@ -229,7 +221,7 @@ npx --yes dislop fix draft.md
 # 4. 自动清掉能安全删除的内容，并备份原文件
 npx --yes dislop fix draft.md --auto --backup
 
-# 5. 跟 git HEAD 原稿比对，确认数字、单位、链接和代码没有被改丢
+# 5. 跟 git HEAD 原稿比对，检查数字、单位、链接和代码有无变化
 npx --yes dislop verify --git HEAD draft.md
 
 # 6. 只检查相对 origin/main 改动过的文件，并输出 GitHub Actions 行内标注
@@ -237,15 +229,6 @@ npx --yes dislop check --since origin/main --no-llm --format github --report-unu
 ```
 
 [在线工作台](https://dislop.com/zh/)可以直接打开 Word、PPT、PDF 和网页文件。本地检查无需登录，浏览器在当前标签页里运行规则，不上传文件。
-
-<details>
-<summary>查看浏览器工作台审校演示</summary>
-
-<p align="center">
-  <img src="./assets/demos/workbench-live-zh-v3.gif" alt="导出说明改前和改后。改稿保留了超过 500,000 行的适用条件和最长 12 分钟的时限。" width="960">
-</p>
-
-</details>
 
 ### 在 GitHub Actions CI 中使用
 
@@ -325,7 +308,7 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 ## CLI 命令参考
 
 ```text
-dislop demo [--doc-lang en|zh] [--json]     运行自带的离线演示（检查 -> 自动清理 -> 核对数字和链接）
+dislop demo [--doc-lang en|zh] [--json]     试查自带的发版说明，比较两种改法
 dislop check <files/globs... | -> [options] 只读检查（`-` 从 stdin 读取，配 `--stdin-filename`；`--changed` / `--since <ref>` 只查 Git 变更）
 dislop fix <files/globs...> [options]       终端逐块交互审阅，或批量自动清理安全项（`--auto`）
 dislop verify <before> <after> [--json]     比对改稿前后数字、单位、增减方向、限定词与链接有没有变动

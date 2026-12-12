@@ -1,7 +1,7 @@
 {
   "name": "dislop",
   "version": "1.3.8",
-  "description": "Offline linter for AI slop in Markdown, web pages, Word, PowerPoint, and PDFs. Flags stock phrases and repeated UI patterns. Zero runtime dependencies.",
+  "description": "Offline AI slop linter for Markdown, web UI, Word, PowerPoint and PDFs. Help agents cut filler and flag missing values. Recheck numbers and qualifiers.",
   "license": "Apache-2.0",
   "homepage": "https://dislop.com",
   "repository": {

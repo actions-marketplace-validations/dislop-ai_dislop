@@ -25,10 +25,10 @@ Strip the performance away and say what the tool actually does:
 ```text
 After (plain, direct):
 Check for AI slop
-Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.
+Check for a stray chat reply or a placeholder you forgot to fill in. Show your agent which filler to cut and which conditions to keep.
 ```
 
-Introduce dislop as an AI slop checker for work people are about to send or publish. Show one issue in context, such as text shrunk to fit a slide. In a writing example, point out what the edit should keep. Use empty links and stray chat replies as examples of specific defects. A style check cannot establish authorship.
+Show what dislop flagged and what you want your agent to do. Pair the original with one edit. If the agent cuts filler before a deadline, show that the deadline still applies to the same people. Ask the agent to flag missing values for confirmation. A style check cannot establish authorship.
 
 ---
 
@@ -47,13 +47,15 @@ We aim for the plain clarity of **ASD-STE100** (Simplified Technical English) in
 
 | Surface | Avoid (AI-flavored / performative) | Use (plain English) |
 |---|---|---|
-| **Headline / Slogan** | `Your draft, minus the slop.` | `Cutting AI slop is real productivity.` |
-| **Positioning tag** | `Agent-first anti-slop platform` | `Built to run inside your agent, CLI, and CI, with a browser workbench ready whenever you need it.` |
-| **Intro copy** | `dislop strikes what can't ship... the pen stays in your hand.` | `dislop marks what looks off locally so you or your agent can fix it, with optional Cloud MCP rewrites.` |
-| **Clean check** | `Pass for press. 0 findings; protected spans stayed as written.` | `0 issues. Chat wrapper and stock phrasing removed.` |
-| **Swapped slop** | `Sent back: displacement detected` | `Still flagged (1 issue). Old buzzwords are gone, replaced by a 'Not X, but Y' slogan.` |
+| **Slogan** | `Your draft, minus the slop.` | `Cutting AI slop is real productivity.` |
+| **Page title** | `Agent-first anti-slop platform` | `Remove AI slop before you publish` |
+| **Intro copy** | `dislop strikes what can't ship... the pen stays in your hand.` | `Show your agent which filler to cut and which conditions to keep.` |
+| **Agent instructions** | `Fix everything automatically` | `Copy instructions for your agent` |
+| **Clean check** | `Pass for press. 0 findings; protected spans stayed as written.` | `No matches. Compare the edit with the original.` |
 | **Directory name** | `Fellow travelers directory` | `Awesome list` / `Awesome Anti-Slop` |
-| **Privacy note** | `Physically locked from outbound requests` | `Runs only in this browser tab. Nothing gets uploaded.` |
+| **Privacy note** | `Physically locked from outbound requests` | `The local check keeps the draft in your browser tab.` |
+
+Copying instructions in the workbench puts the filename, issue locations and editing instructions on the clipboard. It omits the draft text. The user decides whether to paste them into an agent that has the original. The button never sends instructions or edits the file. CLI reports in `--format agent` can quote the draft.
 
 ### Honesty Boundaries
 
@@ -100,6 +102,6 @@ Before merging changes to the website, README, CLI help, or release notes:
 4. Is the tool wearing a roleplay costume (`Pass for press`, `the pen stays in your hand`)? Say it plainly.
 5. Does the same concept (`Defect` / `Suggestion` / `passed`) use the same plain name everywhere on the page?
 6. Are English and Chinese strictly separated (no Chinese in EN examples, no English in ZH examples)?
-7. Does `dislop check <file> --no-llm --fail-on warning` report 0 defects, and keep body prose free of `!`, emojis, and `finding(s)` (the official Chinese slogan in `brand-and-voice-guide.zh-CN.md` keeps its original full-width exclamation mark)?
+7. Does `dislop check <file> --no-llm --fail-on warning` report 0 defects? Review suggestions in context. Run `dislop verify` after edits and compare conditions with the original. Keep `!`, emoji and `finding(s)` out of body copy except for the official Chinese slogan's punctuation.
 
 The machine-readable voice config lives at [docs/brand/voice.json](./brand/voice.json) (`dislop.voice/1`, `v1.0.0`).

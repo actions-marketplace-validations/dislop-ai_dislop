@@ -2,42 +2,51 @@
 
 **Cutting AI slop is real productivity.**
 
-Use `dislop` to check for AI slop offline before you send a report or publish a web page or slide deck. It suggests cuts to stock phrasing and flags crowded slides. It reports defects such as empty links and raw Markdown in Office files separately.
+Use `dislop` to guide your agent through a final edit before you publish. It flags leftover chat replies and unfilled placeholders. You decide which stock phrases to cut.
 
-This PyPI package is a zero-dependency Python (`>= 3.9`) launcher (`uvx dislop`, `pipx run dislop`, or `pip install dislop`) that checks for Node.js `>= 20` and delegates to a local `dislop` binary on `PATH` or `npx --yes dislop@<version>`. Local CLI and `dislop-mcp` (`stdio`) runs keep all files on your machine unless you opt into a remote model (`--engine byok` / `--engine cloud`) or connect hosted MCP (`dislop.com/mcp`).
+This PyPI launcher needs Node.js and no other Python packages. Run it with `uvx dislop` or `pipx run dislop`. To install it, use `pip install dislop`. It looks for a local `dislop` binary on `PATH`, then falls back to `npx --yes dislop@<version>`. The first run may download packages.
+
+Use the CLI with `--no-llm` to run local rules. The `dislop-mcp` server runs locally over `stdio`. Remote model review (`--engine byok` or `--engine cloud`) and hosted MCP tools (`dislop.com/mcp`) can send content off your machine. Check your agent host's data policy before sharing a report.
 
 ## Try It Now
 
+**EXAMPLE** · Try the built-in release note or pipe in a draft.
+
 ```bash
-# 1. Run the built-in offline showcase (check -> auto-fix -> verify facts)
 uvx dislop demo
 
-# 2. Or pipe a 2-line AI draft from stdin (exits 1 on the chat wrapper)
+# The chat greeting causes exit 1
 printf 'Certainly, here is your release note.\nIt is worth noting that v2.4 retries stop after 8 attempts.\n' | uvx dislop check - --no-llm
 ```
+
+Ask your agent to remove the greeting and cut the filler on the second line. Keep `v2.4` and the limit of `8 attempts`. Flag any missing details for confirmation.
 
 ## Common Workflows
 
 ```bash
 # Read-only check across Markdown, HTML/JSX/SVG, .docx, .pptx, PDF, and PNG
-uvx dislop check .
+uvx dislop check . --no-llm
 
-# Compact output for coding agents with opt-in genre rules (tech-doc | essay | social-post | wechat-im)
-uvx dislop check docs/ --genre tech-doc --format agent
+# The compact agent report can include quotes from the draft
+uvx dislop check docs/ --genre tech-doc --no-llm --format agent
 
-# One-pass safe cleanup + verify numbers, units, links, and code against git HEAD
-uvx dislop fix draft.md --auto
+# Preview safe fixes, then check the edit against the committed original
+uvx dislop fix draft.md --auto --dry-run --no-llm
+uvx dislop fix draft.md --auto --backup --no-llm
+uvx dislop check draft.md --no-llm
 uvx dislop verify --git HEAD draft.md
 
 # Start the local offline stdio MCP server
 uvx --from dislop dislop-mcp
 ```
 
-## Why Teams Keep It On in CI
+## Reading the results
 
-- **Delivery bugs fail CI; style notes do not**: Objective bugs (`Defect`: leftover chat greetings, `[TODO]` placeholders, `[oaicite:1]` tokens, HTML `href="#"` links, raw Markdown in `.docx`/`.pptx`) exit `1` by default (`--fail-on warning` also blocks `Defect: warning` items such as `68%` autofit-shrunk slide text or missing `<svg viewBox>`). Editorial style notes (`Suggestion`) always exit `0`.
-- **17 Modular Packs**: Organized across `core` (`artifact-qa`, `prose`), `modality` (`web-ui`, `slide-deck`), and opt-in `genre` packs (`tech-doc`, `essay`, `social-post`, `wechat-im`) in English and Chinese.
-- **Fact Verification (`dislop verify`)**: Compares revised drafts against the original or `git HEAD` so numbers, units, percentages, URLs, inline code spans, proper nouns, and metric polarity stay intact.
+A `Defect` at error level, such as an unfilled `[TODO]` in Markdown, makes `check` exit with `1`. Use `--fail-on warning` to block `Defect: warning` items as well. A `Suggestion` alone never fails CI.
+
+The 17 packs include English and Chinese rules. The `core` packs (`artifact-qa` and `prose`) check for leftover tokens such as `[oaicite:1]` and review wording. The `modality` packs include `web-ui` for HTML and `slide-deck` for presentations. The CLI also reads Office files such as `.docx` and `.pptx`. Use `--genre` to opt into `tech-doc`, `essay`, `social-post` or `wechat-im`.
+
+`dislop verify` can flag changes to numbers, units, URLs and inline code. Use `git HEAD` only if it contains your original. Read conditions and exceptions against the original even if it passes. For an uncommitted original, save the edit separately and run `uvx dislop verify draft.md revised.md`.
 
 ## Requirements
 

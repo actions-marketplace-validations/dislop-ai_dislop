@@ -110,7 +110,16 @@ L10N = {
         "wb_mydraft": "My work",
         "wb_local": "Local rules run in this tab",
         "wb_tabs": ["Before", "After"],
-        "wb_fix": "Fix",
+        "wb_line": "Line {n}",
+        "wb_edits": {
+            "chatbot-artifact": "Remove the AI greeting so readers see the release note first.",
+            "throat-clearing": "Cut the lead-in. Keep the row threshold and the time limit.",
+        },
+        "wb_copy": "Copy instructions for your agent",
+        "wb_copied": "Copied",
+        "wb_paste": "Only the instructions are copied. Paste them into a chat where your agent has the draft.",
+        "wb_review": "Check against the original",
+        "wb_limit": "The draft gives no average. Keep the export time as an upper limit.",
         "wb_lines_chars": "{l} lines · {c} chars",
         "drift": "Drift",
     },
@@ -139,7 +148,16 @@ L10N = {
         "wb_mydraft": "我的材料",
         "wb_local": "规则在本页本地运行",
         "wb_tabs": ["改前", "改后"],
-        "wb_fix": "改法",
+        "wb_line": "第 {n} 行",
+        "wb_edits": {
+            "chatbot-artifact": "删去 AI 的开场白，直接写发版说明。",
+            "throat-clearing": "删掉套话，保留行数条件和用时上限。",
+        },
+        "wb_copy": "复制给 Agent 的修改要求",
+        "wb_copied": "已复制",
+        "wb_paste": "复制内容不含原文。请粘贴到已有原稿的 Agent 对话中。",
+        "wb_review": "对照原稿核实",
+        "wb_limit": "原稿没给平均用时。别把最长用时写成平均值。",
         "wb_lines_chars": "{l} 行 · {c} 字",
         "drift": "改丢",
     },
@@ -1308,14 +1326,19 @@ WB_CSS = """
 .note { background: #fff; border-bottom: 1px solid %(rule)s; padding: 14px 18px 14px 16px; border-left: 3px solid transparent; }
 .note.d { border-left-color: %(red)s; }
 .note.s { border-left-color: %(blue)s; }
-.note .nt { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+.note .nt { font-size: 15px; font-weight: 600; }
 .note.d .nt { color: %(red)s; } .note.s .nt { color: %(blue)s; }
-.note .nt span:last-child { color: #9AA0A8; font-weight: 400; }
-.note .nq { font-family: var(--serif); font-size: 15.5px; line-height: 22px; margin: 8px 0 6px; color: %(ink)s; }
-.note .nf { font-size: 13px; line-height: 19px; color: #474C55; }
-.note .nf b { color: %(ink)s; }
-.okbox { margin: 18px; padding: 16px; background: #fff; border: 1px solid #A9D8BF; border-left: 3px solid %(green)s; font-size: 14px; line-height: 21px; }
+.note .nf, .review { margin: 6px 0; font-size: 18px; line-height: 26px; text-wrap: balance; }
+.note .rid { font: 12px var(--mono); color: %(muted)s; }
+.agent-copy { margin: 20px 18px 10px; border-radius: 6px; background: %(ink)s; color: #fff;
+  font-size: 17px; line-height: 46px; font-weight: 600; text-align: center; }
+.agent-copy.copied { background: %(green)s; }
+.agent-copy:not(.copied) span:last-child, .agent-copy.copied span:first-child { display: none; }
+.paste { margin: 0 18px; color: #474C55; font-size: 16px; line-height: 24px; text-wrap: balance; }
+.okbox { margin: 18px; padding: 16px; background: #fff; border: 1px solid #A9D8BF; border-left: 3px solid %(green)s; }
+.okbox h3 { margin: 0 0 12px; font-size: 18px; }
 .okbox .kept { font-family: var(--serif); font-size: 20px; line-height: 32px; color: %(green)s; }
+.okbox .review { margin-top: 12px; padding-top: 12px; border-top: 1px solid %(rule)s; }
 #cursor { position: absolute; left: 0; top: 0; width: 22px; height: 26px; z-index: 50; pointer-events: none; }
 #cursor.press svg { transform: scale(0.9); transform-origin: 3px 3px; }
 #click-ring { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 10px; border: 2px solid %(ink)s; z-index: 49; opacity: 0; }
@@ -1334,8 +1357,10 @@ def scene_workbench_live(cap: Captures, lang: str):
     assert before.endswith(after) and all(phrase in after for phrase in keep)
     assert not clean["items"]
 
-    # A single tab switch replaces the text and its check results together.
-    T_CLICK, T_AFTER, DUR = 4.96, 5.12, 10.4
+    # Copying the instructions leaves the draft untouched. Only selecting After changes the example.
+    T_COPY, T_CLICK, T_AFTER, DUR = 4.16, 8.48, 8.64, 14.4
+    T_RESET = T_COPY + 1.2
+
     def unbroken_limits(text: str) -> list[tuple[str, str, str]]:
         return [(phrase, "nw", "") for phrase in keep if phrase in text]
 
@@ -1395,13 +1420,12 @@ def scene_workbench_live(cap: Captures, lang: str):
 
     def note(it: dict) -> str:
         kind = "d" if it["kind"] == "defect" else "s"
-        loc = f'{it["line"]}:1'
-        quote, rep = it["quote"], it["replacement"]
-        fix = wrap_spans(rep, unbroken_limits(rep)) if rep else ("(Delete span)" if lang == "en" else "（删除整句）")
+        loc = t["wb_line"].format(n=it["line"])
+        instruction = t["wb_edits"][it["ruleId"].rsplit("/", 1)[-1]]
         return (
-            f'<div class="note {kind}"><div class="nt"><span>{esc(it["ruleId"])}</span><span>{loc}</span></div>'
-            f'<div class="nq">“{wrap_spans(quote, unbroken_limits(quote))}”</div>'
-            f'<div class="nf"><b>{esc(t["wb_fix"])}:</b> {fix}</div></div>'
+            f'<div class="note {kind}"><div class="nt">{esc(loc)}</div>'
+            f'<div class="nf">{esc(instruction)}</div>'
+            f'<div class="rid">{esc(it["ruleId"])}</div></div>'
         )
 
     notes = "".join(note(item) for item in original["items"])
@@ -1410,10 +1434,14 @@ def scene_workbench_live(cap: Captures, lang: str):
         + summary(original["counts"]["defects"], original["counts"]["suggestions"], 0, T_AFTER)
         + summary(clean["counts"]["defects"], clean["counts"]["suggestions"], T_AFTER, None)
         + '<div class="abs" style="left:0;right:0;top:52px">'
-        f'<div data-gone="0,{T_AFTER}" data-show="0.45" data-fade="0">{notes}</div>'
+        f'<div data-gone="0,{T_AFTER}" data-show="0.45" data-fade="0">{notes}'
+        f'<div class="agent-copy" data-cls="copied@{T_COPY},{T_RESET}">'
+        f'<span>{esc(t["wb_copy"])}</span><span>{esc(t["wb_copied"])}</span></div>'
+        f'<div class="paste">{esc(t["wb_paste"])}</div></div>'
         f'<div class="okbox" data-gone="{T_AFTER}," data-show="{T_AFTER + 0.4:.2f}" data-fade="0">'
-        f'<div class="label" style="margin-bottom:6px">{esc(t["facts_kept"])}</div>'
+        f'<h3>{esc(t["wb_review"])}</h3>'
         f'<div class="kept">{esc(keep[0])}</div><div class="kept">{esc(keep[1])}</div>'
+        f'<div class="review">{esc(t["wb_limit"])}</div>'
         "</div></div></div>"
     )
     head = (
@@ -1427,16 +1455,19 @@ def scene_workbench_live(cap: Captures, lang: str):
         f'fill="{INK}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>'
     )
     js = (
-        f"window.__clicks=[{T_CLICK}];"
+        f"window.__clicks=[{T_COPY},{T_CLICK}];"
         + r"""
 window.__setup = function () {
   const tab = document.querySelector('.gbar .tab:last-child').getBoundingClientRect();
-  const x = tab.left + tab.width * 0.55, y = tab.top + tab.height * 0.8;
-  const click = window.__clicks[0];
-  window.__clickAt = () => [x, y];
+  const button = document.querySelector('.agent-copy').getBoundingClientRect();
+  const copyPoint = [button.right - 18, button.bottom - 12];
+  const tabPoint = [tab.left + tab.width * 0.55, tab.top + tab.height * 0.8];
+  const [copy, click] = window.__clicks;
+  window.__clickAt = t => t < click ? copyPoint : tabPoint;
   window.__cursor = [
-    [0, 640, 470], [click - 0.8, 640, 470], [click, x, y],
-    [click + 0.4, x, y], [click + 1.2, 600, 500],
+    [0, 640, 470], [copy - 0.7, 640, 470], [copy, ...copyPoint],
+    [click - 0.9, ...copyPoint], [click, ...tabPoint],
+    [click + 0.4, ...tabPoint], [click + 1.2, 600, 500],
   ];
 };
 """

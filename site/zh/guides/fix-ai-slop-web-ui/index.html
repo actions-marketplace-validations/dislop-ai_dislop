@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>修好 AI 生成网页里打不开的报告链接 — dislop</title>
-  <meta name="description" content="用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。">
+  <title>让 Agent 改好网页上的导出说明 — dislop</title>
+  <meta name="description" content="把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
-  <meta property="og:title" content="修好 AI 生成网页里打不开的报告链接 — dislop">
-  <meta property="og:description" content="用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。">
+  <meta property="og:title" content="让 Agent 改好网页上的导出说明 — dislop">
+  <meta property="og:description" content="把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="修好 AI 生成网页里打不开的报告链接 — dislop">
-  <meta name="twitter:description" content="用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。">
+  <meta name="twitter:title" content="让 Agent 改好网页上的导出说明 — dislop">
+  <meta name="twitter:description" content="把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/fix-ai-slop-web-ui/">
@@ -39,8 +39,8 @@
       "@type": "TechArticle",
       "@id": "https://dislop.com/zh/guides/fix-ai-slop-web-ui/",
       "url": "https://dislop.com/zh/guides/fix-ai-slop-web-ui/",
-      "headline": "修好 AI 生成网页里打不开的报告链接",
-      "description": "用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。",
+      "headline": "让 Agent 改好网页上的导出说明",
+      "description": "把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -89,18 +89,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "报告文件没放进去，为什么工作台没报错？",
+          "name": "复查通过就能发布吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "这个例子里的 # 占位链接能被工作台查出来。改完地址后，如果只在工作台打开 index.html，它看不到同一目录下有没有 report.html。请在本机用命令行检查路径。"
+            "text": "示例里的邮箱占位符已经删掉，但地址还没核实。如果读者要靠这页联系支持团队，发布前得先确认地址，补回页面后再看一遍。"
           }
         },
         {
           "@type": "Question",
-          "name": "渐变和圆角都要去掉吗？",
+          "name": "工作台会把网页发给 Agent 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "读得清就可以保留。如果渐变背景让数字的一部分看不清，先给数字加一块纯色底，再看效果。"
+            "text": "不会。你自己决定把修改要求粘贴到哪里。请确认所选的 Agent 有权查看原稿。"
           }
         }
       ]
@@ -144,7 +144,7 @@
 
       <article>
         <header>
-          <h1 class="lead-heading" style="max-width:30ch;word-break:normal;">修好 AI 生成网页里打不开的报告链接</h1>
+          <h1 class="lead-heading" style="max-width:30ch;word-break:normal;">让 Agent 改好<span style="white-space:nowrap;">网页上的</span>导出说明</h1>
           <div class="article-meta">
             <span>前端与视觉</span>
             <span>更新于 2026-12-12</span>
@@ -153,60 +153,59 @@
           </div>
           <div class="answer-box">
             <div class="answer-box-label">先说结论</div>
-            <p>点“查看报告”却回到页首，先看链接指向哪里。把地址改成报告的实际路径。报告还没准备好，就先去掉这个入口。</p>
+            <p>工作区超过 500,000 行时，导出最多需要 12 分钟。请 Agent 把这句说明放在开头。支持邮箱有出处就补上，查不到就单独列为待确认问题。</p>
           </div>
         </header>
 
         <div class="article-shell">
           <div class="article-prose">
-<p>网页上写着“查询耗时 18 ms”。读者想核对这个数字，点“查看报告”却还在原页。</p>
-<h2 id="1-最先暴露ai-写的-7-个页面特征">1. 复现打不开报告的问题</h2>
-<p>在空目录里新建 <code>index.html</code>，填入下面这行。用浏览器打开文件，点一下链接。</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;a href="#"&gt;查看报告&lt;/a&gt;</code></pre>
-<p>这里的 <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"><code>#</code></a> 指向本页顶部。在同一目录运行下面的命令，首次运行时可能会下载 dislop。</p>
+<h2 id="check-html">1. 在工作台检查原稿</h2>
+<p>把下面的内容存成 <code>index.html</code>，在<a href="../../../zh/#workbench">工作台</a>打开这个文件。</p>
+<p><strong>改前</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-before" class="language-html">&lt;p&gt;值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。&lt;/p&gt;&lt;p&gt;支持邮箱：【待补充】&lt;/p&gt;</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="复制示例原稿">复制</button>
+</div>
+<!-- dislop-quote-end -->
+<p>支持邮箱没填，工作台把它标为硬伤。句首的套话属于修改建议，删掉后读者能更快看到导出要等多久。</p>
+<h2 id="agent-instructions">2. 告诉 Agent 哪些信息要留</h2>
+<p>点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。选一个能读取 <code>index.html</code> 的 Agent，把修改要求粘贴到对话里，再加上这段话。</p>
+<p>“删掉开场套话，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 <code>revised.html</code>。”</p>
+<p><strong>改后</strong></p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-html">&lt;p&gt;工作区超过 500,000 行时，导出最多需要 12 分钟。&lt;/p&gt;</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-after" aria-label="复制示例改稿">复制</button>
+</div>
+<p><strong>待确认问题</strong></p>
+<p>这页应该留哪个支持邮箱？在哪里能查到这个地址？</p>
+<h2 id="preview-export-time"><span id="3-在项目里建立不靠-ai-模板的视觉底线">3. 用手机读一遍改稿</span></h2>
+<p>用手机预览 <code>revised.html</code>，看看条件有没有被截断。如果工作区正好有 500,000 行，这条说明就不适用。“最多”表示导出可能提前完成。</p>
+<p>把改稿放回工作台复查，或在本机运行下面两条命令。<code>npx</code> 首次运行可能要联网下载 dislop。</p>
 <div class="code-copy-bar">
-  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop@1.3.8 check index.html --no-llm</code></pre>
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop@1.3.8 check revised.html --no-llm
+npx --yes dislop@1.3.8 verify index.html revised.html</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制检查命令">复制</button>
 </div>
-<p>第 1 行会报 <code>placeholder-dead-link</code>，命令退出码为 <code>1</code>。</p>
-<h2 id="2-修复报告链接的示例">2. 让链接指向报告文件</h2>
-<p>把 <code>index.html</code> 里的内容换成下面这行，再跑一次检查。</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;a href="./report.html"&gt;查看报告&lt;/a&gt;</code></pre>
-<p>这次会报 <code>broken-local-link</code>，退出码还是 <code>1</code>。链接有了地址，文件还没放进去。把下面的示例存为同一目录下的 <code>report.html</code>。</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code class="language-html">&lt;h1&gt;压测报告&lt;/h1&gt;&lt;p&gt;18 ms&lt;/p&gt;</code></pre>
-<p>再查一次，示例的退出码变为 <code>0</code>。刷新 <code>index.html</code>，按 <code>Tab</code> 选中链接，再按回车。确认打开的是压测报告，里面写着 18 ms。</p>
-<figure class="guide-demo" data-demo-card="ui-slop">
-          <div class="demo-media">
-            <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-ui-slop"
-              poster="../../../assets/demos/ui-slop-zh-v3-poster.png" src="../../../assets/demos/ui-slop-zh-v3.mp4">
-              <a href="../../../assets/demos/ui-slop-zh-v3.mp4">点了链接，报告却打不开</a>
-            </video>
-          </div>
-          <figcaption class="demo-caption">
-            <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-ui-slop">点了链接，报告却打不开</strong>
-            </div>
-            <span class="demo-cap-desc">“18 ms”是查询耗时，读者却点不开压测报告。把链接从 # 改成 ./report.html，配色可以保留。</span>
-          </figcaption>
-        </figure>
-<h2 id="3-在项目里建立不靠-ai-模板的视觉底线">3. 用键盘和手机试一遍</h2>
-<p>如果结果就在原页展开，可以用<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">按钮</a>。我们试了两个“显示结果”按钮，一个能展开结果，另一个没绑定任何操作。静态检查都通过了。让按钮获得焦点后，按回车或空格，看看结果有没有出现。</p>
-<p>在手机上看一眼数字和单位。如果卡片层层嵌套，内边距把“ms”单独挤到下一行，先去掉一层外框，再看能否连着读完“18 ms”。</p>
+<p>这份改稿的 <code>check</code> 结果是零硬伤，<code>verify</code> 也通过了。支持邮箱仍需另行确认。</p>
+<h2 id="report-link"><span id="1-最先暴露ai-写的-7-个页面特征">附录 · 排查报告链接</span></h2>
+<p id="2-修复报告链接的示例">点“查看报告”却<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">回到页首</a>，先找 <code>href="#"</code>。在网页所在目录运行 <code>npx --yes dislop@1.3.8 check index.html --no-llm</code>，<code>placeholder-dead-link</code> 表示这里用了占位链接。换成 <code>./report.html</code> 后如果报 <code>broken-local-link</code>，核对路径和文件是否存在。</p>
+<p>按 <code>Tab</code> 选中链接，再按回车确认报告能打开。<a id="caption-ui-slop" href="../../../assets/demos/ui-slop-zh-v3.mp4">演示视频</a>里的报告显示查询耗时 18 ms。如果靠<a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/">按钮</a>在原页展开结果，再试试回车和空格。</p>
 <h2 id="faq">常见问题</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>报告文件没放进去，为什么工作台没报错？</h3>
-            <p>这个例子里的 # 占位链接能被工作台查出来。改完地址后，如果只在工作台打开 index.html，它看不到同一目录下有没有 report.html。请在本机用命令行检查路径。</p>
+            <h3>复查通过就能发布吗？</h3>
+            <p>示例里的邮箱占位符已经删掉，但地址还没核实。如果读者要靠这页联系支持团队，发布前得先确认地址，补回页面后再看一遍。</p>
           </div>
           <div class="faq-item">
-            <h3>渐变和圆角都要去掉吗？</h3>
-            <p>读得清就可以保留。如果渐变背景让数字的一部分看不清，先给数字加一块纯色底，再看效果。</p>
+            <h3>工作台会把网页发给 Agent 吗？</h3>
+            <p>不会。你自己决定把修改要求粘贴到哪里。请确认所选的 Agent 有权查看原稿。</p>
           </div>
         </div>
 <h2 id="related-rules">工作台相关规则</h2>
 <div class="related-strip">
-<a class="related-link-chip" href="../../../zh/rules/ui-dead-control/"><code>ui-dead-control</code> · 点不动的假按钮或空链接</a>
-<a class="related-link-chip" href="../../../zh/rules/ui-ai-gradient/"><code>ui-ai-gradient</code> · 默认紫粉霓虹渐变</a>
+<a class="related-link-chip" href="../../../zh/rules/unfilled-placeholder/"><code>unfilled-placeholder</code> · 忘了填的占位符</a>
+<a class="related-link-chip" href="../../../zh/rules/zh-bureaucratic-padding/"><code>zh-bureaucratic-padding</code> · 公文黑话与空泛词</a>
 </div>
 <h2 id="next-guides">延伸阅读</h2>
 <div class="related-strip">
@@ -219,10 +218,10 @@
           <li><a href="https://github.com/pbakaus/impeccable">Impeccable 界面审查工具</a></li>
         </ul>
 <div class="guide-cta-bar">
-          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#try=ui-dead-control">在工作台试查占位链接 →</a>
+          <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">在工作台检查网页文案 →</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[修好 AI 生成网页里打不开的报告链接](https://dislop.com/zh/guides/fix-ai-slop-web-ui/) — 用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[让 Agent 改好网页上的导出说明](https://dislop.com/zh/guides/fix-ai-slop-web-ui/) — 把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>
@@ -230,9 +229,10 @@
         <aside class="toc-rail" aria-label="本文目录">
           <h2 class="toc-rail-title">本文目录</h2>
           <ol>
-            <li><a href="#1-最先暴露ai-写的-7-个页面特征">1. 复现打不开报告的问题</a></li>
-            <li><a href="#2-修复报告链接的示例">2. 让链接指向报告文件</a></li>
-            <li><a href="#3-在项目里建立不靠-ai-模板的视觉底线">3. 用键盘和手机试一遍</a></li>
+            <li><a href="#check-html">1. 在工作台检查原稿</a></li>
+            <li><a href="#agent-instructions">2. 告诉 Agent 哪些信息要留</a></li>
+            <li><a href="#preview-export-time">3. 用手机读一遍改稿</a></li>
+            <li><a href="#report-link">附录 · 排查报告链接</a></li>
           </ol>
         </aside>
         </div>

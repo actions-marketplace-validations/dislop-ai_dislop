@@ -41,7 +41,7 @@
       "mainEntityOfPage": "https://dislop.com/rules/unfilled-placeholder/",
       "url": "https://dislop.com/rules/unfilled-placeholder/",
       "headline": "Unfilled placeholder (unfilled-placeholder)",
-      "description": "Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.",
+      "description": "Fill the gap from a verified source. Otherwise, ask for the missing detail separately. Preserve known deadlines and exceptions.",
       "inLanguage": "en",
       "dateModified": "2026-12-12",
       "image": "https://dislop.com/assets/og-card.png?v=20261212",
@@ -136,7 +136,7 @@
           </div>
           <div class="answer-box">
             <div class="answer-box-label">How to judge</div>
-            <p>Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.</p>
+            <p>Fill the gap from a verified source. Otherwise, ask for the missing detail separately. Preserve known deadlines and exceptions.</p>
           </div>
           <p class="rule-tier-note" data-tier="deterministic" data-mechanism="script" data-rule-ref="en/core/artifact-qa/unfilled-placeholder"><strong>CLI status (v1.3.8):</strong> deterministic. The offline CLI flags the original example below as <code>en/core/artifact-qa/unfilled-placeholder</code> (Defect, error).</p>
         </header>
@@ -153,11 +153,11 @@
           </div>
           <div class="rule-contrast-cell is-good">
             <div class="rule-contrast-label">After</div>
-            <pre><code>The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.</code></pre>
+            <pre><code>The Q3 settlement test covered 14 gateways. The p95 latency still needs confirmation.</code></pre>
           </div>
         </div>
         <!-- dislop-quote-end -->
-<p class="rule-note"><strong>Edit note:</strong> The missing figure tells you what to check. The draft does not say whether anyone measured it.</p>
+<p class="rule-note"><strong>Edit note:</strong> Ask for the original measurements. The blank alone cannot tell you whether the team measured latency.</p>
 
         <h2>Run locally via CLI</h2>
         <p>Save the original example as <code>draft.md</code>, then run:</p>

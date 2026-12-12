@@ -46,11 +46,11 @@ In the example below, a CSV export can take up to 12 minutes for workspaces abov
 
 ## 3. Try a check on a sample report
 
-[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). Look for the two places where the report needs a number.
+[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). Look for the two measurements and see which one is missing.
 
 Read **Before**. The Q3 test covered 14 gateways. The workbench flags the placeholder where the p95 latency should be.
 
-Now read **After**. The count stays at 14. The next sentence reads “The report gives no p95 latency figure.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.
+Now read **After**. The count stays at 14. The next sentence reads “The p95 latency still needs confirmation.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.
 
 To [check your own draft](https://dislop.com/#workbench), paste a paragraph into “My work.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.
 

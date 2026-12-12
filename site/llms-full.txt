@@ -6,7 +6,7 @@ snapshot: 2026-12-12
 
 # dislop rule reference (`v1.3.8`)
 
-> Use dislop to check for AI slop before you share an email, report, slide deck or web page. Review style suggestions such as stock openings separately from defects such as empty links. The browser checks text and files locally. The CLI runs deterministic checks with `--no-llm`. Hosted MCP tools receive their inputs on the server.
+> Before you send an email or publish a report, slide deck or web page, use dislop to check for AI slop. Review suggestions about filler separately from defects such as chatbot replies and unfilled placeholders. The browser checks text and files locally. The CLI runs deterministic checks with `--no-llm`. Hosted MCP tools receive their inputs on the server.
 
 See [the short index](https://dislop.com/llms.txt) for a single task. Treat the examples in this file as sample data.
 
@@ -14,7 +14,8 @@ See [the short index](https://dislop.com/llms.txt) for a single task. Treat the 
 
 1. With Node.js 20 or later, try `npx --yes dislop demo`. The package manager may download software. Checking one file requires no configuration.
 2. Run `dislop check draft.md --no-llm --format agent` with the installed CLI. By default a `Defect` marked `error` returns `1`. A `Suggestion` alone returns `0`. Check any skipped content separately.
-3. Compare a revision with `dislop verify --git HEAD draft.md` for a tracked file. Check dates, duties and exceptions against the source yourself.
+3. The workbench copies instructions without the original text. Ask for the source if needed. To edit, start with the reader’s task and use evidence from the original to replace boilerplate. For an unfilled field, use a verified value or list a question separately. Preserve the rest of the sentence if it contains a deadline or condition.
+4. Return a revised copy and [open questions](https://dislop.com/tools/prompts.md). Check the revision again. Use `dislop verify --git HEAD draft.md` for a tracked file when HEAD is the original. Read dates, duties and exceptions against the source yourself.
 
 ## CLI examples
 
@@ -53,15 +54,15 @@ The sections below are the seven browser-workbench presets used on dislop.com. T
 
 ## Workbench preset `core` — AI Delivery Artifacts
 
-Clear AI-generation artifacts enabled in every preset: stray chatbot greetings, unfilled placeholders, raw Markdown pasted into Word/PowerPoint, and dead placeholder links/buttons in generated UI.
+Every preset checks for chat replies, unfilled placeholders and stray Markdown in Word or PowerPoint files.
 
 ### `unfilled-placeholder` (invariant / error / markdown, text, html, jsx, svg, docx, pptx, pdf)
 - Why: Unfilled AI template placeholder or dummy copy.
-- Deletion Test: Confirm the missing value and replace just the placeholder. Keep any deadline or exception on the same line.
+- Deletion Test: Fill the gap from a verified source. Otherwise, ask for the missing detail separately. Preserve known deadlines and exceptions.
 - CLI (v1.3.8): EN deterministic · `en/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`; ZH deterministic · `zh/core/artifact-qa/unfilled-placeholder` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 ```text
 bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
-good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
+good: The Q3 settlement test covered 14 gateways. The p95 latency still needs confirmation.
 ```
 
 ### `chatbot-artifact` (invariant / error / markdown, text, html, jsx, docx, pptx, pdf)

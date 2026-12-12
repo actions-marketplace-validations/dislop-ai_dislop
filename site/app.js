@@ -11,10 +11,11 @@ import {
   resolveFilePack,
   snapLenToWordBoundary,
 } from "./engine/core.mjs?v=20261212v";
+import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261212w";
 import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212t";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs?v=20261212v";
-import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212v";
+import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261213a";
 
 const SITE_ROOT_PATH = (() => {
   try {
@@ -50,8 +51,8 @@ const I18N = {
 
     "lead.strike": "值得注意的是，",
     "lead.title": "发布前先去 AI 味",
-    "lead.sub": "粘贴邮件或打开报告，看看哪些套话可以删。网页里的空链接、PPT 里自动缩小的字号也能查。浏览器本地检查免费，无需登录或上传。",
-    "lead.promptText": "请读 https://dislop.com/llms.txt，用 dislop check 加 --no-llm 在本机检查一个文件。先列出问题，保留原稿，不调用远程服务。",
+    "lead.sub": "找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。把改法复制给 Agent，改完核对数字和例外。本地检查免费，无需登录或上传。",
+    "lead.promptText": "请用本机 dislop check 加 --no-llm 检查我指定的文件，不要上传。\n保留原稿，另给改稿。去掉 AI 导语，从读者要做的事写起。\n把套话改成有依据的事实。占位符只用已核实的资料补全。\n再查一遍，对照原稿核实数字、期限和例外。待确认的问题另列。",
     "lead.cta": "检查文字",
     "lead.installBtn": "接入指南",
 
@@ -60,25 +61,19 @@ const I18N = {
     "hp.meta": "示例 · 本地检查",
     "hp.openWb": "在工作台打开 ↓",
 
-    "cases.title": "改稿时，哪些内容该留下",
+    "cases.title": "给 Agent 的改稿示例",
     "cases.desc":
-      "发版说明要说清快了多少。下载页先看按钮能不能用。我们也拿自己的首页试了一次。",
+      "每份材料都有要说清的事。改发版说明要留住测量结果，写帮助页要说清时限适用于谁。",
     "cases.readAll": "更多对照案例（.md）→",
 
-    "demos.title": "看 dislop 怎样检查文件",
-    "demos.desc": "演示根据 dislop v1.3.8 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
-    "demos.tab2": "命令行检查",
-    "demos.tab3": "改稿核对",
-    "demos.tab4": "网页",
-    "demos.tab5": "幻灯片",
-    "demos.c2Title": "删掉寒暄后再查一次",
-    "demos.c2Desc": "稿子里留着对话开场白，命令返回 1。删掉这句再查，仍有一条措辞建议，退出码已变为 0。",
-    "demos.c3Title": "改稿把 8 次重试写成了 3 次",
-    "demos.c3Desc": "先用 dislop fix --auto 删掉寒暄。随后一版改稿把重试上限写错了，还漏了 42 ms 的中位等待时间。dislop verify 标出了这两处变化。",
-    "demos.c4Title": "点了按钮，报告却打不开",
-    "demos.c4Desc": "“18 ms”是查询耗时，读者却点不开压测报告。把链接从 # 改成 ./report.html，配色可以保留。",
-    "demos.c5Title": "PowerPoint 把字号缩到了 68%",
-    "demos.c5Desc": "幻灯片上还留着未渲染的 Markdown 星号。改稿把几组数字拆到不同页面，正文不用再缩小。",
+    "demos.title": "看一份说明怎么改、怎么核对",
+    "demos.desc": "用工作台整理修改要求，再看命令行怎样发现改错的数字。",
+    "demos.tab2": "交给 Agent 改",
+    "demos.tab3": "核对改稿",
+    "demos.c2Title": "12 分钟是上限",
+    "demos.c2Desc": "给 Agent 的要求里要说清，只有工作区超过 500,000 行才适用。原稿没给平均用时，发布前另问。",
+    "demos.c3Title": "核对重试上限和等待时间",
+    "demos.c3Desc": "一版改稿把重试上限从 8 次写成了 3 次，还漏了 42 ms 的中位等待时间。dislop verify 标出了两处变化。",
 
     "wb.heading": "工作台",
     "wb.srcExample": "示例",
@@ -109,7 +104,8 @@ const I18N = {
     "wb.editHint": "离开前请复制改好的正文。",
     "wb.copyDraft": "复制正文",
     "wb.shareLink": "复制含正文的链接",
-    "wb.copyAgentBrief": "只复制批注与位置",
+    "wb.copyAgentBrief": "复制给 Agent 的修改要求",
+    "wb.briefHelp": "不含正文。文件名和问题位置会一起复制，请粘贴给能查看原稿的 Agent。",
     "wb.rulesPrefix": "规则",
     "wb.versionBefore": "改前",
     "wb.editedTag": "已改动",
@@ -143,13 +139,13 @@ const I18N = {
     "surf.desc":
       "保密稿请在 Agent 之外的终端用本机已安装的命令行工具检查。",
     "surf.readTools": "本地检查与 GitHub Actions 教程 →",
-    "surf.w1Title": "给 Agent 的写作指南",
-    "surf.w1Desc": "Skill 提供改稿示例，插件还会接入远程 MCP。即使使用本地 MCP，Agent 也可能把工具输出发给模型。",
+    "surf.w1Title": "让 Agent 按原稿修改",
+    "surf.w1Desc": "用改稿提示词说明要改什么，或安装 Skill。插件可接入远程 MCP。即使用本地 MCP，Agent 也可能把工具输出发给模型。",
     "surf.w2Title": "用命令行检查文件",
     "surf.w2Desc": "用 Node.js 20 或更高版本试跑示例。npx 首次运行可能下载软件包。检查自己的文件时，把命令里的 draft.md 换成文件名，--no-llm 只运行本地规则。",
     "surf.w3Title": "云端 MCP",
     "surf.w3Desc": "远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。规则检查无需登录。登录后每月有 30 个免费额度，可用于审校和改写。",
-    "snip.prompt": "发给 Agent",
+    "snip.prompt": "改稿提示词",
     "snip.cloud": "云端 MCP",
     "snip.plugin": "插件",
     "snip.localMcp": "官方 MCP",
@@ -232,21 +228,21 @@ const I18N = {
     "stat.sections": "个分类",
     "stat.det": "个可自动检查",
     "stat.zh": "条中文 / 多语种",
-    "guides.title": "写作、网页、PPT 与工程接入指南",
+    "guides.title": "改稿与接入指南",
     "guides.desc": "从一份具体的文件开始。对照修改前后的内容，看看哪些步骤能在本机完成。",
     "guides.all": "全部指南 →",
     "guides.g1Cat": "写作与改稿 · 3 分钟",
     "guides.g1Title": "中文写作怎么去 AI 味",
-    "guides.g1Desc": "删掉开场白，保留导出时间上限和重试条件。",
+    "guides.g1Desc": "先写读者要做的事，保留导出时间上限和重试条件。",
     "guides.g2Cat": "前端与视觉 · 2 分钟",
-    "guides.g2Title": "网页里的报告链接打不开",
-    "guides.g2Desc": "比较空链接、缺失的文件和点了没反应的按钮。",
+    "guides.g2Title": "让 Agent 改好网页上的导出说明",
+    "guides.g2Desc": "写清哪些用户可能要等 12 分钟。发布前先核实支持邮箱。",
     "guides.g3Cat": "办公文档与演示 · 4 分钟",
     "guides.g3Title": "在本机检查 Word、PPT 和 PDF 文件",
-    "guides.g3Desc": "查找 Word 里多余的星号，定位 PPT 表格里的占位符和自动缩小的字号。",
+    "guides.g3Desc": "在 Word 正文和 PPT 表格里找占位符，核对导出的 PDF。",
     "guides.g4Cat": "工程接入 · 4 分钟",
-    "guides.g4Title": "在本机和 GitHub Actions 里检查 AI 文稿",
-    "guides.g4Desc": "用示例试跑，再查自己的文件。接入 Agent 前，先看稿件会发到哪里。",
+    "guides.g4Title": "把检查结果交给 Agent 改稿",
+    "guides.g4Desc": "复制修改要求，核对改过的数字和条件。也可接入命令行和 GitHub Actions。",
     "guides.g5Cat": "选型与基准 · 3 分钟",
     "guides.g5Title": "检查器、AI 检测器和写作 Skill 怎么选",
     "guides.g5Desc": "用一份更新说明区分硬伤和可选的措辞建议。",
@@ -266,15 +262,15 @@ const I18N = {
     "cov.title": "支持的文件",
     "cov.back": "回到工作台 ↑",
     "cov.r1Name": "邮件和公告",
-    "cov.r1Scope": "标出套话、空链接和忘了替换的占位符。",
+    "cov.r1Scope": "找出正文里的 AI 导语、套话和忘填的姓名或日期。",
     "cov.r2Name": "Word 报告",
-    "cov.r2Scope": "按段落标出套话和没转成格式的 Markdown 标记。",
+    "cov.r2Scope": "按段落定位套话、占位符和没转成格式的 Markdown 标记。",
     "cov.r3Name": "演示文稿",
-    "cov.r3Scope": "检查文本框和表格里的文字，标出自动缩字、文本框完全重叠或缺少图表文件的页面。",
+    "cov.r3Scope": "逐页检查文本框和表格，找出没填的数据和套话。",
     "cov.r4Name": "PDF",
-    "cov.r4Scope": "逐页检查可提取的正文和空链接，标出文字过密的横版页面。",
+    "cov.r4Scope": "逐页检查能提取的文字，标出 AI 导语和占位符。",
     "cov.r5Name": "网页和组件",
-    "cov.r5Scope": "找出空链接和未说明原因的禁用按钮。成排的徽章和重复的装饰渐变会列为设计建议。",
+    "cov.r5Scope": "在页面文案里找套话和未替换的示例文字。",
     "cov.r6Name": "图片",
     "cov.r6Scope": "检查图片元数据里是否留有提示词和生成参数。",
 
@@ -340,8 +336,8 @@ const I18N = {
 
     "lead.strike": "It is worth noting that",
     "lead.title": "Check for AI slop",
-    "lead.sub": "Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.",
-    "lead.promptText": "Read https://dislop.com/llms.txt. Run dislop check with --no-llm on one file locally. Show the issues before editing. Keep the file off remote services.",
+    "lead.sub": "Spot chatbot replies, filler and placeholders in emails, reports, slides and web pages. Give your agent specific edits, then check the facts against the original. Free in your browser. No login or upload.",
+    "lead.promptText": "Run dislop check with --no-llm locally on the file I specify. Keep it offline.\nKeep the original and return a revised copy. Start with the reader’s next step.\nRemove chat replies. Replace filler with facts from the source.\nFill gaps only from verified material. List open questions separately.\nRecheck the edit and compare figures, deadlines and exceptions with the original.",
     "lead.cta": "Check text",
     "lead.installBtn": "Setup guide",
 
@@ -350,25 +346,19 @@ const I18N = {
     "hp.meta": "Example · Local check",
     "hp.openWb": "Open in workbench ↓",
 
-    "cases.title": "Before and after",
+    "cases.title": "How to brief your agent",
     "cases.desc":
-      "The release note keeps two measurements. The download link points to a report. We also checked this homepage.",
+      "Keep the measurements in a release note. On a help page, say when a time limit applies.",
     "cases.readAll": "More examples (.md) →",
 
-    "demos.title": "Watch a file go through dislop",
-    "demos.desc": "These clips replay local runs of dislop v1.3.8 on sample files. Pause or scrub to inspect a finding.",
-    "demos.tab2": "CLI check",
+    "demos.title": "From instructions to a checked draft",
+    "demos.desc": "See how to brief an agent in the workbench and catch a changed number with the CLI.",
+    "demos.tab2": "Brief your agent",
     "demos.tab3": "Check an edit",
-    "demos.tab4": "Web page",
-    "demos.tab5": "Slides",
-    "demos.c2Title": "Remove the greeting and run again",
-    "demos.c2Desc": "The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.",
-    "demos.c3Title": "The edit changed 8 attempts to 3",
-    "demos.c3Desc": "After dislop fix --auto removes the greeting, a rewrite changes the retry limit and drops the 42 ms median wait. dislop verify flags both changes.",
-    "demos.c4Title": "The report link goes nowhere",
-    "demos.c4Desc": "The page claims a query takes 18 ms, but the report link points to #. The edit links to ./report.html so readers can check the benchmark.",
-    "demos.c5Title": "PowerPoint shrank the text to 68%",
-    "demos.c5Desc": "The slide still contains literal ** marks. The revised deck splits the figures across slides so the text fits at its original size.",
+    "demos.c2Title": "12 minutes is the upper limit",
+    "demos.c2Desc": "Ask the agent to keep the limit tied to workspaces with more than 500,000 rows. Request the average separately if you need it.",
+    "demos.c3Title": "Check retry limits and wait times",
+    "demos.c3Desc": "An edit changes the retry limit from 8 to 3 and drops the 42 ms median wait. The dislop verify command flags both changes.",
 
     "wb.heading": "Workbench",
     "wb.srcExample": "Example",
@@ -399,7 +389,8 @@ const I18N = {
     "wb.editHint": "Copy your edits before leaving this tab.",
     "wb.copyDraft": "Copy text",
     "wb.shareLink": "Copy link with text",
-    "wb.copyAgentBrief": "Copy notes without draft text",
+    "wb.copyAgentBrief": "Copy instructions for your agent",
+    "wb.briefHelp": "Includes file names and locations, never the draft. Paste into a chat with an agent that has the original.",
     "wb.rulesPrefix": "Rules:",
     "wb.versionBefore": "Before",
     "wb.editedTag": "Edited",
@@ -433,13 +424,13 @@ const I18N = {
     "surf.desc":
       "For private drafts, use the installed CLI in a terminal outside your agent.",
     "surf.readTools": "Local checks and GitHub Actions tutorial →",
-    "surf.w1Title": "Writing guidance for agents",
-    "surf.w1Desc": "The Skill gives your agent editing examples. Plugins can add hosted MCP. Even with local MCP, the agent may send tool output to a model.",
+    "surf.w1Title": "Give your agent the original",
+    "surf.w1Desc": "Copy the editing instructions or install the Skill. Plugins can add hosted MCP. Even with local MCP, your agent may send tool output to a model.",
     "surf.w2Title": "Check a file from the terminal",
     "surf.w2Desc": "Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.",
     "surf.w3Title": "Cloud MCP",
     "surf.w3Desc": "Remote MCP sends submitted text to dislop.com, even for free checks. Rule checks need no account. Sign in for 30 monthly credits for review and rewriting.",
-    "snip.prompt": "Send to Agent",
+    "snip.prompt": "Editing prompt",
     "snip.cloud": "Cloud MCP",
     "snip.plugin": "Plugin",
     "snip.localMcp": "Official MCP",
@@ -522,21 +513,21 @@ const I18N = {
     "stat.sections": "topics",
     "stat.det": "automated tools",
     "stat.zh": "zh / multilingual",
-    "guides.title": "Practical guides for prose, web UI, decks, and CI",
+    "guides.title": "Editing and setup guides",
     "guides.desc": "Start with a file you need to check. Compare the edits and see which steps you can run locally.",
     "guides.all": "All guides →",
     "guides.g1Cat": "Writing & Editing · 3 min",
     "guides.g1Title": "Remove AI slop from writing",
-    "guides.g1Desc": "Drop the opener. Keep the time limit and the retry condition.",
+    "guides.g1Desc": "Start with the reader’s task. Keep the time limit and the retry condition.",
     "guides.g2Cat": "UI & Visual Craft · 2 min",
-    "guides.g2Title": "Fix a broken report link",
-    "guides.g2Desc": "Test the link, check the file path and try the button with a keyboard.",
+    "guides.g2Title": "Ask an agent to clarify export times on a web page",
+    "guides.g2Desc": "Keep the limit tied to the right workspaces. Ask for a verified support address.",
     "guides.g3Cat": "Docs & Decks · 4 min",
     "guides.g3Title": "Check Word, PowerPoint and PDF files locally",
-    "guides.g3Desc": "Find stray asterisks in Word and placeholders in PowerPoint tables. Check which slides have shrunken text.",
+    "guides.g3Desc": "Check Word paragraphs and PowerPoint tables for unfinished copy, then review the exported PDF.",
     "guides.g4Cat": "Setup & CI · 4 min",
-    "guides.g4Title": "Check AI drafts locally or in GitHub Actions",
-    "guides.g4Desc": "Try a sample, check your file and see which agent tools send drafts to a server.",
+    "guides.g4Title": "Give your agent specific edits",
+    "guides.g4Desc": "Copy the instructions and check the revised claims. Follow the CLI and GitHub Actions examples for repeat checks.",
     "guides.g5Cat": "Selection & Benchmarks · 3 min",
     "guides.g5Title": "Linters, AI detectors and writing skills",
     "guides.g5Desc": "See which finding stops a release and which edit is optional.",
@@ -556,15 +547,15 @@ const I18N = {
     "cov.title": "Supported files",
     "cov.back": "Back to workbench ↑",
     "cov.r1Name": "Email and announcements",
-    "cov.r1Scope": "Spot stock openings, empty links and placeholders for names or dates.",
+    "cov.r1Scope": "Find chatbot replies, stock openings and placeholders for names or dates.",
     "cov.r2Name": "Word documents",
-    "cov.r2Scope": "Find filler and stray Markdown formatting by paragraph.",
+    "cov.r2Scope": "Find filler, placeholders and stray Markdown by paragraph.",
     "cov.r3Name": "Slide decks",
-    "cov.r3Scope": "Check text boxes and table cells. Find slides with shrunken text, stacked text boxes or missing chart files.",
+    "cov.r3Scope": "Locate placeholders and filler in text boxes and table cells by slide.",
     "cov.r4Name": "PDFs",
-    "cov.r4Scope": "Check readable text and empty links by page. Spot crowded landscape pages.",
+    "cov.r4Scope": "Check readable text for chatbot replies and unfilled fields by page.",
     "cov.r5Name": "Web pages and components",
-    "cov.r5Scope": "Find empty links and disabled buttons with no explanation. Review rows of badges and repeated decorative gradients.",
+    "cov.r5Scope": "Spot boilerplate and placeholder copy in page text.",
     "cov.r6Name": "Images",
     "cov.r6Scope": "Find prompts and generation settings stored in image metadata.",
 
@@ -620,25 +611,25 @@ const HERO_PROOF_BY_LANG = {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。详见[更新说明]()。",
-    good: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。",
+    bad: "好的，以下是通知：值得注意的是，商品改价和上下架的操作会在 30 秒内生效。类目调整仍在夜间更新。客服电话：【待补充】。",
+    good: "商品改价和上下架会在 30 秒内生效。调整类目仍要等到夜间。",
     badNotes: [
-      { kind: "warn", label: "建议：", text: "删掉第三句套话，保留 30 秒的时限和夜间更新的例外。" },
-      { kind: "error", label: "硬伤：", text: "“更新说明”没有链接。补上地址，或删掉这句。" },
+      { kind: "warn", label: "给 Agent　", text: "从生效时间写起，保留 30 秒的上限和夜间更新的例外。" },
+      { kind: "error", label: "待确认　", text: "客服电话没填。先向客服团队核实号码。" },
     ],
-    goodVerdict: "保留了 30 秒的上限，也交代了例外。调整类目仍要等到夜间。",
+    goodVerdict: "已保留 30 秒的时限和夜间更新的例外。发布前还要确认客服电话。",
   },
   en: {
     filename: "recordings.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. [Help]()",
-    good: "Unpinned recordings expire 90 days after the meeting. Only the host can pin a recording.",
+    bad: "Certainly, here is your draft. It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. Support: [insert email].",
+    good: "Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting.",
     badNotes: [
-      { kind: "warn", label: "Suggestion: ", text: "Cut the opening phrase. Keep the 90-day limit and the host’s role." },
-      { kind: "error", label: "Defect: ", text: "The Help link has no destination. Add a URL or remove it." },
+      { kind: "warn", label: "For the agent · ", text: "Lead with who can pin a recording. Keep the 90-day limit tied to unpinned recordings." },
+      { kind: "error", label: "To confirm · ", text: "Ask the support team for the missing email address." },
     ],
-    goodVerdict: "The deadline and the host’s role are intact. Check both against the original.",
+    goodVerdict: "The edit keeps the host’s role and the 90-day limit. Confirm the support address before publishing.",
   },
 };
 
@@ -660,7 +651,8 @@ const SPECIMENS_BY_LANG = {
         "",
         "压测延迟见【待补充】。",
       ].join("\n"),
-      good: "工单分级后，一线客服首次回复用时最多 45 秒。压测延迟数据尚未提供。",
+      good: "工单分级后，一线客服首次回复用时最多 45 秒。",
+      notes: { good: "待确认　压测报告中记录的延迟是多少？" },
     },
     {
       id: "eng-postmortem",
@@ -686,24 +678,13 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "ui-chrome",
-      label: "网页与 SVG 模板味",
+      label: "网页导出说明",
       pack: "deck-and-ui",
-      filename: "landing-card.html",
+      filename: "export.html",
       modality: "html",
-      bad: [
-        '<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">',
-        '  <div class="blur-3xl rounded-full bg-purple-500/30"></div>',
-        '  <span class="badge">AI 强力驱动 · 零幻觉保证</span>',
-        "  <h2>🚀 1.2 秒查完 48 份演示文稿</h2>",
-        '  <a href="#">下载完整报告</a>',
-        "</div>",
-      ].join("\n"),
-      good: [
-        '<div class="surface-card">',
-        "  <h2>1.2 秒查完 48 份演示文稿</h2>",
-        '  <a href="./report.html">下载完整报告</a>',
-        "</div>",
-      ].join("\n"),
+      bad: "<p>值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。</p><p>支持邮箱：【待补充】</p>",
+      good: "<p>工作区超过 500,000 行时，导出最多需要 12 分钟。</p>",
+      notes: { good: "请向支持团队核实邮箱，单独列为发布前待确认的问题。" },
     },
     {
       id: "exec-deck",
@@ -820,7 +801,8 @@ const SPECIMENS_BY_LANG = {
         "",
         "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
       ].join("\n"),
-      good: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. The test report gives no p95 export time.",
+      good: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.",
+      notes: { good: "To confirm · What p95 export time does the test report give?" },
     },
     {
       id: "eng-postmortem",
@@ -846,24 +828,13 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "ui-chrome",
-      label: "Report link",
+      label: "Export help page",
       pack: "deck-and-ui",
-      filename: "hero-card.html",
+      filename: "export.html",
       modality: "html",
-      bad: [
-        '<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">',
-        '  <div class="blur-3xl rounded-full bg-purple-500/30"></div>',
-        '  <span class="badge">AI-Powered · Zero Hallucination</span>',
-        "  <h2>🚀 Slide deck audit</h2>",
-        '  <a href="#">View report</a>',
-        "</div>",
-      ].join("\n"),
-      good: [
-        '<div class="surface-card">',
-        "  <h2>Slide deck audit</h2>",
-        '  <a href="./report.html">View report</a>',
-        "</div>",
-      ].join("\n"),
+      bad: "<p>It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.</p><p>Support: [insert email].</p>",
+      good: "<p>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</p>",
+      notes: { good: "Ask the support team for a verified address before publishing." },
     },
     {
       id: "exec-deck",
@@ -978,7 +949,7 @@ const CASES_BY_LANG = {
         {
           cls: "is-bad",
           label: "改前",
-          text: "好的，以下是 Q4 结算引擎升级说明。值得注意的是，改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
+          text: "好的，以下是发版说明：值得注意的是，Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
         },
         {
           cls: "is-good",
@@ -989,46 +960,46 @@ const CASES_BY_LANG = {
       loadSpecimenId: "brief",
       loadLabel: "在工作台打开 ↑",
       shareLabel: "复制案例",
-      note: "读者想知道高峰时能处理多少笔交易，以及最慢的那部分请求要等多久。",
+      note: "把吞吐量和延迟分成两句。保留每秒的单位和 P99，读者才能比较前后的数值。",
     },
     {
       id: "autopsy",
       kicker: "本站首页",
-      title: "删掉“笔一直在你手里”",
+      title: "说明检查后怎么改",
       steps: [
         {
           cls: "is-bad",
-          label: "旧版",
+          label: "改前",
           text: "把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。",
         },
         {
           cls: "is-good",
-          label: "现版",
+          label: "改后",
           text: I18N.zh["lead.title"] + "。" + I18N.zh["lead.sub"],
         },
       ],
-      note: "读者需要知道，粘贴邮件或打开报告后，内容会不会上传。",
+      note: "说明怎么把要求交给 Agent，也写清本地检查时文件留在哪里。",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "看本站自查记录 →",
       shareLabel: "复制案例",
     },
     {
       id: "ui",
-      kicker: "网页链接",
-      title: "先让下载按钮能打开报告",
+      kicker: "网页帮助",
+      title: "说清 12 分钟适用于谁",
       steps: [
         {
           cls: "is-bad",
           label: "改前",
-          html: "按钮写着“下载完整报告”，地址却是 <code>href=&quot;#&quot;</code>。点击只会回到页首。",
+          text: "值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。支持邮箱：【待补充】",
         },
         {
           cls: "is-good",
           label: "改后",
-          html: "把地址改为 <code>href=&quot;./report.html&quot;</code>，去掉没有依据的“零幻觉保证”。",
+          text: "工作区超过 500,000 行时，导出最多需要 12 分钟。",
         },
       ],
-      note: "示例假设报告在同一目录。换成你的文件后，再点一次确认能打开。配色可以保留。",
+      note: "保留超过 500,000 行的条件。支持邮箱没有出处，发布前单独向支持团队核实。",
       loadSpecimenId: "ui-chrome",
       loadLabel: "在工作台打开 ↑",
       shareLabel: "复制案例",
@@ -1054,46 +1025,46 @@ const CASES_BY_LANG = {
       loadSpecimenId: "brief",
       loadLabel: "Open in workbench ↑",
       shareLabel: "Copy example",
-      note: "Peak throughput rose fourfold. P99 latency fell by 80%.",
+      note: "Give throughput and latency a sentence each. Keep the units, the p99 label and both sets of measurements.",
     },
     {
       id: "autopsy",
       kicker: "Our homepage",
-      title: "Where the check runs",
+      title: "Show the next step",
       steps: [
         {
           cls: "is-bad",
-          label: "Previous copy",
+          label: "Before",
           text: "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.",
         },
         {
           cls: "is-good",
-          label: "Current copy",
+          label: "After",
           text: I18N.en["lead.title"] + ". " + I18N.en["lead.sub"],
         },
       ],
-      note: "Readers need to know where their files go when they open them here.",
+      note: "Tell readers how to brief their agent and where the check runs.",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "Read our site review →",
       shareLabel: "Copy example",
     },
     {
       id: "ui",
-      kicker: "Web page",
-      title: "Make the report link work",
+      kicker: "Help page",
+      title: "Say when the 12-minute limit applies",
       steps: [
         {
           cls: "is-bad",
           label: "Before",
-          html: "<code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code>",
+          text: "It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows. Support: [insert email].",
         },
         {
           cls: "is-good",
           label: "After",
-          html: "<code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code>",
+          text: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.",
         },
       ],
-      note: "The original link jumps to the top of the page. The new link works if report.html is in the same folder.",
+      note: "Keep the threshold of more than 500,000 rows. Ask the support team for the address before publishing.",
       loadSpecimenId: "ui-chrome",
       loadLabel: "Open in workbench ↑",
       shareLabel: "Copy example",
@@ -1103,12 +1074,12 @@ const CASES_BY_LANG = {
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "用 dislop 检查对外材料里的 AI 味。粘贴邮件，或打开报告、PPT 和网页文件，找出套话、空链接和过密的幻灯片。在浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "邮件、报告、PPT 或网页发出去前，用 dislop 查查 AI 味。把 AI 导语、套话和占位符的具体改法复制给 Agent，改完对照原稿核实数字和条件。浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "Check for AI slop with dislop before you send an email or publish a report, slide deck or web page. The free check runs in your browser without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "Check emails, reports, slides and web pages for AI slop with dislop. Give your agent specific instructions for chatbot replies, filler and missing details. Compare the edit with the original. Free in your browser without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
@@ -2500,6 +2471,8 @@ function editRange(f) {
 }
 
 function findingCopy(f, rule) {
+  const advice = revisionAdvice(f, currentLang);
+  if (advice) return advice;
   if (f.ruleId === "ui-dead-control" && f.modality === "pdf" && !f.match?.startsWith("[")) {
     return currentLang === "zh"
       ? { title: "PDF 链接缺少目标地址", hint: "在源文件中补上网址或移除链接。重新导出 PDF 后点开核对。" }
@@ -2534,6 +2507,11 @@ function cleanReviewHint(isZh) {
   if (currentModality === "image") {
     return isZh ? "图片元数据中未发现提示词或生成参数。" : "No prompts or generation settings found in the image metadata.";
   }
+  if (wbPlace === "draft" && !binaryAuditResult && baselineText && baselineText !== currentText) {
+    return isZh
+      ? "对照原稿核实数字、期限和例外。原稿如有缺项，确认已补全或单列了问题。"
+      : "Check figures, deadlines and exceptions against the original. Make sure any missing details were resolved or flagged separately.";
+  }
   return isZh ? "请对照原稿核实数字、期限和例外。" : "Check figures, deadlines and exceptions against the original.";
 }
 
@@ -2542,7 +2520,8 @@ function buildAgentFixBrief() {
   const { entries, skipped, coverageWarnings, packId, register } = lastRenderedAudit;
   const rules = resolveFilePack(packId, PACKS_BY_ID, currentModality).rules;
   const meta = binaryAuditResult?.binaryMeta;
-  const scope = [currentFilename];
+  const draft = !binaryAuditResult && !lastUploadedFile && wbPlace === "draft";
+  const scope = [draft ? (isZh ? "当前文字（行:列）" : "Current draft (line:column)") : currentFilename];
   if (meta && ["docx", "pptx", "pdf"].includes(meta.modality)) {
     const count = meta.slideCount ?? meta.pageCount;
     if (count > 0 && !meta.encrypted) {
@@ -2553,33 +2532,33 @@ function buildAgentFixBrief() {
     const tone = I18N[currentLang][`reg.${register}`] || I18N[currentLang]["reg.auto"];
     scope.push(label, isZh ? `语体「${tone}」` : `${tone} register`);
   }
-  const lines = [scope.join(" · ")];
-  if (!entries.length && !coverageWarnings.length && !skipped.length) {
-    const result = currentModality === "image" ? "" : isZh ? "本地规则未命中。" : "No matches in the local check. ";
-    lines.push(result + cleanReviewHint(isZh));
-    return lines.join("\n");
-  }
-  lines.push(isZh
-    ? "请对照原文件核实以下批注。没有原稿时，只说明需要核实的地方。"
-    : "Check these notes against the original file. If it is unavailable, list what needs checking.");
-  if (entries.length && currentModality !== "image") lines.push(isZh
-    ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
-    : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.");
-  for (const item of skipped) {
-    lines.push(`- [${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
-  }
+  const checks = skipped.map((item) =>
+    `[${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
   for (const warning of coverageWarnings) {
     const label = warning.kind === "review" ? (isZh ? "请核对" : "Review") : (isZh ? "未查完" : "Coverage");
-    lines.push(`- [${label}] ${coverageMessage(warning)}`);
+    checks.push(`[${label}] ${coverageMessage(warning)}`);
   }
-  for (const { f } of entries) {
-    const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
-    const loc = localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang);
-    const level = isDefectFinding(f) ? (isZh ? "硬伤" : "Defect") : (isZh ? "建议" : "Suggestion");
-    lines.push(`- [${level}] ${loc} ${title} (${f.ruleId})`);
-    if (hint) lines.push(`  ${hint}`);
+  if (wbPlace === "draft" && !binaryAuditResult && baselineText && baselineText !== currentText &&
+      draftComparisonSpans(baselineText, currentText, currentModality).some((spans) => spans.length)) {
+    checks.push(isZh
+      ? "[核对改稿] 有数字、时间或链接只在其中一版出现。请对照两版核实变化，不能确认的地方先问我。"
+      : "[Compare drafts] Some numbers, times or links appear in only one version. Check each change against both drafts and ask me about any that lack support.");
   }
-  return lines.join("\n");
+  const notes = entries.map(({ f }) => ({
+    ...findingCopy(f, rules.find((r) => r.id === f.ruleId)),
+    ruleId: f.ruleId,
+    defect: isDefectFinding(f),
+    location: localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang),
+  }));
+  const result = currentModality === "image" ? "" : isZh ? "本地规则未命中。" : "No matches in the local check. ";
+  return buildRevisionBrief({
+    lang: currentLang,
+    scope: scope.join(" · "),
+    notes,
+    checks,
+    cleanHint: result + cleanReviewHint(isZh),
+    modality: currentModality,
+  });
 }
 
 function renderBinarySummaryCard(binRes) {
@@ -2606,7 +2585,7 @@ function renderBinarySummaryCard(binRes) {
     const pgCount = meta.pageCount ?? 0;
     const pgLabel = !pgCount ? "—" : isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
     rows.push([isZh ? "页数 / 状态" : "Pages / Status", meta.encrypted ? (isZh ? "已加密（跳过未查）" : "Encrypted (skipped)") : pgLabel]);
-    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按页检查可提取的文字、空链接和版面。" : "Checks readable text, empty links and page layout."]);
+    rows.push([isZh ? "检查范围" : "Scope", isZh ? "逐页检查能提取的文字，按页码定位问题。" : "Checks readable text and locates findings by page."]);
   } else if (meta.modality === "image") {
     rows.push([isZh ? "图片尺寸" : "Dimensions", meta.width && meta.height ? `${meta.width} × ${meta.height} px (${String(meta.format || "").toUpperCase()})` : "—"]);
     rows.push([
@@ -2811,6 +2790,8 @@ function renderWorkbench(opts = {}) {
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
   const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
   if (copyAgentBtn) copyAgentBtn.hidden = isEmptySheet;
+  const briefHelp = document.getElementById("wb-brief-help");
+  if (briefHelp) briefHelp.hidden = isEmptySheet;
 
   const reviewCount = coverageWarnings.filter((item) => item.kind === "review").length;
   const incomplete = skipped.length > 0 || coverageWarnings.length > reviewCount;
@@ -7802,6 +7783,7 @@ function initDemoStage() {
       const active = card.getAttribute("data-demo-card") === slug;
       const video = card.querySelector("video[data-poster]");
       if (active && video && !video.poster) video.poster = video.dataset.poster;
+      if (!active) card.querySelector("video")?.pause();
       card.hidden = !active;
       card.classList.toggle("is-active-demo", active);
     });
@@ -8671,6 +8653,7 @@ function init() {
 
   document.getElementById("btn-copy-agent-brief")?.addEventListener("click", async (ev) => {
     if (editAuditTimer) flushLiveEditAudit();
+    rememberDraftBaseline();
     await copyTextWithFeedback(ev.currentTarget, buildAgentFixBrief());
   });
 

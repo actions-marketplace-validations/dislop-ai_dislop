@@ -170,14 +170,47 @@
 
         <div class="article-shell">
           <div class="article-prose">
-<p>The demo prints <code>exit 1</code> because the sample contains a chat greeting and an unfinished link. A later edit changes 8 attempts to 3 and drops 42 ms. Look for <code>ok=false</code> on that edit and <code>ok=true</code> on the version that keeps both values. The demo itself exits with <code>0</code>.</p>
+<p>The sample check prints <code>exit 1</code>. In the verification output, <code>ok=false</code> flags a change to a figure. Look for <code>ok=true</code> when the note keeps 8 attempts and 42 ms. The demo itself returns <code>0</code>. The first run of <code>npx</code> may download the package.</p>
 <h2 id="check-file"><span id="1-pick-the-right-surface-for-your-workflow">1. Check your own file</span></h2>
-<p>Replace <code>draft.md</code> with your file path. The check is read-only. <code>npx</code> may download the package. If the CLI is already on your path, <code>dislop check draft.md --no-llm</code> runs the same rules without sending your draft to a model.</p>
+<p>Save these four lines as <code>draft.md</code> and open the file in the <a href="../../#workbench">workbench</a>. The local check runs in your browser.</p>
+<p><strong>Before</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-before" class="language-text">Certainly, here is your release note.
+It is worth noting that updates are now faster than ever.
+Price and listing changes take effect within 30 seconds. Category changes still run overnight.
+Average update time: [insert average].</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="Copy original draft">Copy</button>
+</div>
+<!-- dislop-quote-end -->
+<p>Select <strong>Copy instructions for your agent</strong>. The button copies the filename, issue locations and editing guidance to your clipboard. It leaves out the draft text and sends nothing to the agent. Your agent needs authorized access to <code>draft.md</code> to edit it.</p>
+<p>Paste the instructions into the chat and add the following request before sending.</p>
+<p>“Remove the chat introduction. Replace the claim about speed with the time limit in the draft. Save the revision as <code>revised.md</code>. List any missing figures as questions in your reply. Don’t guess.”</p>
+<p><strong>After</strong></p>
+<!-- dislop-quote-start -->
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-text">Price and listing changes take effect within 30 seconds. Category changes still run overnight.</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-after" aria-label="Copy revision">Copy</button>
+</div>
+<!-- dislop-quote-end -->
+<p><strong>Question for the editor</strong> — What was the average update time, and which test report gives that figure?</p>
+<p>Run this read-only check in a terminal. If the CLI is already installed, <code>dislop check draft.md --no-llm</code> checks the file locally without sending it to a model.</p>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">npx --yes dislop check draft.md --no-llm</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
 </div>
 <p>By default, an unresolved <code>Defect</code> marked <code>error</code> returns <code>1</code>. A wording <code>Suggestion</code> alone returns <code>0</code>. A missing file returns <code>2</code>. If a file was skipped, inspect it separately.</p>
+<p>For the four lines in <code>draft.md</code>, expect two defects and one suggestion. Check the revision, then compare it with the original.</p>
+<div class="code-copy-bar" style="align-items:flex-start;">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-recheck" class="language-bash">npx --yes dislop check revised.md --no-llm</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-recheck" aria-label="Copy command to recheck the revision">Copy</button>
+</div>
+<div class="code-copy-bar">
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">npx --yes dislop verify draft.md revised.md</code></pre>
+  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
+</div>
+<p>For this example, the revised file returns <code>0</code> and <code>verify</code> passes. Read both versions to confirm that 30 seconds is the upper limit for price and listing changes. Category changes still run overnight. The average remains unknown.</p>
+<p>If you edited <code>draft.md</code> in place and committed the original, use <code>npx --yes dislop verify --git HEAD draft.md</code> instead. Check deadlines and exceptions by hand even when verification passes.</p>
 <figure class="guide-demo" data-demo-card="cli-check">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-cli-check"
@@ -192,12 +225,6 @@
             <span class="demo-cap-desc">The chat reply makes the command exit with code 1. After it’s removed, the remaining wording suggestion still appears. The exit code is 0.</span>
           </figcaption>
         </figure>
-<p>Keep a copy of the original. After editing, compare the two files for changes to numbers and links.</p>
-<div class="code-copy-bar">
-  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-verify" class="language-bash">npx --yes dislop verify draft.md revised.md</code></pre>
-  <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
-</div>
-<p>If the original is in Git, use <code>npx --yes dislop verify --git HEAD draft.md</code> instead. Check deadlines and exceptions against the original even if the command passes.</p>
 <h2 id="agents"><span id="2-connect-coding-agents-and-editors">2. Use dislop with an agent</span></h2>
 <h3 id="skill"><span id="install-the-cross-host-agent-skill-claude-code-codex-cursor-antigravity">Give Claude Code, Codex or Cursor writing examples</span></h3>
 <p>The dislop Skill is a set of Markdown instructions and examples. This command installs the Skill without registering an MCP server.</p>

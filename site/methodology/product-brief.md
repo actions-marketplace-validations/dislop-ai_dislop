@@ -7,20 +7,24 @@ version: 1.3.8
 
 ## Who uses it
 
-Use dislop to check for AI slop before you send, publish or hand over work. A team sending a proposal can check the email for filler and open the attached slides to see where PowerPoint shrank the type. A developer reviewing a download page can catch a link that still points to `#`.
+Use dislop to help your agent remove AI slop before you send a proposal or publish a report. It flags leftover chat replies and unfilled placeholders. You decide which wording suggestions fit the draft. A style check cannot identify the author.
 
-Try cutting the opening phrase of a release note. Keep any words that tell the reader when the change takes effect or who is exempt. An empty link needs a destination regardless of the wording. The check cannot tell who wrote the draft.
+**EXAMPLE** · Instructions for an agent editing a release note
+
+> Delete the chat greeting. Cut the filler before the retry limit. Keep the limit of 8 attempts and the exception for manual retries. If the rollout date is missing, ask me to confirm it. Save the revision separately.
+
+Check the revision again. Compare the numbers with the original and read the condition in full. Even changing “only if” to “unless” can pass `dislop verify` and reverse when a retry is allowed.
 
 ## What the result means
 
 The CLI reports concrete defects separately from wording suggestions. Deterministic pack checks alone can report a `Defect`. An error fails the default check. A warning only blocks a run with `--fail-on warning`. A `Suggestion` can come from a local rule or an optional model review and never fails CI on its own.
 
-A quiet report still needs a reader. If an edit changes who can approve an exception, the new text can pass every rule. `dislop verify` compares a revision with its source for changes such as missing numbers and links. Read the two versions together to check duties and exceptions. Look at rendered slides and pages, especially when the report says it skipped content.
+`dislop verify draft.md revised.md` compares an edit with the original for changes such as missing numbers and links. Review PowerPoint slides and web pages as your readers will see them, especially if the check skipped content.
 
 ## Where to start
 
-- [Browser workbench](https://dislop.com/#workbench). Paste text or open a file. Local checks need no login. The browser has its own rule set, so use the CLI to reproduce a CI result.
-- [Command line and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/). Run `npx --yes dislop demo` with Node.js 20 or later. Then run `dislop check draft.md --no-llm` with the installed CLI. The Python launcher also needs Node.js.
+- [Browser workbench](https://dislop.com/#workbench). Check text or a file locally without signing in. Select **Copy instructions for your agent**. Review the filename and issue locations before you paste the instructions into an agent that has the draft. The button omits the draft text and never sends or edits the file.
+- [Command line and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/). Run `npx --yes dislop demo` with Node.js 20 or later. Then run `dislop check draft.md --no-llm` with the installed CLI. Use the CLI to reproduce a CI result because the browser has its own rule set. The Python launcher also needs Node.js.
 - [Agent setup](https://dislop.com/tools/index.md). The Markdown Skill provides examples. The local stdio MCP server runs on the same machine as its host. Using a hosted MCP tool sends its inputs to the server. The agent host has its own data policy.
 
 ## How checks are built

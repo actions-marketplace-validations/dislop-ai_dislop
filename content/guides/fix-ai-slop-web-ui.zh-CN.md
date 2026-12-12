@@ -1,63 +1,68 @@
 ---
 slug: "fix-ai-slop-web-ui"
 lang: "zh"
-title: "修好 AI 生成网页里打不开的报告链接"
+title: "让 Agent 改好网页上的导出说明"
 navTitle: "前端页面去 AI 味"
-description: "用 dislop 区分 HTML 里的占位链接和缺失的报告文件。改完再用键盘打开报告，在手机上核对查询耗时。"
-summary: "点“查看报告”却回到页首，先看链接指向哪里。把地址改成报告的实际路径。报告还没准备好，就先去掉这个入口。"
+description: "把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。"
+summary: "工作区超过 500,000 行时，导出最多需要 12 分钟。请 Agent 把这句说明放在开头。支持邮箱有出处就补上，查不到就单独列为待确认问题。"
 category: "前端与视觉"
 published: "2026-11-23"
 updated: "2026-12-12"
 readingMinutes: 2
-keywords: ["前端去 AI 味", "HTML 链接检查", "占位链接", "网页交互测试"]
-relatedRules: ["ui-dead-control", "ui-ai-gradient"]
+keywords: ["网页文案", "Agent 修改要求", "HTML 检查", "导出耗时"]
+relatedRules: ["unfilled-placeholder", "zh-bureaucratic-padding"]
 relatedGuides: ["what-is-ai-slop", "deslop-pptx-docx", "agent-cli-mcp-tutorial"]
 sources: ["pbakaus-impeccable"]
 faqs:
-  - q: "报告文件没放进去，为什么工作台没报错？"
-    a: "这个例子里的 # 占位链接能被工作台查出来。改完地址后，如果只在工作台打开 index.html，它看不到同一目录下有没有 report.html。请在本机用命令行检查路径。"
-  - q: "渐变和圆角都要去掉吗？"
-    a: "读得清就可以保留。如果渐变背景让数字的一部分看不清，先给数字加一块纯色底，再看效果。"
+  - q: "复查通过就能发布吗？"
+    a: "示例里的邮箱占位符已经删掉，但地址还没核实。如果读者要靠这页联系支持团队，发布前得先确认地址，补回页面后再看一遍。"
+  - q: "工作台会把网页发给 Agent 吗？"
+    a: "不会。你自己决定把修改要求粘贴到哪里。请确认所选的 Agent 有权查看原稿。"
 ---
 
-网页上写着“查询耗时 18 ms”。读者想核对这个数字，点“查看报告”却还在原页。
+## 1. 在工作台检查原稿
 
-## 1. 复现打不开报告的问题
+把下面的内容存成 `index.html`，在[工作台](https://dislop.com/zh/#workbench)打开这个文件。
 
-在空目录里新建 `index.html`，填入下面这行。用浏览器打开文件，点一下链接。
+**改前**
 
 ```html
-<a href="#">查看报告</a>
+<p>值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。</p><p>支持邮箱：【待补充】</p>
 ```
 
-这里的 [`#`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) 指向本页顶部。在同一目录运行下面的命令，首次运行时可能会下载 dislop。
+支持邮箱没填，工作台把它标为硬伤。句首的套话属于修改建议，删掉后读者能更快看到导出要等多久。
+
+## 2. 告诉 Agent 哪些信息要留
+
+点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。选一个能读取 `index.html` 的 Agent，把修改要求粘贴到对话里，再加上这段话。
+
+“删掉开场套话，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 `revised.html`。”
+
+**改后**
+
+```html
+<p>工作区超过 500,000 行时，导出最多需要 12 分钟。</p>
+```
+
+**待确认问题**
+
+这页应该留哪个支持邮箱？在哪里能查到这个地址？
+
+## 3. 用手机读一遍改稿
+
+用手机预览 `revised.html`，看看条件有没有被截断。如果工作区正好有 500,000 行，这条说明就不适用。“最多”表示导出可能提前完成。
+
+把改稿放回工作台复查，或在本机运行下面两条命令。`npx` 首次运行可能要联网下载 dislop。
 
 ```bash
-npx --yes dislop@1.3.8 check index.html --no-llm
+npx --yes dislop@1.3.8 check revised.html --no-llm
+npx --yes dislop@1.3.8 verify index.html revised.html
 ```
 
-第 1 行会报 `placeholder-dead-link`，命令退出码为 `1`。
+这份改稿的 `check` 结果是零硬伤，`verify` 也通过了。支持邮箱仍需另行确认。
 
-## 2. 让链接指向报告文件
+## 附录 · 排查报告链接
 
-把 `index.html` 里的内容换成下面这行，再跑一次检查。
+点“查看报告”却[回到页首](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)，先找 `href="#"`。在网页所在目录运行 `npx --yes dislop@1.3.8 check index.html --no-llm`，`placeholder-dead-link` 表示这里用了占位链接。换成 `./report.html` 后如果报 `broken-local-link`，核对路径和文件是否存在。
 
-```html
-<a href="./report.html">查看报告</a>
-```
-
-这次会报 `broken-local-link`，退出码还是 `1`。链接有了地址，文件还没放进去。把下面的示例存为同一目录下的 `report.html`。
-
-```html
-<h1>压测报告</h1><p>18 ms</p>
-```
-
-再查一次，示例的退出码变为 `0`。刷新 `index.html`，按 `Tab` 选中链接，再按回车。确认打开的是压测报告，里面写着 18 ms。
-
-![示例查询耗时 18 ms，改好链接后可以查看压测报告。](demo:ui-slop)
-
-## 3. 用键盘和手机试一遍
-
-如果结果就在原页展开，可以用[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)。我们试了两个“显示结果”按钮，一个能展开结果，另一个没绑定任何操作。静态检查都通过了。让按钮获得焦点后，按回车或空格，看看结果有没有出现。
-
-在手机上看一眼数字和单位。如果卡片层层嵌套，内边距把“ms”单独挤到下一行，先去掉一层外框，再看能否连着读完“18 ms”。
+按 `Tab` 选中链接，再按回车确认报告能打开。[演示视频](https://dislop.com/assets/demos/ui-slop-zh-v3.mp4)里的报告显示查询耗时 18 ms。如果靠[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)在原页展开结果，再试试回车和空格。

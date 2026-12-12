@@ -26,11 +26,36 @@ faqs:
 npx --yes dislop demo
 ```
 
-The demo prints `exit 1` because the sample contains a chat greeting and an unfinished link. A later edit changes 8 attempts to 3 and drops 42 ms. Look for `ok=false` on that edit and `ok=true` on the version that keeps both values. The demo itself exits with `0`.
+The sample check prints `exit 1`. In the verification output, `ok=false` flags a change to a figure. Look for `ok=true` when the note keeps 8 attempts and 42 ms. The demo itself returns `0`. The first run of `npx` may download the package.
 
 ## 1. Check your own file
 
-Replace `draft.md` with your file path. The check is read-only. `npx` may download the package. If the CLI is already on your path, `dislop check draft.md --no-llm` runs the same rules without sending your draft to a model.
+Save these four lines as `draft.md` and open the file in the [workbench](https://dislop.com/#workbench). The local check runs in your browser.
+
+**Before**
+
+```text
+Certainly, here is your release note.
+It is worth noting that updates are now faster than ever.
+Price and listing changes take effect within 30 seconds. Category changes still run overnight.
+Average update time: [insert average].
+```
+
+Select **Copy instructions for your agent**. The button copies the filename, issue locations and editing guidance to your clipboard. It leaves out the draft text and sends nothing to the agent. Your agent needs authorized access to `draft.md` to edit it.
+
+Paste the instructions into the chat and add the following request before sending.
+
+“Remove the chat introduction. Replace the claim about speed with the time limit in the draft. Save the revision as `revised.md`. List any missing figures as questions in your reply. Don’t guess.”
+
+**After**
+
+```text
+Price and listing changes take effect within 30 seconds. Category changes still run overnight.
+```
+
+**Question for the editor** — What was the average update time, and which test report gives that figure?
+
+Run this read-only check in a terminal. If the CLI is already installed, `dislop check draft.md --no-llm` checks the file locally without sending it to a model.
 
 ```bash
 npx --yes dislop check draft.md --no-llm
@@ -38,15 +63,21 @@ npx --yes dislop check draft.md --no-llm
 
 By default, an unresolved `Defect` marked `error` returns `1`. A wording `Suggestion` alone returns `0`. A missing file returns `2`. If a file was skipped, inspect it separately.
 
-![Removing a chat greeting changes the exit code from 1 to 0 even with a wording suggestion left.](demo:cli-check)
+For the four lines in `draft.md`, expect two defects and one suggestion. Check the revision, then compare it with the original.
 
-Keep a copy of the original. After editing, compare the two files for changes to numbers and links.
+```bash
+npx --yes dislop check revised.md --no-llm
+```
 
 ```bash
 npx --yes dislop verify draft.md revised.md
 ```
 
-If the original is in Git, use `npx --yes dislop verify --git HEAD draft.md` instead. Check deadlines and exceptions against the original even if the command passes.
+For this example, the revised file returns `0` and `verify` passes. Read both versions to confirm that 30 seconds is the upper limit for price and listing changes. Category changes still run overnight. The average remains unknown.
+
+If you edited `draft.md` in place and committed the original, use `npx --yes dislop verify --git HEAD draft.md` instead. Check deadlines and exceptions by hand even when verification passes.
+
+![Removing a chat greeting changes the exit code from 1 to 0 even with a wording suggestion left.](demo:cli-check)
 
 ## 2. Use dislop with an agent
 
