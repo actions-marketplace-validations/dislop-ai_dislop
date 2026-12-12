@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import test from "node:test";
 import { runCli } from "../src/cli-main.mjs";
+import { scanRecentBashDeliverables } from "../src/commands/hook.mjs";
 import { BUILTIN_GENRES, normalizeGenreValue, resolveLayeredConfig } from "../src/kernel/config.mjs";
 import { verifyBaselineFacts, verifyDocumentRevision } from "../src/kernel/fact-gate.mjs";
 import { finalizeReportItems, runDocumentPipeline } from "../src/kernel/pipeline.mjs";
@@ -399,6 +401,37 @@ test("wechat-im genre registration and genre-over-core bare-rule deduplication w
     assert.equal(await runCli(["check", imPath, "--genre", "wechat-im", "--no-llm", "--json"], ioIm), 0);
     assert.deepEqual(JSON.parse(ioIm.getStdout()).genres, ["wechat-im"]);
   } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a slow directory listing still gives the hook one eligible root file", (t) => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "dislop-hook-scan-")));
+  try {
+    fs.mkdirSync(path.join(root, "0-nested"));
+    for (const file of ["a.md", "b.md", "c.md", "0-nested/other.md"]) {
+      fs.writeFileSync(path.join(root, file), "[TODO]\n");
+    }
+    const read = fs.readdirSync;
+    let elapsed = 0;
+    let reads = 0;
+    t.mock.method(performance, "now", () => elapsed);
+    t.mock.method(fs, "readdirSync", (dir, options) => {
+      reads += 1;
+      elapsed += 25;
+      return read(dir, options).sort((a, b) => a.name.localeCompare(b.name));
+    });
+    const scan = (options) => scanRecentBashDeliverables(root, { ignorePatterns: ["a.md"], ...options });
+    assert.deepEqual(scan({ maxMs: 0 }), []);
+    assert.deepEqual(scan({ maxFiles: 0 }), []);
+    assert.equal(reads, 0);
+    assert.deepEqual(scan({ maxEntries: 2 }), []);
+    assert.deepEqual(scan(), [path.join(root, "b.md")]);
+    fs.utimesSync(path.join(root, "b.md"), 1, 1);
+    assert.deepEqual(scan(), []);
+    assert.equal(reads, 3);
+  } finally {
+    t.mock.restoreAll();
     fs.rmSync(root, { recursive: true, force: true });
   }
 });

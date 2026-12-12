@@ -110,9 +110,9 @@ function extractCommandDeliverablePaths(commandText, cwd) {
 }
 
 /**
- * Bounded BFS scan for recently modified (`mtime < 60s`) deliverable files
- * (`.md`, `.html`, `.docx`, `.pptx`, `.pdf`) with strict time (`<= 15ms`),
- * entry (`<= 1000`), and output (`<= 16`) caps.
+ * Scan recent deliverables breadth first. A slow initial directory read can
+ * exhaust the 15 ms budget. In that case try one eligible file in the root
+ * without entering subdirectories. Entry, age and output limits still apply.
  */
 export function scanRecentBashDeliverables(
   rootDir,
@@ -126,16 +126,19 @@ export function scanRecentBashDeliverables(
     maxFiles = HOOK_MAX_FILES,
   } = {},
 ) {
-  const startMs = performance.now();
-  const ignoreRoot = resolveComparablePath(projectRoot || rootDir);
+  if (maxMs <= 0 || maxFiles <= 0 || maxEntries <= 0) return [];
+  const deadline = performance.now() + maxMs;
+  const root = resolveComparablePath(rootDir);
+  const ignoreRoot = projectRoot && projectRoot !== rootDir ? resolveComparablePath(projectRoot) : root;
   const isIgnored = compileIgnoreMatchers(ignorePatterns);
-  const queue = [resolveComparablePath(rootDir)];
+  const queue = [root];
   const hits = [];
   let visited = 0;
+  let triedFile = false;
 
   while (queue.length > 0 && visited < maxEntries) {
-    if (performance.now() - startMs >= maxMs) break;
     const dir = queue.shift();
+    if (dir !== root && performance.now() >= deadline) break;
     let entries;
     try {
       entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -144,8 +147,10 @@ export function scanRecentBashDeliverables(
     }
 
     for (const entry of entries) {
-      visited += 1;
-      if (visited > maxEntries || performance.now() - startMs >= maxMs) break;
+      const expired = performance.now() >= deadline;
+      if (++visited > maxEntries || (expired && (triedFile || dir !== root))) break;
+      if (expired && !entry.isFile()) continue;
+      if (entry.isFile() && !BASH_SCAN_EXTS.has(path.extname(entry.name).toLowerCase())) continue;
 
       const full = path.join(dir, entry.name);
       const rel = path.relative(ignoreRoot, full).replace(/\\/g, "/");
@@ -154,9 +159,8 @@ export function scanRecentBashDeliverables(
         if (HOOK_SKIP_DIRS.has(entry.name) || isIgnored(rel, true)) continue;
         queue.push(full);
       } else if (entry.isFile()) {
-        const ext = path.extname(entry.name).toLowerCase();
-        if (!BASH_SCAN_EXTS.has(ext)) continue;
         if (isIgnored(rel, false)) continue;
+        triedFile = true;
         let stat;
         try {
           stat = fs.statSync(full);
@@ -377,7 +381,7 @@ export async function runHookCommand(positionals, flags, io = {}) {
       }
     }
   } else if (isStopEvent) {
-    // End-of-turn Stop hook: bounded mtime<60s scan (<=15ms, <=1000 entries, <=16 files) respecting .dislop.json ignore
+    // Stop events use the same bounded scan and ignore patterns as shell events.
     const recentFiles = scanRecentBashDeliverables(effectiveCwd, {
       ignorePatterns,
       projectRoot: config.projectDir || effectiveCwd,
