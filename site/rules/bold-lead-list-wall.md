@@ -21,7 +21,7 @@ family: frame/list-wall
 - EN: If the items argue one thesis, turn them into a short paragraph; keep bulleted bold labels only for true reference tables, CLI flags, or glossaries.
 - ZH: 如果是在阐述同一观点，改写为有主次逻辑的自然段；仅在参数说明、术语表或清单核对时保留加粗列表。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - EN example: deterministic · `en/core/prose/bold-lead-list-wall` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 - ZH example: deterministic · `zh/core/prose/bold-lead-list-wall` (Suggestion, hint) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 

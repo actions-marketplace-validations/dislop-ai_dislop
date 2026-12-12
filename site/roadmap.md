@@ -1,20 +1,20 @@
 ---
 content-type: reference-data
-version: 1.3.6
-snapshot: 2026-12-06
+version: 1.3.7
+snapshot: 2026-12-12
 ---
 
 # Roadmap
 
 [简体中文](./roadmap.zh-CN.md) · [Product Brief](./methodology/product-brief.md)
 
-Last updated: `2026-12-06` · Current baseline: `v1.3.6` (Node.js Micro-Kernel Linter · `dislop.com` live)
+Last updated: `2026-12-12` · Current baseline: `v1.3.7` (Node.js Micro-Kernel Linter · `dislop.com` live)
 
 This roadmap tracks what `dislop` ships today, how we expand from coding agents and CI pipelines to office agents and human writers, and the open design questions we decide together in [GitHub Discussions](https://github.com/dislop-ai/dislop/discussions) or [Issues](https://github.com/dislop-ai/dislop/issues).
 
 ---
 
-## 1. Where We Are (`v1.3.6` Shipped)
+## 1. Where We Are (`v1.3.7` Shipped)
 
 | Area | Shipped today | Key files |
 |---|---|---|

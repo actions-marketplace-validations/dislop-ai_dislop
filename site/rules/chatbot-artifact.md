@@ -21,7 +21,7 @@ family: hygiene/chat-residue
 - EN: Delete the conversational wrapper or internal citation token completely; start at the actual subject.
 - ZH: 直接删掉对话寒暄句或内部引用残迹，正文从实际内容开始。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - EN example: deterministic · `en/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`
 - ZH example: deterministic · `zh/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 

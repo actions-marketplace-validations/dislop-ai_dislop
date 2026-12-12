@@ -95,7 +95,7 @@ const I18N = {
     "cases.readAll": "更多对照案例（.md）→",
 
     "demos.title": "看 dislop 怎样检查文件",
-    "demos.desc": "演示根据 dislop v1.3.6 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
+    "demos.desc": "演示根据 dislop v1.3.7 在本地检查示例文件的结果制作。可暂停、拖动进度条或全屏看细节。",
     "demos.tab2": "命令行检查",
     "demos.tab3": "改稿核对",
     "demos.tab4": "网页",
@@ -412,7 +412,7 @@ const I18N = {
     "cases.readAll": "More examples (.md) →",
 
     "demos.title": "Watch a file go through dislop",
-    "demos.desc": "These clips replay local runs of dislop v1.3.6 on sample files. Pause or scrub to inspect a finding.",
+    "demos.desc": "These clips replay local runs of dislop v1.3.7 on sample files. Pause or scrub to inspect a finding.",
     "demos.tab2": "CLI check",
     "demos.tab3": "Check an edit",
     "demos.tab4": "Web page",
@@ -1367,7 +1367,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.6
+      - uses: dislop-ai/dislop@v1.3.7
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,
@@ -1430,7 +1430,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.6
+      - uses: dislop-ai/dislop@v1.3.7
         with:
           since: origin/\${{ github.base_ref }}
           fail-on: error`,

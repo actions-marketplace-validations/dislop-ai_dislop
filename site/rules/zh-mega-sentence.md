@@ -21,8 +21,8 @@ family: rhythm/mega-sentence
 - EN: Split at the natural clause shift using periods so each sentence carries one main subject and action.
 - ZH: 按事件或条件转换处切成句号短句，每句只交代一个主动作或边界条件。
 
-## CLI status (v1.3.6)
-- ZH example: browser workbench only · no v1.3.6 CLI rule
+## CLI status (v1.3.7)
+- ZH example: browser workbench only · no v1.3.7 CLI rule
 
 ## Exemplar (Reference Data)
 

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.6
+version: 1.3.7
 ---
 
 # 把去 AI 味检查接进 Claude Code、Codex、Cursor 与 CI：Skill / CLI / MCP 教程
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.6
+      - uses: dislop-ai/dislop@v1.3.7
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error

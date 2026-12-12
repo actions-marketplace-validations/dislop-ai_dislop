@@ -21,8 +21,8 @@ family: ui/slop-chrome
 - EN: Remove fake window dots, sequential numeric kickers, and tinted icon tiles; organize cards with real headings and alignment.
 - ZH: 删去假窗口圆点、编号眉题和马卡龙图标块，靠真实小标题和对齐建立网格秩序。
 
-## CLI status (v1.3.6)
-- EN and ZH examples: browser workbench only · no v1.3.6 CLI rule
+## CLI status (v1.3.7)
+- EN and ZH examples: browser workbench only · no v1.3.7 CLI rule
 
 ## Exemplar (Reference Data)
 

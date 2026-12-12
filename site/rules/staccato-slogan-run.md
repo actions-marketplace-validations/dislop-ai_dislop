@@ -21,8 +21,8 @@ family: frame/staccato
 - EN: Combine the fragments into one factual sentence naming the cause and effect, or cut purely decorative rhythm beats.
 - ZH: 把零碎口号合并为一句交代因果与边界的完整陈述，删去纯节奏铺陈。
 
-## CLI status (v1.3.6)
-- EN and ZH examples: deterministic · `en/core/prose/staccato-slogan-run` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
+## CLI status (v1.3.7)
+- browser workbench only · no v1.3.7 CLI rule
 
 ## Exemplar (Reference Data)
 

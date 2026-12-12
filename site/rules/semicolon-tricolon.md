@@ -21,7 +21,7 @@ family: punctuation/tricolon
 - EN: Break the symmetry: split into plain sentences of unequal length or keep only the concrete behaviors.
 - ZH: 打破三段工整对称：拆成长短不一的平实句子，或删掉充数的并列分句。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - EN example: deterministic · `en/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/genre/essay --no-llm`
 - ZH example: deterministic · `zh/genre/essay/semicolon-tricolon` (Suggestion, hint) · `npx --yes dislop check draft.md --pack zh/genre/essay --no-llm`
 

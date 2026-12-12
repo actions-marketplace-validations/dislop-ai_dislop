@@ -21,7 +21,7 @@ family: deck/density
 - EN: Trim the overflowing copy or enlarge the text frame so body type renders at 100% scale.
 - ZH: 精简溢出文案或调大文本框尺寸，使正文按 100% 原始字号清晰排布。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - EN and ZH examples: file check (.pptx) · `common/modality/slide-deck/slide-autofit-shrink` (Defect, warning) · `npx --yes dislop check deck.pptx --pack common/modality/slide-deck --no-llm`
 
 ## Exemplar (Reference Data)

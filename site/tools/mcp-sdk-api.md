@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.6
+version: 1.3.7
 ---
 
 # Official Cloud MCP, HTTP API & `dislop/sdk`

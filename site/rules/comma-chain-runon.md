@@ -21,7 +21,7 @@ family: punctuation/comma-chain
 - EN: Split into 2–3 shorter sentences with a clear main verb in each, and drop redundant parallel clauses.
 - ZH: 拆成 2 到 3 句主干清晰的短句，顺手删掉凑排比的空分句。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - EN example: semantic, needs a model · prompt rule `en/genre/essay/comma-chain-runon` · `npx --yes dislop check draft.md --pack en/genre/essay --engine byok`
 - ZH example: deterministic · `zh/genre/essay/comma-chain-runon` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/genre/essay --no-llm`
 

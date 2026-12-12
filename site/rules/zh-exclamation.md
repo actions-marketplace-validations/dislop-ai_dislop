@@ -21,8 +21,8 @@ family: punctuation/exclamation
 - EN: Change trailing exclamation marks to periods and remove emotional hype adverbs.
 - ZH: 把句末感叹号改回句号，删去`重磅/太棒了/彻底告别`等鼓动字眼。
 
-## CLI status (v1.3.6)
-- ZH example: browser workbench only · no v1.3.6 CLI rule
+## CLI status (v1.3.7)
+- ZH example: browser workbench only · no v1.3.7 CLI rule
 
 ## Exemplar (Reference Data)
 

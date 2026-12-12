@@ -1,24 +1,24 @@
 {
   "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "skills": [
     {
       "name": "dislop",
       "type": "skill-md",
       "description": "Use when drafting or revising text or deliverables a person will read: README, docs, PR descriptions, release notes, RFCs, postmortems, CLI help/errors, emails, essays, web pages and UI copy (HTML/CSS/JSX/SVG), or Word and PowerPoint files. Removes AI-sounding phrasing, chatbot leftovers, placeholders, and template layouts without changing facts.",
       "url": "https://dislop.com/tools/skill.md",
-      "digest": "sha256:865b38fe812f0c91212a3318f37db00163f940b311ff2c440b0bd873785b7456",
+      "digest": "sha256:86aca7fbea2959a7c2a992de96d107d66f1f9b805b022d9334c457d0166ca92f",
       "install": "npx --yes skills add dislop-ai/dislop --skill dislop",
       "references": [
         {
           "name": "work-docs",
           "url": "https://dislop.com/tools/references/work-docs.md",
-          "digest": "sha256:79105653c4220dcbcd4dfd57df6a5189e6732f464cc5973650cb727c9b9b9edc"
+          "digest": "sha256:79f5e40f53e5cfb992716398008045977552d9b8e2386c5cdb9e4cf4172918e0"
         },
         {
           "name": "work-docs.zh-CN",
           "url": "https://dislop.com/tools/references/work-docs.zh-CN.md",
-          "digest": "sha256:af42033deaedaa0de7517a1d8b0f1cb59946489689ed36424272aff0c0787ddf"
+          "digest": "sha256:cfc940fe964975e98ba3450db132fa82e57d028746e1b081d4d0f5391d0ce633"
         },
         {
           "name": "essay",

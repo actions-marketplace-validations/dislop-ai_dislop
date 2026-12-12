@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.6
+version: 1.3.7
 ---
 
 # 什么是 AI 味：从词面套话、二阶句式到模板网页与 PPT 的识别图谱

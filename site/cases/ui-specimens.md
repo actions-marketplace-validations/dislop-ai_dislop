@@ -1,6 +1,6 @@
 ---
 content-type: reference-data
-version: 1.3.6
+version: 1.3.7
 snapshot: 2026-11-21
 ---
 

@@ -4,6 +4,18 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.7] - 2026-12-12
+
+### Fixed
+- `dislop fix --auto` keeps deadlines and leading inline code when removing filler. The prose checks leave numbered clauses and repeated definition labels alone. Three short English sentences in a row no longer trigger a suggestion on length alone.
+- `dislop verify` compares link destinations even when the visible text stays the same. It also preserves code examples and comparison operators in HTML.
+- PDF checks now report the page with unmapped Type 3 glyphs. A mapped Type 3 font no longer triggers the warning.
+
+### Website
+- The English and Chinese workbenches include a loan agreement example showing how an edit can lose a deadline without triggering a style rule.
+- You can pause the demos on a result, drag the timeline and open a clip in full screen. The playback controls sit below the result.
+- The remote MCP setup snippet now copies as valid JSON.
+
 ## [1.3.6] - 2026-12-07
 
 ### Added

@@ -21,7 +21,7 @@ family: lexicon/dev-jargon
 - EN: Replace each abstract buzzword with the concrete retry count, queue limit, or exit code.
 - ZH: 把空洞黑话拆成真实机制：写出具体报错码、重试上限、超时秒数或人工处理步骤。
 
-## CLI status (v1.3.6)
+## CLI status (v1.3.7)
 - ZH example: semantic, needs a model · prompt rule `zh/genre/tech-doc/bureaucratic-tech-padding` · `npx --yes dislop check draft.md --pack zh/genre/tech-doc --engine byok`
 
 ## Exemplar (Reference Data)
