@@ -404,7 +404,7 @@ const I18N = {
     "hp.tabTrap": "Flawed edit",
     "hp.tabGood": "After",
     "hp.meta": "Checked in this tab",
-    "hp.openWb": "Edit this example ↓",
+    "hp.openWb": "Compare in workbench ↓",
 
     "cases.title": "Before and after",
     "cases.desc":
@@ -705,18 +705,18 @@ const HERO_PROOF_BY_LANG = {
     goodVerdict: "保留了 30 秒的上限，也交代了例外。调整类目仍要等到夜间。",
   },
   en: {
-    filename: "release-notes.md",
+    filename: "recordings.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind. [insert docs link]",
-    trap: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. This isn't just a retry policy — it's peace of mind.",
-    good: "If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days.",
+    bad: "It is important to note that meeting recordings are automatically deleted 90 days after the meeting. Recordings that have been pinned are exempt from this policy. The option to pin a recording is available only to the meeting host. [insert help link]",
+    trap: "Pin any recording you want to keep. All other recordings are deleted automatically.",
+    good: "To keep a recording, ask the meeting host to pin it. Only the host can do that. We automatically delete unpinned recordings 90 days after the meeting.",
     badNotes: [
-      { kind: "error", label: "Defect: ", text: "Replace the placeholder with a link to the retry policy, or remove it." },
-      { kind: "warn", label: "Suggestion: ", text: "Cut the whole “peace of mind” sentence. The retry limit and retention period are already clear." },
+      { kind: "error", label: "Defect: ", text: "The help link is still a placeholder." },
+      { kind: "warn", label: "Suggestion: ", text: "Skip the preamble. Tell attendees who can pin the recording." },
     ],
-    trapVerdict: "The placeholder is gone. The closing slogan still adds no retry details.",
-    goodVerdict: "Readers can still tell how often delivery is retried and how long they have to recover a failed event.",
+    trapVerdict: "This edit drops the 90-day deadline and tells attendees to do something only the host can do.",
+    goodVerdict: "We put the request first. The 90 days still start on the meeting date.",
   },
 };
 
@@ -2453,6 +2453,11 @@ function setHeroProofState(nextState) {
 
 // ---------- Workbench Renderers ----------
 
+function homepageSpecimen() {
+  const data = HERO_PROOF_BY_LANG[currentLang] || HERO_PROOF_BY_LANG.zh;
+  return { ...data, id: "hero-proof", notes: { trap: data.trapVerdict, good: data.goodVerdict } };
+}
+
 function getCustomSpecimenOptionLabel() {
   const isZh = currentLang === "zh";
   if (customRuleTitle === "hero-proof") {
@@ -3437,8 +3442,12 @@ function renderWorkbench(opts = {}) {
     </div>`);
   }
 
-  if (findings.length === 0 && skipped.length === 0 && coverageWarnings.length === 0) {
-    const sampleNote = wbPlace === "example" && activeSpecimen?.notes?.[exampleVersion];
+  const noMatches = findings.length === 0 && skipped.length === 0 && coverageWarnings.length === 0;
+  const sampleNote = noMatches && wbPlace === "example" && activeSpecimen?.notes?.[exampleVersion];
+  const sheetNote = document.getElementById("wb-sample-note");
+  if (sheetNote) sheetNote.textContent = sampleNote || "";
+
+  if (noMatches) {
     const cleanMsg = isEmptySheet
       ? isZh
         ? "边输入或粘贴正文，这里会实时列出检查结果；也可以直接拖入本地文档或图片。"
@@ -3450,7 +3459,8 @@ function renderWorkbench(opts = {}) {
         : isZh
           ? "本地规则未发现已知套话或硬伤（离线规则聚焦明确问题，不替代深度审稿）。"
           : "No known patterns found by local rules (offline checks target known defects and clichés).";
-    cards.push(`<div class="clean-sheet-msg${isEmptySheet ? " is-empty-draft" : ""}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
+    const noteClass = isEmptySheet ? " is-empty-draft" : sampleNote ? " is-sample" : "";
+    cards.push(`<div class="clean-sheet-msg${noteClass}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
 
   orderedFindingEntries.forEach(({ f, idx }) => {
@@ -8601,7 +8611,7 @@ function init() {
     if (wbPlace === "draft") {
       snapshotCurrentToSlot();
     }
-    const data = HERO_PROOF_BY_LANG[currentLang] || HERO_PROOF_BY_LANG.zh;
+    const data = homepageSpecimen();
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
     wbPlace = "example";
@@ -8612,15 +8622,7 @@ function init() {
     lastUploadedPreviewDataUrl = null;
     binaryAuditResult = null;
     customRuleTitle = "hero-proof";
-    activeSpecimen = {
-      id: "hero-proof",
-      pack: data.pack,
-      filename: data.filename,
-      modality: data.modality,
-      bad: data.bad,
-      good: data.good,
-      trap: data.trap,
-    };
+    activeSpecimen = data;
     currentPackId = data.pack;
     currentRegister = "auto";
     currentFilename = data.filename;
@@ -9575,8 +9577,8 @@ function init() {
         loadRuleInWorkbench(exObj.customRuleTitle);
       } else {
         activeSpecimenIdx = exObj.activeSpecimenIdx ?? 0;
-        activeSpecimen = nextList[activeSpecimenIdx] || nextList[0];
         customRuleTitle = exObj.customRuleTitle || null;
+        activeSpecimen = customRuleTitle === "hero-proof" ? homepageSpecimen() : nextList[activeSpecimenIdx] || nextList[0];
         exampleVersion = nextVer;
         currentPackId =
           nextVer === "edited" && (PACKS_BY_ID[exObj.packId] || exObj.packId === "auto")

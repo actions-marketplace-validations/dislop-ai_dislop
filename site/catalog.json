@@ -445,13 +445,13 @@
         "business-brief",
         "deck-and-ui"
       ],
-      "bytes": 1715,
-      "approxTokens": 429,
+      "bytes": 1888,
+      "approxTokens": 472,
       "relatedTools": [
         "cli",
         "browser-workbench"
       ],
-      "sha256": "2b27f07b32c66d482322d6b64b004097e43f82c9190e73a4a10ae5e5104426bf"
+      "sha256": "4cb34223fd6839f70127f6a7e510557bb1b0645520d14f368d46b497a3575b94"
     },
     {
       "id": "cases-ui-specimens",

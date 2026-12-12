@@ -1560,6 +1560,7 @@ html[lang^="zh"] .lead-sub {
 }
 
 /* Mobile Text | Results switch (hidden on desktop) */
+#wb-sample-note,
 .wb-mobile-tabs {
   display: none;
 }
@@ -1764,7 +1765,7 @@ html[lang^="zh"] .lead-sub {
   background-color: var(--mark-warn-wash);
 }
 
-.wb-ver-badge.is-clean {
+.wb-version-group button:not(#btn-apply-trap) .wb-ver-badge.is-clean {
   color: var(--ok);
   background-color: var(--ok-wash);
 }
@@ -3287,6 +3288,7 @@ html[lang^="zh"] .editor-textarea {
   color: var(--ok);
 }
 
+.clean-sheet-msg.is-sample,
 .clean-sheet-msg.is-empty-draft {
   color: var(--ink-2);
 }
@@ -5214,6 +5216,16 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
   #cli-mcp,
   #wb-notes-anchor {
     scroll-margin-top: 96px;
+  }
+  #wb-sample-note:not(:empty) {
+    display: block;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-left: 2px solid var(--rule-strong);
+    background: var(--inset);
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    line-height: 1.5;
   }
   .wb-mobile-tabs {
     display: grid;

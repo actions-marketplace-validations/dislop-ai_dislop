@@ -195,7 +195,7 @@
         <div class="hero-proof" aria-label="Before and after editing example">
           <div class="hero-slip">
             <div class="hero-slip-head">
-              <div class="hero-slip-meta" aria-hidden="true"><span>release-notes.md</span></div>
+              <div class="hero-slip-meta" aria-hidden="true"><span>recordings.md</span></div>
               <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
                 <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">Before</button>
                 <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">After</button>
@@ -205,18 +205,18 @@
               <!-- dislop-quote-start -->
               <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
                 <!-- dislop-ignore-next-line unfilled-placeholder -- intentional before-edit hero proof specimen -->
-                If a webhook delivery fails, we retry it up to 8 times in 24 hours with exponential backoff. If all retries fail, we keep the event in a dead-letter queue for 14 days. <span class="mark-span mark-warn" data-finding-idx="0" title="&quot;Not X, but Y&quot; slogan frame" tabindex="0">This isn't just a retry policy — it's peace of mind</span>. <span class="mark-span mark-error" data-finding-idx="1" title="Unfilled placeholder" tabindex="0">[insert docs link]</span>
+                <span class="mark-span mark-warn" data-finding-idx="0" title="Throat-clearing opener" tabindex="0">It is important to note that</span> meeting recordings are automatically deleted 90 days after the meeting. Recordings that have been pinned are exempt from this policy. The option to pin a recording is available only to the meeting host. <span class="mark-span mark-error" data-finding-idx="1" title="Unfilled placeholder" tabindex="0">[insert help link]</span>
               </div>
               <!-- dislop-quote-end -->
               <div id="hero-proof-feedback">
-                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>Replace the placeholder with a link to the retry policy, or remove it.</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Cut the whole “peace of mind” sentence. The retry limit and retention period are already clear.</span></li></ul>
+                <ul class="hero-proof-notes"><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>The help link is still a placeholder.</span></li><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Skip the preamble. Tell attendees who can pin the recording.</span></li></ul>
               </div>
             </div>
           </div>
 
           <div class="hero-proof-foot">
             <span id="hero-proof-meta" data-i18n="hp.meta">Checked in this tab</span>
-            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Edit this example ↓</a>
+            <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Compare in workbench ↓</a>
           </div>
         </div>
       </div>
@@ -311,6 +311,7 @@
             <div id="binary-summary-view" class="binary-summary-view" hidden></div>
             <div id="svg-preview-bar" class="svg-preview-bar" hidden></div>
             <ol id="proof-view" class="proof-lines" aria-live="polite"></ol>
+            <div id="wb-sample-note" aria-live="polite"></div>
             <textarea id="edit-textarea" class="editor-textarea" hidden placeholder="Paste or type your draft here. You can also drop a Markdown, HTML, SVG, Word, PowerPoint, PDF, or image file onto this sheet." aria-label="Draft text editor"></textarea>
           </div>
 

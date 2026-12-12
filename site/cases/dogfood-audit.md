@@ -11,7 +11,7 @@ The [previous homepage](https://github.com/dislop-ai/dislop/blob/v1.3.6/site/ind
 
 ## What we check by hand
 
-1. Open the [homepage](https://dislop.com/) and switch the webhook example from Before to After. Look for up to 8 retries in 24 hours, exponential backoff and 14 days in the dead-letter queue.
+1. Switch the [homepage example](https://dislop.com/) to After. The first sentence tells attendees how to keep a recording. Choose “Compare in workbench” and try “Flawed edit.” Both edits get zero style matches. Only the flawed edit loses the 90-day deadline. The CLI catches that loss with `dislop verify`. Read the original to see who can pin a recording.
 2. Select “09 Archive lending rules” in the [workbench](https://dislop.com/#workbench). The flawed edit replaces the return deadline with “promptly.” The workbench flags neither version. `dislop verify` also passes this edit, even though a borrower could now return the documents a day later.
 3. Pause a demo on its result. The playback controls should leave the exit code visible, including on a phone.
 
