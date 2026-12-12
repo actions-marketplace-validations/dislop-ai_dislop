@@ -109,12 +109,32 @@ test("workbench distinguishes unread text from a clean document", () => {
   assert.deepEqual(slides.coverageWarnings[0].pages, [2, 5]);
   assert.equal(slides.findings.length, 0);
   assert.equal(slides.skipped.length, 1);
+  assert.match(slides.skipped[0].reason, /hidden slide 3/);
   const scan = auditPdfDocument({ pages: [
     { pageNum: 1, text: "Page one" },
     { pageNum: 2, isLandscape: true, imageCount: 1, textOpCount: 0, text: "" },
     { pageNum: 3, isLandscape: false, imageCount: 1, textOpCount: 0, text: "" },
   ] }, { filename: "scan.pdf", pack });
   assert.deepEqual(scan.coverageWarnings[0].pages, [2, 3]);
+});
+
+test("a missing slide keeps its place in the deck and unused slide parts do not count", () => {
+  const pack = resolveEffectivePack("deck-and-ui", PACKS_BY_ID);
+  const slide = (text) => `<p:sp><a:p><a:t>${text}</a:t></a:p></p:sp>`;
+  const entries = {
+    "ppt/presentation.xml": '<p:sldIdLst><p:sldId r:id="r3"/><p:sldId r:id="r2"/><p:sldId r:id="r1"/></p:sldIdLst>',
+    "ppt/_rels/presentation.xml.rels": [1, 2, 3].map((i) =>
+      `<Relationship Id="r${i}" Target="./slides/slide${i}.xml"/>`).join(""),
+    "ppt/slides/slide1.xml": slide("**Revenue**"),
+    "ppt/slides/slide3.xml": slide("Overview"),
+    "ppt/slides/slide4.xml": slide("**Removed**"),
+    "ppt/slides/slide5.xml": slide("**Unused**"),
+  };
+  const result = auditOoxmlEntries(entries, { filename: "report.pptx", modality: "pptx", pack });
+  assert.deepEqual(result.findings.map((f) => f.location), ["slide 3"]);
+  assert.equal(result.slideCount, 3);
+  assert.equal(result.skipped.length, 1);
+  assert.match(result.skipped[0].reason, /slide 2/i);
 });
 
 test("published discovery files refer to the same resources and exact bytes", () => {

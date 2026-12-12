@@ -11,7 +11,7 @@ snapshot: 2026-12-12
 - The installed CLI with `--no-llm` and the local stdio MCP server run their checks on the host machine. Installation and model downloads can use the network. A Markdown Skill supplies instructions. Check the agent host’s own data policy before sharing a private draft.
 - Opening the workbench loads the site and checks your account status at `GET /api/v1/auth/session`. Local checks run in the browser. They need no login and send no draft or file content to the server.
 - A draft normally stays in this tab. Copy edits before reloading or leaving. When you switch languages or follow a sign-in redirect, the workbench may temporarily save the draft in browser storage to restore it on return.
-- Copying notes includes the file name, issue locations and guidance. Copying a link with text encodes the entire draft in the URL fragment. Anyone who gets the link can read that text. Keep sensitive drafts out of shared links.
+- Copied notes include the file name, issue locations and guidance. Office and PDF notes also include the check settings and, when available, the slide or page count. Copying a link with text encodes the entire draft in the URL fragment. Anyone who gets the link can read that text. Keep sensitive drafts out of shared links.
 - The CLI worklog is opt-in, disabled in CI and stored on disk. Local model review is optional. A remote model receives the text submitted for review.
 
 ## 2. Official Cloud MCP & Web AI (`/api/v1/*` & `/mcp`)

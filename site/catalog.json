@@ -1049,14 +1049,14 @@
         "zh"
       ],
       "packs": [],
-      "bytes": 2911,
-      "approxTokens": 728,
+      "bytes": 3008,
+      "approxTokens": 752,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "5202aa3d070fc0c2673d71f77886e76e62085ff86fd069dda3ae7fa576a012ed"
+      "sha256": "d5b8df7eee73106c06d3d8717ace00520fbe04f516eab57e768d3475cecd56ec"
     },
     {
       "id": "pack-core",
@@ -3205,14 +3205,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5289,
-      "approxTokens": 1322,
+      "bytes": 5396,
+      "approxTokens": 1349,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "5fcd60e3a5417c2dd038e3e88072cdba27896ac747a8a4b444999974875a0c1e"
+      "sha256": "1aa46db3a8d28ba52723a603b423b6cbf7af523e04a45c37b05a501de8d1ff0a"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3236,14 +3236,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5480,
-      "approxTokens": 1370,
+      "bytes": 5557,
+      "approxTokens": 1389,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "1988b6c6a1a89a6a73034d8e482d5cadefbfab78ebc4a629aa9c19b37da7fd75"
+      "sha256": "01a3befa1728170cb7b081841b873a0edf3d7b4dba52ad1173b08b84cee639e1"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",

@@ -3561,7 +3561,7 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
     let rm;
     while ((rm = relRe.exec(presRels)) !== null) {
       const id = rm[1] || rm[4];
-      const rawTarget = (rm[2] || rm[3] || "").replace(/^\/+/, "").replace(/^\.\.\//, "ppt/");
+      const rawTarget = (rm[2] || rm[3] || "").replace(/^\/+/, "").replace(/^\.\//, "").replace(/^\.\.\//, "ppt/");
       const target = rawTarget.startsWith("ppt/") ? rawTarget : `ppt/${rawTarget}`;
       relMap.set(id, target);
     }
@@ -3570,8 +3570,8 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
     const sldIdRe = /<p:sldId\b[^>]*\br:id="([^"]+)"/g;
     let sm;
     while ((sm = sldIdRe.exec(presXml)) !== null) {
-      const target = relMap.get(sm[1]);
-      if (target && entries[target]) orderedSlides.push(target);
+      // An unreadable part still occupies a slide number in the presentation.
+      orderedSlides.push(relMap.get(sm[1]));
     }
     if (orderedSlides.length === 0) {
       const fallback = Object.keys(entries)
@@ -3598,9 +3598,15 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
     orderedSlides.forEach((slideEntry, idx) => {
       const slideNum = idx + 1;
       const xml = entries[slideEntry];
+      if (!xml) {
+        skipped.push({ file: `${filename}#slide-${slideNum}`, reason: `Could not read slide ${slideNum}. Save a new copy in PowerPoint and check it again.` });
+        prevLayoutSig = null;
+        layoutRunCount = 0;
+        return;
+      }
       const isHidden = /<p:sld\b[^>]*\bshow="(?:0|false)"/i.test(xml);
       if (isHidden) {
-        skipped.push({ file: `${filename}#slide-${slideNum}`, reason: "Hidden slide (show=0) skipped for density rules" });
+        skipped.push({ file: `${filename}#slide-${slideNum}`, reason: `Skipped density checks on hidden slide ${slideNum}.` });
       }
 
       // Autofit shrink check
@@ -3732,7 +3738,7 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         message: `No body text could be read on ${label} ${unreadableSlides.join(", ")}. Check images, tables and charts in PowerPoint.`,
       });
     }
-    return { findings, skipped, coverageWarnings };
+    return { findings, skipped, coverageWarnings, slideCount: orderedSlides.length };
   }
 
   return { findings, skipped };

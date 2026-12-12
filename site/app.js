@@ -9,8 +9,8 @@ import {
   extractVoiceProfileOffline,
   resolveEffectivePack,
   snapLenToWordBoundary,
-} from "./engine/core.mjs?v=20261212r";
-import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212r";
+} from "./engine/core.mjs?v=20261212s";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212s";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
 import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212r";
@@ -2600,9 +2600,11 @@ function localizeSkippedReasonForUi(reason, lang) {
   if (s === "Encrypted PDF cannot be audited offline") {
     return "PDF 已加密，无法离线读取正文与排版，已跳过。";
   }
-  if (s.includes("Hidden slide (show=0)")) {
-    return "隐藏页（show=0）不参与正文密度规则检查。";
-  }
+  const hiddenSlide = s.match(/^Skipped density checks on hidden slide (\d+)\./);
+  if (hiddenSlide) return `第 ${hiddenSlide[1]} 页已隐藏，跳过文字密度检查。`;
+  if (s === "Missing ppt/slides/*.xml inside PPTX archive") return "没有找到幻灯片。请用 PowerPoint 另存一份，再打开检查。";
+  const missingSlide = s.match(/^Could not read slide (\d+)\./);
+  if (missingSlide) return `第 ${missingSlide[1]} 页无法读取。请用 PowerPoint 另存一份，再打开检查。`;
   if (s === "Unparseable PDF file") {
     return "无法解析该 PDF 文件。";
   }
@@ -2630,7 +2632,7 @@ function localizeSkippedReasonForUi(reason, lang) {
   return s;
 }
 
-let lastRenderedAudit = { findings: [], skipped: [], packId: "business-brief" };
+let lastRenderedAudit = { entries: [], skipped: [], coverageWarnings: [], packId: "business-brief" };
 let lastUploadedPreviewDataUrl = null;
 
 function formatBytesShort(bytes) {
@@ -2674,34 +2676,45 @@ function coverageMessage(warning) {
 
 function buildAgentFixBrief() {
   const isZh = currentLang === "zh";
-  const packId = lastRenderedAudit.packId;
+  const { entries, skipped, coverageWarnings, packId, register } = lastRenderedAudit;
   const rules = resolveEffectivePack(packId, PACKS_BY_ID).rules;
-  const { findings = [], skipped = [], coverageWarnings = [] } = lastRenderedAudit || {};
-  if (!findings.length && !coverageWarnings.length && !skipped.length) {
-    return isZh
-      ? `${currentFilename} 本地规则未命中。请对照原稿核实数字、期限和例外。`
-      : `${currentFilename} — No matches in the local check. Check figures, deadlines and exceptions against the original.`;
+  const meta = binaryAuditResult?.binaryMeta;
+  const scope = [currentFilename];
+  if (meta && ["docx", "pptx", "pdf"].includes(meta.modality)) {
+    const count = meta.slideCount ?? meta.pageCount;
+    if (count > 0 && !meta.encrypted) {
+      const unit = meta.modality === "pptx" ? "slide" : "page";
+      scope.push(isZh ? `共 ${count} 页` : `${count} ${unit}${count === 1 ? "" : "s"}`);
+    }
+    const label = PACK_LABELS[currentLang][packId] || packId;
+    const tone = I18N[currentLang][`reg.${register}`] || I18N[currentLang]["reg.auto"];
+    scope.push(label, isZh ? `语体「${tone}」` : `${tone} register`);
   }
-  const lines = [
-    isZh
-      ? `请对照原文件 ${currentFilename} 核实以下批注。没有原稿时，只说明需要核实的地方。`
-      : `Check these notes against the original ${currentFilename}. If it is unavailable, list what needs checking.`,
-  ];
-  if (findings.length) lines.push(isZh
+  const lines = [scope.join(" · ")];
+  if (!entries.length && !coverageWarnings.length && !skipped.length) {
+    lines.push(isZh
+      ? "本地规则未命中。请对照原稿核实数字、期限和例外。"
+      : "No matches in the local check. Check figures, deadlines and exceptions against the original.");
+    return lines.join("\n");
+  }
+  lines.push(isZh
+    ? "请对照原文件核实以下批注。没有原稿时，只说明需要核实的地方。"
+    : "Check these notes against the original file. If it is unavailable, list what needs checking.");
+  if (entries.length) lines.push(isZh
     ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
     : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.");
-  for (const f of findings) {
-    const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
-    const loc = localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang);
-    const level = isDefectFinding(f) ? (isZh ? "硬伤" : "Defect") : (isZh ? "建议" : "Suggestion");
-    lines.push(`- [${level}] ${loc} ${title} (${f.ruleId})`);
-    if (hint) lines.push(`  ${hint}`);
-  }
   for (const item of skipped) {
     lines.push(`- [${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
   }
   for (const warning of coverageWarnings) {
     lines.push(`- [${isZh ? "未查完" : "Coverage"}] ${coverageMessage(warning)}`);
+  }
+  for (const { f } of entries) {
+    const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
+    const loc = localizeFindingLocationForUi(f.location || `${f.line || 1}:${f.col || 1}`, currentLang);
+    const level = isDefectFinding(f) ? (isZh ? "硬伤" : "Defect") : (isZh ? "建议" : "Suggestion");
+    lines.push(`- [${level}] ${loc} ${title} (${f.ruleId})`);
+    if (hint) lines.push(`  ${hint}`);
   }
   return lines.join("\n");
 }
@@ -2722,13 +2735,13 @@ function renderBinarySummaryCard(binRes) {
     `${localizeBinaryModalityLabel(meta.modality || currentModality || "", isZh)} · ${formatBytesShort(meta.sizeBytes)}`,
   ]);
   if (meta.modality === "pptx") {
-    rows.push([isZh ? "幻灯片页数" : "Slides", String(meta.slideCount ?? 0)]);
+    rows.push([isZh ? "幻灯片页数" : "Slides", String(meta.slideCount ?? "—")]);
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "按放映顺序检查文本框。请在放映时查看文字有没有截断或重叠，并核对图表数字。" : "Checks text boxes in slide order. In Slide Show, look for clipped or overlapping text and check the figures in charts."]);
   } else if (meta.modality === "docx") {
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "按非空段落检查正文。请在 Word 里核对页眉、图片和分页。" : "Checks the body paragraph by paragraph, skipping blanks. Review headers, images and page breaks in Word."]);
   } else if (meta.modality === "pdf") {
     const pgCount = meta.pageCount ?? 0;
-    const pgLabel = isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
+    const pgLabel = !pgCount ? "—" : isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
     rows.push([isZh ? "页数 / 状态" : "Pages / Status", meta.encrypted ? (isZh ? "已加密（跳过未查）" : "Encrypted (skipped)") : pgLabel]);
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "横版幻灯片字墙、纯图页面、字号阶梯与紫粉填充；加密 PDF 跳过" : "Landscape slide word-walls, raster pages, flat type scale, purple fills"]);
   } else if (meta.modality === "image") {
@@ -2803,15 +2816,13 @@ function renderWorkbench(opts = {}) {
   const findings = auditRes.findings || [];
   const skipped = auditRes.skipped || [];
   const coverageWarnings = auditRes.coverageWarnings || [];
-  lastRenderedAudit = { findings, skipped, coverageWarnings, packId: packInfo.packId };
   if (focusedFindingIdx >= findings.length) {
     focusedFindingIdx = -1;
   }
 
-  const orderedFindingEntries = [
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => isDefectFinding(f)),
-    ...findings.map((f, idx) => ({ f, idx })).filter(({ f }) => !isDefectFinding(f)),
-  ];
+  const orderedFindingEntries = findings.map((f, idx) => ({ f, idx }))
+    .sort((a, b) => Number(isDefectFinding(b.f)) - Number(isDefectFinding(a.f)));
+  lastRenderedAudit = { entries: orderedFindingEntries, skipped, coverageWarnings, packId: packInfo.packId, register: regOverride };
   if (orderedFindingEntries.length === 0) {
     expandedFindingIdx = -1;
   } else if (expandedFindingIdx !== -2 && !orderedFindingEntries.some((x) => x.idx === expandedFindingIdx)) {
@@ -8537,14 +8548,13 @@ function init() {
         const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
         const ooxmlPack = resolveOoxmlAuditPack(mod, pack);
         const res = auditOoxmlEntries(entries, { filename: file.name, modality: mod, pack: ooxmlPack, register: regOverride });
-        const slideCount = Object.keys(entries).filter((k) => /^ppt\/slides\/slide\d+\.xml$/i.test(k)).length;
         nextBinaryResult = {
           ...res,
           binaryMeta: {
             modality: mod,
             filename: file.name,
             sizeBytes: file.size,
-            slideCount,
+            slideCount: res.slideCount,
           },
         };
         nextCurrentText =
@@ -8850,12 +8860,8 @@ function init() {
   });
 
   const stepFinding = (delta) => {
-    const rawFindings = lastRenderedAudit?.findings || [];
-    if (rawFindings.length === 0) return;
-    const orderedIdxs = [
-      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => isDefectFinding(f)).map(({ idx }) => idx),
-      ...rawFindings.map((f, idx) => ({ f, idx })).filter(({ f }) => !isDefectFinding(f)).map(({ idx }) => idx),
-    ];
+    const orderedIdxs = lastRenderedAudit.entries.map(({ idx }) => idx);
+    if (orderedIdxs.length === 0) return;
     const curPos = orderedIdxs.indexOf(focusedFindingIdx);
     let nextPos;
     if (curPos === -1) {
