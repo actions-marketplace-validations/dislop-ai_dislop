@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>dislop – AI slop checker for drafts, web pages and slides</title>
-  <meta name="description" content="Check drafts for AI slop. Spot filler and compare edits with the original for free in your browser. Use the local CLI for web pages, Word, slides and PDFs.">
+  <title>dislop – AI slop checker for email, reports, slides and web pages</title>
+  <meta name="description" content="Check for AI slop before you send an email or publish a report, slide deck or web page. Find filler and empty links for free in your browser. No login or upload.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/">
-  <meta property="og:title" content="dislop – AI slop checker for drafts, web pages and slides">
-  <meta property="og:description" content="Check drafts for AI slop. Spot filler and compare edits with the original for free in your browser. Use the local CLI for web pages, Word, slides and PDFs.">
-  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212b">
+  <meta property="og:title" content="dislop – AI slop checker for email, reports, slides and web pages">
+  <meta property="og:description" content="Check for AI slop before you send an email or publish a report, slide deck or web page. Find filler and empty links for free in your browser. No login or upload.">
+  <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="An AI slop check in dislop. Cut the greeting and the opening phrase. Keep the finding that p95 latency fell to 14 ms.">
@@ -20,9 +20,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="dislop – AI slop checker for drafts, web pages and slides">
-  <meta name="twitter:description" content="Check drafts for AI slop. Spot filler and compare edits with the original for free in your browser. Use the local CLI for web pages, Word, slides and PDFs.">
-  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212b">
+  <meta name="twitter:title" content="dislop – AI slop checker for email, reports, slides and web pages">
+  <meta name="twitter:description" content="Check for AI slop before you send an email or publish a report, slide deck or web page. Find filler and empty links for free in your browser. No login or upload.">
+  <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212c">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/">
@@ -35,7 +35,7 @@
   <link rel="alternate" type="application/json" href="./catalog.json" title="dislop Resource Catalog (dislop.catalog/1)">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
-  <link rel="stylesheet" href="./styles.css?v=20261212r">
+  <link rel="stylesheet" href="./styles.css?v=20261212s">
 <!-- BUILD:SEO_JSONLD -->
   <script type="application/ld+json">
 {
@@ -80,15 +80,15 @@
       "operatingSystem": "macOS, Linux, Windows, Web",
       "softwareVersion": "1.3.8",
       "url": "https://dislop.com/",
-      "image": "https://dislop.com/assets/og-card.png?v=20261212b",
+      "image": "https://dislop.com/assets/og-card.png?v=20261212c",
       "installUrl": "https://www.npmjs.com/package/dislop",
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Check drafts for AI slop. Spot filler and compare edits with the original for free in your browser. Use the local CLI for web pages, Word, slides and PDFs.",
+      "description": "Check for AI slop before you send an email or publish a report, slide deck or web page. Find filler and empty links for free in your browser. No login or upload.",
       "featureList": [
-        "Check drafts for stock phrases in the browser. Wording suggestions appear separately from defects such as empty links.",
-        "Check web pages, Word files, slides and PDFs locally with the CLI",
+        "Check email and reports for filler, empty links and unfilled placeholders.",
+        "Review web pages, Word files, slide decks and PDFs in the browser or with the local CLI",
         "Compare numbers, times and links after editing. Review conditions and exceptions by hand.",
         "Remote MCP sends submitted text to dislop.com"
       ],
@@ -156,17 +156,13 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Check for AI slop</h1>
-            <p class="lead-sub" data-i18n="lead.sub">Paste a draft to spot filler and compare edits with the original. The free check runs in your browser without a login or upload.</p>
+            <p class="lead-sub" data-i18n="lead.sub">Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check my draft</a>
+            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check text</a>
             <button type="button" class="ctrl-btn" id="hero-file" data-i18n="wb.openFile">Open file</button>
             <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">Setup guide</a>
-          </div>
-          <div class="hero-command">
-            <code id="hero-demo">npx --yes dislop demo</code>
-            <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-demo" data-i18n="btn.copy">Copy</button>
           </div>
         </div>
 
@@ -179,7 +175,6 @@
                 <div class="hero-slip-meta" aria-hidden="true"><span>recordings.md</span></div>
                 <div class="mode-tabs" id="hero-proof-tabs" role="tablist" aria-label="Switch example version">
                   <button type="button" id="hp-tab-bad" role="tab" aria-selected="true" aria-controls="hero-proof-slip" tabindex="0" class="ctrl-btn is-active" data-hero-state="bad" data-i18n="hp.tabBad">Before</button>
-                  <button type="button" id="hp-tab-trap" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="trap" data-i18n="hp.tabTrap">Flawed edit</button>
                   <button type="button" id="hp-tab-good" role="tab" aria-selected="false" aria-controls="hero-proof-slip" tabindex="-1" class="ctrl-btn" data-hero-state="good" data-i18n="hp.tabGood">After</button>
                 </div>
               </div>
@@ -192,12 +187,13 @@
                 <div id="hero-proof-feedback">
                   <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion: </strong>Cut the opening phrase. Keep the 90-day limit and the host’s role.</span></li><li><span class="hero-note-dot is-error"></span><span><strong>Defect: </strong>The Help link has no destination. Add a URL or remove it.</span></li></ul>
                 </div>
+                <noscript><p class="hero-proof-verdict"><strong>After</strong> Unpinned recordings expire 90 days after the meeting. Only the host can pin a recording.</p></noscript>
               </div>
             </div>
 
             <div class="hero-proof-foot">
               <span id="hero-proof-meta" data-i18n="hp.meta">Example · Local check</span>
-              <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Compare edits ↓</a>
+              <a href="#workbench" id="hero-open-wb" data-i18n="hp.openWb">Open in workbench ↓</a>
             </div>
           </div>
         </details>
@@ -206,13 +202,13 @@
 
     <!-- Workbench -->
     <section id="workbench" class="band-rule" aria-labelledby="wb-heading">
-      <noscript><p class="section-block">The workbench needs JavaScript. Try the demo command above in a terminal or follow the <a href="./guides/agent-cli-mcp-tutorial/">local setup guide</a>.</p></noscript>
+      <noscript><p class="section-block">The workbench needs JavaScript. Copy the demo command under <a href="#surfaces">Setup</a> or follow the <a href="./guides/agent-cli-mcp-tutorial/">local setup guide</a>.</p></noscript>
       <div class="workbench-header band-rule">
         <div class="workbench-header-left">
           <h2 class="sub-heading" id="wb-heading" tabindex="-1" style="margin:0;" data-i18n="wb.heading">Workbench</h2>
           <div class="mode-tabs wb-source-tabs" id="wb-source-tabs" role="group" aria-label="Choose source">
             <button type="button" id="wb-src-example" class="ctrl-btn" aria-pressed="false" data-i18n="wb.srcExample">Example</button>
-            <button type="button" id="btn-paste-own" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.pasteOwn">My draft</button>
+            <button type="button" id="btn-paste-own" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.pasteOwn">My work</button>
           </div>
           <label class="ctrl-btn sheet-btn file-upload-label" id="wb-open-file-label">
             <span data-i18n="wb.openFile">Open file</span>
@@ -220,7 +216,7 @@
           </label>
         </div>
         <div class="workbench-header-right">
-          <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Free local check · No draft uploads</span>
+          <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Free local check · No uploads</span>
         </div>
       </div>
 
@@ -242,9 +238,6 @@
                 <button type="button" id="btn-version-before" class="ctrl-btn sheet-btn is-active" aria-pressed="true">
                   <span data-i18n="wb.versionBefore">Before</span>
                 </button>
-                <button type="button" id="btn-apply-trap" class="ctrl-btn sheet-btn" aria-pressed="false">
-                  <span data-i18n="wb.tryTrap">Flawed edit</span>
-                </button>
                 <button type="button" id="btn-apply-good" class="ctrl-btn sheet-btn" aria-pressed="false">
                   <span data-i18n="wb.applyClean">After</span>
                 </button>
@@ -253,7 +246,8 @@
             </div>
 
             <div class="wb-draft-bar" id="wb-draft-bar">
-              <span class="wb-draft-title" id="wb-draft-title">my-draft.md</span>
+              <a href="#coverage" id="wb-formats" data-i18n="cov.title">Supported files</a>
+              <span class="wb-draft-title" id="wb-draft-title" hidden></span>
               <button type="button" id="btn-clear-draft" class="ctrl-btn sheet-btn" hidden data-i18n="wb.clearDraft">Clear</button>
             </div>
 
@@ -270,12 +264,12 @@
             <div id="svg-preview-bar" class="svg-preview-bar" hidden></div>
             <ol id="proof-view" class="proof-lines" aria-live="polite"></ol>
             <div id="wb-sample-note" aria-live="polite"></div>
-            <textarea id="edit-textarea" class="editor-textarea" hidden placeholder="Type or paste a draft here, or drop a file." aria-label="Draft text editor"></textarea>
+            <textarea id="edit-textarea" class="editor-textarea" hidden placeholder="Paste text here or drop a file." aria-label="Text editor"></textarea>
           </div>
 
           <div class="galley-footer" id="wb-doc-meta">
             <div class="galley-footer-meta">
-              <span id="wb-doc-file">my-draft.md</span>
+              <span id="wb-doc-file"></span>
               <span id="wb-doc-stats"></span>
               <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">Copy your edits before leaving this tab.</span>
             </div>
@@ -291,7 +285,7 @@
         <!-- Right Proofing Rail -->
         <aside class="margin-column" id="wb-notes-anchor" aria-label="Check results">
           <div class="summary-strip" id="wb-summary-bar">
-            <div class="summary-strip-main" id="wb-summary" role="status"><span>Waiting for draft</span>
+            <div class="summary-strip-main" id="wb-summary" role="status"><span>Waiting for text or a file</span>
             </div>
             <div class="summary-strip-actions">
               <div class="note-nav-group">
@@ -396,7 +390,11 @@
           <ol class="setup-ledger">
             <li>
               <h3 data-i18n="surf.w2Title">Check a file from the terminal</h3>
-              <p data-i18n="surf.w2Desc">Replace draft.md with your file path. Use Node.js 20 or later. The npx command may download the package. With --no-llm, only local rules run.</p>
+              <p data-i18n="surf.w2Desc">Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.</p>
+              <div class="setup-example">
+                <code id="hero-demo">npx --yes dislop demo</code>
+                <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-demo" data-i18n="btn.copy">Copy</button>
+              </div>
             </li>
             <li>
               <h3 data-i18n="surf.w1Title">Writing guidance for agents</h3>
@@ -535,7 +533,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" id="cases-heading" data-i18n="cases.title">Before and after</h2>
-          <p class="section-desc" data-i18n="cases.desc">“Four times faster” leaves readers guessing whether a payment takes less time or the system can handle more payments at once.</p>
+          <p class="section-desc" data-i18n="cases.desc">The release note keeps two measurements. The download link points to a report. We also checked this homepage.</p>
         </div>
         <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More examples (.md) →</a>
       </div>
@@ -545,7 +543,7 @@
         <article class="case-card">
         <span class="case-kicker">Release note</span>
         <h3 class="case-title">Q4 settlement update</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.</div><div class="case-step is-trap"><span class="case-step-label">Flawed edit</span>This isn't just an upgrade — it's a fourfold increase in settlement speed.</div><div class="case-step is-good"><span class="case-step-label">Revision</span>In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div><p class="case-note">Peak throughput rose fourfold. P99 latency fell by 80%.</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.</div><div class="case-step is-good"><span class="case-step-label">After</span>In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div><p class="case-note">Peak throughput rose fourfold. P99 latency fell by 80%.</p></div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy example</button>
@@ -555,7 +553,7 @@
         <article class="case-card">
         <span class="case-kicker">Our homepage</span>
         <h3 class="case-title">Where the check runs</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Previous copy</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">Current copy</span>Check for AI slop. Paste a draft to spot filler and compare edits with the original. The free check runs in your browser without a login or upload.</div><p class="case-note">“Runs offline by default” described the command line. Readers pasting a draft here needed to know what stays in their browser.</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Previous copy</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">Current copy</span>Check for AI slop. Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.</div><p class="case-note">Readers need to know where their files go when they open them here.</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>
@@ -565,7 +563,7 @@
         <article class="case-card">
         <span class="case-kicker">Web page</span>
         <h3 class="case-title">Make the report link work</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Draft</span><code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code></div><div class="case-step is-good"><span class="case-step-label">Revision</span><code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code></div><p class="case-note">The original link jumps to the top of the page. The new link works if report.html is in the same folder.</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span><code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code></div><div class="case-step is-good"><span class="case-step-label">After</span><code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code></div><p class="case-note">The original link jumps to the top of the page. The new link works if report.html is in the same folder.</p></div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy example</button>
@@ -656,59 +654,38 @@
       </div>
     </section>
 
-    <!-- Chapter 6: Honest format matrix -->
+    <!-- Supported files -->
     <section id="coverage" class="section-block band-rule">
       <div class="section-header">
+        <h2 class="section-title" data-i18n="cov.title">Supported files</h2>
+        <a href="#workbench" data-i18n="cov.back">Back to workbench ↑</a>
+      </div>
+      <dl class="file-list">
         <div>
-          <h2 class="section-title" data-i18n="cov.title">What it checks, and what it skips</h2>
-          <p class="section-desc" data-i18n="cov.desc">If a file cannot be read, it is marked as skipped. Check the rendered pages for layout problems.</p>
+          <dt><strong data-i18n="cov.r1Name">Email and announcements</strong> <code>.txt</code> <code>.md</code> <code>.mdx</code></dt>
+          <dd data-i18n="cov.r1Scope">Spot stock openings, empty links and placeholders for names or dates.</dd>
         </div>
-        <a href="./index.md" data-i18n="cov.readMd">Plain text overview (.md) →</a>
-      </div>
-
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Supported formats">
-        <table class="matrix-table">
-          <thead>
-            <tr>
-              <th data-i18n="cov.colTarget">File type</th>
-              <th data-i18n="cov.colFormat">Extensions</th>
-              <th data-i18n="cov.colScope">What gets checked</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong data-i18n="cov.r1Name">Docs &amp; engineering specs</strong></td>
-              <td><code>.md</code>, <code>.mdx</code>, <code>.txt</code></td>
-              <td data-i18n="cov.r1Scope">Review stock openings and forced contrasts. Checks also flag missing link targets, unfilled fields and stray chat replies.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="cov.r2Name">Word &amp; PowerPoint</strong></td>
-              <td><code>.docx</code>, <code>.pptx</code></td>
-              <td data-i18n="cov.r2Scope">Markdown left as plain text, crowded slides and text shrunk to fit.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="cov.r3Name">PDF files</strong></td>
-              <td><code>.pdf</code></td>
-              <td data-i18n="cov.r3Scope">The CLI checks extractable text and link targets. Inspect the rendered pages for clipping and review scans by eye. Local checks skip OCR.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="cov.r4Name">Web pages &amp; components</strong></td>
-              <td><code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.tsx</code></td>
-              <td data-i18n="cov.r4Scope">Missing link targets and disabled controls. Style suggestions cover repeated badges and decorative gradients.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="cov.r5Name">Git diffs &amp; PRs</strong></td>
-              <td><code>--changed</code>, <code>--since</code></td>
-              <td data-i18n="cov.r5Scope">Use --changed for local changes or --since &lt;ref&gt; for a Git comparison. Export SARIF 2.1.0 for code review.</td>
-            </tr>
-            <tr>
-              <td><strong data-i18n="cov.r6Name">Model review</strong></td>
-              <td><code>voice</code>, <code>Ollama</code>, <code>MCP</code></td>
-              <td data-i18n="cov.r6Scope">Use Ollama on your machine. Cloud review and external providers receive the submitted text.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div>
+          <dt><strong data-i18n="cov.r2Name">Word documents</strong> <code>.docx</code></dt>
+          <dd data-i18n="cov.r2Scope">Find filler and stray Markdown formatting by paragraph.</dd>
+        </div>
+        <div>
+          <dt><strong data-i18n="cov.r3Name">Slide decks</strong> <code>.pptx</code></dt>
+          <dd data-i18n="cov.r3Scope">Check text boxes and table cells. Find slides with shrunken text, stacked text boxes or missing chart files.</dd>
+        </div>
+        <div>
+          <dt><strong data-i18n="cov.r4Name">PDFs</strong> <code>.pdf</code></dt>
+          <dd data-i18n="cov.r4Scope">Check readable text and empty links by page. Spot crowded landscape pages.</dd>
+        </div>
+        <div>
+          <dt><strong data-i18n="cov.r5Name">Web pages and components</strong> <code>.html</code> <code>.css</code> <code>.jsx</code> <code>.tsx</code> <code>.svg</code></dt>
+          <dd data-i18n="cov.r5Scope">Find empty links and disabled buttons with no explanation. Review rows of badges and repeated decorative gradients.</dd>
+        </div>
+        <div>
+          <dt><strong data-i18n="cov.r6Name">Images</strong> <code>.png</code> <code>.jpg</code> <code>.jpeg</code> <code>.webp</code></dt>
+          <dd data-i18n="cov.r6Scope">Find prompts and generation settings stored in image metadata.</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- The full rule catalog also works without JavaScript. -->
@@ -716,7 +693,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" data-i18n="rules.title">Browse workbench rules</h2>
-          <p class="section-desc" data-i18n="rules.desc">Filter by file type or open a rule to see what triggers it. The workbench uses its own browser rules. CLI results can differ.</p>
+          <p class="section-desc" data-i18n="rules.desc">Filter by file type to see what each rule flags and how to fix it.</p>
         </div>
         <a href="./rules/" data-i18n="rules.readCases">Browse the rule catalog →</a>
       </div>
@@ -768,7 +745,7 @@
                   <th data-i18n="rules.colPack">Group</th>
                   <th data-i18n="rules.colMod">Formats</th>
                   <th data-i18n="rules.colWhy">What it checks / how to judge</th>
-                  <th data-i18n="rules.colEx">Before → Flawed edit → After</th>
+                  <th data-i18n="rules.colEx">Before → After</th>
                 </tr>
               </thead>
               <tbody id="rules-tbody"></tbody>
@@ -794,7 +771,7 @@
             <h3 data-i18n="price.t1Name">Local checks</h3>
             <span class="pricing-amount" data-i18n="price.t1Price">$0 · Forever free</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t1Sub">Paste a draft or open a file in the browser workbench. Local checks need no account and use no cloud credits.</p>
+          <p class="pricing-sub" data-i18n="price.t1Sub">Paste text or open a file in the workbench. Local checks need no account and use no cloud credits.</p>
           <ul class="pricing-list">
             <li data-i18n="price.t1F1">The CLI, SDK, local stdio MCP server and Markdown Skill are available under Apache-2.0.</li>
             <li data-i18n="price.t1F2">The CLI includes 17 rule packs for drafts, web pages, images, Word, PowerPoint and PDF files.</li>
@@ -951,7 +928,7 @@
         <a class="guide-index-item" href="./guides/deslop-pptx-docx/" data-guide-slug="deslop-pptx-docx">
           <span class="guide-index-cat" data-i18n="guides.g3Cat">Docs &amp; Decks · 4 min</span>
           <strong class="guide-index-title" data-i18n="guides.g3Title">Check Word, PowerPoint and PDF files locally</strong>
-          <span class="guide-index-desc" data-i18n="guides.g3Desc">Check for stray Markdown and small text. See why a scan can return exit code 0.</span>
+          <span class="guide-index-desc" data-i18n="guides.g3Desc">Find stray asterisks in Word and placeholders in PowerPoint tables. Check which slides have shrunken text.</span>
         </a>
         <a class="guide-index-item" href="./guides/remove-ai-slop-writing/" data-guide-slug="remove-ai-slop-writing">
           <span class="guide-index-cat" data-i18n="guides.g1Cat">Writing &amp; Editing · 3 min</span>
@@ -1045,7 +1022,7 @@
       <div id="auth-modal-body" class="auth-modal-body"></div>
     </div>
   </div>
-  <script type="module" src="./app.js?v=20261212u"></script>
+  <script type="module" src="./app.js?v=20261212v"></script>
   <script type="module" src="./demo-player.js"></script>
 </body>
 </html>

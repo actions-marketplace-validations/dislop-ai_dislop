@@ -29,6 +29,5 @@ family: hygiene/chat-residue
 
 ```text
 bad:  Certainly! Here is the revised rollout note: Cluster B migrates on November 24 at 02:00 UTC.
-trap: Cluster B isn't just migrating — it's entering a new chapter on November 24 at 02:00 UTC.
 good: Cluster B migrates on November 24 at 02:00 UTC.
 ```

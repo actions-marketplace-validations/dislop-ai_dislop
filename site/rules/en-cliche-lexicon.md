@@ -28,6 +28,5 @@ family: lexicon/cliche
 
 ```text
 bad:  Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.
-trap: This isn't indexing. It's instant recall across 40 million rows.
 good: Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.
 ```

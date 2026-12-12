@@ -12,11 +12,10 @@ CLI check: `dislop check <essay.md> --genre essay --format agent` (optional pers
 5. **Restrain em-dashes & binary pivots (`excessive-em-dash`, `unprompted-negation`)**: Replace stacked em-dashes (`3+` in one sentence) with commas or periods, and replace `"Not just X — it's Y"` pivots with plain action.
 6. **Zero invented scene detail**: Use only objects, weather, bystanders, and quotes in the notes; develop those supplied details clearly to fit the target length without adding outside scenery.
 
-## Contrast
+## Before and after
 
-- **Original**: ``The lighthouse lens — salt-crusted — turned past midnight — before the squall. Ultimately, this reminds us that patience outlasts storms.``
-- **Overcorrected**: ``The lens turned past midnight. It wasn't just brass — it was a quiet promise of endurance.``
-- **Clean**: ``The salt-crusted lighthouse lens turned past midnight before the squall.``
+- **Before**: ``The lighthouse lens — salt-crusted — turned past midnight — before the squall. Ultimately, this reminds us that patience outlasts storms.``
+- **After**: ``The salt-crusted lighthouse lens turned past midnight before the squall.``
 
 ## Keep These Intact
 

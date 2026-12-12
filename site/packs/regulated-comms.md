@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  新同城双活备份方案提供绝对安全与永久零故障保障（SLA 99.95%），客户迁移零风险承诺。
-trap: 新同城双活备份方案打造坚不可摧的行业标杆级防线（SLA 99.95%）。
 good: 新同城双活备份方案的 SLA 为 99.95%。
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [reg-unsubstantiated-superlative.md](../rules/reg-unsubstantiated-s
 
 ```text
 bad:  接入新版流式批处理引擎后，对账单导出效率提升数倍。
-trap: 接入新版流式批处理引擎后，对账单导出迎来质的飞跃。
 good: 接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。
 ```
 

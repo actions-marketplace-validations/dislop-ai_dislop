@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <h1 class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
-trap: <h1 class="bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
 good: <h1 class="page-title">Release Notes v2.4</h1>
 ```

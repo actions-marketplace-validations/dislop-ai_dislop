@@ -553,6 +553,24 @@ export function resolveEffectivePack(packId, packsById, config = {}) {
   };
 }
 
+// Apply the same short-form prose checks to slides and their HTML or PDF exports.
+// Skip citation checks because the source may be on a different page.
+export function resolveFilePack(packId, packsById, modality, config = {}) {
+  const pack = resolveEffectivePack(packId, packsById, config);
+  const isExport = (modality === "pdf" || modality === "html") &&
+    (packId === "deck-and-ui" || packId === "executive-deck");
+  if (modality !== "pptx" && !isExport) return pack;
+
+  const existingIds = new Set(pack.rules.map((r) => r.id));
+  const prose = resolveEffectivePack("business-brief", packsById, config);
+  for (const rule of prose.rules) {
+    if (existingIds.has(rule.id) || !rule.modalities?.includes("pptx")) continue;
+    if (rule.id === "unsourced-statistic" || rule.id === "unsourced-attribution") continue;
+    pack.rules.push(rule);
+  }
+  return pack;
+}
+
 const UTF8_ENCODER = new TextEncoder();
 
 export function fnv1aHex(input) {
@@ -881,7 +899,7 @@ function maskMarkdownFences(text, proseFenceSet) {
   return out.join("\n");
 }
 
-const HTML_BLOCK_BREAK_TAG_RE = /^<\/(?:p|div|li|td|th|tr|h[1-6]|section|article|header|footer|aside|blockquote|dt|dd|button|title)\b|^<br\b/i;
+const HTML_BLOCK_BREAK_TAG_RE = /^<\/?(?:body|p|div|li|td|th|tr|h[1-6]|section|article|header|footer|aside|blockquote|dt|dd|button|title)\b|^<br\b/i;
 
 /**
  * Build length-preserving masked views so character offsets match raw text 1:1.
@@ -941,6 +959,9 @@ export function buildZones(rawText, modality, options = {}) {
       }
       return preserveLinesBlank(tag);
     });
+    // Keep a sentence start after indentation or an inline tag at the start of a block.
+    // Substitute one masked character so findings still point to the original HTML.
+    if (modality === "html") prose = prose.replace(/^[ \t]+(?=\S)/gm, (pad) => pad.slice(1) + "\n");
     const decoded = decodeHtmlWithOffsetMap(prose);
     if (decoded) {
       proseLogical = decoded.text.replace(/https?:\/\/[^\s)>"'`]+/g, (u) => " ".repeat(u.length));
@@ -3498,6 +3519,60 @@ function decodeXmlEntities(str) {
   });
 }
 
+function pptxAttributes(tag = "") {
+  const attrs = Object.create(null);
+  for (const [, name, , value] of tag.matchAll(/\s([\w:.-]+)\s*=\s*(["'])([\s\S]*?)\2/g)) {
+    attrs[name] = decodeXmlEntities(value);
+  }
+  return attrs;
+}
+
+function hasMissingPptxChart(xml, rels, chartParts) {
+  if (!rels || !xml.includes("<c:chart") || xml.includes("<mc:AlternateContent")) return false;
+  const chartIds = new Set();
+  for (const [frame] of xml.matchAll(/<p:graphicFrame\b[^>]*>[\s\S]*?<\/p:graphicFrame>/g)) {
+    if (/<p:cNvPr\b[^>]*\bhidden\s*=\s*["'](?:1|true)["']/.test(frame)) continue;
+    const id = pptxAttributes(frame.match(/<c:chart\b[^>]*>/)?.[0])["r:id"];
+    if (id) chartIds.add(id);
+  }
+  // Only an active, internal chart reference with a known package path proves a missing part.
+  // Other relationship types, external workbooks and unfamiliar paths are not evidence.
+  const seen = new Set();
+  let missing = false;
+  for (const [tag] of rels.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<Relationship\b[^>]*>/g)) {
+    const { Id, Type, Target, TargetMode } = pptxAttributes(tag);
+    if (!chartIds.has(Id)) continue;
+    if (seen.has(Id)) return false;
+    seen.add(Id);
+    if (TargetMode && TargetMode !== "Internal") continue;
+    if (Type !== "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" &&
+        Type !== "http://purl.oclc.org/ooxml/officeDocument/relationships/chart") continue;
+    const part = Target?.match(/^(?:\.\.\/|\/ppt\/)charts\/([\w.-]+\.xml)$/i);
+    if (part && !chartParts.has(part[1].toLowerCase())) missing = true;
+  }
+  return missing;
+}
+
+function pptxTextBoxBounds(shape, slideSize) {
+  if (!/<p:cNvSpPr\b[^>]*\btxBox\s*=\s*["'](?:1|true)["']/.test(shape)) return null;
+  if (/<p:ph\b|<a:spAutoFit\b|<p:cNvPr\b[^>]*\bhidden\s*=\s*["'](?:1|true)["']/.test(shape)) return null;
+  const transform = shape.match(/<p:spPr\b[^>]*>\s*(<a:xfrm\b[^>]*>)([\s\S]*?)<\/a:xfrm>/);
+  if (!transform) return null;
+  const body = pptxAttributes(shape.match(/<a:bodyPr\b[^>]*>/)?.[0]);
+  const { rot = "0" } = pptxAttributes(transform[1]);
+  if (rot !== "0" || (body.rot && body.rot !== "0") || (body.vert && body.vert !== "horz")) return null;
+  const offset = pptxAttributes(transform[2].match(/<a:off\b[^>]*>/)?.[0]);
+  const extent = pptxAttributes(transform[2].match(/<a:ext\b[^>]*>/)?.[0]);
+  const values = [slideSize.cx, slideSize.cy, offset.x, offset.y, extent.cx, extent.cy];
+  if (!values.every((v) => /^-?\d{1,12}$/.test(v))) return null;
+  const [width, height, x, y, w, h] = values.map(Number);
+  if (Math.min(width, height, w, h) <= 0) return null;
+  // Ignore parked shapes and allow the same 2% edge tolerance as the Office document parser.
+  if (x >= width || y >= height || x + w <= 0 || y + h <= 0) return null;
+  const overflow = x < -width * 0.02 || y < -height * 0.02 || x + w > width * 1.02 || y + h > height * 1.02;
+  return { overflow, rect: [x, y, w, h].join(",") };
+}
+
 /**
  * Audit an already-extracted map of archive entries `{ [entryPath]: string }` for `.docx` or `.pptx`.
  * Shared between Node (`zlib.inflateRawSync`) and Browser (`DecompressionStream('deflate-raw')`).
@@ -3552,7 +3627,7 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
   }
 
   if (modality === "pptx") {
-    const presXml = entries["ppt/presentation.xml"] || "";
+    const presXml = (entries["ppt/presentation.xml"] || "").replace(/<!--[\s\S]*?-->/g, "");
     const presRels = entries["ppt/_rels/presentation.xml.rels"] || "";
 
     // Resolve presentation slide order via p:sldIdLst -> r:id -> Target
@@ -3592,21 +3667,31 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
     const monotonyRule = rulesById.get("pptx-layout-monotony");
     const thresholds = pack.thresholds || {};
     const unreadableSlides = [];
+    const missingChartSlides = [];
+    const overflowSlides = [];
+    const stackedSlides = [];
+    const slideSize = pptxAttributes(presXml.match(/<p:sldSz\b[^>]*>/)?.[0]);
+    const chartParts = new Set(Object.keys(entries)
+      .filter((path) => /^ppt\/charts\/[^/]+\.xml$/i.test(path))
+      .map((path) => path.slice("ppt/charts/".length).toLowerCase()));
     let prevLayoutSig = null;
     let layoutRunCount = 0;
 
     orderedSlides.forEach((slideEntry, idx) => {
       const slideNum = idx + 1;
-      const xml = entries[slideEntry];
+      const xml = entries[slideEntry]?.replace(/<!--[\s\S]*?-->/g, "");
       if (!xml) {
         skipped.push({ file: `${filename}#slide-${slideNum}`, reason: `Could not read slide ${slideNum}. Save a new copy in PowerPoint and check it again.` });
         prevLayoutSig = null;
         layoutRunCount = 0;
         return;
       }
-      const isHidden = /<p:sld\b[^>]*\bshow="(?:0|false)"/i.test(xml);
+      const isHidden = /<p:sld\b[^>]*\bshow\s*=\s*["'](?:0|false)["']/i.test(xml);
       if (isHidden) {
         skipped.push({ file: `${filename}#slide-${slideNum}`, reason: `Skipped density checks on hidden slide ${slideNum}.` });
+      } else if (/^ppt\/slides\/[^/]+\.xml$/.test(slideEntry)) {
+        const rels = entries[slideEntry.replace("slides/", "slides/_rels/") + ".rels"];
+        if (hasMissingPptxChart(xml, rels, chartParts)) missingChartSlides.push(slideNum);
       }
 
       // Autofit shrink check
@@ -3618,18 +3703,31 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         }
       }
 
-      // Inspect shapes (<p:sp>) for title, bullets, and joined paragraphs
-      const spRe = /<p:sp\b[\s\S]*?<\/p:sp>/g;
+      // Cell text is prose, but rows of data are neither bullets nor a wall of slide text.
+      const spRe = /<\/?p:grpSp\b[^>]*>|<(p:sp|a:tc)\b[^>]*>[\s\S]*?<\/\1>/g;
       const slideParagraphs = [];
+      const tableCells = [];
+      const checkBounds = !isHidden && slideSize.cx && slideSize.cy && !xml.includes("<mc:AlternateContent");
+      let groupDepth = 0;
+      let hasOverflow = false;
+      // Equal bounds can be intentional for animations and layered copies of the same label.
+      const boxes = checkBounds && !/<p:timing\b/.test(xml) ? new Map() : null;
+      let stacked = false;
       let titleText = "";
       let bulletCount = 0;
       let nonFooterSpCount = 0;
       let spm;
       while ((spm = spRe.exec(xml)) !== null) {
         const sp = spm[0];
+        if (!spm[1]) {
+          if (!sp.endsWith("/>")) groupDepth += sp.startsWith("</") ? -1 : 1;
+          continue;
+        }
+        const isCell = spm[1] === "a:tc";
         const isTitle = /<p:ph\b[^>]*\btype="(?:title|ctrTitle)"/.test(sp);
         const isFooterOrNum = /<p:ph\b[^>]*\btype="(?:sldNum|ftr|dt)"/.test(sp);
-        if (!isFooterOrNum) nonFooterSpCount += 1;
+        if (isFooterOrNum) continue;
+        if (!isCell) nonFooterSpCount += 1;
         const paras = [];
         const apRe = /<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g;
         let apm;
@@ -3644,21 +3742,32 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
           const joined = runs.join("").trim();
           if (!joined) continue;
           paras.push(joined);
-          if (!isTitle && !isFooterOrNum && (/<a:buChar\b|<a:buAutoNum\b/.test(pInner) || (!/<a:buNone\b/.test(pInner) && paras.length > 1))) {
-            if (/<a:buChar\b|<a:buAutoNum\b/.test(pInner)) bulletCount += 1;
-          }
+          if (!isCell && !isTitle && /<a:buChar\b|<a:buAutoNum\b/.test(pInner)) bulletCount += 1;
         }
         if (paras.length === 0) continue;
+        if (isCell) {
+          tableCells.push(paras);
+          continue;
+        }
         if (isTitle && !titleText) titleText = paras.join(" ");
-        if (!isFooterOrNum) slideParagraphs.push(...paras);
+        slideParagraphs.push(...paras);
+        // Grouped shapes use the group's coordinate system, not slide coordinates.
+        if (checkBounds && !groupDepth) {
+          const bounds = pptxTextBoxBounds(sp, slideSize);
+          if (bounds?.overflow) hasOverflow = true;
+          else if (boxes && bounds) {
+            const label = paras.join(" ");
+            if (boxes.has(bounds.rect) && boxes.get(bounds.rect) !== label) stacked = true;
+            boxes.set(bounds.rect, label);
+          }
+        }
       }
+      if (hasOverflow) overflowSlides.push(slideNum);
+      if (stacked) stackedSlides.push(slideNum);
 
       const fullSlideText = slideParagraphs.join("\n");
-      if (!isHidden && !fullSlideText && /<p:(?:pic|graphicFrame)\b|<a:blip\b/.test(xml)) {
+      if (!isHidden && !fullSlideText && !tableCells.length && /<p:(?:pic|graphicFrame)\b|<a:blip\b/.test(xml)) {
         unreadableSlides.push(slideNum);
-      }
-      if (mdLeakRule && (/\*\*[^*\n]{1,80}\*\*/.test(fullSlideText) || /^#{1,6}[ \t]+\S/m.test(fullSlideText))) {
-        findings.push(makeFinding({ rule: mdLeakRule, filename, modality, location: `slide ${slideNum}`, line: slideNum, match: fullSlideText.slice(0, 90) }));
       }
 
       if (!isHidden) {
@@ -3720,12 +3829,18 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         }
       }
 
-      // Run text/invariant rules on slide text (preserve paragraph boundaries so openers/clusters match DOCX parity)
-      const slideProseText = slideParagraphs.join("\n\n");
-      const sub = auditText(slideProseText, { filename, modality: "markdown", pack, config, register });
-      for (const f of sub.findings) {
-        if (isHidden && f.severity !== "error") continue;
-        findings.push({ ...f, modality: "pptx", location: `slide ${slideNum}`, line: slideNum });
+      // A pattern that accepts whitespace must not join unrelated phrases across cells.
+      for (const block of [slideParagraphs, ...tableCells]) {
+        if (!block.length) continue;
+        const leak = mdLeakRule && block.find((text) => /\*\*[^*\n]{1,80}\*\*|^#{1,6}[ \t]+\S/m.test(text));
+        if (leak) {
+          findings.push(makeFinding({ rule: mdLeakRule, filename, modality, location: `slide ${slideNum}`, line: slideNum, match: leak.slice(0, 90) }));
+        }
+        const sub = auditText(block.join("\n\n"), { filename, modality: "markdown", pack, config, register });
+        for (const f of sub.findings) {
+          if (isHidden && f.severity !== "error") continue;
+          findings.push({ ...f, modality: "pptx", location: `slide ${slideNum}`, line: slideNum });
+        }
       }
     });
 
@@ -3736,6 +3851,27 @@ export function auditOoxmlEntries(entries, { filename, modality, pack, config = 
         code: "no-pptx-body-text",
         pages: unreadableSlides,
         message: `No body text could be read on ${label} ${unreadableSlides.join(", ")}. Check images, tables and charts in PowerPoint.`,
+      });
+    }
+    if (missingChartSlides.length) {
+      const label = missingChartSlides.length === 1 ? "slide" : "slides";
+      coverageWarnings.push({
+        file: filename, kind: "review", code: "missing-pptx-chart", pages: missingChartSlides,
+        message: `The presentation is missing a chart file used on ${label} ${missingChartSlides.join(", ")}. Reinsert the chart in PowerPoint.`,
+      });
+    }
+    if (stackedSlides.length) {
+      const label = stackedSlides.length === 1 ? "slide" : "slides";
+      coverageWarnings.push({
+        file: filename, kind: "review", code: "pptx-stacked-boxes", pages: stackedSlides,
+        message: `Text boxes with different text share the same position and size on ${label} ${stackedSlides.join(", ")}. Check for hidden text in the slide show.`,
+      });
+    }
+    if (overflowSlides.length) {
+      const label = overflowSlides.length === 1 ? "slide" : "slides";
+      coverageWarnings.push({
+        file: filename, kind: "review", code: "pptx-textbox-overflow", pages: overflowSlides,
+        message: `Check the text boxes on ${label} ${overflowSlides.join(", ")}. Move any that extend past the edge back onto the slide, then preview the slide show.`,
       });
     }
     return { findings, skipped, coverageWarnings, slideCount: orderedSlides.length };
@@ -3858,6 +3994,7 @@ export function auditPdfDocument(parsedPdf, { filename, pack, config = {}, regis
   const wordWallRule = rulesById.get("slide-word-wall");
   const gradientRule = rulesById.get("ui-ai-gradient");
   const pdfLayoutRule = rulesById.get("pdf-visual-layout-slop");
+  const linkRule = rulesById.get("ui-dead-control");
 
   let rasterOnlyLandscapeCount = 0;
   let prevSig = null;
@@ -3867,6 +4004,11 @@ export function auditPdfDocument(parsedPdf, { filename, pack, config = {}, regis
   for (const p of pages) {
     const pageNum = p.pageNum || 1;
     const text = p.text || "";
+    if (p.emptyLink && linkRule) {
+      findings.push(makeFinding({
+        rule: linkRule, filename, modality: "pdf", location: `page ${pageNum}`, line: pageNum, match: "PDF link",
+      }));
+    }
     const cjkChars = (text.match(/[\u4e00-\u9fff]/gu) || []).length;
     const latinWords = text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 
@@ -4013,11 +4155,27 @@ export function auditPdfDocument(parsedPdf, { filename, pack, config = {}, regis
 
   const coverageWarnings = [];
   const unreadablePages = [];
+  const partialPages = [];
   for (const p of pages) {
     const emptyText = !(p.text || "").trim();
-    if (emptyText && (p.imageCount || p.hasFonts || parsedPdf.hasFonts || parsedPdf.hasCompressedStreams || p.fontSizes?.length)) {
+    if (emptyText && (p.incomplete || p.imageCount || p.textOpCount)) {
       unreadablePages.push(p.pageNum || 1);
+    } else if (p.incomplete) {
+      partialPages.push(p.pageNum || 1);
     }
+  }
+  const outsidePages = pages.filter((p) => p.outsidePage).map((p) => p.pageNum || 1);
+  if (outsidePages.length) {
+    coverageWarnings.push({
+      file: filename, kind: "review", code: "pdf-text-outside-page", pages: outsidePages,
+      message: `Text starts outside PDF ${outsidePages.length === 1 ? "page" : "pages"} ${outsidePages.join(", ")}. Check the layout and page size in the source file.`,
+    });
+  }
+  if (partialPages.length) {
+    coverageWarnings.push({
+      file: filename, code: "partial-pdf-stream", pages: partialPages,
+      message: `Only part of the content could be read on PDF ${partialPages.length === 1 ? "page" : "pages"} ${partialPages.join(", ")}. Export a new PDF from the source and check it again.`,
+    });
   }
   if (unreadablePages.length) {
     coverageWarnings.push({
@@ -4611,7 +4769,6 @@ export function queryCatalog(entries, filters = {}) {
         e.deletionTest?.en || "",
         e.deletionTest?.zh || "",
         e.exemplar?.bad || "",
-        e.exemplar?.trap || "",
         e.exemplar?.good || "",
       ]
         .join("\n")

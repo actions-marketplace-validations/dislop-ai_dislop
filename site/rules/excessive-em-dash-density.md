@@ -28,6 +28,5 @@ family: punctuation/em-dash
 
 ```text
 bad:  The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.
-trap: Brass clock. 4:10 sharp. Snow falling. Three passengers waiting.
 good: The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.
 ```

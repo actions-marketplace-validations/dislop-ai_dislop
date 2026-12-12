@@ -29,12 +29,10 @@ family: punctuation/tricolon
 
 ```text
 bad:  The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.
-trap: Validate early. Queue smart. Track live.
 good: The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens.
 ```
 
 ```text
 bad:  前端把表单校验前置到输入时；后端将异步任务拆进独立队列；监控台实时追踪每笔超时请求。
-trap: 校验前置。任务异步。超时可追。
 good: 前端在输入时先做字段校验，后端把异步任务放进独立队列，监控台则负责追踪每笔超时请求。
 ```

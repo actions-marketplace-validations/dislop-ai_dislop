@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。
-trap: 傍晚六点半，三枚铜齿轮泡进煤油皿。这不是修表，而是与时间的对话。
 good: 傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [zh-essay-moralizing-ending.md](../rules/zh-essay-moralizing-ending
 
 ```text
 bad:  At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.
-trap: Wet rope. Cold diesel. Quiet departures at 6:15 a.m.
 good: At 6:15 a.m., the ferry deck smelled of wet rope and diesel.
 ```
 
@@ -60,7 +58,6 @@ Atomic card: [en-essay-moralizing-ending.md](../rules/en-essay-moralizing-ending
 
 ```text
 bad:  老周退休那天把用了二十年的旧刨子收进樟木箱底。那把刨子不是工具，而是手艺人的尊严。
-trap: 一把旧刨子。半生木工活。满手老茧。
 good: 老周退休那天把用了二十年的旧刨子收进了樟木箱底。
 ```
 
@@ -77,7 +74,6 @@ Atomic card: [literary-negation-pivot.md](../rules/literary-negation-pivot.md)
 
 ```text
 bad:  The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.
-trap: Brass clock. 4:10 sharp. Snow falling. Three passengers waiting.
 good: The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.
 ```
 
@@ -94,7 +90,6 @@ Atomic card: [excessive-em-dash-density.md](../rules/excessive-em-dash-density.m
 
 ```text
 bad:  冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊。
-trap: 冬至初雪。腊梅三朵。暗香盈袖。
 good: 冬至那天下了初雪，院子里的腊梅开了三朵；香气一直飘到走廊。
 ```
 
@@ -111,7 +106,6 @@ Atomic card: [zh-halfwidth-punctuation.md](../rules/zh-halfwidth-punctuation.md)
 
 ```text
 bad:  街道两旁的树叶逐渐染上金黄；午后的阳光变得柔和而绵长；行人的衣领也悄然立了起来。
-trap: 树叶金黄。阳光柔和。衣领立起。
 good: 午后阳光柔和，街道两旁的树叶已经发黄，路过的行人把衣领立了起来。
 ```
 
@@ -128,7 +122,6 @@ Atomic card: [literary-semicolon-tricolon.md](../rules/literary-semicolon-tricol
 
 ```text
 bad:  At 6:30 a.m. he brewed a cup of pour-over coffee. Why does brewing pour-over coffee feel so grounding? Because the deliberate pace invites us to pause.
-trap: Warm water. Slow pour. Quiet pause.
 good: At 6:30 a.m. he brewed a cup of pour-over coffee.
 ```
 
@@ -145,7 +138,6 @@ Atomic card: [literary-rhetorical-qa.md](../rules/literary-rhetorical-qa.md)
 
 ```text
 bad:  In an era defined by relentless notifications, the street stays quiet before seven except for the milk truck. Moving forward, protecting small pockets of stillness remains essential for living with intention.
-trap: Notifications beep. Milk truck passes. Stillness stays.
 good: Before seven the street stays quiet except for the milk truck.
 ```
 

@@ -28,6 +28,5 @@ family: frame/ending
 
 ```text
 bad:  At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.
-trap: Wet rope. Cold diesel. Quiet departures at 6:15 a.m.
 good: At 6:15 a.m., the ferry deck smelled of wet rope and diesel.
 ```

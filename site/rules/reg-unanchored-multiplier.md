@@ -29,12 +29,10 @@ family: evidence/baseline
 
 ```text
 bad:  Monthly statements now export in batches. The new exporter is 10x faster.
-trap: Monthly statements now export at lightning speed.
 good: Monthly statements now export in batches.
 ```
 
 ```text
 bad:  接入新版流式批处理引擎后，对账单导出效率提升数倍。
-trap: 接入新版流式批处理引擎后，对账单导出迎来质的飞跃。
 good: 接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。
 ```

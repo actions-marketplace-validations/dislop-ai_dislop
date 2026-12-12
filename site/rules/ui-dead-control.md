@@ -30,6 +30,5 @@ In Markdown, `[Help]()` triggers a CLI error. `[Help](#)` triggers a warning. Us
 
 ```text
 bad:  <a href="#" class="btn">Download report</a>
-trap: <button disabled class="btn">Download AI-Powered Insights</button>
 good: <a href="./reports/report.pdf" class="btn">Download report (PDF)</a>
 ```

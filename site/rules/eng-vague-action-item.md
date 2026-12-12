@@ -30,13 +30,11 @@ family: evidence/actionability
 ```text
 bad:  Incident notes: `checkout-api` p99 latency exceeded 400 ms for five minutes without triggering the alert owned by @payments-oncall.
 - [ ] Add more monitoring.
-trap: - [ ] Proactively strengthen observability across services.
 good: - [ ] @payments-oncall: investigate why the alert did not fire when `checkout-api` p99 latency exceeded 400 ms for five minutes.
 ```
 
 ```text
 bad:  事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。
 - [ ] 加强监控与告警。
-trap: - [ ] 全面排查并持续跟进线上隐患。
 good: - [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。
 ```

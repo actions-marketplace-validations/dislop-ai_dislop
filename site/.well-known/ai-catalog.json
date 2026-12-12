@@ -73,13 +73,13 @@
   "resources": [
     {
       "id": "site-index",
-      "title": "dislop checks writing, web pages and slides for AI slop",
+      "title": "Check for AI slop before you share your work",
       "url": "https://dislop.com/index.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "site-index-zh",
-      "title": "dislop 是文稿、网页和 PPT 的 AI 味检查工具",
+      "title": "dislop 是对外材料的 AI 味检查工具",
       "url": "https://dislop.com/zh/index.md",
       "mediaType": "text/markdown"
     },
@@ -133,7 +133,7 @@
     },
     {
       "id": "cases-copy-contrasts",
-      "title": "Revision Contrasts (bad -> trap -> good) & Positive Specimens",
+      "title": "Before and after examples",
       "url": "https://dislop.com/cases/copy-contrasts.md",
       "mediaType": "text/markdown"
     },

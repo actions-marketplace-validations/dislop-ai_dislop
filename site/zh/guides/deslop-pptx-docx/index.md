@@ -13,6 +13,8 @@ version: 1.3.8
 
 在[工作台](https://dislop.com/zh/#workbench)选择“打开文件”。可以先在 Word 正文里用纯文本粘贴 `**留存率**`，保存为 `.docx`。本地检查会标出星号。删掉星号，再用 Word 的加粗功能设置格式。
 
+工作台也会检查 PPT 表格里的文字。比如一张报价表里还留着 `[TODO]`，批注会标出所在页。若幻灯片引用的图表文件缺失，请在 PowerPoint 中重新插入图表。
+
 检查 PPT 时，留意 PowerPoint 有没有为了把字塞进文本框而缩小字号。`normAutofit` 记录的缩放比例低于 80% 时，建议用放映模式看一遍。视频里的正文缩到了原字号的 68%，把部分数据移到下一页后就能恢复原字号。
 
 [![把挤在同一页的数据拆开，让缩到 68% 的正文恢复原字号。](https://dislop.com/assets/demos/deck-office-zh-v3-poster.png)](https://dislop.com/assets/demos/deck-office-zh-v3.mp4)

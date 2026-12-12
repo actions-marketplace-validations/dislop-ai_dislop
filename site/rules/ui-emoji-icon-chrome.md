@@ -29,6 +29,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <h3>🚀 Fast</h3><h3>⚡ Sync</h3><h3>🛡️ Safe</h3>
-trap: <h3>🌟 Fast</h3><h3>💎 Sync</h3><h3>🎯 Safe</h3>
 good: <h3>Fast</h3><h3>Sync</h3><h3>Safe</h3>
 ```

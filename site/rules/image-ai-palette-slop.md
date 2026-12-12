@@ -28,6 +28,5 @@ family: graphic/image-aesthetics
 
 ```text
 bad:  1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels
-trap: 1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients
 good: 1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent
 ```

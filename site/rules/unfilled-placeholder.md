@@ -29,6 +29,5 @@ family: hygiene/placeholder
 
 ```text
 bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
-trap: Q3 settlement improved dramatically across 14 gateways.
 good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
 ```

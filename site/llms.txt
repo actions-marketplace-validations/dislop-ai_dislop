@@ -1,10 +1,10 @@
 # dislop
 
-> dislop v1.3.8 is an AI slop checker for writing, web pages and slides in English and Chinese. It flags stock phrases and common template patterns for review. It reports defects such as empty links separately. It cannot determine who wrote a document.
+> Use dislop v1.3.8 to check for AI slop before you send or publish work in English or Chinese. It flags filler in emails and reports, repeated badges on web pages and crowded slides. It reports defects such as empty links separately. It cannot determine who wrote a document.
 
 ## Check one file
 
-- [Browser workbench](https://dislop.com/#workbench) runs local checks for free, without a login or a draft upload. The browser and CLI have different rule sets.
+- [Browser workbench](https://dislop.com/#workbench) checks pasted text, web pages, Word documents, PowerPoint slides, PDFs and image metadata locally for free. No login or upload is required. The browser and CLI have different rule sets.
 - [CLI and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) explains the sample run. Use Node.js 20 or later. Try `npx --yes dislop demo` or check one file with `npx --yes dislop check draft.md --no-llm --format agent`. No `init` step is required. `npx` may download the package.
 - A `Defect` marked `error` returns 1 by default. Add `--fail-on warning` to include warnings. Suggestions alone return 0. Check the report for skipped files.
 - After editing, run `dislop verify --git HEAD draft.md` if the source is in Git. Compare deadlines, duties and exceptions with the original even when verification passes.

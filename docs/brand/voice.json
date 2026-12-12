@@ -13,7 +13,7 @@
     "license": "Apache-2.0",
     "source": "original"
   },
-  "targetAudience": "Engineers, writers, and teams who edit AI-written drafts, slides, and web pages.",
+  "targetAudience": "People checking work before they send it to a client, share it with a team or publish it.",
   "persona": {
     "visualMark": "dele (₰, #F04438 on #14171A charcoal ink stage)",
     "firstPersonAllowed": false,

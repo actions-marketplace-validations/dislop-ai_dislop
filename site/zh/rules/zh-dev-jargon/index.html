@@ -147,16 +147,12 @@
 <!-- dislop-quote-start -->
         <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">原句（会标出问题）</div>
+            <div class="rule-contrast-label">改前</div>
             <pre><code>发布脚本：合入前运行单测与类型检查，任一失败即以非零状态码退出，并保留上一次构建产物用于回滚。
 发布说明草稿：本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。</code></pre>
           </div>
-          <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">换了种 AI 味</div>
-            <pre><code>这不只是发布脚本，而是零缺陷交付的工程铁律。</code></pre>
-          </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">改干净的版本</div>
+            <div class="rule-contrast-label">改后</div>
             <pre><code>发布脚本在合入前运行单测与类型检查；任一失败直接退出非零状态码，并保留前一次构建产物用于回滚。</code></pre>
           </div>
         </div>

@@ -30,6 +30,5 @@ family: hygiene/markdown-leak
 
 ```text
 bad:  **Key Milestone**: Ship v0.2 parser before Friday.
-trap: Key Milestone — a game-changing v0.2 parser ships Friday.
 good: Key Milestone: Ship v0.2 parser before Friday.
 ```

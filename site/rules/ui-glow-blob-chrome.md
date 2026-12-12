@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <div class="blur-3xl rounded-full bg-purple-500/30"></div><button class="shadow-indigo-500/50">Launch</button>
-trap: <div class="blur-3xl rounded-full bg-amber-500/20"></div><button class="shadow-teal-500/50">Launch</button>
 good: <section class="surface-sheet border"><button class="btn-primary">Launch</button></section>
 ```

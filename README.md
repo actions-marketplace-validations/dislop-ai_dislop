@@ -24,9 +24,9 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
 </p>
 
-`dislop` checks writing, web pages and slides for AI slop. It flags stock phrases in a draft. On a page or slide, it can point out rows of pill-shaped labels or a long list of bullet points.
+Use `dislop` to check for AI slop before you share your work. It flags filler in emails and reports. On a web page or slide, it can point out rows of pill-shaped labels or a long list of bullet points.
 
-[Check a draft in your browser](https://dislop.com/#workbench) for free. Try cutting a phrase and compare your edit with the original. The local check needs no account and keeps the draft in this tab.
+[Check text or open a file in your browser](https://dislop.com/#workbench) for free. Try cutting a phrase and compare your edit with the original. The local check needs no account and keeps the draft in this tab.
 
 ## Try the example in the banner
 
@@ -235,13 +235,13 @@ npx --yes dislop verify --git HEAD draft.md
 npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
 ```
 
-Want to inspect a file without installing a CLI? Open the [Browser Workbench](https://dislop.com) (local rules run directly inside your browser tab with zero uploads):
+The [browser workbench](https://dislop.com) opens Word documents, slide decks, PDFs and web pages. Local checks run in this tab without a login or upload.
 
 <details>
 <summary>Watch Browser Workbench proofing walkthrough</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/workbench-live-en-v3.gif" alt="dislop.com Browser Workbench walkthrough: comparing original draft, second-order AI rewrite, and clean edit" width="960">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/workbench-live-en-v3.gif" alt="CSV export notice before and after editing. The 12-minute limit still applies to workspaces with more than 500,000 rows." width="960">
 </p>
 
 </details>

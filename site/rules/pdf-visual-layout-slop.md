@@ -28,6 +28,5 @@ family: graphic/pdf-layout
 
 ```text
 bad:  4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators
-trap: 4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs
 good: 4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages
 ```

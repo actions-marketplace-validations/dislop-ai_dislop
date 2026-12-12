@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <span class="eyebrow">AI-Powered · Zero Hallucination</span><h2>Check Markdown, HTML, DOCX and PPTX files</h2>
-trap: <span class="eyebrow">Built for Craft · Pure Signal</span><h2>Document Checker</h2>
 good: <h2>Check Markdown, HTML, DOCX and PPTX files</h2>
 ```

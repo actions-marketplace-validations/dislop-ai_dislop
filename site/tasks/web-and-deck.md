@@ -47,7 +47,6 @@ Thresholds in the rule list are the workbench's. The v1.3.8 CLI flags slides abo
 
 ```text
 bad:  <h1 class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
-trap: <h1 class="bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
 good: <h1 class="page-title">Release Notes v2.4</h1>
 ```
 

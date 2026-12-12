@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>中文写作去 AI 味，先试着删掉半句话 — dislop</title>
-  <meta name="description" content="对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。">
+  <meta name="description" content="删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/guides/remove-ai-slop-writing/">
   <meta property="og:title" content="中文写作去 AI 味，先试着删掉半句话 — dislop">
-  <meta property="og:description" content="对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。">
+  <meta property="og:description" content="删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="中文写作去 AI 味，先试着删掉半句话 — dislop">
-  <meta name="twitter:description" content="对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。">
+  <meta name="twitter:description" content="删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/guides/remove-ai-slop-writing/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/remove-ai-slop-writing/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/zh/guides/remove-ai-slop-writing/",
       "url": "https://dislop.com/zh/guides/remove-ai-slop-writing/",
       "headline": "中文写作去 AI 味，先试着删掉半句话",
-      "description": "对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。",
+      "description": "删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -176,11 +176,11 @@
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><strong>改稿</strong><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-revised" aria-label="复制改稿">复制</button></div>
   <pre id="example-revised" style="font:inherit;">工作区超过 500,000 行时，导出最多需要 12 分钟。只有状态显示“失败”时才能重试。</pre>
 </div>
-<p>删掉“值得注意的是”，读者照样知道要等多久、何时可以重试。可以把两版分别贴到<a href="../../../zh/#workbench">网页工作台</a>的“我的草稿”里。浏览器会在原稿中标出这句开场白。</p>
+<p>删掉“值得注意的是”，读者照样知道要等多久、何时可以重试。可以把两版分别贴到<a href="../../../zh/#workbench">网页工作台</a>的“我的材料”里。浏览器会在原稿中标出这句开场白。</p>
 <h2 id="reader-test"><span id="2-怎么用删除测试改回平实人话">2. 看看读者会怎么做</span></h2>
 <p>假设工作区有 600,000 行数据。导出任务已运行 8 分钟，状态仍显示“运行中”，读者应该继续等。等到状态变成“失败”，才可以重试。</p>
 <p>“最多”要留。删掉它，12 分钟听起来就像每次都要花的时间。“超过 500,000 行”也要留，原稿没说数据量更小的工作区需要等多久。</p>
-<p>如果把最后一句缩成“12 分钟后重试”，即使上一次导出还在运行，读者也会照着说明再提交一次。</p>
+<p>最后一句写清了重试条件。只有看到“失败”才重试，可以避免重复提交同一项任务。</p>
 <figure class="guide-demo" data-demo-card="workbench-live">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
@@ -265,7 +265,7 @@
           <a href="../../../zh/#try=negation-pivot-frame">试查另一段样稿</a>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[中文写作去 AI 味，先试着删掉半句话](https://dislop.com/zh/guides/remove-ai-slop-writing/) — 对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[中文写作去 AI 味，先试着删掉半句话](https://dislop.com/zh/guides/remove-ai-slop-writing/) — 删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>

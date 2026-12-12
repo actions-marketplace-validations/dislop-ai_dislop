@@ -29,12 +29,10 @@ family: frame/negation-pivot
 
 ```text
 bad:  This linter flags missing links and unfilled fields. This isn't just a linter — it's a paradigm shift for your whole team.
-trap: Not a tool. A standard. A promise.
 good: The linter flags missing links and unfilled fields.
 ```
 
 ```text
 bad:  这不是一款简单的文档检查工具，而是交付质量的底气。
-trap: 工具已至。底气自生。交付无忧。
 good: `dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。
 ```

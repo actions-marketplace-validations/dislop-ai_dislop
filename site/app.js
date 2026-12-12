@@ -8,12 +8,13 @@ import {
   draftComparisonSpans,
   extractVoiceProfileOffline,
   resolveEffectivePack,
+  resolveFilePack,
   snapLenToWordBoundary,
-} from "./engine/core.mjs?v=20261212t";
+} from "./engine/core.mjs?v=20261212v";
 import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261212t";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
-import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs";
-import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212r";
+import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs?v=20261212v";
+import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261212v";
 
 const SITE_ROOT_PATH = (() => {
   try {
@@ -31,7 +32,7 @@ function siteAssetUrl(rel) {
 
 const I18N = {
   zh: {
-    "page.title": "dislop – 文稿、网页和 PPT 的 AI 味检查工具",
+    "page.title": "dislop – 对外材料的 AI 味检查工具",
     "nav.skip": "跳至正文",
     "nav.signIn": "登录",
     "nav.cases": "案例",
@@ -48,17 +49,16 @@ const I18N = {
     "btn.copied": "已复制",
 
     "lead.strike": "值得注意的是，",
-    "lead.title": "给稿子去 AI 味",
-    "lead.sub": "粘贴草稿，看看哪些套话可以删。改完对照原稿，核实数字和条件。浏览器本地检查免费，不用登录，也不上传稿件。",
+    "lead.title": "发布前先去 AI 味",
+    "lead.sub": "粘贴邮件或打开报告，看看哪些套话可以删。网页里的空链接、PPT 里自动缩小的字号也能查。浏览器本地检查免费，无需登录或上传。",
     "lead.promptText": "请读 https://dislop.com/llms.txt，用 dislop check 加 --no-llm 在本机检查一个文件。先列出问题，保留原稿，不调用远程服务。",
-    "lead.cta": "检查我的草稿",
+    "lead.cta": "检查文字",
     "lead.installBtn": "接入指南",
 
     "hp.tabBad": "改前",
-    "hp.tabTrap": "改过头",
     "hp.tabGood": "改后",
     "hp.meta": "示例 · 本地检查",
-    "hp.openWb": "对照三版改稿 ↓",
+    "hp.openWb": "在工作台打开 ↓",
 
     "cases.title": "改稿时，哪些内容该留下",
     "cases.desc":
@@ -105,7 +105,7 @@ const I18N = {
     "wb.mobText": "正文",
     "wb.mobFile": "文件",
     "wb.mobResults": "检查结果",
-    "wb.offlinePill": "本地免费检查 · 不上传稿件",
+    "wb.offlinePill": "本地免费检查 · 不上传",
     "wb.editHint": "离开前请复制改好的正文。",
     "wb.copyDraft": "复制正文",
     "wb.shareLink": "复制含正文的链接",
@@ -128,9 +128,8 @@ const I18N = {
     "voice.clearBtn": "清除已保存文风",
     "wb.modeProof": "查看划线",
     "wb.modeEdit": "编辑正文",
-    "wb.pasteOwn": "我的草稿",
+    "wb.pasteOwn": "我的材料",
     "wb.applyClean": "改后",
-    "wb.tryTrap": "改过头",
     "wb.reset": "还原",
     "wb.nudgeText": "想在自己电脑上离线查，就装开源 Skill 或 CLI。想让 Agent 用云端审校，登录后每月有 30 免费额度。",
     "wb.nudgeCloud": "免费登录 · 30 免费额度",
@@ -147,7 +146,7 @@ const I18N = {
     "surf.w1Title": "给 Agent 的写作指南",
     "surf.w1Desc": "Skill 提供改稿示例，插件还会接入远程 MCP。即使使用本地 MCP，Agent 也可能把工具输出发给模型。",
     "surf.w2Title": "用命令行检查文件",
-    "surf.w2Desc": "把 draft.md 换成你的文件名。命令需要 Node.js 20 或更高版本。npx 可能下载软件包，--no-llm 只运行本地规则。",
+    "surf.w2Desc": "用 Node.js 20 或更高版本试跑示例。npx 首次运行可能下载软件包。检查自己的文件时，把命令里的 draft.md 换成文件名，--no-llm 只运行本地规则。",
     "surf.w3Title": "云端 MCP",
     "surf.w3Desc": "远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。规则检查无需登录。登录后每月有 30 个免费额度，可用于审校和改写。",
     "snip.prompt": "发给 Agent",
@@ -162,7 +161,7 @@ const I18N = {
     "price.benchLink": "看 30 样本实测对比 →",
     "price.t1Name": "本地检查",
     "price.t1Price": "$0 · 永久免费",
-    "price.t1Sub": "在网页工作台粘贴草稿或打开文件即可检查，无需登录，不消耗云端额度。",
+    "price.t1Sub": "在工作台粘贴文字或打开文件即可检查，无需登录，不消耗云端额度。",
     "price.t1F1": "命令行、SDK、本地 stdio MCP 和纯文档 Skill 按 Apache-2.0 协议开源",
     "price.t1F2": "命令行内置 17 套规则包，可在本机检查文稿、网页、图片、Word、PPT 和 PDF。",
     "price.t1F3": "可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。",
@@ -244,7 +243,7 @@ const I18N = {
     "guides.g2Desc": "比较空链接、缺失的文件和点了没反应的按钮。",
     "guides.g3Cat": "办公文档与演示 · 4 分钟",
     "guides.g3Title": "在本机检查 Word、PPT 和 PDF 文件",
-    "guides.g3Desc": "查找未渲染的星号和缩小的字号，识别扫描件里没查到的内容。",
+    "guides.g3Desc": "查找 Word 里多余的星号，定位 PPT 表格里的占位符和自动缩小的字号。",
     "guides.g4Cat": "工程接入 · 4 分钟",
     "guides.g4Title": "在本机和 GitHub Actions 里检查 AI 文稿",
     "guides.g4Desc": "用示例试跑，再查自己的文件。接入 Agent 前，先看稿件会发到哪里。",
@@ -264,29 +263,23 @@ const I18N = {
     "share.copyCasesBtn": "复制案例页链接",
     "share.issueCta": "在 GitHub 提交案例或工具",
 
-    "cov.title": "支持哪些文件，哪些还查不了",
-    "cov.desc": "读不出的文件会标为跳过。文字是否遮挡、图表是否缺失，还要打开成品看。",
-    "cov.readMd": "看纯文本说明（.md）→",
-    "cov.colTarget": "文件类型",
-    "cov.colFormat": "扩展名",
-    "cov.colScope": "查什么",
-    "cov.r1Name": "文稿与研发文档",
-    "cov.r1Scope": "标出空泛的开场白和生硬的转折，删不删由你决定。另查空链接、未填的占位符和对话残留。",
-    "cov.r2Name": "Word 和 PPT",
-    "cov.r2Scope": "未渲染的 Markdown 标记、单页文字过多、为塞进文本框而自动缩小的字号。",
-    "cov.r3Name": "PDF 文件",
-    "cov.r3Scope": "命令行能查可提取的文字和链接地址。文字有没有被截断，要打开文件逐页看。本地检查不做 OCR，扫描件请人工核对。",
-    "cov.r4Name": "网页与组件",
-    "cov.r4Scope": "没有目标地址的链接、未说明原因的禁用按钮。重复徽章和装饰渐变只作文风建议。",
-    "cov.r5Name": "Git 改动与 PR",
-    "cov.r5Scope": "用 --changed 检查本地改动，或用 --since <ref> 和指定版本比较。支持导出 SARIF 2.1.0 用于代码评审。",
-    "cov.r6Name": "模型审校",
-    "cov.r6Scope": "可以在本机运行 Ollama。使用云端审校或外部模型时，提交的内容会发给相应服务。",
-    "status.partialVoice": "本地与云端均可用",
-    "status.notYet": "还没上线（原型阶段）",
+    "cov.title": "支持的文件",
+    "cov.back": "回到工作台 ↑",
+    "cov.r1Name": "邮件和公告",
+    "cov.r1Scope": "标出套话、空链接和忘了替换的占位符。",
+    "cov.r2Name": "Word 报告",
+    "cov.r2Scope": "按段落标出套话和没转成格式的 Markdown 标记。",
+    "cov.r3Name": "演示文稿",
+    "cov.r3Scope": "检查文本框和表格里的文字，标出自动缩字、文本框完全重叠或缺少图表文件的页面。",
+    "cov.r4Name": "PDF",
+    "cov.r4Scope": "逐页检查可提取的正文和空链接，标出文字过密的横版页面。",
+    "cov.r5Name": "网页和组件",
+    "cov.r5Scope": "找出空链接和未说明原因的禁用按钮。成排的徽章和重复的装饰渐变会列为设计建议。",
+    "cov.r6Name": "图片",
+    "cov.r6Scope": "检查图片元数据里是否留有提示词和生成参数。",
 
     "rules.title": "浏览工作台规则",
-    "rules.desc": "按文件类型筛选，展开一条规则就能看正反例。工作台使用浏览器版规则，结果可能和 CLI 不同。",
+    "rules.desc": "按文件类型筛选，看看每条规则对应的改前和改后示例。",
     "rules.readCases": "浏览规则目录 →",
     "rules.foldTitle": "展开查看内置规则明细与在线筛选",
     "rules.modAll": "全部格式",
@@ -306,7 +299,7 @@ const I18N = {
     "rules.colPack": "分类",
     "rules.colMod": "格式",
     "rules.colWhy": "查什么 / 怎么判断",
-    "rules.colEx": "原句 → 换了种 AI 味 → 改好",
+    "rules.colEx": "改前 → 改后",
 
     "pos.norm-zurich": "苏黎世独立设计事务所，用严格的模数网格排版。",
     "pos.stiftung-buchkunst": "世界最美的书评选档案：看页边距、版心比例与长篇阅读怎么排得不挤。",
@@ -329,7 +322,7 @@ const I18N = {
     "footer.gElsewhere": "外部链接",
   },
   en: {
-    "page.title": "dislop – AI slop checker for drafts, web pages and slides",
+    "page.title": "dislop – AI slop checker for email, reports, slides and web pages",
     "nav.skip": "Skip to main content",
     "nav.signIn": "Sign in",
     "nav.cases": "Cases",
@@ -347,20 +340,19 @@ const I18N = {
 
     "lead.strike": "It is worth noting that",
     "lead.title": "Check for AI slop",
-    "lead.sub": "Paste a draft to spot filler and compare edits with the original. The free check runs in your browser without a login or upload.",
+    "lead.sub": "Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.",
     "lead.promptText": "Read https://dislop.com/llms.txt. Run dislop check with --no-llm on one file locally. Show the issues before editing. Keep the file off remote services.",
-    "lead.cta": "Check my draft",
+    "lead.cta": "Check text",
     "lead.installBtn": "Setup guide",
 
     "hp.tabBad": "Before",
-    "hp.tabTrap": "Flawed edit",
     "hp.tabGood": "After",
     "hp.meta": "Example · Local check",
-    "hp.openWb": "Compare edits ↓",
+    "hp.openWb": "Open in workbench ↓",
 
     "cases.title": "Before and after",
     "cases.desc":
-      "“Four times faster” leaves readers guessing whether a payment takes less time or the system can handle more payments at once.",
+      "The release note keeps two measurements. The download link points to a report. We also checked this homepage.",
     "cases.readAll": "More examples (.md) →",
 
     "demos.title": "Watch a file go through dislop",
@@ -403,7 +395,7 @@ const I18N = {
     "wb.mobText": "Text",
     "wb.mobFile": "File",
     "wb.mobResults": "Results",
-    "wb.offlinePill": "Free local check · No draft uploads",
+    "wb.offlinePill": "Free local check · No uploads",
     "wb.editHint": "Copy your edits before leaving this tab.",
     "wb.copyDraft": "Copy text",
     "wb.shareLink": "Copy link with text",
@@ -426,9 +418,8 @@ const I18N = {
     "voice.clearBtn": "Clear saved style",
     "wb.modeProof": "Show highlights",
     "wb.modeEdit": "Edit text",
-    "wb.pasteOwn": "My draft",
+    "wb.pasteOwn": "My work",
     "wb.applyClean": "After",
-    "wb.tryTrap": "Flawed edit",
     "wb.reset": "Reset",
     "wb.nudgeText": "To check offline on your machine, install the Skill or CLI. For cloud review in your agent, sign in for 30 free credits a month.",
     "wb.nudgeCloud": "Sign in · 30 free credits",
@@ -445,7 +436,7 @@ const I18N = {
     "surf.w1Title": "Writing guidance for agents",
     "surf.w1Desc": "The Skill gives your agent editing examples. Plugins can add hosted MCP. Even with local MCP, the agent may send tool output to a model.",
     "surf.w2Title": "Check a file from the terminal",
-    "surf.w2Desc": "Replace draft.md with your file path. Use Node.js 20 or later. The npx command may download the package. With --no-llm, only local rules run.",
+    "surf.w2Desc": "Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.",
     "surf.w3Title": "Cloud MCP",
     "surf.w3Desc": "Remote MCP sends submitted text to dislop.com, even for free checks. Rule checks need no account. Sign in for 30 monthly credits for review and rewriting.",
     "snip.prompt": "Send to Agent",
@@ -460,7 +451,7 @@ const I18N = {
     "price.benchLink": "Read 30-draft benchmark →",
     "price.t1Name": "Local checks",
     "price.t1Price": "$0 · Forever free",
-    "price.t1Sub": "Paste a draft or open a file in the browser workbench. Local checks need no account and use no cloud credits.",
+    "price.t1Sub": "Paste text or open a file in the workbench. Local checks need no account and use no cloud credits.",
     "price.t1F1": "The CLI, SDK, local stdio MCP server and Markdown Skill are available under Apache-2.0.",
     "price.t1F2": "The CLI includes 17 rule packs for drafts, web pages, images, Word, PowerPoint and PDF files.",
     "price.t1F3": "Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.",
@@ -542,7 +533,7 @@ const I18N = {
     "guides.g2Desc": "Test the link, check the file path and try the button with a keyboard.",
     "guides.g3Cat": "Docs & Decks · 4 min",
     "guides.g3Title": "Check Word, PowerPoint and PDF files locally",
-    "guides.g3Desc": "Check for stray Markdown and small text. See why a scan can return exit code 0.",
+    "guides.g3Desc": "Find stray asterisks in Word and placeholders in PowerPoint tables. Check which slides have shrunken text.",
     "guides.g4Cat": "Setup & CI · 4 min",
     "guides.g4Title": "Check AI drafts locally or in GitHub Actions",
     "guides.g4Desc": "Try a sample, check your file and see which agent tools send drafts to a server.",
@@ -562,29 +553,23 @@ const I18N = {
     "share.copyCasesBtn": "Copy cases link",
     "share.issueCta": "Suggest a case or tool on GitHub",
 
-    "cov.title": "What it checks, and what it skips",
-    "cov.desc": "If a file cannot be read, it is marked as skipped. Check the rendered pages for layout problems.",
-    "cov.readMd": "Plain text overview (.md) →",
-    "cov.colTarget": "File type",
-    "cov.colFormat": "Extensions",
-    "cov.colScope": "What gets checked",
-    "cov.r1Name": "Docs & engineering specs",
-    "cov.r1Scope": "Review stock openings and forced contrasts. Checks also flag missing link targets, unfilled fields and stray chat replies.",
-    "cov.r2Name": "Word & PowerPoint",
-    "cov.r2Scope": "Markdown left as plain text, crowded slides and text shrunk to fit.",
-    "cov.r3Name": "PDF files",
-    "cov.r3Scope": "The CLI checks extractable text and link targets. Inspect the rendered pages for clipping and review scans by eye. Local checks skip OCR.",
-    "cov.r4Name": "Web pages & components",
-    "cov.r4Scope": "Missing link targets and disabled controls. Style suggestions cover repeated badges and decorative gradients.",
-    "cov.r5Name": "Git diffs & PRs",
-    "cov.r5Scope": "Use --changed for local changes or --since <ref> for a Git comparison. Export SARIF 2.1.0 for code review.",
-    "cov.r6Name": "Model review",
-    "cov.r6Scope": "Use Ollama on your machine. Cloud review and external providers receive the submitted text.",
-    "status.partialVoice": "Live offline & cloud",
-    "status.notYet": "Not shipped (prototype)",
+    "cov.title": "Supported files",
+    "cov.back": "Back to workbench ↑",
+    "cov.r1Name": "Email and announcements",
+    "cov.r1Scope": "Spot stock openings, empty links and placeholders for names or dates.",
+    "cov.r2Name": "Word documents",
+    "cov.r2Scope": "Find filler and stray Markdown formatting by paragraph.",
+    "cov.r3Name": "Slide decks",
+    "cov.r3Scope": "Check text boxes and table cells. Find slides with shrunken text, stacked text boxes or missing chart files.",
+    "cov.r4Name": "PDFs",
+    "cov.r4Scope": "Check readable text and empty links by page. Spot crowded landscape pages.",
+    "cov.r5Name": "Web pages and components",
+    "cov.r5Scope": "Find empty links and disabled buttons with no explanation. Review rows of badges and repeated decorative gradients.",
+    "cov.r6Name": "Images",
+    "cov.r6Scope": "Find prompts and generation settings stored in image metadata.",
 
     "rules.title": "Browse workbench rules",
-    "rules.desc": "Filter by file type or open a rule to see what triggers it. The workbench uses its own browser rules. CLI results can differ.",
+    "rules.desc": "Filter by file type to see what each rule flags and how to fix it.",
     "rules.readCases": "Browse the rule catalog →",
     "rules.foldTitle": "Expand built-in rules and filter online",
     "rules.modAll": "All formats",
@@ -604,7 +589,7 @@ const I18N = {
     "rules.colPack": "Group",
     "rules.colMod": "Formats",
     "rules.colWhy": "What it checks / how to judge",
-    "rules.colEx": "Before → Flawed edit → After",
+    "rules.colEx": "Before → After",
 
     "pos.norm-zurich": "Strict modular graphic systems, micro-typographic rules, and structural restraint.",
     "pos.stiftung-buchkunst": "Book proportions, margins, and pacing you can reuse in reports, PDFs, and slide decks.",
@@ -636,13 +621,11 @@ const HERO_PROOF_BY_LANG = {
     modality: "markdown",
     pack: "business-brief",
     bad: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。这不是一次简单的提速，而是运营节奏的重塑。详见[更新说明]()。",
-    trap: "所有商品信息都能在 30 秒内更新。",
     good: "改价和上下架最多 30 秒生效。类目调整仍在夜间更新。",
     badNotes: [
       { kind: "warn", label: "建议：", text: "删掉第三句套话，保留 30 秒的时限和夜间更新的例外。" },
       { kind: "error", label: "硬伤：", text: "“更新说明”没有链接。补上地址，或删掉这句。" },
     ],
-    trapVerdict: "这版把“改价和上下架”扩大到了所有商品信息。类目调整仍要等到夜间。",
     goodVerdict: "保留了 30 秒的上限，也交代了例外。调整类目仍要等到夜间。",
   },
   en: {
@@ -650,13 +633,11 @@ const HERO_PROOF_BY_LANG = {
     modality: "markdown",
     pack: "business-brief",
     bad: "It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. [Help]()",
-    trap: "Pin any recording you want to keep. All other recordings expire automatically.",
     good: "Unpinned recordings expire 90 days after the meeting. Only the host can pin a recording.",
     badNotes: [
       { kind: "warn", label: "Suggestion: ", text: "Cut the opening phrase. Keep the 90-day limit and the host’s role." },
       { kind: "error", label: "Defect: ", text: "The Help link has no destination. Add a URL or remove it." },
     ],
-    trapVerdict: "This edit drops the 90-day deadline and tells attendees to do something only the host can do.",
     goodVerdict: "The deadline and the host’s role are intact. Check both against the original.",
   },
 };
@@ -679,7 +660,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "压测延迟见【待补充】。",
       ].join("\n"),
-      trap: "工单分级后，一线客服首次回复用时最多 45 秒。这不是一次普通的派单优化，而是客户体验的全面升级。",
       good: "工单分级后，一线客服首次回复用时最多 45 秒。压测延迟数据尚未提供。",
     },
     {
@@ -696,11 +676,6 @@ const SPECIMENS_BY_LANG = {
         "根本原因：人为操作不当。",
         "",
         "- [ ] 加强监控与告警",
-      ].join("\n"),
-      trap: [
-        "这不是一次普通的代码重构，而是连接池稳定性的底层重塑。",
-        "",
-        "故障单 412：常驻连接上限 64，告警延迟阈值 400ms。",
       ].join("\n"),
       good: [
         "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
@@ -721,13 +696,6 @@ const SPECIMENS_BY_LANG = {
         '  <span class="badge">AI 强力驱动 · 零幻觉保证</span>',
         "  <h2>🚀 1.2 秒查完 48 份演示文稿</h2>",
         '  <a href="#">下载完整报告</a>',
-        "</div>",
-      ].join("\n"),
-      trap: [
-        '<div class="surface-card">',
-        '  <span class="badge">零幻觉保证</span>',
-        "  <h2>1.2 秒查完 48 份演示文稿</h2>",
-        '  <a href="./report.html">下载完整报告</a>',
         "</div>",
       ].join("\n"),
       good: [
@@ -754,12 +722,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "季度记录：老客月留存率从 72% 升至 81%。首次配置耗时从 24 分钟降到 8 分钟。",
       ].join("\n"),
-      trap: [
-        "## 客户留存全面跃迁阶段性进展汇报",
-        "",
-        "- **战略**：全面赋能续费体验。",
-        "- **抓手**：持续打造增长飞轮。",
-      ].join("\n"),
       good: [
         "## 第三季度老客月留存率从 72% 升至 81%",
         "",
@@ -774,7 +736,6 @@ const SPECIMENS_BY_LANG = {
       modality: "markdown",
       notes: {
         bad: "最后一句有上周和本周的超时工单数。前两段没有解释这些变化。",
-        trap: "改稿删掉了两周的工单数，只剩下对沟通效率的评价。",
         good: "保留工单数和启用日期。仅凭两周的数据，还不能断定超时减少是新流程的功劳。",
       },
       bad: [
@@ -783,9 +744,6 @@ const SPECIMENS_BY_LANG = {
         "与此同时，相关团队能够更加平稳有序地推进日常协作，为后续项目落地奠定更加坚实的基础，在潜移默化中提升整体交付稳定性。",
         "",
         "周一启用工单分流表。上周有 42 条工单超时，本周有 7 条。",
-      ].join("\n"),
-      trap: [
-        "新流程上线后，团队沟通效率迈上了新台阶。跨部门合作正迎来前所未有的新气象，各项工作在有条不紊中持续向好。",
       ].join("\n"),
       good: "周一启用了工单分流表。上周有 42 条工单超时，本周有 7 条。",
     },
@@ -802,13 +760,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。",
       ].join("\n"),
-      trap: [
-        "冬至那天下了初雪，院子里的腊梅开了 3 朵；香气一直飘到走廊。",
-        "",
-        "老周的旧刨子不是木头，而是时间本身。",
-        "",
-        "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。",
-      ].join("\n"),
       good: [
         "冬至那天下了初雪，院子里的腊梅开了 3 朵；香气一直飘到走廊。",
         "",
@@ -824,7 +775,6 @@ const SPECIMENS_BY_LANG = {
       filename: "security-brief.md",
       modality: "markdown",
       bad: "合同约定月度可用性至少 99.95%。新备份架构保证绝对安全、零风险。",
-      trap: "这不是一次简单的存储升级，而是企业数据安全的坚固防线。月度可用性为 99.95%。",
       good: "合同约定月度可用性至少 99.95%。",
     },
     {
@@ -838,14 +788,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "北京大学、清华大学、复旦大学三校联合公开了这份语料，单次推理平均延迟降至 18 毫秒。",
       ].join("\n"),
-      trap: [
-        "这不是一份普通的语料，而是学术协作的新起点。",
-      ].join("\n"),
-      good: [
-        "她抓手机拍下黑板上的推导过程，默认超时不是 30 秒，而是 300 秒。",
-        "",
-        "北京大学、清华大学、复旦大学三校联合公开了这份语料，单次推理平均延迟降至 18 毫秒。",
-      ].join("\n"),
     },
     {
       id: "loan-terms",
@@ -855,16 +797,8 @@ const SPECIMENS_BY_LANG = {
       modality: "markdown",
       notes: {
         bad: "“借阅人”出现两次，分别交代归还期限和转借限制。两条都可以原样保留。",
-        trap: "“及时”丢掉了“当日闭馆前”的期限。这里没有规则命中，仍要对照原文。",
-        good: "保留两条原文。相同的义务主体用同一个词，期限也能逐条查到。",
       },
       bad: [
-        "第一条  借阅人应当在当日闭馆前归还原件。",
-        "",
-        "第二条  借阅人不得将原件转借他人。",
-      ].join("\n"),
-      trap: "借阅人应及时归还原件，不得转借。",
-      good: [
         "第一条  借阅人应当在当日闭馆前归还原件。",
         "",
         "第二条  借阅人不得将原件转借他人。",
@@ -886,7 +820,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
       ].join("\n"),
-      trap: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
       good: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. The test report gives no p95 export time.",
     },
     {
@@ -901,11 +834,6 @@ const SPECIMENS_BY_LANG = {
         "Root cause: human error.",
         "",
         "- [ ] Add more monitoring.",
-      ].join("\n"),
-      trap: [
-        "This isn't a minor retry tweak — it's a resilience milestone.",
-        "",
-        "Incident 412 showed that our approach to monitoring needed work.",
       ].join("\n"),
       good: [
         "Checkout stalled after a series of HTTP 503 responses during incident 412. The 400 ms latency alert never fired.",
@@ -930,13 +858,6 @@ const SPECIMENS_BY_LANG = {
         '  <a href="#">View report</a>',
         "</div>",
       ].join("\n"),
-      trap: [
-        '<div class="surface-card">',
-        '  <span class="badge">Supercharge Your Workflow</span>',
-        "  <h2>Slide deck audit</h2>",
-        '  <a href="./report.html">View report</a>',
-        "</div>",
-      ].join("\n"),
       good: [
         '<div class="surface-card">',
         "  <h2>Slide deck audit</h2>",
@@ -959,12 +880,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "In Q3, net retention rose from 88% to 94%. Setup time fell from 24 to 8 minutes.",
       ].join("\n"),
-      trap: [
-        "## Overview of Q3 net retention",
-        "",
-        "- **Onboarding**: Faster setup drove renewals.",
-        "- **Impact**: Shorter checklists increased retention.",
-      ].join("\n"),
       good: [
         "## Q3 net retention rose from 88% to 94%",
         "",
@@ -981,7 +896,6 @@ const SPECIMENS_BY_LANG = {
       modality: "markdown",
       notes: {
         bad: "Only the last paragraph tells the support lead how long customers waited for a reply.",
-        trap: "The shorter update drops both response times and the ticket count. The style check missed that loss.",
         good: "The queues changed and replies got faster in the same week. The figures alone don’t tell us why.",
       },
       bad: [
@@ -990,9 +904,6 @@ const SPECIMENS_BY_LANG = {
         "We’ll keep an eye on how things go and share more as we learn.",
         "",
         "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
-      ].join("\n"),
-      trap: [
-        "Splitting incoming tickets into P0 and P1 queues on Monday helped the team respond faster.",
       ].join("\n"),
       good: "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
     },
@@ -1006,11 +917,6 @@ const SPECIMENS_BY_LANG = {
         "The clock — the one above the ticket window — stopped at 4:10 — just before the rain — and the last two passengers — coats over their heads — ran for the ferry.",
         "",
         "On deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
-      ].join("\n"),
-      trap: [
-        "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.",
-        "",
-        "On deck, the air smelled of wet rope and diesel. It wasn't just a crossing — it was a reckoning.",
       ].join("\n"),
       good: [
         "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.",
@@ -1028,9 +934,6 @@ const SPECIMENS_BY_LANG = {
       },
       modality: "markdown",
       bad: "The agreement requires at least 99.95% uptime each month. Our vault is 100% secure. We guarantee a zero-risk migration.",
-      trap: [
-        "This isn't just reliable storage — it's 99.95% uptime, month after month.",
-      ].join("\n"),
       good: "The agreement requires at least 99.95% uptime each month.",
     },
     {
@@ -1044,14 +947,6 @@ const SPECIMENS_BY_LANG = {
         "",
         "The bug is not in `parser.go`, but on line 42 of `loader.go`.",
       ].join("\n"),
-      trap: [
-        "This isn't just a bug fix — it's a breakthrough for the museum’s digital archive.",
-      ].join("\n"),
-      good: [
-        "On 2026-10-15, we used Delve to trace a crash in the museum’s catalog importer. It failed on the record for a 19th-century wool tapestry.",
-        "",
-        "The bug is not in `parser.go`, but on line 42 of `loader.go`.",
-      ].join("\n"),
     },
     {
       id: "loan-terms",
@@ -1061,19 +956,8 @@ const SPECIMENS_BY_LANG = {
       modality: "markdown",
       notes: {
         bad: "Each clause names the borrower so it can be quoted on its own. Keep both clauses as written.",
-        trap: "“Promptly” drops the same-day deadline. The original says exactly when the documents are due. Neither version triggers a rule.",
       },
       bad: [
-        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
-        "",
-        "Section 2. The borrower shall not lend the documents to anyone else.",
-      ].join("\n"),
-      trap: [
-        "Section 1. The borrower shall return the original documents promptly.",
-        "",
-        "Section 2. The borrower shall not lend the documents to anyone else.",
-      ].join("\n"),
-      good: [
         "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
         "",
         "Section 2. The borrower shall not lend the documents to anyone else.",
@@ -1089,21 +973,16 @@ const CASES_BY_LANG = {
     {
       id: "doc",
       kicker: "发版说明",
-      title: "别把两项指标缩成“快了好几倍”",
+      title: "保留吞吐量和延迟的具体数字",
       steps: [
         {
           cls: "is-bad",
-          label: "原稿",
+          label: "改前",
           text: "好的，以下是 Q4 结算引擎升级说明。值得注意的是，改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
         },
         {
-          cls: "is-trap",
-          label: "改过头",
-          text: "这不是一次普通的升级，而是结算效率的跃迁。速度快了好几倍。",
-        },
-        {
           cls: "is-good",
-          label: "修改稿",
+          label: "改后",
           text: "Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。",
         },
       ],
@@ -1128,7 +1007,7 @@ const CASES_BY_LANG = {
           text: I18N.zh["lead.title"] + "。" + I18N.zh["lead.sub"],
         },
       ],
-      note: "旧版用了校对员的比喻，却没说贴进来的内部文稿会不会上传。",
+      note: "读者需要知道，粘贴邮件或打开报告后，内容会不会上传。",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "看本站自查记录 →",
       shareLabel: "复制案例",
@@ -1140,12 +1019,12 @@ const CASES_BY_LANG = {
       steps: [
         {
           cls: "is-bad",
-          label: "原稿",
+          label: "改前",
           html: "按钮写着“下载完整报告”，地址却是 <code>href=&quot;#&quot;</code>。点击只会回到页首。",
         },
         {
           cls: "is-good",
-          label: "修改稿",
+          label: "改后",
           html: "把地址改为 <code>href=&quot;./report.html&quot;</code>，去掉没有依据的“零幻觉保证”。",
         },
       ],
@@ -1163,17 +1042,12 @@ const CASES_BY_LANG = {
       steps: [
         {
           cls: "is-bad",
-          label: "Draft",
+          label: "Before",
           text: "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.",
         },
         {
-          cls: "is-trap",
-          label: "Flawed edit",
-          text: "This isn't just an upgrade — it's a fourfold increase in settlement speed.",
-        },
-        {
           cls: "is-good",
-          label: "Revision",
+          label: "After",
           text: "In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
         },
       ],
@@ -1198,7 +1072,7 @@ const CASES_BY_LANG = {
           text: I18N.en["lead.title"] + ". " + I18N.en["lead.sub"],
         },
       ],
-      note: "“Runs offline by default” described the command line. Readers pasting a draft here needed to know what stays in their browser.",
+      note: "Readers need to know where their files go when they open them here.",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "Read our site review →",
       shareLabel: "Copy example",
@@ -1210,12 +1084,12 @@ const CASES_BY_LANG = {
       steps: [
         {
           cls: "is-bad",
-          label: "Draft",
+          label: "Before",
           html: "<code>&lt;a href=&quot;#&quot;&gt;View report&lt;/a&gt;</code>",
         },
         {
           cls: "is-good",
-          label: "Revision",
+          label: "After",
           html: "<code>&lt;a href=&quot;./report.html&quot;&gt;View report&lt;/a&gt;</code>",
         },
       ],
@@ -1229,12 +1103,12 @@ const CASES_BY_LANG = {
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "用 dislop 给稿子去 AI 味。粘贴草稿，看看哪些套话可以删。改完对照原稿，核实数字和条件。浏览器本地检查免费，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "用 dislop 检查对外材料里的 AI 味。粘贴邮件，或打开报告、PPT 和网页文件，找出套话、空链接和过密的幻灯片。在浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "Check your draft for AI slop with dislop. Spot filler, then compare your edits with the original. The free browser check needs no account or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "Check for AI slop with dislop before you send an email or publish a report, slide deck or web page. The free check runs in your browser without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
@@ -1419,28 +1293,12 @@ function resolveWorkbenchPack(packSelection, modality) {
   return packSelection && packSelection !== "auto" ? packSelection : defaultPackForModality(modality);
 }
 
-const PPTX_SKIP_PROSE_RULES = new Set(["unsourced-statistic", "unsourced-attribution"]);
-
 function isDefectFinding(f) {
   return Boolean(f && (f.kind === "defect" || f.tier === "invariant" || f.severity === "error"));
 }
 
 function isDefectRule(r) {
   return Boolean(r && (r.kind === "defect" || r.tier === "invariant" || r.severity === "error"));
-}
-
-function resolveOoxmlAuditPack(modality, basePack) {
-  if (modality !== "pptx" || !basePack) return basePack;
-  const prosePack = resolveEffectivePack("business-brief", PACKS_BY_ID);
-  const existingIds = new Set((basePack.rules || []).map((r) => r.id));
-  const extraProseRules = (prosePack?.rules || []).filter(
-    (r) => !existingIds.has(r.id) && !PPTX_SKIP_PROSE_RULES.has(r.id) && Array.isArray(r.modalities) && r.modalities.includes("pptx")
-  );
-  if (extraProseRules.length === 0) return basePack;
-  return {
-    ...basePack,
-    rules: [...(basePack.rules || []), ...extraProseRules],
-  };
 }
 
 function collectUnifiedOfflineAudit(text, { filename, modality, packId, pack, register = null }) {
@@ -1934,7 +1792,6 @@ function restoreDraftSlotSnapshot(snap) {
     filename: currentFilename,
     modality: currentModality,
     bad: baselineText,
-    trap: null,
     good: null,
   };
   focusedFindingIdx = -1;
@@ -2017,7 +1874,6 @@ function switchToWorkbenchPlace(nextPlace, opts = {}) {
       filename: currentFilename,
       modality: currentModality,
       bad: baselineText,
-      trap: null,
       good: null,
     };
     const packSel = document.getElementById("pack-select");
@@ -2217,7 +2073,7 @@ function renderAnnotatedLine(lineText, lineGlobalStart, findings, focusIdx = foc
   return html || "&nbsp;";
 }
 
-// ---------- Hero 3-State Proof Card Renderer ----------
+// ---------- Homepage example ----------
 
 function renderHeroProof() {
   const data = HERO_PROOF_BY_LANG[currentLang];
@@ -2240,10 +2096,8 @@ function renderHeroProof() {
           `<li><span class="hero-note-dot is-${n.kind}"></span><span><strong>${escapeHtml(n.label)}</strong>${escapeHtml(n.text)}</span></li>`
       )
       .join("")}</ul>`;
-  } else if (heroProofState === "good") {
-    fbEl.innerHTML = `<div class="hero-proof-verdict">${escapeHtml(data.goodVerdict)}</div>`;
   } else {
-    fbEl.innerHTML = `<div class="hero-proof-verdict is-rejected">${escapeHtml(data.trapVerdict)}</div>`;
+    fbEl.innerHTML = `<div class="hero-proof-verdict">${escapeHtml(data.goodVerdict)}</div>`;
   }
 
   const slipEl = document.getElementById("hero-proof-slip");
@@ -2259,24 +2113,16 @@ function renderHeroProof() {
 }
 
 function setHeroProofState(nextState) {
+  if (heroProofState === nextState) return;
   heroProofState = nextState;
-  const stageEl = document.getElementById("hero-proof-stage");
-  if (stageEl && !prefersReducedMotion) {
-    stageEl.classList.add("is-swapping");
-    window.setTimeout(() => {
-      renderHeroProof();
-      stageEl.classList.remove("is-swapping");
-    }, 90);
-  } else {
-    renderHeroProof();
-  }
+  renderHeroProof();
 }
 
 // ---------- Workbench Renderers ----------
 
 function homepageSpecimen(lang, label) {
   const data = HERO_PROOF_BY_LANG[lang];
-  return { ...data, label, id: "hero-proof", notes: { trap: data.trapVerdict, good: data.goodVerdict } };
+  return { ...data, label, id: "hero-proof", notes: { good: data.goodVerdict } };
 }
 
 function getCustomSpecimenOptionLabel() {
@@ -2330,7 +2176,7 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
     return versionCountCache.get(key);
   }
   const ruleOverrideCfg = sp.id === "rule-en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
-  const pack = resolveEffectivePack(effPackId, PACKS_BY_ID, ruleOverrideCfg);
+  const pack = resolveFilePack(effPackId, PACKS_BY_ID, sp.modality, ruleOverrideCfg);
   const evalOne = (txt) => {
     if (typeof txt !== "string") return null;
     const res = collectUnifiedOfflineAudit(txt, {
@@ -2347,7 +2193,6 @@ function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
   };
   const out = {
     bad: evalOne(sp.bad),
-    trap: typeof sp.trap === "string" ? evalOne(sp.trap) : null,
     good: typeof sp.good === "string" && sp.good !== sp.bad ? evalOne(sp.good) : null,
   };
   versionCountCache.set(key, out);
@@ -2655,6 +2500,11 @@ function editRange(f) {
 }
 
 function findingCopy(f, rule) {
+  if (f.ruleId === "ui-dead-control" && f.modality === "pdf" && !f.match?.startsWith("[")) {
+    return currentLang === "zh"
+      ? { title: "PDF 链接缺少目标地址", hint: "在源文件中补上网址或移除链接。重新导出 PDF 后点开核对。" }
+      : { title: "Missing PDF link destination", hint: "Add the URL or remove the link in the source file. Export the PDF again and test the link." };
+  }
   if (f.ruleId === "ui-dead-control" && f.match?.startsWith("[")) {
     return currentLang === "zh"
       ? { title: "链接缺少网址", hint: "把网址填进圆括号。暂无网址时，改写包含链接的整句话，避免留下“详情见。”这样的残句。" }
@@ -2671,13 +2521,26 @@ function coverageMessage(warning) {
   const pages = warning.pages?.join("、");
   if (warning.code === "no-docx-body-text") return "没读到正文。请用 Word 打开原件，查看内容是否在图片里。";
   if (warning.code === "no-pptx-body-text") return `第 ${pages} 页没读到正文。请在 PowerPoint 里核对图片、表格和图表。`;
-  return `PDF 第 ${pages} 页没读到文字。请打开原件逐页核对，或重新导出可选中文字的 PDF。`;
+  if (warning.code === "missing-pptx-chart") return `第 ${pages} 页引用的图表文件缺失。请在 PowerPoint 里重新插入图表。`;
+  if (warning.code === "pptx-stacked-boxes") return `第 ${pages} 页有内容不同的文本框完全重叠。请在放映模式下核对文字是否被挡住。`;
+  if (warning.code === "pptx-textbox-overflow") return `第 ${pages} 页有文本框超出幻灯片边缘。请移回页面内，再用放映模式核对。`;
+  if (warning.code === "unreadable-pdf-text") return `PDF 第 ${pages} 页没读到文字。请在原件中核对，或导出可选中文字的 PDF 再查。`;
+  if (warning.code === "partial-pdf-stream") return `PDF 第 ${pages} 页有部分内容没读到。请从源文件重新导出后再查。`;
+  if (warning.code === "pdf-text-outside-page") return `PDF 第 ${pages} 页有文字起点超出页面边缘。请核对原件中的位置和导出范围。`;
+  return warning.message;
+}
+
+function cleanReviewHint(isZh) {
+  if (currentModality === "image") {
+    return isZh ? "图片元数据中未发现提示词或生成参数。" : "No prompts or generation settings found in the image metadata.";
+  }
+  return isZh ? "请对照原稿核实数字、期限和例外。" : "Check figures, deadlines and exceptions against the original.";
 }
 
 function buildAgentFixBrief() {
   const isZh = currentLang === "zh";
   const { entries, skipped, coverageWarnings, packId, register } = lastRenderedAudit;
-  const rules = resolveEffectivePack(packId, PACKS_BY_ID).rules;
+  const rules = resolveFilePack(packId, PACKS_BY_ID, currentModality).rules;
   const meta = binaryAuditResult?.binaryMeta;
   const scope = [currentFilename];
   if (meta && ["docx", "pptx", "pdf"].includes(meta.modality)) {
@@ -2692,22 +2555,22 @@ function buildAgentFixBrief() {
   }
   const lines = [scope.join(" · ")];
   if (!entries.length && !coverageWarnings.length && !skipped.length) {
-    lines.push(isZh
-      ? "本地规则未命中。请对照原稿核实数字、期限和例外。"
-      : "No matches in the local check. Check figures, deadlines and exceptions against the original.");
+    const result = currentModality === "image" ? "" : isZh ? "本地规则未命中。" : "No matches in the local check. ";
+    lines.push(result + cleanReviewHint(isZh));
     return lines.join("\n");
   }
   lines.push(isZh
     ? "请对照原文件核实以下批注。没有原稿时，只说明需要核实的地方。"
     : "Check these notes against the original file. If it is unavailable, list what needs checking.");
-  if (entries.length) lines.push(isZh
+  if (entries.length && currentModality !== "image") lines.push(isZh
     ? "先处理硬伤，按上下文取舍建议。保留原文的数字、期限和例外。"
     : "Fix defects first. Use judgment on wording suggestions. Keep numbers, deadlines and exceptions intact.");
   for (const item of skipped) {
     lines.push(`- [${isZh ? "跳过" : "Skipped"}] ${localizeSkippedReasonForUi(item.reason, currentLang)}`);
   }
   for (const warning of coverageWarnings) {
-    lines.push(`- [${isZh ? "未查完" : "Coverage"}] ${coverageMessage(warning)}`);
+    const label = warning.kind === "review" ? (isZh ? "请核对" : "Review") : (isZh ? "未查完" : "Coverage");
+    lines.push(`- [${label}] ${coverageMessage(warning)}`);
   }
   for (const { f } of entries) {
     const { title, hint } = findingCopy(f, rules.find((r) => r.id === f.ruleId));
@@ -2736,14 +2599,14 @@ function renderBinarySummaryCard(binRes) {
   ]);
   if (meta.modality === "pptx") {
     rows.push([isZh ? "幻灯片页数" : "Slides", String(meta.slideCount ?? "—")]);
-    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按放映顺序检查文本框。请在放映时查看文字有没有截断或重叠，并核对图表数字。" : "Checks text boxes in slide order. In Slide Show, look for clipped or overlapping text and check the figures in charts."]);
+    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按放映顺序检查文本框和表格文字。改完后请用放映模式核对版面和图表数字。" : "Checks text boxes and table cells in slide order. Review the layout and chart figures in Slide Show."]);
   } else if (meta.modality === "docx") {
     rows.push([isZh ? "检查范围" : "Scope", isZh ? "按非空段落检查正文。请在 Word 里核对页眉、图片和分页。" : "Checks the body paragraph by paragraph, skipping blanks. Review headers, images and page breaks in Word."]);
   } else if (meta.modality === "pdf") {
     const pgCount = meta.pageCount ?? 0;
     const pgLabel = !pgCount ? "—" : isZh ? `${pgCount} 页` : `${pgCount} ${pgCount === 1 ? "page" : "pages"}`;
     rows.push([isZh ? "页数 / 状态" : "Pages / Status", meta.encrypted ? (isZh ? "已加密（跳过未查）" : "Encrypted (skipped)") : pgLabel]);
-    rows.push([isZh ? "检查范围" : "Scope", isZh ? "横版幻灯片字墙、纯图页面、字号阶梯与紫粉填充；加密 PDF 跳过" : "Landscape slide word-walls, raster pages, flat type scale, purple fills"]);
+    rows.push([isZh ? "检查范围" : "Scope", isZh ? "按页检查可提取的文字、空链接和版面。" : "Checks readable text, empty links and page layout."]);
   } else if (meta.modality === "image") {
     rows.push([isZh ? "图片尺寸" : "Dimensions", meta.width && meta.height ? `${meta.width} × ${meta.height} px (${String(meta.format || "").toUpperCase()})` : "—"]);
     rows.push([
@@ -2767,7 +2630,7 @@ function renderBinarySummaryCard(binRes) {
     }
   }
   for (const warning of binRes.coverageWarnings || []) {
-    rows.push([isZh ? "文字提取" : "Text extraction", coverageMessage(warning)]);
+    rows.push([isZh ? "请核对" : "Review", coverageMessage(warning)]);
   }
   if (meta.error) {
     rows.push([isZh ? "读取异常" : "Read error", localizeSkippedReasonForUi(`Uninspectable ${meta.modality || "file"}: ${meta.error}`, currentLang)]);
@@ -2802,7 +2665,7 @@ function renderWorkbench(opts = {}) {
 
   const packInfo = { packId: resolveWorkbenchPack(currentPackId, currentModality) };
   const wbOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
-  const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID, wbOverrideCfg);
+  const pack = resolveFilePack(packInfo.packId, PACKS_BY_ID, currentModality, wbOverrideCfg);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
   const auditRes = binaryAuditResult
     ? binaryAuditResult
@@ -2859,8 +2722,14 @@ function renderWorkbench(opts = {}) {
 
   const packLabelText = PACK_LABELS[currentLang]?.[packInfo.packId] || packInfo.packId;
   const displayFilename = currentFilename || (wbPlace === "draft" ? "my-draft.md" : "launch-note.md");
-  if (docFileEl) docFileEl.textContent = displayFilename;
-  if (draftTitleEl) draftTitleEl.textContent = displayFilename;
+  const showFormats = wbPlace === "draft" && !lastUploadedFile && !binaryAuditResult && !currentText.trim();
+  const title = wbPlace === "draft" && !lastUploadedFile && !binaryAuditResult ? (isZh ? "正文" : "Text") : displayFilename;
+  document.getElementById("wb-formats")?.toggleAttribute("hidden", !showFormats);
+  if (docFileEl) docFileEl.textContent = showFormats ? "" : displayFilename;
+  if (draftTitleEl) {
+    draftTitleEl.textContent = title;
+    draftTitleEl.hidden = showFormats;
+  }
   if (clearDraftBtn) {
     clearDraftBtn.hidden = !(wbPlace === "draft" && (Boolean(binaryAuditResult) || Boolean(currentText.trim())));
   }
@@ -2882,10 +2751,9 @@ function renderWorkbench(opts = {}) {
     }
   }
 
-  // Example version 3-way control (only active in Example place)
+  // Examples that need no edits have no version switch.
   const verGroupEl = document.getElementById("wb-version-group");
   const beforeBtn = document.getElementById("btn-version-before");
-  const trapBtn = document.getElementById("btn-apply-trap");
   const goodBtn = document.getElementById("btn-apply-good");
   const editedTagEl = document.getElementById("wb-edited-tag");
   const resetBtn = document.getElementById("btn-reset");
@@ -2896,38 +2764,18 @@ function renderWorkbench(opts = {}) {
 
   if (wbPlace === "example" && activeSpecimen) {
     const vCounts = computeSpecimenVersionCounts(activeSpecimen, currentPackId, regOverride);
-    const hasTrap = Boolean(vCounts.trap);
-    const hasGood = Boolean(vCounts.good);
-    const altCount = 1 + (hasTrap ? 1 : 0) + (hasGood ? 1 : 0);
-    if (verGroupEl) verGroupEl.hidden = altCount < 2;
-    if (beforeBtn) {
-      const isBefore = exampleVersion === "bad";
-      beforeBtn.classList.toggle("is-active", isBefore);
-      beforeBtn.setAttribute("aria-pressed", String(isBefore));
-      beforeBtn.innerHTML = formatVersionButtonHtml(dict["wb.versionBefore"], vCounts.bad, isZh);
-      beforeBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.versionBefore"], vCounts.bad, isZh));
-    }
-    if (trapBtn) {
-      trapBtn.hidden = !hasTrap;
-      trapBtn.disabled = !hasTrap;
-      const isTrap = hasTrap && exampleVersion === "trap";
-      trapBtn.classList.toggle("is-active", isTrap);
-      trapBtn.setAttribute("aria-pressed", String(isTrap));
-      if (hasTrap) {
-        trapBtn.innerHTML = formatVersionButtonHtml(dict["wb.tryTrap"], vCounts.trap, isZh);
-        trapBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.tryTrap"], vCounts.trap, isZh));
-      }
-    }
-    if (goodBtn) {
-      goodBtn.hidden = !hasGood;
-      goodBtn.disabled = !hasGood;
-      const isGood = hasGood && exampleVersion === "good";
-      goodBtn.classList.toggle("is-active", isGood);
-      goodBtn.setAttribute("aria-pressed", String(isGood));
-      if (hasGood) {
-        goodBtn.innerHTML = formatVersionButtonHtml(dict["wb.applyClean"], vCounts.good, isZh);
-        goodBtn.setAttribute("aria-label", formatVersionAriaLabel(dict["wb.applyClean"], vCounts.good, isZh));
-      }
+    if (verGroupEl) verGroupEl.hidden = !vCounts.good;
+    for (const [button, version, label] of [
+      [beforeBtn, "bad", dict["wb.versionBefore"]],
+      [goodBtn, "good", dict["wb.applyClean"]],
+    ]) {
+      const stats = vCounts[version];
+      if (!button || !stats) continue;
+      const selected = exampleVersion === version;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+      button.innerHTML = formatVersionButtonHtml(label, stats);
+      button.setAttribute("aria-label", formatVersionAriaLabel(label, stats, isZh));
     }
     if (editedTagEl) {
       editedTagEl.hidden = exampleVersion !== "edited";
@@ -2964,35 +2812,35 @@ function renderWorkbench(opts = {}) {
   const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
   if (copyAgentBtn) copyAgentBtn.hidden = isEmptySheet;
 
+  const reviewCount = coverageWarnings.filter((item) => item.kind === "review").length;
+  const incomplete = skipped.length > 0 || coverageWarnings.length > reviewCount;
+  const total = findings.length + reviewCount;
+  const showBoth = findings.length > 0 && !reviewCount && !incomplete;
   if (mobileCountsEl) {
-    const partial = skipped.length > 0 || coverageWarnings.length > 0;
-    mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0 || partial);
-    mobileCountsEl.classList.toggle("is-has-warn", !partial && errorsCount === 0 && queriesCount > 0);
+    mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0 || incomplete);
+    mobileCountsEl.classList.toggle("is-has-warn", !incomplete && errorsCount === 0 && total > 0);
     mobileCountsEl.hidden = isEmptySheet;
-    mobileCountsEl.textContent = partial ? (isZh ? "未查完" : "Incomplete") : String(findings.length);
+    mobileCountsEl.textContent = incomplete ? (isZh ? "未查完" : "Incomplete") : String(total);
   }
 
   if (isEmptySheet) {
-    summaryEl.innerHTML = `<span class="wb-count-sep">${isZh ? "等待输入草稿" : "Waiting for draft"}</span>`;
-  } else if (findings.length === 0 && (skipped.length > 0 || coverageWarnings.length > 0)) {
-    const covLabel =
-      skipped.length > 0
-        ? isZh
-          ? `检查未完成 · 跳过 ${skipped.length} 项`
-          : `Incomplete scan · ${skipped.length} skipped`
-        : isZh
-          ? "仅检查了部分内容 · 请人工复核"
-          : "Partially checked · inspect visually";
-    summaryEl.innerHTML = `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(covLabel)}</span>`;
-  } else if (findings.length === 0) {
+    summaryEl.innerHTML = `<span class="wb-count-sep">${isZh ? "等待文字或文件" : "Waiting for text or a file"}</span>`;
+  } else if (total === 0 && !incomplete) {
     summaryEl.innerHTML = `<span class="wb-count-clean">${isZh ? "未命中规则" : "No matches"}</span>`;
   } else {
-    const errText = isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "Defect" : "Defects"}`;
-    const warnText = isZh ? `${queriesCount} 条建议` : `${queriesCount} ${queriesCount === 1 ? "Suggestion" : "Suggestions"}`;
-    summaryEl.innerHTML =
-      `<span class="wb-count-item"><span class="swatch-line swatch-error"></span>${escapeHtml(errText)}</span>` +
-      `<span class="wb-count-sep">·</span>` +
-      `<span class="wb-count-item"><span class="swatch-line swatch-warn"></span>${escapeHtml(warnText)}</span>`;
+    const counts = [];
+    const addCount = (label, swatch = "warn") => {
+      counts.push(`<span class="wb-count-item"><span class="swatch-line swatch-${swatch}"></span>${escapeHtml(label)}</span>`);
+    };
+    if (errorsCount || showBoth) {
+      addCount(isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "Defect" : "Defects"}`, "error");
+    }
+    if (queriesCount || showBoth) {
+      addCount(isZh ? `${queriesCount} 条建议` : `${queriesCount} ${queriesCount === 1 ? "Suggestion" : "Suggestions"}`);
+    }
+    if (reviewCount) addCount(isZh ? `${reviewCount} 项待核对` : `${reviewCount} to review`);
+    if (incomplete) addCount(isZh ? "检查未完成" : "Incomplete scan");
+    summaryEl.innerHTML = counts.join('<span class="wb-count-sep">·</span>');
   }
 
   // Render Binary Card, Proof Sheet, or Edit Mode
@@ -3097,8 +2945,9 @@ function renderWorkbench(opts = {}) {
 
   for (const cw of coverageWarnings) {
     const covMsg = coverageMessage(cw);
+    const label = cw.kind === "review" ? (isZh ? "请核对" : "Review") : (isZh ? "覆盖提示" : "Coverage");
     cards.push(`<div class="note-card is-expanded is-sev-skip">
-      <div class="note-head"><span class="sev-tag sev-warning">${isZh ? "覆盖提示" : "Coverage"}</span><span class="note-loc">${escapeHtml(cw.file || currentFilename || "PDF")}</span></div>
+      <div class="note-head"><span class="sev-tag sev-warning">${label}</span><span class="note-loc">${escapeHtml(cw.file || currentFilename || "PDF")}</span></div>
       <div class="note-why">${escapeHtml(covMsg)}</div>
     </div>`);
   }
@@ -3111,15 +2960,13 @@ function renderWorkbench(opts = {}) {
   if (noMatches) {
     const cleanMsg = isEmptySheet
       ? isZh
-        ? "输入正文后，这里会列出问题。点一条批注即可回到原文修改。"
-        : "Issues appear as you type. Open a note to edit the marked text."
+        ? "检查结果会显示在这里。点击批注可查看具体位置。"
+        : "Results appear here. Open a note to see where it applies."
       : wbPlace === "example" && activeSpecimen?.id === "clean-nearmiss" && exampleVersion === "bad"
         ? isZh
           ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
           : "Delve is the name of a debugger. The tapestry is an object in the collection. The last sentence points to the file that needs fixing."
-        : isZh
-          ? "请对照原稿核实数字、期限和例外。"
-          : "Check figures, deadlines and exceptions against the original.";
+        : cleanReviewHint(isZh);
     const noteClass = isEmptySheet ? " is-empty-draft" : sampleNote ? " is-sample" : "";
     cards.push(`<div class="clean-sheet-msg${noteClass}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
@@ -3130,7 +2977,7 @@ function renderWorkbench(opts = {}) {
     const ruleDef = (pack.rules || []).find((r) => r.id === f.ruleId);
     const { title: plainTitle, hint: dt } = findingCopy(f, ruleDef);
     const msg = pickLocalizedField(ruleDef?.message ?? f.message, currentLang);
-    const ex = f.ruleId === "ui-dead-control" && f.match?.startsWith("[")
+    const ex = f.ruleId === "ui-dead-control" && (f.modality === "pdf" || f.match?.startsWith("["))
       ? null
       : ruleDef ? getLocalizedExemplar(ruleDef, currentLang) : f.exemplar;
     const locRaw = typeof f.location === "string" && f.location ? f.location : `${f.line || 1}:${f.col || 1}`;
@@ -3172,7 +3019,6 @@ function renderWorkbench(opts = {}) {
     const exHtml = ex
       ? `<div class="note-exemplar">
           <div><span class="ex-label">${isZh ? "改前：" : "Before:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.bad))}</div>
-          ${ex.trap ? `<div><span class="ex-label">${isZh ? "换了种 AI 味：" : "Flawed edit:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.trap))}</div>` : ""}
           <div><span class="ex-label">${isZh ? "改后：" : "After:"}</span> ${escapeHtml(sanitizePublicExemplar(ex.good))}</div>
         </div>`
       : "";
@@ -3345,7 +3191,7 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   uploadSeq += 1;
   clearWorkbenchTransientPanels();
   wbPlace = "example";
-  exampleVersion = version;
+  exampleVersion = version === "good" && typeof sp.good === "string" ? "good" : "bad";
   binaryAuditResult = null;
   lastUploadedFile = null;
   lastUploadedBinaryBuffer = null;
@@ -3358,7 +3204,7 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   currentFilename = sp.filename;
   currentModality = sp.modality;
   baselineText = sp.bad;
-  currentText = sp[version];
+  currentText = sp[exampleVersion];
   focusedFindingIdx = -1;
   expandedFindingIdx = -1;
   currentRegister = "auto";
@@ -3373,19 +3219,18 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   if (scroll) focusWorkbench();
 }
 
-function loadCaseIntoWorkbench(caseObj) {
+function loadCaseIntoWorkbench(caseObj, version = "bad") {
   if (!caseObj) return;
   if (caseObj.id === "doc") {
     if (wbPlace === "draft") {
       snapshotCurrentToSlot();
     }
     const badText = caseObj.steps.find((s) => s.cls === "is-bad")?.text || "";
-    const trapText = caseObj.steps.find((s) => s.cls === "is-trap")?.text || null;
     const goodText = caseObj.steps.find((s) => s.cls === "is-good")?.text || null;
     uploadSeq += 1;
     clearWorkbenchTransientPanels();
     wbPlace = "example";
-    exampleVersion = "bad";
+    exampleVersion = version === "good" && goodText ? "good" : "bad";
     binaryAuditResult = null;
     lastUploadedFile = null;
     lastUploadedBinaryBuffer = null;
@@ -3398,14 +3243,13 @@ function loadCaseIntoWorkbench(caseObj) {
       filename: "q4-settlement.md",
       modality: "markdown",
       bad: badText,
-      trap: trapText,
       good: goodText,
     };
     currentPackId = "business-brief";
     currentFilename = "q4-settlement.md";
     currentModality = "markdown";
     baselineText = badText;
-    currentText = badText;
+    currentText = activeSpecimen[exampleVersion];
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     currentRegister = "auto";
@@ -3483,7 +3327,7 @@ function findRuleById(ruleId) {
   return null;
 }
 
-function loadRuleInWorkbench(ruleId) {
+function loadRuleInWorkbench(ruleId, version = "bad") {
   const found = findRuleById(ruleId);
   if (!found || !found.rule.exemplar) return;
   const { packId, rule } = found;
@@ -3507,13 +3351,12 @@ function loadRuleInWorkbench(ruleId) {
         : "business-brief"
       : packId;
   const ruleOverrideCfg = rule.optInOnly ? { rules: { [rule.id]: rule.severity || "info" } } : undefined;
-  const effPack = resolveEffectivePack(targetPack, PACKS_BY_ID, ruleOverrideCfg);
+  const effPack = resolveFilePack(targetPack, PACKS_BY_ID, modality, ruleOverrideCfg);
   const sampleFilename = `${rule.id}.${ext}`;
 
   const localizedEx = getLocalizedExemplar(rule, currentLang) || rule.exemplar;
   let badSample = localizedEx.bad;
   let goodSample = localizedEx.good;
-  let trapSample = localizedEx.trap || null;
 
   const probeEx = auditText(badSample, { filename: sampleFilename, modality, pack: effPack });
   if (!probeEx.findings.some((f) => f.ruleId === rule.id)) {
@@ -3521,21 +3364,15 @@ function loadRuleInWorkbench(ruleId) {
     if (rawProbe.findings.some((f) => f.ruleId === rule.id)) {
       badSample = rule.exemplar.bad;
       goodSample = rule.exemplar.good;
-      trapSample = rule.exemplar.trap || null;
     } else if (rule.demo?.bad) {
       badSample = rule.demo.bad;
       goodSample = rule.demo.good || null;
-      trapSample = null;
     }
   }
 
   if (goodSample && (!goodSample.trim() || goodSample === badSample)) {
     goodSample = null;
   }
-  if (trapSample && (!trapSample.trim() || trapSample === badSample)) {
-    trapSample = null;
-  }
-
   if (wbPlace === "draft") {
     snapshotCurrentToSlot();
   }
@@ -3543,7 +3380,7 @@ function loadRuleInWorkbench(ruleId) {
   clearWorkbenchTransientPanels();
   clearSpecimenStateReset();
   wbPlace = "example";
-  exampleVersion = "bad";
+  exampleVersion = version === "good" && goodSample ? "good" : "bad";
   binaryAuditResult = null;
   lastUploadedFile = null;
   lastUploadedBinaryBuffer = null;
@@ -3556,7 +3393,6 @@ function loadRuleInWorkbench(ruleId) {
     filename: sampleFilename,
     modality,
     bad: badSample,
-    trap: trapSample,
     good: goodSample,
   };
   currentPackId = targetPack;
@@ -3564,7 +3400,7 @@ function loadRuleInWorkbench(ruleId) {
   currentFilename = activeSpecimen.filename;
   currentModality = modality;
   baselineText = activeSpecimen.bad;
-  currentText = activeSpecimen.bad;
+  currentText = activeSpecimen[exampleVersion];
   focusedFindingIdx = -1;
   expandedFindingIdx = -1;
   const packSel = document.getElementById("pack-select");
@@ -3642,7 +3478,7 @@ function renderRulesTable() {
       const dt = r.deletionTest?.[currentLang] || r.deletionTest?.en || "";
 
       if (q) {
-        const hay = [r.id, title, pid, why, dt, ex?.bad, ex?.trap, ex?.good, ...(r.modalities || [])]
+        const hay = [r.id, title, pid, why, dt, ex?.bad, ex?.good, ...(r.modalities || [])]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -3668,9 +3504,8 @@ function renderRulesTable() {
       const hashCls = highlightedRuleId === r.id ? " is-hash-target" : "";
       const packLabel = PACK_LABELS[currentLang]?.[pid] || pid;
 
-      const badLabel = currentLang === "zh" ? "原句：" : "Before:";
-      const trapLabel = currentLang === "zh" ? "换了种 AI 味：" : "Flawed edit:";
-      const goodLabel = currentLang === "zh" ? "改好：" : "After:";
+      const badLabel = currentLang === "zh" ? "改前：" : "Before:";
+      const goodLabel = currentLang === "zh" ? "改后：" : "After:";
 
       rows.push(`<tr id="rule-${escapeHtml(r.id)}" class="rule-row${hashCls}" data-rule-lang="${escapeHtml(meta.lang)}">
         <td class="rule-id-cell">
@@ -3696,7 +3531,6 @@ function renderRulesTable() {
           ex
             ? `<div class="ex-stack">
                  <div class="ex-row-bad"><strong>${badLabel}</strong> <code>${escapeHtml(sanitizePublicExemplar(ex.bad))}</code></div>
-                 ${ex.trap ? `<div class="ex-row-trap"><strong>${trapLabel}</strong> <code>${escapeHtml(sanitizePublicExemplar(ex.trap))}</code></div>` : ""}
                  <div class="ex-row-good"><strong>${goodLabel}</strong> <code>${escapeHtml(sanitizePublicExemplar(ex.good))}</code></div>
                </div>`
             : "—"
@@ -3932,7 +3766,6 @@ async function applyShareHash(hash) {
       filename: currentFilename,
       modality: decoded.modality,
       bad: decoded.text,
-      trap: null,
       good: null,
     };
     baselineText = decoded.text;
@@ -4135,9 +3968,9 @@ function applyI18n() {
   if (editAreaEl) {
     editAreaEl.placeholder =
       currentLang === "zh"
-        ? "在这里输入或粘贴草稿，也可以拖入文件。"
-        : "Type or paste a draft here, or drop a file.";
-    editAreaEl.setAttribute("aria-label", currentLang === "zh" ? "草稿文本编辑器" : "Draft text editor");
+        ? "在这里粘贴文字，或拖入文件。"
+        : "Paste text here or drop a file.";
+    editAreaEl.setAttribute("aria-label", currentLang === "zh" ? "正文编辑器" : "Text editor");
   }
   const mainNavEl = document.querySelector("nav.nav-links");
   if (mainNavEl) {
@@ -4963,11 +4796,10 @@ async function consumePendingWorkbenchIntent() {
           filename: currentFilename,
           modality: currentModality,
           bad: intent.baselineText || intent.text,
-          trap: null,
           good: null,
         };
       }
-      exampleVersion = intent.exampleVersion || (intent.text === activeSpecimen.bad ? "bad" : "edited");
+      exampleVersion = intent.text === activeSpecimen.bad ? "bad" : intent.text === activeSpecimen.good ? "good" : "edited";
       baselineText = intent.baselineText || activeSpecimen.bad || intent.text;
       currentText = intent.text;
       focusedFindingIdx = -1;
@@ -7526,7 +7358,7 @@ async function runCloudAction(kind) {
     !currentPackId || currentPackId === "auto"
       ? defaultPackForModality(currentModality)
       : currentPackId;
-  const localPack = resolveEffectivePack(effectiveCloudPackId || "business-brief", PACKS_BY_ID);
+  const localPack = resolveFilePack(effectiveCloudPackId || "business-brief", PACKS_BY_ID, currentModality);
   const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
   const localBeforeCount = (auditText(sourceSnapshot, { filename: currentFilename || "draft.md", modality: currentModality || "markdown", pack: localPack, register: regOverride }).findings || []).length;
 
@@ -8036,7 +7868,7 @@ function registerWebMcpTools() {
         const filename = String(args?.filename || "draft.md");
         const modality = detectModality(filename, input);
         const packInfo = { packId: resolveWorkbenchPack(args?.pack, modality) };
-        const pack = resolveEffectivePack(packInfo.packId, PACKS_BY_ID);
+        const pack = resolveFilePack(packInfo.packId, PACKS_BY_ID, modality);
         const res = collectUnifiedOfflineAudit(input, { filename, modality, packId: packInfo.packId, pack });
         return {
           content: [
@@ -8396,38 +8228,18 @@ function init() {
     }
   });
 
-  document.getElementById("btn-version-before")?.addEventListener("click", () => {
-    if (wbPlace !== "example" || typeof activeSpecimen?.bad !== "string") return;
-    clearWorkbenchTransientPanels();
-    exampleVersion = "bad";
-    currentText = activeSpecimen.bad;
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    setViewMode("proof");
-    renderWorkbench();
-  });
-
-  document.getElementById("btn-apply-good")?.addEventListener("click", () => {
-    if (wbPlace !== "example" || typeof activeSpecimen?.good !== "string") return;
-    clearWorkbenchTransientPanels();
-    exampleVersion = "good";
-    currentText = activeSpecimen.good;
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    setViewMode("proof");
-    renderWorkbench();
-  });
-
-  document.getElementById("btn-apply-trap")?.addEventListener("click", () => {
-    if (wbPlace !== "example" || typeof activeSpecimen?.trap !== "string") return;
-    clearWorkbenchTransientPanels();
-    exampleVersion = "trap";
-    currentText = activeSpecimen.trap;
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    setViewMode("proof");
-    renderWorkbench();
-  });
+  for (const [id, version] of [["btn-version-before", "bad"], ["btn-apply-good", "good"]]) {
+    document.getElementById(id)?.addEventListener("click", () => {
+      if (wbPlace !== "example" || typeof activeSpecimen?.[version] !== "string") return;
+      clearWorkbenchTransientPanels();
+      exampleVersion = version;
+      currentText = activeSpecimen[version];
+      focusedFindingIdx = -1;
+      expandedFindingIdx = -1;
+      setViewMode("proof");
+      renderWorkbench();
+    });
+  }
 
   document.getElementById("btn-clear-draft")?.addEventListener("click", () => {
     if (wbPlace !== "draft") return;
@@ -8454,7 +8266,6 @@ function init() {
       filename: currentFilename,
       modality: currentModality,
       bad: "",
-      trap: null,
       good: null,
     };
     setViewMode("edit");
@@ -8527,7 +8338,7 @@ function init() {
         : "auto"
       : currentPackId;
     const resolvedPackId = nextPackId === "auto" ? defaultPackForModality(mod) : nextPackId;
-    const pack = resolveEffectivePack(resolvedPackId, PACKS_BY_ID);
+    const pack = resolveFilePack(resolvedPackId, PACKS_BY_ID, mod);
 
     let nextBinaryResult = null;
     let nextOriginalText = null;
@@ -8554,8 +8365,7 @@ function init() {
           );
         }
         const regOverride = currentRegister && currentRegister !== "auto" ? currentRegister : null;
-        const ooxmlPack = resolveOoxmlAuditPack(mod, pack);
-        const res = auditOoxmlEntries(entries, { filename: file.name, modality: mod, pack: ooxmlPack, register: regOverride });
+        const res = auditOoxmlEntries(entries, { filename: file.name, modality: mod, pack, register: regOverride });
         nextBinaryResult = {
           ...res,
           binaryMeta: {
@@ -8610,8 +8420,6 @@ function init() {
             sizeBytes: file.size,
             encrypted: Boolean(parsedPdf.encrypted),
             pageCount: parsedPdf.pageCount || 0,
-            hasFonts: Boolean(parsedPdf.hasFonts),
-            hasCompressedStreams: Boolean(parsedPdf.hasCompressedStreams),
           },
         };
         nextCurrentText = parsedPdf.encrypted
@@ -8681,7 +8489,6 @@ function init() {
       filename: currentFilename,
       modality: currentModality,
       bad: baselineText,
-      trap: null,
       good: null,
     };
     focusedFindingIdx = -1;
@@ -8970,7 +8777,6 @@ function init() {
       filename: currentFilename,
       modality: currentModality,
       bad: pasted,
-      trap: null,
       good: null,
     };
     baselineText = pasted;
@@ -9130,7 +8936,6 @@ function init() {
           filename: currentFilename,
           modality: currentModality,
           bad: restoredSlot.baselineText,
-          trap: null,
           good: null,
         };
         baselineText = restoredSlot.baselineText;
@@ -9151,12 +8956,12 @@ function init() {
       const exObj = stashed.editedExample;
       const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
       wbPlace = "example";
-      const nextVer = exObj.exampleVersion || (exObj.text ? "edited" : "bad");
+      const nextVer = exObj.text ? "edited" : exObj.exampleVersion === "good" ? "good" : "bad";
       if (nextVer !== "edited" && exObj.customRuleTitle === "case-doc") {
         const docCase = (CASES_BY_LANG[currentLang] || []).find((c) => c.id === "doc");
-        if (docCase) loadCaseIntoWorkbench(docCase);
+        if (docCase) loadCaseIntoWorkbench(docCase, nextVer);
       } else if (nextVer !== "edited" && exObj.customRuleTitle && findRuleById(exObj.customRuleTitle)) {
-        loadRuleInWorkbench(exObj.customRuleTitle);
+        loadRuleInWorkbench(exObj.customRuleTitle, nextVer);
       } else {
         activeSpecimenIdx = exObj.activeSpecimenIdx ?? 0;
         customRuleTitle = exObj.customRuleTitle || null;
@@ -9174,12 +8979,8 @@ function init() {
           currentText = exObj.text;
         } else {
           baselineText = activeSpecimen.bad;
-          currentText =
-            nextVer === "good" && typeof activeSpecimen.good === "string"
-              ? activeSpecimen.good
-              : nextVer === "trap" && typeof activeSpecimen.trap === "string"
-                ? activeSpecimen.trap
-                : activeSpecimen.bad;
+          if (typeof activeSpecimen.good !== "string") exampleVersion = "bad";
+          currentText = activeSpecimen[exampleVersion];
         }
         focusedFindingIdx = -1;
         expandedFindingIdx = -1;

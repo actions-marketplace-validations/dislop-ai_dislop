@@ -2,7 +2,7 @@
 
 **Cutting AI slop is real productivity.**
 
-`dislop` is an offline linter for AI slop in writing, web pages and slides. It suggests cuts to stock phrasing and flags crowded slides. It reports defects such as empty links and raw Markdown in Office files separately.
+Use `dislop` to check for AI slop offline before you send a report or publish a web page or slide deck. It suggests cuts to stock phrasing and flags crowded slides. It reports defects such as empty links and raw Markdown in Office files separately.
 
 This PyPI package is a zero-dependency Python (`>= 3.9`) launcher (`uvx dislop`, `pipx run dislop`, or `pip install dislop`) that checks for Node.js `>= 20` and delegates to a local `dislop` binary on `PATH` or `npx --yes dislop@<version>`. Local CLI and `dislop-mcp` (`stdio`) runs keep all files on your machine unless you opt into a remote model (`--engine byok` / `--engine cloud`) or connect hosted MCP (`dislop.com/mcp`).
 

@@ -7,7 +7,7 @@ version: 1.3.8
 
 ## Who uses it
 
-dislop is an AI slop checker for writing, web pages and slides. Writers use it to spot stock phrases and compare edits with the original. Designers and developers can review repeated badges on a page or too many bullets on a slide.
+Use dislop to check for AI slop before you send, publish or hand over work. A team sending a proposal can check the email for filler and open the attached slides to see where PowerPoint shrank the type. A developer reviewing a download page can catch a link that still points to `#`.
 
 Try cutting the opening phrase of a release note. Keep any words that tell the reader when the change takes effect or who is exempt. An empty link needs a destination regardless of the wording. The check cannot tell who wrote the draft.
 

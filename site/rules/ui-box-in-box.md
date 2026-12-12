@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <div class="border rounded-xl p-6"><div class="border rounded-lg p-4"><div class="border rounded-md p-3">99.98% uptime</div></div></div>
-trap: <div class="shadow-xl rounded-2xl p-6"><div class="shadow-md rounded-xl p-4"><div class="bg-slate-900 rounded-lg p-3">99.98% uptime</div></div></div>
 good: <section class="metric-row"><span>Uptime</span><strong>99.98%</strong></section>
 ```

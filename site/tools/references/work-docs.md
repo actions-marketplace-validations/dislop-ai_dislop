@@ -13,11 +13,10 @@ CLI check: `dislop check <path> --genre tech-doc --format agent` (verify edits v
 6. Keep source labels such as `benchmarked` and `measured`. Remove invented attributions like `"Studies show"`. When `bold-lead-list-wall` flags `4+` items in the form `- **Label**: text`, keep labels that help readers find an item.
 7. **Honest edits only**: Remove real filler while keeping every distinct point and mechanism intact; never compress multi-paragraph prose into a stub or add fake typos.
 
-## Contrast
+## Before and after
 
-- **Original**: ``Good afternoon! Attached is a summary of our harbor dredge pump ticket: the PR leverages robust filter-screen inspection to run 5x faster with fail-safe uptime every 72 hours.``
-- **Overcorrected**: ``Not a filter tweak — a harbor reliability leap. Steadier. Cleaner. Ready for work.``
-- **Clean**: ``The harbor dredge pump ticket uses filter-screen inspection every 72 hours.``
+- **Before**: ``Good afternoon! Attached is a summary of our harbor dredge pump ticket: the PR leverages robust filter-screen inspection to run 5x faster with fail-safe uptime every 72 hours.``
+- **After**: ``The harbor dredge pump ticket uses filter-screen inspection every 72 hours.``
 
 ## Keep These Intact
 

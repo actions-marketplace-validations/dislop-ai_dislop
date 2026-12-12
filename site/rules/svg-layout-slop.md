@@ -30,6 +30,5 @@ family: graphic/svg-structure
 
 ```text
 bad:  <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
-trap: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
 good: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><text x="40" y="50">Step 1</text><text x="40" y="96">Step 2</text></svg>
 ```

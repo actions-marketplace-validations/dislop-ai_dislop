@@ -32,6 +32,5 @@ bad:  - **Speed**: Checks files locally.
 - **Privacy**: Keeps files on your machine.
 - **Rules**: Loads rules from JSON files.
 - **Results**: Prints line numbers.
-trap: Speed. Privacy. Modularity. Clarity.
 good: The checker loads rules from JSON files and prints line numbers for each match. Your files stay on your machine.
 ```

@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <div class="card"><span class="rounded-full px-2">Active</span><span class="rounded-full px-2">v2.4</span><span class="rounded-full px-2">US-West</span><span class="rounded-full px-2">SOC2</span><span class="rounded-full px-2">Fast</span><span class="rounded-full px-2">AI</span><span class="rounded-full px-2">Pro</span><span class="rounded-full px-2">Verified</span></div>
-trap: <div class="card"><span class="rounded-md">✅ Active</span><span class="rounded-md">🌎 US-West</span><span class="rounded-md">🔒 SOC2</span><span class="rounded-md">⚡ Fast</span></div>
 good: <div class="card"><p class="meta">v2.4 · US-West · SOC2</p><span class="status">Active</span></div>
 ```

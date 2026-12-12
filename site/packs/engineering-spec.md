@@ -27,7 +27,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 ```text
 bad:  本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。
 改动：重连分支在建立新连接前先关闭旧句柄，修复连接泄漏。
-trap: 这不是一次普通的代码重构，而是连接池稳定性的底层重塑。
 good: 修复连接泄漏：连接池重连时先关闭旧句柄，再建立新连接。
 ```
 
@@ -45,7 +44,6 @@ Atomic card: [eng-pr-diff-parrot.md](../rules/eng-pr-diff-parrot.md)
 ```text
 bad:  事故记录：迁移脚本没有库名白名单和行数上限预检，一条误指向主库的删除语句直接执行。
 根本原因：人为失误。
-trap: 根本原因：值班人员风险意识有待进一步强化。
 good: 根本原因：生产迁移脚本缺少库名白名单与行数上限预检，未拦截误指向主库的删除语句。
 ```
 
@@ -63,7 +61,6 @@ Atomic card: [eng-shallow-root-cause.md](../rules/eng-shallow-root-cause.md)
 ```text
 bad:  事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。
 - [ ] 加强监控与告警。
-trap: - [ ] 全面排查并持续跟进线上隐患。
 good: - [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。
 ```
 

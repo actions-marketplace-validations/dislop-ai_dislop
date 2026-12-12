@@ -28,6 +28,5 @@ family: deck/density
 
 ```text
 bad:  <a:normAutofit fontScale="62500" lnSpcReduction="20000"/> on body placeholder
-trap: Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.
 good: <a:noAutofit/> on the body placeholder, with the copy trimmed so it fits at full size and full line spacing
 ```

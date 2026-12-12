@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>What is AI slop? Examples of low-quality AI content — dislop</title>
-  <meta name="description" content="AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.">
+  <meta name="description" content="AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/what-is-ai-slop/">
   <meta property="og:title" content="What is AI slop? Examples of low-quality AI content — dislop">
-  <meta property="og:description" content="AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.">
+  <meta property="og:description" content="AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="What is AI slop? Examples of low-quality AI content — dislop">
-  <meta name="twitter:description" content="AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.">
+  <meta name="twitter:description" content="AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/guides/what-is-ai-slop/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/what-is-ai-slop/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/guides/what-is-ai-slop/",
       "url": "https://dislop.com/guides/what-is-ai-slop/",
       "headline": "What is AI slop? Examples of low-quality AI content",
-      "description": "AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.",
+      "description": "AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -167,7 +167,7 @@
 
         <div class="article-shell">
           <div class="article-prose">
-<p><a href="../../#try=unfilled-placeholder">Try a sample report in the workbench</a> to see two edits that both pass the check. One invents a result.</p>
+<p><a href="../../#try=unfilled-placeholder">Try a sample report in the workbench</a> and look for the missing latency figure.</p>
 <h2 id="meaning">1. What counts as AI slop</h2>
 <p><a href="https://www.merriam-webster.com/dictionary/slop">Merriam-Webster</a> emphasizes poor quality and mass production. <a href="https://simonwillison.net/2024/May/8/slop/">Simon Willison</a> describes the experience of receiving AI output that nobody took the time to review.</p>
 <p>The term can apply to pictures and video too. Imagine a series of AI-generated travel clips that use the same invented skyline for every city. Someone planning a trip could mistake those buildings for landmarks.</p>
@@ -194,10 +194,10 @@
           </figcaption>
         </figure>
 <h2 id="workbench-check"><span id="3-a-practical-order-for-cleaning-drafts">3. Try a check on a sample report</span></h2>
-<p><a href="../../#try=unfilled-placeholder">Open the sample in the dislop workbench</a>. The original says the test covered 14 gateways but leaves a placeholder for the latency figure. The workbench marks that gap as a defect.</p>
-<p>Choose <strong>Flawed edit</strong>. The placeholder is gone and the workbench shows “No matches.” The new sentence claims that performance improved dramatically, even though the draft supplied no evidence of an improvement.</p>
-<p>Choose <strong>After</strong>. This version keeps the 14 gateways and says the report gives no latency figure. It also gets no matches. Only this version tells readers what the test report left out.</p>
-<p>To <a href="../../#workbench">check your own draft</a>, paste a paragraph into “My draft.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.</p>
+<p><a href="../../#try=unfilled-placeholder">Open the sample in the dislop workbench</a>. Look for the two places where the report needs a number.</p>
+<p>Read <strong>Before</strong>. The Q3 test covered 14 gateways. The workbench flags the placeholder where the p95 latency should be.</p>
+<p>Now read <strong>After</strong>. The count stays at 14. The next sentence reads “The report gives no p95 latency figure.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.</p>
+<p>To <a href="../../#workbench">check your own draft</a>, paste a paragraph into “My work.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.</p>
 <h2 id="research"><span id="1-measured-impact-across-writing-and-code">4. What the research measured</span></h2>
 <p><a href="https://arxiv.org/html/2406.07016v5">Kobak and colleagues</a> tracked changes in word use across more than 15 million English-language abstracts in PubMed. They estimated that authors used language models to write or edit at least 13.5% of the 2024 abstracts in their sample. The study didn’t rate the quality of those abstracts. The authors say their method cannot identify which individual abstracts passed through a model.</p>
 <h2 id="faq">Frequently asked questions</h2>
@@ -240,7 +240,7 @@
           <span style="display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;"><code class="guide-cta-cmd">npx --yes dislop check . --no-llm</code><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-text="npx --yes dislop check . --no-llm">Copy</button></span>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[What is AI slop? Examples of low-quality AI content](https://dislop.com/guides/what-is-ai-slop/) — AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[What is AI slop? Examples of low-quality AI content](https://dislop.com/guides/what-is-ai-slop/) — AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>

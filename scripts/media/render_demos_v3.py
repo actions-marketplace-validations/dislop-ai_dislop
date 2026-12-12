@@ -107,17 +107,11 @@ L10N = {
         "hook_ready": "Stop hook installed",
         "wb_title": "Workbench",
         "wb_example": "Example",
-        "wb_mydraft": "My draft",
+        "wb_mydraft": "My work",
         "wb_local": "Local rules run in this tab",
-        "wb_tabs": ["Original", "Still sounds like AI", "Clean", "Diff"],
-        "wb_strip": "Strip wrapper",
-        "wb_apply": "Apply fix",
-        "wb_review": "Review span",
+        "wb_tabs": ["Before", "After"],
         "wb_fix": "Fix",
-        "wb_none": "Nothing to fix. Facts match the original.",
-        "wb_diff_title": "original.md → clean.md",
         "wb_lines_chars": "{l} lines · {c} chars",
-        "wb_rules": "Rules: Auto",
         "drift": "Drift",
     },
     "zh": {
@@ -142,17 +136,11 @@ L10N = {
         "hook_ready": "已装好 Stop 钩子",
         "wb_title": "工作台",
         "wb_example": "示例",
-        "wb_mydraft": "我的草稿",
+        "wb_mydraft": "我的材料",
         "wb_local": "规则在本页本地运行",
-        "wb_tabs": ["原稿", "换了种 AI 味", "改后", "对比"],
-        "wb_strip": "删掉这句寒暄",
-        "wb_apply": "应用修改",
-        "wb_review": "复核这段",
+        "wb_tabs": ["改前", "改后"],
         "wb_fix": "改法",
-        "wb_none": "没有要改的地方，事实与原稿一致。",
-        "wb_diff_title": "original.md → clean.md",
         "wb_lines_chars": "{l} 行 · {c} 字",
-        "wb_rules": "规则：自动",
         "drift": "改丢",
     },
 }
@@ -1303,13 +1291,13 @@ WB_CSS = """
 .wb-local i { width: 6px; height: 6px; border-radius: 3px; background: %(green)s; display: inline-block; }
 .galley { position: absolute; left: 0; top: 58px; width: 760px; bottom: 0; background: #fff; border-right: 1px solid %(rule)s; }
 .gbar { height: 52px; border-bottom: 1px solid %(rule)s; display: flex; align-items: center; padding: 0 20px; gap: 6px; }
-.tab { padding: 6px 12px; font-size: 13px; border: 1px solid transparent; border-radius: 6px; color: #474C55; white-space: nowrap; }
+.tab { padding: 6px 12px; font-size: 16px; border: 1px solid transparent; border-radius: 6px; color: #474C55; white-space: nowrap; }
 .tab.on { border-color: #80868F; color: %(ink)s; font-weight: 600; background: #fff; }
 .tab.hot { background: #ECEEE9; }
 .stage { position: absolute; left: 0; right: 0; top: 52px; bottom: 44px; padding: 28px 40px 0 36px; }
 .gfoot { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; border-top: 1px solid %(rule)s; display: flex; align-items: center;
   padding: 0 20px; gap: 16px; font-family: var(--mono); font-size: 12px; color: %(muted)s; }
-.proof { display: grid; grid-template-columns: 26px 1fr; column-gap: 18px; font-family: var(--serif); font-size: 20px; line-height: 33px; }
+.proof { display: grid; grid-template-columns: 26px 1fr; column-gap: 18px; font-family: var(--serif); font-size: 25px; line-height: 42px; text-wrap: balance; }
 .proof .no { font-family: var(--mono); font-size: 12px; color: #9AA0A8; text-align: right; border-right: 1px solid %(rule)s; padding-right: 12px; margin-right: -12px; }
 .rail { position: absolute; left: 760px; right: 0; top: 58px; bottom: 0; background: %(paper)s; }
 .sum { height: 52px; border-bottom: 1px solid %(rule)s; display: flex; align-items: center; padding: 0 18px; gap: 10px;
@@ -1326,13 +1314,8 @@ WB_CSS = """
 .note .nq { font-family: var(--serif); font-size: 15.5px; line-height: 22px; margin: 8px 0 6px; color: %(ink)s; }
 .note .nf { font-size: 13px; line-height: 19px; color: #474C55; }
 .note .nf b { color: %(ink)s; }
-.btn { display: inline-block; margin-top: 10px; padding: 6px 12px; border: 1px solid #80868F; border-radius: 6px; font-size: 13px; font-weight: 600; background: #fff; }
-.btn.press { background: #ECEEE9; }
 .okbox { margin: 18px; padding: 16px; background: #fff; border: 1px solid #A9D8BF; border-left: 3px solid %(green)s; font-size: 14px; line-height: 21px; }
-.okbox .mono { font-size: 12px; line-height: 18px; color: %(ink)s; margin-top: 10px; white-space: pre-wrap; word-break: break-word; }
-.diff .del { background: #FCE9E7; color: #7A271A; text-decoration: line-through; text-decoration-color: %(red)s; }
-.diff .add { background: #E3F3EB; }
-.diff .sgn { font-family: var(--mono); font-size: 13px; color: #9AA0A8; }
+.okbox .kept { font-family: var(--serif); font-size: 20px; line-height: 32px; color: %(green)s; }
 #cursor { position: absolute; left: 0; top: 0; width: 22px; height: 26px; z-index: 50; pointer-events: none; }
 #cursor.press svg { transform: scale(0.9); transform-origin: 3px 3px; }
 #click-ring { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 10px; border: 2px solid %(ink)s; z-index: 49; opacity: 0; }
@@ -1342,81 +1325,44 @@ WB_CSS = """
 def scene_workbench_live(cap: Captures, lang: str):
     w, h = SCENES["workbench-live"]
     t = L10N[lang]
-    st = {k: cap.step("workbench-live", lang, k) for k in ("original", "stripped", "still-ai", "clean", "verify")}
-    txt = {k: cap.input("workbench-live", lang, f"{k}.md")["content"].rstrip("\n") for k in ("original", "stripped", "still-ai", "clean")}
-    keep = ["12 minutes", "500,000 rows"] if lang == "en" else ["12 分钟", "500,000 行"]
+    original = cap.step("workbench-live", lang, "original")
+    clean = cap.step("workbench-live", lang, "clean")
+    before = cap.input("workbench-live", lang, "original.md")["content"].rstrip("\n")
+    after = cap.input("workbench-live", lang, "clean.md")["content"].rstrip("\n")
+    keep = ("up to 12 minutes", "above 500,000 rows") if lang == "en" else ("工作区超过 500,000 行时", "最长需要 12 分钟")
+    assert cap.step("workbench-live", lang, "verify")["verify"]["ok"]
+    assert before.endswith(after) and all(phrase in after for phrase in keep)
+    assert not clean["items"]
 
-    # timeline
-    T_ORIG = 0.0
-    T_CLICK_STRIP = 3.4
-    T_STRIPPED = T_CLICK_STRIP + 0.25
-    T_CLICK_TRAP = 6.6
-    T_TRAP = T_CLICK_TRAP + 0.2
-    T_CLICK_CLEAN = 10.0
-    T_CLEAN = T_CLICK_CLEAN + 0.2
-    T_CLICK_DIFF = 13.0
-    T_DIFF = T_CLICK_DIFF + 0.2
-    DUR = round(T_DIFF + 4.4, 2)
+    # A single tab switch replaces the text and its check results together.
+    T_CLICK, T_AFTER, DUR = 4.96, 5.12, 10.4
+    def unbroken_limits(text: str) -> list[tuple[str, str, str]]:
+        return [(phrase, "nw", "") for phrase in keep if phrase in text]
 
-    def proof(text: str, items: list[dict], t0: float, strike: dict | None = None, collapse_line: int | None = None,
-              t_collapse: float = 0) -> str:
-        rows = []
-        for n, ln in enumerate(text.split("\n"), 1):
-            spans = []
-            for it in items:
-                if it.get("line") != n:
-                    continue
-                if it["kind"] == "defect":
-                    attrs = f'data-mark="{t0:.2f},0.45"'
-                    cls = "mk mk-d"
-                    if strike is not None and strike["quote"] == it["quote"]:
-                        cls += " strike"
-                        attrs += f' data-strike="{strike["t"]:.2f},0.25"'
-                    spans.append((it["quote"], cls, attrs))
-                else:
-                    sub = removed_prefix(it["quote"], it.get("replacement")) if it.get("fixSafety") == "safe" else it["quote"]
-                    spans.append((sub, "mk mk-s", f'data-mark="{t0 + 0.15:.2f},0.45"'))
-            inner = wrap_spans(ln, spans) if spans else (esc(ln) if ln else "&nbsp;")
-            if collapse_line == n:
-                c = f'class="collapse" data-collapse="{t_collapse:.2f},0.35" data-h="62"'
-                rows.append(f'<div class="no" {c}>{n}</div><div class="tx" {c}>{inner}</div>')
+    rows = []
+    for n, line in enumerate(before.split("\n"), 1):
+        spans = unbroken_limits(line)
+        for item in original["items"]:
+            if item["line"] != n:
+                continue
+            if item["kind"] == "defect":
+                spans.append((item["quote"], "mk mk-d", 'data-mark="0.45,0.45"'))
             else:
-                rows.append(f'<div class="no">{n}</div><div class="tx">{inner}</div>')
-        return f'<div class="proof">{"".join(rows)}</div>'
-
-    orig_items = st["original"]["items"]
-    wrapper = next(i for i in orig_items if i["kind"] == "defect")
-    # Original -> strip wrapper: line 1 struck then collapsed (line 2 blank collapses too)
-    orig_view = proof(txt["original"], orig_items, 0.6, strike={"quote": wrapper["quote"], "t": T_STRIPPED},
-                      collapse_line=None)
-    stripped_view = proof(txt["stripped"], st["stripped"]["items"], T_STRIPPED + 0.15)
-    trap_view = proof(txt["still-ai"], st["still-ai"]["items"], T_TRAP + 0.3)
-    clean_view = proof(txt["clean"], [], 0)
-    # diff view: original lines removed, clean line added; kept facts outlined
-    olines = [l for l in txt["original"].split("\n") if l.strip()]
-    clean_line = txt["clean"]
-    kspans = [(k, "mk mk-k", f'data-mark="{T_DIFF + 0.5:.2f},0.4"') for k in keep]
-    diff_rows = "".join(
-        f'<div class="sgn">−</div><div><span class="del">{esc(l)}</span></div>' for l in olines
-    ) + f'<div class="sgn">+</div><div><span class="add">{wrap_spans(clean_line, kspans)}</span></div>'
-    diff_view = f'<div class="proof diff" style="row-gap:10px">{diff_rows}</div>'
-
+                opener = removed_prefix(item["quote"], item["replacement"])
+                spans.append((opener, "mk mk-s", 'data-mark="0.90,0.45"'))
+        rows.append(ms_line(n, wrap_spans(line, spans) if line else "&nbsp;"))
+    marks = [(phrase, "mk mk-k nw", f'data-mark="{T_AFTER + 0.4 + i * 0.55:.2f},0.4"') for i, phrase in enumerate(keep)]
     stage = (
-        f'<div class="stage">'
-        f'<div data-gone="0,{T_STRIPPED + 0.3:.2f}">{orig_view}</div>'
-        f'<div data-gone="{T_STRIPPED + 0.3:.2f},{T_TRAP:.2f}">{stripped_view}</div>'
-        f'<div data-gone="{T_TRAP:.2f},{T_CLEAN:.2f}">{trap_view}</div>'
-        f'<div data-gone="{T_CLEAN:.2f},{T_DIFF:.2f}">{clean_view}</div>'
-        f'<div data-gone="{T_DIFF:.2f},">{diff_view}</div>'
+        '<div class="stage">'
+        f'<div class="proof" data-gone="0,{T_AFTER}">{"".join(rows)}</div>'
+        f'<div class="proof" data-gone="{T_AFTER},">{ms_line(1, wrap_spans(after, marks))}</div>'
         "</div>"
     )
 
     tabs = t["wb_tabs"]
     tab_html = (
-        f'<span class="tab" data-cls="on@0,{T_TRAP:.2f}">{esc(tabs[0])}</span>'
-        f'<span class="tab" data-cls="on@{T_TRAP:.2f},{T_CLEAN:.2f};hot@{T_CLICK_TRAP - 0.5:.2f},{T_TRAP:.2f}">{esc(tabs[1])}</span>'
-        f'<span class="tab" data-cls="on@{T_CLEAN:.2f},{T_DIFF:.2f};hot@{T_CLICK_CLEAN - 0.5:.2f},{T_CLEAN:.2f}">{esc(tabs[2])}</span>'
-        f'<span class="tab" data-cls="on@{T_DIFF:.2f},;hot@{T_CLICK_DIFF - 0.5:.2f},{T_DIFF:.2f}">{esc(tabs[3])}</span>'
+        f'<span class="tab" data-cls="on@0,{T_AFTER}">{esc(tabs[0])}</span>'
+        f'<span class="tab" data-cls="on@{T_AFTER},;hot@{T_CLICK - 0.4:.2f},{T_AFTER}">{esc(tabs[1])}</span>'
     )
 
     def stats(text: str) -> str:
@@ -1424,22 +1370,12 @@ def scene_workbench_live(cap: Captures, lang: str):
         out = t["wb_lines_chars"].format(l=n, c=len(text))
         return out.replace("1 lines", "1 line") if lang == "en" else out
 
-    foot = (
-        '<div class="gfoot">'
-        f'<span data-gone="0,{T_STRIPPED + 0.3:.2f}">original.md</span>'
-        f'<span data-gone="{T_STRIPPED + 0.3:.2f},{T_TRAP:.2f}">stripped.md</span>'
-        f'<span data-gone="{T_TRAP:.2f},{T_CLEAN:.2f}">still-ai.md</span>'
-        f'<span data-gone="{T_CLEAN:.2f},{T_DIFF:.2f}">clean.md</span>'
-        f'<span data-gone="{T_DIFF:.2f},">{esc(t["wb_diff_title"])}</span>'
-        f'<span data-gone="0,{T_STRIPPED + 0.3:.2f}">{esc(stats(txt["original"]))}</span>'
-        f'<span data-gone="{T_STRIPPED + 0.3:.2f},{T_TRAP:.2f}">{esc(stats(txt["stripped"]))}</span>'
-        f'<span data-gone="{T_TRAP:.2f},{T_CLEAN:.2f}">{esc(stats(txt["still-ai"]))}</span>'
-        f'<span data-gone="{T_CLEAN:.2f},">{esc(stats(txt["clean"]))}</span>'
-        "</div>"
-    )
     galley = (
         '<div class="galley">'
-        f'<div class="gbar">{tab_html}</div>{stage}{foot}</div>'
+        f'<div class="gbar">{tab_html}</div>{stage}'
+        f'<div class="gfoot" data-gone="0,{T_AFTER}"><span>original.md</span><span>{esc(stats(before))}</span></div>'
+        f'<div class="gfoot" data-gone="{T_AFTER},"><span>clean.md</span><span>{esc(stats(after))}</span></div>'
+        "</div>"
     )
 
     def summary(d: int, s: int, a: float, b: float | None) -> str:
@@ -1457,47 +1393,28 @@ def scene_workbench_live(cap: Captures, lang: str):
             f'<span style="color:{color_s}"><span class="gl-s"></span>{esc(sl)}</span></div>'
         )
 
-    def note(it: dict, btn: str | None = None, btn_id: str = "", press_t: float | None = None) -> str:
+    def note(it: dict) -> str:
         kind = "d" if it["kind"] == "defect" else "s"
         loc = f'{it["line"]}:1'
-        fix = ""
-        if it.get("replacement") is not None:
-            rep = it["replacement"]
-            fix_txt = esc(rep) if rep else ("(Delete span)" if lang == "en" else "（删除整句）")
-            fix = f'<div class="nf"><b>{esc(t["wb_fix"])}:</b> {fix_txt}</div>'
-        b = ""
-        if btn:
-            cls = f' data-cls="press@{press_t:.2f},{press_t + 0.25:.2f}"' if press_t is not None else ""
-            b = f'<span class="btn" id="{btn_id}"{cls}>{esc(btn)}</span>'
+        quote, rep = it["quote"], it["replacement"]
+        fix = wrap_spans(rep, unbroken_limits(rep)) if rep else ("(Delete span)" if lang == "en" else "（删除整句）")
         return (
             f'<div class="note {kind}"><div class="nt"><span>{esc(it["ruleId"])}</span><span>{loc}</span></div>'
-            f'<div class="nq">“{esc(short_quote(it["quote"], 90))}”</div>{fix}{b}</div>'
+            f'<div class="nq">“{wrap_spans(quote, unbroken_limits(quote))}”</div>'
+            f'<div class="nf"><b>{esc(t["wb_fix"])}:</b> {fix}</div></div>'
         )
 
-    o = st["original"]
-    sp = st["stripped"]
-    tr = st["still-ai"]
-    cl = st["clean"]
-    vf = st["verify"]
-    o_def = next(i for i in o["items"] if i["kind"] == "defect")
-    o_sug = next(i for i in o["items"] if i["kind"] == "suggestion")
+    notes = "".join(note(item) for item in original["items"])
     rail = (
         '<div class="rail">'
-        + summary(o["counts"]["defects"], o["counts"]["suggestions"], 0, T_STRIPPED)
-        + summary(sp["counts"]["defects"], sp["counts"]["suggestions"], T_STRIPPED, T_TRAP)
-        + summary(tr["counts"]["defects"], tr["counts"]["suggestions"], T_TRAP, T_CLEAN)
-        + summary(cl["counts"]["defects"], cl["counts"]["suggestions"], T_CLEAN, None)
+        + summary(original["counts"]["defects"], original["counts"]["suggestions"], 0, T_AFTER)
+        + summary(clean["counts"]["defects"], clean["counts"]["suggestions"], T_AFTER, None)
         + '<div class="abs" style="left:0;right:0;top:52px">'
-        f'<div data-gone="0,{T_STRIPPED:.2f}" data-show="0.7" data-fade="0">{note(o_def, t["wb_strip"], "btn-strip", T_CLICK_STRIP)}{note(o_sug)}</div>'
-        f'<div data-gone="{T_STRIPPED:.2f},{T_TRAP:.2f}">{note(sp["items"][0], t["wb_apply"])}</div>'
-        f'<div data-gone="{T_TRAP:.2f},{T_CLEAN:.2f}" data-show="{T_TRAP + 0.3:.2f}" data-fade="0">{note(tr["items"][0], t["wb_review"])}</div>'
-        f'<div data-gone="{T_CLEAN:.2f},{T_DIFF:.2f}"><div class="okbox"><b class="c-green">✓</b> {esc(t["wb_none"])}</div></div>'
-        f'<div data-gone="{T_DIFF:.2f},"><div class="okbox" data-show="{T_DIFF + 0.3:.2f}" data-fade="0">'
+        f'<div data-gone="0,{T_AFTER}" data-show="0.45" data-fade="0">{notes}</div>'
+        f'<div class="okbox" data-gone="{T_AFTER}," data-show="{T_AFTER + 0.4:.2f}" data-fade="0">'
         f'<div class="label" style="margin-bottom:6px">{esc(t["facts_kept"])}</div>'
-        f'<div class="chiprow"><span class="chip green mono">{esc(keep[0])}</span><span class="chip green mono">{esc(keep[1])}</span></div>'
-        f'<div class="mono"><span class="c-mut">$ </span>{esc(vf["command"])}</div>'
-        f'<div class="mono">{colorize(vf["stdoutLines"][0])}</div></div></div>'
-        "</div></div>"
+        f'<div class="kept">{esc(keep[0])}</div><div class="kept">{esc(keep[1])}</div>'
+        "</div></div></div>"
     )
     head = (
         '<div class="wb-head"><div style="display:flex;align-items:center">'
@@ -1510,26 +1427,17 @@ def scene_workbench_live(cap: Captures, lang: str):
         f'fill="{INK}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>'
     )
     js = (
-        f"window.__clicks=[{T_CLICK_STRIP},{T_CLICK_TRAP},{T_CLICK_CLEAN},{T_CLICK_DIFF}];"
+        f"window.__clicks=[{T_CLICK}];"
         + r"""
 window.__setup = function () {
-  const pos = (sel, fx, fy) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
-  const strip = pos('#btn-strip', 0.45, 0.6);
-  const tabs = [...document.querySelectorAll('.gbar .tab')].map((el) => { const r = el.getBoundingClientRect(); return [r.left + r.width * 0.5, r.top + r.height * 0.6]; });
-  const c = window.__clicks;
-  window.__clickPts = [strip, tabs[1], tabs[2], tabs[3]];
+  const tab = document.querySelector('.gbar .tab:last-child').getBoundingClientRect();
+  const x = tab.left + tab.width * 0.55, y = tab.top + tab.height * 0.8;
+  const click = window.__clicks[0];
+  window.__clickAt = () => [x, y];
   window.__cursor = [
-    [0, 640, 470], [c[0] - 0.8, 640, 470], [c[0], strip[0], strip[1]],
-    [c[1] - 0.7, strip[0], strip[1]], [c[1], tabs[1][0], tabs[1][1]],
-    [c[2] - 0.6, tabs[1][0], tabs[1][1]], [c[2], tabs[2][0], tabs[2][1]],
-    [c[3] - 0.6, tabs[2][0], tabs[2][1]], [c[3], tabs[3][0], tabs[3][1]],
-    [c[3] + 0.9, tabs[3][0], tabs[3][1]], [c[3] + 1.7, 600, 540],
+    [0, 640, 470], [click - 0.8, 640, 470], [click, x, y],
+    [click + 0.4, x, y], [click + 1.2, 600, 500],
   ];
-  window.__clickAt = function (t) {
-    let p = window.__clickPts[0];
-    c.forEach((ct, i) => { if (t >= ct) p = window.__clickPts[i]; });
-    return p;
-  };
 };
 """
     )

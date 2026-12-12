@@ -25,10 +25,10 @@ Strip the performance away and say what the tool actually does:
 ```text
 After (plain, direct):
 Check for AI slop
-Paste a draft to spot filler and compare edits with the original. The free check runs in your browser without a login or upload.
+Check an email or report for filler before you send it. dislop also flags empty links on web pages and crowded slides. Free in your browser, with no login or upload.
 ```
 
-Introduce dislop as an AI slop checker. Show a phrase the reader can cut and a detail the edit should keep. Use empty links and stray chat replies as examples of specific defects. A style check cannot establish authorship.
+Introduce dislop as an AI slop checker for work people are about to send or publish. Show one issue in context, such as text shrunk to fit a slide. In a writing example, point out what the edit should keep. Use empty links and stray chat replies as examples of specific defects. A style check cannot establish authorship.
 
 ---
 
@@ -40,7 +40,7 @@ We aim for the plain clarity of **ASD-STE100** (Simplified Technical English) in
 2. **Use the same plain word for the same thing.** Do not rotate synonyms to sound lively. Stick to plain Dual-Track labels across the whole product: `Defect`, `Suggestion`, `passed`, `rejected`, `Awesome list`.
 3. **Cut every pull-quote closer and roleplay metaphor.** If a line sounds like a poster slogan or a costumed persona (`Pass for press`, `the pen stays in your hand`, `the sheet is set by machine`), delete it or rewrite it flat.
 4. **Start with something concrete.** Open with an actual draft, file, number, or command instead of throat-clearing background.
-5. **State limits plainly.** Unreadable archives and unshipped work (like code AST linting) are marked as skipped or not built yet.
+5. **Describe the checks a person can run.** If part of a file is unreadable, identify the affected pages in the results and tell the reader how to retry.
 6. **Keep English and Chinese independent on one domain, never mixed.** `dislop.com` stays on a single domain: `/` serves native English (`x-default`), `/zh/` serves native Chinese, and legacy `/en/*` paths return a `301` redirect. Respect the language in a shared URL. Switch languages through a visible link or an explicit `?lang=en` or `?lang=zh` query. Chinese and English materials are authored separately for their own audiences—separate copy, examples, banners, and single-language social accounts or posts (`@dislop_ai` publishes exclusively in English), never word-for-word translations and never mixed inside one page or post. Keep internal architecture tier codes, academic jargon, research shorthand, and internal principle labels such as `Agent-first` inside internal specs (`PRODUCT.md`, `AGENTS.md`), never in public copy.
 
 ### Copy Table

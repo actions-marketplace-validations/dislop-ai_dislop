@@ -9,7 +9,7 @@ version: 1.3.8
 
 > AI slop 指用 AI 生成的低质量内容，常常成批发布。比如一篇号称列出末班车时间的乘车攻略，通篇都在夸交通便利，却没写几点发车。读者能看出它缺了什么，单凭文风判断不了谁写的。
 
-[在工作台试查一份报告](https://dislop.com/zh/#try=unfilled-placeholder)。两版改稿都没触发规则，其中一版却凭空多了个好消息。
+[在工作台试查一份报告](https://dislop.com/zh/#try=unfilled-placeholder)。看看工作台标出了哪项没填的数据。
 
 ## 1. “AI 味”和低质量有什么区别
 
@@ -29,17 +29,17 @@ version: 1.3.8
 
 下面的导出说明里，工作区超过 500,000 行时，导出 CSV 最长要 12 分钟。把“最长”删掉，就像每次都得等足 12 分钟。把行数限制删掉，又会让人以为所有工作区都适用。
 
-[![对照两版导出说明，确认最长 12 分钟的限制仍然只适用于超过 500,000 行的工作区。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4)
+[![对照修改前后的导出说明，确认最长 12 分钟的限制仍然只适用于超过 500,000 行的工作区。](https://dislop.com/assets/demos/workbench-live-zh-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-zh-v3.mp4)
 
 ## 3. 在工作台试查一份缺了数字的报告
 
-[打开 dislop 工作台里的示例](https://dislop.com/zh/#try=unfilled-placeholder)。原稿写了第三季度清分覆盖 14 条通道，延迟数据却还没填。工作台会把这个空缺标为硬伤。
+[打开 dislop 工作台里的示例](https://dislop.com/zh/#try=unfilled-placeholder)。先看通道数量，再看延迟数据。
 
-点“改过头”，结果显示“未命中规则”。空缺消失了，句子却变成了“第三季度清分在 14 条通道上表现大幅提升”。原稿里没有能证明表现提升的数据。
+看“改前”。第三季度清分覆盖 14 条通道，p95 延迟却还没填。工作台会标出这处硬伤。
 
-再点“改后”，仍然没有命中规则。这版保留了 14 条通道，明说延迟数据暂缺。读者知道报告还缺什么，可以去找原始记录。
+再看“改后”。这版保留了 14 条通道，写明“p95 延迟数据暂缺”。这处硬伤消失了。要判断延迟有没有降低，还得去查原始测量记录。
 
-要[检查自己的稿子](https://dislop.com/zh/#workbench)，选“我的草稿”，粘贴一段文字即可。浏览器本地检查免费，无需登录，不上传稿件。改完请对照原稿复核。
+要[检查自己的稿子](https://dislop.com/zh/#workbench)，选“我的材料”，粘贴一段文字即可。浏览器本地检查免费，无需登录，不上传稿件。改完请对照原稿复核。
 
 ## 4. 研究能说明什么
 

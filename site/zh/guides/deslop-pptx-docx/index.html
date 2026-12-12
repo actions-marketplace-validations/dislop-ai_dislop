@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>在本机检查 Word、PPT 和 PDF 文件 — dislop</title>
-  <meta name="description" content="查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。">
+  <meta name="description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/guides/deslop-pptx-docx/">
   <meta property="og:title" content="在本机检查 Word、PPT 和 PDF 文件 — dislop">
-  <meta property="og:description" content="查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。">
+  <meta property="og:description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="在本机检查 Word、PPT 和 PDF 文件 — dislop">
-  <meta name="twitter:description" content="查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。">
+  <meta name="twitter:description" content="找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/zh/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/deslop-pptx-docx/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/zh/guides/deslop-pptx-docx/",
       "url": "https://dislop.com/zh/guides/deslop-pptx-docx/",
       "headline": "在本机检查 Word、PPT 和 PDF 文件",
-      "description": "查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。",
+      "description": "找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -168,6 +168,7 @@
           <div class="article-prose">
 <h2 id="workbench-check"><span id="1-办公交付最常踩中的-7-个结构问题">1. 在浏览器里试查一份文件</span></h2>
 <p>在<a href="../../../zh/#workbench">工作台</a>选择“打开文件”。可以先在 Word 正文里用纯文本粘贴 <code>**留存率**</code>，保存为 <code>.docx</code>。本地检查会标出星号。删掉星号，再用 Word 的加粗功能设置格式。</p>
+<p>工作台也会检查 PPT 表格里的文字。比如一张报价表里还留着 <code>[TODO]</code>，批注会标出所在页。若幻灯片引用的图表文件缺失，请在 PowerPoint 中重新插入图表。</p>
 <p>检查 PPT 时，留意 PowerPoint 有没有为了把字塞进文本框而缩小字号。<code>normAutofit</code> 记录的缩放比例低于 80% 时，建议用放映模式看一遍。视频里的正文缩到了原字号的 68%，把部分数据移到下一页后就能恢复原字号。</p>
 <figure class="guide-demo" data-demo-card="deck-office">
           <div class="demo-media">
@@ -254,7 +255,7 @@
           <span style="flex:1 1 220px;font-size:0.84rem;">把 <code>.pptx</code>、<code>.docx</code> 或 <code>.pdf</code> 文件直接拖进工作台，就能在浏览器里检查。</span>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[在本机检查 Word、PPT 和 PDF 文件](https://dislop.com/zh/guides/deslop-pptx-docx/) — 查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">复制引用（PR / 群聊）</button><code id="share-cite-payload" hidden>[在本机检查 Word、PPT 和 PDF 文件](https://dislop.com/zh/guides/deslop-pptx-docx/) — 找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">投稿翻车样本</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">GitHub 收藏 ★</a>
         </div>

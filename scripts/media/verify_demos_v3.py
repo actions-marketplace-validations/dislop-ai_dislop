@@ -50,8 +50,8 @@ GIF_MAX_BY_SLUG = {"multimodal-tour": 240 * 1024}
 SOCIAL_PREVIEW = ROOT / "assets" / "social-preview.png"
 SOCIAL_PREVIEW_MAX = 500 * 1024
 SCOPE = {
-    "en": "Docs · Web UI · PDF · DOCX · PPTX  ·  Offline CLI · MCP · Agent Plugins",
-    "zh": "文档 · 网页 · PDF · Word · PPT  ·  本地 CLI · MCP · Agent 插件",
+    "en": "Email · Reports · Web pages · Slides · PDFs · Images",
+    "zh": "邮件 · 报告 · 网页 · PPT · PDF · 图片",
 }
 FINAL_HOLD_MS = 1800
 PAPER = R.hex_rgb(R.PAPER)

@@ -3,7 +3,7 @@ slug: "deslop-pptx-docx"
 lang: "zh"
 title: "在本机检查 Word、PPT 和 PDF 文件"
 navTitle: "PPT 与 Word 去模板味"
-description: "查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。"
+description: "找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。"
 summary: "修改前先保留原稿。可以在网页工作台打开文件，也可以用已安装的命令行工具加 `--no-llm` 检查。遇到读不出文字的页面，记得打开原件逐页核对。"
 category: "办公文档与演示"
 published: "2026-11-23"
@@ -25,6 +25,8 @@ faqs:
 ## 1. 在浏览器里试查一份文件
 
 在[工作台](https://dislop.com/zh/#workbench)选择“打开文件”。可以先在 Word 正文里用纯文本粘贴 `**留存率**`，保存为 `.docx`。本地检查会标出星号。删掉星号，再用 Word 的加粗功能设置格式。
+
+工作台也会检查 PPT 表格里的文字。比如一张报价表里还留着 `[TODO]`，批注会标出所在页。若幻灯片引用的图表文件缺失，请在 PowerPoint 中重新插入图表。
 
 检查 PPT 时，留意 PowerPoint 有没有为了把字塞进文本框而缩小字号。`normAutofit` 记录的缩放比例低于 80% 时，建议用放映模式看一遍。视频里的正文缩到了原字号的 68%，把部分数据移到下一页后就能恢复原字号。
 

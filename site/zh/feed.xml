@@ -28,7 +28,7 @@
     <link href="https://dislop.com/zh/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/zh/guides/deslop-pptx-docx/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>查找 Word 里的 Markdown 星号和 PPT 自动缩字，弄清扫描版 PDF 为什么返回 0，再对照原稿核对改动的数字。</summary>
+    <summary>找出 Word 里多余的星号、PPT 表格里没填的占位符。检查字号，按页核对导出的 PDF。</summary>
   </entry>
   <entry>
     <title>修好 AI 生成网页里打不开的报告链接</title>
@@ -49,13 +49,13 @@
     <link href="https://dislop.com/zh/guides/remove-ai-slop-writing/"/>
     <id>https://dislop.com/zh/guides/remove-ai-slop-writing/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>对照一份导出说明，试着删掉“值得注意的是”，看看漏掉时间上限和重试条件会有什么后果，再用 dislop 在本机检查改稿。</summary>
+    <summary>删掉导出说明里的“值得注意的是”，再用 dislop 在本机核对改前改后的时间上限和重试条件。</summary>
   </entry>
   <entry>
     <title>AI slop 是什么？低质 AI 内容和“AI 味”的区别</title>
     <link href="https://dislop.com/zh/guides/what-is-ai-slop/"/>
     <id>https://dislop.com/zh/guides/what-is-ai-slop/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>AI slop 指用 AI 生成的低质量内容。用一份少了关键数字的报告试查，看看为什么两版改稿都没触发规则，却只有一版说清了事实。</summary>
+    <summary>AI slop 指用 AI 生成的低质量内容。用一份报告试查，看看改稿怎样保留已有的数字，说清还缺哪项数据。</summary>
   </entry>
 </feed>

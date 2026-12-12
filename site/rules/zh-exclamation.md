@@ -28,6 +28,5 @@ family: punctuation/exclamation
 
 ```text
 bad:  太棒了！新版工具帮你彻底告别繁琐的人工排查！
-trap: 别再手查了！立刻开启自动化新体验！
 good: 新版工具能减少繁琐的人工排查。
 ```

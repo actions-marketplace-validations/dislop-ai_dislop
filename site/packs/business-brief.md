@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.
-trap: CSV exports aren't instant — they're built for precision, taking up to 12 minutes.
 good: CSV exports take up to 12 minutes for workspaces above 500,000 rows.
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [en-throat-clearing-opener.md](../rules/en-throat-clearing-opener.m
 
 ```text
 bad:  Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.
-trap: This isn't indexing. It's instant recall across 40 million rows.
 good: Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.
 ```
 
@@ -60,7 +58,6 @@ Atomic card: [en-cliche-lexicon.md](../rules/en-cliche-lexicon.md)
 
 ```text
 bad:  值得注意的是，本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，将首响时间压缩至 45 秒内。
-trap: 这不是一次工单改造，而是客服体验的底气：首响压缩至 45 秒内。
 good: 本次改造按问题紧急度拆分工单队列，一线客服首次响应时间压缩至 45 秒内。
 ```
 
@@ -77,7 +74,6 @@ Atomic card: [zh-bureaucratic-padding.md](../rules/zh-bureaucratic-padding.md)
 
 ```text
 bad:  这不是一款简单的文档检查工具，而是交付质量的底气。
-trap: 工具已至。底气自生。交付无忧。
 good: `dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。
 ```
 
@@ -94,7 +90,6 @@ Atomic card: [negation-pivot-frame.md](../rules/negation-pivot-frame.md)
 
 ```text
 bad:  Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.
-trap: Offline sync isn't a fallback — it's field resilience for 120 photos.
 good: When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.
 ```
 
@@ -111,7 +106,6 @@ Atomic card: [staccato-slogan-run.md](../rules/staccato-slogan-run.md)
 
 ```text
 bad:  新版网关具备精准高效、安全可靠、灵活易用的特性，单节点支持 8,000 QPS。
-trap: 新版网关不是简单升级，而是 8,000 QPS 的性能飞跃。
 good: 新版网关单节点支持 8,000 QPS。
 ```
 
@@ -129,7 +123,6 @@ Atomic card: [zh-four-char-triad.md](../rules/zh-four-char-triad.md)
 ```text
 bad:  Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.
 Draft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.
-trap: Everyone knows most enterprise decks fail basic accessibility checks.
 good: In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.
 ```
 
@@ -149,7 +142,6 @@ bad:  - **Speed**: Checks files locally.
 - **Privacy**: Keeps files on your machine.
 - **Rules**: Loads rules from JSON files.
 - **Results**: Prints line numbers.
-trap: Speed. Privacy. Modularity. Clarity.
 good: The checker loads rules from JSON files and prints line numbers for each match. Your files stay on your machine.
 ```
 
@@ -166,7 +158,6 @@ Atomic card: [bold-lead-list-wall.md](../rules/bold-lead-list-wall.md)
 
 ```text
 bad:  本次客服系统按工单紧急度拆成 3 级队列，旨在有效推动跨部门协同效率，持续优化客户交互体验，并进一步助力业务团队实现精细化运营，最终显著提升整体服务质量，首响时间从 110 秒降到 42 秒。
-trap: 客服系统升级不是功能叠加，而是首响从 110 秒降到 42 秒的服务跃升。
 good: 本次客服系统按工单紧急度拆成 3 级队列，平均首响时间从 110 秒降到 42 秒。
 ```
 
@@ -183,7 +174,6 @@ Atomic card: [cooccurrence-slop-cluster.md](../rules/cooccurrence-slop-cluster.m
 
 ```text
 bad:  前端把表单校验前置到输入时；后端将异步任务拆进独立队列；监控台实时追踪每笔超时请求。
-trap: 校验前置。任务异步。超时可追。
 good: 前端在输入时先做字段校验，后端把异步任务放进独立队列，监控台则负责追踪每笔超时请求。
 ```
 
@@ -200,7 +190,6 @@ Atomic card: [semicolon-tricolon.md](../rules/semicolon-tricolon.md)
 
 ```text
 bad:  Why do internal dashboards collect dust after launch? Because they show vanity totals instead of next actions. The result? Teams export CSVs every Monday.
-trap: Dashboards fail. Numbers pile up. Teams export CSVs.
 good: Internal dashboards go unused when they show vanity totals without next actions, so teams end up exporting CSVs every Monday.
 ```
 
@@ -217,7 +206,6 @@ Atomic card: [rhetorical-qa-cadence.md](../rules/rhetorical-qa-cadence.md)
 
 ```text
 bad:  通过建立健全跨部门的常态化沟通协调机制，进一步明确每周二评审与每周五发版两个关键节点，持续优化内部评审流程的各个环节，切实加强各类文档的沉淀与管理工作，不断完善核心接口的超时预警体系，同步推进自动化检查的全面落地，我们最终让整个团队的交付过程变得更加平稳可控。
-trap: 建机制。明节点。优评审。强沉淀。
 good: 我们固定了周二评审和周五发版两个节点，并补齐了接口超时预警和自动化检查，交付过程稳定多了。
 ```
 
@@ -234,7 +222,6 @@ Atomic card: [comma-chain-runon.md](../rules/comma-chain-runon.md)
 
 ```text
 bad:  随着人工智能技术的飞速发展，研发团队正面临效率变革。此外，我们在 11 月把 PR 静态检查接入了 CI。与此同时，配置错误提前被拦了下来。不仅如此，下周还会覆盖剩余 4 个仓库。展望未来，主动拥抱变化的团队必将赢得先机。
-trap: 时代变了。工具变了。协作也在变。
 good: 11 月我们把 PR 静态检查接入了 CI，配置错误会在合并前被拦下，下周计划覆盖剩余 4 个仓库。
 ```
 
@@ -255,7 +242,6 @@ bad:  在数据采集方面，系统接入了业务日志。
 在模型训练方面，团队定期更新权重。
 
 在结果应用方面，业务方通过看板查看波动。
-trap: 采数据。训模型。看看板。
 good: 系统接入业务日志后，团队定期更新模型权重，业务方直接在看板里查看指标波动。
 ```
 
@@ -272,7 +258,6 @@ Atomic card: [template-skeleton-echo.md](../rules/template-skeleton-echo.md)
 
 ```text
 bad:  该方案注重用户体验的全面改善。系统架构保持了良好的扩展能力。团队协作形成了清晰的责任分工。日常运维建立了规范的处理流程。产品迭代围绕核心需求稳步推进。业务指标呈现出健康的增长态势。
-trap: 体验改善。架构扩展。分工清晰。运维规范。
 good: 本段暂未提供具体指标、改动文件或责任人，请先删去概括句，再由作者补入实测数据和变更项。
 ```
 
@@ -290,7 +275,6 @@ Atomic card: [low-burstiness-vapor.md](../rules/low-burstiness-vapor.md)
 ```text
 bad:  发布脚本：合入前运行单测与类型检查，任一失败即以非零状态码退出，并保留上一次构建产物用于回滚。
 发布说明草稿：本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。
-trap: 这不只是发布脚本，而是零缺陷交付的工程铁律。
 good: 发布脚本在合入前运行单测与类型检查；任一失败直接退出非零状态码，并保留前一次构建产物用于回滚。
 ```
 
@@ -307,7 +291,6 @@ Atomic card: [zh-dev-jargon.md](../rules/zh-dev-jargon.md)
 
 ```text
 bad:  太棒了！新版工具帮你彻底告别繁琐的人工排查！
-trap: 别再手查了！立刻开启自动化新体验！
 good: 新版工具能减少繁琐的人工排查。
 ```
 
@@ -324,7 +307,6 @@ Atomic card: [zh-exclamation.md](../rules/zh-exclamation.md)
 
 ```text
 bad:  我们在周一完成双集群流量切分后观察到 orders-worker-service-cluster-01 核心交易接口延迟上升三毫秒但考虑到异步日志落盘能够避免主线程在高峰期被磁盘刷写操作阻塞并且可在节点异常重启后完整保留上下文追踪链路以便值班同学快速排查请求参数与调用栈因此决定保留当前配置并在周四晚低峰期继续观察四十八小时以确认内存缓冲池没有缓慢泄漏或堆积风险。
-trap: 切双集群。延迟微升。观察两天。
 good: 周一完成双集群切分后延迟升了 3ms，但异步落盘可防阻塞并保链路。团队周四再复查 48 小时内存占用。
 ```
 
@@ -342,7 +324,6 @@ Atomic card: [zh-mega-sentence.md](../rules/zh-mega-sentence.md)
 ```text
 bad:  CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.
 Draft: Switching to the updated triage workflow boosts team efficiency by up to 45%.
-trap: Teams work smarter. Triage moves faster. Quality soars.
 good: Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.
 ```
 

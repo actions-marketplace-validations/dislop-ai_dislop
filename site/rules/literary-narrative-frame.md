@@ -29,6 +29,5 @@ family: structure/narrative-frame
 
 ```text
 bad:  In an era defined by relentless notifications, the street stays quiet before seven except for the milk truck. Moving forward, protecting small pockets of stillness remains essential for living with intention.
-trap: Notifications beep. Milk truck passes. Stillness stays.
 good: Before seven the street stays quiet except for the milk truck.
 ```

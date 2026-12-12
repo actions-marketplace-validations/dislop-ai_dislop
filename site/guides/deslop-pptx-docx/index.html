@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Check Word, PowerPoint and PDF files locally — dislop</title>
-  <meta name="description" content="Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.">
+  <meta name="description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/guides/deslop-pptx-docx/">
   <meta property="og:title" content="Check Word, PowerPoint and PDF files locally — dislop">
-  <meta property="og:description" content="Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.">
+  <meta property="og:description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="Check Word, PowerPoint and PDF files locally — dislop">
-  <meta name="twitter:description" content="Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.">
+  <meta name="twitter:description" content="Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/guides/deslop-pptx-docx/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/guides/deslop-pptx-docx/">
@@ -40,7 +40,7 @@
       "@id": "https://dislop.com/guides/deslop-pptx-docx/",
       "url": "https://dislop.com/guides/deslop-pptx-docx/",
       "headline": "Check Word, PowerPoint and PDF files locally",
-      "description": "Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.",
+      "description": "Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
       "dateModified": "2026-12-12",
@@ -168,6 +168,7 @@
           <div class="article-prose">
 <h2 id="workbench-check"><span id="1-seven-structural-defects-in-ai-office-files">1. Check one document in your browser</span></h2>
 <p>Choose “Open file” in the <a href="../../#workbench">workbench</a>. To try it in Word, paste <code>**Retention**</code> as plain text into a paragraph and save a <code>.docx</code>. The local check flags the asterisks. Delete them and use Word’s Bold command.</p>
+<p>The workbench also checks text in PowerPoint tables. If a price list still contains <code>[TODO]</code>, the note gives the slide number. If the slide refers to a missing chart file, reinsert the chart in PowerPoint.</p>
 <p>In PowerPoint, look for text that shrank to fit its box. When <code>normAutofit</code> records a scale below 80%, check the slide in presentation mode. In the video, the text shrank to 68%. Moving some figures to a second slide restored the original size.</p>
 <figure class="guide-demo" data-demo-card="deck-office">
           <div class="demo-media">
@@ -254,7 +255,7 @@
           <span style="flex:1 1 220px;font-size:0.84rem;">Drop a <code>.pptx</code>, <code>.docx</code> or <code>.pdf</code> file onto the workbench to check it in your browser.</span>
         </div><!-- /guide-cta-bar -->
 <div class="share-action-bar">
-          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Check Word, PowerPoint and PDF files locally](https://dislop.com/guides/deslop-pptx-docx/) — Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.</code>
+          <button type="button" class="ctrl-btn" data-copy-target="share-cite-payload">Copy PR / chat citation</button><code id="share-cite-payload" hidden>[Check Word, PowerPoint and PDF files locally](https://dislop.com/guides/deslop-pptx-docx/) — Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.</code>
           <a class="ctrl-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/dislop-ai/dislop/issues/new?template=slop_sample.yml" target="_blank" rel="noopener">Submit slop sample</a>
           <a class="share-gh-link" href="https://github.com/dislop-ai/dislop" target="_blank" rel="noopener">Star on GitHub ★</a>
         </div>

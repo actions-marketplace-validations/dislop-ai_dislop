@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.
-trap: Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.
 good: Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [slide-word-wall.md](../rules/slide-word-wall.md)
 
 ```text
 bad:  Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.
-trap: Slide wraps 9 bullets into 9 tiny pill badges.
 good: Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.
 ```
 
@@ -60,7 +58,6 @@ Atomic card: [slide-bullet-overload.md](../rules/slide-bullet-overload.md)
 
 ```text
 bad:  <a:normAutofit fontScale="62500" lnSpcReduction="20000"/> on body placeholder
-trap: Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.
 good: <a:noAutofit/> on the body placeholder, with the copy trimmed so it fits at full size and full line spacing
 ```
 
@@ -77,7 +74,6 @@ Atomic card: [slide-autofit-shrink.md](../rules/slide-autofit-shrink.md)
 
 ```text
 bad:  Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)
-trap: Title: 'Mobile Safari accounts for 38% of all abandoned carts'
 good: Title: 'Shoppers abandoned 38% of carts on mobile Safari'
 ```
 
@@ -94,7 +90,6 @@ Atomic card: [slide-weak-topic-title.md](../rules/slide-weak-topic-title.md)
 
 ```text
 bad:  <h1 class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
-trap: <h1 class="bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent">Release Notes v2.4</h1>
 good: <h1 class="page-title">Release Notes v2.4</h1>
 ```
 
@@ -111,7 +106,6 @@ Atomic card: [ui-ai-gradient.md](../rules/ui-ai-gradient.md)
 
 ```text
 bad:  <div class="card"><span class="rounded-full px-2">Active</span><span class="rounded-full px-2">v2.4</span><span class="rounded-full px-2">US-West</span><span class="rounded-full px-2">SOC2</span><span class="rounded-full px-2">Fast</span><span class="rounded-full px-2">AI</span><span class="rounded-full px-2">Pro</span><span class="rounded-full px-2">Verified</span></div>
-trap: <div class="card"><span class="rounded-md">✅ Active</span><span class="rounded-md">🌎 US-West</span><span class="rounded-md">🔒 SOC2</span><span class="rounded-md">⚡ Fast</span></div>
 good: <div class="card"><p class="meta">v2.4 · US-West · SOC2</p><span class="status">Active</span></div>
 ```
 
@@ -128,7 +122,6 @@ Atomic card: [ui-pill-soup.md](../rules/ui-pill-soup.md)
 
 ```text
 bad:  <div class="border rounded-xl p-6"><div class="border rounded-lg p-4"><div class="border rounded-md p-3">99.98% uptime</div></div></div>
-trap: <div class="shadow-xl rounded-2xl p-6"><div class="shadow-md rounded-xl p-4"><div class="bg-slate-900 rounded-lg p-3">99.98% uptime</div></div></div>
 good: <section class="metric-row"><span>Uptime</span><strong>99.98%</strong></section>
 ```
 
@@ -145,7 +138,6 @@ Atomic card: [ui-box-in-box.md](../rules/ui-box-in-box.md)
 
 ```text
 bad:  <span class="eyebrow">AI-Powered · Zero Hallucination</span><h2>Check Markdown, HTML, DOCX and PPTX files</h2>
-trap: <span class="eyebrow">Built for Craft · Pure Signal</span><h2>Document Checker</h2>
 good: <h2>Check Markdown, HTML, DOCX and PPTX files</h2>
 ```
 
@@ -162,7 +154,6 @@ Atomic card: [ui-prompt-echo-badge.md](../rules/ui-prompt-echo-badge.md)
 
 ```text
 bad:  <div class="blur-3xl rounded-full bg-purple-500/30"></div><button class="shadow-indigo-500/50">Launch</button>
-trap: <div class="blur-3xl rounded-full bg-amber-500/20"></div><button class="shadow-teal-500/50">Launch</button>
 good: <section class="surface-sheet border"><button class="btn-primary">Launch</button></section>
 ```
 
@@ -179,7 +170,6 @@ Atomic card: [ui-glow-blob-chrome.md](../rules/ui-glow-blob-chrome.md)
 
 ```text
 bad:  <h3>🚀 Fast</h3><h3>⚡ Sync</h3><h3>🛡️ Safe</h3>
-trap: <h3>🌟 Fast</h3><h3>💎 Sync</h3><h3>🎯 Safe</h3>
 good: <h3>Fast</h3><h3>Sync</h3><h3>Safe</h3>
 ```
 
@@ -196,7 +186,6 @@ Atomic card: [ui-emoji-icon-chrome.md](../rules/ui-emoji-icon-chrome.md)
 
 ```text
 bad:  <div class="rounded-xl w-10 h-10 bg-indigo-50">A</div><h3>Check a file</h3><div class="rounded-xl w-10 h-10 bg-purple-50">B</div><h3>Review edits</h3><div class="rounded-xl w-10 h-10 bg-pink-50">C</div><h3>Verify changes</h3>
-trap: <div><span>01</span><h3>Speed</h3><span>02</span><h3>Scale</h3><span>03</span><h3>Trust</h3></div>
 good: <ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>
 ```
 
@@ -213,7 +202,6 @@ Atomic card: [ui-template-card-grid.md](../rules/ui-template-card-grid.md)
 
 ```text
 bad:  <svg width="640" height="360"><text x="40" y="50">Step 1</text><text x="42" y="52">Step 2</text></svg>
-trap: <svg viewBox="0 0 640 360" width="640" height="360"><defs><linearGradient id="u1"/><linearGradient id="u2"/></defs><rect width="640" height="360"/></svg>
 good: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><text x="40" y="50">Step 1</text><text x="40" y="96">Step 2</text></svg>
 ```
 
@@ -230,7 +218,6 @@ Atomic card: [svg-layout-slop.md](../rules/svg-layout-slop.md)
 
 ```text
 bad:  PNG tEXt chunk `parameters`: `masterpiece, neon glow\nNegative prompt: blurry\nSteps: 28, Sampler: Euler a, CFG scale: 7`
-trap: Stripping legal C2PA / `trainedAlgorithmicMedia` provenance tags instead of inspecting or re-shooting the asset
 good: Clean PNG/JPEG export with raw prompt/node-graph chunks removed and natural photographic or editorial raster assets
 ```
 
@@ -247,7 +234,6 @@ Atomic card: [image-ai-workflow-residue.md](../rules/image-ai-workflow-residue.m
 
 ```text
 bad:  1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels
-trap: 1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients
 good: 1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent
 ```
 
@@ -264,7 +250,6 @@ Atomic card: [image-ai-palette-slop.md](../rules/image-ai-palette-slop.md)
 
 ```text
 bad:  4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators
-trap: 4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs
 good: 4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages
 ```
 

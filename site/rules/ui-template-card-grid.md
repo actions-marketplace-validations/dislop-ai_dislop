@@ -28,6 +28,5 @@ family: ui/slop-chrome
 
 ```text
 bad:  <div class="rounded-xl w-10 h-10 bg-indigo-50">A</div><h3>Check a file</h3><div class="rounded-xl w-10 h-10 bg-purple-50">B</div><h3>Review edits</h3><div class="rounded-xl w-10 h-10 bg-pink-50">C</div><h3>Verify changes</h3>
-trap: <div><span>01</span><h3>Speed</h3><span>02</span><h3>Scale</h3><span>03</span><h3>Trust</h3></div>
 good: <ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>
 ```

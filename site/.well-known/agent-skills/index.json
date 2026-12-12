@@ -13,42 +13,42 @@
         {
           "name": "work-docs",
           "url": "https://dislop.com/tools/references/work-docs.md",
-          "digest": "sha256:79f5e40f53e5cfb992716398008045977552d9b8e2386c5cdb9e4cf4172918e0"
+          "digest": "sha256:a7d2ff5f998078e4359827188e7014cdbea84709c78be0d54b98f91c46c2b0da"
         },
         {
           "name": "work-docs.zh-CN",
           "url": "https://dislop.com/tools/references/work-docs.zh-CN.md",
-          "digest": "sha256:cfc940fe964975e98ba3450db132fa82e57d028746e1b081d4d0f5391d0ce633"
+          "digest": "sha256:3e856e2d63f0dd2a246f6d192201de46771745de4456e8f4d0ffecea9d7c72fc"
         },
         {
           "name": "essay",
           "url": "https://dislop.com/tools/references/essay.md",
-          "digest": "sha256:39c559500091b311eb859d74aad25e882ab901e99c304fd0e805e095d9971d76"
+          "digest": "sha256:e2f89e2f2cf86b1143fb956dcd1678c5fd2a8acfb3f24ddb7b582da70dca1888"
         },
         {
           "name": "essay.zh-CN",
           "url": "https://dislop.com/tools/references/essay.zh-CN.md",
-          "digest": "sha256:c7094603d71292638fc76e16a9abccc80c0b2703d7690eb421abe7068bd46678"
+          "digest": "sha256:71d10ceb7e4247911a459eb4c9cfcaebebbb306922ef36e70940808df08b7735"
         },
         {
           "name": "office",
           "url": "https://dislop.com/tools/references/office.md",
-          "digest": "sha256:7fcda4a93cf4ea64b26c50b6cad53c16206e045a43f744782ed913da30e337cb"
+          "digest": "sha256:75d031ce820c82ed475cbeb5b8e813a41f139b2eeceebdd8bb52a05cabae7567"
         },
         {
           "name": "office.zh-CN",
           "url": "https://dislop.com/tools/references/office.zh-CN.md",
-          "digest": "sha256:53a3f54c647798fa7a2ad3cf09513d1857fec781adcdc9d0172994e982de7535"
+          "digest": "sha256:d262353e7eb3ba0cde43cbe208098046dea51cd7f66949c95feb9d444361b9f2"
         },
         {
           "name": "web-ui",
           "url": "https://dislop.com/tools/references/web-ui.md",
-          "digest": "sha256:876d478741546dfbfd6985a3497ca4381172bc3042465c6145677bad82b3e28f"
+          "digest": "sha256:2a3b55ff2fe90efa9a05c833cd3e0914cb5f6c4ee23c35116cfc5fc700024fb3"
         },
         {
           "name": "web-ui.zh-CN",
           "url": "https://dislop.com/tools/references/web-ui.zh-CN.md",
-          "digest": "sha256:75af32b11a39c9193db88c9171c4f614fd63fdd7126242c3b951db7c832c0b02"
+          "digest": "sha256:2c4fead82772146290d58e322d3a39ec1795f7bd9d21cbf79d31a37f88441df4"
         }
       ]
     },

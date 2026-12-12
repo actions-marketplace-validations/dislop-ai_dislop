@@ -62,11 +62,8 @@ async function decompressWithStream(format, slice, maxBytes = MAX_STREAM_UNCOMPR
   if (typeof DecompressionStream === "undefined") {
     throw new Error(`Browser DecompressionStream("${format}") is unavailable`);
   }
-  const ds = new DecompressionStream(format);
-  const writer = ds.writable.getWriter();
-  writer.write(slice);
-  writer.close();
-  const reader = ds.readable.getReader();
+  // A failed stream must have a single consumer for errors as well as data.
+  const reader = new Blob([slice]).stream().pipeThrough(new DecompressionStream(format)).getReader();
   const chunks = [];
   let total = 0;
   while (true) {
@@ -135,8 +132,10 @@ export async function readBrowserZipXmlEntries(arrayBuffer) {
   let totalUncompressed = 0;
   let ptr = cdOffset;
 
-  for (let i = 0; i < total && ptr + 46 <= cdOffset + cdSize; i += 1) {
-    if (readU32LE(bytes, ptr) !== 0x02014b50) break;
+  for (let i = 0; i < total; i += 1) {
+    if (ptr + 46 > cdOffset + cdSize || readU32LE(bytes, ptr) !== 0x02014b50) {
+      throw new Error("Truncated ZIP central directory");
+    }
     const method = readU16LE(bytes, ptr + 10);
     const compSize = readU32LE(bytes, ptr + 20);
     const uncompSize = readU32LE(bytes, ptr + 24);
@@ -146,8 +145,11 @@ export async function readBrowserZipXmlEntries(arrayBuffer) {
     const localOff = readU32LE(bytes, ptr + 42);
     const name = decodeUtf8(bytes, ptr + 46, ptr + 46 + nameLen);
     ptr += 46 + nameLen + extraLen + commentLen;
+    if (ptr > cdOffset + cdSize) throw new Error("Truncated ZIP central directory");
 
     if (!/\.(?:xml|rels)$/i.test(name)) continue;
+    // Keep unreadable parts in the index. A chart may exist even if its data cannot be decoded.
+    entries[name] = "";
     totalUncompressed += uncompSize;
     if (totalUncompressed > MAX_UNCOMPRESSED_BYTES) {
       throw new Error("OOXML uncompressed XML payload exceeds 120 MB safety ceiling");
@@ -770,6 +772,7 @@ function decodePdfHexWithFont(hexRaw, fontEntry) {
   if (fontEntry?.toUnicode && (fontEntry.toUnicode.map.size > 0 || (fontEntry.toUnicode.ranges?.length || 0) > 0)) {
     return decodeHexViaToUnicode(padded, fontEntry.toUnicode);
   }
+  if (fontEntry?.utf16) return decodeUtf16BeHex(padded);
   if (fontEntry?.differences && fontEntry.differences.size > 0) {
     let out = "";
     for (let i = 0; i + 1 < padded.length; i += 2) {
@@ -788,10 +791,10 @@ function decodePdfLiteralWithFont(raw, fontEntry) {
   if (bytesStr.length >= 4 && bytesStr.charCodeAt(0) === 0xfe && bytesStr.charCodeAt(1) === 0xff) {
     return decodePdfUnicodeLiteral(raw);
   }
-  if (fontEntry?.toUnicode && (fontEntry.toUnicode.map.size > 0 || (fontEntry.toUnicode.ranges?.length || 0) > 0)) {
+  if (fontEntry?.utf16 || fontEntry?.toUnicode) {
     let hex = "";
     for (let i = 0; i < bytesStr.length; i += 1) hex += (bytesStr.charCodeAt(i) & 0xff).toString(16).padStart(2, "0");
-    return decodeHexViaToUnicode(hex, fontEntry.toUnicode);
+    return fontEntry.toUnicode ? decodeHexViaToUnicode(hex, fontEntry.toUnicode) : decodeUtf16BeHex(hex);
   }
   if (fontEntry?.differences && fontEntry.differences.size > 0) {
     let out = "";
@@ -828,20 +831,71 @@ function parseMediaBoxRect(dictText) {
   const w = Math.abs(Number(m[3]) - Number(m[1]));
   const h = Math.abs(Number(m[4]) - Number(m[2]));
   if (!(w > 0 && h > 0)) return null;
-  return [w, h];
+  return [w, h, Math.min(+m[1], +m[3]), Math.min(+m[2], +m[4])];
 }
 
-async function decodeObjectStream(obj) {
-  if (!obj || !obj.streamBytes) return "";
-  let bytes = obj.streamBytes;
-  if (/\/FlateDecode\b/.test(obj.dictRaw)) {
-    try {
-      bytes = await inflateZlibBytes(bytes, MAX_STREAM_UNCOMPRESSED_BYTES);
-    } catch {
-      return "";
+// ReportLab and other PDF exporters wrap compressed streams in ASCII85.
+// Decode the filters in the declared order, bounding every intermediate buffer.
+function decodePdfAscii(bytes, hex) {
+  const group = hex ? 2 : 5;
+  const limit = Math.min(MAX_STREAM_UNCOMPRESSED_BYTES, hex ? Math.ceil(bytes.length / 2) : bytes.length * 4);
+  const out = new Uint8Array(limit);
+  let count = 0, value = 0, pos = 0;
+  const put = (byte) => {
+    if (pos >= limit) throw new Error("PDF stream exceeds output limit");
+    out[pos++] = byte;
+  };
+  const emit = () => {
+    if (hex) {
+      put(count === 1 ? value << 4 : value);
+    } else {
+      if (count < 2) throw new Error("Invalid ASCII85 tail");
+      for (let i = count; i < 5; i++) value = value * 85 + 84;
+      if (value > 0xffffffff) throw new Error("Invalid ASCII85 group");
+      for (let i = 0; i < count - 1; i++) put(value >>> (24 - 8 * i));
     }
+    count = value = 0;
+  };
+  for (let i = 0; i < bytes.length; i++) {
+    const c = bytes[i];
+    if (c <= 32) continue;
+    if (hex ? c === 62 : c === 126 && bytes[i + 1] === 62) break;
+    if (hex) {
+      const digit = parseInt(String.fromCharCode(c), 16);
+      if (!Number.isFinite(digit)) throw new Error("Invalid ASCIIHex digit");
+      value = value * 16 + digit;
+    } else if (c === 122 && count === 0) {
+      for (let k = 0; k < 4; k++) put(0);
+      continue;
+    } else {
+      if (c < 33 || c > 117) throw new Error("Invalid ASCII85 digit");
+      value = value * 85 + c - 33;
+    }
+    if (++count === group) emit();
   }
-  return decodeLatin1(bytes);
+  if (count) emit();
+  return out.subarray(0, pos);
+}
+
+async function decodeObjectStream(obj, pageState) {
+  let bytes = obj?.streamBytes;
+  if (!bytes) {
+    if (pageState) pageState.incomplete = true;
+    return "";
+  }
+  try {
+    const filters = obj.dictRaw.match(/\/Filter\s*(\[[^\]]*\]|\/\w+)/)?.[1] || "";
+    for (const [, name] of filters.matchAll(/\/(\w+)/g)) {
+      if (name === "FlateDecode" || name === "Fl") bytes = await inflateZlibBytes(bytes);
+      else if (name === "ASCII85Decode" || name === "A85") bytes = decodePdfAscii(bytes, false);
+      else if (name === "ASCIIHexDecode" || name === "AHx") bytes = decodePdfAscii(bytes, true);
+      else throw new Error("Unsupported PDF filter");
+    }
+    return decodeLatin1(bytes);
+  } catch {
+    if (pageState) pageState.incomplete = true;
+    return "";
+  }
 }
 
 async function extractPdfObjects(bytes) {
@@ -856,7 +910,7 @@ async function extractPdfObjects(bytes) {
     const endObjIdx = latin.indexOf("endobj", bodyStart);
     if (endObjIdx === -1) break;
 
-    const streamTagIdx = latin.slice(bodyStart, endObjIdx).indexOf("stream");
+    const streamTagIdx = latin.slice(bodyStart, endObjIdx).search(/\bstream(?=[\r\n])/);
     let dictPart = "";
     let streamBytes = null;
     let nextPos = endObjIdx + 6;
@@ -898,9 +952,7 @@ async function extractPdfObjects(bytes) {
     objRe.lastIndex = nextPos;
   }
 
-  let hasCompressedStreams = false;
   for (const obj of Array.from(objects.values())) {
-    if (obj.streamBytes && /\/FlateDecode\b/.test(obj.dictRaw)) hasCompressedStreams = true;
     if (!obj.streamBytes || !/\/Type\s*\/ObjStm\b/.test(obj.dictRaw)) continue;
     const nMatch = obj.dictRaw.match(/\/N\s+(\d+)/);
     const firstMatch = obj.dictRaw.match(/\/First\s+(\d+)/);
@@ -925,7 +977,7 @@ async function extractPdfObjects(bytes) {
       }
     }
   }
-  return { latin, objects, hasCompressedStreams };
+  return { latin, objects };
 }
 
 function collectRgbStopsFromDict(dictText, outColors) {
@@ -1054,20 +1106,17 @@ function stripInlineImagesLinear(streamText) {
   return { cleaned: out.join(""), imageCount };
 }
 
-function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
+function parseContentStream(streamText, fontMap, state) {
   const fontSizes = [];
   const rgbColors = [];
   let textOpCount = 0;
   const textParts = [];
   const { cleaned, imageCount: inlineImages } = stripInlineImagesLinear(streamText);
-  let imageCount = inlineImages;
 
   for (const m of cleaned.matchAll(/(?:^|[\s\]>])(0(?:\.\d+)?|1(?:\.0+)?|\.\d+)\s+(0(?:\.\d+)?|1(?:\.0+)?|\.\d+)\s+(0(?:\.\d+)?|1(?:\.0+)?|\.\d+)\s+(?:rg|RG)\b/g)) {
     rgbColors.push([Math.round(Number(m[1]) * 255), Math.round(Number(m[2]) * 255), Math.round(Number(m[3]) * 255)]);
   }
-  for (const m of cleaned.matchAll(/\/([A-Za-z0-9_+.-]+)\s+Do\b/g)) {
-    if (imageXObjNames.has(m[1])) imageCount += 1;
-  }
+  const draws = new Set();
 
   let i = 0;
   let currentLine = "";
@@ -1076,6 +1125,11 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
   let lastName = null;
   let curY = null;
   let tm = [1, 0, 0, 1, 0, 0];
+  // Only explicit, horizontal text origins in untransformed page coordinates.
+  // A missing MediaBox, clipping path or custom rendering mode makes this uncertain.
+  const [width, height, left, bottom] = state.mediaBox;
+  let simplePage = Number.isFinite(left);
+  let checkOrigin = false;
   let noArrayClose = false;
   const numStack = [];
   const mcStack = [];
@@ -1087,6 +1141,10 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
     currentLine = "";
   };
   const recordEffectiveFontSize = () => {
+    state.hasText = true;
+    if (!actualTextDepth && activeFont?.isCustomGlyph && !activeFont.utf16 && !activeFont.toUnicode && !activeFont.differences?.size) {
+      state.incomplete = true;
+    }
     if (!(rawFontSize > 0)) return;
     const scaleY = Math.hypot(tm[2], tm[3]);
     const eff = Math.abs(rawFontSize) * (scaleY > 0 ? scaleY : 1);
@@ -1095,7 +1153,16 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
   };
   const emitChunk = (str) => {
     if (!str) return;
-    if (str.trim()) textOpCount += 1;
+    if (str.trim()) {
+      textOpCount += 1;
+      if (simplePage && checkOrigin) {
+        const x = tm[4] - left, y = tm[5] - bottom;
+        if (x < -width * 0.02 || x > width * 1.02 || y < -height * 0.02 || y > height * 1.02) {
+          state.outsidePage = true;
+        }
+      }
+    }
+    checkOrigin = false;
     currentLine += str;
   };
 
@@ -1257,10 +1324,14 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
       numStack.push(Number(tok));
       if (numStack.length > 8) numStack.shift();
     } else {
+      if (tok === "Do" && lastName) draws.add(lastName);
+      if (tok === "cm" && numStack.slice(-6).join(" ") !== "1 0 0 1 0 0") simplePage = false;
+      if (tok === "W" || tok === "W*" || tok === "Tr" || tok === "Ts") simplePage = false;
       if (tok === "Tf") {
         activeFont = (lastName && fontMap.get(lastName)) || null;
         if (numStack.length >= 1) rawFontSize = Math.abs(numStack[numStack.length - 1]);
       } else if (tok === "BT") {
+        checkOrigin = false;
         curY = null;
         tm = [1, 0, 0, 1, 0, 0];
       } else if (tok === "ET") {
@@ -1271,6 +1342,7 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
       } else if (tok === "Td" || tok === "TD") {
         const tx = numStack.length >= 2 ? numStack[numStack.length - 2] : 0;
         const ty = numStack.length >= 2 ? numStack[numStack.length - 1] : 0;
+        checkOrigin = false;
         tm[4] += tx;
         tm[5] += ty;
         if (Math.abs(ty) > 2.0) flushLine();
@@ -1282,6 +1354,7 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
           if (curY !== null && Math.abs(f - curY) > 2.0) flushLine();
           curY = f;
           tm = vals;
+          checkOrigin = tm[0] > 0 && tm[1] === 0 && tm[2] === 0 && tm[3] > 0;
         }
       } else if (tok === "BMC" || tok === "BDC") {
         mcStack.push({ actualText: null, hasChildActual: false });
@@ -1297,9 +1370,8 @@ function parseContentStream(streamText, imageXObjNames, fontMap = new Map()) {
     i = endTok === i ? i + 1 : endTok;
   }
   flushLine();
-  if (fontSizes.length === 0 && rawFontSize > 0) recordEffectiveFontSize();
 
-  return { text: textParts.join("\n"), fontSizes, rgbColors, imageCount, textOpCount };
+  return { text: textParts.join("\n"), fontSizes, rgbColors, imageCount: inlineImages, textOpCount, draws };
 }
 
 async function resolvePageFontMap(resText, objects, fontCache) {
@@ -1335,11 +1407,48 @@ async function resolvePageFontMap(resText, objects, fontCache) {
     const differences = parseEncodingDifferences(fullDict, objects);
     const hasStdBaseEnc = /\/BaseEncoding\s*\/(?:WinAnsiEncoding|MacRomanEncoding|StandardEncoding)\b/.test(fullDict);
     const isCustomGlyph = (/\/Subtype\s*\/(?:Type3|Type0)\b|\/Identity-[HV]\b/.test(fullDict) || Boolean(toUnicode)) && !hasStdBaseEnc;
-    const entry = { toUnicode, differences, isCustomGlyph };
+    // A named Unicode CMap already identifies the encoding, even without /ToUnicode.
+    const utf16 = /\/Encoding\s*\/Uni(?:GB|CNS|JIS|KS)-(?:UTF16|UCS2)-[HV]\b/.test(fullDict);
+    const entry = { toUnicode, differences, isCustomGlyph, utf16 };
     fontCache.set(fObjNum, entry);
     fontMap.set(alias, entry);
   }
   return fontMap;
+}
+
+// Follow only the page's link annotations. Ignore destinations in comments,
+// document metadata and unreferenced objects. No URLs are fetched.
+function hasEmptyPdfLink(page, objects) {
+  const annots = /\/Annots\s*(?:(\d+)\s+\d+\s+R|\[)/.exec(page);
+  if (!annots) return false;
+  const list = annots[1] ? objects.get(Number(annots[1]))?.dictRaw : page.slice(annots.index);
+  if (!list) return false;
+  const ref = /(\d+)\s+\d+\s+R\b/y;
+  let pos = list.indexOf("[");
+  if (pos === -1) return false;
+  pos++;
+  while (pos < list.length) {
+    pos = skipPdfWs(list, pos);
+    let item;
+    if (list.startsWith("<<", pos)) {
+      const dict = readPdfDictAt(list, pos);
+      item = dict.raw;
+      pos = dict.endIdx;
+    } else {
+      ref.lastIndex = pos;
+      const m = ref.exec(list);
+      if (!m) break;
+      item = objects.get(Number(m[1]))?.dictRaw;
+      pos = ref.lastIndex;
+    }
+    if (!item || !/\/Subtype\s*\/Link\b/.test(item)) continue;
+    const a = /\/A\s*(?:(\d+)\s+\d+\s+R|<<)/.exec(item);
+    if (!a) continue;
+    const action = a[1] ? objects.get(Number(a[1]))?.dictRaw : readPdfDictAt(item, a.index + a[0].length - 2).raw;
+    if (!action || !/\/S\s*\/URI\b/.test(action)) continue;
+    if (/\/URI\s*(?:\(\s*#?\s*\)|<\s*(?:23\s*)?>)/.test(action)) return true;
+  }
+  return false;
 }
 
 export async function parseBrowserPdfBuffer(arrayBuffer) {
@@ -1348,7 +1457,7 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
   const head = decodeLatin1(bytes, 0, Math.min(1024, bytes.length));
   if (!head.includes("%PDF-")) throw new Error("Invalid PDF header (missing %PDF-)");
 
-  const { latin, objects, hasCompressedStreams } = await extractPdfObjects(bytes);
+  const { latin, objects } = await extractPdfObjects(bytes);
   const trailerMatch = latin.match(/trailer\s*<<[\s\S]*?>>/);
   if (trailerMatch && /\/Encrypt\b/.test(trailerMatch[0])) {
     return { encrypted: true, pageCount: 0, metadata: {}, pages: [] };
@@ -1361,9 +1470,7 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
 
   let producer = "";
   let creator = "";
-  let hasFonts = false;
   for (const obj of objects.values()) {
-    if (/\/Type\s*\/Font\b|\/Subtype\s*\/(?:Type0|Type1|Type3|TrueType|CIDFontType[02])\b/.test(obj.dictRaw)) hasFonts = true;
     if (!obj.streamBytes && (/\/Producer\b/.test(obj.dictRaw) || /\/Creator\b/.test(obj.dictRaw))) {
       const pm = obj.dictRaw.match(/\/Producer\s*\(([^)]*)\)/);
       if (pm) producer = decodePdfLiteralString(pm[1]);
@@ -1372,10 +1479,8 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
     }
   }
 
-  const imageObjNums = new Set();
   const shadingObjColors = new Map();
   for (const obj of objects.values()) {
-    if (/\/Subtype\s*\/Image\b/.test(obj.dictRaw)) imageObjNums.add(obj.objNum);
     const cols = [];
     collectRgbStopsFromDict(obj.dictRaw, cols);
     if (cols.length > 0) shadingObjColors.set(obj.objNum, cols);
@@ -1441,17 +1546,12 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
   const pages = [];
   for (let idx = 0; idx < orderedPageObjs.length; idx += 1) {
     const pageObj = orderedPageObjs[idx];
-    const [width, height] = inheritedMediaBox.get(pageObj.objNum) || [612, 792];
+    const mediaBox = inheritedMediaBox.get(pageObj.objNum) || [612, 792];
+    const [width, height] = mediaBox;
     const isLandscape = width > height;
     const resText = inheritedResources.get(pageObj.objNum) || extractOwnResourcesText(pageObj.dictRaw);
 
     const fontMap = await resolvePageFontMap(resText, objects, fontCache);
-    if (fontMap.size > 0) hasFonts = true;
-
-    const imageXObjNames = new Set();
-    for (const xm of resText.matchAll(/\/([A-Za-z0-9_+.-]+)\s+(\d+)\s+\d+\s+R/g)) {
-      if (imageObjNums.has(Number(xm[2]))) imageXObjNames.add(xm[1]);
-    }
 
     const resourceColors = [];
     collectRgbStopsFromDict(resText, resourceColors);
@@ -1478,16 +1578,53 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
     }
 
     const decodedStreams = [];
-    for (const id of contentRefs) decodedStreams.push(await decodeObjectStream(objects.get(id)));
-    const parsed = parseContentStream(decodedStreams.join("\n"), imageXObjNames, fontMap);
+    const state = { mediaBox, incomplete: false, outsidePage: false };
+    for (const id of contentRefs) decodedStreams.push(await decodeObjectStream(objects.get(id), state));
+    const parsed = parseContentStream(decodedStreams.join("\n"), fontMap, state);
+    // Exporters can put text, such as a repeating footer, in reusable Form XObjects.
+    // Follow only painted forms, once per page. Their coordinates are local to the form.
+    const queue = [{ draws: parsed.draws, resources: resText }];
+    const visited = new Set();
+    const text = [parsed.text];
+    for (const { draws, resources } of queue) {
+      if (!draws.size) continue;
+      const refs = new Map();
+      for (const match of resources.matchAll(/\/XObject\s*(?:<<([\s\S]*?)>>|(\d+)\s+\d+\s+R)/g)) {
+        const dict = match[1] ?? objects.get(Number(match[2]))?.dictRaw ?? "";
+        for (const [, name, num] of dict.matchAll(/\/([^\s/<>[\]()]+)\s+(\d+)\s+\d+\s+R/g)) {
+          refs.set(name, Number(num));
+        }
+      }
+      for (const name of draws) {
+        const id = refs.get(name);
+        const obj = objects.get(id);
+        if (!obj) { state.incomplete = true; continue; }
+        if (/\/Subtype\s*\/Image\b/.test(obj.dictRaw)) { parsed.imageCount++; continue; }
+        if (visited.has(id)) continue;
+        visited.add(id);
+        if (!/\/Subtype\s*\/Form\b/.test(obj.dictRaw)) { state.incomplete = true; continue; }
+        const res = /\/Resources\b/.test(obj.dictRaw) ? extractOwnResourcesText(obj.dictRaw) : resources;
+        const fonts = await resolvePageFontMap(res, objects, fontCache);
+        const local = { mediaBox: [] };
+        const part = parseContentStream(await decodeObjectStream(obj, local), fonts, local);
+        if (local.incomplete) state.incomplete = true;
+        if (local.hasText) state.hasText = true;
+        if (part.text) text.push(part.text);
+        parsed.imageCount += part.imageCount;
+        parsed.textOpCount += part.textOpCount;
+        queue.push({ draws: part.draws, resources: res });
+      }
+    }
 
     pages.push({
       pageNum: idx + 1,
       width: Math.round(width * 100) / 100,
       height: Math.round(height * 100) / 100,
       isLandscape,
-      text: parsed.text,
-      hasFonts: fontMap.size > 0,
+      text: text.filter(Boolean).join("\n"),
+      incomplete: state.incomplete || (Boolean(state.hasText) && !parsed.textOpCount),
+      outsidePage: state.outsidePage,
+      emptyLink: hasEmptyPdfLink(pageObj.dictRaw, objects),
       fontSizes: parsed.fontSizes,
       rgbColors: [...parsed.rgbColors, ...resourceColors],
       imageCount: parsed.imageCount,
@@ -1498,8 +1635,6 @@ export async function parseBrowserPdfBuffer(arrayBuffer) {
   return {
     encrypted: false,
     pageCount: pages.length,
-    hasFonts,
-    hasCompressedStreams,
     metadata: { producer, creator },
     pages,
   };

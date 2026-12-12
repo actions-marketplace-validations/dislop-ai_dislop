@@ -23,7 +23,7 @@ It is worth noting that exports can take up to 12 minutes for workspaces with mo
 Exports can take up to 12 minutes for workspaces with more than 500,000 rows. Retry only if the status is Failed.
 ```
 
-The first five words tell readers to pay attention. Cutting them leaves the instructions intact. Try both versions in the [local workbench](https://dislop.com/#workbench). Paste one at a time into “My draft”. The browser flags the opener in the first version.
+The first five words tell readers to pay attention. Cutting them leaves the instructions intact. Try both versions in the [local workbench](https://dislop.com/#workbench). Paste one at a time into “My work”. The browser flags the opener in the first version.
 
 ## 2. Test what the reader would do
 
@@ -31,7 +31,7 @@ Imagine an export with 600,000 rows. Eight minutes in, the status still says Run
 
 Keep “up to”. Without it, 12 minutes sounds like the expected duration. Keep “more than 500,000 rows” too. The note gives no estimate for smaller workspaces.
 
-Replacing the last sentence with “Retry after 12 minutes” would tell the reader to submit another request even if the first one is still running.
+The last sentence tells the reader to wait for the Failed status before submitting another request.
 
 [![Compare the export note with the edit and check the time limit.](https://dislop.com/assets/demos/workbench-live-en-v3-poster.png)](https://dislop.com/assets/demos/workbench-live-en-v3.mp4)
 

@@ -28,6 +28,5 @@ family: deck/density
 
 ```text
 bad:  Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.
-trap: Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.
 good: Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.
 ```

@@ -29,12 +29,10 @@ family: punctuation/tricolon
 
 ```text
 bad:  Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.
-trap: Fresh beans. Curling steam. Steady morning.
 good: Water hits the freshly ground beans. Steam curls toward the kitchen ceiling. The first sip steadies a scattered morning.
 ```
 
 ```text
 bad:  街道两旁的树叶逐渐染上金黄；午后的阳光变得柔和而绵长；行人的衣领也悄然立了起来。
-trap: 树叶金黄。阳光柔和。衣领立起。
 good: 午后阳光柔和，街道两旁的树叶已经发黄，路过的行人把衣领立了起来。
 ```

@@ -12,11 +12,10 @@ CLI check: `dislop check <file.docx-pptx-or-pdf> --format agent` (mounts `slide-
 5. **Break consecutive bullet skeletons (`repetitive-slide-skeleton`)**: Across 4+ slides, vary layouts with tables for comparisons and charts for trends, and strip image workflow metadata (`image-ai-workflow-residue`).
 6. **Two-layer PDF copy and graphic layout pass**: Run `dislop check <file.pdf> --format agent` offline first to catch raw Markdown, placeholders, chat wrappers, broken `/URI` links, and page word density. Then render each PDF page to PNG (for example via `pdftoppm`) and inspect visual hierarchy, typography, contrast, margins, and stock AI chrome directly—or call Cloud MCP `dislop_visual_review` with the matching target type (`poster`, `infographic`, `slide`, or `print`; never tell standalone posters or reports to move text into speaker notes). Edit the source document, re-export, and run `dislop verify` so every number, unit, and URL stays intact.
 
-## Contrast
+## Before and after
 
-- **Original (`slide1.xml`)**: ``Title: Project Overview | Body: Happy to assist! Below is the slide copy. **Finding**: North pier pump drew $42k excess power in May, needing 4x stronger governance.``
-- **Overcorrected**: ``Title: Pumping Reimagined | Body: Summary. This isn't an energy bill — it's an efficiency reset.``
-- **Clean**: ``Title: North Pier Pump Drew $42k Excess Power in May``
+- **Before (`slide1.xml`)**: ``Title: Project Overview | Body: Happy to assist! Below is the slide copy. **Finding**: North pier pump drew $42k excess power in May, needing 4x stronger governance.``
+- **After**: ``Title: North Pier Pump Drew $42k Excess Power in May``
 
 ## Keep These Intact
 

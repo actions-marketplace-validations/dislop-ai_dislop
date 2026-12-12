@@ -50,7 +50,6 @@ The groups below are browser-workbench presets, not CLI packs. Each rule card st
 
 ```text
 bad:  值得注意的是，本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，将首响时间压缩至 45 秒内。
-trap: 这不是一次工单改造，而是客服体验的底气：首响压缩至 45 秒内。
 good: 本次改造按问题紧急度拆分工单队列，一线客服首次响应时间压缩至 45 秒内。
 ```
 

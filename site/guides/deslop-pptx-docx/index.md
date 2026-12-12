@@ -13,6 +13,8 @@ version: 1.3.8
 
 Choose “Open file” in the [workbench](https://dislop.com/#workbench). To try it in Word, paste `**Retention**` as plain text into a paragraph and save a `.docx`. The local check flags the asterisks. Delete them and use Word’s Bold command.
 
+The workbench also checks text in PowerPoint tables. If a price list still contains `[TODO]`, the note gives the slide number. If the slide refers to a missing chart file, reinsert the chart in PowerPoint.
+
 In PowerPoint, look for text that shrank to fit its box. When `normAutofit` records a scale below 80%, check the slide in presentation mode. In the video, the text shrank to 68%. Moving some figures to a second slide restored the original size.
 
 [![Split a crowded slide to restore text that PowerPoint shrank to 68%.](https://dislop.com/assets/demos/deck-office-en-v3-poster.png)](https://dislop.com/assets/demos/deck-office-en-v3.mp4)

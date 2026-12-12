@@ -24,9 +24,9 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 协议"></a>
 </p>
 
-`dislop` 是文稿、网页和 PPT 的 AI 味检查工具。它会标出文稿里空泛的开场白。网页上标签成排、幻灯片里要点太多时，它也会提醒你复查。
+用 `dislop` 给对外材料去 AI 味。发邮件或交付报告前，先看哪些套话可以删。检查网页和 PPT 时，它还会标出成排的徽章、要点过多的幻灯片等设计问题。
 
-[在浏览器里免费查稿](https://dislop.com/zh/#workbench)。你可以试着删掉一句套话，再对照原稿看看有没有漏掉条件。本地检查无需登录，稿件留在当前标签页。
+[在浏览器里免费检查](https://dislop.com/zh/#workbench)。你可以试着删掉一句套话，再对照原稿看看有没有漏掉条件。本地检查无需登录，稿件留在当前标签页。
 
 ## 试查横幅上的两句话
 
@@ -236,13 +236,13 @@ npx --yes dislop verify --git HEAD draft.md
 npx --yes dislop check --since origin/main --no-llm --format github --report-unused-ignores
 ```
 
-不想装命令行时，可以直接在浏览器打开免登录的 [在线工作台](https://dislop.com/zh/)（本地规则直接在当前标签页内运行，不上传文件）：
+[在线工作台](https://dislop.com/zh/)可以直接打开 Word、PPT、PDF 和网页文件。本地检查无需登录，浏览器在当前标签页里运行规则，不上传文件。
 
 <details>
 <summary>查看浏览器工作台审校演示</summary>
 
 <p align="center">
-  <img src="./assets/demos/workbench-live-zh-v3.gif" alt="dislop.com/zh/ 浏览器工作台审校流程演示：对比原稿、换了种 AI 味的改写与干净改稿" width="960">
+  <img src="./assets/demos/workbench-live-zh-v3.gif" alt="导出说明改前和改后。改稿保留了超过 500,000 行的适用条件和最长 12 分钟的时限。" width="960">
 </p>
 
 </details>

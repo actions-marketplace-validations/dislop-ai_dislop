@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].
-trap: Q3 settlement improved dramatically across 14 gateways.
 good: The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [unfilled-placeholder.md](../rules/unfilled-placeholder.md)
 
 ```text
 bad:  Certainly! Here is the revised rollout note: Cluster B migrates on November 24 at 02:00 UTC.
-trap: Cluster B isn't just migrating — it's entering a new chapter on November 24 at 02:00 UTC.
 good: Cluster B migrates on November 24 at 02:00 UTC.
 ```
 
@@ -60,7 +58,6 @@ Atomic card: [chatbot-artifact.md](../rules/chatbot-artifact.md)
 
 ```text
 bad:  **Key Milestone**: Ship v0.2 parser before Friday.
-trap: Key Milestone — a game-changing v0.2 parser ships Friday.
 good: Key Milestone: Ship v0.2 parser before Friday.
 ```
 
@@ -77,7 +74,6 @@ Atomic card: [markdown-leak.md](../rules/markdown-leak.md)
 
 ```text
 bad:  <a href="#" class="btn">Download report</a>
-trap: <button disabled class="btn">Download AI-Powered Insights</button>
 good: <a href="./reports/report.pdf" class="btn">Download report (PDF)</a>
 ```
 

@@ -29,12 +29,10 @@ family: frame/negation-pivot
 
 ```text
 bad:  His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.
-trap: Wood remembers. Hands speak.
 good: The iron in his grandfather’s beechwood plane had been sharpened down to half its original length.
 ```
 
 ```text
 bad:  老周退休那天把用了二十年的旧刨子收进樟木箱底。那把刨子不是工具，而是手艺人的尊严。
-trap: 一把旧刨子。半生木工活。满手老茧。
 good: 老周退休那天把用了二十年的旧刨子收进了樟木箱底。
 ```

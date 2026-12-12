@@ -27,11 +27,10 @@ CLI check: `dislop check <dir> --format agent` (do not pass `--pack common/modal
 }
 ```
 
-## Contrast
+## Before and after
 
-- **Original**: ``<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"><span>AI-Powered</span><h2>4 cranes offline</h2><a href="#">Export Schedule</a></div>``
-- **Overcorrected**: ``<div class="backdrop-blur-md bg-white/30 border-l-4 border-purple-500"><span class="rounded-full">Verified Live</span><a href="#">Export Schedule</a></div>``
-- **Clean**: ``<section class="panel"><h2>4 cranes offline</h2><a href="/schedules/export">Export Schedule</a></section>``
+- **Before**: ``<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"><span>AI-Powered</span><h2>4 cranes offline</h2><a href="#">Export Schedule</a></div>``
+- **After**: ``<section class="panel"><h2>4 cranes offline</h2><a href="/schedules/export">Export Schedule</a></section>``
 
 ## Keep These Intact
 

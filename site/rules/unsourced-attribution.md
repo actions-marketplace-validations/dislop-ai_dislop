@@ -30,6 +30,5 @@ family: evidence/unsourced
 ```text
 bad:  Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.
 Draft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.
-trap: Everyone knows most enterprise decks fail basic accessibility checks.
 good: In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.
 ```

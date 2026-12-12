@@ -3,7 +3,7 @@ slug: "deslop-pptx-docx"
 lang: "en"
 title: "Check Word, PowerPoint and PDF files locally"
 navTitle: "Clean Up PPTX & DOCX"
-description: "Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original."
+description: "Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page."
 summary: "Save the original before editing. Open a file in the browser workbench or run the installed CLI with `--no-llm`. If dislop can’t read the text, inspect the pages yourself."
 category: "Docs & Decks"
 published: "2026-11-23"
@@ -25,6 +25,8 @@ faqs:
 ## 1. Check one document in your browser
 
 Choose “Open file” in the [workbench](https://dislop.com/#workbench). To try it in Word, paste `**Retention**` as plain text into a paragraph and save a `.docx`. The local check flags the asterisks. Delete them and use Word’s Bold command.
+
+The workbench also checks text in PowerPoint tables. If a price list still contains `[TODO]`, the note gives the slide number. If the slide refers to a missing chart file, reinsert the chart in PowerPoint.
 
 In PowerPoint, look for text that shrank to fit its box. When `normAutofit` records a scale below 80%, check the slide in presentation mode. In the video, the text shrank to 68%. Moving some figures to a second slide restored the original size.
 

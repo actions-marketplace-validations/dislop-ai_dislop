@@ -148,16 +148,12 @@
 <!-- dislop-quote-start -->
         <div class="rule-contrast-grid rule-examples-prose">
           <div class="rule-contrast-cell is-bad">
-            <div class="rule-contrast-label">Original (flagged)</div>
+            <div class="rule-contrast-label">Before</div>
             <pre><code>Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.
 Root cause: human error.</code></pre>
           </div>
-          <div class="rule-contrast-cell is-trap">
-            <div class="rule-contrast-label">Flawed edit</div>
-            <pre><code>Root cause: engineer oversight during peak traffic.</code></pre>
-          </div>
           <div class="rule-contrast-cell is-good">
-            <div class="rule-contrast-label">Clean version</div>
+            <div class="rule-contrast-label">After</div>
             <pre><code>Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production.</code></pre>
           </div>
         </div>

@@ -59,7 +59,6 @@ export const PACKS_BY_ID = {
         "revisionScope": "span",
         "exemplar": {
           "bad": "It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.",
-          "trap": "CSV exports aren't instant — they're built for precision, taking up to 12 minutes.",
           "good": "CSV exports take up to 12 minutes for workspaces above 500,000 rows.",
           "note": {
             "en": "Delete the preamble while preserving both 'up to 12 minutes' and '500,000 rows'.",
@@ -99,7 +98,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Batch indexing is a game-changer that unlocks the full potential of our 40-million-row log archive, cutting query time from 19 seconds to 1.4 seconds.",
-          "trap": "This isn't indexing. It's instant recall across 40 million rows.",
           "good": "Batch indexing cuts 40-million-row log queries from 19 seconds to 1.4 seconds.",
           "note": {
             "en": "Replace hype nouns with before/after query latency while keeping '40-million-row'.",
@@ -168,7 +166,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "值得注意的是，本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，将首响时间压缩至 45 秒内。",
-          "trap": "这不是一次工单改造，而是客服体验的底气：首响压缩至 45 秒内。",
           "good": "本次改造按问题紧急度拆分工单队列，一线客服首次响应时间压缩至 45 秒内。",
           "note": {
             "en": "State the queue routing mechanism and keep the 45-second SLA.",
@@ -216,7 +213,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "这不是一款简单的文档检查工具，而是交付质量的底气。",
-          "trap": "工具已至。底气自生。交付无忧。",
           "good": "`dislop` 在发稿前标出本机路径泄露、未填占位符和超载幻灯片。",
           "note": {
             "en": "The first sentence already tells readers what the linter checks. The second adds no detail.",
@@ -267,7 +263,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Signals drop. Work continues. Inspections proceed. In basement vaults without cell service, offline sync queues up to 120 inspection photos locally until reconnection.",
-          "trap": "Offline sync isn't a fallback — it's field resilience for 120 photos.",
           "good": "When cellular coverage drops in basement vaults, offline sync queues up to 120 inspection photos locally until reconnection.",
           "note": {
             "en": "Turn dramatic fragments into the actual operating condition while keeping '120 inspection photos'.",
@@ -317,7 +312,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "新版网关具备精准高效、安全可靠、灵活易用的特性，单节点支持 8,000 QPS。",
-          "trap": "新版网关不是简单升级，而是 8,000 QPS 的性能飞跃。",
           "good": "新版网关单节点支持 8,000 QPS。",
           "note": {
             "en": "Drop unverified four-character adjectives and state throughput plus circuit-breaker behavior.",
@@ -352,7 +346,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Audit log: 31 of 48 internal Q3 review decks had at least one caption below 4.5:1 contrast.\nDraft: Industry research shows that 70% of enterprise decks fail basic accessibility checks.",
-          "trap": "Everyone knows most enterprise decks fail basic accessibility checks.",
           "good": "In our audit of 48 internal Q3 review decks, 31 had at least one caption below 4.5:1 contrast.",
           "note": {
             "en": "Cite an actual sample size and defect definition, or link the external study.",
@@ -384,7 +377,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "- **Speed**: Checks files locally.\n- **Privacy**: Keeps files on your machine.\n- **Rules**: Loads rules from JSON files.\n- **Results**: Prints line numbers.",
-          "trap": "Speed. Privacy. Modularity. Clarity.",
           "good": "The checker loads rules from JSON files and prints line numbers for each match. Your files stay on your machine.",
           "note": {
             "en": "Here the labels repeat the text. Keep labels that readers use to look up a definition or a step.",
@@ -419,7 +411,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "本次客服系统按工单紧急度拆成 3 级队列，旨在有效推动跨部门协同效率，持续优化客户交互体验，并进一步助力业务团队实现精细化运营，最终显著提升整体服务质量，首响时间从 110 秒降到 42 秒。",
-          "trap": "客服系统升级不是功能叠加，而是首响从 110 秒降到 42 秒的服务跃升。",
           "good": "本次客服系统按工单紧急度拆成 3 级队列，平均首响时间从 110 秒降到 42 秒。",
           "note": {
             "en": "Single normal words like 'robust' or '助力' never trigger; only low-evidence clusters do.",
@@ -454,7 +445,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "前端把表单校验前置到输入时；后端将异步任务拆进独立队列；监控台实时追踪每笔超时请求。",
-          "trap": "校验前置。任务异步。超时可追。",
           "good": "前端在输入时先做字段校验，后端把异步任务放进独立队列，监控台则负责追踪每笔超时请求。",
           "note": {
             "en": "Keep the actor for each step. A parallel list can also make the sequence easier to follow.",
@@ -498,7 +488,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Why do internal dashboards collect dust after launch? Because they show vanity totals instead of next actions. The result? Teams export CSVs every Monday.",
-          "trap": "Dashboards fail. Numbers pile up. Teams export CSVs.",
           "good": "Internal dashboards go unused when they show vanity totals without next actions, so teams end up exporting CSVs every Monday.",
           "note": {
             "en": "FAQ headings (`## Why...?` followed by an answer paragraph) and reported questions stay clean.",
@@ -532,7 +521,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "通过建立健全跨部门的常态化沟通协调机制，进一步明确每周二评审与每周五发版两个关键节点，持续优化内部评审流程的各个环节，切实加强各类文档的沉淀与管理工作，不断完善核心接口的超时预警体系，同步推进自动化检查的全面落地，我们最终让整个团队的交付过程变得更加平稳可控。",
-          "trap": "建机制。明节点。优评审。强沉淀。",
           "good": "我们固定了周二评审和周五发版两个节点，并补齐了接口超时预警和自动化检查，交付过程稳定多了。",
           "note": {
             "en": "Numeric thousands separators like 1,200 or 4,800 are excluded before counting commas.",
@@ -566,7 +554,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "随着人工智能技术的飞速发展，研发团队正面临效率变革。此外，我们在 11 月把 PR 静态检查接入了 CI。与此同时，配置错误提前被拦了下来。不仅如此，下周还会覆盖剩余 4 个仓库。展望未来，主动拥抱变化的团队必将赢得先机。",
-          "trap": "时代变了。工具变了。协作也在变。",
           "good": "11 月我们把 PR 静态检查接入了 CI，配置错误会在合并前被拦下，下周计划覆盖剩余 4 个仓库。",
           "note": {
             "en": "Cut the macro preamble, stacked transitions, and future-facing closer while keeping all source facts intact.",
@@ -616,7 +603,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "在数据采集方面，系统接入了业务日志。\n\n在模型训练方面，团队定期更新权重。\n\n在结果应用方面，业务方通过看板查看波动。",
-          "trap": "采数据。训模型。看看板。",
           "good": "系统接入业务日志后，团队定期更新模型权重，业务方直接在看板里查看指标波动。",
           "note": {
             "en": "Structural opener shingling catches templated repetition even when every surface noun changes.",
@@ -664,7 +650,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "该方案注重用户体验的全面改善。系统架构保持了良好的扩展能力。团队协作形成了清晰的责任分工。日常运维建立了规范的处理流程。产品迭代围绕核心需求稳步推进。业务指标呈现出健康的增长态势。",
-          "trap": "体验改善。架构扩展。分工清晰。运维规范。",
           "good": "本段暂未提供具体指标、改动文件或责任人，请先删去概括句，再由作者补入实测数据和变更项。",
           "note": {
             "en": "Dual-gated on both low burstiness AND low concreteness; never fabricate missing metrics during editing.",
@@ -699,7 +684,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "发布脚本：合入前运行单测与类型检查，任一失败即以非零状态码退出，并保留上一次构建产物用于回滚。\n发布说明草稿：本次发布建立全闭环校验机制，通过铁律约束完成总收口并形成强兜底，实现零失误交付。",
-          "trap": "这不只是发布脚本，而是零缺陷交付的工程铁律。",
           "good": "发布脚本在合入前运行单测与类型检查；任一失败直接退出非零状态码，并保留前一次构建产物用于回滚。",
           "note": {
             "en": "Distinguishes AI-concentrated filler buzzwords from grounded industry terms (such as WAL flush or fallback cache).",
@@ -734,7 +718,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "太棒了！新版工具帮你彻底告别繁琐的人工排查！",
-          "trap": "别再手查了！立刻开启自动化新体验！",
           "good": "新版工具能减少繁琐的人工排查。",
           "note": {
             "en": "Short standalone taglines (<20 CJK chars), quoted dialogue, and parenthetical asides remain exempt.",
@@ -768,7 +751,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "我们在周一完成双集群流量切分后观察到 orders-worker-service-cluster-01 核心交易接口延迟上升三毫秒但考虑到异步日志落盘能够避免主线程在高峰期被磁盘刷写操作阻塞并且可在节点异常重启后完整保留上下文追踪链路以便值班同学快速排查请求参数与调用栈因此决定保留当前配置并在周四晚低峰期继续观察四十八小时以确认内存缓冲池没有缓慢泄漏或堆积风险。",
-          "trap": "切双集群。延迟微升。观察两天。",
           "good": "周一完成双集群切分后延迟升了 3ms，但异步落盘可防阻塞并保链路。团队周四再复查 48 小时内存占用。",
           "note": {
             "en": "Protects decimals and versions during break scan.",
@@ -803,7 +785,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.\nDraft: Switching to the updated triage workflow boosts team efficiency by up to 45%.",
-          "trap": "Teams work smarter. Triage moves faster. Quality soars.",
           "good": "Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.",
           "note": {
             "en": "Exempts claims backed by from/to baselines, sample counts, metric terms, or citation links nearby.",
@@ -883,7 +864,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "The Q3 settlement test covered 14 gateways. The report lists p95 latency as [insert p95 latency].",
-          "trap": "Q3 settlement improved dramatically across 14 gateways.",
           "good": "The Q3 settlement test covered 14 gateways. The report gives no p95 latency figure.",
           "note": {
             "en": "The missing figure tells you what to check. The draft does not say whether anyone measured it.",
@@ -939,7 +919,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Certainly! Here is the revised rollout note: Cluster B migrates on November 24 at 02:00 UTC.",
-          "trap": "Cluster B isn't just migrating — it's entering a new chapter on November 24 at 02:00 UTC.",
           "good": "Cluster B migrates on November 24 at 02:00 UTC.",
           "note": {
             "en": "Strip the chat preamble and leave the rollout note intact.",
@@ -970,7 +949,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "**Key Milestone**: Ship v0.2 parser before Friday.",
-          "trap": "Key Milestone — a game-changing v0.2 parser ships Friday.",
           "good": "Key Milestone: Ship v0.2 parser before Friday.",
           "note": {
             "en": "Apply native run bolding in DOCX/PPTX rather than pasting raw Markdown asterisks.",
@@ -998,7 +976,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<a href=\"#\" class=\"btn\">Download report</a>",
-          "trap": "<button disabled class=\"btn\">Download AI-Powered Insights</button>",
           "good": "<a href=\"./reports/report.pdf\" class=\"btn\">Download report (PDF)</a>",
           "note": {
             "en": "Point links to real targets and drop placeholder buttons that do nothing.",
@@ -1062,7 +1039,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Slide 3 packs 215 words of full-sentence prose explaining migration history, rollback scripts, staffing, and Q4 SLA targets.",
-          "trap": "Slide 3 shrinks body font to 9pt so all 215 words fit inside one rounded box.",
           "good": "Slide 3 keeps one headline and short rows for migration, rollback, staffing, and Q4 SLA targets; the full prose moves to speaker notes.",
           "note": {
             "en": "State the conclusion in the slide title and move prose paragraphs into speaker notes.",
@@ -1090,7 +1066,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.",
-          "trap": "Slide wraps 9 bullets into 9 tiny pill badges.",
           "good": "Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.",
           "note": {
             "en": "Keep all 3 commercial numbers while capping list items per slide at <= 6.",
@@ -1119,7 +1094,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<a:normAutofit fontScale=\"62500\" lnSpcReduction=\"20000\"/> on body placeholder",
-          "trap": "Manually hardcode 10pt font so `normAutofit` disappears while text stays illegible.",
           "good": "<a:noAutofit/> on the body placeholder, with the copy trimmed so it fits at full size and full line spacing",
           "note": {
             "en": "At a scale of 78% the CLI issues a warning. At 80% it does not. Check the actual slide in both cases.",
@@ -1147,7 +1121,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)",
-          "trap": "Title: 'Mobile Safari accounts for 38% of all abandoned carts'",
           "good": "Title: 'Shoppers abandoned 38% of carts on mobile Safari'",
           "note": {
             "en": "The denominator is all carts on mobile Safari. The middle version changes it to all abandoned carts across browsers.",
@@ -1179,7 +1152,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<h1 class=\"bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent\">Release Notes v2.4</h1>",
-          "trap": "<h1 class=\"bg-gradient-to-r from-teal-400 to-cyan-500 bg-clip-text text-transparent\">Release Notes v2.4</h1>",
           "good": "<h1 class=\"page-title\">Release Notes v2.4</h1>",
           "note": {
             "en": "Swapping purple-pink for teal-cyan gradient text repeats the same template habit; set headlines in solid high-contrast ink.",
@@ -1208,7 +1180,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<div class=\"card\"><span class=\"rounded-full px-2\">Active</span><span class=\"rounded-full px-2\">v2.4</span><span class=\"rounded-full px-2\">US-West</span><span class=\"rounded-full px-2\">SOC2</span><span class=\"rounded-full px-2\">Fast</span><span class=\"rounded-full px-2\">AI</span><span class=\"rounded-full px-2\">Pro</span><span class=\"rounded-full px-2\">Verified</span></div>",
-          "trap": "<div class=\"card\"><span class=\"rounded-md\">✅ Active</span><span class=\"rounded-md\">🌎 US-West</span><span class=\"rounded-md\">🔒 SOC2</span><span class=\"rounded-md\">⚡ Fast</span></div>",
           "good": "<div class=\"card\"><p class=\"meta\">v2.4 · US-West · SOC2</p><span class=\"status\">Active</span></div>",
           "note": {
             "en": "Circular avatars and icon-only buttons are exempt; text-bearing pills are counted.",
@@ -1241,7 +1212,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<div class=\"border rounded-xl p-6\"><div class=\"border rounded-lg p-4\"><div class=\"border rounded-md p-3\">99.98% uptime</div></div></div>",
-          "trap": "<div class=\"shadow-xl rounded-2xl p-6\"><div class=\"shadow-md rounded-xl p-4\"><div class=\"bg-slate-900 rounded-lg p-3\">99.98% uptime</div></div></div>",
           "good": "<section class=\"metric-row\"><span>Uptime</span><strong>99.98%</strong></section>",
           "note": {
             "en": "One container boundary or hairline rule is enough to group a metric.",
@@ -1278,7 +1248,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<span class=\"eyebrow\">AI-Powered · Zero Hallucination</span><h2>Check Markdown, HTML, DOCX and PPTX files</h2>",
-          "trap": "<span class=\"eyebrow\">Built for Craft · Pure Signal</span><h2>Document Checker</h2>",
           "good": "<h2>Check Markdown, HTML, DOCX and PPTX files</h2>",
           "note": {
             "en": "The heading lists the supported formats. The badge promises more than the example can show.",
@@ -1309,7 +1278,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<div class=\"blur-3xl rounded-full bg-purple-500/30\"></div><button class=\"shadow-indigo-500/50\">Launch</button>",
-          "trap": "<div class=\"blur-3xl rounded-full bg-amber-500/20\"></div><button class=\"shadow-teal-500/50\">Launch</button>",
           "good": "<section class=\"surface-sheet border\"><button class=\"btn-primary\">Launch</button></section>",
           "note": {
             "en": "Swapping purple glow for teal glow repeats the same decorative haze; use solid ink contrast.",
@@ -1339,7 +1307,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<h3>🚀 Fast</h3><h3>⚡ Sync</h3><h3>🛡️ Safe</h3>",
-          "trap": "<h3>🌟 Fast</h3><h3>💎 Sync</h3><h3>🎯 Safe</h3>",
           "good": "<h3>Fast</h3><h3>Sync</h3><h3>Safe</h3>",
           "note": {
             "en": "Swapping rockets for sparkles and gems still looks like generated filler; plain concrete headings read faster.",
@@ -1368,7 +1335,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<div class=\"rounded-xl w-10 h-10 bg-indigo-50\">A</div><h3>Check a file</h3><div class=\"rounded-xl w-10 h-10 bg-purple-50\">B</div><h3>Review edits</h3><div class=\"rounded-xl w-10 h-10 bg-pink-50\">C</div><h3>Verify changes</h3>",
-          "trap": "<div><span>01</span><h3>Speed</h3><span>02</span><h3>Scale</h3><span>03</span><h3>Trust</h3></div>",
           "good": "<ol><li>Check a file</li><li>Review edits</li><li>Verify changes</li></ol>",
           "note": {
             "en": "These are steps in a task. An ordered list keeps the sequence without a separate tile for each letter.",
@@ -1397,7 +1363,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "<svg width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">Step 1</text><text x=\"42\" y=\"52\">Step 2</text></svg>",
-          "trap": "<svg viewBox=\"0 0 640 360\" width=\"640\" height=\"360\"><defs><linearGradient id=\"u1\"/><linearGradient id=\"u2\"/></defs><rect width=\"640\" height=\"360\"/></svg>",
           "good": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" width=\"640\" height=\"360\"><text x=\"40\" y=\"50\">Step 1</text><text x=\"40\" y=\"96\">Step 2</text></svg>",
           "note": {
             "en": "Non-icon SVGs need a responsive `viewBox`, non-overlapping text coordinates, and zero orphaned `<defs>` bloat.",
@@ -1426,7 +1391,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "PNG tEXt chunk `parameters`: `masterpiece, neon glow\\nNegative prompt: blurry\\nSteps: 28, Sampler: Euler a, CFG scale: 7`",
-          "trap": "Stripping legal C2PA / `trainedAlgorithmicMedia` provenance tags instead of inspecting or re-shooting the asset",
           "good": "Clean PNG/JPEG export with raw prompt/node-graph chunks removed and natural photographic or editorial raster assets",
           "note": {
             "en": "Removing leaked ComfyUI/A1111 prompt strings protects internal workflows; never strip legally mandated AI disclosures.",
@@ -1454,7 +1418,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "1024x1024 dark-mode hero PNG with 42% #0B0B14 dark backdrop and 28% glowing #7C3AED/#EC4899 purple-pink pixels",
-          "trap": "1024x1024 PNG pushing every surface to 92% saturation with airbrushed zero-texture gradients",
           "good": "1024x1024 PNG on a light paper ground with ink-dark typography and one small vermilion accent",
           "note": {
             "en": "Pixel heuristics are advisory signals; crisp UI screenshots on neutral grounds stay cleanly below thresholds.",
@@ -1482,7 +1445,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "4-page landscape 960x540 PDF deck where every slide is a single rasterized PNG image with 0 selectable text operators",
-          "trap": "4-page landscape PDF deck shrinking all body text to 8.5pt with 10pt titles (1.17x ratio) to cram paragraphs",
           "good": "4-page landscape 960x540 PDF deck with selectable vector text, a clear step between headline and body sizes, and tables or charts between text pages",
           "note": {
             "en": "Portrait prose reports and single-page portfolios are exempt from landscape slide density and monotony rules.",
@@ -1545,7 +1507,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "本次 PR 旨在通过重构连接池管理逻辑进一步提升系统的稳定性与可维护性。\n改动：重连分支在建立新连接前先关闭旧句柄，修复连接泄漏。",
-          "trap": "这不是一次普通的代码重构，而是连接池稳定性的底层重塑。",
           "good": "修复连接泄漏：连接池重连时先关闭旧句柄，再建立新连接。",
           "note": {
             "en": "Keep the HTTP status and the 8-second cap. The issue number connects the change to the bug.",
@@ -1582,7 +1543,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "事故记录：迁移脚本没有库名白名单和行数上限预检，一条误指向主库的删除语句直接执行。\n根本原因：人为失误。",
-          "trap": "根本原因：值班人员风险意识有待进一步强化。",
           "good": "根本原因：生产迁移脚本缺少库名白名单与行数上限预检，未拦截误指向主库的删除语句。",
           "note": {
             "en": "Point to the missing preflight check in the migration script rather than blaming the operator.",
@@ -1619,7 +1579,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "事故记录：`checkout-api` 的 P99 延迟持续超过 400ms，值班群没有收到告警。该服务负责人为李工。\n- [ ] 加强监控与告警。",
-          "trap": "- [ ] 全面排查并持续跟进线上隐患。",
           "good": "- [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值班群。",
           "note": {
             "en": "The incident notes identify who owns the alert and when it failed. They give no due date.",
@@ -1686,7 +1645,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "## 关于三季度新客首周流失率（34% 降至 19%）的分析汇报",
-          "trap": "## 重塑新客留存增长飞轮",
           "good": "## 三季度新客首周流失率从 34% 降至 19%",
           "note": {
             "en": "Put the 34% -> 19% finding directly in the heading instead of wrapping it in 'Analysis of...'.",
@@ -1717,7 +1675,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.",
-          "trap": "Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.",
           "good": "Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.",
           "note": {
             "en": "Match slide structure to the data type instead of pouring every page into the same bullet template.",
@@ -1785,7 +1742,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。",
-          "trap": "傍晚六点半，三枚铜齿轮泡进煤油皿。这不是修表，而是与时间的对话。",
           "good": "傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。",
           "note": {
             "en": "Delete the closing moral; keep '傍晚六点半', '三枚铜齿轮', and '煤油皿' without adding invented details.",
@@ -1826,7 +1782,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
-          "trap": "Wet rope. Cold diesel. Quiet departures at 6:15 a.m.",
           "good": "At 6:15 a.m., the ferry deck smelled of wet rope and diesel.",
           "note": {
             "en": "Cut the aphorism and keep '6:15 a.m.', 'wet rope', and 'diesel'.",
@@ -1873,7 +1828,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "老周退休那天把用了二十年的旧刨子收进樟木箱底。那把刨子不是工具，而是手艺人的尊严。",
-          "trap": "一把旧刨子。半生木工活。满手老茧。",
           "good": "老周退休那天把用了二十年的旧刨子收进了樟木箱底。",
           "note": {
             "en": "The worn blade shows how much use the plane saw. Leave the interpretation to the reader.",
@@ -1907,7 +1861,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.",
-          "trap": "Brass clock. 4:10 sharp. Snow falling. Three passengers waiting.",
           "good": "The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.",
           "note": {
             "en": "Chinese double half-em `——` counts as one dash; only sustained saturation (> 4 per 300 words) triggers.",
@@ -1941,7 +1894,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊。",
-          "trap": "冬至初雪。腊梅三朵。暗香盈袖。",
           "good": "冬至那天下了初雪，院子里的腊梅开了三朵；香气一直飘到走廊。",
           "note": {
             "en": "Normalize punctuation width without altering wording or numbers.",
@@ -1975,7 +1927,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "街道两旁的树叶逐渐染上金黄；午后的阳光变得柔和而绵长；行人的衣领也悄然立了起来。",
-          "trap": "树叶金黄。阳光柔和。衣领立起。",
           "good": "午后阳光柔和，街道两旁的树叶已经发黄，路过的行人把衣领立了起来。",
           "note": {
             "en": "The edit keeps the point of view and the first sip. The original rhythm may suit the passage too.",
@@ -2009,7 +1960,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "At 6:30 a.m. he brewed a cup of pour-over coffee. Why does brewing pour-over coffee feel so grounding? Because the deliberate pace invites us to pause.",
-          "trap": "Warm water. Slow pour. Quiet pause.",
           "good": "At 6:30 a.m. he brewed a cup of pour-over coffee.",
           "note": {
             "en": "Keep the concrete scene from the source and cut the staged rhetorical question.",
@@ -2043,7 +1993,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "In an era defined by relentless notifications, the street stays quiet before seven except for the milk truck. Moving forward, protecting small pockets of stillness remains essential for living with intention.",
-          "trap": "Notifications beep. Milk truck passes. Stillness stays.",
           "good": "Before seven the street stays quiet except for the milk truck.",
           "note": {
             "en": "Cut the sweeping era opener and closing moral while keeping the source scene verbatim.",
@@ -2111,7 +2060,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "新同城双活备份方案提供绝对安全与永久零故障保障（SLA 99.95%），客户迁移零风险承诺。",
-          "trap": "新同城双活备份方案打造坚不可摧的行业标杆级防线（SLA 99.95%）。",
           "good": "新同城双活备份方案的 SLA 为 99.95%。",
           "note": {
             "en": "State the actual architecture and contracted 99.95% SLA instead of '100% safe' promises.",
@@ -2146,7 +2094,6 @@ export const PACKS_BY_ID = {
         },
         "exemplar": {
           "bad": "接入新版流式批处理引擎后，对账单导出效率提升数倍。",
-          "trap": "接入新版流式批处理引擎后，对账单导出迎来质的飞跃。",
           "good": "接入新版流式批处理引擎后，对账单改为按块流式导出，无需等待全表缓存在内存。",
           "note": {
             "en": "The draft gives no timings. Keep the change to batch exports and leave out the speed claim.",
@@ -2168,7 +2115,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "第三季度清分覆盖 14 条通道，p95 延迟见【待补充】。",
-      "trap": "第三季度清分在 14 条通道上表现大幅提升。",
       "good": "第三季度清分覆盖 14 条通道，p95 延迟数据暂缺。"
     }
   },
@@ -2180,7 +2126,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "好的，以下是修改后的上线说明：集群 B 已于 02:00 UTC 完成迁移。",
-      "trap": "没问题，集群 B 已于 02:00 UTC 完成迁移。",
       "good": "集群 B 已于 02:00 UTC 完成迁移。"
     }
   },
@@ -2235,7 +2180,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "This linter flags missing links and unfilled fields. This isn't just a linter — it's a paradigm shift for your whole team.",
-      "trap": "Not a tool. A standard. A promise.",
       "good": "The linter flags missing links and unfilled fields."
     }
   },
@@ -2261,7 +2205,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "抽查记录：2026 年 3 月抽查 40 份内部简报，其中 28 份对比度不足。\n草稿：诸多专家指出，超过 70% 的演示文稿存在对比度问题。",
-      "trap": "专家指出，大部分演示文稿都看不清。",
       "good": "2026 年 3 月抽查的 40 份内部简报里，有 28 份存在对比度不足。"
     }
   },
@@ -2298,7 +2241,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.",
-      "trap": "Wood remembers. Hands speak.",
       "good": "The iron in his grandfather’s beechwood plane had been sharpened down to half its original length."
     }
   },
@@ -2489,7 +2431,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "This workflow upgrade splits triage into 3 priority queues, leveraging cross-functional alignment to streamline daily operations and foster robust collaboration across stakeholders while cutting median first-response time from 110s to 42s.",
-      "trap": "Workflow upgrades aren't about process — they're about team velocity.",
       "good": "Splitting triage into 3 priority queues cut median first-response time from 110s to 42s."
     }
   },
@@ -2501,7 +2442,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "The client validates forms on input; the worker isolates slow jobs in queues; the dashboard tracks every timeout live.",
-      "trap": "Validate early. Queue smart. Track live.",
       "good": "The client validates the form as you type. The worker queues slow jobs. The dashboard shows every timeout as it happens."
     }
   },
@@ -2513,7 +2453,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "为什么很多内部看板上线两周就没人打开？因为上面只有汇总虚荣数字而没有下一步动作。结果呢？业务每周一还是手动导表格。",
-      "trap": "看板失灵。数字堆砌。全靠导表。",
       "good": "很多内部看板上线两周就没人打开，因为上面只有汇总虚荣数字、没有下一步动作，业务每周一还是手动导表格。"
     }
   },
@@ -2525,7 +2464,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "By aligning cross-team priorities, defining milestone gates, refining review checklists, centralizing runbooks, expanding alert coverage, and automating rollbacks, we improved release stability.",
-      "trap": "Align teams. Define gates. Automate rollbacks.",
       "good": "We improved release stability by tightening process and operations. On process, we aligned cross-team priorities, defined milestone gates, and refined review checklists. On operations, we centralized runbooks, expanded alert coverage, and automated rollbacks."
     }
   },
@@ -2537,7 +2475,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "As organizations navigate rapid digital transformation, engineering teams face new demands. Furthermore, in November we added static doc checks to CI. Moreover, configuration typos now get caught before merge. Additionally, 4 more repos join next week. Looking ahead, teams that adapt will thrive.",
-      "trap": "Pipelines change. Checks grow. Teams adapt.",
       "good": "In November we added static doc checks to CI, so configuration typos now get caught before merge; 4 more repos join next week."
     }
   },
@@ -2549,7 +2486,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "By standardizing log schemas, teams query events faster.\n\nBy automating nightly compaction, storage stays predictable.\n\nBy surfacing error budgets, on-call engineers spot regressions early.",
-      "trap": "Standardize logs. Compact nightly. Surface budgets.",
       "good": "Standardized log schemas speed up event queries, nightly compaction keeps storage predictable, and error-budget alerts help on-call engineers spot regressions early."
     }
   },
@@ -2561,7 +2497,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "The platform focuses on improving overall developer productivity. System modules maintain clean architectural boundaries. Team workflows follow consistent operational standards. Product releases progress steadily toward core goals. Customer feedback reflects positive adoption trends.",
-      "trap": "Productivity rises. Boundaries hold. Releases ship.",
       "good": "This paragraph names no metric, changed file, or owner. Delete the summary sentences and ask the author for measured results and the actual changes."
     }
   },
@@ -2594,7 +2529,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "CI 日志汇总：12 个仓库、112 份样本中，人工复核耗时从 18 分钟降到 10 分钟。\n草稿：接入该工作流后，团队交付效率提升 45%，运营成本节省 30%。",
-      "trap": "效率暴涨。成本骤降。交付跃迁。",
       "good": "在 12 个仓库的 112 份样本实测中，人工复核耗时从 18 分钟降到 10 分钟（按 CI 日志统计）。"
     }
   },
@@ -2606,7 +2540,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "Water meets freshly ground beans; steam curls toward the kitchen ceiling; the first sip steadies a scattered morning.",
-      "trap": "Fresh beans. Curling steam. Steady morning.",
       "good": "Water hits the freshly ground beans. Steam curls toward the kitchen ceiling. The first sip steadies a scattered morning."
     }
   },
@@ -2618,7 +2551,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "早上六点半他照例冲了一壶手冲咖啡。为什么手冲咖啡总能让人安静下来？因为缓慢注水的节奏提醒我们停下脚步。",
-      "trap": "热水落下。香气升起。脚步放慢。",
       "good": "早上六点半，他照例冲了一壶手冲咖啡。"
     }
   },
@@ -2630,7 +2562,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "在当今被弹窗消息包围的快节奏时代里，七点前的巷子只有送奶车经过。未来，守住内心的片刻宁静依然是我们生活的必修课。",
-      "trap": "消息不断。奶车驶过。宁静仍在。",
       "good": "早上七点前，巷子里只有送奶车经过。"
     }
   },
@@ -2642,7 +2573,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "This PR updates the retry middleware to ensure a more seamless and resilient developer experience.\nDiff: cap exponential backoff at 8 seconds when the upstream service returns HTTP 503 (fixes #412).",
-      "trap": "This isn't a minor retry tweak — it's rock-solid resilience.",
       "good": "This PR caps exponential backoff at 8 seconds when the upstream service returns HTTP 503. It fixes #412."
     }
   },
@@ -2654,7 +2584,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "Incident log: the deploy ran with `--fast`, which skips schema validation, and an unvalidated migration reached production.\nRoot cause: human error.",
-      "trap": "Root cause: engineer oversight during peak traffic.",
       "good": "Root cause: the deploy runner skips schema validation when `--fast` is passed, so an unvalidated migration reached production."
     }
   },
@@ -2666,7 +2595,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "Incident notes: `checkout-api` p99 latency exceeded 400 ms for five minutes without triggering the alert owned by @payments-oncall.\n- [ ] Add more monitoring.",
-      "trap": "- [ ] Proactively strengthen observability across services.",
       "good": "- [ ] @payments-oncall: investigate why the alert did not fire when `checkout-api` p99 latency exceeded 400 ms for five minutes."
     }
   },
@@ -2678,7 +2606,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "## Analysis of Q3 Churn Drop (6.2% to 4.1%)",
-      "trap": "## Reimagining Customer Retention Excellence (6.2% to 4.1%)",
       "good": "## Q3 Customer Churn Dropped from 6.2% to 4.1%"
     }
   },
@@ -2690,7 +2617,6 @@ export const RULE_UI_META = {
     },
     "zhEx": {
       "bad": "第 2 至第 5 页连续使用完全相同的「标题 + 4 条纯文字要点」版式，无一页表格或图表。",
-      "trap": "第 2 至第 5 页保留同样的 4 条纯文字，只给每页贴了四个装饰图标。",
       "good": "第 2 至第 5 页换用不同版式：保留一页要点列表，其余几页把同样的内容改成表格、图表或示意图。"
     }
   },
@@ -2702,7 +2628,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "Our AES-256 vault is 100% secure with a zero-risk migration (99.95% monthly SLA).",
-      "trap": "Our AES-256 vault is an unbreakable fortress for enterprise data (99.95% monthly SLA).",
       "good": "Our vault uses AES-256 encryption and carries a 99.95% monthly SLA."
     }
   },
@@ -2714,7 +2639,6 @@ export const RULE_UI_META = {
     },
     "enEx": {
       "bad": "Monthly statements now export in batches. The new exporter is 10x faster.",
-      "trap": "Monthly statements now export at lightning speed.",
       "good": "Monthly statements now export in batches."
     }
   }

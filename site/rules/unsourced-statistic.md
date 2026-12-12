@@ -29,6 +29,5 @@ family: evidence/unsourced-stat
 ```text
 bad:  CI log summary: across 12 repos (112 docs), queue review time fell from 18 min to 10 min.
 Draft: Switching to the updated triage workflow boosts team efficiency by up to 45%.
-trap: Teams work smarter. Triage moves faster. Quality soars.
 good: Across 12 repos (112 docs), queue review time fell from 18 min to 10 min, measured from CI logs.
 ```

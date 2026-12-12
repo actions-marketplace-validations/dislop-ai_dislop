@@ -29,6 +29,5 @@ family: punctuation/rhetorical-qa
 
 ```text
 bad:  Why do internal dashboards collect dust after launch? Because they show vanity totals instead of next actions. The result? Teams export CSVs every Monday.
-trap: Dashboards fail. Numbers pile up. Teams export CSVs.
 good: Internal dashboards go unused when they show vanity totals without next actions, so teams end up exporting CSVs every Monday.
 ```

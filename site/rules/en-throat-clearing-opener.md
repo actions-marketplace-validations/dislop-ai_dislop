@@ -28,6 +28,5 @@ family: frame/opener
 
 ```text
 bad:  It is worth noting that CSV exports take up to 12 minutes for workspaces above 500,000 rows.
-trap: CSV exports aren't instant — they're built for precision, taking up to 12 minutes.
 good: CSV exports take up to 12 minutes for workspaces above 500,000 rows.
 ```

@@ -26,7 +26,6 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 ```text
 bad:  ## 关于三季度新客首周流失率（34% 降至 19%）的分析汇报
-trap: ## 重塑新客留存增长飞轮
 good: ## 三季度新客首周流失率从 34% 降至 19%
 ```
 
@@ -43,7 +42,6 @@ Atomic card: [slide-process-not-finding-title.md](../rules/slide-process-not-fin
 
 ```text
 bad:  Slides 2–5 all use identical 'Title + 4 plain bullets' boxes with zero tables, charts, or diagrams.
-trap: Slides 2–5 keep the exact same 4 bullets per slide and add decorative stock icons.
 good: Slides 2–5 vary the layout: one keeps the bullet list, and the others present the same points as a table, a chart, or a diagram.
 ```
 

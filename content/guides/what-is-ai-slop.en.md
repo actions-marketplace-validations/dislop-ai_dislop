@@ -3,7 +3,7 @@ slug: "what-is-ai-slop"
 lang: "en"
 title: "What is AI slop? Examples of low-quality AI content"
 navTitle: "What Is AI Slop?"
-description: "AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact."
+description: "AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown."
 summary: "AI slop is low-quality content generated with AI, often in bulk. A travel guide that praises the local bus service but never gives the promised timetable is one example. The missing times tell you what to fix. They can’t tell you who wrote the guide."
 category: "Fundamentals"
 published: "2026-11-23"
@@ -22,7 +22,7 @@ faqs:
     a: "No. It can flag an empty link. You still need to open the source and check whether it supports the claim."
 ---
 
-[Try a sample report in the workbench](https://dislop.com/#try=unfilled-placeholder) to see two edits that both pass the check. One invents a result.
+[Try a sample report in the workbench](https://dislop.com/#try=unfilled-placeholder) and look for the missing latency figure.
 
 ## 1. What counts as AI slop
 
@@ -42,17 +42,17 @@ Start with what a reader came to do. In the bus example, look for the last depar
 
 In the example below, a CSV export can take up to 12 minutes for workspaces above 500,000 rows. Cutting “up to” turns a maximum into a fixed wait. Cutting the row count makes the limit sound universal.
 
-![Compare two edits of a CSV export notice. Keep the 12-minute limit and the condition that it applies above 500,000 rows.](demo:workbench-live)
+![Compare a CSV export notice before and after editing. Keep the 12-minute limit and the condition that it applies above 500,000 rows.](demo:workbench-live)
 
 ## 3. Try a check on a sample report
 
-[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). The original says the test covered 14 gateways but leaves a placeholder for the latency figure. The workbench marks that gap as a defect.
+[Open the sample in the dislop workbench](https://dislop.com/#try=unfilled-placeholder). Look for the two places where the report needs a number.
 
-Choose **Flawed edit**. The placeholder is gone and the workbench shows “No matches.” The new sentence claims that performance improved dramatically, even though the draft supplied no evidence of an improvement.
+Read **Before**. The Q3 test covered 14 gateways. The workbench flags the placeholder where the p95 latency should be.
 
-Choose **After**. This version keeps the 14 gateways and says the report gives no latency figure. It also gets no matches. Only this version tells readers what the test report left out.
+Now read **After**. The count stays at 14. The next sentence reads “The report gives no p95 latency figure.” The placeholder is gone. To find out whether the gateways got faster, check the original measurements.
 
-To [check your own draft](https://dislop.com/#workbench), paste a paragraph into “My draft.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.
+To [check your own draft](https://dislop.com/#workbench), paste a paragraph into “My work.” The free local check runs in your browser without signing in or uploading the draft. Compare any revision with the original before publishing.
 
 ## 4. What the research measured
 

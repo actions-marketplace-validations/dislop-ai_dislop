@@ -27,11 +27,10 @@
 }
 ```
 
-## 三段对照
+## 改前和改后
 
-- **原稿**：``<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"><span>AI 强力驱动</span><h2>3 座东侧大棚待通风</h2><a href="#">下载日志</a></div>``
-- **改过头**：``<div class="backdrop-blur-md bg-white/30 border-l-4 border-purple-500"><span class="rounded-full">实时可信</span><a href="#">下载日志</a></div>``
-- **改干净**：``<section class="panel"><h2>3 座东侧大棚待通风</h2><a href="/logs/greenhouse">下载日志</a></section>``
+- **改前**：``<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"><span>AI 强力驱动</span><h2>3 座东侧大棚待通风</h2><a href="#">下载日志</a></div>``
+- **改后**：``<section class="panel"><h2>3 座东侧大棚待通风</h2><a href="/logs/greenhouse">下载日志</a></section>``
 
 ## 这些别删
 

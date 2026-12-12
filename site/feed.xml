@@ -28,7 +28,7 @@
     <link href="https://dislop.com/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/guides/deslop-pptx-docx/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>Find stray Markdown in Word, check PowerPoint text size and see why a scanned PDF can return exit code 0. Compare the edited file with the original.</summary>
+    <summary>Find stray asterisks in Word and placeholders in PowerPoint tables. Check text size and review exported PDFs page by page.</summary>
   </entry>
   <entry>
     <title>Fix a broken report link in AI-generated HTML</title>
@@ -56,6 +56,6 @@
     <link href="https://dislop.com/guides/what-is-ai-slop/"/>
     <id>https://dislop.com/guides/what-is-ai-slop/</id>
     <updated>2026-12-12T00:00:00Z</updated>
-    <summary>AI slop is low-quality content made with AI, often in bulk. Compare two edits of the same report to see how a smoother sentence can hide a missing fact.</summary>
+    <summary>AI slop is low-quality content made with AI, often in bulk. See how to flag a missing measurement in a sample report and explain what’s still unknown.</summary>
   </entry>
 </feed>

@@ -29,6 +29,5 @@ family: punctuation/rhetorical-qa
 
 ```text
 bad:  At 6:30 a.m. he brewed a cup of pour-over coffee. Why does brewing pour-over coffee feel so grounding? Because the deliberate pace invites us to pause.
-trap: Warm water. Slow pour. Quiet pause.
 good: At 6:30 a.m. he brewed a cup of pour-over coffee.
 ```

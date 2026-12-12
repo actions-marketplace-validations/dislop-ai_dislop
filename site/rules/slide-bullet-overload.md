@@ -28,6 +28,5 @@ family: deck/density
 
 ```text
 bad:  Slide lists 9 separate top-level bullets covering pricing, onboarding, compliance, SLA, and billing.
-trap: Slide wraps 9 bullets into 9 tiny pill badges.
 good: Split into two slides, commercial terms (pricing, billing, SLA) and rollout (onboarding, compliance), each with a short list.
 ```

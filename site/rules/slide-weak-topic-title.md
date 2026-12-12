@@ -29,6 +29,5 @@ family: deck/density
 
 ```text
 bad:  Title: 'Background' (The slide reports that shoppers abandoned 38% of carts on mobile Safari.)
-trap: Title: 'Mobile Safari accounts for 38% of all abandoned carts'
 good: Title: 'Shoppers abandoned 38% of carts on mobile Safari'
 ```
