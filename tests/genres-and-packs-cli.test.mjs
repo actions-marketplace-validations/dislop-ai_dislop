@@ -87,10 +87,10 @@ test("Multi-axis CLI selectors (--doc-lang, --report-lang, --modality, --genre) 
 
     const ruleIds = report.items.map((i) => i.ruleId);
     assert.ok(ruleIds.includes("en/genre/tech-doc/unanchored-multiplier"));
-    assert.ok(ruleIds.includes("en/genre/tech-doc/unsubstantiated-absolute"));
-    assert.ok(ruleIds.includes("en/genre/essay/excessive-em-dash"));
+    assert.ok(!ruleIds.includes("en/genre/tech-doc/unsubstantiated-absolute"));
+    assert.ok(!ruleIds.some((id) => id.endsWith("/excessive-em-dash")));
     assert.ok(ruleIds.includes("zh/genre/tech-doc/unanchored-multiplier"));
-    assert.ok(ruleIds.includes("zh/genre/tech-doc/unsubstantiated-absolute"));
+    assert.ok(!ruleIds.includes("zh/genre/tech-doc/unsubstantiated-absolute"));
 
     // 2. Explicit `--report-lang zh` on a clean English doc renders Chinese terminal summary
     const cleanEn = path.join(root, "clean.md");
@@ -128,8 +128,23 @@ test("Multi-axis CLI selectors (--doc-lang, --report-lang, --modality, --genre) 
   }
 });
 
+test("technical claims and punctuation alone do not invite edits, even in a mixed draft", async () => {
+  for (const [language, body, opener] of [
+    ["zh", "系统并不绝对安全。原文写着“绝对安全、零风险”。\n\n今晚八点,我来接你;别走远。", "值得注意的是，"],
+    ["en", "No system is 100% secure. The contract specifies 100% uptime.", "It is worth noting that "],
+  ]) {
+    for (const prefix of ["", opener]) {
+      const doc = parseDocumentText(prefix + body, "notice.md", "md");
+      const packs = await resolveActivePacks(doc, { languages: [language], genres: ["tech-doc", "essay"] });
+      const items = await runDeterministicPackChecks(doc, packs);
+      assert.deepEqual(items.map((item) => item.ruleId), prefix ? [`${language}/core/prose/throat-clearing`] : []);
+      if (prefix) assert.equal(items[0].suggestedReplacement, body.match(/^[^.。]+[.。]/)[0]);
+    }
+  }
+});
+
 test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and compile prompts cleanly", async () => {
-  // EN tech-doc: flags bare multiplier, absolute guarantee, unsourced consensus; skips anchored baselines
+  // EN tech-doc: flags bare multiplier and unsourced consensus; skips anchored baselines
   const enTech = parseDocumentText(
     [
       "# 5x faster heading should be ignored",
@@ -147,7 +162,7 @@ test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and
   const enTechItems = await runDeterministicPackChecks(enTech, enTechPacks);
   const enTechRules = enTechItems.map((i) => i.ruleId);
   assert.equal(enTechRules.filter((r) => r === "en/genre/tech-doc/unanchored-multiplier").length, 1);
-  assert.ok(enTechRules.includes("en/genre/tech-doc/unsubstantiated-absolute"));
+  assert.ok(!enTechRules.includes("en/genre/tech-doc/unsubstantiated-absolute"));
   assert.ok(enTechRules.includes("en/genre/tech-doc/unsourced-attribution"));
   assert.ok(enTechItems.every((i) => i.kind === "suggestion"));
 
@@ -155,7 +170,7 @@ test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and
   assert.ok(enTechPrompts.rules.some((r) => r.ruleId === "en/genre/tech-doc/shallow-root-cause"));
   assert.ok(enTechPrompts.rules.some((r) => r.ruleId === "en/genre/tech-doc/vague-action-item"));
 
-  // EN essay: flags 3+ em-dashes and balanced semicolon tricolon; skips normal 1 em-dash
+  // EN essay: flags the balanced tricolon and leaves the author’s dashes alone
   const enEssay = parseDocumentText(
     [
       "The harbor ferry — rusted at the bow — arrived on schedule.",
@@ -170,7 +185,7 @@ test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and
   const enEssayPacks = await resolveActivePacks(enEssay, { languages: ["en"], genres: ["essay"] });
   const enEssayItems = await runDeterministicPackChecks(enEssay, enEssayPacks);
   const enEssayRules = enEssayItems.map((i) => i.ruleId);
-  assert.equal(enEssayRules.filter((r) => r === "en/genre/essay/excessive-em-dash").length, 1);
+  assert.ok(!enEssayRules.some((id) => id.endsWith("/excessive-em-dash")));
   assert.ok(enEssayRules.includes("en/genre/essay/semicolon-tricolon"));
 
   // ZH tech-doc & essay
@@ -187,7 +202,7 @@ test("Genre packs (en/zh tech-doc & essay) enforce high-restraint boundaries and
   const zhTechItems = await runDeterministicPackChecks(zhTech, zhTechPacks);
   const zhTechRules = zhTechItems.map((i) => i.ruleId);
   assert.equal(zhTechRules.filter((r) => r === "zh/genre/tech-doc/unanchored-multiplier").length, 1);
-  assert.ok(zhTechRules.includes("zh/genre/tech-doc/unsubstantiated-absolute"));
+  assert.ok(!zhTechRules.includes("zh/genre/tech-doc/unsubstantiated-absolute"));
   assert.ok(zhTechRules.includes("zh/genre/tech-doc/unsourced-attribution"));
 
   const zhEssay = parseDocumentText(
@@ -230,7 +245,7 @@ test("Config overrides support docLang, reportLang, modality, and genre per dire
     fs.writeFileSync(path.join(root, "docs", "api.md"), "The proxy is 10x faster.\n", "utf8");
     fs.writeFileSync(
       path.join(root, "essays", "port.md"),
-      "The ferry — old — loud — slow — docked late.\n",
+      "Rain hits the iron roof; wind shakes the wooden frame; tide pulls the dark pier.\n",
       "utf8",
     );
 
@@ -244,7 +259,7 @@ test("Config overrides support docLang, reportLang, modality, and genre per dire
     assert.equal(await runCli(["check", "essays/port.md", "--no-llm", "--json"], ioEssay), 0);
     const essayRep = JSON.parse(ioEssay.getStdout());
     assert.deepEqual(essayRep.genres, ["essay"]);
-    assert.ok(essayRep.items.some((i) => i.ruleId === "en/genre/essay/excessive-em-dash"));
+    assert.ok(essayRep.items.some((i) => i.ruleId === "en/genre/essay/semicolon-tricolon"));
 
     // CLI `--genre` overrides project override
     const ioOverride = makeIo({ cwd: root, cfgDir });

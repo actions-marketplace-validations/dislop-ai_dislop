@@ -438,7 +438,8 @@ test("v1.2.0 prose & genre: isCodeStyle skip, EN meta-narration/bold UI labels, 
   assert.ok(wechatPacks.some((p) => p.name === "zh/genre/wechat-im"));
   const spec5Rules = (await runDeterministicPackChecks(spec5Hit, wechatPacks)).map((f) => f.ruleId);
   assert.ok(spec5Rules.includes("zh/genre/wechat-im/im-service-wrapper"));
-  assert.ok(spec5Rules.includes("zh/genre/wechat-im/im-decorative-punctuation"));
+  const plain = parseDocumentText("明天见～ 带两样东西——①「登记表」②「收据」。", "plain.md", "md");
+  assert.deepEqual(await runDeterministicPackChecks(plain, wechatPacks), []);
 
   const spec5Clean = parseDocumentText(
     "行情接口我刚拿旧测试号试了下已经过期了 报错 -1010 另外标准基础包里没有历史复权正文\n\n拉群后主要跟对方确认这两件事：\n- 给个新的机构版测试号和接口文档\n- 确认历史复权正文和展示授权怎么计费",
@@ -454,7 +455,6 @@ test("v1.2.0 prose & genre: isCodeStyle skip, EN meta-narration/bold UI labels, 
   );
   const spec6Rules = (await runDeterministicPackChecks(spec6Hit, wechatPacks)).map((f) => f.ruleId);
   assert.ok(spec6Rules.includes("zh/genre/wechat-im/im-service-wrapper"));
-  assert.ok(spec6Rules.includes("zh/genre/wechat-im/im-decorative-punctuation"));
   assert.ok(spec6Rules.includes("zh/genre/wechat-im/im-emoji-cluster"));
 
   const spec6Clean = parseDocumentText(

@@ -6,9 +6,6 @@ const UNANCHORED_MULTIPLIER_RE =
 const BASELINE_ANCHOR_RE =
   /\b(?:from\s+\d|vs\.?|versus|compared\s+(?:to|with)|baseline|benchmark|measured|p9[059]|ms\b|s\b|req\/s|qps|mb\/s|gb\/s)\b/i;
 
-const ABSOLUTE_CLAIM_RE =
-  /\b(?:always\s+guaranteed|100%\s+(?:bug[- ]free|uptime|guaranteed|secure|reliable)|never\s+fails|zero\s+downtime\s+guaranteed|completely\s+(?:fail[- ]safe|unbreakable|immune))\b/i;
-
 const UNSOURCED_ATTRIBUTION_RE =
   /\b(?:studies\s+show|research\s+shows|experts\s+agree|industry\s+leaders\s+agree|it\s+is\s+widely\s+known\s+that|many\s+engineers\s+agree)\b/i;
 
@@ -34,24 +31,6 @@ export default definePackScripts({
             "Bare performance multiplier without a named baseline, workload, or before/after measurement.",
           rewritePrompt:
             "Cite the measured before/after baseline and workload for this claim, or remove the multiplier.",
-        });
-      }
-
-      const absMatch = masked.match(ABSOLUTE_CLAIM_RE);
-      if (absMatch) {
-        const quote = text.slice(absMatch.index, absMatch.index + absMatch[0].length);
-        ctx.reportSuggestion({
-          ruleId: "unsubstantiated-absolute",
-          priority: "strong",
-          fixSafety: "manual",
-          actionType: "prompt",
-          targetId: seg.id,
-          line: seg.line,
-          originalQuote: quote,
-          reason:
-            "Unqualified absolute reliability or security claim reads as marketing filler in technical docs.",
-          rewritePrompt:
-            "State the concrete failure boundary, SLA target, or test coverage instead of an absolute guarantee.",
         });
       }
 

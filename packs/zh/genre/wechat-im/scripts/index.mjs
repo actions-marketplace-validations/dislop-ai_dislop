@@ -27,24 +27,14 @@ const ZH_IM_WRAPPER_PATTERNS = [
   },
 ];
 
-const CIRCLED_NUMERAL_RE = /[\u2460-\u2469]/g;
-const CORNER_QUOTE_RE = /「[^」\n]{1,32}」/g;
-const EM_DASH_ZH_RE = /——/;
-const TRAILING_TILDE_RE = /～(?=\s|$|[！!。，,？?])|[\u4e00-\u9fff]～/;
-const RANGE_TILDE_RE =
-  /(?:(?:星期|周|礼拜)[一二三四五六日天末](?:上午|下午|晚上|早|晚)?\s*～\s*(?:星期|周|礼拜)?[一二三四五六日天末](?:上午|下午|晚上|早|晚)?|[\d一二三四五六七八九十百千万两]+(?:[点时分月日号周年岁天次倍%元块万亿])?\s*～\s*[\d一二三四五六七八九十百千万两]+|[A-Za-z0-9]\s*～\s*[A-Za-z0-9])/g;
 const EMOJI_RE = /\p{Extended_Pictographic}/gu;
 
 function maskInlineAndQuotes(text) {
-  return maskInlineCode(text)
-    .replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length))
-    .replace(RANGE_TILDE_RE, (m) => " ".repeat(m.length));
+  return maskInlineCode(text).replace(/“[^”\n]{1,40}”/g, (m) => " ".repeat(m.length));
 }
 
 export default definePackScripts({
   check(doc, ctx) {
-    let totalCircled = 0;
-    let firstCircledSeg = null;
     let totalEmojis = 0;
     let firstEmojiSeg = null;
     const allEmojis = [];
@@ -72,64 +62,12 @@ export default definePackScripts({
         }
       }
 
-      const circled = masked.match(CIRCLED_NUMERAL_RE) || [];
-      if (circled.length > 0) {
-        totalCircled += circled.length;
-        if (!firstCircledSeg) firstCircledSeg = seg;
-      }
-
-      const cornerQuotes = masked.match(CORNER_QUOTE_RE) || [];
-      const hasEmDash = EM_DASH_ZH_RE.test(masked);
-      if (hasEmDash || cornerQuotes.length >= 2) {
-        const quoteSample = hasEmDash ? "——" : cornerQuotes.slice(0, 2).join(" / ");
-        ctx.reportSuggestion({
-          ruleId: "im-decorative-punctuation",
-          priority: "moderate",
-          fixSafety: "manual",
-          actionType: "prompt",
-          targetId: seg.id,
-          line: seg.line,
-          originalQuote: quoteSample,
-          reason: "微信短消息中混入书面装饰标点（“——”破折号或密集“「」”引号），呈现明显 AI 代写痕迹。",
-          rewritePrompt: "改为自然口语断句、普通空格或简洁列表，去掉不必要的破折号与装饰引号。",
-        });
-      }
-
-      const tildeMatch = masked.match(TRAILING_TILDE_RE);
-      if (tildeMatch) {
-        ctx.reportSuggestion({
-          ruleId: "im-decorative-punctuation",
-          priority: "moderate",
-          fixSafety: "manual",
-          actionType: "prompt",
-          targetId: seg.id,
-          line: seg.line,
-          originalQuote: text.slice(tildeMatch.index, tildeMatch.index + tildeMatch[0].length),
-          reason: "即时消息中出现营销客服腔波浪号“～”，削弱真实沟通质感。",
-          rewritePrompt: "删去语气拖尾波浪号“～”，按正常口语直接收句。",
-        });
-      }
-
       const emojis = masked.match(EMOJI_RE) || [];
       if (emojis.length > 0) {
         totalEmojis += emojis.length;
         allEmojis.push(...emojis);
         if (!firstEmojiSeg) firstEmojiSeg = seg;
       }
-    }
-
-    if (totalCircled >= 2 && firstCircledSeg) {
-      ctx.reportSuggestion({
-        ruleId: "im-decorative-punctuation",
-        priority: "moderate",
-        fixSafety: "manual",
-        actionType: "prompt",
-        targetId: firstCircledSeg.id,
-        line: firstCircledSeg.line,
-        originalQuote: firstCircledSeg.text.slice(0, 80),
-        reason: `短消息中连续使用 ${totalCircled} 个带圈序号（①②③）行内堆叠要点，可读性差且呈现明显助手腔。`,
-        rewritePrompt: "改用自然换行分段或简洁短横线列表，避免行内带圈序号堆砌。",
-      });
     }
 
     if (totalEmojis >= 3 && firstEmojiSeg) {

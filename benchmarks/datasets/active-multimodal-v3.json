@@ -438,13 +438,12 @@
       "content": "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that patience matters more than speed."
     },
     {
-      "id": "a2-pos-en-em-dash-overuse",
+      "id": "a2-clean-en-em-dash",
       "track": "A2-suggestion",
       "lang": "en",
       "format": "md",
-      "expected": "slop",
-      "expectedKind": "suggestion",
-      "expectedRuleIds": ["en/core/prose/excessive-em-dash"],
+      "expected": "clean",
+      "expectedKind": "none",
       "content": "The station clock — brass-rimmed — stopped at 4:10 — right before the rain — leaving the platform quiet."
     },
     {
@@ -548,13 +547,12 @@
       "content": "本次改造以工单分级为重要抓手，全面赋能一线客服团队形成服务闭环，持续夯实产品数字底座。"
     },
     {
-      "id": "a2-pos-zh-halfwidth-punct",
+      "id": "a2-clean-zh-halfwidth-punct",
       "track": "A2-suggestion",
       "lang": "zh",
       "format": "md",
-      "expected": "slop",
-      "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/core/prose/halfwidth-cjk-punctuation"],
+      "expected": "clean",
+      "expectedKind": "none",
       "content": "冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊里,茶杯边沾了点冷味。"
     },
     {
@@ -1173,7 +1171,7 @@
       "docLang": "zh",
       "expected": "slop",
       "expectedKind": "suggestion",
-      "expectedRuleIds": ["zh/genre/wechat-im/im-service-wrapper", "zh/genre/wechat-im/im-decorative-punctuation"],
+      "expectedRuleIds": ["zh/genre/wechat-im/im-service-wrapper"],
       "content": "收到，关于行情接口的联调情况，我这边已完成初步实测，核心结论如下：① 旧测试账号已于月底过期（报错码 -1010）；② 标准「基础行情 API」并不包含「历史复权正文」——若需接入，烦请您那边拉群对接商务。有任何问题随时发我，多谢。"
     },
     {

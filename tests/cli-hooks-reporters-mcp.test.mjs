@@ -357,17 +357,15 @@ test("wechat-im genre registration and genre-over-core bare-rule deduplication w
       0,
     );
     const rep = JSON.parse(ioEssay.getStdout());
-    const emDashHits = rep.items.filter((i) => i.ruleId.endsWith("/excessive-em-dash"));
-    assert.equal(emDashHits.length, 1);
-    assert.equal(emDashHits[0].ruleId, "en/genre/essay/excessive-em-dash");
+    assert.deepEqual(rep.items, []);
 
-    // Also test finalizeReportItems directly for genre-over-core dedup
+    // Use a synthetic pair so the deduplication test is independent of the shipped rules.
     const deduped = finalizeReportItems(
       [
         {
           kind: "suggestion",
           pack: "en/core/prose",
-          ruleId: "en/core/prose/excessive-em-dash",
+          ruleId: "en/core/prose/sample-rule",
           targetId: "P1-S1",
           priority: "moderate",
           fixSafety: "manual",
@@ -379,7 +377,7 @@ test("wechat-im genre registration and genre-over-core bare-rule deduplication w
         {
           kind: "suggestion",
           pack: "en/genre/essay",
-          ruleId: "en/genre/essay/excessive-em-dash",
+          ruleId: "en/genre/essay/sample-rule",
           targetId: "P1-S1",
           priority: "moderate",
           fixSafety: "manual",
@@ -392,7 +390,7 @@ test("wechat-im genre registration and genre-over-core bare-rule deduplication w
       { segments: [{ id: "P1-S1", text: "sample" }] },
     );
     assert.equal(deduped.length, 1);
-    assert.equal(deduped[0].ruleId, "en/genre/essay/excessive-em-dash");
+    assert.equal(deduped[0].ruleId, "en/genre/essay/sample-rule");
 
     // `--genre wechat-im` is accepted by CLI without error
     const imPath = path.join(root, "im.md");

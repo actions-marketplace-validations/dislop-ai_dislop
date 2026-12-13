@@ -50,8 +50,6 @@ const ZH_BUZZWORD_POOL = [
   "势能",
 ];
 
-const ZH_HALFWIDTH_CJK_PUNCT_RE = /(?<=[\u4e00-\u9fff])([,;])(?=[\u4e00-\u9fff])/g;
-
 const DEFINITION_OR_DUTY_RE = /(?:是指|应当|不得|须|有权|禁止)/;
 
 const SECOND_ORDER_ZH_SLOGAN_RE =
@@ -72,10 +70,6 @@ const ZH_PERFORMATIVE_VIOLENT_VERB =
 const ZH_PERFORMATIVE_VERB_METAPHOR_RE = new RegExp(
   `(?:(?:把|将)[^，。！？\\n]{0,10}${ZH_ABSTRACT_METAPHOR_TARGET}[^，。！？\\n]{0,8}(?:死死|牢牢|彻底|直接|一拳|一把)?${ZH_PERFORMATIVE_VIOLENT_VERB}|(?:死死|牢牢|直接|一拳|一把|彻底)${ZH_PERFORMATIVE_VIOLENT_VERB}[^，。！？\\n]{0,10}${ZH_ABSTRACT_METAPHOR_TARGET}|${ZH_PERFORMATIVE_VIOLENT_VERB}(?:行业)?${ZH_ABSTRACT_METAPHOR_TARGET}|(?:直接|一把|彻底)?撕开(?:行业)?遮羞布|(?:死死|牢牢)焊在)`,
 );
-
-function maskInlineAndUrls(text) {
-  return maskInlineCode(text).replace(/https?:\/\/[^\s)>\]"']+/gi, (m) => " ".repeat(m.length));
-}
 
 function maskInlineAndQuotedSpecimens(text) {
   return maskInlineCode(text)
@@ -313,39 +307,6 @@ export default definePackScripts({
           reason: "连续堆砌三个及以上空洞四字套话排比，缺乏具体动作或边界信息。",
           rewritePrompt: "根据原文写清谁做了什么、结果怎样。只重复上文的部分可以省去。缺少依据时，另问作者具体改了什么，不编数字。",
         });
-      }
-
-      const punctMasked = maskInlineAndUrls(text);
-      const halfwidthHits = punctMasked.match(ZH_HALFWIDTH_CJK_PUNCT_RE);
-      if (halfwidthHits && halfwidthHits.length >= 2) {
-        let fixed = "";
-        for (let i = 0; i < text.length; i += 1) {
-          if (
-            (text[i] === "," || text[i] === ";") &&
-            punctMasked[i] === text[i] &&
-            i > 0 &&
-            i + 1 < text.length &&
-            /[\u4e00-\u9fff]/.test(text[i - 1]) &&
-            /[\u4e00-\u9fff]/.test(text[i + 1])
-          ) {
-            fixed += text[i] === "," ? "\uff0c" : "\uff1b";
-          } else {
-            fixed += text[i];
-          }
-        }
-        if (fixed !== text) {
-          ctx.reportSuggestion({
-            ruleId: "halfwidth-cjk-punctuation",
-            priority: "moderate",
-            fixSafety: "safe",
-            actionType: "replace",
-            targetId: seg.id,
-            line: seg.line,
-            originalQuote: seg.text,
-            suggestedReplacement: fixed,
-            reason: "中文正文句子间混用了半角英文逗号或分号，统一为全角中文标点。",
-          });
-        }
       }
 
       if (seg.id.endsWith("-S1") && seg.blockKind === "list-item") {

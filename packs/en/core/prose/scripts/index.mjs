@@ -249,21 +249,6 @@ export default definePackScripts({
         });
       }
 
-      const emDashCount = (masked.match(/\u2014/g) || []).length;
-      if (emDashCount >= 3) {
-        ctx.reportSuggestion({
-          ruleId: "excessive-em-dash",
-          priority: "hint",
-          fixSafety: "manual",
-          actionType: "prompt",
-          targetId: seg.id,
-          line: seg.line,
-          originalQuote: seg.text,
-          reason: `Single sentence packs ${emDashCount} em-dashes, fragmenting flow.`,
-          rewritePrompt: "Split parenthetical em-dash chains into separate direct sentences or commas.",
-        });
-      }
-
       if (seg.id.endsWith("-S1") && (seg.blockKind === "list-item" || !seg.blockKind)) {
         const boldLabel = text.match(/^\*\*([^*\n]{2,40})\*\*\s*[:\u2014-]/);
         const labelInner = boldLabel ? boldLabel[1].trim() : "";

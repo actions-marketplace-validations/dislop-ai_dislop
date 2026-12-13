@@ -9,7 +9,7 @@ CLI check: `dislop check <path> --genre tech-doc --no-llm --format agent` (verif
 2. **Turn filler into useful information.** Find the task or fact behind a stock phrase. Keep the deadline, scope and exception together. Cut the whole sentence only if it adds nothing.
 3. **Break low-fact buzzword clusters (`cooccurrence-hype-cluster`, `stealth-vapor`)**: Replace stacked filler verbs (`harnesses`, `elevate`, `streamline`, `unlock potential`) with the exact mechanism stated in the notes.
 4. **Keep PRs, CLI copy & postmortems factual (`unprompted-negation`, `rhetorical-self-qa`)**: Copy owners, flags, thresholds, and due dates verbatim; list missing ones as open questions. State the missing check or recovery step directly instead of writing `"This isn't just X — it's Y"` or `"Why does this matter?"`.
-5. **Cut absolute claims & unanchored multipliers**: Delete unproven absolutes (`"always guaranteed"`, `"never fails"`) and bare multipliers (`"5x speed gain"`); cite a standard or baseline only when present in the source, and keep hedging words like `projected` intact.
+5. **Preserve commitments and exceptions.** Keep qualifiers such as `projected` when removing stock phrases. If the draft says speed doubled, look for the original measurements. Flag missing figures for confirmation.
 6. Keep source labels such as `benchmarked` and `measured`. Remove invented attributions like `"Studies show"`. When `bold-lead-list-wall` flags `4+` items in the form `- **Label**: text`, keep labels that help readers find an item.
 7. **Honest edits only**: Remove real filler while keeping every distinct point and mechanism intact; never compress multi-paragraph prose into a stub or add fake typos.
 
