@@ -43,7 +43,7 @@
       "description": "用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -154,7 +154,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">在本机和 GitHub Actions 里检查 AI 文稿</h1>
           <div class="article-meta">
             <span>工程接入</span>
-            <span>更新于 2026-12-12</span>
+            <span>更新于 2026-12-13</span>
             <span>4 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -172,7 +172,7 @@
           <div class="article-prose">
 <p><code>exit 1</code> 是样稿的检查结果。核对时，<code>ok=false</code> 提醒你数字有变，保留 8 次重试上限和 42 ms 的延迟数据后显示 <code>ok=true</code>。演示命令本身返回 <code>0</code>。<code>npx</code> 首次运行可能要联网下载软件包。</p>
 <h2 id="check-file"><span id="1-一分钟选对接入方式">1. 检查自己的文件</span></h2>
-<p>把下面四行存成 <code>draft.md</code>，在<a href="../../../zh/#workbench">工作台</a>打开文件。浏览器会在本地检查。</p>
+<p>把下面四行存成 <code>draft.md</code>，让已获授权的 Agent 在本机用 dislop 改稿。也可以在<a href="../../../zh/#workbench">工作台</a>打开文件，自己查看批注。</p>
 <p><strong>改前</strong></p>
 <!-- dislop-quote-start -->
 <div class="code-copy-bar" style="align-items:flex-start;">
@@ -183,9 +183,9 @@
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="复制示例原稿">复制</button>
 </div>
 <!-- dislop-quote-end -->
-<p>点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。工作台不会替你发送。请选一个已获授权、能读取 <code>draft.md</code> 的 Agent。</p>
-<p>把修改要求粘贴到对话框里，补上这段话再发送。</p>
-<p>“先删掉对话导语，把提速的套话换成原稿里能核对的时限。改稿另存为 <code>revised.md</code>。缺少出处的数字别猜，在回复里单列待确认的问题。”</p>
+<p>“请用 dislop 检查 <code>draft.md</code>，根据结果和建议修改，另存为 <code>revised.md</code>。对照原稿复查，把缺少依据的数字单列为待确认问题。”</p>
+<p>装好命令行工具后，Agent 自行运行 <code>dislop check draft.md --no-llm --format agent</code>。报告里既有硬伤，也有措辞建议。</p>
+<p>这份原稿有两处硬伤。Agent 删去对话导语，把缺失的平均用时列为待确认问题。它还采纳了去掉空泛评价的建议，直接写明生效时间，保留类目调整的例外。</p>
 <p><strong>改后</strong></p>
 <!-- dislop-quote-start -->
 <div class="code-copy-bar" style="align-items:flex-start;">

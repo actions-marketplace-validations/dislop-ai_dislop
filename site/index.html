@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – AI slop checker for email, reports, slides and web pages</title>
-  <meta name="description" content="Check emails, reports, slides and web pages for AI slop. Give your agent specific edits for filler, chat replies and placeholders. Compare with the original.">
+  <meta name="description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/">
   <meta property="og:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta property="og:description" content="Check emails, reports, slides and web pages for AI slop. Give your agent specific edits for filler, chat replies and placeholders. Compare with the original.">
+  <meta property="og:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta name="twitter:description" content="Check emails, reports, slides and web pages for AI slop. Give your agent specific edits for filler, chat replies and placeholders. Compare with the original.">
+  <meta name="twitter:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/">
@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="./styles.css?v=20261212w">
-  <script type="module" src="./app.js?v=20261213c"></script>
+  <script type="module" src="./app.js?v=20261213d"></script>
   <script src="./lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Resource Index">
@@ -86,10 +86,10 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Check emails, reports, slides and web pages for AI slop. Give your agent specific edits for filler, chat replies and placeholders. Compare with the original.",
+      "description": "Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.",
       "featureList": [
         "Find chatbot replies, filler and unfilled placeholders in emails, reports, slides and web pages.",
-        "Copy instructions with locations and editing advice for an agent that has the original.",
+        "Your agent runs dislop, fixes defects and applies suggestions that fit the context.",
         "Compare numbers, times and links after editing. Review conditions and exceptions by hand.",
         "Remote MCP sends submitted text to dislop.com."
       ],
@@ -157,7 +157,7 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Check for AI slop</h1>
-            <p class="lead-sub" data-i18n="lead.sub">Spot chatbot replies, filler and placeholders in emails, reports, slides and web pages. Give your agent specific edits, then check the facts against the original. Free in your browser. No login or upload.</p>
+            <p class="lead-sub" data-i18n="lead.sub">Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits using dislop’s findings and suggestions. Free local checks. No login or upload.</p>
           </div>
 
           <div class="hero-cta-row">
@@ -186,7 +186,7 @@
                 </div>
                 <!-- dislop-quote-end -->
                 <div id="hero-proof-feedback">
-                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>For the agent · </strong>Lead with who can pin a recording. Keep the 90-day limit tied to unpinned recordings.</span></li><li><span class="hero-note-dot is-error"></span><span><strong>To confirm · </strong>Ask the support team for the missing email address.</span></li></ul>
+                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion · </strong>Lead with who can pin a recording. Keep the 90-day limit tied to unpinned recordings.</span></li><li><span class="hero-note-dot is-error"></span><span><strong>To confirm · </strong>Ask the support team for the missing email address.</span></li></ul>
                 </div>
                 <noscript><p class="hero-proof-verdict"><strong>After</strong> Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting.</p></noscript>
               </div>
@@ -338,7 +338,7 @@
 
           <div class="wb-next-step ai-assist-bar" id="ai-assist-bar">
             <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">Copy instructions for your agent</button>
-            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>Includes file names and locations, never the draft. Paste into a chat with an agent that has the original.</p>
+            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>Copies file names, locations and editing notes without the draft. You can paste these into a chat with an agent that has the original.</p>
 
             <details class="wb-optional">
               <summary>Cloud review and writing style</summary>
@@ -399,8 +399,8 @@
               </div>
             </li>
             <li>
-              <h3 data-i18n="surf.w1Title">Give your agent the original</h3>
-              <p data-i18n="surf.w1Desc">Copy the editing instructions or install the Skill. Plugins can add hosted MCP. Even with local MCP, your agent may send tool output to a model.</p>
+              <h3 data-i18n="surf.w1Title">Let your agent check and edit</h3>
+              <p data-i18n="surf.w1Desc">With access to the original and dislop, your agent fixes defects, weighs suggestions in context and rechecks the edit. Even with local MCP, your agent may send tool output to a model.</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">Cloud MCP</h3>
@@ -534,7 +534,7 @@
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">How to brief your agent</h2>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">How an agent revises a draft</h2>
           <p class="section-desc" data-i18n="cases.desc">Keep the measurements in a release note. On a help page, say when a time limit applies.</p>
         </div>
         <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More examples (.md) →</a>
@@ -555,7 +555,7 @@
         <article class="case-card">
         <span class="case-kicker">Our homepage</span>
         <h3 class="case-title">Show the next step</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">After</span>Check for AI slop. Spot chatbot replies, filler and placeholders in emails, reports, slides and web pages. Give your agent specific edits, then check the facts against the original. Free in your browser. No login or upload.</div><p class="case-note">Tell readers how to brief their agent and where the check runs.</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">After</span>Check for AI slop. Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits using dislop’s findings and suggestions. Free local checks. No login or upload.</div><p class="case-note">Explain how the agent uses findings and suggestions to edit the draft and where the check runs.</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>
@@ -579,14 +579,14 @@
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">From instructions to a checked draft</h2>
-          <p class="section-desc" data-i18n="demos.desc">See how to brief an agent in the workbench and catch a changed number with the CLI.</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Checking a draft and its revision</h2>
+          <p class="section-desc" data-i18n="demos.desc">See what the workbench flags and how the CLI catches a changed number.</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="Choose a demo scene" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">Brief your agent</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">Review findings</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Check an edit</span></button>
         </div>
 
@@ -602,7 +602,7 @@
             <div class="demo-cap-head">
               <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">12 minutes is the upper limit</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">Ask the agent to keep the limit tied to workspaces with more than 500,000 rows. Request the average separately if you need it.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">The limit only applies to workspaces with more than 500,000 rows. The source gives no average.</span>
           </div>
         </div>
 
@@ -897,8 +897,8 @@
       <div class="guides-index">
         <a class="guide-index-item" href="./guides/agent-cli-mcp-tutorial/" data-guide-slug="agent-cli-mcp-tutorial">
           <span class="guide-index-cat" data-i18n="guides.g4Cat">Setup &amp; CI · 4 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g4Title">Give your agent specific edits</strong>
-          <span class="guide-index-desc" data-i18n="guides.g4Desc">Copy the instructions and check the revised claims. Follow the CLI and GitHub Actions examples for repeat checks.</span>
+          <strong class="guide-index-title" data-i18n="guides.g4Title">How your agent edits with dislop</strong>
+          <span class="guide-index-desc" data-i18n="guides.g4Desc">See how an agent handles defects and suggestions and checks the revision. Includes CLI and GitHub Actions examples.</span>
         </a>
         <a class="guide-index-item" href="./guides/remove-ai-slop-writing/" data-guide-slug="remove-ai-slop-writing">
           <span class="guide-index-cat" data-i18n="guides.g1Cat">Writing &amp; Editing · 3 min</span>

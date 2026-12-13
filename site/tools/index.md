@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 version: 1.3.8
-snapshot: 2026-12-12
+snapshot: 2026-12-13
 ---
 
 # Choose how to use dislop
@@ -14,7 +14,7 @@ A `Defect` marked `error` blocks a default CLI run. A wording suggestion alone d
 
 ## Use dislop with an agent
 
-In the workbench, select “Copy instructions for your agent”. The clipboard contains file names, locations and editing guidance. The draft stays out. Paste the instructions into a chat that already has the source. Ask for the edited copy first and unresolved questions separately. [Try the editing prompts](./prompts.md).
+Ask your agent to revise the file with dislop. It runs the check, edits a copy using the findings and applies suggestions that suit the context. It rechecks the revision against the original and lists unresolved questions separately. [Try the editing prompts](./prompts.md).
 
 | Task | Starting point | What happens to the text |
 |---|---|---|

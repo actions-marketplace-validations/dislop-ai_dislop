@@ -43,7 +43,7 @@
       "description": "给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -154,7 +154,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">在本机检查 Word、PPT 和 PDF 文件</h1>
           <div class="article-meta">
             <span>办公文档与演示</span>
-            <span>更新于 2026-12-12</span>
+            <span>更新于 2026-12-13</span>
             <span>4 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -168,7 +168,7 @@
           <div class="article-prose">
 <h2 id="workbench-check"><span id="1-办公交付最常踩中的-7-个结构问题">1. 在浏览器里试查一份文件</span></h2>
 <p>在<a href="../../../zh/#workbench">工作台</a>选择“打开文件”，打开报价用的 PPT。工作台会检查表格里的文字。假设年费一栏还留着 <code>[TODO]</code>，批注会标出所在页。</p>
-<p>点“复制给 Agent 的修改要求”，把内容手动粘贴到 Agent 的对话框里。复制的内容包括文件名、问题位置和修改要求，不含原稿正文。确认 Agent 能查看对应的原稿和价目表后，可以补上这样的要求。</p>
+<p>让能读取原稿和已批准价目表的 Agent 用 dislop 检查 PPT。Agent 根据检查结果修改副本，结合报价条款判断哪些建议适用，改完再复查。</p>
 <div class="code-copy-bar" style="display:block;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><strong>构造示例 · 报价表的补充要求</strong><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-agent" aria-label="复制报价表的补充要求">复制</button></div>
   <pre id="example-agent" style="font:inherit;">请用已批准的价目表核对套餐名称，填入对应的年费和币种。保留“仅限新客户”和“续费按原合同执行”。找不到相应报价时，单独标明这份报价还不能发给客户，别用相邻套餐的价格。请先给改稿，再按页码和套餐名称单列待确认的项目。</pre>
@@ -176,7 +176,7 @@
 <p>检查 Word 时，可以先在正文里用纯文本粘贴 <code>**留存率**</code>，保存为 <code>.docx</code>。本地检查会标出未渲染的 Markdown 星号。请 Agent 删掉星号，用 Word 的加粗功能设置格式，保留原来的指标名称和数值。</p>
 <p>检查季度汇报时，先打开 PPT，再展开“规则”，选择“管理汇报”。这套规则会提醒你留意“关于三季度流失率的分析汇报”这类只写了分析过程的标题，也能标出连续四页相同的纯文字版式。如果数据支持，可以把标题改成“三季度首周流失率从 34% 降至 19%”。</p>
 <p>这条标题规则只在工作台运行。命令行 v1.3.8 另有一条审阅重复要点结构的规则，需要模型，加了 <code>--no-llm</code> 就不会运行。</p>
-<p>在同一标签页打开新版 PPT，工作台会沿用你选的规则。再次复制修改要求，对照两版开头的页数和检查设置。我们试过的原稿有 2 页，第 2 页只有图片，需要人工核对。新版只剩 1 页，提示也消失了。先确认作者是否打算删掉第 2 页。</p>
+<p>在同一标签页打开新版 PPT，工作台会沿用你选的规则。对照原稿核实页数。我们试过的原稿有 2 页，第 2 页只有图片，需要人工核对。新版只剩 1 页，提示也消失了。先确认作者是否打算删掉第 2 页。</p>
 <p>如果工作台提示缺少图表文件，请在 PowerPoint 里重新插入图表，核对数据后再导出 PDF。</p>
 <h2 id="offline"><span id="2-本地零上传检查-wordppt-和-pdf">2. 在本机离线批量检查</span></h2>
 <p>离线前先装好命令行工具。使用 Node.js 20 或更高版本时，运行 <code>npm install --global dislop@1.3.8</code> 就能安装本文实测的版本。安装软件包或首次使用 <code>npx</code> 可能需要联网。把下面的文件名换成自己的。</p>

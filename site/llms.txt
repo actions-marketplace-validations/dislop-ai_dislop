@@ -7,9 +7,11 @@
 - [Browser workbench](https://dislop.com/#workbench) checks pasted text, web pages, Word documents, PowerPoint slides, PDFs and image metadata locally for free. No login or upload is required. The browser and CLI have different rule sets.
 - [CLI and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) explains the sample run. Use Node.js 20 or later. Try `npx --yes dislop demo` or check one file with `npx --yes dislop check draft.md --no-llm --format agent`. No `init` step is required. `npx` may download the package.
 - A `Defect` marked `error` returns 1 by default. Add `--fail-on warning` to include warnings. Suggestions alone return 0. Check the report for skipped files.
+
 ## Revise a draft
 
-- Start with the original and the intended reader. The workbench’s “Copy instructions for your agent” copies file names, locations and editing advice without the draft. Ask for the source if it is missing. If asked only for a review, return findings without editing.
+- Check the original with dislop. Ask for the source if it is missing. If asked only for a review, return findings without editing.
+- When asked to revise, edit a copy using the report. Resolve defects first. Weigh each suggestion against the intended reader, the surrounding text and the source facts.
 - Start the revision with the fact or action the reader needs. Replace vague claims with specifics from the source. Keep the author’s voice and any meaningful qualifications.
 - Fill placeholders only from verified material. Keep known conditions in the same sentence. Return the revised copy first and list open questions separately.
 - Rerun the check. Use `dislop verify draft.md revised.md` or `dislop verify --git HEAD draft.md` if the original is in Git. Compare deadlines, duties and exceptions with the original even when verification passes. See [copyable instructions](https://dislop.com/tools/prompts.md).

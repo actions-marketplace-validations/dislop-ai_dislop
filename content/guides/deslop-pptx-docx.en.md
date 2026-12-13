@@ -7,7 +7,7 @@ description: "Ask an agent to fill in an annual fee from an approved price list 
 summary: "Save the original before editing. Open a file in the browser workbench or run the installed CLI with `--no-llm`. If dislop can’t read the text, inspect the pages yourself."
 category: "Docs & Decks"
 published: "2026-11-23"
-updated: "2026-12-12"
+updated: "2026-12-13"
 readingMinutes: 4
 keywords: ["check Word documents", "PPTX pricing placeholders", "scanned PDF", "raw Markdown", "dislop verify"]
 relatedRules: ["unfilled-placeholder", "chatbot-artifact", "markdown-leak", "slide-weak-topic-title"]
@@ -26,7 +26,7 @@ faqs:
 
 Choose “Open file” in the [workbench](https://dislop.com/#workbench) and open a PowerPoint proposal. The workbench checks table cells. If the annual fee still reads `[TODO]`, the note tells you which slide to open.
 
-Select “Copy instructions for your agent” and paste the result into your agent’s chat. The instructions include the filename, issue locations and editing guidance. They leave out the draft text. Make sure your agent can read the original and the approved price list. Add any terms that apply to this proposal.
+Give your agent access to the original and the approved price list. The agent runs dislop on the deck, edits a copy using the findings and weighs suggestions against the pricing terms. It then rechecks the deck.
 
 **Example · Pricing instructions**
 
@@ -38,7 +38,7 @@ For a quarterly deck, open “Rules” and choose “Exec decks” after loading
 
 The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
 
-Open the revised deck in the same tab to keep your settings. Copy the instructions again and compare the slide counts and settings at the top. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.
+Open the revised deck in the same tab to keep your settings. Compare slide counts with the original. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.
 
 If the workbench reports a missing chart file, reinsert the chart in PowerPoint and check the figures before exporting the PDF.
 

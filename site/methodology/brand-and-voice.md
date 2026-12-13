@@ -30,10 +30,10 @@ Strip the performance away and say what the tool actually does:
 ```text
 After (plain, direct):
 Check for AI slop
-Check for a stray chat reply or a placeholder you forgot to fill in. Show your agent which filler to cut and which conditions to keep.
+Your agent runs dislop, fixes defects and applies suggestions that fit the draft. It checks the revision against the original and lists missing facts separately.
 ```
 
-Show what dislop flagged and what you want your agent to do. Pair the original with one edit. If the agent cuts filler before a deadline, show that the deadline still applies to the same people. Ask the agent to flag missing values for confirmation. A style check cannot establish authorship.
+Show what dislop flagged and how the agent used the findings to revise the draft. Pair the original with one edit. If the agent cuts filler before a deadline, show that the deadline still applies to the same people. Ask the agent to flag missing values for confirmation. A style check cannot establish authorship.
 
 ---
 
@@ -54,13 +54,13 @@ We aim for the plain clarity of **ASD-STE100** (Simplified Technical English) in
 |---|---|---|
 | **Slogan** | `Your draft, minus the slop.` | `Cutting AI slop is real productivity.` |
 | **Page title** | `Agent-first anti-slop platform` | `Remove AI slop before you publish` |
-| **Intro copy** | `dislop strikes what can't ship... the pen stays in your hand.` | `Show your agent which filler to cut and which conditions to keep.` |
-| **Agent instructions** | `Fix everything automatically` | `Copy instructions for your agent` |
+| **Intro copy** | `dislop strikes what can't ship... the pen stays in your hand.` | `Your agent runs dislop, fixes defects and weighs suggestions in context.` |
+| **Optional workbench action** | `Fix everything automatically` | `Copy instructions for your agent` |
 | **Clean check** | `Pass for press. 0 findings; protected spans stayed as written.` | `No matches. Compare the edit with the original.` |
 | **Directory name** | `Fellow travelers directory` | `Awesome list` / `Awesome Anti-Slop` |
 | **Privacy note** | `Physically locked from outbound requests` | `The local check keeps the draft in your browser tab.` |
 
-Copying instructions in the workbench puts the filename, issue locations and editing instructions on the clipboard. It omits the draft text. The user decides whether to paste them into an agent that has the original. The button never sends instructions or edits the file. CLI reports in `--format agent` can quote the draft.
+Describe the agent running dislop and revising the original in a separate copy. Keep clipboard instructions next to the optional workbench action. Copying instructions in the workbench puts the filename, issue locations and editing instructions on the clipboard. It omits the draft text. The user decides whether to paste them into an agent that has the original. The button never sends instructions or edits the file. CLI reports in `--format agent` can quote the draft.
 
 ### Honesty Boundaries
 

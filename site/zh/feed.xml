@@ -3,7 +3,7 @@
   <title>dislop 实用指南（中文）</title>
   <link href="https://dislop.com/zh/feed.xml" rel="self"/>
   <link href="https://dislop.com/zh/guides/"/>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <id>https://dislop.com/zh/feed.xml</id>
   <author>
     <name>dislop</name>
@@ -13,7 +13,7 @@
     <title>在本机和 GitHub Actions 里检查 AI 文稿</title>
     <link href="https://dislop.com/zh/guides/agent-cli-mcp-tutorial/"/>
     <id>https://dislop.com/zh/guides/agent-cli-mcp-tutorial/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>用 dislop 先试查一份发版说明，再检查自己的文件。接入 Claude Code、Codex 或 Cursor 前，分清本地命令行和远程 MCP 各自会把稿件发到哪里。</summary>
   </entry>
   <entry>
@@ -27,14 +27,14 @@
     <title>在本机检查 Word、PPT 和 PDF 文件</title>
     <link href="https://dislop.com/zh/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/zh/guides/deslop-pptx-docx/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>给 Agent 一份报价表，按已批准的价目表补全 PPT 年费，保留续费条件。改好 Word 和 PPT 后，逐页核对导出的 PDF。</summary>
   </entry>
   <entry>
     <title>让 Agent 改好网页上的导出说明</title>
     <link href="https://dislop.com/zh/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/zh/guides/fix-ai-slop-web-ui/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。</summary>
   </entry>
   <entry>

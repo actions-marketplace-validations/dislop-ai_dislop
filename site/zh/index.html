@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – 对外材料的 AI 味检查工具</title>
-  <meta name="description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 味。找出 AI 导语、套话和占位符，把修改要求复制给 Agent，改完对照原稿核实数字和条件。浏览器本地免费检查，无需登录或上传。">
+  <meta name="description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。Agent 根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/">
   <meta property="og:title" content="dislop – 对外材料的 AI 味检查工具">
-  <meta property="og:description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 味。找出 AI 导语、套话和占位符，把修改要求复制给 Agent，改完对照原稿核实数字和条件。浏览器本地免费检查，无需登录或上传。">
+  <meta property="og:description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。Agent 根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – 对外材料的 AI 味检查工具">
-  <meta name="twitter:description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 味。找出 AI 导语、套话和占位符，把修改要求复制给 Agent，改完对照原稿核实数字和条件。浏览器本地免费检查，无需登录或上传。">
+  <meta name="twitter:description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。Agent 根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/zh/">
@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="../styles.css?v=20261212w">
-  <script type="module" src="../app.js?v=20261213c"></script>
+  <script type="module" src="../app.js?v=20261213d"></script>
   <script src="../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Resource Index">
@@ -86,10 +86,10 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/zh/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 味。找出 AI 导语、套话和占位符，把修改要求复制给 Agent，改完对照原稿核实数字和条件。浏览器本地免费检查，无需登录或上传。",
+      "description": "发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。Agent 根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。",
       "featureList": [
         "检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符",
-        "复制带位置和改法的修改要求，交给能查看原件的 Agent",
+        "Agent 调用 dislop 检查原稿，修复硬伤，按上下文取舍建议",
         "对照原稿查看数字、时间和链接的变化，由作者核实条件与例外",
         "远程 MCP 会将提交的文本发到 dislop.com"
       ],
@@ -157,7 +157,7 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">发布前先去 AI 味</h1>
-            <p class="lead-sub" data-i18n="lead.sub">找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。把改法复制给 Agent，改完核对数字和例外。本地检查免费，无需登录或上传。</p>
+            <p class="lead-sub" data-i18n="lead.sub">找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。Agent 根据 dislop 的检查结果和建议自行修改。本地检查免费，无需登录或上传。</p>
           </div>
 
           <div class="hero-cta-row">
@@ -186,7 +186,7 @@
                 </div>
                 <!-- dislop-quote-end -->
                 <div id="hero-proof-feedback">
-                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>给 Agent　</strong>从生效时间写起，保留 30 秒的上限和夜间更新的例外。</span></li><li><span class="hero-note-dot is-error"></span><span><strong>待确认　</strong>客服电话没填。先向客服团队核实号码。</span></li></ul>
+                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>修改建议　</strong>从生效时间写起，保留 30 秒的上限和夜间更新的例外。</span></li><li><span class="hero-note-dot is-error"></span><span><strong>待确认　</strong>客服电话没填。先向客服团队核实号码。</span></li></ul>
                 </div>
                 <noscript><p class="hero-proof-verdict"><strong>改后</strong> 商品改价和上下架会在 30 秒内生效。调整类目仍要等到夜间。</p></noscript>
               </div>
@@ -338,7 +338,7 @@
 
           <div class="wb-next-step ai-assist-bar" id="ai-assist-bar">
             <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">复制给 Agent 的修改要求</button>
-            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>不含正文。文件名和问题位置会一起复制，请粘贴给能查看原稿的 Agent。</p>
+            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>仅复制文件名、问题位置和改法，不含正文。可粘贴给能查看原稿的 Agent。</p>
 
             <details class="wb-optional">
               <summary>云端审校与个人文风</summary>
@@ -399,8 +399,8 @@
               </div>
             </li>
             <li>
-              <h3 data-i18n="surf.w1Title">让 Agent 按原稿修改</h3>
-              <p data-i18n="surf.w1Desc">用改稿提示词说明要改什么，或安装 Skill。插件可接入远程 MCP。即使用本地 MCP，Agent 也可能把工具输出发给模型。</p>
+              <h3 data-i18n="surf.w1Title">让 Agent 检查并修改</h3>
+              <p data-i18n="surf.w1Desc">让能读取原稿的 Agent 调用 dislop。它会先修硬伤，按语境取舍建议，再复查改稿。即使用本地 MCP，Agent 也可能把工具输出发给模型。</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">云端 MCP</h3>
@@ -534,7 +534,7 @@
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">给 Agent 的改稿示例</h2>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">Agent 怎么改</h2>
           <p class="section-desc" data-i18n="cases.desc">每份材料都有要说清的事。改发版说明要留住测量结果，写帮助页要说清时限适用于谁。</p>
         </div>
         <a href="../cases/copy-contrasts.md" data-i18n="cases.readAll">更多对照案例（.md）→</a>
@@ -555,7 +555,7 @@
         <article class="case-card">
         <span class="case-kicker">本站首页</span>
         <h3 class="case-title">说明检查后怎么改</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">改前</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">改后</span>发布前先去 AI 味。找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。把改法复制给 Agent，改完核对数字和例外。本地检查免费，无需登录或上传。</div><p class="case-note">说明怎么把要求交给 Agent，也写清本地检查时文件留在哪里。</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">改前</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">改后</span>发布前先去 AI 味。找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。Agent 根据 dislop 的检查结果和建议自行修改。本地检查免费，无需登录或上传。</div><p class="case-note">说明 Agent 如何根据检查结果和建议改稿，也写清本地检查时文件留在哪里。</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">看本站自查记录 →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">复制案例</button>
@@ -580,13 +580,13 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" id="demos-heading" data-i18n="demos.title">看一份说明怎么改、怎么核对</h2>
-          <p class="section-desc" data-i18n="demos.desc">用工作台整理修改要求，再看命令行怎样发现改错的数字。</p>
+          <p class="section-desc" data-i18n="demos.desc">看工作台怎样标出问题，再看命令行怎样发现改错的数字。</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="选择演示场景" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">交给 Agent 改</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">查看检查结果</span></button>
           <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">核对改稿</span></button>
         </div>
 
@@ -602,7 +602,7 @@
             <div class="demo-cap-head">
               <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">12 分钟是上限</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">给 Agent 的要求里要说清，只有工作区超过 500,000 行才适用。原稿没给平均用时，发布前另问。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">只有工作区超过 500,000 行才适用这个上限。原稿没给平均用时，需要另行核实。</span>
           </div>
         </div>
 
@@ -889,8 +889,8 @@
       <div class="guides-index">
         <a class="guide-index-item" href="./guides/agent-cli-mcp-tutorial/" data-guide-slug="agent-cli-mcp-tutorial">
           <span class="guide-index-cat" data-i18n="guides.g4Cat">工程接入 · 4 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g4Title">把检查结果交给 Agent 改稿</strong>
-          <span class="guide-index-desc" data-i18n="guides.g4Desc">复制修改要求，核对改过的数字和条件。也可接入命令行和 GitHub Actions。</span>
+          <strong class="guide-index-title" data-i18n="guides.g4Title">让 Agent 用 dislop 改稿</strong>
+          <span class="guide-index-desc" data-i18n="guides.g4Desc">看 Agent 如何处理硬伤和建议，复查改稿。附命令行和 GitHub Actions 示例。</span>
         </a>
         <a class="guide-index-item" href="./guides/remove-ai-slop-writing/" data-guide-slug="remove-ai-slop-writing">
           <span class="guide-index-cat" data-i18n="guides.g1Cat">写作与改稿 · 3 分钟</span>

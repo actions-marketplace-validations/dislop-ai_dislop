@@ -24,11 +24,9 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 license"></a>
 </p>
 
-**Remove AI slop before you publish.** Use `dislop` to flag chat replies, filler and placeholders in emails, reports, slides and web pages. Give your agent specific edits, keep the original conditions and flag missing details for confirmation.
+**Remove AI slop before you publish.** Use `dislop` to flag chat replies, filler and placeholders in emails, reports, slides and web pages. When you ask for an edit, your agent runs `dislop`, fixes defects and applies suggestions that fit the context. It checks the revision against the original and lists any missing facts separately.
 
 [Check a draft in your browser](https://dislop.com/#workbench) for free. The local check keeps the draft in your tab and needs no account.
-
-Click **Copy instructions for your agent**. The clipboard includes the filename and issue locations but omits the draft text. Review the instructions and paste them into an agent that has the original. The button never sends instructions or edits your file.
 
 ## Try the example in the banner
 

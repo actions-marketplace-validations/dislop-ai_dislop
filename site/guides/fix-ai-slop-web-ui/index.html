@@ -43,7 +43,7 @@
       "description": "Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -147,7 +147,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">Ask an agent to clarify export times on a web page</h1>
           <div class="article-meta">
             <span>UI &amp; Visual Craft</span>
-            <span>Updated 2026-12-12</span>
+            <span>Updated 2026-12-13</span>
             <span>2 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -170,8 +170,8 @@
 <!-- dislop-quote-end -->
 <p>The workbench flags the empty support address as a defect. It also suggests dropping the opening phrase so readers get to the export time sooner.</p>
 <h2 id="agent-instructions">2. Tell the agent what to keep</h2>
-<p>Click “Copy instructions for your agent”. This copies the file name, issue locations and editing notes. The clipboard won’t include the HTML. Paste the notes into a chat with an agent that can read <code>index.html</code> and add this request.</p>
-<p>“Start with CSV exports. Keep the row threshold and the maximum wait. Add the support address only if you can cite an approved source. Otherwise, ask for it separately in your reply. Save the edited HTML as <code>revised.html</code>.”</p>
+<p>Give your agent access to <code>index.html</code> and ask it to run dislop. The agent edits a copy using the findings and applies suggestions that fit the page.</p>
+<p>“Revise the CSV export instructions with dislop. Keep the row threshold and the maximum wait. Add the support address only if you can cite an approved source. Otherwise, ask for it separately in your reply. Save the edited HTML as <code>revised.html</code> and check it against the original.”</p>
 <p><strong>After</strong></p>
 <div class="code-copy-bar" style="align-items:flex-start;">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-html">&lt;p&gt;CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.&lt;/p&gt;</code></pre>

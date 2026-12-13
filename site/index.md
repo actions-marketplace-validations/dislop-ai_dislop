@@ -1,7 +1,7 @@
 ---
 content-type: reference-data
 version: 1.3.8
-snapshot: 2026-12-12
+snapshot: 2026-12-13
 ---
 
 # Check for AI slop before you share your work
@@ -10,12 +10,17 @@ snapshot: 2026-12-12
 
 Use dislop to [remove AI slop](https://dislop.com/guides/remove-ai-slop-writing/) from emails, reports, slides and web pages before you share them. It flags chatbot replies, filler and unfilled placeholders. Checks run for free in this tab without a login or upload. The results cannot establish authorship.
 
-## Give your agent the edit
+## How an agent revises your draft
 
-1. Paste text or open a file. Select a note to see the location and proposed change. Fix defects first and decide which suggestions fit the context.
-2. Select “Copy instructions for your agent” and paste them into a chat with an agent that has the original. The instructions include file names, locations and advice. They omit the draft. Anyone with a link created using “Copy link with text” can read the whole draft.
-3. Ask for a separate revision. Have the agent fill gaps from verified sources and list open questions outside the copy.
-4. Paste revised text back into the same editor and open “Compare with original”. The workbench underlines numbers, times and links that appear in only one draft. Read the conditions and exceptions in both. Copy the revision before leaving. The original file on disk stays unchanged.
+1. Give the agent access to the original and tell it who will read the revision. The agent runs dislop on the file. With the installed CLI, it uses `dislop check draft.md --no-llm --format agent`.
+2. The agent edits a copy using the results. It fixes defects, applies suggestions that fit the context and fills gaps only from verified sources. It lists open questions separately.
+3. The agent rechecks the revision, runs `dislop verify draft.md revised.md` and compares figures, conditions and exceptions with the original.
+
+## Check in the browser
+
+Paste text or open a file. Select a note to see the proposed change. If your agent cannot run dislop, “Copy instructions for your agent” copies file names, locations and advice without the draft. Anyone with a link created using “Copy link with text” can read the whole draft.
+
+Paste revised text into the same editor and open “Compare with original” to see changes to numbers, times and links. Copy the revision before leaving. The original file on disk stays unchanged.
 
 In the recording policy example, only the host can pin a recording. Unpinned recordings expire 90 days after the meeting. Ask the support team for its address before publishing the policy.
 

@@ -43,7 +43,7 @@
       "description": "Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -154,7 +154,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">Check AI drafts locally or in GitHub Actions</h1>
           <div class="article-meta">
             <span>Setup &amp; CI</span>
-            <span>Updated 2026-12-12</span>
+            <span>Updated 2026-12-13</span>
             <span>4 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -172,7 +172,7 @@
           <div class="article-prose">
 <p>The sample check prints <code>exit 1</code>. In the verification output, <code>ok=false</code> flags a change to a figure. Look for <code>ok=true</code> when the note keeps 8 attempts and 42 ms. The demo itself returns <code>0</code>. The first run of <code>npx</code> may download the package.</p>
 <h2 id="check-file"><span id="1-pick-the-right-surface-for-your-workflow">1. Check your own file</span></h2>
-<p>Save these four lines as <code>draft.md</code> and open the file in the <a href="../../#workbench">workbench</a>. The local check runs in your browser.</p>
+<p>Save these four lines as <code>draft.md</code>. Ask an authorized agent to revise the file locally with dislop. You can also open the file in the <a href="../../#workbench">workbench</a> to inspect the findings yourself.</p>
 <p><strong>Before</strong></p>
 <!-- dislop-quote-start -->
 <div class="code-copy-bar" style="align-items:flex-start;">
@@ -183,9 +183,9 @@ Average update time: [insert average].</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-before" aria-label="Copy original draft">Copy</button>
 </div>
 <!-- dislop-quote-end -->
-<p>Select <strong>Copy instructions for your agent</strong>. The button copies the filename, issue locations and editing guidance to your clipboard. It leaves out the draft text and sends nothing to the agent. Your agent needs authorized access to <code>draft.md</code> to edit it.</p>
-<p>Paste the instructions into the chat and add the following request before sending.</p>
-<p>“Remove the chat introduction. Replace the claim about speed with the time limit in the draft. Save the revision as <code>revised.md</code>. List any missing figures as questions in your reply. Don’t guess.”</p>
+<p>“Use dislop to check <code>draft.md</code>. Revise it using the findings and suggestions. Save the edit as <code>revised.md</code>, compare it with the original and list any missing figures separately.”</p>
+<p>With the CLI installed, your agent runs <code>dislop check draft.md --no-llm --format agent</code>. The report includes both defects and wording suggestions.</p>
+<p>The agent addresses two defects by deleting the chat reply and flagging the missing average as a question. It takes the suggestion to cut the opening phrase and drops the unsupported claim that updates are faster than ever. The edit keeps the actual time limit and the exception for category changes.</p>
 <p><strong>After</strong></p>
 <!-- dislop-quote-start -->
 <div class="code-copy-bar" style="align-items:flex-start;">

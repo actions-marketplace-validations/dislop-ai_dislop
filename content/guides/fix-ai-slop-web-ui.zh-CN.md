@@ -7,7 +7,7 @@ description: "把网页里的导出说明交给 Agent 修改，保留超过 500,
 summary: "工作区超过 500,000 行时，导出最多需要 12 分钟。请 Agent 把这句说明放在开头。支持邮箱有出处就补上，查不到就单独列为待确认问题。"
 category: "前端与视觉"
 published: "2026-11-23"
-updated: "2026-12-12"
+updated: "2026-12-13"
 readingMinutes: 2
 keywords: ["网页文案", "Agent 修改要求", "HTML 检查", "导出耗时"]
 relatedRules: ["unfilled-placeholder", "zh-bureaucratic-padding"]
@@ -34,9 +34,9 @@ faqs:
 
 ## 2. 告诉 Agent 哪些信息要留
 
-点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。选一个能读取 `index.html` 的 Agent，把修改要求粘贴到对话里，再加上这段话。
+让能读取 `index.html` 的 Agent 调用 dislop 检查原稿。Agent 会根据检查结果自行修改，结合页面上下文判断哪些建议适用。
 
-“删掉开场套话，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 `revised.html`。”
+“请用 dislop 修改这段说明，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 `revised.html`，再对照原稿复查。”
 
 **改后**
 

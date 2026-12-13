@@ -43,7 +43,7 @@
       "description": "把网页里的导出说明交给 Agent 修改，保留超过 500,000 行的适用条件和 12 分钟上限。支持邮箱没有出处时，单独列为待确认问题。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -147,7 +147,7 @@
           <h1 class="lead-heading" style="max-width:30ch;word-break:normal;">让 Agent 改好<span style="white-space:nowrap;">网页上的</span>导出说明</h1>
           <div class="article-meta">
             <span>前端与视觉</span>
-            <span>更新于 2026-12-12</span>
+            <span>更新于 2026-12-13</span>
             <span>2 分钟阅读</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -170,8 +170,8 @@
 <!-- dislop-quote-end -->
 <p>支持邮箱没填，工作台把它标为硬伤。句首的套话属于修改建议，删掉后读者能更快看到导出要等多久。</p>
 <h2 id="agent-instructions">2. 告诉 Agent 哪些信息要留</h2>
-<p>点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。选一个能读取 <code>index.html</code> 的 Agent，把修改要求粘贴到对话里，再加上这段话。</p>
-<p>“删掉开场套话，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 <code>revised.html</code>。”</p>
+<p>让能读取 <code>index.html</code> 的 Agent 调用 dislop 检查原稿。Agent 会根据检查结果自行修改，结合页面上下文判断哪些建议适用。</p>
+<p>“请用 dislop 修改这段说明，保留工作区的行数条件和导出时限。支持邮箱有可靠出处才补，并在回复里注明来源。查不到就单独列为待确认问题。把改稿另存为 <code>revised.html</code>，再对照原稿复查。”</p>
 <p><strong>改后</strong></p>
 <div class="code-copy-bar" style="align-items:flex-start;">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-after" class="language-html">&lt;p&gt;工作区超过 500,000 行时，导出最多需要 12 分钟。&lt;/p&gt;</code></pre>

@@ -1,7 +1,7 @@
 {
   "schema": "dislop.catalog/1",
   "version": "1.3.8",
-  "snapshotDate": "2026-12-12",
+  "snapshotDate": "2026-12-13",
   "baseUrl": "https://dislop.com",
   "pillars": [
     "methodology",
@@ -20,8 +20,8 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3927,
-      "approxTokens": 982
+      "bytes": 3958,
+      "approxTokens": 990
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
@@ -68,8 +68,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3631,
-      "approxTokens": 908,
+      "bytes": 3836,
+      "approxTokens": 959,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -77,7 +77,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "aa5cf779c7250e526dd78576821f3b9ba6752935210d70297d85b11080f591e7"
+      "sha256": "ab3f80ed84112dd557c3fccd26d2a871d94906837ae265b43522c29c6e02e4ab"
     },
     {
       "id": "site-index-zh",
@@ -112,8 +112,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 3310,
-      "approxTokens": 828,
+      "bytes": 3532,
+      "approxTokens": 883,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -121,7 +121,7 @@
         "mcp",
         "cli"
       ],
-      "sha256": "5e09e55c3895921dd488ce69e2c9973a0ab37e3ba8785a8529b32f4ee361306a"
+      "sha256": "ef7c1e243527e02d3b2cd76e57aee6ccba5186ea5ef18e20e8e9319dd5047f97"
     },
     {
       "id": "methodology-index",
@@ -303,8 +303,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2897,
-      "approxTokens": 725,
+      "bytes": 2896,
+      "approxTokens": 724,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -312,7 +312,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "8ec49cbaa78a381e8a3cf877de8ec4a37513d71c5b270f93a7bb7895f1f5383d"
+      "sha256": "d2d554414ed8a06c6a8e8cbfece77eecf0d3c9ac1d6f800f3d0dca95f3d1af53"
     },
     {
       "id": "methodology-brand-voice",
@@ -343,13 +343,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 11125,
-      "approxTokens": 2782,
+      "bytes": 11334,
+      "approxTokens": 2834,
       "relatedTools": [
         "browser-workbench",
         "cli"
       ],
-      "sha256": "3b04a237a6008af4b0f03a35d8e14b7db35820368bcc9e34b02a3cf541fb6441"
+      "sha256": "4c98f3a725de52a0a35a4b8760e336f37710c814dd213d460ad20ce0ef1c6597"
     },
     {
       "id": "methodology-design-system",
@@ -557,8 +557,8 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2106,
-      "approxTokens": 527,
+      "bytes": 2056,
+      "approxTokens": 514,
       "relatedTools": [
         "browser-workbench",
         "skill",
@@ -566,7 +566,7 @@
         "cli",
         "mcp"
       ],
-      "sha256": "328909bf673427960889fb265c68d0ded6c9921d70cfea21a502c17804633316"
+      "sha256": "38d8b77cb4baddc24908fee4cb4d30be585feeb02c9a922b8d00cada81a35e31"
     },
     {
       "id": "tools-skill",
@@ -943,13 +943,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2377,
-      "approxTokens": 595,
+      "bytes": 2584,
+      "approxTokens": 646,
       "relatedTools": [
         "browser-workbench",
         "skill"
       ],
-      "sha256": "445960782a7071178abbac12122646566c73535db797671f53a7371c6c15aa9e"
+      "sha256": "72d57f960f07548a892d788d93db68b08fd8dc9ffc6fe07ec68b78ba79b4c64b"
     },
     {
       "id": "tools-cli-hooks",
@@ -3081,14 +3081,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7300,
-      "approxTokens": 1825,
+      "bytes": 7461,
+      "approxTokens": 1866,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "bee51f757c356257611ae8c25790d40f5be33f807b8569bc35ff88179829181c"
+      "sha256": "4403195d5b52853ac97cf5e4bcfb29568e1a82d91e53268161426b51de622e05"
     },
     {
       "id": "guide-agent-cli-mcp-tutorial-zh",
@@ -3112,14 +3112,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 7496,
-      "approxTokens": 1874,
+      "bytes": 7610,
+      "approxTokens": 1903,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "fc0941c55ab905995c29ef904548c7e72413c76babda9ae131c1682079f88d8c"
+      "sha256": "13bd0d3a9684aa23025b322ac0372f06f16d261d5d79878c9a9037eef83b2be3"
     },
     {
       "id": "guide-anti-slop-skill-benchmark-en",
@@ -3205,14 +3205,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5800,
-      "approxTokens": 1450,
+      "bytes": 5654,
+      "approxTokens": 1414,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "dd6383a1c7f8785c3e6cdb77e0a9678df61a9860940eca716fff346cf619b057"
+      "sha256": "4ca5b0aa207ef6c19ec6c07e11afa419a7cc9e03acab1ae39864415446a71eb8"
     },
     {
       "id": "guide-deslop-pptx-docx-zh",
@@ -3236,14 +3236,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 5823,
-      "approxTokens": 1456,
+      "bytes": 5692,
+      "approxTokens": 1423,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "0e1ef4ef544347fbdc955b770c35ffa7a7bf7748e490f399e40e9e7435100a5d"
+      "sha256": "01dafa1bc1c89e652f03a203f8859855096a5689dcb81e77f5bb1f515090f634"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-en",
@@ -3267,14 +3267,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 2935,
-      "approxTokens": 734,
+      "bytes": 2904,
+      "approxTokens": 726,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "f47e3ca52c57fa201d54a302a7869483fdf6fb7909c338f97fab5e00c73f42f5"
+      "sha256": "9480a2fa9fe8523ef72e06f30341eb4f27e2fc126f0839d76e3f5c772e080ed5"
     },
     {
       "id": "guide-fix-ai-slop-web-ui-zh",
@@ -3298,14 +3298,14 @@
       "packs": [
         "core"
       ],
-      "bytes": 2777,
-      "approxTokens": 695,
+      "bytes": 2754,
+      "approxTokens": 689,
       "relatedTools": [
         "cli",
         "skill",
         "mcp"
       ],
-      "sha256": "ddcabfe2c92fa9cb3487e33e5524245dde046c004a45a7db19ffe79b6cd06b3b"
+      "sha256": "d02d752f8039054840013ea9eacbdcdc7d0ec74e3c6d46ea6754ae2579643cd4"
     },
     {
       "id": "guide-linter-vs-detector-vs-skill-en",

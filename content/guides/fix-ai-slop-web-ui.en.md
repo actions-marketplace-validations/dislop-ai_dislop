@@ -7,7 +7,7 @@ description: "Show an agent how to keep the 12-minute limit for CSV exports from
 summary: "Keep the row count next to the 12-minute limit so readers know when it applies. If the agent can’t verify the support email address, have it ask for the address separately."
 category: "UI & Visual Craft"
 published: "2026-11-23"
-updated: "2026-12-12"
+updated: "2026-12-13"
 readingMinutes: 2
 keywords: ["web copy", "agent instructions", "HTML review", "CSV export time"]
 relatedRules: ["unfilled-placeholder", "en-throat-clearing-opener"]
@@ -34,9 +34,9 @@ The workbench flags the empty support address as a defect. It also suggests drop
 
 ## 2. Tell the agent what to keep
 
-Click “Copy instructions for your agent”. This copies the file name, issue locations and editing notes. The clipboard won’t include the HTML. Paste the notes into a chat with an agent that can read `index.html` and add this request.
+Give your agent access to `index.html` and ask it to run dislop. The agent edits a copy using the findings and applies suggestions that fit the page.
 
-“Start with CSV exports. Keep the row threshold and the maximum wait. Add the support address only if you can cite an approved source. Otherwise, ask for it separately in your reply. Save the edited HTML as `revised.html`.”
+“Revise the CSV export instructions with dislop. Keep the row threshold and the maximum wait. Add the support address only if you can cite an approved source. Otherwise, ask for it separately in your reply. Save the edited HTML as `revised.html` and check it against the original.”
 
 **After**
 

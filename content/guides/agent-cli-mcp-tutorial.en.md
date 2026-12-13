@@ -7,7 +7,7 @@ description: "Run dislop on a sample release note, check your own file locally, 
 summary: "With Node.js 20 or later, run this command in a terminal. It checks a sample release note without changing your files. You can skip `dislop init` and sign-in."
 category: "Setup & CI"
 published: "2026-11-23"
-updated: "2026-12-12"
+updated: "2026-12-13"
 readingMinutes: 4
 keywords: ["dislop CLI", "Claude Code", "Codex", "Cursor MCP", "GitHub Actions", "AI slop linter"]
 relatedRules: ["chatbot-artifact", "unfilled-placeholder", "eng-pr-diff-parrot", "eng-shallow-root-cause", "eng-vague-action-item"]
@@ -30,7 +30,7 @@ The sample check prints `exit 1`. In the verification output, `ok=false` flags a
 
 ## 1. Check your own file
 
-Save these four lines as `draft.md` and open the file in the [workbench](https://dislop.com/#workbench). The local check runs in your browser.
+Save these four lines as `draft.md`. Ask an authorized agent to revise the file locally with dislop. You can also open the file in the [workbench](https://dislop.com/#workbench) to inspect the findings yourself.
 
 **Before**
 
@@ -41,11 +41,11 @@ Price and listing changes take effect within 30 seconds. Category changes still 
 Average update time: [insert average].
 ```
 
-Select **Copy instructions for your agent**. The button copies the filename, issue locations and editing guidance to your clipboard. It leaves out the draft text and sends nothing to the agent. Your agent needs authorized access to `draft.md` to edit it.
+“Use dislop to check `draft.md`. Revise it using the findings and suggestions. Save the edit as `revised.md`, compare it with the original and list any missing figures separately.”
 
-Paste the instructions into the chat and add the following request before sending.
+With the CLI installed, your agent runs `dislop check draft.md --no-llm --format agent`. The report includes both defects and wording suggestions.
 
-“Remove the chat introduction. Replace the claim about speed with the time limit in the draft. Save the revision as `revised.md`. List any missing figures as questions in your reply. Don’t guess.”
+The agent addresses two defects by deleting the chat reply and flagging the missing average as a question. It takes the suggestion to cut the opening phrase and drops the unsupported claim that updates are faster than ever. The edit keeps the actual time limit and the exception for category changes.
 
 **After**
 

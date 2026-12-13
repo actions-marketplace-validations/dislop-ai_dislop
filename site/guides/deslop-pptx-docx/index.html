@@ -43,7 +43,7 @@
       "description": "Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.",
       "inLanguage": "en",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "dislop",
@@ -154,7 +154,7 @@
           <h1 class="lead-heading" style="max-width:30ch;">Check Word, PowerPoint and PDF files locally</h1>
           <div class="article-meta">
             <span>Docs &amp; Decks</span>
-            <span>Updated 2026-12-12</span>
+            <span>Updated 2026-12-13</span>
             <span>4 min read</span>
             <a href="./index.md">Markdown</a>
           </div>
@@ -168,7 +168,7 @@
           <div class="article-prose">
 <h2 id="workbench-check"><span id="1-seven-structural-defects-in-ai-office-files">1. Check one document in your browser</span></h2>
 <p>Choose “Open file” in the <a href="../../#workbench">workbench</a> and open a PowerPoint proposal. The workbench checks table cells. If the annual fee still reads <code>[TODO]</code>, the note tells you which slide to open.</p>
-<p>Select “Copy instructions for your agent” and paste the result into your agent’s chat. The instructions include the filename, issue locations and editing guidance. They leave out the draft text. Make sure your agent can read the original and the approved price list. Add any terms that apply to this proposal.</p>
+<p>Give your agent access to the original and the approved price list. The agent runs dislop on the deck, edits a copy using the findings and weighs suggestions against the pricing terms. It then rechecks the deck.</p>
 <div class="code-copy-bar" style="display:block;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><strong>Example · Pricing instructions</strong><button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-agent" aria-label="Copy the pricing instructions">Copy</button></div>
   <pre id="example-agent" style="font:inherit;">Match each plan to the approved price list and fill in the annual fee and currency. Keep “New customers only” and “Renewals follow the existing contract.” If the price is missing, flag the proposal as incomplete and ask for the approved rate. Never borrow another plan’s price. Return the revision first, then list open questions by slide and plan name.</pre>
@@ -176,7 +176,7 @@
 <p>To try the Word check, paste <code>**Retention**</code> as plain text into a paragraph and save a <code>.docx</code>. The local check flags the asterisks. Ask your agent to remove them, apply Word’s Bold formatting and keep the metric name and value unchanged.</p>
 <p>For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.</p>
 <p>The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with <code>--no-llm</code>.</p>
-<p>Open the revised deck in the same tab to keep your settings. Copy the instructions again and compare the slide counts and settings at the top. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.</p>
+<p>Open the revised deck in the same tab to keep your settings. Compare slide counts with the original. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.</p>
 <p>If the workbench reports a missing chart file, reinsert the chart in PowerPoint and check the figures before exporting the PDF.</p>
 <h2 id="offline"><span id="2-check-office-and-pdf-files-offline">2. Check several files offline</span></h2>
 <p>For an offline run, install the CLI ahead of time. With Node.js 20 or later, <code>npm install --global dislop@1.3.8</code> installs the version used here. Installation and the first run of <code>npx</code> may need network access. Replace the filenames with your own.</p>

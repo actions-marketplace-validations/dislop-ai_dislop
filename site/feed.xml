@@ -3,7 +3,7 @@
   <title>dislop Guides (EN)</title>
   <link href="https://dislop.com/feed.xml" rel="self"/>
   <link href="https://dislop.com/guides/"/>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <id>https://dislop.com/feed.xml</id>
   <author>
     <name>dislop</name>
@@ -13,7 +13,7 @@
     <title>Check AI drafts locally or in GitHub Actions</title>
     <link href="https://dislop.com/guides/agent-cli-mcp-tutorial/"/>
     <id>https://dislop.com/guides/agent-cli-mcp-tutorial/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>Run dislop on a sample release note, check your own file locally, and see when Claude Code, Codex or Cursor sends text to a remote MCP server.</summary>
   </entry>
   <entry>
@@ -27,14 +27,14 @@
     <title>Check Word, PowerPoint and PDF files locally</title>
     <link href="https://dislop.com/guides/deslop-pptx-docx/"/>
     <id>https://dislop.com/guides/deslop-pptx-docx/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>Ask an agent to fill in an annual fee from an approved price list and keep the renewal terms. Compare the exported PDF with the original Word or PowerPoint file.</summary>
   </entry>
   <entry>
     <title>Ask an agent to clarify export times on a web page</title>
     <link href="https://dislop.com/guides/fix-ai-slop-web-ui/"/>
     <id>https://dislop.com/guides/fix-ai-slop-web-ui/</id>
-    <updated>2026-12-12T00:00:00Z</updated>
+    <updated>2026-12-13T00:00:00Z</updated>
     <summary>Show an agent how to keep the 12-minute limit for CSV exports from workspaces with more than 500,000 rows. Check the support address before publishing.</summary>
   </entry>
   <entry>

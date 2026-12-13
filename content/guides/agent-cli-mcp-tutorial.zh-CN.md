@@ -7,7 +7,7 @@ description: "用 dislop 先试查一份发版说明，再检查自己的文件�
 summary: "装好 Node.js 20 或更高版本后，打开终端就能试查一份自带的发版说明。演示不会改动你的文件，无需登录，也不用先运行 `dislop init`。"
 category: "工程接入"
 published: "2026-11-23"
-updated: "2026-12-12"
+updated: "2026-12-13"
 readingMinutes: 4
 keywords: ["dislop 命令行", "Claude Code", "Codex", "Cursor MCP", "GitHub Actions", "去 AI 味"]
 relatedRules: ["chatbot-artifact", "unfilled-placeholder", "eng-pr-diff-parrot", "eng-shallow-root-cause", "eng-vague-action-item"]
@@ -30,7 +30,7 @@ npx --yes dislop demo --doc-lang zh
 
 ## 1. 检查自己的文件
 
-把下面四行存成 `draft.md`，在[工作台](https://dislop.com/zh/#workbench)打开文件。浏览器会在本地检查。
+把下面四行存成 `draft.md`，让已获授权的 Agent 在本机用 dislop 改稿。也可以在[工作台](https://dislop.com/zh/#workbench)打开文件，自己查看批注。
 
 **改前**
 
@@ -41,11 +41,11 @@ npx --yes dislop demo --doc-lang zh
 平均生效时间为【待补充】。
 ```
 
-点“复制给 Agent 的修改要求”。剪贴板里有文件名、问题位置和修改提示，不含正文。工作台不会替你发送。请选一个已获授权、能读取 `draft.md` 的 Agent。
+“请用 dislop 检查 `draft.md`，根据结果和建议修改，另存为 `revised.md`。对照原稿复查，把缺少依据的数字单列为待确认问题。”
 
-把修改要求粘贴到对话框里，补上这段话再发送。
+装好命令行工具后，Agent 自行运行 `dislop check draft.md --no-llm --format agent`。报告里既有硬伤，也有措辞建议。
 
-“先删掉对话导语，把提速的套话换成原稿里能核对的时限。改稿另存为 `revised.md`。缺少出处的数字别猜，在回复里单列待确认的问题。”
+这份原稿有两处硬伤。Agent 删去对话导语，把缺失的平均用时列为待确认问题。它还采纳了去掉空泛评价的建议，直接写明生效时间，保留类目调整的例外。
 
 **改后**
 
