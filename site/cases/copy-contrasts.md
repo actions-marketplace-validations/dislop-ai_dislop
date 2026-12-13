@@ -133,15 +133,6 @@ good: - [ ] 李工：给 `checkout-api` 增加 P99 > 400ms 告警，并接入值
 
 ## Pack: `regulated-comms`
 
-### `reg-unsubstantiated-superlative` (warning)
-
-Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.
-
-```text
-bad:  新同城双活备份方案提供绝对安全与永久零故障保障（SLA 99.95%），客户迁移零风险承诺。
-good: 新同城双活备份方案的 SLA 为 99.95%。
-```
-
 ### `reg-unanchored-multiplier` (warning)
 
 Floating speedup or efficiency multiplier ('10x faster') omits the before/after baseline.
@@ -178,15 +169,6 @@ Formulaic `Not X, but Y` / `不是 A，而是 B` aphorism interrupts narrative t
 ```text
 bad:  老周退休那天把用了二十年的旧刨子收进樟木箱底。那把刨子不是工具，而是手艺人的尊严。
 good: 老周退休那天把用了二十年的旧刨子收进了樟木箱底。
-```
-
-### `excessive-em-dash-density` (info)
-
-High em-dash (`—` / `——`) frequency creates breathless LLM parenthetical rhythm.
-
-```text
-bad:  The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.
-good: The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.
 ```
 
 ## Pack: `deck-and-ui`

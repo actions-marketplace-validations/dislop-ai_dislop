@@ -11,17 +11,17 @@ This file describes a **browser-workbench preset**, a scenario grouping of rules
 
 本文件描述的是**浏览器工作台场景预设**，即 dislop.com 工作台按场景归组的规则，不是 v1.3.8 命令行规则包：`dislop check --pack` 只接受 https://dislop.com/zh/rules/ 列出的 17 个内置规则包。下面每条规则都写明了 v1.3.8 命令行对其示例的实际处理。
 
-> Protects concrete observation and voice against moralizing paragraph endings, second-order negation pivots, em-dash saturation, and half-width Chinese punctuation.
+> Check for generic morals tacked onto a scene. Keep the writer’s observations and voice.
 
-克制段尾升华说教、二阶对比金句、破折号过密与中文半角标点混排，保留具体细节与自然语感。
+留意强行升华的结尾和空泛的对比，保留作者亲历的细节。
 
 ## `zh-essay-moralizing-ending`
 - Tier: `taste` · Severity: `warning` · Family: `frame/ending`
 - Modalities: `markdown, text, html, docx`
 - EN: Moralizing summary formula flattens concrete scene observation at the end of a passage.
 - ZH: 段尾出现说教升华套句，冲淡了前文的具体细节。
-- Deletion Test (EN): Cut the final moralizing sentence completely and stop on the concrete physical detail right before it.
-- Deletion Test (ZH): 直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。
+- Deletion Test (EN): If the ending only tells readers what to feel, stop at the last action or quote. Keep any new information or personal observation.
+- Deletion Test (ZH): 如果末句只是在讲大道理，试着停在最后一个动作或一句对话上。保留作者自己的感受和新信息。
 - CLI (v1.3.8): ZH deterministic · `zh/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
 
 ```text
@@ -36,8 +36,8 @@ Atomic card: [zh-essay-moralizing-ending.md](../rules/zh-essay-moralizing-ending
 - Modalities: `markdown, text, html, docx`
 - EN: Formulaic wistful conclusion tells the reader what to feel instead of ending on the scene.
 - ZH: 英文感伤升华结语直接替读者总结情绪，削弱了叙事余味。
-- Deletion Test (EN): Delete the concluding reflection; let the preceding image or quote carry the ending.
-- Deletion Test (ZH): 删掉结尾抒情总结句，让前一句的具体意象或对话自然收束。
+- Deletion Test (EN): If the ending only tells readers what to feel, stop at the last action or quote. Keep any new information or personal observation.
+- Deletion Test (ZH): 如果末句只是在讲大道理，试着停在最后一个动作或一句对话上。保留作者自己的感受和新信息。
 - CLI (v1.3.8): EN and ZH examples deterministic · `en/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
 
 ```text
@@ -62,38 +62,6 @@ good: 老周退休那天把用了二十年的旧刨子收进了樟木箱底。
 ```
 
 Atomic card: [literary-negation-pivot.md](../rules/literary-negation-pivot.md)
-
-## `excessive-em-dash-density`
-- Tier: `taste` · Severity: `info` · Family: `punctuation/em-dash`
-- Modalities: `markdown, text, html, docx`
-- EN: High em-dash (`—` / `——`) frequency creates breathless LLM parenthetical rhythm.
-- ZH: 破折号（`—` / `——`）密度过高，形成典型生成式插话腔。
-- Deletion Test (EN): Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.
-- Deletion Test (ZH): 将多数插话破折号改为逗号或句号，只在真正语意陡转处保留一处破折号。
-- CLI (v1.3.8): EN and ZH examples deterministic · `en/core/prose/excessive-em-dash` (Suggestion, hint) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`
-
-```text
-bad:  The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.
-good: The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.
-```
-
-Atomic card: [excessive-em-dash-density.md](../rules/excessive-em-dash-density.md)
-
-## `zh-halfwidth-punctuation`
-- Tier: `taste` · Severity: `warning` · Family: `punctuation/zh-halfwidth`
-- Modalities: `markdown, text, html, docx`
-- EN: Half-width ASCII punctuation (`,;:!?`) wedged directly between Chinese characters.
-- ZH: 汉字之间混入半角西文标点（`,;:!?`），违反中文排版规范（W3C CLREQ）。
-- Deletion Test (EN): Replace half-width ASCII punctuation between Han characters with full-width Chinese punctuation (`，；：！？`).
-- Deletion Test (ZH): 将汉字之间的半角标点替换为全角中文标点（`，；：！？`）。
-- CLI (v1.3.8): ZH deterministic · `zh/core/prose/halfwidth-cjk-punctuation` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack zh/core/prose --no-llm`
-
-```text
-bad:  冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊。
-good: 冬至那天下了初雪，院子里的腊梅开了三朵；香气一直飘到走廊。
-```
-
-Atomic card: [zh-halfwidth-punctuation.md](../rules/zh-halfwidth-punctuation.md)
 
 ## `literary-semicolon-tricolon`
 - Tier: `taste` · Severity: `warning` · Family: `punctuation/tricolon`

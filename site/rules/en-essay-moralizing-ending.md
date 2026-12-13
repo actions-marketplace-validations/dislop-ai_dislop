@@ -18,8 +18,8 @@ family: frame/ending
 - ZH: 英文感伤升华结语直接替读者总结情绪，削弱了叙事余味。
 
 ## Deletion Test
-- EN: Delete the concluding reflection; let the preceding image or quote carry the ending.
-- ZH: 删掉结尾抒情总结句，让前一句的具体意象或对话自然收束。
+- EN: If the ending only tells readers what to feel, stop at the last action or quote. Keep any new information or personal observation.
+- ZH: 如果末句只是在讲大道理，试着停在最后一个动作或一句对话上。保留作者自己的感受和新信息。
 
 ## CLI status (v1.3.8)
 - EN and ZH examples: deterministic · `en/core/prose/moralizing-closer` (Suggestion, moderate) · `npx --yes dislop check draft.md --pack en/core/prose --no-llm`

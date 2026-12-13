@@ -693,40 +693,6 @@ export const PACKS_BY_ID = {
         }
       },
       {
-        "id": "zh-exclamation",
-        "tier": "taste",
-        "severity": "warning",
-        "family": "punctuation/exclamation",
-        "probe": "zh-exclamation",
-        "zones": [
-          "prose"
-        ],
-        "modalities": [
-          "markdown",
-          "text",
-          "html",
-          "docx",
-          "pptx"
-        ],
-        "message": {
-          "en": "Chinese prose paragraph overuses exclamation marks or combines exclamation punctuation with hype modifiers.",
-          "zh": "中文正文段出现鸡血营销感叹号（2 处及以上或搭配“太棒了/重磅/彻底告别/震撼”等煽动词），破坏冷静客观的叙述语气。"
-        },
-        "deletionTest": {
-          "en": "Change trailing exclamation marks to periods and remove emotional hype adverbs.",
-          "zh": "把句末感叹号改回句号，删去“重磅/太棒了/彻底告别”等鼓动字眼。"
-        },
-        "exemplar": {
-          "bad": "太棒了！新版工具帮你彻底告别繁琐的人工排查！",
-          "good": "新版工具能减少繁琐的人工排查。",
-          "note": {
-            "en": "Short standalone taglines (<20 CJK chars), quoted dialogue, and parenthetical asides remain exempt.",
-            "zh": "不超过 20 字的独立短标语、引号对话和括号附注不触发误报。"
-          },
-          "source": "original"
-        }
-      },
-      {
         "id": "zh-mega-sentence",
         "tier": "taste",
         "severity": "warning",
@@ -1707,9 +1673,6 @@ export const PACKS_BY_ID = {
       "html",
       "docx"
     ],
-    "thresholds": {
-      "maxEmDashesPer300Words": 4
-    },
     "rules": [
       {
         "id": "zh-essay-moralizing-ending",
@@ -1737,8 +1700,8 @@ export const PACKS_BY_ID = {
           "zh": "段尾出现说教升华套句，冲淡了前文的具体细节。"
         },
         "deletionTest": {
-          "en": "Cut the final moralizing sentence completely and stop on the concrete physical detail right before it.",
-          "zh": "直接删去最后一句升华总结，在它前面的具体动作或画面处收尾。"
+          "en": "If the ending only tells readers what to feel, stop at the last action or quote. Keep any new information or personal observation.",
+          "zh": "如果末句只是在讲大道理，试着停在最后一个动作或一句对话上。保留作者自己的感受和新信息。"
         },
         "exemplar": {
           "bad": "傍晚六点半，修表匠把拆下的三枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。",
@@ -1777,8 +1740,8 @@ export const PACKS_BY_ID = {
           "zh": "英文感伤升华结语直接替读者总结情绪，削弱了叙事余味。"
         },
         "deletionTest": {
-          "en": "Delete the concluding reflection; let the preceding image or quote carry the ending.",
-          "zh": "删掉结尾抒情总结句，让前一句的具体意象或对话自然收束。"
+          "en": "If the ending only tells readers what to feel, stop at the last action or quote. Keep any new information or personal observation.",
+          "zh": "如果末句只是在讲大道理，试着停在最后一个动作或一句对话上。保留作者自己的感受和新信息。"
         },
         "exemplar": {
           "bad": "At 6:15 a.m., the ferry deck smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
@@ -1832,72 +1795,6 @@ export const PACKS_BY_ID = {
           "note": {
             "en": "The worn blade shows how much use the plane saw. Leave the interpretation to the reader.",
             "zh": "写出擦拭收纳旧刨子的动作，不贴“尊严”标签。"
-          },
-          "source": "original"
-        }
-      },
-      {
-        "id": "excessive-em-dash-density",
-        "tier": "taste",
-        "severity": "info",
-        "family": "punctuation/em-dash",
-        "probe": "em-dash-density",
-        "zones": [
-          "prose"
-        ],
-        "modalities": [
-          "markdown",
-          "text",
-          "html",
-          "docx"
-        ],
-        "message": {
-          "en": "High em-dash (`—` / `——`) frequency creates breathless LLM parenthetical rhythm.",
-          "zh": "破折号（`—` / `——`）密度过高，形成典型生成式插话腔。"
-        },
-        "deletionTest": {
-          "en": "Convert most parenthetical dashes into commas or periods; save a single dash for a genuine turn.",
-          "zh": "将多数插话破折号改为逗号或句号，只在真正语意陡转处保留一处破折号。"
-        },
-        "exemplar": {
-          "bad": "The station clock — brass-rimmed — stopped at 4:10 — right before the snow — while three passengers — coats buttoned — waited outside.",
-          "good": "The brass-rimmed station clock stopped at 4:10, right before the snow, while three passengers waited outside in buttoned coats.",
-          "note": {
-            "en": "Chinese double half-em `——` counts as one dash; only sustained saturation (> 4 per 300 words) triggers.",
-            "zh": "中文规范破折号 `——` 按单次计数，仅在单段高密度堆叠时提示。"
-          },
-          "source": "original"
-        }
-      },
-      {
-        "id": "zh-halfwidth-punctuation",
-        "tier": "taste",
-        "severity": "warning",
-        "family": "punctuation/zh-halfwidth",
-        "probe": "zh-halfwidth-punctuation",
-        "zones": [
-          "prose"
-        ],
-        "modalities": [
-          "markdown",
-          "text",
-          "html",
-          "docx"
-        ],
-        "message": {
-          "en": "Half-width ASCII punctuation (`,;:!?`) wedged directly between Chinese characters.",
-          "zh": "汉字之间混入半角西文标点（`,;:!?`），违反中文排版规范（W3C CLREQ）。"
-        },
-        "deletionTest": {
-          "en": "Replace half-width ASCII punctuation between Han characters with full-width Chinese punctuation (`，；：！？`).",
-          "zh": "将汉字之间的半角标点替换为全角中文标点（`，；：！？`）。"
-        },
-        "exemplar": {
-          "bad": "冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊。",
-          "good": "冬至那天下了初雪，院子里的腊梅开了三朵；香气一直飘到走廊。",
-          "note": {
-            "en": "Normalize punctuation width without altering wording or numbers.",
-            "zh": "仅修正标点全半角，不改动原文措辞与数量。"
           },
           "source": "original"
         }
@@ -2012,12 +1909,12 @@ export const PACKS_BY_ID = {
       "business-brief"
     ],
     "name": {
-      "en": "External & Regulated Communications",
-      "zh": "对外发布与严谨合规"
+      "en": "Public notices",
+      "zh": "对外通知"
     },
     "summary": {
-      "en": "Check absolute promises and claims of improvement that leave out the baseline.",
-      "zh": "留意绝对化的承诺。声称效果翻倍时，写清跟什么比。"
+      "en": "Cut stock introductions. Keep deadlines, conditions and exceptions.",
+      "zh": "删去套话和聊天式开场，保留时限、适用条件和例外。"
     },
     "modalities": [
       "markdown",
@@ -2030,44 +1927,6 @@ export const PACKS_BY_ID = {
       "boldLeadListRun": 4
     },
     "rules": [
-      {
-        "id": "reg-unsubstantiated-superlative",
-        "tier": "taste",
-        "severity": "warning",
-        "family": "evidence/compliance",
-        "probe": "regex",
-        "zones": [
-          "prose"
-        ],
-        "modalities": [
-          "markdown",
-          "text",
-          "html",
-          "docx",
-          "pptx"
-        ],
-        "patterns": [
-          "\\b(?:100%\\s+(?:secure|safe|guaranteed|accurate|bug-free|risk-free)|zero[- ]risk\\s+(?:guarantee|deployment|migration|return)|guaranteed\\s+ROI|world's\\s+(?:#1|most\\s+advanced))\\b",
-          "(?:绝对(?:安全|可靠|零风险)|百分之百(?:安全|无误|零故障)|零风险(?:承诺|保障|收益)|国家级最高|全网第一|行业最顶尖|永久零故障)"
-        ],
-        "message": {
-          "en": "Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.",
-          "zh": "出现绝对化承诺或极限排他用语（如“绝对安全”“零风险保障”“全网第一”），存在合规与履约风险。"
-        },
-        "deletionTest": {
-          "en": "Replace absolute promises with verifiable scope, encryption/audit standards, or contracted SLA numbers.",
-          "zh": "删掉绝对化极限词，改写为具体的加密协议、审计认证编号或合同约定的 SLA 指标。"
-        },
-        "exemplar": {
-          "bad": "新同城双活备份方案提供绝对安全与永久零故障保障（SLA 99.95%），客户迁移零风险承诺。",
-          "good": "新同城双活备份方案的 SLA 为 99.95%。",
-          "note": {
-            "en": "State the actual architecture and contracted 99.95% SLA instead of '100% safe' promises.",
-            "zh": "保留同城双活与合同约定的 99.95% 可用性，删掉绝对化极限词。"
-          },
-          "source": "original"
-        }
-      },
       {
         "id": "reg-unanchored-multiplier",
         "tier": "taste",
@@ -2242,20 +2101,6 @@ export const RULE_UI_META = {
     "enEx": {
       "bad": "His grandfather's beechwood plane, its iron sharpened down to half its original length, wasn't just a tool — it was a quiet testament to patience.",
       "good": "The iron in his grandfather’s beechwood plane had been sharpened down to half its original length."
-    }
-  },
-  "excessive-em-dash-density": {
-    "lang": "en",
-    "title": {
-      "zh": "破折号太密",
-      "en": "Too many em-dashes"
-    }
-  },
-  "zh-halfwidth-punctuation": {
-    "lang": "zh",
-    "title": {
-      "zh": "中文里混了半角标点",
-      "en": "Half-width punctuation in Chinese"
     }
   },
   "slide-word-wall": {
@@ -2507,13 +2352,6 @@ export const RULE_UI_META = {
       "en": "Chinese dev/product buzzword cluster"
     }
   },
-  "zh-exclamation": {
-    "lang": "zh",
-    "title": {
-      "zh": "中文正文鸡血感叹号",
-      "en": "Chinese hype exclamation marks"
-    }
-  },
   "zh-mega-sentence": {
     "lang": "zh",
     "title": {
@@ -2618,17 +2456,6 @@ export const RULE_UI_META = {
     "zhEx": {
       "bad": "第 2 至第 5 页连续使用完全相同的「标题 + 4 条纯文字要点」版式，无一页表格或图表。",
       "good": "第 2 至第 5 页换用不同版式：保留一页要点列表，其余几页把同样的内容改成表格、图表或示意图。"
-    }
-  },
-  "reg-unsubstantiated-superlative": {
-    "lang": "both",
-    "title": {
-      "zh": "绝对化承诺与极限合规词",
-      "en": "Unsubstantiated '100% / zero-risk' claim"
-    },
-    "enEx": {
-      "bad": "Our AES-256 vault is 100% secure with a zero-risk migration (99.95% monthly SLA).",
-      "good": "Our vault uses AES-256 encryption and carries a 99.95% monthly SLA."
     }
   },
   "reg-unanchored-multiplier": {

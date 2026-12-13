@@ -13,22 +13,22 @@
         {
           "name": "work-docs",
           "url": "https://dislop.com/tools/references/work-docs.md",
-          "digest": "sha256:ea5b6b56d9f31a69d3f7cfd4e52ca24477a34f4dbbd13978ff3fa174bc091186"
+          "digest": "sha256:16fdc79a8ddb1305a41fa6e97d316764da89d3bab5412df8d9312ba81586705c"
         },
         {
           "name": "work-docs.zh-CN",
           "url": "https://dislop.com/tools/references/work-docs.zh-CN.md",
-          "digest": "sha256:bd962cf27e25a3d2dd249a2a78e1e709c07a35b0110853f6185553ad4fc52e96"
+          "digest": "sha256:98abfac60c3e288b2ac22f17197477f17afeadab08a923eaee75156bb6766bd3"
         },
         {
           "name": "essay",
           "url": "https://dislop.com/tools/references/essay.md",
-          "digest": "sha256:e2f89e2f2cf86b1143fb956dcd1678c5fd2a8acfb3f24ddb7b582da70dca1888"
+          "digest": "sha256:3bcdf9ac1be49bd3d71a3264e7437842b8df168ebcd0bdcb85cd85a76ea79ad2"
         },
         {
           "name": "essay.zh-CN",
           "url": "https://dislop.com/tools/references/essay.zh-CN.md",
-          "digest": "sha256:71d10ceb7e4247911a459eb4c9cfcaebebbb306922ef36e70940808df08b7735"
+          "digest": "sha256:3a44ce89eaa6257567cdbcd06dd8732e470860e6c244211e5f7a96cb613f28d0"
         },
         {
           "name": "office",

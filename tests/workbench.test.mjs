@@ -49,6 +49,30 @@ test("placeholder examples from both READMEs work in the browser without flaggin
   assert.deepEqual(audit("【公司名称】 [Date]: https://example.org"), []);
 });
 
+test("workbench leaves punctuation, promises and concrete corrections alone", () => {
+  const audit = (text, preset) => auditText(text, {
+    modality: "markdown",
+    pack: resolveEffectivePack(preset, PACKS_BY_ID),
+  }).findings;
+  for (const text of [
+    "合同约定月度可用性至少 99.95%。新备份架构保证绝对安全、零风险。",
+    "未达标不是延期抵扣，而是退还 100% 当月服务费。",
+    "No system is 100% secure. The agreement covers a zero-risk migration.",
+    "This is not just a target, but a binding remedy.",
+    "冬至那天下了初雪,院子里的腊梅开了三朵;香气一直飘到走廊里。",
+    "孩子们今天终于赶上了最后一班车！我们都已经在站台旁边等了两个小时了！",
+    "The clock — the one above the ticket window — stopped at 4:10 — before the rain — and two passengers — coats over their heads — ran for the ferry.",
+  ]) {
+    for (const preset of Object.keys(PACKS_BY_ID)) assert.deepEqual(audit(text, preset), [], preset + " " + text);
+  }
+  for (const [lead, claim] of [
+    ["值得注意的是，", "系统并不绝对安全。"],
+    ["It is worth noting that", " no system is 100% secure."],
+  ]) {
+    assert.deepEqual(audit(lead + claim, "regulated-comms").map((f) => f.match), [lead]);
+  }
+});
+
 test("the workbench suggests cutting just the stock opener, even without a defect", () => {
   const pack = resolveEffectivePack("business-brief", PACKS_BY_ID);
   const check = (text) => auditText(text, { modality: "markdown", pack }).findings;

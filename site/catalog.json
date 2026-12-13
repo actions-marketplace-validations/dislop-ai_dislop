@@ -25,8 +25,8 @@
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 52313,
-      "approxTokens": 13079
+      "bytes": 49516,
+      "approxTokens": 12379
     },
     "awesomeJson": {
       "path": "/awesome/index.json",
@@ -230,13 +230,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2750,
-      "approxTokens": 688,
+      "bytes": 2704,
+      "approxTokens": 676,
       "relatedTools": [
         "cli",
         "mcp"
       ],
-      "sha256": "e3d4d87dd68a04dfabb95e9583d8f43622d0052a407834c0b5432c1f0654a7f7"
+      "sha256": "e29e5e5f0d6b868cc8898944eeeabb9969fb8723a93b1b490d5f1a29128c175f"
     },
     {
       "id": "methodology-positive-divergence",
@@ -455,14 +455,14 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 10276,
-      "approxTokens": 2569,
+      "bytes": 9510,
+      "approxTokens": 2378,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "6eb8461468fe03153aac01fc4ca770310c9a320032c178eb189088f0c9da1e45"
+      "sha256": "fe44fbdba07e760a983ae81d37051a547338a16c955f78f13d79f2e1016e6e4e"
     },
     {
       "id": "cases-dogfood-audit",
@@ -640,13 +640,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2900,
-      "approxTokens": 725,
+      "bytes": 2846,
+      "approxTokens": 712,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "ea5b6b56d9f31a69d3f7cfd4e52ca24477a34f4dbbd13978ff3fa174bc091186"
+      "sha256": "16fdc79a8ddb1305a41fa6e97d316764da89d3bab5412df8d9312ba81586705c"
     },
     {
       "id": "tools-skill-ref-work-docs.zh-CN",
@@ -678,13 +678,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2810,
+      "bytes": 2809,
       "approxTokens": 703,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "bd962cf27e25a3d2dd249a2a78e1e709c07a35b0110853f6185553ad4fc52e96"
+      "sha256": "98abfac60c3e288b2ac22f17197477f17afeadab08a923eaee75156bb6766bd3"
     },
     {
       "id": "tools-skill-ref-essay",
@@ -716,13 +716,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 1975,
-      "approxTokens": 494,
+      "bytes": 1927,
+      "approxTokens": 482,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "e2f89e2f2cf86b1143fb956dcd1678c5fd2a8acfb3f24ddb7b582da70dca1888"
+      "sha256": "3bcdf9ac1be49bd3d71a3264e7437842b8df168ebcd0bdcb85cd85a76ea79ad2"
     },
     {
       "id": "tools-skill-ref-essay.zh-CN",
@@ -754,13 +754,13 @@
         "deck-and-ui",
         "executive-deck"
       ],
-      "bytes": 2121,
-      "approxTokens": 531,
+      "bytes": 2055,
+      "approxTokens": 514,
       "relatedTools": [
         "skill",
         "cli"
       ],
-      "sha256": "71d10ceb7e4247911a459eb4c9cfcaebebbb306922ef36e70940808df08b7735"
+      "sha256": "3a44ce89eaa6257567cdbcd06dd8732e470860e6c244211e5f7a96cb613f28d0"
     },
     {
       "id": "tools-skill-ref-office",
@@ -1100,8 +1100,8 @@
       "pillar": "methodology",
       "kind": "pack",
       "title": {
-        "en": "Pack: Business Brief & Technical Proposal (19 rules)",
-        "zh": "规则包：商业方案与技术简报（19 条）"
+        "en": "Pack: Business Brief & Technical Proposal (18 rules)",
+        "zh": "规则包：商业方案与技术简报（18 条）"
       },
       "path": "/packs/business-brief.md",
       "modalities": [
@@ -1118,14 +1118,14 @@
       "packs": [
         "business-brief"
       ],
-      "bytes": 24963,
-      "approxTokens": 6241,
+      "bytes": 24059,
+      "approxTokens": 6015,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "5e9225655f94c6f0c2c5c5a0ffdba24c4d6cea66461ed0dbd6d9553777d372f7"
+      "sha256": "2773be3672c7ea8cd93b9eaadbaee18b40b893a3c369c78862bdf417f873813d"
     },
     {
       "id": "pack-engineering-spec",
@@ -1162,8 +1162,8 @@
       "pillar": "methodology",
       "kind": "pack",
       "title": {
-        "en": "Pack: External & Regulated Communications (2 rules)",
-        "zh": "规则包：对外发布与严谨合规（2 条）"
+        "en": "Pack: Public notices (1 rule)",
+        "zh": "规则包：对外通知（1 条）"
       },
       "path": "/packs/regulated-comms.md",
       "modalities": [
@@ -1180,22 +1180,22 @@
       "packs": [
         "regulated-comms"
       ],
-      "bytes": 3642,
-      "approxTokens": 911,
+      "bytes": 2257,
+      "approxTokens": 565,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "7ab2c7de7490ff2466f9874806fe4ae28ab40968479d6499798a8897c6ef96e2"
+      "sha256": "6988517199e0419f0c5e724baba53fcfbda7705e3cdd36afaf3816972a47c9e1"
     },
     {
       "id": "pack-literary-essay",
       "pillar": "methodology",
       "kind": "pack",
       "title": {
-        "en": "Pack: Literary Essay & Longform Narrative (8 rules)",
-        "zh": "规则包：散文随笔与深度非虚构（8 条）"
+        "en": "Pack: Literary Essay & Longform Narrative (6 rules)",
+        "zh": "规则包：散文随笔与深度非虚构（6 条）"
       },
       "path": "/packs/literary-essay.md",
       "modalities": [
@@ -1211,14 +1211,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 10308,
-      "approxTokens": 2577,
+      "bytes": 8194,
+      "approxTokens": 2049,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "00f5740975a42ca86a0de9f194436011a3fff5bf83343bc56888d9dafe16210f"
+      "sha256": "5f925d941304018674d66b8963d40b19b4f4bdebfc3c69a2fd5caa1c1d99ad32"
     },
     {
       "id": "pack-deck-and-ui",
@@ -1913,37 +1913,6 @@
       "sha256": "04e102ed2fd14f16e9a1f0f98023280141091fdd8d38527a736dc64383b603f0"
     },
     {
-      "id": "rule-zh-exclamation",
-      "pillar": "cases",
-      "kind": "rule",
-      "title": {
-        "en": "Chinese hype exclamation marks (zh-exclamation)",
-        "zh": "中文正文鸡血感叹号（zh-exclamation）"
-      },
-      "path": "/rules/zh-exclamation.md",
-      "modalities": [
-        "markdown",
-        "text",
-        "html",
-        "docx",
-        "pptx"
-      ],
-      "languages": [
-        "zh"
-      ],
-      "packs": [
-        "business-brief"
-      ],
-      "bytes": 1197,
-      "approxTokens": 300,
-      "relatedTools": [
-        "browser-workbench",
-        "cli",
-        "mcp"
-      ],
-      "sha256": "4961fda01b1a43ae4c1d1030237bcd76eb5278b4c04b9259c3d968f8eb345e31"
-    },
-    {
       "id": "rule-zh-mega-sentence",
       "pillar": "cases",
       "kind": "rule",
@@ -2095,38 +2064,6 @@
       "sha256": "ab36c858faf2d287a3ce9163241183624167a0c385169a3324b004874f5f32af"
     },
     {
-      "id": "rule-reg-unsubstantiated-superlative",
-      "pillar": "cases",
-      "kind": "rule",
-      "title": {
-        "en": "Unsubstantiated '100% / zero-risk' claim (reg-unsubstantiated-superlative)",
-        "zh": "绝对化承诺与极限合规词（reg-unsubstantiated-superlative）"
-      },
-      "path": "/rules/reg-unsubstantiated-superlative.md",
-      "modalities": [
-        "markdown",
-        "text",
-        "html",
-        "docx",
-        "pptx"
-      ],
-      "languages": [
-        "en",
-        "zh"
-      ],
-      "packs": [
-        "regulated-comms"
-      ],
-      "bytes": 1592,
-      "approxTokens": 398,
-      "relatedTools": [
-        "browser-workbench",
-        "cli",
-        "mcp"
-      ],
-      "sha256": "42219b479defa69431e870d4589f42c33f31c63ab4efefd98caee8ac5aefd3e4"
-    },
-    {
       "id": "rule-reg-unanchored-multiplier",
       "pillar": "cases",
       "kind": "rule",
@@ -2179,14 +2116,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1370,
-      "approxTokens": 343,
+      "bytes": 1440,
+      "approxTokens": 360,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "8dda9232e9c9a5ef6d3ba6052a28f7de99a793a2a0825d386705fe3fe6d8c22e"
+      "sha256": "0cfd4300ea0b534b39a265d362beb350cf8c0f290eca0d900ac5a3a69a824f1e"
     },
     {
       "id": "rule-en-essay-moralizing-ending",
@@ -2209,14 +2146,14 @@
       "packs": [
         "literary-essay"
       ],
-      "bytes": 1312,
-      "approxTokens": 328,
+      "bytes": 1406,
+      "approxTokens": 352,
       "relatedTools": [
         "browser-workbench",
         "cli",
         "mcp"
       ],
-      "sha256": "a1c04db14a5b44a54b728c61e655067cd84288b8ee5a5f026bbe0686fda74e65"
+      "sha256": "edc49aa383ca49c47a1144b56023cdebac645c166b1b0c2373014b01dc7be541"
     },
     {
       "id": "rule-literary-negation-pivot",
@@ -2248,67 +2185,6 @@
         "mcp"
       ],
       "sha256": "d1d7fd6bc893b99e099103a040a3a5668ddcbaf7e48596c0a48174a53de68333"
-    },
-    {
-      "id": "rule-excessive-em-dash-density",
-      "pillar": "cases",
-      "kind": "rule",
-      "title": {
-        "en": "Too many em-dashes (excessive-em-dash-density)",
-        "zh": "破折号太密（excessive-em-dash-density）"
-      },
-      "path": "/rules/excessive-em-dash-density.md",
-      "modalities": [
-        "markdown",
-        "text",
-        "html",
-        "docx"
-      ],
-      "languages": [
-        "en",
-        "zh"
-      ],
-      "packs": [
-        "literary-essay"
-      ],
-      "bytes": 1407,
-      "approxTokens": 352,
-      "relatedTools": [
-        "browser-workbench",
-        "cli",
-        "mcp"
-      ],
-      "sha256": "5b0118016071a7ccb7322d7fe82a66f69de563067a20b56d14f73b04443dfd9a"
-    },
-    {
-      "id": "rule-zh-halfwidth-punctuation",
-      "pillar": "cases",
-      "kind": "rule",
-      "title": {
-        "en": "Half-width punctuation in Chinese (zh-halfwidth-punctuation)",
-        "zh": "中文里混了半角标点（zh-halfwidth-punctuation）"
-      },
-      "path": "/rules/zh-halfwidth-punctuation.md",
-      "modalities": [
-        "markdown",
-        "text",
-        "html",
-        "docx"
-      ],
-      "languages": [
-        "zh"
-      ],
-      "packs": [
-        "literary-essay"
-      ],
-      "bytes": 1336,
-      "approxTokens": 334,
-      "relatedTools": [
-        "browser-workbench",
-        "cli",
-        "mcp"
-      ],
-      "sha256": "0c6cb3747c2436b51b87a51b593aef9e2bce651ed3ca943ce99ee92a7f5532fa"
     },
     {
       "id": "rule-literary-semicolon-tricolon",
@@ -2918,15 +2794,15 @@
         "core",
         "business-brief"
       ],
-      "bytes": 5834,
-      "approxTokens": 1459,
+      "bytes": 5664,
+      "approxTokens": 1416,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "6497cbe097a1dcdd45c2bdc567bdd0b2f8729bedf37046e12cfde4fdde3c701e"
+      "sha256": "73d3227afc536568e36d1b5b2b69bce4809e0643787a1ae263217b9fa1f10bf6"
     },
     {
       "id": "task-web-and-deck",
@@ -2985,15 +2861,15 @@
         "core",
         "literary-essay"
       ],
-      "bytes": 3663,
-      "approxTokens": 916,
+      "bytes": 3265,
+      "approxTokens": 817,
       "relatedTools": [
         "browser-workbench",
         "skill",
         "cli",
         "mcp"
       ],
-      "sha256": "0da7a763be32319ac7d3b98a2f12462454cadd396f80aa59f7eade8560c1cf76"
+      "sha256": "039e3cd62b0d1ef355505978bba5087a80f58e2f8ce404b9bac20a9bf3ed7764"
     },
     {
       "id": "task-pre-release-gate",

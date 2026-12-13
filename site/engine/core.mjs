@@ -229,10 +229,10 @@ export const SCENARIO_STRATEGIES = Object.freeze({
   },
   official: {
     id: "official",
-    label: { en: "Official & Regulated Notice", zh: "公文、合规与正式通告" },
+    label: { en: "Formal notice", zh: "正式通告" },
     cut: {
-      en: "Strip unsubstantiated superlatives, unanchored multipliers, AI chat greetings, and empty slogans lacking a referent.",
-      zh: "删掉无证据绝对化承诺、悬空倍数、AI 寒暄壳，以及没有具体指代的空洞口号。",
+      en: "Remove chatbot greetings and stock introductions. Keep the terms of the notice intact.",
+      zh: "去掉 AI 寒暄和空泛的开场白，保留原文约定。",
     },
     protect: {
       en: "Preserve formal institutional phrasing, numbered clauses, legal disclaimers, and scope qualifiers ('only if', 'unless').",
@@ -263,8 +263,8 @@ export const SCENARIO_STRATEGIES = Object.freeze({
     id: "narrative",
     label: { en: "Literary Essay & Column", zh: "随笔、专栏与叙事非虚构" },
     cut: {
-      en: "Strip moralizing endings, stock AI metaphors, stiff translationese, mechanical Q&A transitions, and halfwidth CJK punctuation.",
-      zh: "删掉结尾强行升华、陈旧 AI 意象、生硬欧化翻译腔、机械设问过渡与中文里的半角标点。",
+      en: "Strip moralizing endings, stock AI metaphors, stiff translationese and mechanical Q&A transitions.",
+      zh: "删掉结尾强行升华、陈旧 AI 意象、生硬欧化翻译腔和机械设问过渡。",
     },
     protect: {
       en: "Preserve sensory details, dialogue, author rhythm contrast, deliberate short dramatic beats, and natural flowing sentences.",
@@ -988,10 +988,13 @@ export function isAllowedMatch(matchText, allowList = []) {
 
 // ---------- Structural Prose Probes ----------
 
+const OBLIGATION_OR_REMEDY_RE = /(?<![A-Za-z0-9_])(?:shall|must|hereby|pursuant\s+to|provided\s+that|binding|refunds?|remed(?:y|ies))(?![A-Za-z0-9_])|(?:应当|须于|不得|依照|退还|退款|赔偿|抵扣)/i;
+
 function probeNegationPivot(proseText, rawText) {
   const hits = [];
   const checkConcreteZh = (clauseA, clauseB, rawSlice) =>
     (/\d/.test(clauseA) && /\d/.test(clauseB)) ||
+    OBLIGATION_OR_REMEDY_RE.test(rawSlice) ||
     /`/.test(rawSlice) ||
     /\.[a-z]{2,4}\b/i.test(rawSlice) ||
     /(?:第一次|第二次|站台|号楼|排第|星期|周[一二三四五六日天])/.test(rawSlice);
@@ -1038,7 +1041,7 @@ function probeNegationPivot(proseText, rawText) {
     const clauseA = m[1] || m[3] || "";
     const clauseB = m[2] || m[4] || "";
     const rawSlice = rawText.slice(m.index, m.index + m[0].length);
-    if ((/\d/.test(clauseA) && /\d/.test(clauseB)) || /`/.test(rawSlice) || /\.[a-z]{2,4}\b/i.test(rawSlice)) {
+    if (OBLIGATION_OR_REMEDY_RE.test(rawSlice) || (/\d/.test(clauseA) && /\d/.test(clauseB)) || /`/.test(rawSlice) || /\.[a-z]{2,4}\b/i.test(rawSlice)) {
       continue;
     }
     hits.push({ index: m.index, length: m[0].length });
@@ -1205,40 +1208,6 @@ function probeBoldLeadListWall(proseText, rawText, minRun = 4) {
       runCount = 0;
     }
     offset += rawLine.length + 1;
-  }
-  return hits;
-}
-
-function probeEmDashDensity(proseText, maxPer300 = 4) {
-  const hits = [];
-  const paraRegex = /[^\n]+(?:\n(?!\s*\n)[^\n]+)*/g;
-  let pm;
-  while ((pm = paraRegex.exec(proseText)) !== null) {
-    const para = pm[0];
-    if (/^\s*\|/.test(para)) continue;
-    // Normalize Chinese `——` as ONE logical dash
-    const normalized = para.replace(/——/g, "—");
-    const dashes = (normalized.match(/—/g) || []).length;
-    if (dashes < 5) continue;
-    const cjk = (normalized.match(/[\u4e00-\u9fff]/gu) || []).length;
-    const enWords = normalized.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
-    const units = Math.max(1, enWords + cjk * 0.6);
-    const density = (dashes / units) * 300;
-    if (density > maxPer300) {
-      const firstDash = para.indexOf("—");
-      const hitStart = pm.index + Math.max(0, firstDash);
-      hits.push({ index: hitStart, length: snapLenToWordBoundary(proseText, hitStart, Math.min(para.length, 48), pm.index + para.length) });
-    }
-  }
-  return hits;
-}
-
-function probeZhHalfwidthPunctuation(proseText) {
-  const hits = [];
-  const re = /[\u4e00-\u9fff][,;:!?][\u4e00-\u9fff]/gu;
-  let m;
-  while ((m = re.exec(proseText)) !== null) {
-    hits.push({ index: m.index, length: m[0].length });
   }
   return hits;
 }
@@ -1585,7 +1554,6 @@ function probeSemicolonTricolon(proseText, rawText) {
     ...extractProseParagraphs(proseText, rawText),
     ...extractStructuredProseBlocks(proseText, rawText).filter((b) => b.isListItem),
   ];
-  const legalGuard = /(?<![A-Za-z0-9_])(?:shall|must|hereby|pursuant\s+to|provided\s+that)(?![A-Za-z0-9_])|(?:应当|须于|不得|依照)/i;
   const checklistLeadRe = /^\s*(?:\d+[.)、）]|[（(]\d+[)）]|第[一二三四五六七八九十\d]+[步项条点]|先|随后|接着|然后|最后|若|如果|当|检查\s*\d|步骤\s*\d|step\s*\d|first\b|then\b|finally\b)/i;
 
   for (const para of blocks) {
@@ -1600,7 +1568,7 @@ function probeSemicolonTricolon(proseText, rawText) {
     for (const s of sents) {
       if (/[A-Za-z0-9_-]+\s*[:=]\s*[^;；\n]+[;；]/.test(s.text)) continue;
       if (/^[^;；。！？.!?\n]{2,32}[：:]/.test(s.text)) continue;
-      if (legalGuard.test(s.text)) continue;
+      if (OBLIGATION_OR_REMEDY_RE.test(s.text)) continue;
       const rawSent = rawText.slice(s.start, s.end);
       const techRefs = (rawSent.match(/`[^`\n]+`|\]\([^)\n]+\)|<code\b[^>]*>[\s\S]*?<\/code>/gi) || []).length;
       if (techRefs >= 2) continue;
@@ -1956,42 +1924,6 @@ function probeZhDevJargon(proseText, rawText) {
   return hits;
 }
 
-const ZH_EXCLAMATION_HYPE_RE = /(?:太棒了|千万不要|一定要|震撼|重磅|惊艳|必看|立即开启|彻底告别|强力推荐|绝对不能|不可错过)/;
-
-function probeZhExclamation(proseText, rawText) {
-  const allMarks = [];
-  const hypeHits = [];
-  const paras = extractProseParagraphs(proseText, rawText);
-  for (const para of paras) {
-    const trimP = para.trimmed;
-    const paraCjk = (trimP.match(/[\u4e00-\u9fff]/gu) || []).length;
-    // Exempt short standalone taglines (< 20 CJK chars) and example prompt lines
-    if (paraCjk < 20) continue;
-    if (/^(?:示例|例句|提示词|prompt)(?:[\s:：]|$)/i.test(trimP)) continue;
-    // Mask quoted speech & parenthetical asides inside paragraph
-    const masked = stripParentheticals(
-      para.text
-        .replace(/“[^”\n]*”/g, (m) => " ".repeat(m.length))
-        .replace(/「[^」\n]*」/g, (m) => " ".repeat(m.length))
-        .replace(/"[^"\n]*"/g, (m) => " ".repeat(m.length))
-    );
-    const maskedPara = { ...para, text: masked };
-    for (const s of splitProseSentencesWithOffsets(maskedPara)) {
-      const re = /[\u4e00-\u9fff][！!]/gu;
-      let m;
-      while ((m = re.exec(s.text)) !== null) {
-        const hit = { index: s.start + m.index, length: m[0].length };
-        allMarks.push(hit);
-        if (ZH_EXCLAMATION_HYPE_RE.test(s.text)) {
-          hypeHits.push(hit);
-        }
-      }
-    }
-  }
-  if (allMarks.length >= 2) return allMarks;
-  return hypeHits;
-}
-
 function probeZhMegaSentence(proseText, rawText) {
   const hits = [];
   const paras = extractProseParagraphs(proseText, rawText);
@@ -2192,7 +2124,6 @@ export function analyzeTextProfile(text, { modality = "markdown", config = {} } 
   if (vaporHits > 0) { riskScore += 24; signals.push("low-burstiness-vapor"); }
   else if (nSents >= 5 && cv < 0.24) { riskScore += 10; signals.push("flat-sentence-rhythm"); }
   if (nSents >= 3 && anchorCount === 0) { riskScore += 10; signals.push("zero-concrete-anchors"); }
-  if (emDashPer300 > 4 && emDashes >= 5) { riskScore += 12; signals.push("high-em-dash-density"); }
   riskScore = Math.min(100, riskScore);
 
   const burstinessStatus = nSents < 3 ? "short" : cv < 0.24 ? "flat" : cv >= 0.35 ? "varied" : "moderate";
@@ -2853,8 +2784,6 @@ function probeUnanchoredMultiplier(zoneText, rawText) {
 // ---------- Core Text Auditor ----------
 
 const META_MENTION_GUARD_RULES = new Set([
-  "unsubstantiated-superlative",
-  "reg-unsubstantiated-superlative",
   "false-certainty",
   "overclaiming",
   "unanchored-multiplier",
@@ -3049,10 +2978,6 @@ export function auditText(text, { filename = "<memory>", modality = null, pack, 
       rawHits = probeUnsourcedAttribution(zoneText, rawForProbes);
     } else if (rule.probe === "bold-lead-list-wall") {
       rawHits = probeBoldLeadListWall(zoneText, rawForProbes, pack.thresholds?.boldLeadListRun || 4);
-    } else if (rule.probe === "em-dash-density") {
-      rawHits = probeEmDashDensity(zoneText, pack.thresholds?.maxEmDashesPer300Words || 4);
-    } else if (rule.probe === "zh-halfwidth-punctuation") {
-      rawHits = probeZhHalfwidthPunctuation(zoneText);
     } else if (rule.probe === "cooccurrence-slop-cluster") {
       rawHits = probeCooccurrenceSlopCluster(zoneText, rawForProbes);
     } else if (rule.probe === "semicolon-tricolon") {
@@ -3071,8 +2996,6 @@ export function auditText(text, { filename = "<memory>", modality = null, pack, 
       rawHits = probeUnanchoredMultiplier(zoneText, rawForProbes);
     } else if (rule.probe === "zh-dev-jargon") {
       rawHits = probeZhDevJargon(zoneText, rawForProbes);
-    } else if (rule.probe === "zh-exclamation") {
-      rawHits = probeZhExclamation(zoneText, rawForProbes);
     } else if (rule.probe === "zh-mega-sentence") {
       rawHits = probeZhMegaSentence(zoneText, rawForProbes);
     } else if (rule.probe === "unsourced-statistic") {
@@ -3241,8 +3164,6 @@ const NEED_SOURCE_STRATEGY_IDS = new Set([
   "unfilled-placeholder",
   "unsourced-attribution",
   "unsourced-statistic",
-  "reg-unsubstantiated-superlative",
-  "reg-unqualified-guarantee",
 ]);
 
 export function deriveFixStrategy(rule) {
@@ -3277,7 +3198,6 @@ const HIGH_CONF_PROBES = new Set([
   "slide-word-wall",
   "slide-bullet-overload",
   "slide-autofit-shrink",
-  "zh-halfwidth-punctuation",
 ]);
 const HIGH_CONF_RULES = new Set(["unfilled-placeholder", "chatbot-artifact", "local-custom-forbid"]);
 const LOW_CONF_RULES = new Set(["pocket-stealth-vapor", "low-burstiness-vapor"]);
@@ -3305,20 +3225,17 @@ const RESTRUCTURE_PROBES = new Set([
   "ui-pill-soup",
   "ui-dead-control",
 ]);
-const DOCUMENT_SCOPE_PROBES = new Set(["template-skeleton-echo", "low-burstiness-vapor", "em-dash-density"]);
+const DOCUMENT_SCOPE_PROBES = new Set(["template-skeleton-echo", "low-burstiness-vapor"]);
 const DOCUMENT_SCOPE_RULES = new Set([
   "pptx-layout-monotony",
   "low-burstiness-vapor",
   "template-skeleton-echo",
-  "excessive-em-dash-density",
 ]);
 const PARAGRAPH_SCOPE_PROBES = new Set(["bold-lead-list-wall", "narrative-sandwich-frame", "staccato-run"]);
 const SPAN_SCOPE_RULES = new Set([
   "unfilled-placeholder",
   "local-custom-forbid",
-  "zh-halfwidth-punctuation",
   "en-cliche-lexicon",
-  "reg-unsubstantiated-superlative",
 ]);
 
 export function computeFindingConfidence({ ruleId, tier = "taste", severity = "warning", probe = "", registerAdjusted = false }) {
@@ -4546,7 +4463,6 @@ export function formatReport(report, format = "text", lang = "en", options = {})
       "low-burstiness-vapor": "句长齐平空话",
       "flat-sentence-rhythm": "句长偏平",
       "zero-concrete-anchors": "缺乏具体锚点",
-      "high-em-dash-density": "破折号过密",
     };
     for (const item of report.profiles) {
       const p = item.profile;

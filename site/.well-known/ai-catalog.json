@@ -242,7 +242,7 @@
     },
     {
       "id": "pack-business-brief",
-      "title": "Pack: Business Brief & Technical Proposal (19 rules)",
+      "title": "Pack: Business Brief & Technical Proposal (18 rules)",
       "url": "https://dislop.com/packs/business-brief.md",
       "mediaType": "text/markdown"
     },
@@ -254,13 +254,13 @@
     },
     {
       "id": "pack-regulated-comms",
-      "title": "Pack: External & Regulated Communications (2 rules)",
+      "title": "Pack: Public notices (1 rule)",
       "url": "https://dislop.com/packs/regulated-comms.md",
       "mediaType": "text/markdown"
     },
     {
       "id": "pack-literary-essay",
-      "title": "Pack: Literary Essay & Longform Narrative (8 rules)",
+      "title": "Pack: Literary Essay & Longform Narrative (6 rules)",
       "url": "https://dislop.com/packs/literary-essay.md",
       "mediaType": "text/markdown"
     },
@@ -397,12 +397,6 @@
       "mediaType": "text/markdown"
     },
     {
-      "id": "rule-zh-exclamation",
-      "title": "中文正文鸡血感叹号（zh-exclamation）",
-      "url": "https://dislop.com/rules/zh-exclamation.md",
-      "mediaType": "text/markdown"
-    },
-    {
       "id": "rule-zh-mega-sentence",
       "title": "中文超长一逗到底单句（zh-mega-sentence）",
       "url": "https://dislop.com/rules/zh-mega-sentence.md",
@@ -433,12 +427,6 @@
       "mediaType": "text/markdown"
     },
     {
-      "id": "rule-reg-unsubstantiated-superlative",
-      "title": "Unsubstantiated '100% / zero-risk' claim (reg-unsubstantiated-superlative)",
-      "url": "https://dislop.com/rules/reg-unsubstantiated-superlative.md",
-      "mediaType": "text/markdown"
-    },
-    {
       "id": "rule-reg-unanchored-multiplier",
       "title": "Multiplier claim without baseline (reg-unanchored-multiplier)",
       "url": "https://dislop.com/rules/reg-unanchored-multiplier.md",
@@ -460,18 +448,6 @@
       "id": "rule-literary-negation-pivot",
       "title": "Aphorism \"not X, but Y\" (literary-negation-pivot)",
       "url": "https://dislop.com/rules/literary-negation-pivot.md",
-      "mediaType": "text/markdown"
-    },
-    {
-      "id": "rule-excessive-em-dash-density",
-      "title": "Too many em-dashes (excessive-em-dash-density)",
-      "url": "https://dislop.com/rules/excessive-em-dash-density.md",
-      "mediaType": "text/markdown"
-    },
-    {
-      "id": "rule-zh-halfwidth-punctuation",
-      "title": "中文里混了半角标点（zh-halfwidth-punctuation）",
-      "url": "https://dislop.com/rules/zh-halfwidth-punctuation.md",
       "mediaType": "text/markdown"
     },
     {

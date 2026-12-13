@@ -10,12 +10,12 @@ import {
   resolveEffectivePack,
   resolveFilePack,
   snapLenToWordBoundary,
-} from "./engine/core.mjs?v=20261212v";
+} from "./engine/core.mjs?v=20261213g";
 import { buildRevisionBrief, revisionAdvice } from "./engine/revision-brief.mjs?v=20261213c";
-import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261213c";
+import { auditPatterns } from "./engine/pattern-engine.mjs?v=20261213g";
 import { PATTERN_BANKS } from "./engine/patterns-data.mjs";
 import { parseBrowserImageBuffer, parseBrowserPdfBuffer, readBrowserZipXmlEntries } from "./engine/binary-browser.mjs?v=20261212v";
-import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261213a";
+import { PACKS_BY_ID, RULE_UI_META } from "./engine/packs-data.mjs?v=20261213g";
 
 const SITE_ROOT_PATH = (() => {
   try {
@@ -82,7 +82,7 @@ const I18N = {
     "pack.auto": "按文件类型选择",
     "pack.brief": "工作文档",
     "pack.eng": "研发文档与复盘",
-    "pack.reg": "对外合规",
+    "pack.reg": "对外通知",
     "pack.exec": "管理汇报",
     "pack.essay": "随笔长文",
     "pack.ui": "PPT 和网页",
@@ -90,7 +90,7 @@ const I18N = {
     "reg.auto": "自动",
     "reg.technical": "工程技术",
     "reg.argumentative": "商业论证",
-    "reg.official": "公文合规",
+    "reg.official": "正式通告",
     "reg.narrative": "随笔叙事",
     "reg.casual": "日常口语",
     "reg.marketing": "宣传推广",
@@ -288,7 +288,7 @@ const I18N = {
     "rules.filterCore": "交付底线",
     "rules.filterBrief": "工作文档",
     "rules.filterEng": "研发文档与复盘",
-    "rules.filterReg": "对外合规",
+    "rules.filterReg": "对外通知",
     "rules.filterEssay": "随笔长文",
     "rules.filterUi": "PPT 和网页",
     "rules.filterExec": "管理汇报",
@@ -368,7 +368,7 @@ const I18N = {
     "pack.auto": "Use file type",
     "pack.brief": "Work docs",
     "pack.eng": "Engineering",
-    "pack.reg": "Regulated",
+    "pack.reg": "Public notices",
     "pack.exec": "Exec decks",
     "pack.essay": "Essays",
     "pack.ui": "Slides & UI",
@@ -574,7 +574,7 @@ const I18N = {
     "rules.filterCore": "Core",
     "rules.filterBrief": "Work docs",
     "rules.filterEng": "Engineering",
-    "rules.filterReg": "Regulated",
+    "rules.filterReg": "Public notices",
     "rules.filterEssay": "Essays",
     "rules.filterUi": "Slides & UI",
     "rules.filterExec": "Exec decks",
@@ -729,33 +729,23 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "essay",
-      label: "随笔与长文",
+      label: "修表铺随笔",
       pack: "literary-essay",
-      filename: "winter-note.md",
+      filename: "watchmaker.md",
+      notes: { good: "停在修表匠关灯的动作上，保留了时间和齿轮的数量。" },
       modality: "markdown",
-      bad: [
-        "冬至那天下了初雪,院子里的腊梅开了 3 朵;香气一直飘到走廊。",
-        "",
-        "老周的旧刨子刃口磨窄了一半，松木柄被手汗浸得发亮。这不是一把普通的刨子，而是手艺人的尊严。",
-        "",
-        "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。这或许就是慢工出细活在喧嚣时代真正的意义所在。",
-      ].join("\n"),
-      good: [
-        "冬至那天下了初雪，院子里的腊梅开了 3 朵；香气一直飘到走廊。",
-        "",
-        "老周的旧刨子刃口磨窄了一半，松木柄被手汗浸得发亮。",
-        "",
-        "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。",
-      ].join("\n"),
+      bad: "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。\n\n这或许就是慢工出细活在喧嚣时代真正的意义所在。",
+      good: "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。",
     },
     {
       id: "reg-external",
-      label: "可用性承诺",
+      label: "维护通知",
       pack: "regulated-comms",
-      filename: "security-brief.md",
+      filename: "maintenance.md",
       modality: "markdown",
-      bad: "合同约定月度可用性至少 99.95%。新备份架构保证绝对安全、零风险。",
-      good: "合同约定月度可用性至少 99.95%。",
+      bad: "值得注意的是，合同约定月度可用性至少 99.95%。计划维护不计入停机时间。\n我们会提前【待补充】天通知你。",
+      good: "合同约定月度可用性至少 99.95%。计划维护不计入停机时间。",
+      notes: { good: "待确认　向运维团队核实需要提前几天通知客户。" },
     },
     {
       id: "loan-terms",
@@ -873,29 +863,20 @@ const SPECIMENS_BY_LANG = {
       label: "At the ferry terminal",
       pack: "literary-essay",
       filename: "ferry-deck.md",
+      notes: { good: "The last line leaves the reader on deck with the smell of wet rope and diesel." },
       modality: "markdown",
-      bad: [
-        "The clock — the one above the ticket window — stopped at 4:10 — just before the rain — and the last two passengers — coats over their heads — ran for the ferry.",
-        "",
-        "On deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
-      ].join("\n"),
-      good: [
-        "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.",
-        "",
-        "On deck, the air smelled of wet rope and diesel.",
-      ].join("\n"),
+      bad: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
+      good: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel.",
     },
     {
       id: "reg-external",
-      label: "Uptime commitment",
+      label: "Maintenance notice",
       pack: "regulated-comms",
-      filename: "uptime.md",
-      notes: {
-        good: "We kept the 99.95% uptime requirement. We cut the unsupported claim of 100% security. That’s why dislop verify reports a missing number.",
-      },
+      filename: "maintenance.md",
       modality: "markdown",
-      bad: "The agreement requires at least 99.95% uptime each month. Our vault is 100% secure. We guarantee a zero-risk migration.",
-      good: "The agreement requires at least 99.95% uptime each month.",
+      bad: "It is worth noting that the agreement requires at least 99.95% uptime each month. Scheduled maintenance does not count as downtime.\nWe’ll notify you [insert duration] before maintenance starts.",
+      good: "The agreement requires at least 99.95% uptime each month. Scheduled maintenance does not count as downtime.",
+      notes: { good: "To confirm · Ask the operations team how much notice customers get." },
     },
     {
       id: "loan-terms",
@@ -1157,7 +1138,7 @@ const PACK_LABELS = {
     core: "交付底线",
     "business-brief": "工作文档",
     "engineering-spec": "研发文档与复盘",
-    "regulated-comms": "对外合规",
+    "regulated-comms": "对外通知",
     "literary-essay": "随笔长文",
     "deck-and-ui": "PPT 和网页",
     "executive-deck": "管理汇报",
@@ -1166,7 +1147,7 @@ const PACK_LABELS = {
     core: "Core",
     "business-brief": "Work docs",
     "engineering-spec": "Engineering",
-    "regulated-comms": "Regulated",
+    "regulated-comms": "Public notices",
     "literary-essay": "Essays",
     "deck-and-ui": "Slides & UI",
     "executive-deck": "Exec decks",
@@ -2466,7 +2447,7 @@ function cleanReviewHint(isZh) {
       ? "对照原稿核实数字、期限和例外。原稿如有缺项，确认已补全或单列了问题。"
       : "Check figures, deadlines and exceptions against the original. Make sure any missing details were resolved or flagged separately.";
   }
-  return isZh ? "请对照原稿核实数字、期限和例外。" : "Check figures, deadlines and exceptions against the original.";
+  return isZh ? "本次检查没有修改建议。" : "No edits suggested for this text.";
 }
 
 function buildAgentFixBrief() {
@@ -2752,7 +2733,6 @@ function renderWorkbench(opts = {}) {
   const reviewCount = coverageWarnings.filter((item) => item.kind === "review").length;
   const incomplete = skipped.length > 0 || coverageWarnings.length > reviewCount;
   const total = findings.length + reviewCount;
-  const showBoth = findings.length > 0 && !reviewCount && !incomplete;
   if (mobileCountsEl) {
     mobileCountsEl.classList.toggle("is-has-err", errorsCount > 0 || incomplete);
     mobileCountsEl.classList.toggle("is-has-warn", !incomplete && errorsCount === 0 && total > 0);
@@ -2769,10 +2749,10 @@ function renderWorkbench(opts = {}) {
     const addCount = (label, swatch = "warn") => {
       counts.push(`<span class="wb-count-item"><span class="swatch-line swatch-${swatch}"></span>${escapeHtml(label)}</span>`);
     };
-    if (errorsCount || showBoth) {
+    if (errorsCount) {
       addCount(isZh ? `${errorsCount} 处硬伤` : `${errorsCount} ${errorsCount === 1 ? "Defect" : "Defects"}`, "error");
     }
-    if (queriesCount || showBoth) {
+    if (queriesCount) {
       addCount(isZh ? `${queriesCount} 条建议` : `${queriesCount} ${queriesCount === 1 ? "Suggestion" : "Suggestions"}`);
     }
     if (reviewCount) addCount(isZh ? `${reviewCount} 项待核对` : `${reviewCount} to review`);

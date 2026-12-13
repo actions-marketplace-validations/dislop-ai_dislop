@@ -16,7 +16,7 @@ import {
   sliceCodepoints,
   snapLenToWordBoundary,
   stripParentheticals,
-} from "./core.mjs?v=20261212v";
+} from "./core.mjs?v=20261213g";
 
 export const PATTERN_ENGINE_VERSION = "1.0.0";
 

@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop</title>
-  <meta name="description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
+  <title>Rule Reference: 44 Rule Pages and 17 CLI Packs — dislop</title>
+  <meta name="description" content="44 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/rules/">
-  <meta property="og:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
-  <meta property="og:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
+  <meta property="og:title" content="Rule Reference: 44 Rule Pages and 17 CLI Packs — dislop">
+  <meta property="og:description" content="44 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
-  <meta name="twitter:title" content="Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop">
-  <meta name="twitter:description" content="46 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
+  <meta name="twitter:title" content="Rule Reference: 44 Rule Pages and 17 CLI Packs — dislop">
+  <meta name="twitter:description" content="44 rule pages with before-and-after examples, grouped into 7 workbench presets and marked with their v1.3.8 CLI status, plus the 17 built-in CLI packs with 95 script and 65 prompt rule IDs.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261212">
   <link rel="canonical" href="https://dislop.com/rules/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/rules/">
@@ -38,7 +38,7 @@
       "@type": "CollectionPage",
       "@id": "https://dislop.com/rules/",
       "url": "https://dislop.com/rules/",
-      "name": "Rule Reference: 46 Rule Pages and 17 CLI Packs — dislop",
+      "name": "Rule Reference: 44 Rule Pages and 17 CLI Packs — dislop",
       "inLanguage": "en"
     },
     {
@@ -94,9 +94,9 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="../">dislop</a> / <span aria-current="page">Rules</span>
       </nav>
-      <h1 class="lead-heading" style="max-width:26ch;">Rule reference: 46 rule pages and 17 CLI packs</h1>
+      <h1 class="lead-heading" style="max-width:26ch;">Rule reference: 44 rule pages and 17 CLI packs</h1>
       <p class="section-desc">
-        Each rule page shows a before-and-after example and explains how the v1.3.8 CLI handles the original. Of the 46 examples, 21 are flagged offline by a deterministic CLI rule, 8 need a model, 8 are browser-workbench only, and 9 are Office, PDF or image file checks. The seven sections below are browser-workbench presets that group rules by writing scenario. They are not CLI packs; the CLI's 17 packs are listed <a href="#cli-packs">at the end of this page</a>.
+        Compare the original and revised text for each rule. The tables show which examples the v1.3.8 CLI flags. The <a href="#cli-packs">17 CLI packs</a> are listed below the seven workbench presets.
       </p>
     </section>
       <section class="section-block band-rule" id="pack-core">
@@ -286,21 +286,14 @@
         </div>
       </section>
       <section class="section-block band-rule" id="pack-regulated-comms">
-        <h2 class="section-title">External &amp; Regulated Communications <code>regulated-comms</code></h2>
-        <p class="section-desc">Flags unsubstantiated absolute claims ('100% secure', 'zero risk') and floating hype multipliers ('10x faster' with no baseline) in external docs.</p>
+        <h2 class="section-title">Public notices <code>regulated-comms</code></h2>
+        <p class="section-desc">Check what the comparison refers to when a notice says a process is faster. Keep the original deadlines and exceptions.</p>
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
               <tr><th>Rule</th><th>Level</th><th>CLI v1.3.8</th><th>Formats</th><th>What it catches</th></tr>
             </thead>
             <tbody>
-            <tr>
-              <td><a href="./reg-unsubstantiated-superlative/"><strong>Unsubstantiated '100% / zero-risk' claim</strong></a><div style="margin-top:2px;"><code>reg-unsubstantiated-superlative</code></div></td>
-              <td><span class="sev-tag sev-warning">Suggestion</span></td>
-              <td class="rule-cli-status">deterministic</td>
-              <td><code>markdown, text, html, docx, pptx</code></td>
-              <td>Absolute or superlative claim creates legal/compliance exposure where scoped SLA terms belong.</td>
-            </tr>
             <tr>
               <td><a href="./reg-unanchored-multiplier/"><strong>Multiplier claim without baseline</strong></a><div style="margin-top:2px;"><code>reg-unanchored-multiplier</code></div></td>
               <td><span class="sev-tag sev-warning">Suggestion</span></td>
@@ -314,7 +307,7 @@
       </section>
       <section class="section-block band-rule" id="pack-literary-essay">
         <h2 class="section-title">Literary Essay &amp; Longform Narrative <code>literary-essay</code></h2>
-        <p class="section-desc">Protects concrete observation and voice against moralizing paragraph endings, second-order negation pivots, em-dash saturation, and half-width Chinese punctuation.</p>
+        <p class="section-desc">Check for generic morals tacked onto a scene. Keep the writer’s observations and voice.</p>
         <div class="table-scroll" tabindex="0">
           <table class="rules-table">
             <thead>
@@ -334,13 +327,6 @@
               <td class="rule-cli-status">needs a model</td>
               <td><code>markdown, text, html, docx</code></td>
               <td>Formulaic 'Not X, but Y' aphorism interrupts narrative texture.</td>
-            </tr>
-            <tr>
-              <td><a href="./excessive-em-dash-density/"><strong>Too many em-dashes</strong></a><div style="margin-top:2px;"><code>excessive-em-dash-density</code></div></td>
-              <td><span class="sev-tag sev-info">Hint</span></td>
-              <td class="rule-cli-status">deterministic</td>
-              <td><code>markdown, text, html, docx</code></td>
-              <td>High em-dash (<code>—</code> / <code>——</code>) frequency creates breathless LLM parenthetical rhythm.</td>
             </tr>
             <tr>
               <td><a href="./literary-semicolon-tricolon/"><strong>Lyrical three-part semicolon balance</strong></a><div style="margin-top:2px;"><code>literary-semicolon-tricolon</code></div></td>

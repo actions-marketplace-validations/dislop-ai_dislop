@@ -280,22 +280,6 @@ good: 发布脚本在合入前运行单测与类型检查；任一失败直接�
 
 Atomic card: [zh-dev-jargon.md](../rules/zh-dev-jargon.md)
 
-## `zh-exclamation`
-- Tier: `taste` · Severity: `warning` · Family: `punctuation/exclamation`
-- Modalities: `markdown, text, html, docx, pptx`
-- EN: Chinese prose paragraph overuses exclamation marks or combines exclamation punctuation with hype modifiers.
-- ZH: 中文正文段出现鸡血营销感叹号（2 处及以上或搭配`太棒了/重磅/彻底告别/震撼`等煽动词），破坏冷静客观的叙述语气。
-- Deletion Test (EN): Change trailing exclamation marks to periods and remove emotional hype adverbs.
-- Deletion Test (ZH): 把句末感叹号改回句号，删去`重磅/太棒了/彻底告别`等鼓动字眼。
-- CLI (v1.3.8): ZH browser workbench only · no v1.3.8 CLI rule
-
-```text
-bad:  太棒了！新版工具帮你彻底告别繁琐的人工排查！
-good: 新版工具能减少繁琐的人工排查。
-```
-
-Atomic card: [zh-exclamation.md](../rules/zh-exclamation.md)
-
 ## `zh-mega-sentence`
 - Tier: `taste` · Severity: `warning` · Family: `rhythm/mega-sentence`
 - Modalities: `markdown, text, html, docx`
