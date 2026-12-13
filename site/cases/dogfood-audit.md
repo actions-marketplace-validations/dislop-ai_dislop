@@ -11,9 +11,8 @@ The [previous homepage](https://github.com/dislop-ai/dislop/blob/v1.3.6/site/ind
 
 ## What we check by hand
 
-1. Switch the [homepage example](https://dislop.com/) to After and choose “Open in workbench.” Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting. Switch back to Before and copy the instructions. Check that the agent gets advice on the chatbot reply, the stock opener and the missing support address. The draft itself stays out of the instructions.
-
-2. In the [workbench](https://dislop.com/#workbench), choose “Example” and select “Archive lending rules.” Each clause names the borrower so a reader can quote it on its own. Keep the return deadline and the restriction on lending.
+1. Switch the [homepage example](https://dislop.com/) to After and choose “Open in workbench.” Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting. Switch back to Before. Check that the notes flag the chatbot reply, the stock opener and the missing support address.
+2. Select “Archive lending rules” in the [workbench](https://dislop.com/#workbench). The only note should flag the chatbot sign-off. Switch to After. Both clauses still name the borrower and spell out the return deadline and the restriction on lending.
 3. Pause a demo on its result. The playback controls should leave the exit code visible, including on a phone.
 
 ## 本站自查
@@ -22,4 +21,4 @@ The [previous homepage](https://github.com/dislop-ai/dislop/blob/v1.3.6/site/ind
 
 切到首页示例的“改后”，确认 30 秒的时限仍只适用于商品改价和上下架。类目调整要等到夜间。客服电话留给发布人核实。
 
-在[中文工作台](https://dislop.com/zh/#workbench)选“示例”，打开“条款中需要保留的重复”。两条规定都写明了“借阅人”，单独引用时也能看出谁该在当日闭馆前归还原件，谁不能把原件转借给别人。
+在[中文工作台](https://dislop.com/zh/#workbench)选择“档案借阅须知”。检查结果应当只标出末尾的客套话。切到“改后”，确认两条规定都写明了“借阅人”，归还期限和转借限制也都保留了。

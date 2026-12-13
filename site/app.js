@@ -713,20 +713,17 @@ const SPECIMENS_BY_LANG = {
     },
     {
       id: "stealth-vapor",
-      label: "缺少依据的进展汇报",
+      label: "客服周报",
       pack: "business-brief",
       filename: "stealth-vapor.md",
       modality: "markdown",
       notes: {
-        bad: "最后一句有上周和本周的超时工单数。前两段没有解释这些变化。",
-        good: "保留工单数和启用日期。仅凭两周的数据，还不能断定超时减少是新流程的功劳。",
+        good: "两周的工单数能说明超时少了，还不能说明是分流表起了作用。",
       },
       bad: [
-        "在当今快速变化的数字环境中，这一流程的推进往往能够为团队带来稳步提升的协作体验，并在很大程度上促进整体效能的持续优化。",
+        "周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。",
         "",
-        "与此同时，相关团队能够更加平稳有序地推进日常协作，为后续项目落地奠定更加坚实的基础，在潜移默化中提升整体交付稳定性。",
-        "",
-        "周一启用工单分流表。上周有 42 条工单超时，本周有 7 条。",
+        "上周有 42 条工单超时，本周有 7 条。",
       ].join("\n"),
       good: "周一启用了工单分流表。上周有 42 条工单超时，本周有 7 条。",
     },
@@ -761,27 +758,22 @@ const SPECIMENS_BY_LANG = {
       good: "合同约定月度可用性至少 99.95%。",
     },
     {
-      id: "clean-nearmiss",
-      label: "看着像套话，其实不是",
-      pack: "business-brief",
-      filename: "clean-chinese.md",
-      modality: "markdown",
-      bad: [
-        "她抓手机拍下黑板上的推导过程，默认超时不是 30 秒，而是 300 秒。",
-        "",
-        "北京大学、清华大学、复旦大学三校联合公开了这份语料，单次推理平均延迟降至 18 毫秒。",
-      ].join("\n"),
-    },
-    {
       id: "loan-terms",
-      label: "条款中需要保留的重复",
+      label: "档案借阅须知",
       pack: "business-brief",
       filename: "loan-terms.md",
       modality: "markdown",
       notes: {
-        bad: "“借阅人”出现两次，分别交代归还期限和转借限制。两条都可以原样保留。",
+        good: "删去聊天结尾。两条规定都写明“借阅人”，方便单独引用。",
       },
       bad: [
+        "第一条  借阅人应当在当日闭馆前归还原件。",
+        "",
+        "第二条  借阅人不得将原件转借他人。",
+        "",
+        "希望以上内容对您有所帮助。",
+      ].join("\n"),
+      good: [
         "第一条  借阅人应当在当日闭馆前归还原件。",
         "",
         "第二条  借阅人不得将原件转借他人。",
@@ -867,15 +859,12 @@ const SPECIMENS_BY_LANG = {
       filename: "support-update.md",
       modality: "markdown",
       notes: {
-        bad: "Only the last paragraph tells the support lead how long customers waited for a reply.",
         good: "The queues changed and replies got faster in the same week. The figures alone don’t tell us why.",
       },
       bad: [
-        "The rollout went smoothly. The team is already seeing the benefits of a clearer process for handling support requests.",
+        "On Monday we split incoming tickets into P0 and P1 queues. The new queues are not just a process change, but a major leap forward for customer support.",
         "",
-        "We’ll keep an eye on how things go and share more as we learn.",
-        "",
-        "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
+        "Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
       ].join("\n"),
       good: "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
     },
@@ -909,27 +898,22 @@ const SPECIMENS_BY_LANG = {
       good: "The agreement requires at least 99.95% uptime each month.",
     },
     {
-      id: "clean-nearmiss",
-      label: "A bug in the catalog importer",
-      pack: "business-brief",
-      filename: "import-bug.md",
-      modality: "markdown",
-      bad: [
-        "On 2026-10-15, we used Delve to trace a crash in the museum’s catalog importer. It failed on the record for a 19th-century wool tapestry.",
-        "",
-        "The bug is not in `parser.go`, but on line 42 of `loader.go`.",
-      ].join("\n"),
-    },
-    {
       id: "loan-terms",
       label: "Archive lending rules",
       pack: "business-brief",
       filename: "archive-rules.md",
       modality: "markdown",
       notes: {
-        bad: "Each clause names the borrower so it can be quoted on its own. Keep both clauses as written.",
+        good: "The chatbot sign-off is gone. Each clause still names the borrower so readers can quote it on its own.",
       },
       bad: [
+        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
+        "",
+        "Section 2. The borrower shall not lend the documents to anyone else.",
+        "",
+        "I hope this helps!",
+      ].join("\n"),
+      good: [
         "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
         "",
         "Section 2. The borrower shall not lend the documents to anyone else.",
@@ -2701,7 +2685,7 @@ function renderWorkbench(opts = {}) {
     }
   }
 
-  // Examples that need no edits have no version switch.
+  // A rule preview may have no proposed revision.
   const verGroupEl = document.getElementById("wb-version-group");
   const beforeBtn = document.getElementById("btn-version-before");
   const goodBtn = document.getElementById("btn-apply-good");
@@ -2915,11 +2899,7 @@ function renderWorkbench(opts = {}) {
       ? isZh
         ? "检查结果会显示在这里。点击批注可查看具体位置。"
         : "Results appear here. Open a note to see where it applies."
-      : wbPlace === "example" && activeSpecimen?.id === "clean-nearmiss" && exampleVersion === "bad"
-        ? isZh
-          ? "未发现已知模式。“抓手机”是动作，“默认超时不是 30 秒，而是 300 秒”是真实纠偏，“北京大学、清华大学、复旦大学”是真实校名，不会被误伤。"
-          : "Delve is the name of a debugger. The tapestry is an object in the collection. The last sentence points to the file that needs fixing."
-        : cleanReviewHint(isZh);
+      : cleanReviewHint(isZh);
     const noteClass = isEmptySheet ? " is-empty-draft" : sampleNote ? " is-sample" : "";
     cards.push(`<div class="clean-sheet-msg${noteClass}">${escapeHtml(sampleNote || cleanMsg)}</div>`);
   }
