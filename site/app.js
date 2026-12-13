@@ -51,9 +51,9 @@ const I18N = {
 
     "lead.strike": "值得注意的是，",
     "lead.title": "发布前先去 AI 味",
-    "lead.sub": "找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。Agent 根据 dislop 的检查结果和建议自行修改。本地检查免费，无需登录或上传。",
+    "lead.sub": "找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据 dislop 的检查结果和建议自行修改。本地免费，无需登录或上传。",
     "lead.promptText": "请在本机运行 dislop check <原稿路径> --no-llm --format agent，不要上传。\n保留原稿，根据检查结果另存一份改稿。先修硬伤，再结合上下文逐条判断建议。\n去掉 AI 导语，把套话换成有依据的事实。占位符只用已核实的资料补全。\n用同一命令复查改稿，再运行 dislop verify <原稿路径> <改稿路径>。\n对照原稿核实数字、期限和例外。先给改稿，再单列待确认的问题。",
-    "lead.cta": "检查文字",
+    "lead.cta": "检查我的文字",
     "lead.installBtn": "接入指南",
 
     "hp.tabBad": "改前",
@@ -124,6 +124,7 @@ const I18N = {
     "voice.clearBtn": "清除已保存文风",
     "wb.modeProof": "查看划线",
     "wb.modeEdit": "编辑正文",
+    "wb.editExample": "试改示例",
     "wb.pasteOwn": "我的材料",
     "wb.applyClean": "改后",
     "wb.reset": "还原",
@@ -139,8 +140,8 @@ const I18N = {
     "surf.desc":
       "保密稿请在 Agent 之外的终端用本机已安装的命令行工具检查。",
     "surf.readTools": "本地检查与 GitHub Actions 教程 →",
-    "surf.w1Title": "让 Agent 检查并修改",
-    "surf.w1Desc": "让能读取原稿的 Agent 调用 dislop。它会先修硬伤，按语境取舍建议，再复查改稿。即使用本地 MCP，Agent 也可能把工具输出发给模型。",
+    "surf.w1Title": "让你的 Agent 检查并修改",
+    "surf.w1Desc": "接入后，你的 Agent 会调用 dislop 检查原稿，先修硬伤，再按语境取舍建议，最后复查改稿。即使用本地 MCP，Agent 也可能把工具输出发给模型。",
     "surf.w2Title": "用命令行检查文件",
     "surf.w2Desc": "用 Node.js 20 或更高版本试跑示例。npx 首次运行可能下载软件包。检查自己的文件时，把命令里的 draft.md 换成文件名，--no-llm 只运行本地规则。",
     "surf.w3Title": "云端 MCP",
@@ -336,9 +337,9 @@ const I18N = {
 
     "lead.strike": "It is worth noting that",
     "lead.title": "Check for AI slop",
-    "lead.sub": "Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits using dislop’s findings and suggestions. Free local checks. No login or upload.",
+    "lead.sub": "Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.",
     "lead.promptText": "Run dislop check <original> --no-llm --format agent locally. Do not upload the file.\nKeep the original. Edit a copy using the results. Fix defects first, then weigh each suggestion in context.\nRemove chatbot replies. Replace filler with facts from the source. Fill gaps only from verified material.\nRecheck the revision and run dislop verify <original> <revision>.\nCompare figures, deadlines and exceptions. Return the edit first and list open questions separately.",
-    "lead.cta": "Check text",
+    "lead.cta": "Check my text",
     "lead.installBtn": "Setup guide",
 
     "hp.tabBad": "Before",
@@ -409,6 +410,7 @@ const I18N = {
     "voice.clearBtn": "Clear saved style",
     "wb.modeProof": "Show highlights",
     "wb.modeEdit": "Edit text",
+    "wb.editExample": "Edit example",
     "wb.pasteOwn": "My work",
     "wb.applyClean": "After",
     "wb.reset": "Reset",
@@ -425,7 +427,7 @@ const I18N = {
       "For private drafts, use the installed CLI in a terminal outside your agent.",
     "surf.readTools": "Local checks and GitHub Actions tutorial →",
     "surf.w1Title": "Let your agent check and edit",
-    "surf.w1Desc": "With access to the original and dislop, your agent fixes defects, weighs suggestions in context and rechecks the edit. Even with local MCP, your agent may send tool output to a model.",
+    "surf.w1Desc": "Your agent runs dislop on the original, fixes defects and weighs suggestions in context. It then checks the revision. Even with local MCP, your agent may send tool output to a model.",
     "surf.w2Title": "Check a file from the terminal",
     "surf.w2Desc": "Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.",
     "surf.w3Title": "Cloud MCP",
@@ -635,24 +637,24 @@ const HERO_PROOF_BY_LANG = {
 
 // Workbench examples
 
+const DEFAULT_EXAMPLE_ID = "brief";
 const SPECIMENS_BY_LANG = {
   zh: [
     homepageSpecimen("zh", "商品更新说明"),
     {
       id: "brief",
-      label: "工单分级上线说明",
+      label: "紧急工单",
       pack: "business-brief",
-      filename: "weekly-report.md",
+      filename: "support.md",
       modality: "markdown",
       bad: [
-        "好的，以下是为您润色后的上线说明：",
-        "",
-        "工单分级后，一线客服首次回复用时最多 45 秒。这不是一次普通的派单优化，而是服务标准线的整体重塑。",
-        "",
-        "压测延迟见【待补充】。",
+        "好的，以下是修改后的通知：",
+        "工作日 9:00 至 18:00 提交的紧急工单，客服会在 15 分钟内回复。其他时段提交的，次日 10:00 前回复。",
+        "这不是一次普通的派单调整，而是服务标准的全面重塑。",
+        "值班电话：【待补充】。",
       ].join("\n"),
-      good: "工单分级后，一线客服首次回复用时最多 45 秒。",
-      notes: { good: "待确认　压测报告中记录的延迟是多少？" },
+      good: "工作日 9:00 至 18:00 提交的紧急工单，客服会在 15 分钟内回复。其他时段提交的，次日 10:00 前回复。",
+      notes: { good: "待确认　发布前请向客服团队核实值班电话。" },
     },
     {
       id: "eng-postmortem",
@@ -790,19 +792,18 @@ const SPECIMENS_BY_LANG = {
     homepageSpecimen("en", "Meeting recordings"),
     {
       id: "brief",
-      label: "CSV export limits",
+      label: "Invoices",
       pack: "business-brief",
-      filename: "launch-note.md",
+      filename: "invoices.md",
       modality: "markdown",
       bad: [
-        "Certainly! Here is your revised release note:",
-        "",
-        "The test report lists the p95 export time as [insert p95 latency].",
-        "",
-        "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes. This isn't just an export feature — it's a new way to work.",
+        "Sure! Here is your revised email:",
+        "It is worth noting that you can download up to 50 invoices immediately.",
+        "For larger batches, we’ll email you a link within 10 minutes.",
+        "The link expires after [insert duration].",
       ].join("\n"),
-      good: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.",
-      notes: { good: "To confirm · What p95 export time does the test report give?" },
+      good: "You can download up to 50 invoices immediately. For larger batches, we’ll email you a link within 10 minutes.",
+      notes: { good: "To confirm · How long does the download link stay active?" },
     },
     {
       id: "eng-postmortem",
@@ -978,7 +979,7 @@ const CASES_BY_LANG = {
           text: I18N.zh["lead.title"] + "。" + I18N.zh["lead.sub"],
         },
       ],
-      note: "说明 Agent 如何根据检查结果和建议改稿，也写清本地检查时文件留在哪里。",
+      note: "说明你的 Agent 如何根据检查结果和建议改稿，也写清本地检查时文件留在哪里。",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "看本站自查记录 →",
       shareLabel: "复制案例",
@@ -1043,7 +1044,7 @@ const CASES_BY_LANG = {
           text: I18N.en["lead.title"] + ". " + I18N.en["lead.sub"],
         },
       ],
-      note: "Explain how the agent uses findings and suggestions to edit the draft and where the check runs.",
+      note: "Show how your agent uses the findings and where the check runs.",
       linkHref: "/cases/dogfood-audit.md",
       linkLabel: "Read our site review →",
       shareLabel: "Copy example",
@@ -1074,12 +1075,12 @@ const CASES_BY_LANG = {
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。Agent 根据检查结果和建议自行修改，再对照原稿复查。浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "Use dislop to find chatbot replies, filler and placeholders in emails, reports, slides and web pages. Your agent fixes issues, applies suggestions that fit and checks the revision against the original. Free local checks without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: "Use dislop to find chatbot replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses the findings and suggestions to revise your work, then checks the edit against the original. Free local checks without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
@@ -1389,7 +1390,8 @@ function setViewMode(mode) {
     toggleBtn.hidden = Boolean(binaryAuditResult || isEmptyEdit);
     toggleBtn.classList.toggle("is-editing", !isProof);
     toggleBtn.setAttribute("aria-pressed", String(!isProof));
-    toggleBtn.textContent = isProof ? dict["wb.modeEdit"] : dict["wb.modeProof"];
+    const editLabel = wbPlace === "example" ? "wb.editExample" : "wb.modeEdit";
+    toggleBtn.textContent = isProof ? dict[editLabel] : dict["wb.modeProof"];
   }
 }
 
@@ -1773,7 +1775,7 @@ function restoreDraftSlotSnapshot(snap) {
   if (rs) rs.value = currentRegister;
   setViewMode(!binaryAuditResult && !currentText.trim() ? "edit" : "proof");
   setMobileWbPane("sheet");
-  updateSpecimenRailSelection();
+  renderSourcePicker();
   renderWorkbench();
 }
 
@@ -1786,24 +1788,6 @@ function clearShareHashFromUrlIfPresent() {
       // ignore history errors
     }
   }
-}
-
-function syncSourceTabsUi() {
-  const exBtn = document.getElementById("wb-src-example");
-  const drBtn = document.getElementById("btn-paste-own");
-  const exBar = document.getElementById("wb-example-bar");
-  const drBar = document.getElementById("wb-draft-bar");
-  const isDraft = wbPlace === "draft";
-  if (exBtn) {
-    exBtn.classList.toggle("is-active", !isDraft);
-    exBtn.setAttribute("aria-pressed", String(!isDraft));
-  }
-  if (drBtn) {
-    drBtn.classList.toggle("is-active", isDraft);
-    drBtn.setAttribute("aria-pressed", String(isDraft));
-  }
-  if (exBar) exBar.hidden = isDraft;
-  if (drBar) drBar.hidden = !isDraft;
 }
 
 function switchToWorkbenchPlace(nextPlace, opts = {}) {
@@ -1854,7 +1838,7 @@ function switchToWorkbenchPlace(nextPlace, opts = {}) {
     const shouldEdit = !binaryAuditResult && (!currentText.trim() || Boolean(opts.focusEditor));
     setViewMode(shouldEdit ? "edit" : "proof");
     setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
     if (shouldEdit) {
       document.getElementById("edit-textarea")?.focus();
@@ -1895,7 +1879,7 @@ function switchToWorkbenchPlace(nextPlace, opts = {}) {
     if (regSel) regSel.value = currentRegister;
     setViewMode("proof");
     setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
   }
 }
@@ -2096,44 +2080,30 @@ function homepageSpecimen(lang, label) {
   return { ...data, label, id: "hero-proof", notes: { good: data.goodVerdict } };
 }
 
-function getCustomSpecimenOptionLabel() {
+function getCustomSpecimenOptionLabel(ruleTitle) {
   const isZh = currentLang === "zh";
-  if (customRuleTitle === "case-doc") {
+  if (ruleTitle === "case-doc") {
     return isZh ? "来自案例：季度结算说明" : "Q4 settlement update";
   }
-  if (customRuleTitle && customRuleTitle !== "user-draft" && customRuleTitle !== "shared-draft") {
-    const title = getRuleUiTitle(customRuleTitle, currentLang);
+  if (ruleTitle && ruleTitle !== "user-draft" && ruleTitle !== "shared-draft") {
+    const title = getRuleUiTitle(ruleTitle, currentLang);
     return isZh ? `来自规则：${title}` : `From Rules: ${title}`;
   }
   return "";
 }
 
-function renderSpecimenRail() {
-  syncSourceTabsUi();
-  const sel = document.getElementById("example-select");
-  if (!sel) return;
-  const list = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
-  const opts = [];
-  const customLabel = wbPlace === "example" ? getCustomSpecimenOptionLabel() : "";
-  if (customLabel) {
-    opts.push(`<option value="__custom__">${escapeHtml(customLabel)}</option>`);
+function renderSourcePicker() {
+  const select = document.getElementById("example-select");
+  const dict = I18N[currentLang];
+  const draft = wbPlace === "draft";
+  const customLabel = getCustomSpecimenOptionLabel(draft ? savedExampleSlot?.customRuleTitle : customRuleTitle);
+  const options = [new Option(dict["wb.pasteOwn"], "user-draft")];
+  if (customLabel) options.push(new Option(customLabel, "__custom__"));
+  for (const sample of SPECIMENS_BY_LANG[currentLang]) {
+    options.push(new Option(`${dict["wb.srcExample"]} · ${sample.label}`, sample.id));
   }
-  list.forEach((sp) => {
-    const packName = PACK_LABELS[currentLang]?.[sp.pack] || sp.pack;
-    opts.push(`<option value="${escapeHtml(sp.id)}">${escapeHtml(`${sp.label} · ${packName}`)}</option>`);
-  });
-  sel.innerHTML = opts.join("");
-  if (customLabel) {
-    sel.value = "__custom__";
-  } else if (activeSpecimen?.id && list.some((s) => s.id === activeSpecimen.id)) {
-    sel.value = activeSpecimen.id;
-  } else if (list[activeSpecimenIdx]) {
-    sel.value = list[activeSpecimenIdx].id;
-  }
-}
-
-function updateSpecimenRailSelection() {
-  renderSpecimenRail();
+  select.replaceChildren(...options);
+  select.value = draft ? "user-draft" : customLabel ? "__custom__" : activeSpecimen.id;
 }
 
 function computeSpecimenVersionCounts(sp, packIdSelection, regOverride) {
@@ -2640,7 +2610,6 @@ function renderBinarySummaryCard(binRes) {
 function renderWorkbench(opts = {}) {
   const isZh = currentLang === "zh";
   const dict = I18N[currentLang] || I18N.zh;
-  syncSourceTabsUi();
 
   const packInfo = { packId: resolveWorkbenchPack(currentPackId, currentModality) };
   const wbOverrideCfg = wbPlace === "example" && customRuleTitle === "en-cliche-lexicon" ? { rules: { "en-cliche-lexicon": "info" } } : undefined;
@@ -2682,6 +2651,8 @@ function renderWorkbench(opts = {}) {
   const docFileEl = document.getElementById("wb-doc-file");
   const docPackEl = document.getElementById("wb-doc-pack");
   const docStatsEl = document.getElementById("wb-doc-stats");
+  document.getElementById("wb-example-bar").hidden = wbPlace !== "example";
+  document.getElementById("wb-draft-bar").hidden = wbPlace !== "draft";
   const draftTitleEl = document.getElementById("wb-draft-title");
   const clearDraftBtn = document.getElementById("btn-clear-draft");
   const scenarioHintEl = document.getElementById("wb-scenario-hint");
@@ -2789,9 +2760,10 @@ function renderWorkbench(opts = {}) {
 
   const isEmptySheet = !binaryAuditResult && currentText.trim().length === 0;
   const copyAgentBtn = document.getElementById("btn-copy-agent-brief");
-  if (copyAgentBtn) copyAgentBtn.hidden = isEmptySheet;
+  const showBrief = wbPlace === "draft" && !isEmptySheet;
+  if (copyAgentBtn) copyAgentBtn.hidden = !showBrief;
   const briefHelp = document.getElementById("wb-brief-help");
-  if (briefHelp) briefHelp.hidden = isEmptySheet;
+  if (briefHelp) briefHelp.hidden = !showBrief;
 
   const reviewCount = coverageWarnings.filter((item) => item.kind === "review").length;
   const incomplete = skipped.length > 0 || coverageWarnings.length > reviewCount;
@@ -3195,7 +3167,7 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   if (regSel) regSel.value = "auto";
   setViewMode("proof");
   setMobileWbPane("sheet");
-  updateSpecimenRailSelection();
+  renderSourcePicker();
   renderWorkbench();
   if (scroll) focusWorkbench();
 }
@@ -3240,7 +3212,7 @@ function loadCaseIntoWorkbench(caseObj, version = "bad") {
     if (regSel) regSel.value = "auto";
     setViewMode("proof");
     setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
     focusWorkbench();
     return;
@@ -3390,7 +3362,7 @@ function loadRuleInWorkbench(ruleId, version = "bad") {
   if (regSel) regSel.value = "auto";
   setViewMode("proof");
   setMobileWbPane("sheet");
-  updateSpecimenRailSelection();
+  renderSourcePicker();
   renderWorkbench();
   document.getElementById("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -3760,7 +3732,7 @@ async function applyShareHash(hash) {
     if (regSelect) regSelect.value = "auto";
     setViewMode("proof");
     setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
     if (hadPrev) {
       showUndoBanner(
@@ -3998,8 +3970,6 @@ function applyI18n() {
   updateThemeToggleLabel();
   renderHeroProof();
   renderCases();
-  renderSpecimenRail();
-  renderWorkbench();
   renderSnippet();
   const rules = document.getElementById("rules-fold");
   const populateRules = () => {
@@ -4791,7 +4761,7 @@ async function consumePendingWorkbenchIntent() {
       if (regSel) regSel.value = currentRegister;
       setViewMode("proof");
       setMobileWbPane("sheet");
-      updateSpecimenRailSelection();
+      renderSourcePicker();
       renderWorkbench();
       restoredActiveView = true;
     } else if (restoredDraftSlot) {
@@ -7911,7 +7881,7 @@ function init() {
       wbPlace === "example" &&
       (hasEditedEx ||
         Boolean(customRuleTitle) ||
-        activeSpecimenIdx > 0 ||
+        activeSpecimen?.id !== DEFAULT_EXAMPLE_ID ||
         exampleVersion !== "bad" ||
         currentRegister !== "auto" ||
         Boolean(activeSpecimen && currentPackId !== activeSpecimen.pack));
@@ -8063,14 +8033,6 @@ function init() {
     document.getElementById("file-picker").click();
   });
 
-  document.getElementById("wb-src-example")?.addEventListener("click", () => {
-    switchToWorkbenchPlace("example");
-  });
-
-  document.getElementById("btn-paste-own")?.addEventListener("click", () => {
-    switchToWorkbenchPlace("draft");
-  });
-
   document.getElementById("wb-mob-sheet-btn")?.addEventListener("click", () => {
     setMobileWbPane("sheet");
   });
@@ -8083,8 +8045,13 @@ function init() {
 
   document.getElementById("example-select")?.addEventListener("change", (e) => {
     const chosenId = e.target.value;
-    if (!chosenId || chosenId === "__custom__") return;
-    loadSpecimenById(chosenId, false);
+    if (chosenId === "user-draft") {
+      switchToWorkbenchPlace("draft");
+    } else if (wbPlace === "draft" && (chosenId === "__custom__" || chosenId === savedExampleSlot?.activeSpecimen?.id)) {
+      switchToWorkbenchPlace("example");
+    } else {
+      loadSpecimenById(chosenId, false);
+    }
   });
 
   document.getElementById("pack-select").addEventListener("change", async (e) => {
@@ -8292,7 +8259,7 @@ function init() {
     focusedFindingIdx = -1;
     expandedFindingIdx = -1;
     setViewMode("proof");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
   });
 
@@ -8477,7 +8444,7 @@ function init() {
     expandedFindingIdx = -1;
     setViewMode("proof");
     if (autoSelectPack) setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
     if (hadReplacedDraft) {
       showUndoBanner(
@@ -8773,7 +8740,7 @@ function init() {
     if (regSel) regSel.value = currentRegister;
     setViewMode("proof");
     setMobileWbPane("sheet");
-    updateSpecimenRailSelection();
+    renderSourcePicker();
     renderWorkbench();
     if (hadPrev) {
       showUndoBanner(
@@ -8996,6 +8963,13 @@ function init() {
   }
 
   applyI18n();
+  // Keep incoming text, rule examples and restored work in their own context.
+  if (!restoredFromLangSwitch && !/^#(?:try|share|wb)=/.test(window.location.hash)) {
+    loadSpecimenById(DEFAULT_EXAMPLE_ID, false);
+  } else {
+    renderSourcePicker();
+    renderWorkbench();
+  }
 
   try {
     const params = new URLSearchParams(window.location.search || "");
@@ -9048,7 +9022,7 @@ function init() {
       if (idbLangRec?.payload && Date.now() - Number(idbLangRec.ts || 0) < 5 * 60_000) {
         if (pendingLangSwitchIdbPointer || !hadSyncLangRestore) {
           if (applyStashedLangSwitchState(idbLangRec.payload, idbLangRec.draftBlobs || null)) {
-            updateSpecimenRailSelection();
+            renderSourcePicker();
             renderWorkbench();
           }
         } else if (idbLangRec.draftBlobs) {

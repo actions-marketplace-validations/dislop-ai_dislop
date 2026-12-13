@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – AI slop checker for email, reports, slides and web pages</title>
-  <meta name="description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
+  <meta name="description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/">
   <meta property="og:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta property="og:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
+  <meta property="og:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,15 +21,15 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta name="twitter:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.">
+  <meta name="twitter:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/">
   <link rel="alternate" hreflang="en" href="https://dislop.com/">
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
-  <link rel="stylesheet" href="./styles.css?v=20261212w">
-  <script type="module" src="./app.js?v=20261213d"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261213e">
+  <script type="module" src="./app.js?v=20261213e"></script>
   <script src="./lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Resource Index">
@@ -86,7 +86,7 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Remove AI slop from emails, reports, slides and web pages. Your agent runs dislop, fixes issues, weighs suggestions in context and checks the revision.",
+      "description": "Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.",
       "featureList": [
         "Find chatbot replies, filler and unfilled placeholders in emails, reports, slides and web pages.",
         "Your agent runs dislop, fixes defects and applies suggestions that fit the context.",
@@ -157,11 +157,11 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Check for AI slop</h1>
-            <p class="lead-sub" data-i18n="lead.sub">Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits using dislop’s findings and suggestions. Free local checks. No login or upload.</p>
+            <p class="lead-sub" data-i18n="lead.sub">Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check text</a>
+            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check my text</a>
             <button type="button" class="ctrl-btn" id="hero-file" data-i18n="wb.openFile">Open file</button>
             <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">Setup guide</a>
           </div>
@@ -169,7 +169,7 @@
 
         <!-- Right column: live before/after proof on a galley slip -->
         <details id="hero-example">
-          <summary>See an example</summary>
+          <summary>Recording policy · Before and after</summary>
           <div class="hero-proof" aria-label="Before and after editing example">
             <div class="hero-slip">
               <div class="hero-slip-head">
@@ -207,10 +207,7 @@
       <div class="workbench-header band-rule">
         <div class="workbench-header-left">
           <h2 class="sub-heading" id="wb-heading" tabindex="-1" style="margin:0;" data-i18n="wb.heading">Workbench</h2>
-          <div class="mode-tabs wb-source-tabs" id="wb-source-tabs" role="group" aria-label="Choose source">
-            <button type="button" id="wb-src-example" class="ctrl-btn" aria-pressed="false" data-i18n="wb.srcExample">Example</button>
-            <button type="button" id="btn-paste-own" class="ctrl-btn is-active" aria-pressed="true" data-i18n="wb.pasteOwn">My work</button>
-          </div>
+          <select id="example-select" class="pack-select wb-example-select" aria-label="Choose your work or an example"></select>
           <label class="ctrl-btn sheet-btn file-upload-label" id="wb-open-file-label">
             <span data-i18n="wb.openFile">Open file</span>
             <input type="file" id="file-picker" accept=".md,.mdx,.txt,.html,.css,.jsx,.tsx,.svg,.docx,.pptx,.pdf,.png,.jpg,.jpeg,.webp">
@@ -234,7 +231,6 @@
         <div class="galley-sheet" id="galley-dropzone">
           <div class="galley-bar">
             <div class="wb-example-bar" id="wb-example-bar" hidden>
-              <select id="example-select" class="pack-select wb-example-select" aria-label="Choose built-in example"></select>
               <div class="wb-version-group" id="wb-version-group" role="group" aria-label="Compare sample versions">
                 <button type="button" id="btn-version-before" class="ctrl-btn sheet-btn is-active" aria-pressed="true">
                   <span data-i18n="wb.versionBefore">Before</span>
@@ -400,7 +396,7 @@
             </li>
             <li>
               <h3 data-i18n="surf.w1Title">Let your agent check and edit</h3>
-              <p data-i18n="surf.w1Desc">With access to the original and dislop, your agent fixes defects, weighs suggestions in context and rechecks the edit. Even with local MCP, your agent may send tool output to a model.</p>
+              <p data-i18n="surf.w1Desc">Your agent runs dislop on the original, fixes defects and weighs suggestions in context. It then checks the revision. Even with local MCP, your agent may send tool output to a model.</p>
             </li>
             <li>
               <h3 data-i18n="surf.w3Title">Cloud MCP</h3>
@@ -555,7 +551,7 @@
         <article class="case-card">
         <span class="case-kicker">Our homepage</span>
         <h3 class="case-title">Show the next step</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">After</span>Check for AI slop. Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits using dislop’s findings and suggestions. Free local checks. No login or upload.</div><p class="case-note">Explain how the agent uses findings and suggestions to edit the draft and where the check runs.</p></div>
+        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">After</span>Check for AI slop. Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.</div><p class="case-note">Show how your agent uses the findings and where the check runs.</p></div>
         <div class="case-actions">
           <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>

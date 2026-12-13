@@ -24,7 +24,7 @@
   <a href="https://github.com/dislop-ai/dislop/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-14171A" alt="Apache-2.0 协议"></a>
 </p>
 
-**发布前先去 AI 味。** 用 `dislop` 找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。接入后，Agent 会根据检查结果自行修改，先修硬伤，再结合上下文取舍建议。改完对照原稿复查，单列待确认的内容。
+**发布前先去 AI 味。** 用 `dislop` 找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。接入后，你的 Agent 会根据检查结果自行修改，先修硬伤，再结合上下文取舍建议。改完对照原稿复查，单列待确认的内容。
 
 [在浏览器里免费检查](https://dislop.com/zh/#workbench)，无需登录。稿件留在当前标签页。
 

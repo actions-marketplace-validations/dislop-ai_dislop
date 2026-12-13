@@ -1455,7 +1455,7 @@ html[lang^="zh"] .lead-sub {
   color: var(--ink);
 }
 
-/* Manuscript top context bar: Example picker + 3-way version switch OR My draft title | Edit toggle */
+/* Manuscript toolbar: example versions or draft details, plus editing controls. */
 .galley-bar {
   display: flex;
   align-items: center;
@@ -1498,7 +1498,7 @@ html[lang^="zh"] .lead-sub {
   font-weight: 550;
   min-height: 30px;
   padding: 4px 10px;
-  max-width: clamp(176px, 20vw, 252px);
+  max-width: 280px;
   background-color: var(--sheet);
 }
 
@@ -5553,11 +5553,6 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     font-size: 0.95rem;
     margin-right: 2px;
   }
-  .wb-source-tabs .ctrl-btn {
-    padding: 3px 9px;
-    min-height: 32px;
-    font-size: 0.78rem;
-  }
   #wb-open-file-label {
     margin-left: auto;
     padding: 3px 8px;
@@ -5573,23 +5568,13 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     padding: 6px 12px;
     gap: 6px;
   }
-  .wb-example-bar {
-    display: contents;
-  }
   .wb-example-select {
-    order: 1;
     flex: 1 1 0;
     min-width: 0;
     min-height: 34px;
     font-size: 0.8rem;
-  }
-  .wb-view-actions {
-    order: 2;
-    margin-left: 0;
-  }
-  .wb-version-group {
-    order: 3;
-    width: 100%;
+    padding-inline: 6px;
+    text-overflow: ellipsis;
   }
   .wb-version-group .ctrl-btn.sheet-btn {
     flex: 1 1 0;
@@ -5598,11 +5583,23 @@ html[lang^="zh"] .article-prose:has(.rule-contrast-grid) > :not(.rule-contrast-g
     padding: 3px 5px;
     font-size: 0.73rem;
   }
-  .wb-edited-tag {
-    order: 4;
-  }
   .manuscript-stage {
     padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  #top .hero-cta-row .ctrl-btn,
+  #top .hero-cta-row .btn-primary {
+    padding-inline: 8px;
+  }
+  .hero-cta-row { column-gap: 8px; }
+  .workbench-header-left .sub-heading {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 }
 

@@ -18,7 +18,9 @@ Use dislop to [remove AI slop](https://dislop.com/guides/remove-ai-slop-writing/
 
 ## Check in the browser
 
-Paste text or open a file. Select a note to see the proposed change. If your agent cannot run dislop, “Copy instructions for your agent” copies file names, locations and advice without the draft. Anyone with a link created using “Copy link with text” can read the whole draft.
+The workbench opens with an example. Select “After” to see the revision. To check your own work, choose “My work” from the same menu and paste text, or open a file. Switching examples in the same tab keeps your draft.
+
+Select a note to see the proposed change. If your agent cannot run dislop, “Copy instructions for your agent” copies file names, locations and advice without the draft. Anyone with a link created using “Copy link with text” can read the whole draft.
 
 Paste revised text into the same editor and open “Compare with original” to see changes to numbers, times and links. Copy the revision before leaving. The original file on disk stays unchanged.
 
