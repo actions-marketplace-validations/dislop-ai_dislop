@@ -221,7 +221,7 @@ export default definePackScripts({
       const pivot =
         /^(?:This|It) (?:isn't|is not|wasn't|was not) (?:just|merely|simply) [^—–,;]{2,60}(?:—|–|--|,\s*(?:but(?:\s+rather)?\s+|it(?:'s| is| was)\s+)).+$/i.test(masked) ||
         /^[A-Z][^.!?]{2,50}\s+(?:isn't|is not|wasn't|was not) (?:just|merely|simply) a [^—–,;]{2,40}(?:—|–|--|,\s*(?:but\s+)?)\s*it(?:'s| is| was)\s+.+$/i.test(masked);
-      if (pivot) {
+      if (pivot && !/\b(?:shall|must|binding|refunds?|remed(?:y|ies))\b/i.test(masked)) {
         ctx.reportSuggestion({
           ruleId: "unprompted-negation",
           priority: "strong",

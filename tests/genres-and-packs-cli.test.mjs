@@ -131,7 +131,7 @@ test("Multi-axis CLI selectors (--doc-lang, --report-lang, --modality, --genre) 
 test("technical claims and punctuation alone do not invite edits, even in a mixed draft", async () => {
   for (const [language, body, opener] of [
     ["zh", "系统并不绝对安全。原文写着“绝对安全、零风险”。\n\n今晚八点,我来接你;别走远。", "值得注意的是，"],
-    ["en", "No system is 100% secure. The contract specifies 100% uptime.", "It is worth noting that "],
+    ["en", "No system is 100% secure. The contract specifies 100% uptime. This is not just a target, but a binding remedy.", "It is worth noting that "],
   ]) {
     for (const prefix of ["", opener]) {
       const doc = parseDocumentText(prefix + body, "notice.md", "md");
