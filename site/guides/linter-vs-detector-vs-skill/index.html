@@ -125,7 +125,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -210,7 +210,7 @@ It is worth noting that p95 latency fell to 14 ms.</code></pre>
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check draft.md --no-llm --fail-on warning</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
 </div>
-<p>In dislop 1.3.8, line 1 triggers a <code>chatbot-artifact</code> error. The command returns <code>1</code>, so a CI step running this command fails. Line 2 gets a <code>throat-clearing</code> Suggestion for the opening phrase.</p>
+<p>In dislop 1.4.0, line 1 triggers a <code>chatbot-artifact</code> error. The command returns <code>1</code>, so a CI step running this command fails. Line 2 gets a <code>throat-clearing</code> Suggestion for the opening phrase.</p>
 <p>Keep the original. Copy line 2 into <code>revised.md</code> and run <code>dislop check revised.md --no-llm --fail-on warning</code>. It returns <code>0</code>. The suggestion remains. The <code>--fail-on warning</code> option makes warning-level Defects fail the check. Suggestions stay optional.</p>
 <p>A shorter version would read “p95 latency fell to 14 ms.” Now try a typo. Replace the contents of <code>revised.md</code> with “p95 latency fell to 41 ms.” The same check returns <code>0</code> again. Compare the files to catch the missing value.</p>
 <div class="code-copy-bar">

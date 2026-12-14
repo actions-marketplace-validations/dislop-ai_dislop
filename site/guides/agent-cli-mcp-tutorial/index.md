@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-13
-version: 1.3.8
+version: 1.4.0
 ---
 
 # Check AI drafts locally or in GitHub Actions
@@ -97,7 +97,7 @@ Your agent may send tool output to its own model. If the draft must stay on your
 
 ### Connect to hosted MCP
 
-The full [plugin bundles](https://github.com/dislop-ai/dislop/blob/v1.3.8/llms-install.md) register `https://dislop.com/mcp/oauth`. Calling a remote checker sends text to dislop.com. The CLI flag `--no-llm` applies only to that CLI run.
+The full [plugin bundles](https://github.com/dislop-ai/dislop/blob/v1.4.0/llms-install.md) register `https://dislop.com/mcp/oauth`. Calling a remote checker sends text to dislop.com. The CLI flag `--no-llm` applies only to that CLI run.
 
 For public drafts, the [hosted server](https://dislop.com/.well-known/mcp/server-card.json) offers `dislop_check`, `dislop_verify` and `dislop_rules` without a login or credits. To use it without a plugin, choose the remote configuration below in place of the local one.
 
@@ -124,7 +124,7 @@ npx --yes dislop check --since origin/main --no-llm --fail-on error
 
 `--since` checks the full contents of changed files. In a local checkout it also includes untracked files that pass the file filters.
 
-Save this workflow as `.github/workflows/dislop.yml`. Fetching the full history makes the base branch available. The [dislop action](https://github.com/dislop-ai/dislop/blob/v1.3.8/action.yml) runs on the runner with `--no-llm` and prints GitHub annotations.
+Save this workflow as `.github/workflows/dislop.yml`. Fetching the full history makes the base branch available. The [dislop action](https://github.com/dislop-ai/dislop/blob/v1.4.0/action.yml) runs on the runner with `--no-llm` and prints GitHub annotations.
 
 ```yaml
 name: dislop
@@ -136,7 +136,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.8
+      - uses: dislop-ai/dislop@v1.4.0
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error

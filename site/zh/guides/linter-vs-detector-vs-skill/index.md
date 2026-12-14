@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # 去 AI 味工具对比：检查器、AI 检测器与写作 Skill
@@ -39,7 +39,7 @@ version: 1.3.8
 dislop check draft.md --no-llm --fail-on warning
 ```
 
-在 dislop 1.3.8 中，第 1 行的寒暄触发 `chatbot-artifact` 错误，退出码为 `1`，运行这条命令的 CI 步骤会失败。第 2 行的句首套话触发 `throat-clearing`，只给编辑建议。
+在 dislop 1.4.0 中，第 1 行的寒暄触发 `chatbot-artifact` 错误，退出码为 `1`，运行这条命令的 CI 步骤会失败。第 2 行的句首套话触发 `throat-clearing`，只给编辑建议。
 
 保留原稿，只把第 2 行复制到 `revised.md`，再运行 `dislop check revised.md --no-llm --fail-on warning`。退出码变成 `0`，建议还在。加上 `--fail-on warning` 会让警告级别的硬伤也触发失败，编辑建议仍由你决定是否采纳。
 

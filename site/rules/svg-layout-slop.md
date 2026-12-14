@@ -21,7 +21,7 @@ family: graphic/svg-structure
 - EN: Add an explicit `viewBox`, separate `<text>` coordinates cleanly, and delete unused gradients or filters from `<defs>`.
 - ZH: 补齐显式 `viewBox`，拉开重叠文字坐标，并清理 `<defs>` 里未被引用的冗余渐变与滤镜。
 
-## CLI status (v1.3.8)
+## CLI status (v1.4.0)
 - EN and ZH examples: deterministic · `common/modality/web-ui/svg-missing-viewbox` (Defect, warning) · `npx --yes dislop check figure.svg --pack common/modality/web-ui --no-llm`
 - EN: For this 640 × 360 SVG, the warning alone returns `0` or `1` with `--fail-on warning`. Adding only `viewBox` clears the CLI warning. The workbench still flags the two labels at `(40, 50)` and `(42, 52)`. Move the second to `(40, 96)` and inspect the rendered file.
 - ZH: 在这张 640 × 360 的图中，只有该警告时默认返回 `0`，加上 `--fail-on warning` 返回 `1`。仅补 `viewBox` 可以消除命令行警告。工作台仍会提示 `(40, 50)` 和 `(42, 52)` 的标签过近。把第二个标签移到 `(40, 96)` 后，再打开成图核实。

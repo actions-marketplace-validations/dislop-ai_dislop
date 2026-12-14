@@ -1,10 +1,12 @@
 ---
 content-type: reference-data
-version: 1.3.8
-snapshot: 2026-12-13
+version: 1.4.0
+snapshot: 2026-12-14
 ---
 
 # Check for AI slop before you share your work
+
+[Review a rendered page](https://dislop.com/web/) at 390 and 1440 pixels. For a trusted local preview, run `npx --yes dislop@1.4.0 web http://localhost:3000/` in a project with Playwright and Chromium or Chrome.
 
 [Open the browser workbench](https://dislop.com/#workbench) or [read this page in Chinese](https://dislop.com/zh/index.md).
 

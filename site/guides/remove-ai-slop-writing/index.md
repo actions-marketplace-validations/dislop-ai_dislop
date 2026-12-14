@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # How to remove AI slop from writing with a deletion test
@@ -41,7 +41,7 @@ Try the same test on a field note. “Offline sync stores up to 120 photos local
 
 In the browser, paste the draft, cut the opener and change 12 to 2. Open “Compare with original” in the notes. On a phone, tap “Results” first. The workbench underlines the two different time limits. Restore 12 and check when the reader can retry.
 
-Save the draft as `draft.md` and the edit as `revised.md`. With dislop v1.3.8 installed, run these commands in the folder containing both files.
+Save the draft as `draft.md` and the edit as `revised.md`. With dislop v1.4.0 installed, run these commands in the folder containing both files.
 
 ```bash
 dislop check draft.md --no-llm
@@ -55,7 +55,7 @@ dislop verify draft.md revised.md
 
 The edit above passes. Change 12 to 2 in the edit and rerun `verify`. It reports the missing 12 and returns `1`.
 
-Restore 12 and change “Retry only if the status is Failed” to “Retry unless the status is Failed”. In v1.3.8 that edit also passed. Read both instructions with the status set to Running. The new one tells the reader to retry, reversing the original rule.
+Restore 12 and change “Retry only if the status is Failed” to “Retry unless the status is Failed”. In v1.4.0 that edit also passed. Read both instructions with the status set to Running. The new one tells the reader to retry, reversing the original rule.
 
 [![A second example catches a retry limit changed from 8 to 3 and a missing 42 ms wait.](https://dislop.com/assets/demos/fix-verify-en-v3-poster.png)](https://dislop.com/assets/demos/fix-verify-en-v3.mp4)
 

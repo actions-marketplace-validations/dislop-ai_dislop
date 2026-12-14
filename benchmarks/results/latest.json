@@ -1,6 +1,6 @@
 {
   "schema": "dislop.bench-report/3",
-  "generatedAt": "2026-12-12T02:53:14.432Z",
+  "generatedAt": "2026-12-14T02:32:05.215Z",
   "nodeVersion": "v24.21.0",
   "results": {
     "multimodal": {
@@ -17,12 +17,12 @@
         "failures": []
       },
       "trackA2": {
-        "positives": 42,
-        "tp": 40,
+        "positives": 40,
+        "tp": 38,
         "fn": 2,
-        "clean": 34,
+        "clean": 36,
         "fp": 0,
-        "recall": 95.24,
+        "recall": 95,
         "cleanFpr": 0,
         "failures": [
           {
@@ -47,7 +47,7 @@
         "total": 18,
         "factGatePassed": 18,
         "factGatePassRate": 100,
-        "rawAiSlopItems": 19,
+        "rawAiSlopItems": 18,
         "dislopCleanSlopItems": 0,
         "slopClearanceRate": 100,
         "naiveHumanizerFactFailures": 11,
@@ -86,12 +86,12 @@
       },
       {
         "name": "Track A2 Suggestion Clean FPR === 0.0%",
-        "actual": "0% (0/34)",
+        "actual": "0% (0/36)",
         "ok": true
       },
       {
         "name": "Track A2 Suggestion Recall >= 95.0%",
-        "actual": "95.24% (40/42)",
+        "actual": "95% (38/40)",
         "ok": true
       },
       {

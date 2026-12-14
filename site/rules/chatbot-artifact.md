@@ -21,7 +21,7 @@ family: hygiene/chat-residue
 - EN: Remove the greeting or leftover citation code. Check where the first factual sentence starts.
 - ZH: 删掉开头的寒暄或残留的引用标记，保留紧接着的正文。
 
-## CLI status (v1.3.8)
+## CLI status (v1.4.0)
 - EN example: deterministic · `en/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack en/core/artifact-qa --no-llm`
 - ZH example: deterministic · `zh/core/artifact-qa/chatbot-artifact` (Defect, error) · `npx --yes dislop check draft.md --pack zh/core/artifact-qa --no-llm`
 

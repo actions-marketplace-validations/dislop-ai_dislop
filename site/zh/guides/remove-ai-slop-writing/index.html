@@ -124,7 +124,7 @@
       <a class="brand-lockup" href="../../../zh/">
         <img src="../../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -198,7 +198,7 @@
 <p>再试一句现场记录。“断网后，最多可在本机暂存 120 张照片，直到恢复连接。”删掉“在本机”，读者就不知道照片存在哪里。删掉“直到恢复连接”，读者就不知道能存到什么时候。</p>
 <h2 id="compare"><span id="3-长文写作不靠后改靠先换骨架">3. 对照原稿检查改动</span></h2>
 <p>在浏览器里粘贴原稿，删掉开场白，再把 12 改成 2。打开“对照原稿与改稿”，手机上先点“检查结果”。两版里变动的时间会带下划线。把 12 改回来，再逐句核对谁可以重试、什么时候可以重试。</p>
-<p>把原稿保存为 <code>draft.md</code>，改稿另存为 <code>revised.md</code>。装好 dislop v1.3.8 后，在这两个文件所在的目录打开终端。</p>
+<p>把原稿保存为 <code>draft.md</code>，改稿另存为 <code>revised.md</code>。装好 dislop v1.4.0 后，在这两个文件所在的目录打开终端。</p>
 <div class="code-copy-bar">
   <pre><code id="example-check" class="language-bash">dislop check draft.md --no-llm</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制检查命令">复制</button>
@@ -209,7 +209,7 @@
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="复制核对命令">复制</button>
 </div>
 <p>上面的改稿能通过核对。把改稿里的 12 改成 2，再运行 <code>verify</code>，它会指出少了数字 12，返回 <code>1</code>。</p>
-<p>把 12 改回去，再把“只有状态显示‘失败’时才能重试”改成“除非状态显示‘失败’，否则就重试”。我们用 v1.3.8 测试，这版也通过了。把“运行中”代入两句话再读，原稿让你等，改稿却让你重试，意思正好相反。</p>
+<p>把 12 改回去，再把“只有状态显示‘失败’时才能重试”改成“除非状态显示‘失败’，否则就重试”。我们用 v1.4.0 测试，这版也通过了。把“运行中”代入两句话再读，原稿让你等，改稿却让你重试，意思正好相反。</p>
 <figure class="guide-demo" data-demo-card="fix-verify">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"

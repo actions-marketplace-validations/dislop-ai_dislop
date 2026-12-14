@@ -1,10 +1,12 @@
 ---
 content-type: reference-data
-version: 1.3.8
-snapshot: 2026-12-13
+version: 1.4.0
+snapshot: 2026-12-14
 ---
 
 # dislop 是对外材料的 AI 味检查工具
+
+在[网页设计检查](https://dislop.com/zh/web/)中对照 390 和 1440 像素下的页面。对于可信的本地预览，在安装了 Playwright 和 Chromium 或 Chrome 的项目里运行 `npx --yes dislop@1.4.0 web http://localhost:3000/`。
 
 [打开工作台](https://dislop.com/zh/#workbench) · [English](https://dislop.com/index.md)
 

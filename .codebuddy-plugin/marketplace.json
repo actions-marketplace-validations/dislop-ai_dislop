@@ -6,14 +6,14 @@
     "email": "hello@dislop.com",
     "url": "https://dislop.com/zh/"
   },
-  "version": "1.3.8",
+  "version": "1.4.0",
   "plugins": [
     {
       "name": "dislop",
       "source": "./integrations/workbuddy",
       "description": "发布前先去 AI 味。让 Agent 删掉报告和 PPT 里的对话开头和套话，标出忘填的占位符。改完对照原稿核实数字和适用条件。插件接入远程 MCP。",
       "description_en": "Use Agent Skills to remove AI slop from Office drafts. Flag chat replies and unfilled placeholders. Recheck numbers and conditions against the original. Includes hosted MCP with OAuth 2.1.",
-      "version": "1.3.8",
+      "version": "1.4.0",
       "category": "效率工具",
       "author": {
         "name": "dislop-ai",

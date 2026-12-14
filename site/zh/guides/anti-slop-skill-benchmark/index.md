@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # 用 30 个样本实测 4 款去 AI 味 Skill

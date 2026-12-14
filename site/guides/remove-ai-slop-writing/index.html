@@ -124,7 +124,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -198,7 +198,7 @@
 <p>Try the same test on a field note. “Offline sync stores up to 120 photos locally until the device reconnects.” Cutting “locally” hides where the photos are. Cutting “until the device reconnects” hides how long they stay there.</p>
 <h2 id="compare"><span id="3-better-structures-before-you-draft">3. Check the edit against the original</span></h2>
 <p>In the browser, paste the draft, cut the opener and change 12 to 2. Open “Compare with original” in the notes. On a phone, tap “Results” first. The workbench underlines the two different time limits. Restore 12 and check when the reader can retry.</p>
-<p>Save the draft as <code>draft.md</code> and the edit as <code>revised.md</code>. With dislop v1.3.8 installed, run these commands in the folder containing both files.</p>
+<p>Save the draft as <code>draft.md</code> and the edit as <code>revised.md</code>. With dislop v1.4.0 installed, run these commands in the folder containing both files.</p>
 <div class="code-copy-bar">
   <pre><code id="example-check" class="language-bash">dislop check draft.md --no-llm</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy check command">Copy</button>
@@ -209,7 +209,7 @@
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-verify" aria-label="Copy verify command">Copy</button>
 </div>
 <p>The edit above passes. Change 12 to 2 in the edit and rerun <code>verify</code>. It reports the missing 12 and returns <code>1</code>.</p>
-<p>Restore 12 and change “Retry only if the status is Failed” to “Retry unless the status is Failed”. In v1.3.8 that edit also passed. Read both instructions with the status set to Running. The new one tells the reader to retry, reversing the original rule.</p>
+<p>Restore 12 and change “Retry only if the status is Failed” to “Retry unless the status is Failed”. In v1.4.0 that edit also passed. Read both instructions with the status set to Running. The new one tells the reader to retry, reversing the original rule.</p>
 <figure class="guide-demo" data-demo-card="fix-verify">
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"

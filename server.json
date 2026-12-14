@@ -3,7 +3,7 @@
   "name": "io.github.dislop-ai/dislop",
   "title": "dislop",
   "description": "AI slop checker for writing, web pages, and slides. Flags stock phrases and template patterns.",
-  "version": "1.3.8",
+  "version": "1.4.0",
   "websiteUrl": "https://dislop.com",
   "icons": [
     {

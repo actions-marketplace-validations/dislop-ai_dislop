@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # What is AI slop? Examples of low-quality AI content

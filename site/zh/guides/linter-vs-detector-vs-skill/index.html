@@ -125,7 +125,7 @@
       <a class="brand-lockup" href="../../../zh/">
         <img src="../../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -210,7 +210,7 @@
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check draft.md --no-llm --fail-on warning</code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制检查命令">复制</button>
 </div>
-<p>在 dislop 1.3.8 中，第 1 行的寒暄触发 <code>chatbot-artifact</code> 错误，退出码为 <code>1</code>，运行这条命令的 CI 步骤会失败。第 2 行的句首套话触发 <code>throat-clearing</code>，只给编辑建议。</p>
+<p>在 dislop 1.4.0 中，第 1 行的寒暄触发 <code>chatbot-artifact</code> 错误，退出码为 <code>1</code>，运行这条命令的 CI 步骤会失败。第 2 行的句首套话触发 <code>throat-clearing</code>，只给编辑建议。</p>
 <p>保留原稿，只把第 2 行复制到 <code>revised.md</code>，再运行 <code>dislop check revised.md --no-llm --fail-on warning</code>。退出码变成 <code>0</code>，建议还在。加上 <code>--fail-on warning</code> 会让警告级别的硬伤也触发失败，编辑建议仍由你决定是否采纳。</p>
 <p>删去套话后，剩下“p95 延迟降到了 14 ms。”试着在 <code>revised.md</code> 里故意把这句写成“p95 延迟降到了 41 ms。”单独检查改稿，退出码仍是 <code>0</code>。这时可以对照原稿查数字。</p>
 <div class="code-copy-bar">

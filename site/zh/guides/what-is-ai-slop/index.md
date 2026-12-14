@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # AI slop 是什么？低质 AI 内容和“AI 味”的区别

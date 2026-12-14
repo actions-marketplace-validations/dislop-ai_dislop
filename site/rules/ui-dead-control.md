@@ -21,7 +21,7 @@ family: ui/dead-control
 - EN: Add a real URL or keep the label as plain text. For a button, give it a name and explain when it becomes available.
 - ZH: 补上网址，或把链接文字改成普通正文。按钮要有名称，禁用时要说明何时可用。
 
-## CLI status (v1.3.8)
+## CLI status (v1.4.0)
 - EN and ZH examples: deterministic · `common/core/artifact-qa/placeholder-dead-link` (Defect, error) · `npx --yes dislop check page.html --pack common/core/artifact-qa --no-llm`
 
 In Markdown, `[Help]()` triggers a CLI error. `[Help](#)` triggers a warning. Use `--fail-on warning` to make either one fail CI. This check does not open the URL.

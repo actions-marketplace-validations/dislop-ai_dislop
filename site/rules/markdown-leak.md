@@ -21,7 +21,7 @@ family: hygiene/markdown-leak
 - EN: Convert the raw asterisks or hash marks into native Word/PowerPoint formatting.
 - ZH: 去掉原始星号或井号，改用 Word/PowerPoint 原生样式或加粗格式。
 
-## CLI status (v1.3.8)
+## CLI status (v1.4.0)
 - EN and ZH examples: file check (.docx) · `common/core/artifact-qa/raw-markdown-leak` (Defect, error) · `npx --yes dislop check report.docx --pack common/core/artifact-qa --no-llm`
 - EN: In the DOCX and PPTX samples, `**Key Milestone**` in plain text triggers an error and returns `1`. Native bold without the asterisks returns `0`. Check that the deadline still says “before Friday”. Keep literal Markdown if it is the subject of a tutorial.
 - ZH: 在 DOCX 和 PPTX 样本中，正文里的 `**核心节点**` 会触发错误，返回 `1`。改为原生加粗并去掉星号后返回 `0`。请核实“周五前”没有变成“周五”。写 Markdown 教程时可以有意保留星号。

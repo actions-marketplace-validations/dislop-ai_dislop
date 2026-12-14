@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # How 4 anti-slop skills revised 30 samples

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # AI slop linters vs. AI detectors and writing skills
@@ -39,7 +39,7 @@ With [dislop installed](https://dislop.com/#surfaces), run this command in the s
 dislop check draft.md --no-llm --fail-on warning
 ```
 
-In dislop 1.3.8, line 1 triggers a `chatbot-artifact` error. The command returns `1`, so a CI step running this command fails. Line 2 gets a `throat-clearing` Suggestion for the opening phrase.
+In dislop 1.4.0, line 1 triggers a `chatbot-artifact` error. The command returns `1`, so a CI step running this command fails. Line 2 gets a `throat-clearing` Suggestion for the opening phrase.
 
 Keep the original. Copy line 2 into `revised.md` and run `dislop check revised.md --no-llm --fail-on warning`. It returns `0`. The suggestion remains. The `--fail-on warning` option makes warning-level Defects fail the check. Suggestions stay optional.
 

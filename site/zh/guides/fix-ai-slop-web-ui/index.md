@@ -1,11 +1,13 @@
 ---
 content-type: reference-data
 lang: zh
-updated: 2026-12-13
-version: 1.3.8
+updated: 2026-12-14
+version: 1.4.0
 ---
 
 # 让 Agent 改好网页上的导出说明
+
+在[网页设计检查](https://dislop.com/zh/web/)中对照 390 和 1440 像素下的页面。对于可信的本地预览，在安装了 Playwright 和 Chromium 或 Chrome 的项目里运行 `npx --yes dislop@1.4.0 web http://localhost:3000/`。
 
 > 工作区超过 500,000 行时，导出最多需要 12 分钟。请 Agent 把这句说明放在开头。支持邮箱有出处就补上，查不到就单独列为待确认问题。
 
@@ -44,8 +46,8 @@ version: 1.3.8
 把改稿放回工作台复查，或在本机运行下面两条命令。`npx` 首次运行可能要联网下载 dislop。
 
 ```bash
-npx --yes dislop@1.3.8 check revised.html --no-llm
-npx --yes dislop@1.3.8 verify index.html revised.html
+npx --yes dislop@1.4.0 check revised.html --no-llm
+npx --yes dislop@1.4.0 verify index.html revised.html
 ```
 
 这份改稿的 `check` 结果是零硬伤，`verify` 也通过了。支持邮箱仍需另行确认。

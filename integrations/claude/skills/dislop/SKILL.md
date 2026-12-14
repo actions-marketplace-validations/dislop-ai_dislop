@@ -1,6 +1,6 @@
 ---
 name: dislop
-version: 1.3.8
+version: 1.4.0
 description: "Check or revise material before sharing it. Use for emails, reports, documentation, release notes, web pages, slides and Office files. Replace filler with evidence, flag missing details and check the revision against the source."
 ---
 

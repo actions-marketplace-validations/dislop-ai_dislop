@@ -1,6 +1,6 @@
 # dislop
 
-> Use dislop v1.3.8 to check for AI slop in English and Chinese before you send an email or publish a report, slide deck or web page. It flags chatbot replies, filler and placeholders. A style check cannot establish authorship.
+> Use dislop v1.4.0 to check for AI slop in English and Chinese before you send an email or publish a report, slide deck or web page. It flags chatbot replies, filler and placeholders. A style check cannot establish authorship.
 
 ## Check one file
 

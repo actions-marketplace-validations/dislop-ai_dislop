@@ -56,8 +56,8 @@
       },
       "image": "https://dislop.com/assets/og-card-zh.png?v=20261213a",
       "citation": [
-        "https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs",
-        "https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs"
+        "https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs",
+        "https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs"
       ]
     },
     {
@@ -99,7 +99,7 @@
           "name": "扫描版 PDF 为什么返回 0？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "命令行 v1.3.8 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。"
+            "text": "命令行 v1.4.0 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。"
           }
         },
         {
@@ -123,7 +123,7 @@
       <a class="brand-lockup" href="../../../zh/">
         <img src="../../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI 味检查</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -175,16 +175,16 @@
 </div>
 <p>检查 Word 时，可以先在正文里用纯文本粘贴 <code>**留存率**</code>，保存为 <code>.docx</code>。本地检查会标出未渲染的 Markdown 星号。请 Agent 删掉星号，用 Word 的加粗功能设置格式，保留原来的指标名称和数值。</p>
 <p>检查季度汇报时，先打开 PPT，再展开“规则”，选择“管理汇报”。这套规则会提醒你留意“关于三季度流失率的分析汇报”这类只写了分析过程的标题，也能标出连续四页相同的纯文字版式。如果数据支持，可以把标题改成“三季度首周流失率从 34% 降至 19%”。</p>
-<p>这条标题规则只在工作台运行。命令行 v1.3.8 另有一条审阅重复要点结构的规则，需要模型，加了 <code>--no-llm</code> 就不会运行。</p>
+<p>这条标题规则只在工作台运行。命令行 v1.4.0 另有一条审阅重复要点结构的规则，需要模型，加了 <code>--no-llm</code> 就不会运行。</p>
 <p>在同一标签页打开新版 PPT，工作台会沿用你选的规则。对照原稿核实页数。我们试过的原稿有 2 页，第 2 页只有图片，需要人工核对。新版只剩 1 页，提示也消失了。先确认作者是否打算删掉第 2 页。</p>
 <p>如果工作台提示缺少图表文件，请在 PowerPoint 里重新插入图表，核对数据后再导出 PDF。</p>
 <h2 id="offline"><span id="2-本地零上传检查-wordppt-和-pdf">2. 在本机离线批量检查</span></h2>
-<p>离线前先装好命令行工具。使用 Node.js 20 或更高版本时，运行 <code>npm install --global dislop@1.3.8</code> 就能安装本文实测的版本。安装软件包或首次使用 <code>npx</code> 可能需要联网。把下面的文件名换成自己的。</p>
+<p>离线前先装好命令行工具。使用 Node.js 20 或更高版本时，运行 <code>npm install --global dislop@1.4.0</code> 就能安装本文实测的版本。安装软件包或首次使用 <code>npx</code> 可能需要联网。把下面的文件名换成自己的。</p>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check report.docx board.pptx summary.pdf <span style="white-space:nowrap;">--no-llm</span></code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="复制批量检查命令">复制</button>
 </div>
-<p>在上面的 Word 示例中，命令行 v1.3.8 会标出 <code>raw-markdown-leak</code>，退出码为 <code>1</code>。改用 Word 的加粗功能后，保存副本，再检查一次。</p>
+<p>在上面的 Word 示例中，命令行 v1.4.0 会标出 <code>raw-markdown-leak</code>，退出码为 <code>1</code>。改用 Word 的加粗功能后，保存副本，再检查一次。</p>
 <h3 id="slide-density">报价有缺项时，怎么写交付说明</h3>
 <p>假设报价表第 2 页缺少标准版年费，已批准的价目表里只有专业版价格。请 Agent 在工作副本里保留标准版这一行，先别把它发给客户。</p>
 <p id="caption-deck-office">交付时单独说明“第 2 页标准版的年费和币种待确认。请提供标准版的有效价目表。”拿到报价后，再核对这笔费用对应的套餐和计费周期，确认新客户和续费客户的条款仍然分开。</p>
@@ -212,7 +212,7 @@
           </div>
           <div class="faq-item">
             <h3>扫描版 PDF 为什么返回 0？</h3>
-            <p>命令行 v1.3.8 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。</p>
+            <p>命令行 v1.4.0 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。</p>
           </div>
           <div class="faq-item">
             <h3>verify 能核对图表和截图吗？</h3>
@@ -234,8 +234,8 @@
 </div>
 <h2 id="sources">参考资料</h2>
         <ul>
-          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs">命令行 v1.3.8 的幻灯片检查规则</a></li>
-          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs">命令行 v1.3.8 的 verify 如何读取文件</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs">命令行 v1.4.0 的幻灯片检查规则</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs">命令行 v1.4.0 的 verify 如何读取文件</a></li>
         </ul>
 <div class="guide-cta-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../../zh/#workbench">在工作台检查文件 →</a>

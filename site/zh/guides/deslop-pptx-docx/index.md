@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-13
-version: 1.3.8
+version: 1.4.0
 ---
 
 # 在本机检查 Word、PPT 和 PDF 文件
@@ -23,7 +23,7 @@ version: 1.3.8
 
 检查季度汇报时，先打开 PPT，再展开“规则”，选择“管理汇报”。这套规则会提醒你留意“关于三季度流失率的分析汇报”这类只写了分析过程的标题，也能标出连续四页相同的纯文字版式。如果数据支持，可以把标题改成“三季度首周流失率从 34% 降至 19%”。
 
-这条标题规则只在工作台运行。命令行 v1.3.8 另有一条审阅重复要点结构的规则，需要模型，加了 `--no-llm` 就不会运行。
+这条标题规则只在工作台运行。命令行 v1.4.0 另有一条审阅重复要点结构的规则，需要模型，加了 `--no-llm` 就不会运行。
 
 在同一标签页打开新版 PPT，工作台会沿用你选的规则。对照原稿核实页数。我们试过的原稿有 2 页，第 2 页只有图片，需要人工核对。新版只剩 1 页，提示也消失了。先确认作者是否打算删掉第 2 页。
 
@@ -31,13 +31,13 @@ version: 1.3.8
 
 ## 2. 在本机离线批量检查
 
-离线前先装好命令行工具。使用 Node.js 20 或更高版本时，运行 `npm install --global dislop@1.3.8` 就能安装本文实测的版本。安装软件包或首次使用 `npx` 可能需要联网。把下面的文件名换成自己的。
+离线前先装好命令行工具。使用 Node.js 20 或更高版本时，运行 `npm install --global dislop@1.4.0` 就能安装本文实测的版本。安装软件包或首次使用 `npx` 可能需要联网。把下面的文件名换成自己的。
 
 ```bash
 dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-在上面的 Word 示例中，命令行 v1.3.8 会标出 `raw-markdown-leak`，退出码为 `1`。改用 Word 的加粗功能后，保存副本，再检查一次。
+在上面的 Word 示例中，命令行 v1.4.0 会标出 `raw-markdown-leak`，退出码为 `1`。改用 Word 的加粗功能后，保存副本，再检查一次。
 
 ### 报价有缺项时，怎么写交付说明
 
@@ -77,7 +77,7 @@ dislop verify board.pptx revised.pptx
 
 ### 扫描版 PDF 为什么返回 0？
 
-命令行 v1.3.8 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。
+命令行 v1.4.0 即使没提取到文字，也可能完成文件结构检查。如果 coverage.status 是 container-only，请打开原件逐页核对，或重新导出能选中文字的版本。
 
 ### verify 能核对图表和截图吗？
 
@@ -85,5 +85,5 @@ dislop verify board.pptx revised.pptx
 
 ## 参考资料
 
-- [命令行 v1.3.8 的幻灯片检查规则](https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs)
-- [命令行 v1.3.8 的 verify 如何读取文件](https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs)
+- [命令行 v1.4.0 的幻灯片检查规则](https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs)
+- [命令行 v1.4.0 的 verify 如何读取文件](https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs)

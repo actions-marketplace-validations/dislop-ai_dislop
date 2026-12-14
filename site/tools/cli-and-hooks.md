@@ -1,9 +1,9 @@
 ---
 content-type: reference-data
-version: 1.3.8
+version: 1.4.0
 ---
 
-# CLI, Git Diff, Hooks & CI (`v1.3.8`)
+# CLI, Git Diff, Hooks & CI (`v1.4.0`)
 
 ## Local checks with Node.js 20 or later
 

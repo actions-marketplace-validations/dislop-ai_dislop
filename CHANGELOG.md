@@ -4,6 +4,17 @@ All notable changes to `dislop` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-14
+
+### Review a rendered web page
+- Run `dislop web http://localhost:3000/ --out before` in a project with Playwright 1.48 or later and Chromium or Chrome. The report shows the first screen at 390 and 1440 pixels and points to the elements behind each suggestion.
+- Review competing actions, repeated decorative cards, gradient headings and charts that lack context. Give your agent `before/agent.md` to edit one region. Run the command again with `--out after --compare before` to see both versions. Test the actual controls and check prices and conditions in the running app.
+- [Open a standalone HTML file](https://dislop.com/web/) to compare revisions locally in the browser. Static previews skip scripts and external assets. Use a trusted local preview URL in the CLI for a running app.
+
+### Other changes
+- The browser workbench keeps drafts side by side during edits. It flags changes between AM and PM and includes slide numbers in copied Office notes.
+- Source checks distinguish decorative badges from controls and status cells. The writing checks leave author punctuation and contractual remedies in place.
+
 ## [1.3.8] - 2026-12-12
 
 ### Website and documentation

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-13
-version: 1.3.8
+version: 1.4.0
 ---
 
 # 在本机和 GitHub Actions 里检查 AI 文稿
@@ -97,7 +97,7 @@ Agent 自身可能会把工具返回的原文片段发给模型。如果稿件�
 
 ### 远程 MCP
 
-安装[完整插件](https://github.com/dislop-ai/dislop/blob/v1.3.8/llms-install.md)会注册 `https://dislop.com/mcp/oauth`。调用远程检查时，提交的文本会发到 dislop.com。命令行里的 `--no-llm` 只对那次命令生效。
+安装[完整插件](https://github.com/dislop-ai/dislop/blob/v1.4.0/llms-install.md)会注册 `https://dislop.com/mcp/oauth`。调用远程检查时，提交的文本会发到 dislop.com。命令行里的 `--no-llm` 只对那次命令生效。
 
 检查公开材料时，[远程服务](https://dislop.com/.well-known/mcp/server-card.json)的 `dislop_check`、`dislop_verify` 和 `dislop_rules` 可以免登录使用，不扣额度。如果没有安装插件，想在客户端使用远程服务，可以把上面的本地配置换成下面这段。
 
@@ -124,7 +124,7 @@ npx --yes dislop check --since origin/main --no-llm --fail-on error
 
 `--since` 会选出有改动的文件，检查每一份的全文。在本地运行时，符合筛选条件、尚未纳入 Git 跟踪的文件也会一起检查。
 
-把下面的配置保存为 `.github/workflows/dislop.yml`。`fetch-depth: 0` 让运行环境能读取目标分支。[dislop 的 GitHub Action](https://github.com/dislop-ai/dislop/blob/v1.3.8/action.yml) 在运行任务的机器上加 `--no-llm` 检查文件，用 GitHub 的行内批注标出问题。
+把下面的配置保存为 `.github/workflows/dislop.yml`。`fetch-depth: 0` 让运行环境能读取目标分支。[dislop 的 GitHub Action](https://github.com/dislop-ai/dislop/blob/v1.4.0/action.yml) 在运行任务的机器上加 `--no-llm` 检查文件，用 GitHub 的行内批注标出问题。
 
 ```yaml
 name: dislop
@@ -136,7 +136,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dislop-ai/dislop@v1.3.8
+      - uses: dislop-ai/dislop@v1.4.0
         with:
           since: origin/${{ github.base_ref }}
           fail-on: error

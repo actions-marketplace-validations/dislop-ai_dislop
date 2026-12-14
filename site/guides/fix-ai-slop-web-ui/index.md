@@ -1,11 +1,13 @@
 ---
 content-type: reference-data
 lang: en
-updated: 2026-12-13
-version: 1.3.8
+updated: 2026-12-14
+version: 1.4.0
 ---
 
 # Ask an agent to clarify export times on a web page
+
+[Review a rendered page](https://dislop.com/web/) at 390 and 1440 pixels. For a trusted local preview, run `npx --yes dislop@1.4.0 web http://localhost:3000/` in a project with Playwright and Chromium or Chrome.
 
 > Keep the row count next to the 12-minute limit so readers know when it applies. If the agent can’t verify the support email address, have it ask for the address separately.
 
@@ -44,8 +46,8 @@ Preview `revised.html` at phone width. Check that the whole sentence fits. The e
 Recheck the file in the workbench or run the CLI locally. The first `npx` call may download dislop.
 
 ```bash
-npx --yes dislop@1.3.8 check revised.html --no-llm
-npx --yes dislop@1.3.8 verify index.html revised.html
+npx --yes dislop@1.4.0 check revised.html --no-llm
+npx --yes dislop@1.4.0 verify index.html revised.html
 ```
 
 In this example, `check` reports no defects and `verify` passes. Neither check confirms the support address.

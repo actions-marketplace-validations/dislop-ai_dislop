@@ -13,7 +13,7 @@ examples_en:
   - "Review this notice without editing it. Give me locations and specific changes."
   - "Revise this report. Check owners and deadlines against my notes and ask about any missing details separately."
   - "Keep the export limit tied to the right workspaces. Compare the claims on the slide and web page."
-version: 1.3.8
+version: 1.4.0
 author: "dislop-ai"
 ---
 

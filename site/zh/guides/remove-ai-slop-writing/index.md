@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: zh
 updated: 2026-12-12
-version: 1.3.8
+version: 1.4.0
 ---
 
 # 中文写作去 AI 味，先试着删掉半句话
@@ -41,7 +41,7 @@ version: 1.3.8
 
 在浏览器里粘贴原稿，删掉开场白，再把 12 改成 2。打开“对照原稿与改稿”，手机上先点“检查结果”。两版里变动的时间会带下划线。把 12 改回来，再逐句核对谁可以重试、什么时候可以重试。
 
-把原稿保存为 `draft.md`，改稿另存为 `revised.md`。装好 dislop v1.3.8 后，在这两个文件所在的目录打开终端。
+把原稿保存为 `draft.md`，改稿另存为 `revised.md`。装好 dislop v1.4.0 后，在这两个文件所在的目录打开终端。
 
 ```bash
 dislop check draft.md --no-llm
@@ -55,7 +55,7 @@ dislop verify draft.md revised.md
 
 上面的改稿能通过核对。把改稿里的 12 改成 2，再运行 `verify`，它会指出少了数字 12，返回 `1`。
 
-把 12 改回去，再把“只有状态显示‘失败’时才能重试”改成“除非状态显示‘失败’，否则就重试”。我们用 v1.3.8 测试，这版也通过了。把“运行中”代入两句话再读，原稿让你等，改稿却让你重试，意思正好相反。
+把 12 改回去，再把“只有状态显示‘失败’时才能重试”改成“除非状态显示‘失败’，否则就重试”。我们用 v1.4.0 测试，这版也通过了。把“运行中”代入两句话再读，原稿让你等，改稿却让你重试，意思正好相反。
 
 [![另一份改稿把重试上限从 8 次改成 3 次，还漏掉了 42 ms 的等待时间。](https://dislop.com/assets/demos/fix-verify-zh-v3-poster.png)](https://dislop.com/assets/demos/fix-verify-zh-v3.mp4)
 

@@ -2,7 +2,7 @@
 content-type: reference-data
 lang: en
 updated: 2026-12-13
-version: 1.3.8
+version: 1.4.0
 ---
 
 # Check Word, PowerPoint and PDF files locally
@@ -23,7 +23,7 @@ To try the Word check, paste `**Retention**` as plain text into a paragraph and 
 
 For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.
 
-The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
+The process-title check runs only in the workbench. CLI v1.4.0 needs a model for its separate review of repeated bullet structures. That review stays off with `--no-llm`.
 
 Open the revised deck in the same tab to keep your settings. Compare slide counts with the original. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.
 
@@ -31,13 +31,13 @@ If the workbench reports a missing chart file, reinsert the chart in PowerPoint 
 
 ## 2. Check several files offline
 
-For an offline run, install the CLI ahead of time. With Node.js 20 or later, `npm install --global dislop@1.3.8` installs the version used here. Installation and the first run of `npx` may need network access. Replace the filenames with your own.
+For an offline run, install the CLI ahead of time. With Node.js 20 or later, `npm install --global dislop@1.4.0` installs the version used here. Installation and the first run of `npx` may need network access. Replace the filenames with your own.
 
 ```bash
 dislop check report.docx board.pptx summary.pdf --no-llm
 ```
 
-For the Word example above, CLI v1.3.8 reports `raw-markdown-leak` and exits with `1`. Apply bold in Word, save a copy and check it again.
+For the Word example above, CLI v1.4.0 reports `raw-markdown-leak` and exits with `1`. Apply bold in Word, save a copy and check it again.
 
 ### How to report a missing price
 
@@ -77,7 +77,7 @@ The workbench checks the file in your browser tab. Cloud review and rewriting se
 
 ### Why did a scanned PDF return exit code 0?
 
-CLI v1.3.8 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text.
+CLI v1.4.0 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text.
 
 ### Can verify check a chart or a screenshot?
 
@@ -85,5 +85,5 @@ It compares text dislop can extract. For a figure embedded in an image, compare 
 
 ## References
 
-- [Slide checks in CLI v1.3.8](https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs)
-- [How verify reads files in CLI v1.3.8](https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs)
+- [Slide checks in CLI v1.4.0](https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs)
+- [How verify reads files in CLI v1.4.0](https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs)

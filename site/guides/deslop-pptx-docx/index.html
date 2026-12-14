@@ -56,8 +56,8 @@
       },
       "image": "https://dislop.com/assets/og-card.png?v=20261213a",
       "citation": [
-        "https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs",
-        "https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs"
+        "https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs",
+        "https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs"
       ]
     },
     {
@@ -99,7 +99,7 @@
           "name": "Why did a scanned PDF return exit code 0?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CLI v1.3.8 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text."
+            "text": "CLI v1.4.0 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text."
           }
         },
         {
@@ -123,7 +123,7 @@
       <a class="brand-lockup" href="../../">
         <img src="../../assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span>AI slop linter</span> · <span class="brand-ver">v1.4.0</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
@@ -175,16 +175,16 @@
 </div>
 <p>To try the Word check, paste <code>**Retention**</code> as plain text into a paragraph and save a <code>.docx</code>. The local check flags the asterisks. Ask your agent to remove them, apply Word’s Bold formatting and keep the metric name and value unchanged.</p>
 <p>For a quarterly deck, open “Rules” and choose “Exec decks” after loading the file. This preset can flag a title such as “Analysis of Q3 retention” and four consecutive slides with the same text layout. If the data supports it, use “Q3 retention rose from 88% to 94%” as the title.</p>
-<p>The process-title check runs only in the workbench. CLI v1.3.8 needs a model for its separate review of repeated bullet structures. That review stays off with <code>--no-llm</code>.</p>
+<p>The process-title check runs only in the workbench. CLI v1.4.0 needs a model for its separate review of repeated bullet structures. That review stays off with <code>--no-llm</code>.</p>
 <p>Open the revised deck in the same tab to keep your settings. Compare slide counts with the original. In our test, slide 2 contained only a picture that needed a visual check. The warning disappeared when the deck went from 2 slides to 1. Check that the author meant to remove that slide.</p>
 <p>If the workbench reports a missing chart file, reinsert the chart in PowerPoint and check the figures before exporting the PDF.</p>
 <h2 id="offline"><span id="2-check-office-and-pdf-files-offline">2. Check several files offline</span></h2>
-<p>For an offline run, install the CLI ahead of time. With Node.js 20 or later, <code>npm install --global dislop@1.3.8</code> installs the version used here. Installation and the first run of <code>npx</code> may need network access. Replace the filenames with your own.</p>
+<p>For an offline run, install the CLI ahead of time. With Node.js 20 or later, <code>npm install --global dislop@1.4.0</code> installs the version used here. Installation and the first run of <code>npx</code> may need network access. Replace the filenames with your own.</p>
 <div class="code-copy-bar">
   <pre style="white-space:pre-wrap;overflow-wrap:anywhere;"><code id="example-check" class="language-bash">dislop check report.docx board.pptx summary.pdf <span style="white-space:nowrap;">--no-llm</span></code></pre>
   <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="example-check" aria-label="Copy batch check command">Copy</button>
 </div>
-<p>For the Word example above, CLI v1.3.8 reports <code>raw-markdown-leak</code> and exits with <code>1</code>. Apply bold in Word, save a copy and check it again.</p>
+<p>For the Word example above, CLI v1.4.0 reports <code>raw-markdown-leak</code> and exits with <code>1</code>. Apply bold in Word, save a copy and check it again.</p>
 <h3 id="slide-density">How to report a missing price</h3>
 <p>Suppose page 2 has no annual fee for the Standard plan. The approved price list covers only Pro. Ask the agent to keep the Standard row in the working copy and hold the quote until the price is confirmed.</p>
 <p id="caption-deck-office">Include a separate note to the reviewer. “Page 2 needs the annual fee and currency for Standard. Please provide the current Standard price list.” After filling the gap, check the plan and billing period. Keep new customer terms separate from renewal terms.</p>
@@ -212,7 +212,7 @@
           </div>
           <div class="faq-item">
             <h3>Why did a scanned PDF return exit code 0?</h3>
-            <p>CLI v1.3.8 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text.</p>
+            <p>CLI v1.4.0 can finish a container check without extracting any text. Look for coverage.status set to container-only. Inspect the pages or export a copy with selectable text.</p>
           </div>
           <div class="faq-item">
             <h3>Can verify check a chart or a screenshot?</h3>
@@ -234,8 +234,8 @@
 </div>
 <h2 id="sources">References</h2>
         <ul>
-          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/packs/common/modality/slide-deck/scripts/index.mjs">Slide checks in CLI v1.3.8</a></li>
-          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.3.8/src/commands/verify.mjs">How verify reads files in CLI v1.3.8</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.4.0/packs/common/modality/slide-deck/scripts/index.mjs">Slide checks in CLI v1.4.0</a></li>
+          <li><a href="https://github.com/dislop-ai/dislop/blob/v1.4.0/src/commands/verify.mjs">How verify reads files in CLI v1.4.0</a></li>
         </ul>
 <div class="guide-cta-bar">
           <a class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" href="../../#workbench">Check a file in the workbench →</a>
