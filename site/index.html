@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – AI slop checker for email, reports, slides and web pages</title>
-  <meta name="description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
+  <meta name="description" content="Check emails, reports, slides and web pages for AI slop. Your agent uses dislop’s findings and suggestions to revise the text and check it against the original.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/">
   <meta property="og:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta property="og:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
+  <meta property="og:description" content="Check emails, reports, slides and web pages for AI slop. Your agent uses dislop’s findings and suggestions to revise the text and check it against the original.">
   <meta property="og:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – AI slop checker for email, reports, slides and web pages">
-  <meta name="twitter:description" content="Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.">
+  <meta name="twitter:description" content="Check emails, reports, slides and web pages for AI slop. Your agent uses dislop’s findings and suggestions to revise the text and check it against the original.">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card.png?v=20261213a">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/">
@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="./styles.css?v=20261213e">
-  <script type="module" src="./app.js?v=20261214a"></script>
+  <script type="module" src="./app.js?v=20261214b"></script>
   <script src="./lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Resource Index">
@@ -86,7 +86,7 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "Remove AI slop from emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to edit your work and check the revision.",
+      "description": "Check emails, reports, slides and web pages for AI slop. Your agent uses dislop’s findings and suggestions to revise the text and check it against the original.",
       "featureList": [
         "Find chatbot replies, filler and unfilled placeholders in emails, reports, slides and web pages.",
         "Your agent runs dislop, fixes defects and applies suggestions that fit the context.",
@@ -121,13 +121,13 @@
       <a class="brand-lockup" href="#top">
         <img src="./assets/logo.svg" width="30" height="30" alt="">
         <span class="brand-wordmark">dislop</span>
-        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop linter</span> · <span class="brand-ver">v1.3.8</span></span>
+        <span class="brand-meta"><span data-i18n="nav.brandMeta">AI slop checker</span> · <span class="brand-ver">v1.3.8</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#workbench" data-i18n="nav.workbench">Workbench</a>
         <a href="#surfaces" data-i18n="nav.surfaces">Setup</a>
-        <a href="#cases" data-i18n="nav.cases">Cases</a>
+        <a href="#cases" data-i18n="nav.cases">Examples</a>
         <a href="./guides/" id="nav-guides-link" data-i18n="nav.guides">Guides</a>
         <a href="#rules" data-i18n="nav.rules">Rules</a>
         <a href="./awesome/" data-i18n="nav.awesome">Directory</a>
@@ -157,13 +157,13 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">Check for AI slop</h1>
-            <p class="lead-sub" data-i18n="lead.sub">Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.</p>
+            <p class="lead-sub" data-i18n="lead.sub">dislop flags chatbot replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits and rechecks your work using dislop’s findings and suggestions. Free local checks. No sign-in or upload.</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check my text</a>
+            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">Check my work</a>
             <button type="button" class="ctrl-btn" id="hero-file" data-i18n="wb.openFile">Open file</button>
-            <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">Setup guide</a>
+            <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">Set up my agent</a>
           </div>
         </div>
 
@@ -182,11 +182,11 @@
               <div class="hero-slip-body" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad" tabindex="0">
                 <!-- dislop-quote-start -->
                 <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
-                  <span class="mark-span mark-error">Certainly, here is your draft.</span> <span class="mark-span mark-warn">It is worth noting that</span> unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. Support: <span class="mark-span mark-error">[insert email]</span>.
+                  <span class="mark-span mark-error">Of course! Here’s the revised email.</span> <span class="mark-span mark-warn">It is worth noting that</span> unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. Support: <span class="mark-span mark-error">[insert email]</span>.
                 </div>
                 <!-- dislop-quote-end -->
                 <div id="hero-proof-feedback">
-                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion · </strong>Lead with who can pin a recording. Keep the 90-day limit tied to unpinned recordings.</span></li><li><span class="hero-note-dot is-error"></span><span><strong>To confirm · </strong>Ask the support team for the missing email address.</span></li></ul>
+                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>Suggestion · </strong>Skip the introduction. Tell readers who can pin a recording and when unpinned recordings expire.</span></li><li><span class="hero-note-dot is-error"></span><span><strong>To confirm · </strong>Ask support which email address to publish.</span></li></ul>
                 </div>
                 <noscript><p class="hero-proof-verdict"><strong>After</strong> Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting.</p></noscript>
               </div>
@@ -214,7 +214,7 @@
           </label>
         </div>
         <div class="workbench-header-right">
-          <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Free local check · No uploads</span>
+          <span class="wb-doc-offline" id="wb-doc-offline" data-i18n="wb.offlinePill">Free local check · No upload</span>
         </div>
       </div>
 
@@ -268,7 +268,7 @@
             <div class="galley-footer-meta">
               <span id="wb-doc-file"></span>
               <span id="wb-doc-stats"></span>
-              <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">Copy your edits before leaving this tab.</span>
+              <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">Copy your edits before you leave this page.</span>
             </div>
             <div class="wb-utility-group">
               <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">Copy text</button>
@@ -333,12 +333,12 @@
           </details>
 
           <div class="wb-next-step ai-assist-bar" id="ai-assist-bar">
-            <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">Copy instructions for your agent</button>
-            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>Copies file names, locations and editing notes without the draft. You can paste these into a chat with an agent that has the original.</p>
+            <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">Copy editing notes</button>
+            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>The notes include file names, locations and suggested edits. Your agent needs access to the original text.</p>
 
             <details class="wb-optional">
               <summary>Cloud review and writing style</summary>
-              <span id="wb-cloud-privacy" class="wb-cloud-privacy" data-i18n="wb.cloudPrivacy">Cloud review and rewriting send your draft to Google Gemini through dislop.com. Cloud style extraction sends your writing samples.</span>
+              <span id="wb-cloud-privacy" class="wb-cloud-privacy" data-i18n="wb.cloudPrivacy">Cloud review and rewriting send your text to Google Gemini through dislop.com. Cloud style extraction also sends the samples you paste.</span>
               <div class="ai-assist-actions">
                 <button type="button" id="btn-ai-review" class="ctrl-btn" data-i18n="ai.reviewBtn">Cloud Review (1 credit)</button>
                 <button type="button" id="btn-ai-deslop" class="ctrl-btn" data-i18n="ai.deslopBtn">Cloud Rewrite (2 credits)</button>
@@ -354,11 +354,11 @@
                   <span id="voice-active-badge" class="voice-active-badge" hidden></span>
                 </summary>
                 <div class="voice-drawer-body">
-                  <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">Paste 1-3 clean paragraphs you wrote (separated by blank lines). Local stats stay in this tab; saved profiles apply automatically to Cloud Rewrite.</p>
+                  <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">Paste 1–3 paragraphs you wrote, separated by blank lines. Local analysis stays in this tab. Cloud rewrites use your saved style.</p>
                   <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="Paste 1-3 paragraphs you wrote, separated by blank lines..." aria-label="Personal writing samples"></textarea>
                   <div class="quick-actions" style="margin-top:8px;">
-                    <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">Local style stats (0 credits)</button>
-                    <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">Cloud style extract (2 credits)</button>
+                    <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">Analyze locally (free)</button>
+                    <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">Extract style in the cloud (2 credits)</button>
                     <button type="button" id="btn-voice-clear" class="ctrl-btn ctrl-btn-sm sheet-btn" hidden data-i18n="voice.clearBtn">Clear saved style</button>
                   </div>
                   <div id="voice-output-box" class="cloud-output-box" hidden></div>
@@ -366,7 +366,7 @@
               </details>
 
               <div class="ai-assist-meta">
-                <span id="ai-quota-label" data-i18n="ai.anonHint">Cloud buttons need a free sign-in (30 credits/mo, shared with Remote MCP).</span>
+                <span id="ai-quota-label" data-i18n="ai.anonHint">Sign in for 30 free credits a month, shared with remote MCP.</span>
                 <div class="wb-meta-links">
                   <button type="button" id="ai-token-link" class="wb-link-btn" data-i18n="ai.claimLink">Sign in / bind key</button>
                   <a href="#cloud-waitlist-box" id="ai-upgrade-link" class="wb-link-btn" hidden data-i18n="ai.lowCreditLink">Low credits · join waitlist ↓</a>
@@ -383,28 +383,28 @@
     <section id="surfaces" class="section-block band-rule" aria-labelledby="surfaces-heading">
       <div class="surfaces-split">
         <div class="surfaces-intro">
-          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">Set up dislop</h2>
-          <p class="section-desc" data-i18n="surf.desc">For private drafts, use the installed CLI in a terminal outside your agent.</p>
+          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">Set up dislop for your agent</h2>
+          <p class="section-desc" data-i18n="surf.desc">If the text must stay on your device, run the installed CLI in a terminal outside your agent.</p>
           <ol class="setup-ledger">
             <li>
-              <h3 data-i18n="surf.w2Title">Check a file from the terminal</h3>
-              <p data-i18n="surf.w2Desc">Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.</p>
+              <h3 data-i18n="surf.w2Title">Try a sample file</h3>
+              <p data-i18n="surf.w2Desc">Use Node.js 20 or later. The first npx run may download dislop. For your own file, replace draft.md in the CLI tab with the file path. The --no-llm flag runs local rules only.</p>
               <div class="setup-example">
                 <code id="hero-demo">npx --yes dislop demo</code>
                 <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-demo" data-i18n="btn.copy">Copy</button>
               </div>
             </li>
             <li>
-              <h3 data-i18n="surf.w1Title">Let your agent check and edit</h3>
-              <p data-i18n="surf.w1Desc">Your agent runs dislop on the original, fixes defects and weighs suggestions in context. It then checks the revision. Even with local MCP, your agent may send tool output to a model.</p>
+              <h3 data-i18n="surf.w1Title">Have your agent edit a copy</h3>
+              <p data-i18n="surf.w1Desc">Tell your agent which file to edit and who will read it. The editing prompt asks it to work on a copy and check the result against the original. Even with local MCP, your agent may send tool output to a model.</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w3Title">Cloud MCP</h3>
-              <p data-i18n="surf.w3Desc">Remote MCP sends submitted text to dislop.com, even for free checks. Rule checks need no account. Sign in for 30 monthly credits for review and rewriting.</p>
+              <h3 data-i18n="surf.w3Title">Connect via remote MCP</h3>
+              <p data-i18n="surf.w3Desc">Add the remote MCP URL to your agent’s settings. Rule checks require no account and send the text to dislop.com. Sign in for 30 free credits a month for cloud review and rewriting.</p>
               <span class="setup-ledger-url">https://dislop.com/mcp</span>
             </li>
           </ol>
-          <a href="./guides/agent-cli-mcp-tutorial/" class="surfaces-more" data-i18n="surf.readTools">Local checks and GitHub Actions tutorial →</a>
+          <a href="./guides/agent-cli-mcp-tutorial/" class="surfaces-more" data-i18n="surf.readTools">CLI and MCP setup guide →</a>
         </div>
 
         <!-- Copyable snippets on the charcoal ink terminal -->
@@ -416,7 +416,7 @@
               <button type="button" id="tab-ci" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="ci">GitHub Actions</button>
               <button type="button" id="tab-skill" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="skill">Skill</button>
               <button type="button" id="tab-plugin" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="plugin" data-i18n="snip.plugin">Plugin</button>
-              <button type="button" id="tab-cloud" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="cloud" data-i18n="snip.cloud">Cloud MCP</button>
+              <button type="button" id="tab-cloud" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="cloud" data-i18n="snip.cloud">Remote MCP</button>
               <button type="button" id="tab-config" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="config">.dislop.json</button>
             </div>
             <button type="button" id="copy-snippet-btn" class="ctrl-btn ctrl-btn-sm is-ink-primary" data-i18n="btn.copy">Copy</button>
@@ -530,38 +530,50 @@
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">How an agent revises a draft</h2>
-          <p class="section-desc" data-i18n="cases.desc">Keep the measurements in a release note. On a help page, say when a time limit applies.</p>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">How your agent edits</h2>
+          <p class="section-desc" data-i18n="cases.desc">Open an example in the workbench to see what dislop flags and what your agent keeps.</p>
         </div>
-        <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More examples (.md) →</a>
+        <a href="./cases/copy-contrasts.md" data-i18n="cases.readAll">More editing examples →</a>
       </div>
 
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
-        <article class="case-card">
+      <article class="case-card">
         <span class="case-kicker">Release note</span>
-        <h3 class="case-title">Q4 settlement update</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.</div><div class="case-step is-good"><span class="case-step-label">After</span>In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div><p class="case-note">The greeting names the subject. Move it into the first sentence. Keep the units and report throughput and p99 latency separately.</p></div>
+        <h3 class="case-title">Cut the greeting, keep the subject</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and P99 latency fell from 210 ms to 42 ms.</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div>
+          <p class="case-note">The greeting names the system. Move “settlement” into the first sentence and keep the units for both measurements.</p>
+        </div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy example</button>
         </div>
       </article>
+      <article class="case-card">
+        <span class="case-kicker">Support report</span>
+        <h3 class="case-title">Report faster replies without guessing why</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>We split tickets into P0 and P1 queues on Monday. This is not just a process change, but a leap forward for customer support.
 
-        <article class="case-card">
-        <span class="case-kicker">Our homepage</span>
-        <h3 class="case-title">Show the next step</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.</div><div class="case-step is-good"><span class="case-step-label">After</span>Check for AI slop. Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.</div><p class="case-note">Show how your agent uses the findings and where the check runs.</p></div>
+Median first reply time fell from 110 seconds last week to 42 seconds this week across 312 tickets.</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>Across 312 tickets, the median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split tickets into P0 and P1 queues on Monday.</div>
+          <p class="case-note">The timing alone can’t tell us whether the new queues sped up replies.</p>
+        </div>
         <div class="case-actions">
-          <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">Read our site review →</a>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">Copy example</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="weekly">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="weekly">Copy example</button>
         </div>
       </article>
-
-        <article class="case-card">
+      <article class="case-card">
         <span class="case-kicker">Help page</span>
-        <h3 class="case-title">Say when the 12-minute limit applies</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">Before</span>It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows. Support: [insert email].</div><div class="case-step is-good"><span class="case-step-label">After</span>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</div><p class="case-note">Keep the threshold of more than 500,000 rows. Ask the support team for the address before publishing.</p></div>
+        <h3 class="case-title">Say who might wait 12 minutes</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>It is important to note that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows. Support: [insert email].</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</div>
+          <p class="case-note">Put the row count first. Ask support which address to publish.</p>
+        </div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">Open in workbench ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy example</button>
@@ -575,15 +587,15 @@
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Checking a draft and its revision</h2>
-          <p class="section-desc" data-i18n="demos.desc">See what the workbench flags and how the CLI catches a changed number.</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">Check the edit</h2>
+          <p class="section-desc" data-i18n="demos.desc">Watch dislop flag filler in the workbench, then see how dislop verify catches changes to numbers.</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="Choose a demo scene" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">Review findings</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Check an edit</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">Export times</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">Retry limits</span></button>
         </div>
 
         <div class="demos-grid">
@@ -591,14 +603,14 @@
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
               poster="./assets/demos/workbench-live-en-v3-poster.png?v=20261212w" src="./assets/demos/workbench-live-en-v3.mp4?v=20261212w">
-              <a href="./assets/demos/workbench-live-en-v3.mp4?v=20261212w">12 minutes is the upper limit</a>
+              <a href="./assets/demos/workbench-live-en-v3.mp4?v=20261212w">Keep the words “up to”</a>
             </video>
           </div>
           <div class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">12 minutes is the upper limit</strong>
+              <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">Keep the words “up to”</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">The limit only applies to workspaces with more than 500,000 rows. The source gives no average.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">For workspaces over 500,000 rows, 12 minutes is the longest an export should take. The draft gives no average.</span>
           </div>
         </div>
 
@@ -606,14 +618,14 @@
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
               data-poster="./assets/demos/fix-verify-en-v3-poster.png" src="./assets/demos/fix-verify-en-v3.mp4">
-              <a href="./assets/demos/fix-verify-en-v3.mp4">Check retry limits and wait times</a>
+              <a href="./assets/demos/fix-verify-en-v3.mp4">The edit cut the retry limit from 8 to 3</a>
             </video>
           </div>
           <div class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">Check retry limits and wait times</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">The edit cut the retry limit from 8 to 3</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c3Desc">An edit changes the retry limit from 8 to 3 and drops the 42 ms median wait. The dislop verify command flags both changes.</span>
+            <span class="demo-cap-desc" data-i18n="demos.c3Desc">The edit also dropped the 42 ms median wait. Run dislop verify to see both changes.</span>
           </div>
         </div>
         </div>
@@ -658,16 +670,16 @@
     <section id="rules" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="rules.title">Browse workbench rules</h2>
-          <p class="section-desc" data-i18n="rules.desc">Filter by file type to see what each rule flags and how to fix it.</p>
+          <h2 class="section-title" data-i18n="rules.title">What dislop flags</h2>
+          <p class="section-desc" data-i18n="rules.desc">Filter by file type and compare the original passage with the suggested edit.</p>
         </div>
-        <a href="./rules/" data-i18n="rules.readCases">Browse the rule catalog →</a>
+        <a href="./rules/" data-i18n="rules.readCases">All rules →</a>
       </div>
 
       <details class="agent-fold" id="rules-fold" style="margin-top:0;">
         <summary>
           <span>
-            <span data-i18n="rules.foldTitle">Expand built-in rules and filter online</span>
+            <span data-i18n="rules.foldTitle">Find a rule</span>
             <span class="agent-fold-sub" id="rules-count" aria-live="polite">Filtered by current language</span>
           </span>
         </summary>
@@ -725,8 +737,8 @@
     <section id="pricing" class="section-block band-rule" aria-labelledby="pricing-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">Free local checks and cloud pricing</h2>
-          <p class="section-desc" data-i18n="price.desc">Local checks work offline. Remote MCP rule checks send text to the server and require no account. Sign in for cloud review and rewrites with 30 free credits a month.</p>
+          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">Free local checks and cloud credits</h2>
+          <p class="section-desc" data-i18n="price.desc">Local checks work offline. Remote MCP checks are free and send your text to dislop.com. Cloud reviews and rewrites cost credits.</p>
         </div>
         <a href="./guides/anti-slop-skill-benchmark/" id="pricing-bench-link" data-i18n="price.benchLink">Read 30-draft benchmark →</a>
       </div>
@@ -737,29 +749,29 @@
             <h3 data-i18n="price.t1Name">Local checks</h3>
             <span class="pricing-amount" data-i18n="price.t1Price">$0 · Forever free</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t1Sub">Paste text or open a file in the workbench. Local checks need no account and use no cloud credits.</p>
+          <p class="pricing-sub" data-i18n="price.t1Sub">Paste text or open a file. No account or credits needed.</p>
           <ul class="pricing-list">
-            <li data-i18n="price.t1F1">The CLI, SDK, local stdio MCP server and Markdown Skill are available under Apache-2.0.</li>
+            <li data-i18n="price.t1F1">The CLI, SDK, local MCP server and skill are available under Apache-2.0.</li>
             <li data-i18n="price.t1F2">The CLI includes 17 rule packs for drafts, web pages, images, Word, PowerPoint and PDF files.</li>
-            <li data-i18n="price.t1F3">Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.</li>
-            <li data-i18n="price.t1F4">Local checks work offline. A remote model receives text when you choose to use it.</li>
+            <li data-i18n="price.t1F3">Compare revisions with dislop verify or run checks in CI.</li>
+            <li data-i18n="price.t1F4">If you choose a remote model, that service receives the text.</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
-            <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">Install Skill / CLI ↑</a>
+            <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">See setup options ↑</a>
           </div>
         </div>
 
         <div class="pricing-col is-featured">
           <div class="pricing-head">
-            <h3 data-i18n="price.t2Name">Cloud Free (Remote MCP)</h3>
+            <h3 data-i18n="price.t2Name">Free cloud credits</h3>
             <span class="pricing-amount" data-i18n="price.t2Price">$0 · 30 credits / mo</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t2Sub">Sign in with Google, GitHub or an email code. Cloud features in the workbench share credits with remote MCP. No card required.</p>
+          <p class="pricing-sub" data-i18n="price.t2Sub">The workbench and remote MCP share your credits. Use an email code, GitHub or Google to sign in. No card required.</p>
           <ul class="pricing-list">
-            <li data-i18n="price.t2F1">Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)</li>
-            <li data-i18n="price.t2F2">Cloud review costs 1 credit and suggests edits for clichés and filler.</li>
-            <li data-i18n="price.t2F3">A rewrite costs 2 credits and includes a check for changed numbers and qualifiers.</li>
-            <li data-i18n="price.t2F4">Layout-preserving Word/PPT &amp; voice profiles (2-3 credits): keeps formatting and syncs style to MCP</li>
+            <li data-i18n="price.t2F1">Connect to https://dislop.com/mcp with OAuth or an API key. Each request can include up to 12,000 characters.</li>
+            <li data-i18n="price.t2F2">Cloud review costs 1 credit. It flags filler and suggests edits.</li>
+            <li data-i18n="price.t2F3">A rewrite costs 2 credits and includes a check for changes to numbers and qualifiers.</li>
+            <li data-i18n="price.t2F4">Rewriting Word or PowerPoint files preserves the layout. Document rewrites and style tools cost 2–3 credits. Remote MCP can use your saved style.</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
             <a href="#cloud-token-box" class="btn-primary" style="min-height:32px;padding:6px 14px;font-size:0.82rem;" data-i18n="price.t2Cta">Sign in below ↓</a>
@@ -771,7 +783,7 @@
             <h3 data-i18n="price.t3Name">Pro · Credit Packs · Team</h3>
             <span class="pricing-amount" id="pricing-t3-amount" data-i18n="price.t3Price">$12/mo · Waitlist</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t3Sub">Paid plans are on the waitlist. Leave your email to hear when they open.</p>
+          <p class="pricing-sub" data-i18n="price.t3Sub">If a plan is on the waitlist, leave your email and we’ll let you know when it opens.</p>
           <ul class="pricing-list">
             <li data-i18n="price.t3F1">Pro ($12/mo or $108/yr): 1,500 credits/mo (up to 50,000 chars/call) + 20 cloud voice cards</li>
             <li data-i18n="price.t3F2">PAYGO Pack ($10 / 800 credits): one-time purchase, never expires, unlocks 50,000 chars/call</li>
@@ -786,10 +798,8 @@
 
       <div class="cloud-forms-grid">
         <div class="cloud-form-pane" id="cloud-token-box">
-          <h3 class="sub-heading" style="margin:0 0 6px;" data-i18n="cloud.tokenTitle">Sign in for 30 free credits/mo &amp; Remote MCP</h3>
-          <p class="cloud-form-desc" data-i18n="cloud.tokenDesc">
-            Sign in with Google, GitHub, or a 6-digit email code—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).
-          </p>
+          <h3 class="sub-heading" style="margin:0 0 6px;" data-i18n="cloud.tokenTitle">Sign in for 30 free credits a month</h3>
+          <p class="cloud-form-desc" data-i18n="cloud.tokenDesc">Enter the 6-digit code we email you, or use GitHub or Google. No password or card required. Sign in to review or rewrite Word and PowerPoint files, manage MCP keys and save your writing style.</p>
           <div id="cloud-account-status" class="cloud-status-bar" hidden></div>
           <div id="cloud-auth-panel">
             <div id="cloud-google-row" class="cloud-alt-row cloud-alt-row-top" hidden>
@@ -821,9 +831,7 @@
 
         <div class="cloud-form-pane" id="cloud-waitlist-box">
           <h3 class="sub-heading" id="cloud-wl-heading" style="margin:0 0 6px;" data-i18n="cloud.wlTitle">Join Pro / Credit Pack / Team waitlist</h3>
-          <p class="cloud-form-desc" id="cloud-wl-desc" data-i18n="cloud.wlDesc">
-            Self-serve billing isn't live yet. Leave your email and preferred plan, and we'll notify you when it opens.
-          </p>
+          <p class="cloud-form-desc" id="cloud-wl-desc" data-i18n="cloud.wlDesc">Pick a plan and enter your email to get a launch notice.</p>
           <div id="cloud-self-serve-strip" class="quick-actions" style="margin-bottom:10px;" hidden></div>
           <form id="waitlist-form" class="cloud-stack-form">
             <div class="cloud-inline-form">
@@ -848,7 +856,7 @@
     <section id="awesome" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="awesome.title">Awesome Anti-Slop: checked tools, guides, and papers</h2>
+          <h2 class="section-title" data-i18n="awesome.title">Anti-slop tools and writing guides</h2>
           <p class="section-desc" data-i18n="awesome.desc">
             Start with Vale for prose or Impeccable for web design. The directory also lists writing guides, code review policies and research papers. Links last checked on 2026-11-21.
           </p>
@@ -858,10 +866,8 @@
 
       <div class="radar-split">
         <div class="radar-split-col">
-          <h3 class="sub-heading" data-i18n="awesome.ecoTitle">Filter by use case, or feed it to an agent</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);" data-i18n="awesome.ecoDesc">
-            Filter by writing, web UI, code, or research, or show only tools with automated checks. Detectors and bypass tools are kept separate at the bottom.
-          </p>
+          <h3 class="sub-heading" data-i18n="awesome.ecoTitle">Filter by task</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);" data-i18n="awesome.ecoDesc">Browse writing, web design, code and research resources. Filter for automated checks if you have a batch of files to review.</p>
 <!-- BUILD:RADAR_STATS -->
           <div class="stat-strip">
             <div class="stat-cell"><span class="stat-num">90</span><span class="stat-label" data-i18n="stat.entries">entries</span></div>
@@ -871,7 +877,7 @@
           </div>
 <!-- /BUILD:RADAR_STATS -->
           <div class="quick-actions" style="margin-top:14px;">
-            <a href="./awesome/" class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" data-i18n="awesome.browseBtn">Open the filterable list →</a>
+            <a href="./awesome/" class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" data-i18n="awesome.browseBtn">Filter tools →</a>
             <a href="https://github.com/dislop-ai/dislop/tree/main/awesome" target="_blank" rel="noopener" class="ctrl-btn sheet-btn" id="awesome-gh-link" data-i18n="awesome.ghBtn">View on GitHub</a>
             <button type="button" class="ctrl-btn sheet-btn" id="copy-awesome-share-btn" data-i18n="awesome.shareBtn">Copy list blurb</button>
             <a href="./awesome/index.json" class="ctrl-btn sheet-btn">index.json</a>
@@ -885,7 +891,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" id="guides-home-heading" data-i18n="guides.title">Editing and setup guides</h2>
-          <p class="section-desc" data-i18n="guides.desc">Start with a file you need to check. Compare the edits and see which steps you can run locally.</p>
+          <p class="section-desc" data-i18n="guides.desc">Pick a guide for the file you’re working on.</p>
         </div>
         <a href="./guides/" id="guides-home-all" data-i18n="guides.all">All guides →</a>
       </div>
@@ -893,38 +899,38 @@
       <div class="guides-index">
         <a class="guide-index-item" href="./guides/agent-cli-mcp-tutorial/" data-guide-slug="agent-cli-mcp-tutorial">
           <span class="guide-index-cat" data-i18n="guides.g4Cat">Setup &amp; CI · 4 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g4Title">How your agent edits with dislop</strong>
-          <span class="guide-index-desc" data-i18n="guides.g4Desc">See how an agent handles defects and suggestions and checks the revision. Includes CLI and GitHub Actions examples.</span>
+          <strong class="guide-index-title" data-i18n="guides.g4Title">Connect your agent to dislop</strong>
+          <span class="guide-index-desc" data-i18n="guides.g4Desc">Check a release note and see where your text goes when you use the CLI or remote MCP.</span>
         </a>
         <a class="guide-index-item" href="./guides/remove-ai-slop-writing/" data-guide-slug="remove-ai-slop-writing">
           <span class="guide-index-cat" data-i18n="guides.g1Cat">Writing &amp; Editing · 3 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g1Title">Remove AI slop from writing</strong>
-          <span class="guide-index-desc" data-i18n="guides.g1Desc">Start with the reader’s task. Keep the time limit and the retry condition.</span>
+          <strong class="guide-index-title" data-i18n="guides.g1Title">Cut the filler, keep the instructions</strong>
+          <span class="guide-index-desc" data-i18n="guides.g1Desc">Edit an export notice so readers know how long to wait and when to retry.</span>
         </a>
         <a class="guide-index-item" href="./guides/fix-ai-slop-web-ui/" data-guide-slug="fix-ai-slop-web-ui">
           <span class="guide-index-cat" data-i18n="guides.g2Cat">UI &amp; Visual Craft · 2 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g2Title">Ask an agent to clarify export times on a web page</strong>
-          <span class="guide-index-desc" data-i18n="guides.g2Desc">Keep the limit tied to the right workspaces. Ask for a verified support address.</span>
+          <strong class="guide-index-title" data-i18n="guides.g2Title">Edit a help page with your agent</strong>
+          <span class="guide-index-desc" data-i18n="guides.g2Desc">Show who might wait 12 minutes and what to do when the support address is missing.</span>
         </a>
         <a class="guide-index-item" href="./guides/deslop-pptx-docx/" data-guide-slug="deslop-pptx-docx">
           <span class="guide-index-cat" data-i18n="guides.g3Cat">Docs &amp; Decks · 4 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g3Title">Check Word, PowerPoint and PDF files locally</strong>
-          <span class="guide-index-desc" data-i18n="guides.g3Desc">Check Word paragraphs and PowerPoint tables for unfinished copy, then review the exported PDF.</span>
+          <strong class="guide-index-title" data-i18n="guides.g3Title">Check Word, PPT and PDF files locally</strong>
+          <span class="guide-index-desc" data-i18n="guides.g3Desc">Have your agent fill in the annual fee from a price list, keep the renewal terms and check the exported PDF.</span>
         </a>
         <a class="guide-index-item" href="./guides/what-is-ai-slop/" data-guide-slug="what-is-ai-slop">
           <span class="guide-index-cat" data-i18n="guides.g6Cat">Fundamentals · 3 min</span>
           <strong class="guide-index-title" data-i18n="guides.g6Title">What is AI slop?</strong>
-          <span class="guide-index-desc" data-i18n="guides.g6Desc">A travel guide leaves out the last bus time. See what that tells you about the writing.</span>
+          <span class="guide-index-desc" data-i18n="guides.g6Desc">A test report lists the number of gateways but omits the latency. See how to explain the gap.</span>
         </a>
         <a class="guide-index-item" href="./guides/linter-vs-detector-vs-skill/" data-guide-slug="linter-vs-detector-vs-skill">
           <span class="guide-index-cat" data-i18n="guides.g5Cat">Selection &amp; Benchmarks · 3 min</span>
           <strong class="guide-index-title" data-i18n="guides.g5Title">Linters, AI detectors and writing skills</strong>
-          <span class="guide-index-desc" data-i18n="guides.g5Desc">See which finding stops a release and which edit is optional.</span>
+          <span class="guide-index-desc" data-i18n="guides.g5Desc">Use one release note to compare defects with optional edits.</span>
         </a>
         <a class="guide-index-item" href="./guides/anti-slop-skill-benchmark/" data-guide-slug="anti-slop-skill-benchmark">
           <span class="guide-index-cat" data-i18n="guides.g7Cat">Benchmarks · 7 min</span>
-          <strong class="guide-index-title" data-i18n="guides.g7Title">4 anti-slop skills on 30 drafts</strong>
-          <span class="guide-index-desc" data-i18n="guides.g7Desc">Raw defects that slipped past Humanizer, stop-slop, and Humanizer-zh before gating.</span>
+          <strong class="guide-index-title" data-i18n="guides.g7Title">Four editing skills tested on 30 drafts</strong>
+          <span class="guide-index-desc" data-i18n="guides.g7Desc">See what humanizer, stop-slop, Humanizer-zh and lieflat miss, with and without dislop.</span>
         </a>
       </div>
     </section>
@@ -932,7 +938,7 @@
     <!-- Compact share band -->
     <section id="share" class="section-block band-rule" aria-labelledby="share-heading">
       <h2 class="section-title" id="share-heading" data-i18n="share.title">Share dislop with your team</h2>
-      <p class="section-desc" data-i18n="share.c1Desc">Copy a short introduction with links to the workbench and GitHub. Your draft stays out of the message.</p>
+      <p class="section-desc" data-i18n="share.c1Desc">Copy a short introduction with links to the workbench and GitHub. Your text stays out of the message.</p>
       <div class="quick-actions">
         <button type="button" class="ctrl-btn" id="copy-site-share-btn" data-i18n="share.copySiteBtn">Copy introduction</button>
         <button type="button" class="ctrl-btn sheet-btn" id="copy-cases-link-btn" data-i18n="share.copyCasesBtn">Copy cases link</button>
@@ -945,7 +951,7 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="#top"><img src="./assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span data-i18n="footer.selfAudit">The browser and CLI use different rules. Review edits against the original.</span>
+        <span data-i18n="footer.selfAudit">The browser and CLI use different rules. Check edits against the original.</span>
         <span data-i18n="footer.agentHint">For agents, start at <a href="./llms.txt">/llms.txt</a>.</span>
       </div>
       <nav class="colophon-groups" aria-label="Footer">
@@ -955,6 +961,7 @@
           <a href="./rules/" id="footer-rules-link" data-i18n="footer.rules">All rules</a>
           <a href="./awesome/" data-i18n="footer.awesome">Awesome list</a>
           <a href="./llms.txt">llms.txt</a>
+          <a href="/cases/dogfood-audit.md">Site review</a>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title" data-i18n="footer.gProject">Project</span>

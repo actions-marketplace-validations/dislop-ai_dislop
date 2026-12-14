@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>dislop – 对外材料的 AI 味检查工具</title>
-  <meta name="description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。你的 Agent 会根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
+  <meta name="description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dislop">
   <meta property="og:url" content="https://dislop.com/zh/">
   <meta property="og:title" content="dislop – 对外材料的 AI 味检查工具">
-  <meta property="og:description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。你的 Agent 会根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
+  <meta property="og:description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。">
   <meta property="og:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <meta name="twitter:site" content="@dislop_ai">
   <meta name="twitter:creator" content="@dislop_ai">
   <meta name="twitter:title" content="dislop – 对外材料的 AI 味检查工具">
-  <meta name="twitter:description" content="发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。你的 Agent 会根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。">
+  <meta name="twitter:description" content="发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。">
   <meta name="twitter:image" content="https://dislop.com/assets/og-card-zh.png?v=20261213a">
   <meta name="msvalidate.01" content="98E6B00BCC69ADFB1682F3437E8C6F87">
   <link rel="canonical" href="https://dislop.com/zh/">
@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="../styles.css?v=20261213e">
-  <script type="module" src="../app.js?v=20261214a"></script>
+  <script type="module" src="../app.js?v=20261214b"></script>
   <script src="../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Resource Index">
@@ -86,7 +86,7 @@
       "codeRepository": "https://github.com/dislop-ai/dislop",
       "softwareHelp": "https://dislop.com/zh/guides/agent-cli-mcp-tutorial/",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "description": "发布前用 dislop 给邮件、报告、PPT 和网页去 AI 味。你的 Agent 会根据检查结果自行修改，结合上下文采纳建议，再对照原稿复查。浏览器本地免费检查，无需登录或上传。",
+      "description": "发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。",
       "featureList": [
         "检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符",
         "你的 Agent 调用 dislop 检查原稿，修复硬伤，按上下文取舍建议",
@@ -126,8 +126,8 @@
 
       <nav class="nav-links" aria-label="主导航">
         <a href="#workbench" data-i18n="nav.workbench">工作台</a>
-        <a href="#surfaces" data-i18n="nav.surfaces">接入</a>
-        <a href="#cases" data-i18n="nav.cases">案例</a>
+        <a href="#surfaces" data-i18n="nav.surfaces">接入指南</a>
+        <a href="#cases" data-i18n="nav.cases">改稿案例</a>
         <a href="./guides/" id="nav-guides-link" data-i18n="nav.guides">指南</a>
         <a href="#rules" data-i18n="nav.rules">规则</a>
         <a href="./awesome/" data-i18n="nav.awesome">工具清单</a>
@@ -157,13 +157,13 @@
             </div>
             <!-- dislop-quote-end -->
             <h1 class="lead-heading" data-i18n="lead.title">发布前先去 AI 味</h1>
-            <p class="lead-sub" data-i18n="lead.sub">找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据 dislop 的检查结果和建议自行修改。本地免费，无需登录或上传。</p>
+            <p class="lead-sub" data-i18n="lead.sub">dislop 标出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。本地检查免费，无需登录或上传。</p>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">检查我的文字</a>
+            <a href="#workbench" id="hero-draft" class="btn-primary" data-i18n="lead.cta">检查我的材料</a>
             <button type="button" class="ctrl-btn" id="hero-file" data-i18n="wb.openFile">打开文件</button>
-            <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">接入指南</a>
+            <a href="#surfaces" class="hero-setup" data-i18n="lead.installBtn">接入 Agent</a>
           </div>
         </div>
 
@@ -182,13 +182,13 @@
               <div class="hero-slip-body" id="hero-proof-slip" role="tabpanel" aria-labelledby="hp-tab-bad" tabindex="0">
                 <!-- dislop-quote-start -->
                 <div class="hero-proof-stage" id="hero-proof-stage" aria-live="polite">
-                  <span class="mark-span mark-error">好的，以下是通知：</span><span class="mark-span mark-warn">值得注意的是，</span>商品改价和上下架的操作会在 30 秒内生效。类目调整仍在夜间更新。客服电话：<span class="mark-span mark-error">【待补充】</span>。
+                  <span class="mark-span mark-error">当然可以！以下是修改后的通知：</span><span class="mark-span mark-warn">值得注意的是，</span>商品改价和上下架会在 30 秒内生效。类目调整仍在夜间更新。客服电话：<span class="mark-span mark-error">【待补充】</span>。
                 </div>
                 <!-- dislop-quote-end -->
                 <div id="hero-proof-feedback">
-                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>修改建议　</strong>从生效时间写起，保留 30 秒的上限和夜间更新的例外。</span></li><li><span class="hero-note-dot is-error"></span><span><strong>待确认　</strong>客服电话没填。先向客服团队核实号码。</span></li></ul>
+                  <ul class="hero-proof-notes"><li><span class="hero-note-dot is-warn"></span><span><strong>修改建议　</strong>删掉开场白。类目调整单独写，免得读者以为它也在 30 秒内生效。</span></li><li><span class="hero-note-dot is-error"></span><span><strong>待确认　</strong>发布前向客服团队核实电话号码。</span></li></ul>
                 </div>
-                <noscript><p class="hero-proof-verdict"><strong>改后</strong> 商品改价和上下架会在 30 秒内生效。调整类目仍要等到夜间。</p></noscript>
+                <noscript><p class="hero-proof-verdict"><strong>改后</strong> 商品改价、上架和下架都在 30 秒内生效。类目调整仍在夜间更新。</p></noscript>
               </div>
             </div>
 
@@ -268,7 +268,7 @@
             <div class="galley-footer-meta">
               <span id="wb-doc-file"></span>
               <span id="wb-doc-stats"></span>
-              <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">离开前请复制改好的正文。</span>
+              <span id="wb-edit-hint" class="wb-footer-hint" hidden data-i18n="wb.editHint">离开页面前，记得复制改好的文字。</span>
             </div>
             <div class="wb-utility-group">
               <button type="button" id="btn-copy-draft" class="ctrl-btn sheet-btn" data-i18n="wb.copyDraft">复制正文</button>
@@ -333,12 +333,12 @@
           </details>
 
           <div class="wb-next-step ai-assist-bar" id="ai-assist-bar">
-            <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">复制给 Agent 的修改要求</button>
-            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>仅复制文件名、问题位置和改法，不含正文。可粘贴给能查看原稿的 Agent。</p>
+            <button type="button" id="btn-copy-agent-brief" class="btn-primary wb-agent-cta" aria-describedby="wb-brief-help" data-i18n="wb.copyAgentBrief">复制修改建议</button>
+            <p id="wb-brief-help" class="wb-brief-help" data-i18n="wb.briefHelp" hidden>只复制文件名、问题位置和改法，不含正文。你的 Agent 需要能读到原稿。</p>
 
             <details class="wb-optional">
               <summary>云端审校与个人文风</summary>
-              <span id="wb-cloud-privacy" class="wb-cloud-privacy" data-i18n="wb.cloudPrivacy">云端审校和改写会经 dislop.com 把稿件发给 Google Gemini。云端提取文风会发送你粘贴的样文。</span>
+              <span id="wb-cloud-privacy" class="wb-cloud-privacy" data-i18n="wb.cloudPrivacy">云端审校和改写会经 dislop.com 把原文发给 Google Gemini。云端提取文风会发送你粘贴的样文。</span>
               <div class="ai-assist-actions">
                 <button type="button" id="btn-ai-review" class="ctrl-btn" data-i18n="ai.reviewBtn">云端审校（1 额度）</button>
                 <button type="button" id="btn-ai-deslop" class="ctrl-btn" data-i18n="ai.deslopBtn">云端改写（2 额度）</button>
@@ -354,11 +354,11 @@
                   <span id="voice-active-badge" class="voice-active-badge" hidden></span>
                 </summary>
                 <div class="voice-drawer-body">
-                  <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">贴入 1–3 段你自己写过的干净文字（用空行隔开）。本地统计不联网；保存后的文风会在点「云端改写」时自动套用。</p>
+                  <p class="voice-drawer-desc" data-i18n="voice.drawerDesc">粘贴 1–3 段你写过的文字，段落之间空一行。本地统计不会上传样文。保存文风后，云端改写会沿用它。</p>
                   <textarea id="voice-samples-input" class="voice-textarea" rows="3" placeholder="贴入 1–3 段你自己写的干净文字，段与段之间空一行…" aria-label="个人写作样本"></textarea>
                   <div class="quick-actions" style="margin-top:8px;">
-                    <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">本地统计文风（0 额度）</button>
-                    <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">云端提炼文风（2 额度）</button>
+                    <button type="button" id="btn-voice-offline" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.offlineBtn">本地分析文风（免费）</button>
+                    <button type="button" id="btn-voice-extract" class="ctrl-btn ctrl-btn-sm sheet-btn" data-i18n="voice.extractBtn">云端提取文风（2 额度）</button>
                     <button type="button" id="btn-voice-clear" class="ctrl-btn ctrl-btn-sm sheet-btn" hidden data-i18n="voice.clearBtn">清除已保存文风</button>
                   </div>
                   <div id="voice-output-box" class="cloud-output-box" hidden></div>
@@ -366,7 +366,7 @@
               </details>
 
               <div class="ai-assist-meta">
-                <span id="ai-quota-label" data-i18n="ai.anonHint">云端按钮需免费登录（每月 30 额度，与远程 MCP 通用）。</span>
+                <span id="ai-quota-label" data-i18n="ai.anonHint">登录后每月有 30 个免费额度，工作台和远程 MCP 共用。</span>
                 <div class="wb-meta-links">
                   <button type="button" id="ai-token-link" class="wb-link-btn" data-i18n="ai.claimLink">登录 / 绑定密钥</button>
                   <a href="#cloud-waitlist-box" id="ai-upgrade-link" class="wb-link-btn" hidden data-i18n="ai.lowCreditLink">额度偏低 · 预约扩容 ↓</a>
@@ -383,28 +383,28 @@
     <section id="surfaces" class="section-block band-rule" aria-labelledby="surfaces-heading">
       <div class="surfaces-split">
         <div class="surfaces-intro">
-          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">接入 dislop</h2>
-          <p class="section-desc" data-i18n="surf.desc">保密稿请在 Agent 之外的终端用本机已安装的命令行工具检查。</p>
+          <h2 class="section-title" id="surfaces-heading" data-i18n="surf.title">让你的 Agent 用上 dislop</h2>
+          <p class="section-desc" data-i18n="surf.desc">如果原文只能留在本机，可以在终端里单独运行已安装的 dislop。</p>
           <ol class="setup-ledger">
             <li>
-              <h3 data-i18n="surf.w2Title">用命令行检查文件</h3>
-              <p data-i18n="surf.w2Desc">用 Node.js 20 或更高版本试跑示例。npx 首次运行可能下载软件包。检查自己的文件时，把命令里的 draft.md 换成文件名，--no-llm 只运行本地规则。</p>
+              <h3 data-i18n="surf.w2Title">在终端试跑示例</h3>
+              <p data-i18n="surf.w2Desc">需要 Node.js 20 或更高版本。首次运行 npx 可能会下载 dislop。检查自己的文件时，把“命令行”里的 draft.md 换成文件路径。--no-llm 只运行本地规则。</p>
               <div class="setup-example">
                 <code id="hero-demo">npx --yes dislop demo --doc-lang zh</code>
                 <button type="button" class="ctrl-btn ctrl-btn-sm" data-copy-target="hero-demo" data-i18n="btn.copy">复制</button>
               </div>
             </li>
             <li>
-              <h3 data-i18n="surf.w1Title">让你的 Agent 检查并修改</h3>
-              <p data-i18n="surf.w1Desc">接入后，你的 Agent 会调用 dislop 检查原稿，先修硬伤，再按语境取舍建议，最后复查改稿。即使用本地 MCP，Agent 也可能把工具输出发给模型。</p>
+              <h3 data-i18n="surf.w1Title">让 Agent 改一份副本</h3>
+              <p data-i18n="surf.w1Desc">告诉 Agent 要改哪个文件、给谁看。用“改稿提示词”让它按检查建议修改副本，再核对数字和例外。即使用本地 MCP，Agent 也可能把工具输出发给模型。</p>
             </li>
             <li>
-              <h3 data-i18n="surf.w3Title">云端 MCP</h3>
-              <p data-i18n="surf.w3Desc">远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。规则检查无需登录。登录后每月有 30 个免费额度，可用于审校和改写。</p>
+              <h3 data-i18n="surf.w3Title">用远程 MCP 接入</h3>
+              <p data-i18n="surf.w3Desc">把远程 MCP 地址填入 Agent 的设置。规则检查免登录，文字会发到 dislop.com。登录后每月有 30 个免费额度，可用于云端审校和改写。</p>
               <span class="setup-ledger-url">https://dislop.com/mcp</span>
             </li>
           </ol>
-          <a href="./guides/agent-cli-mcp-tutorial/" class="surfaces-more" data-i18n="surf.readTools">本地检查与 GitHub Actions 教程 →</a>
+          <a href="./guides/agent-cli-mcp-tutorial/" class="surfaces-more" data-i18n="surf.readTools">查看命令行和 MCP 接入教程 →</a>
         </div>
 
         <!-- Copyable snippets on the charcoal ink terminal -->
@@ -416,7 +416,7 @@
               <button type="button" id="tab-ci" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="ci">GitHub Actions</button>
               <button type="button" id="tab-skill" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="skill">Skill</button>
               <button type="button" id="tab-plugin" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="plugin" data-i18n="snip.plugin">插件</button>
-              <button type="button" id="tab-cloud" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="cloud" data-i18n="snip.cloud">云端 MCP</button>
+              <button type="button" id="tab-cloud" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="cloud" data-i18n="snip.cloud">远程 MCP</button>
               <button type="button" id="tab-config" role="tab" aria-selected="false" aria-controls="snippet-panel" tabindex="-1" class="ctrl-btn" data-snippet="config">.dislop.json</button>
             </div>
             <button type="button" id="copy-snippet-btn" class="ctrl-btn ctrl-btn-sm is-ink-primary" data-i18n="btn.copy">复制</button>
@@ -530,38 +530,50 @@
     <section id="cases" class="section-block band-rule" aria-labelledby="cases-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">Agent 怎么改</h2>
-          <p class="section-desc" data-i18n="cases.desc">每份材料都有要说清的事。改发版说明要留住测量结果，写帮助页要说清时限适用于谁。</p>
+          <h2 class="section-title" id="cases-heading" data-i18n="cases.title">你的 Agent 会怎么改</h2>
+          <p class="section-desc" data-i18n="cases.desc">在工作台查看 dislop 的建议，再对照改稿看看你的 Agent 保留了哪些细节。</p>
         </div>
-        <a href="../cases/copy-contrasts.md" data-i18n="cases.readAll">更多对照案例（.md）→</a>
+        <a href="../cases/copy-contrasts.md" data-i18n="cases.readAll">更多改稿案例 →</a>
       </div>
 
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
-        <article class="case-card">
+      <article class="case-card">
         <span class="case-kicker">发版说明</span>
-        <h3 class="case-title">保留吞吐量和延迟的具体数字</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">改前</span>好的，以下是发版说明：值得注意的是，Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。</div><div class="case-step is-good"><span class="case-step-label">改后</span>Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。</div><p class="case-note">把吞吐量和延迟分成两句。保留每秒的单位和 P99，读者才能比较前后的数值。</p></div>
+        <h3 class="case-title">删掉 AI 导语，留下实测数据</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>好的，以下是发版说明：Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。</div>
+          <div class="case-step is-good"><span class="case-step-label">改后</span>Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。</div>
+          <p class="case-note">把两项指标分开写。吞吐量要写清每秒多少笔，延迟要保留 P99。</p>
+        </div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">在工作台打开 ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">复制案例</button>
         </div>
       </article>
+      <article class="case-card">
+        <span class="case-kicker">客服周报</span>
+        <h3 class="case-title">超时工单少了，原因还没查明</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。
 
-        <article class="case-card">
-        <span class="case-kicker">本站首页</span>
-        <h3 class="case-title">说明检查后怎么改</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">改前</span>把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。</div><div class="case-step is-good"><span class="case-step-label">改后</span>发布前先去 AI 味。找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据 dislop 的检查结果和建议自行修改。本地免费，无需登录或上传。</div><p class="case-note">说明你的 Agent 如何根据检查结果和建议改稿，也写清本地检查时文件留在哪里。</p></div>
+上周有 42 条工单超时，本周有 7 条。</div>
+          <div class="case-step is-good"><span class="case-step-label">改后</span>超时工单从上周的 42 条降到本周的 7 条。客服团队周一开始用分流表。</div>
+          <p class="case-note">只看两周的数字，还无法判断是不是分流表起了作用。</p>
+        </div>
         <div class="case-actions">
-          <a href="/cases/dogfood-audit.md" class="ctrl-btn ctrl-btn-sm">看本站自查记录 →</a>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="autopsy">复制案例</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="weekly">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="weekly">复制案例</button>
         </div>
       </article>
-
-        <article class="case-card">
+      <article class="case-card">
         <span class="case-kicker">网页帮助</span>
-        <h3 class="case-title">说清 12 分钟适用于谁</h3>
-        <div class="case-body"><div class="case-step is-bad"><span class="case-step-label">改前</span>值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。支持邮箱：【待补充】</div><div class="case-step is-good"><span class="case-step-label">改后</span>工作区超过 500,000 行时，导出最多需要 12 分钟。</div><p class="case-note">保留超过 500,000 行的条件。支持邮箱没有出处，发布前单独向支持团队核实。</p></div>
+        <h3 class="case-title">把等待时间的适用条件写在前面</h3>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>值得一提的是，导出 CSV 最多需要 12 分钟，适用于超过 500,000 行的工作区。 支持邮箱：【待补充】</div>
+          <div class="case-step is-good"><span class="case-step-label">改后</span>如果工作区超过 500,000 行，导出 CSV 最多需要 12 分钟。</div>
+          <p class="case-note">超过 500,000 行才适用这个上限。发布前还要向支持团队核实邮箱。</p>
+        </div>
         <div class="case-actions">
           <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">在工作台打开 ↑</button>
           <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">复制案例</button>
@@ -575,15 +587,15 @@
     <section id="demos" class="section-block band-rule" aria-labelledby="demos-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">看一份说明怎么改、怎么核对</h2>
-          <p class="section-desc" data-i18n="demos.desc">看工作台怎样标出问题，再看命令行怎样发现改错的数字。</p>
+          <h2 class="section-title" id="demos-heading" data-i18n="demos.title">改完再查一遍</h2>
+          <p class="section-desc" data-i18n="demos.desc">看工作台怎样标出套话，再用 dislop verify 核对改稿里的数字。</p>
         </div>
       </div>
 
       <div class="demo-stage" data-demo-stage>
         <div class="demo-stage-rail" role="tablist" aria-label="选择演示场景" hidden>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">查看检查结果</span></button>
-          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">核对改稿</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-workbench-live" aria-selected="true" aria-controls="demo-card-workbench-live" data-demo-select="workbench-live"><span data-i18n="demos.tab2">核对导出时间</span></button>
+          <button type="button" class="demo-tab" role="tab" id="demo-tab-fix-verify" aria-selected="false" aria-controls="demo-card-fix-verify" tabindex="-1" data-demo-select="fix-verify"><span data-i18n="demos.tab3">核对重试次数</span></button>
         </div>
 
         <div class="demos-grid">
@@ -591,14 +603,14 @@
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="1140" height="640" aria-labelledby="caption-workbench-live"
               poster="../assets/demos/workbench-live-zh-v3-poster.png?v=20261212w" src="../assets/demos/workbench-live-zh-v3.mp4?v=20261212w">
-              <a href="../assets/demos/workbench-live-zh-v3.mp4?v=20261212w">12 分钟是上限</a>
+              <a href="../assets/demos/workbench-live-zh-v3.mp4?v=20261212w">别把上限写成平均用时</a>
             </video>
           </div>
           <div class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">12 分钟是上限</strong>
+              <strong class="demo-cap-title" id="caption-workbench-live" data-i18n="demos.c2Title">别把上限写成平均用时</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c2Desc">只有工作区超过 500,000 行才适用这个上限。原稿没给平均用时，需要另行核实。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c2Desc">工作区超过 500,000 行时，导出可能要等 12 分钟，也可能更快。原文没有给出平均用时。</span>
           </div>
         </div>
 
@@ -606,14 +618,14 @@
           <div class="demo-media">
             <video controls playsinline muted preload="none" width="960" height="500" aria-labelledby="caption-fix-verify"
               data-poster="../assets/demos/fix-verify-zh-v3-poster.png" src="../assets/demos/fix-verify-zh-v3.mp4">
-              <a href="../assets/demos/fix-verify-zh-v3.mp4">核对重试上限和等待时间</a>
+              <a href="../assets/demos/fix-verify-zh-v3.mp4">重试上限从 8 次误改成了 3 次</a>
             </video>
           </div>
           <div class="demo-caption">
             <div class="demo-cap-head">
-              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">核对重试上限和等待时间</strong>
+              <strong class="demo-cap-title" id="caption-fix-verify" data-i18n="demos.c3Title">重试上限从 8 次误改成了 3 次</strong>
             </div>
-            <span class="demo-cap-desc" data-i18n="demos.c3Desc">一版改稿把重试上限从 8 次写成了 3 次，还漏了 42 ms 的中位等待时间。dislop verify 标出了两处变化。</span>
+            <span class="demo-cap-desc" data-i18n="demos.c3Desc">改稿还漏了 42 ms 的中位等待时间。dislop verify 把这两处变化都标了出来。</span>
           </div>
         </div>
         </div>
@@ -658,16 +670,16 @@
     <section id="rules" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="rules.title">浏览工作台规则</h2>
-          <p class="section-desc" data-i18n="rules.desc">按文件类型筛选，看看每条规则对应的改前和改后示例。</p>
+          <h2 class="section-title" data-i18n="rules.title">dislop 会标出什么</h2>
+          <p class="section-desc" data-i18n="rules.desc">按文件类型筛选，对照原句和改稿看规则怎么用。</p>
         </div>
-        <a href="./rules/" data-i18n="rules.readCases">浏览规则目录 →</a>
+        <a href="./rules/" data-i18n="rules.readCases">查看全部规则 →</a>
       </div>
 
       <details class="agent-fold" id="rules-fold" style="margin-top:0;">
         <summary>
           <span>
-            <span data-i18n="rules.foldTitle">展开查看内置规则明细与在线筛选</span>
+            <span data-i18n="rules.foldTitle">按场景查规则</span>
             <span class="agent-fold-sub" id="rules-count" aria-live="polite">已按当前语言过滤</span>
           </span>
         </summary>
@@ -725,8 +737,8 @@
     <section id="pricing" class="section-block band-rule" aria-labelledby="pricing-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">本地检查免费，云端功能怎么收费</h2>
-          <p class="section-desc" data-i18n="price.desc">本地规则可离线运行。远程 MCP 的规则检查免登录，会把文本发到服务器。使用云端审校和改写需登录，每月有 30 个免费额度。</p>
+          <h2 class="section-title" id="pricing-heading" data-i18n="price.title">本地检查和云端服务怎么收费</h2>
+          <p class="section-desc" data-i18n="price.desc">本地规则可以离线运行。远程 MCP 的规则检查也免费，会把文字发到 dislop.com。云端审校和改写按次扣额度。</p>
         </div>
         <a href="./guides/anti-slop-skill-benchmark/" id="pricing-bench-link" data-i18n="price.benchLink">看 30 样本实测对比 →</a>
       </div>
@@ -737,29 +749,29 @@
             <h3 data-i18n="price.t1Name">本地检查</h3>
             <span class="pricing-amount" data-i18n="price.t1Price">$0 · 永久免费</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t1Sub">在工作台粘贴文字或打开文件即可检查，无需登录，不消耗云端额度。</p>
+          <p class="pricing-sub" data-i18n="price.t1Sub">直接粘贴文字或打开文件。无需登录，不用云端额度。</p>
           <ul class="pricing-list">
-            <li data-i18n="price.t1F1">命令行、SDK、本地 stdio MCP 和纯文档 Skill 按 Apache-2.0 协议开源</li>
+            <li data-i18n="price.t1F1">命令行工具（CLI）、SDK、本地 MCP 服务和 Skill 均按 Apache-2.0 协议开源。</li>
             <li data-i18n="price.t1F2">命令行内置 17 套规则包，可在本机检查文稿、网页、图片、Word、PPT 和 PDF。</li>
-            <li data-i18n="price.t1F3">可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。</li>
-            <li data-i18n="price.t1F4">本地规则可以离线运行。选择远程模型时，文本会发给相应服务。</li>
+            <li data-i18n="price.t1F3">用 dislop verify 核对改稿，也可以在 CI 里自动检查文件。</li>
+            <li data-i18n="price.t1F4">选择远程模型时，文字会发送给对应的服务。</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
-            <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">安装 Skill / CLI ↑</a>
+            <a href="#surfaces" class="ctrl-btn" data-i18n="price.t1Cta">查看接入方式 ↑</a>
           </div>
         </div>
 
         <div class="pricing-col is-featured">
           <div class="pricing-head">
-            <h3 data-i18n="price.t2Name">云端免费版（远程 MCP）</h3>
+            <h3 data-i18n="price.t2Name">云端免费额度</h3>
             <span class="pricing-amount" data-i18n="price.t2Price">$0 · 30 额度 / 月</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t2Sub">用邮箱验证码、GitHub 或 Google 登录，无需绑卡。工作台的云端功能与远程 MCP 共用额度。</p>
+          <p class="pricing-sub" data-i18n="price.t2Sub">工作台和远程 MCP 共用额度。用邮箱验证码、GitHub 或 Google 登录即可，无需绑卡。</p>
           <ul class="pricing-list">
-            <li data-i18n="price.t2F1">直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）</li>
-            <li data-i18n="price.t2F2">云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法</li>
-            <li data-i18n="price.t2F3">云增强改写（2 额度）：自动改写后复检，核对原稿数字与限定词</li>
-            <li data-i18n="price.t2F4">Word/PPT 原排版去味与个人文风（2–3 额度）：保留样式与修订，云端文风同步给远程 MCP</li>
+            <li data-i18n="price.t2F1">连接 https://dislop.com/mcp，支持 OAuth 或 API 密钥。每次限 12,000 个字符。</li>
+            <li data-i18n="price.t2F2">云端审校每次用 1 个额度，标出套话并给出具体改法。</li>
+            <li data-i18n="price.t2F3">云端改写每次用 2 个额度，改完会核对数字和限定条件。</li>
+            <li data-i18n="price.t2F4">改写 Word 和 PPT 时会保留排版。文档改写和个人文风功能每次用 2–3 个额度。远程 MCP 也能使用保存的文风。</li>
           </ul>
           <div class="quick-actions" style="margin-top:auto;padding-top:12px;">
             <a href="#cloud-token-box" class="btn-primary" style="min-height:32px;padding:6px 14px;font-size:0.82rem;" data-i18n="price.t2Cta">下方免费登录 ↓</a>
@@ -771,7 +783,7 @@
             <h3 data-i18n="price.t3Name">Pro · 按量包 · Team</h3>
             <span class="pricing-amount" id="pricing-t3-amount" data-i18n="price.t3Price">$12/月 · 开放预约</span>
           </div>
-          <p class="pricing-sub" data-i18n="price.t3Sub">付费方案暂未开放购买。可以留下邮箱，开放时接收通知。</p>
+          <p class="pricing-sub" data-i18n="price.t3Sub">尚未开放购买的方案可以先预约。开放时我们会发邮件通知你。</p>
           <ul class="pricing-list">
             <li data-i18n="price.t3F1">Pro（$12/月 或 $108/年）：1,500 额度/月（单次最长 50,000 字）+ 20 份云端文风</li>
             <li data-i18n="price.t3F2">按量额度包（$10 / 800 额度）：一次买断不过期，解锁单次 50,000 字上限</li>
@@ -786,8 +798,8 @@
 
       <div class="cloud-forms-grid">
         <div class="cloud-form-pane" id="cloud-token-box">
-          <h3 class="sub-heading" style="margin:0 0 6px;" data-i18n="cloud.tokenTitle">登录领取每月 30 免费额度 · 管理远程 MCP</h3>
-          <p class="cloud-form-desc" data-i18n="cloud.tokenDesc">支持邮箱 6 位验证码、GitHub 或 Google 登录，免密码免绑卡。登录后可在工作台审校与改写 Word/PPT，并管理订阅额度、MCP 密钥、已连应用与云端文风（不存草稿，详见底部隐私说明）。</p>
+          <h3 class="sub-heading" style="margin:0 0 6px;" data-i18n="cloud.tokenTitle">登录后每月免费用 30 个额度</h3>
+          <p class="cloud-form-desc" data-i18n="cloud.tokenDesc">用邮箱收到的 6 位验证码登录，或选择 GitHub、Google。无需密码或银行卡。登录后可审校和改写 Word、PPT，管理额度、MCP 密钥和个人文风。</p>
           <div id="cloud-account-status" class="cloud-status-bar" hidden></div>
           <div id="cloud-auth-panel">
             <form id="free-token-form" class="cloud-stack-form">
@@ -819,7 +831,7 @@
 
         <div class="cloud-form-pane" id="cloud-waitlist-box">
           <h3 class="sub-heading" id="cloud-wl-heading" style="margin:0 0 6px;" data-i18n="cloud.wlTitle">预约 Pro / 按量包 / Team</h3>
-          <p class="cloud-form-desc" id="cloud-wl-desc" data-i18n="cloud.wlDesc">自助支付还没上线。留下邮箱和想用的方案，上线后通知你。</p>
+          <p class="cloud-form-desc" id="cloud-wl-desc" data-i18n="cloud.wlDesc">选好方案并留下邮箱，开放购买时我们会通知你。</p>
           <div id="cloud-self-serve-strip" class="quick-actions" style="margin-bottom:10px;" hidden></div>
           <form id="waitlist-form" class="cloud-stack-form">
             <div class="cloud-inline-form">
@@ -844,7 +856,7 @@
     <section id="awesome" class="section-block band-rule">
       <div class="section-header">
         <div>
-          <h2 class="section-title" data-i18n="awesome.title">去 AI 味工具清单：核验过的工具、规范与论文</h2>
+          <h2 class="section-title" data-i18n="awesome.title">去 AI 味工具和写作参考</h2>
           <p class="section-desc" data-i18n="awesome.desc">查文稿可以从 Vale 开始，查网页设计可以看 Impeccable。清单也收录中英文写作规范、代码评审规则和研究论文。链接上次核对于 2026-11-21。</p>
         </div>
         <a href="./awesome/" data-i18n="awesome.openFull">打开完整清单 →</a>
@@ -852,8 +864,8 @@
 
       <div class="radar-split">
         <div class="radar-split-col">
-          <h3 class="sub-heading" data-i18n="awesome.ecoTitle">按用途筛选，也可以直接给 Agent 读</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);" data-i18n="awesome.ecoDesc">按写作、网页、代码、研究分类筛选，或者只看能本地自动检查的工具。AI 检测器和规避工具单独放在最下面做对照。</p>
+          <h3 class="sub-heading" data-i18n="awesome.ecoTitle">按用途筛选</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-2);" data-i18n="awesome.ecoDesc">按写作、网页、代码或研究筛选。想在本机批量检查，可以只看支持自动检查的工具。</p>
 <!-- BUILD:RADAR_STATS -->
           <div class="stat-strip">
             <div class="stat-cell"><span class="stat-num">90</span><span class="stat-label" data-i18n="stat.entries">条资料</span></div>
@@ -863,7 +875,7 @@
           </div>
 <!-- /BUILD:RADAR_STATS -->
           <div class="quick-actions" style="margin-top:14px;">
-            <a href="./awesome/" class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" data-i18n="awesome.browseBtn">打开在线筛选 →</a>
+            <a href="./awesome/" class="btn-primary" style="min-height:32px;padding:6px 12px;font-size:0.8rem;" data-i18n="awesome.browseBtn">筛选工具 →</a>
             <a href="https://github.com/dislop-ai/dislop/blob/main/awesome/README.zh-CN.md" target="_blank" rel="noopener" class="ctrl-btn sheet-btn" id="awesome-gh-link" data-i18n="awesome.ghBtn">GitHub 中文版</a>
             <button type="button" class="ctrl-btn sheet-btn" id="copy-awesome-share-btn" data-i18n="awesome.shareBtn">复制清单推荐语</button>
             <a href="../awesome/index.json" class="ctrl-btn sheet-btn">index.json</a>
@@ -877,7 +889,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title" id="guides-home-heading" data-i18n="guides.title">改稿与接入指南</h2>
-          <p class="section-desc" data-i18n="guides.desc">从一份具体的文件开始。对照修改前后的内容，看看哪些步骤能在本机完成。</p>
+          <p class="section-desc" data-i18n="guides.desc">选一篇和手头材料相关的指南，跟着示例改一遍。</p>
         </div>
         <a href="./guides/" id="guides-home-all" data-i18n="guides.all">全部指南 →</a>
       </div>
@@ -885,46 +897,46 @@
       <div class="guides-index">
         <a class="guide-index-item" href="./guides/agent-cli-mcp-tutorial/" data-guide-slug="agent-cli-mcp-tutorial">
           <span class="guide-index-cat" data-i18n="guides.g4Cat">工程接入 · 4 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g4Title">让 Agent 用 dislop 改稿</strong>
-          <span class="guide-index-desc" data-i18n="guides.g4Desc">看 Agent 如何处理硬伤和建议，复查改稿。附命令行和 GitHub Actions 示例。</span>
+          <strong class="guide-index-title" data-i18n="guides.g4Title">给 Agent 接入 dislop</strong>
+          <span class="guide-index-desc" data-i18n="guides.g4Desc">先试查一份发版说明，了解哪些操作会把原文发到远程服务器。</span>
         </a>
         <a class="guide-index-item" href="./guides/remove-ai-slop-writing/" data-guide-slug="remove-ai-slop-writing">
           <span class="guide-index-cat" data-i18n="guides.g1Cat">写作与改稿 · 3 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g1Title">中文写作怎么去 AI 味</strong>
-          <span class="guide-index-desc" data-i18n="guides.g1Desc">先写读者要做的事，保留导出时间上限和重试条件。</span>
+          <strong class="guide-index-title" data-i18n="guides.g1Title">去掉开场套话，保留操作条件</strong>
+          <span class="guide-index-desc" data-i18n="guides.g1Desc">改一条导出说明，写清等待时间的上限和重试条件。</span>
         </a>
         <a class="guide-index-item" href="./guides/fix-ai-slop-web-ui/" data-guide-slug="fix-ai-slop-web-ui">
           <span class="guide-index-cat" data-i18n="guides.g2Cat">前端与视觉 · 2 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g2Title">让 Agent 改好网页上的导出说明</strong>
-          <span class="guide-index-desc" data-i18n="guides.g2Desc">写清哪些用户可能要等 12 分钟。发布前先核实支持邮箱。</span>
+          <strong class="guide-index-title" data-i18n="guides.g2Title">让 Agent 改写网页帮助</strong>
+          <span class="guide-index-desc" data-i18n="guides.g2Desc">写清谁可能要等 12 分钟。遇到空着的支持邮箱，先向团队核实。</span>
         </a>
         <a class="guide-index-item" href="./guides/deslop-pptx-docx/" data-guide-slug="deslop-pptx-docx">
           <span class="guide-index-cat" data-i18n="guides.g3Cat">办公文档与演示 · 4 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g3Title">在本机检查 Word、PPT 和 PDF 文件</strong>
-          <span class="guide-index-desc" data-i18n="guides.g3Desc">在 Word 正文和 PPT 表格里找占位符，核对导出的 PDF。</span>
+          <strong class="guide-index-title" data-i18n="guides.g3Title">在本机检查 Word、PPT 和 PDF</strong>
+          <span class="guide-index-desc" data-i18n="guides.g3Desc">让 Agent 按价目表补全年费、保留续费条件，再核对导出的 PDF。</span>
         </a>
         <a class="guide-index-item" href="./guides/what-is-ai-slop/" data-guide-slug="what-is-ai-slop">
           <span class="guide-index-cat" data-i18n="guides.g6Cat">基础识别 · 3 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g6Title">AI slop 是什么</strong>
-          <span class="guide-index-desc" data-i18n="guides.g6Desc">用一篇漏了末班车时间的攻略，区分内容质量和作者身份。</span>
+          <strong class="guide-index-title" data-i18n="guides.g6Title">什么是 AI 味？</strong>
+          <span class="guide-index-desc" data-i18n="guides.g6Desc">一份报告写了测过多少台网关，却漏了延迟数据。看看改稿时怎么交代。</span>
         </a>
         <a class="guide-index-item" href="./guides/linter-vs-detector-vs-skill/" data-guide-slug="linter-vs-detector-vs-skill">
           <span class="guide-index-cat" data-i18n="guides.g5Cat">选型与基准 · 3 分钟</span>
           <strong class="guide-index-title" data-i18n="guides.g5Title">检查器、AI 检测器和写作 Skill 怎么选</strong>
-          <span class="guide-index-desc" data-i18n="guides.g5Desc">用一份更新说明区分硬伤和可选的措辞建议。</span>
+          <span class="guide-index-desc" data-i18n="guides.g5Desc">用同一份更新说明，看看哪些问题需要修，哪些措辞可以保留。</span>
         </a>
         <a class="guide-index-item" href="./guides/anti-slop-skill-benchmark/" data-guide-slug="anti-slop-skill-benchmark">
           <span class="guide-index-cat" data-i18n="guides.g7Cat">评测基准 · 7 分钟</span>
-          <strong class="guide-index-title" data-i18n="guides.g7Title">4 款去 AI 味 Skill 30 样本实测</strong>
-          <span class="guide-index-desc" data-i18n="guides.g7Desc">Humanizer、stop-slop 与 Humanizer-zh 单独跑通后仍漏掉哪些硬伤。</span>
+          <strong class="guide-index-title" data-i18n="guides.g7Title">用 30 份材料实测 4 款去 AI 味 Skill</strong>
+          <span class="guide-index-desc" data-i18n="guides.g7Desc">对照 humanizer、stop-slop、Humanizer-zh 和 lieflat 的改稿，看加上 dislop 后还漏了什么。</span>
         </a>
       </div>
     </section>
 
     <!-- Compact share band -->
     <section id="share" class="section-block band-rule" aria-labelledby="share-heading">
-      <h2 class="section-title" id="share-heading" data-i18n="share.title">把工具介绍给同事</h2>
-      <p class="section-desc" data-i18n="share.c1Desc">复制一段项目介绍，附工作台和 GitHub 链接，不包含你的稿件。</p>
+      <h2 class="section-title" id="share-heading" data-i18n="share.title">把 dislop 分享给同事</h2>
+      <p class="section-desc" data-i18n="share.c1Desc">复制一段介绍，附工作台和 GitHub 链接，不含你的原文。</p>
       <div class="quick-actions">
         <button type="button" class="ctrl-btn" id="copy-site-share-btn" data-i18n="share.copySiteBtn">复制项目介绍</button>
         <button type="button" class="ctrl-btn sheet-btn" id="copy-cases-link-btn" data-i18n="share.copyCasesBtn">复制案例页链接</button>
@@ -937,8 +949,8 @@
     <footer class="colophon">
       <div class="colophon-note">
         <a class="colophon-brand" href="#top"><img src="../assets/logo.svg" width="20" height="20" alt="">dislop</a>
-        <span data-i18n="footer.selfAudit">网页版和命令行用的规则不同。改完请对照原稿核实。</span>
-        <span data-i18n="footer.agentHint">给 Agent 读的话，从 <a href="../llms.txt">/llms.txt</a> 开始。</span>
+        <span data-i18n="footer.selfAudit">浏览器和命令行的规则有差异。改完请对照原稿复查。</span>
+        <span data-i18n="footer.agentHint">Agent 文档索引 <a href="../llms.txt">/llms.txt</a></span>
       </div>
       <nav class="colophon-groups" aria-label="页脚导航">
         <div class="colophon-group">
@@ -947,6 +959,7 @@
           <a href="./rules/" id="footer-rules-link" data-i18n="footer.rules">全部规则</a>
           <a href="./awesome/" data-i18n="footer.awesome">工具清单</a>
           <a href="../llms.txt">llms.txt</a>
+          <a href="/cases/dogfood-audit.md">本站自查记录</a>
         </div>
         <div class="colophon-group">
           <span class="colophon-group-title" data-i18n="footer.gProject">项目</span>

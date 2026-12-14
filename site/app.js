@@ -36,9 +36,9 @@ const I18N = {
     "page.title": "dislop – 对外材料的 AI 味检查工具",
     "nav.skip": "跳至正文",
     "nav.signIn": "登录",
-    "nav.cases": "案例",
+    "nav.cases": "改稿案例",
     "nav.workbench": "工作台",
-    "nav.surfaces": "接入",
+    "nav.surfaces": "接入指南",
     "nav.guides": "指南",
     "nav.awesome": "工具清单",
     "nav.rules": "规则",
@@ -51,29 +51,29 @@ const I18N = {
 
     "lead.strike": "当然可以！以下是润色后的版本：",
     "lead.title": "发布前先去 AI 味",
-    "lead.sub": "找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据 dislop 的检查结果和建议自行修改。本地免费，无需登录或上传。",
-    "lead.promptText": "请在本机运行 dislop check <原稿路径> --no-llm --format agent，不要上传。\n保留原稿，根据检查结果另存一份改稿。先修硬伤，再结合上下文逐条判断建议。\n去掉 AI 导语，把套话换成有依据的事实。占位符只用已核实的资料补全。\n用同一命令复查改稿，再运行 dislop verify <原稿路径> <改稿路径>。\n对照原稿核实数字、期限和例外。先给改稿，再单列待确认的问题。",
-    "lead.cta": "检查我的文字",
-    "lead.installBtn": "接入指南",
+    "lead.sub": "dislop 标出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。本地检查免费，无需登录或上传。",
+    "lead.promptText": "请在本机运行 dislop check <原稿路径> --no-llm --format agent，不要上传。\n保留原稿，根据检查结果另存一份改稿。先修硬伤，再根据上下文决定采纳哪些建议。\n去掉 AI 导语，把套话换成有依据的事实。占位符只用已核实的资料补全。\n把检查命令里的路径换成改稿路径，复查后运行 dislop verify <原稿路径> <改稿路径>。\n对照原稿核实数字、期限和例外。先给改稿，再单列待确认的问题。",
+    "lead.cta": "检查我的材料",
+    "lead.installBtn": "接入 Agent",
 
     "hp.tabBad": "改前",
     "hp.tabGood": "改后",
     "hp.meta": "示例 · 本地检查",
     "hp.openWb": "在工作台打开 ↓",
 
-    "cases.title": "Agent 怎么改",
+    "cases.title": "你的 Agent 会怎么改",
     "cases.desc":
-      "每份材料都有要说清的事。改发版说明要留住测量结果，写帮助页要说清时限适用于谁。",
-    "cases.readAll": "更多对照案例（.md）→",
+      "在工作台查看 dislop 的建议，再对照改稿看看你的 Agent 保留了哪些细节。",
+    "cases.readAll": "更多改稿案例 →",
 
-    "demos.title": "看一份说明怎么改、怎么核对",
-    "demos.desc": "看工作台怎样标出问题，再看命令行怎样发现改错的数字。",
-    "demos.tab2": "查看检查结果",
-    "demos.tab3": "核对改稿",
-    "demos.c2Title": "12 分钟是上限",
-    "demos.c2Desc": "只有工作区超过 500,000 行才适用这个上限。原稿没给平均用时，需要另行核实。",
-    "demos.c3Title": "核对重试上限和等待时间",
-    "demos.c3Desc": "一版改稿把重试上限从 8 次写成了 3 次，还漏了 42 ms 的中位等待时间。dislop verify 标出了两处变化。",
+    "demos.title": "改完再查一遍",
+    "demos.desc": "看工作台怎样标出套话，再用 dislop verify 核对改稿里的数字。",
+    "demos.tab2": "核对导出时间",
+    "demos.tab3": "核对重试次数",
+    "demos.c2Title": "别把上限写成平均用时",
+    "demos.c2Desc": "工作区超过 500,000 行时，导出可能要等 12 分钟，也可能更快。原文没有给出平均用时。",
+    "demos.c3Title": "重试上限从 8 次误改成了 3 次",
+    "demos.c3Desc": "改稿还漏了 42 ms 的中位等待时间。dislop verify 把这两处变化都标了出来。",
 
     "wb.heading": "工作台",
     "wb.srcExample": "示例",
@@ -101,26 +101,26 @@ const I18N = {
     "wb.mobFile": "文件",
     "wb.mobResults": "检查结果",
     "wb.offlinePill": "本地免费检查 · 不上传",
-    "wb.editHint": "离开前请复制改好的正文。",
+    "wb.editHint": "离开页面前，记得复制改好的文字。",
     "wb.copyDraft": "复制正文",
     "wb.shareLink": "复制含正文的链接",
-    "wb.copyAgentBrief": "复制给 Agent 的修改要求",
-    "wb.briefHelp": "仅复制文件名、问题位置和改法，不含正文。可粘贴给能查看原稿的 Agent。",
+    "wb.copyAgentBrief": "复制修改建议",
+    "wb.briefHelp": "只复制文件名、问题位置和改法，不含正文。你的 Agent 需要能读到原稿。",
     "wb.rulesPrefix": "规则",
     "wb.versionBefore": "改前",
     "wb.editedTag": "已改动",
     "wb.clearDraft": "清空",
-    "wb.cloudPrivacy": "云端审校和改写会经 dislop.com 把稿件发给 Google Gemini。云端提取文风会发送你粘贴的样文。",
+    "wb.cloudPrivacy": "云端审校和改写会经 dislop.com 把原文发给 Google Gemini。云端提取文风会发送你粘贴的样文。",
     "ai.reviewBtn": "云端审校（1 额度）",
     "ai.deslopBtn": "云端改写（2 额度）",
     "ai.trackChanges": "保留 Word 修订标记",
-    "ai.anonHint": "云端按钮需免费登录（每月 30 额度，与远程 MCP 通用）。",
+    "ai.anonHint": "登录后每月有 30 个免费额度，工作台和远程 MCP 共用。",
     "ai.claimLink": "登录 / 绑定密钥",
     "ai.lowCreditLink": "额度偏低 · 预约扩容 ↓",
     "voice.drawerTitle": "按个人文风改写（可选）",
-    "voice.drawerDesc": "贴入 1–3 段你自己写过的干净文字（用空行隔开）。本地统计不联网；保存后的文风会在点「云端改写」时自动套用。",
-    "voice.offlineBtn": "本地统计文风（0 额度）",
-    "voice.extractBtn": "云端提炼文风（2 额度）",
+    "voice.drawerDesc": "粘贴 1–3 段你写过的文字，段落之间空一行。本地统计不会上传样文。保存文风后，云端改写会沿用它。",
+    "voice.offlineBtn": "本地分析文风（免费）",
+    "voice.extractBtn": "云端提取文风（2 额度）",
     "voice.clearBtn": "清除已保存文风",
     "wb.modeProof": "查看划线",
     "wb.modeEdit": "编辑正文",
@@ -136,53 +136,53 @@ const I18N = {
     "legend.error": "红实线：硬伤（Defect）",
     "legend.warn": "蓝虚线：建议（套话与模板味）",
 
-    "surf.title": "接入 dislop",
+    "surf.title": "让你的 Agent 用上 dislop",
     "surf.desc":
-      "保密稿请在 Agent 之外的终端用本机已安装的命令行工具检查。",
-    "surf.readTools": "本地检查与 GitHub Actions 教程 →",
-    "surf.w1Title": "让你的 Agent 检查并修改",
-    "surf.w1Desc": "接入后，你的 Agent 会调用 dislop 检查原稿，先修硬伤，再按语境取舍建议，最后复查改稿。即使用本地 MCP，Agent 也可能把工具输出发给模型。",
-    "surf.w2Title": "用命令行检查文件",
-    "surf.w2Desc": "用 Node.js 20 或更高版本试跑示例。npx 首次运行可能下载软件包。检查自己的文件时，把命令里的 draft.md 换成文件名，--no-llm 只运行本地规则。",
-    "surf.w3Title": "云端 MCP",
-    "surf.w3Desc": "远程 MCP 会把提交的文本发到 dislop.com，免费检查也一样。规则检查无需登录。登录后每月有 30 个免费额度，可用于审校和改写。",
+      "如果原文只能留在本机，可以在终端里单独运行已安装的 dislop。",
+    "surf.readTools": "查看命令行和 MCP 接入教程 →",
+    "surf.w1Title": "让 Agent 改一份副本",
+    "surf.w1Desc": "告诉 Agent 要改哪个文件、给谁看。用“改稿提示词”让它按检查建议修改副本，再核对数字和例外。即使用本地 MCP，Agent 也可能把工具输出发给模型。",
+    "surf.w2Title": "在终端试跑示例",
+    "surf.w2Desc": "需要 Node.js 20 或更高版本。首次运行 npx 可能会下载 dislop。检查自己的文件时，把“命令行”里的 draft.md 换成文件路径。--no-llm 只运行本地规则。",
+    "surf.w3Title": "用远程 MCP 接入",
+    "surf.w3Desc": "把远程 MCP 地址填入 Agent 的设置。规则检查免登录，文字会发到 dislop.com。登录后每月有 30 个免费额度，可用于云端审校和改写。",
     "snip.prompt": "改稿提示词",
-    "snip.cloud": "云端 MCP",
+    "snip.cloud": "远程 MCP",
     "snip.plugin": "插件",
     "snip.localMcp": "官方 MCP",
     "snip.cli": "命令行",
 
-    "price.title": "本地检查免费，云端功能怎么收费",
+    "price.title": "本地检查和云端服务怎么收费",
     "price.desc":
-      "本地规则可离线运行。远程 MCP 的规则检查免登录，会把文本发到服务器。使用云端审校和改写需登录，每月有 30 个免费额度。",
+      "本地规则可以离线运行。远程 MCP 的规则检查也免费，会把文字发到 dislop.com。云端审校和改写按次扣额度。",
     "price.benchLink": "看 30 样本实测对比 →",
     "price.t1Name": "本地检查",
     "price.t1Price": "$0 · 永久免费",
-    "price.t1Sub": "在工作台粘贴文字或打开文件即可检查，无需登录，不消耗云端额度。",
-    "price.t1F1": "命令行、SDK、本地 stdio MCP 和纯文档 Skill 按 Apache-2.0 协议开源",
+    "price.t1Sub": "直接粘贴文字或打开文件。无需登录，不用云端额度。",
+    "price.t1F1": "命令行工具（CLI）、SDK、本地 MCP 服务和 Skill 均按 Apache-2.0 协议开源。",
     "price.t1F2": "命令行内置 17 套规则包，可在本机检查文稿、网页、图片、Word、PPT 和 PDF。",
-    "price.t1F3": "可在 CI 里检查文件，用 dislop verify 对照改稿。默认不开启回合结束钩子。",
-    "price.t1F4": "本地规则可以离线运行。选择远程模型时，文本会发给相应服务。",
-    "price.t1Cta": "安装 Skill / CLI ↑",
-    "price.t2Name": "云端免费版（远程 MCP）",
+    "price.t1F3": "用 dislop verify 核对改稿，也可以在 CI 里自动检查文件。",
+    "price.t1F4": "选择远程模型时，文字会发送给对应的服务。",
+    "price.t1Cta": "查看接入方式 ↑",
+    "price.t2Name": "云端免费额度",
     "price.t2Price": "$0 · 30 额度 / 月",
-    "price.t2Sub": "用邮箱验证码、GitHub 或 Google 登录，无需绑卡。工作台的云端功能与远程 MCP 共用额度。",
-    "price.t2F1": "直连 https://dislop.com/mcp，支持 OAuth 免填密钥或生成 API 密钥（单次最长 12,000 字）",
-    "price.t2F2": "云增强审校（1 额度）：查出推销腔、官话与套话，给出具体改法",
-    "price.t2F3": "云增强改写（2 额度）：自动改写后复检，核对原稿数字与限定词",
-    "price.t2F4": "Word/PPT 原排版去味与个人文风（2–3 额度）：保留样式与修订，云端文风同步给远程 MCP",
+    "price.t2Sub": "工作台和远程 MCP 共用额度。用邮箱验证码、GitHub 或 Google 登录即可，无需绑卡。",
+    "price.t2F1": "连接 https://dislop.com/mcp，支持 OAuth 或 API 密钥。每次限 12,000 个字符。",
+    "price.t2F2": "云端审校每次用 1 个额度，标出套话并给出具体改法。",
+    "price.t2F3": "云端改写每次用 2 个额度，改完会核对数字和限定条件。",
+    "price.t2F4": "改写 Word 和 PPT 时会保留排版。文档改写和个人文风功能每次用 2–3 个额度。远程 MCP 也能使用保存的文风。",
     "price.t2Cta": "下方免费登录 ↓",
     "price.t3Name": "Pro · 按量包 · Team",
     "price.t3Price": "$12/月 · 开放预约",
-    "price.t3Sub": "付费方案暂未开放购买。可以留下邮箱，开放时接收通知。",
+    "price.t3Sub": "尚未开放购买的方案可以先预约。开放时我们会发邮件通知你。",
     "price.t3F1": "Pro（$12/月 或 $108/年）：1,500 额度/月（单次最长 50,000 字）+ 20 份云端文风",
     "price.t3F2": "按量额度包（$10 / 800 额度）：一次买断不过期，解锁单次 50,000 字上限",
     "price.t3F3": "Team（$29/席位/月）：每席位 5,000 额度 + 50 份团队共享文风与 PR 审核",
     "price.t3F4": "统一调用 Google Gemini 付费版接口，不存草稿，不拿你的稿子训练",
     "price.t3Cta": "预约开通通知 ↓",
 
-    "cloud.tokenTitle": "登录领取每月 30 免费额度 · 管理远程 MCP",
-    "cloud.tokenDesc": "支持邮箱 6 位验证码、GitHub 或 Google 登录，免密码免绑卡。登录后可在工作台审校与改写 Word/PPT，并管理订阅额度、MCP 密钥、已连应用与云端文风（不存草稿，详见底部隐私说明）。",
+    "cloud.tokenTitle": "登录后每月免费用 30 个额度",
+    "cloud.tokenDesc": "用邮箱收到的 6 位验证码登录，或选择 GitHub、Google。无需密码或银行卡。登录后可审校和改写 Word、PPT，管理额度、MCP 密钥和个人文风。",
     "cloud.tokenBtn": "发验证码",
     "cloud.otpVerifyBtn": "验证并登录",
     "cloud.otpChangeBtn": "换个邮箱",
@@ -191,7 +191,7 @@ const I18N = {
     "cloud.legacyKeySummary": "已有 dslp_... 密钥？点此直接绑定",
     "cloud.legacyKeyBtn": "验证并绑定",
     "cloud.wlTitle": "预约 Pro / 按量包 / Team",
-    "cloud.wlDesc": "自助支付还没上线。留下邮箱和想用的方案，上线后通知你。",
+    "cloud.wlDesc": "选好方案并留下邮箱，开放购买时我们会通知你。",
     "cloud.planPro": "Pro（$12/月 · 1,500 额度）",
     "cloud.planCredits": "按量包（$10 / 800 额度 · 永不过期）",
     "cloud.planTeam": "Team（$29/席位 · 团队文风）",
@@ -213,49 +213,49 @@ const I18N = {
     "ep.method": "文案与设计基准",
     "ep.full": "单文件拉取核心规则摘要",
 
-    "awesome.title": "去 AI 味工具清单：核验过的工具、规范与论文",
+    "awesome.title": "去 AI 味工具和写作参考",
     "awesome.desc":
       "查文稿可以从 Vale 开始，查网页设计可以看 Impeccable。清单也收录中英文写作规范、代码评审规则和研究论文。链接上次核对于 2026-11-21。",
     "awesome.openFull": "打开完整清单 →",
-    "awesome.ecoTitle": "按用途筛选，也可以直接给 Agent 读",
-    "awesome.ecoDesc": "按写作、网页、代码、研究分类筛选，或者只看能本地自动检查的工具。AI 检测器和规避工具单独放在最下面做对照。",
-    "awesome.browseBtn": "打开在线筛选 →",
+    "awesome.ecoTitle": "按用途筛选",
+    "awesome.ecoDesc": "按写作、网页、代码或研究筛选。想在本机批量检查，可以只看支持自动检查的工具。",
+    "awesome.browseBtn": "筛选工具 →",
     "awesome.ghBtn": "GitHub 中文版",
     "awesome.shareBtn": "复制清单推荐语",
-    "awesome.posTitle": "非模板排版与字体参考",
-    "awesome.posDesc": "印刷、字体厂和独立出版站点，做网页或排版前可以拿来对照。",
+    "awesome.posTitle": "字体与版式参考",
+    "awesome.posDesc": "参考印刷品、字体厂商和独立出版物的排版。",
     "awesome.posAll": "看全部参考（.md）→",
     "stat.entries": "条资料",
     "stat.sections": "个分类",
     "stat.det": "个可自动检查",
     "stat.zh": "条中文 / 多语种",
     "guides.title": "改稿与接入指南",
-    "guides.desc": "从一份具体的文件开始。对照修改前后的内容，看看哪些步骤能在本机完成。",
+    "guides.desc": "选一篇和手头材料相关的指南，跟着示例改一遍。",
     "guides.all": "全部指南 →",
     "guides.g1Cat": "写作与改稿 · 3 分钟",
-    "guides.g1Title": "中文写作怎么去 AI 味",
-    "guides.g1Desc": "先写读者要做的事，保留导出时间上限和重试条件。",
+    "guides.g1Title": "去掉开场套话，保留操作条件",
+    "guides.g1Desc": "改一条导出说明，写清等待时间的上限和重试条件。",
     "guides.g2Cat": "前端与视觉 · 2 分钟",
-    "guides.g2Title": "让 Agent 改好网页上的导出说明",
-    "guides.g2Desc": "写清哪些用户可能要等 12 分钟。发布前先核实支持邮箱。",
+    "guides.g2Title": "让 Agent 改写网页帮助",
+    "guides.g2Desc": "写清谁可能要等 12 分钟。遇到空着的支持邮箱，先向团队核实。",
     "guides.g3Cat": "办公文档与演示 · 4 分钟",
-    "guides.g3Title": "在本机检查 Word、PPT 和 PDF 文件",
-    "guides.g3Desc": "在 Word 正文和 PPT 表格里找占位符，核对导出的 PDF。",
+    "guides.g3Title": "在本机检查 Word、PPT 和 PDF",
+    "guides.g3Desc": "让 Agent 按价目表补全年费、保留续费条件，再核对导出的 PDF。",
     "guides.g4Cat": "工程接入 · 4 分钟",
-    "guides.g4Title": "让 Agent 用 dislop 改稿",
-    "guides.g4Desc": "看 Agent 如何处理硬伤和建议，复查改稿。附命令行和 GitHub Actions 示例。",
+    "guides.g4Title": "给 Agent 接入 dislop",
+    "guides.g4Desc": "先试查一份发版说明，了解哪些操作会把原文发到远程服务器。",
     "guides.g5Cat": "选型与基准 · 3 分钟",
     "guides.g5Title": "检查器、AI 检测器和写作 Skill 怎么选",
-    "guides.g5Desc": "用一份更新说明区分硬伤和可选的措辞建议。",
+    "guides.g5Desc": "用同一份更新说明，看看哪些问题需要修，哪些措辞可以保留。",
     "guides.g6Cat": "基础识别 · 3 分钟",
-    "guides.g6Title": "AI slop 是什么",
-    "guides.g6Desc": "用一篇漏了末班车时间的攻略，区分内容质量和作者身份。",
+    "guides.g6Title": "什么是 AI 味？",
+    "guides.g6Desc": "一份报告写了测过多少台网关，却漏了延迟数据。看看改稿时怎么交代。",
     "guides.g7Cat": "评测基准 · 7 分钟",
-    "guides.g7Title": "4 款去 AI 味 Skill 30 样本实测",
-    "guides.g7Desc": "Humanizer、stop-slop 与 Humanizer-zh 单独跑通后仍漏掉哪些硬伤。",
+    "guides.g7Title": "用 30 份材料实测 4 款去 AI 味 Skill",
+    "guides.g7Desc": "对照 humanizer、stop-slop、Humanizer-zh 和 lieflat 的改稿，看加上 dislop 后还漏了什么。",
 
-    "share.title": "把工具介绍给同事",
-    "share.c1Desc": "复制一段项目介绍，附工作台和 GitHub 链接，不包含你的稿件。",
+    "share.title": "把 dislop 分享给同事",
+    "share.c1Desc": "复制一段介绍，附工作台和 GitHub 链接，不含你的原文。",
     "share.copySiteBtn": "复制项目介绍",
     "share.copyCasesBtn": "复制案例页链接",
     "share.issueCta": "在 GitHub 提交案例或工具",
@@ -275,10 +275,10 @@ const I18N = {
     "cov.r6Name": "图片",
     "cov.r6Scope": "检查图片元数据里是否留有提示词和生成参数。",
 
-    "rules.title": "浏览工作台规则",
-    "rules.desc": "按文件类型筛选，看看每条规则对应的改前和改后示例。",
-    "rules.readCases": "浏览规则目录 →",
-    "rules.foldTitle": "展开查看内置规则明细与在线筛选",
+    "rules.title": "dislop 会标出什么",
+    "rules.desc": "按文件类型筛选，对照原句和改稿看规则怎么用。",
+    "rules.readCases": "查看全部规则 →",
+    "rules.foldTitle": "按场景查规则",
     "rules.modAll": "全部格式",
     "rules.sevAll": "全部级别",
     "rules.sevError": "硬伤（Defect）",
@@ -305,8 +305,8 @@ const I18N = {
     "pos.the-type": "中文排印评论，细聊标点挤压、混排细节与出版规范。",
     "pos.arena": "研究者自己攒的视觉线索库：旧印刷、路牌与独立小书。",
 
-    "footer.selfAudit": "网页版和命令行用的规则不同。改完请对照原稿核实。",
-    "footer.agentHint": "给 Agent 读的话，从 /llms.txt 开始。",
+    "footer.selfAudit": "浏览器和命令行的规则有差异。改完请对照原稿复查。",
+    "footer.agentHint": "Agent 文档索引 /llms.txt",
     "footer.guides": "实用指南",
     "footer.awesome": "工具清单",
     "footer.rules": "全部规则",
@@ -322,14 +322,14 @@ const I18N = {
     "page.title": "dislop – AI slop checker for email, reports, slides and web pages",
     "nav.skip": "Skip to main content",
     "nav.signIn": "Sign in",
-    "nav.cases": "Cases",
+    "nav.cases": "Examples",
     "nav.workbench": "Workbench",
     "nav.surfaces": "Setup",
     "nav.guides": "Guides",
     "nav.awesome": "Directory",
     "nav.rules": "Rules",
     "nav.github": "GitHub ★",
-    "nav.brandMeta": "AI slop linter",
+    "nav.brandMeta": "AI slop checker",
     "theme.dark": "Dark",
     "theme.light": "Light",
     "btn.copy": "Copy",
@@ -337,29 +337,29 @@ const I18N = {
 
     "lead.strike": "Sure! Here’s a polished version:",
     "lead.title": "Check for AI slop",
-    "lead.sub": "Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.",
-    "lead.promptText": "Run dislop check <original> --no-llm --format agent locally. Do not upload the file.\nKeep the original. Edit a copy using the results. Fix defects first, then weigh each suggestion in context.\nRemove chatbot replies. Replace filler with facts from the source. Fill gaps only from verified material.\nRecheck the revision and run dislop verify <original> <revision>.\nCompare figures, deadlines and exceptions. Return the edit first and list open questions separately.",
-    "lead.cta": "Check my text",
-    "lead.installBtn": "Setup guide",
+    "lead.sub": "dislop flags chatbot replies, filler and placeholders in emails, reports, slides and web pages. Your agent edits and rechecks your work using dislop’s findings and suggestions. Free local checks. No sign-in or upload.",
+    "lead.promptText": "Run dislop check <original> --no-llm --format agent locally. Do not upload the file.\nKeep the original. Edit a copy using the results. Fix defects first, then weigh each suggestion in context.\nRemove chatbot replies. Replace filler with facts from the source. Fill gaps only from verified material.\nRun the same check on the edited copy, then run dislop verify <original> <revision>.\nCompare figures, deadlines and exceptions. Return the edit first and list open questions separately.",
+    "lead.cta": "Check my work",
+    "lead.installBtn": "Set up my agent",
 
     "hp.tabBad": "Before",
     "hp.tabGood": "After",
     "hp.meta": "Example · Local check",
     "hp.openWb": "Open in workbench ↓",
 
-    "cases.title": "How an agent revises a draft",
+    "cases.title": "How your agent edits",
     "cases.desc":
-      "Keep the measurements in a release note. On a help page, say when a time limit applies.",
-    "cases.readAll": "More examples (.md) →",
+      "Open an example in the workbench to see what dislop flags and what your agent keeps.",
+    "cases.readAll": "More editing examples →",
 
-    "demos.title": "Checking a draft and its revision",
-    "demos.desc": "See what the workbench flags and how the CLI catches a changed number.",
-    "demos.tab2": "Review findings",
-    "demos.tab3": "Check an edit",
-    "demos.c2Title": "12 minutes is the upper limit",
-    "demos.c2Desc": "The limit only applies to workspaces with more than 500,000 rows. The source gives no average.",
-    "demos.c3Title": "Check retry limits and wait times",
-    "demos.c3Desc": "An edit changes the retry limit from 8 to 3 and drops the 42 ms median wait. The dislop verify command flags both changes.",
+    "demos.title": "Check the edit",
+    "demos.desc": "Watch dislop flag filler in the workbench, then see how dislop verify catches changes to numbers.",
+    "demos.tab2": "Export times",
+    "demos.tab3": "Retry limits",
+    "demos.c2Title": "Keep the words “up to”",
+    "demos.c2Desc": "For workspaces over 500,000 rows, 12 minutes is the longest an export should take. The draft gives no average.",
+    "demos.c3Title": "The edit cut the retry limit from 8 to 3",
+    "demos.c3Desc": "The edit also dropped the 42 ms median wait. Run dislop verify to see both changes.",
 
     "wb.heading": "Workbench",
     "wb.srcExample": "Example",
@@ -386,27 +386,27 @@ const I18N = {
     "wb.mobText": "Text",
     "wb.mobFile": "File",
     "wb.mobResults": "Results",
-    "wb.offlinePill": "Free local check · No uploads",
-    "wb.editHint": "Copy your edits before leaving this tab.",
+    "wb.offlinePill": "Free local check · No upload",
+    "wb.editHint": "Copy your edits before you leave this page.",
     "wb.copyDraft": "Copy text",
     "wb.shareLink": "Copy link with text",
-    "wb.copyAgentBrief": "Copy instructions for your agent",
-    "wb.briefHelp": "Copies file names, locations and editing notes without the draft. You can paste these into a chat with an agent that has the original.",
+    "wb.copyAgentBrief": "Copy editing notes",
+    "wb.briefHelp": "The notes include file names, locations and suggested edits. Your agent needs access to the original text.",
     "wb.rulesPrefix": "Rules:",
     "wb.versionBefore": "Before",
     "wb.editedTag": "Edited",
     "wb.clearDraft": "Clear",
-    "wb.cloudPrivacy": "Cloud review and rewriting send your draft to Google Gemini through dislop.com. Cloud style extraction sends your writing samples.",
+    "wb.cloudPrivacy": "Cloud review and rewriting send your text to Google Gemini through dislop.com. Cloud style extraction also sends the samples you paste.",
     "ai.reviewBtn": "Cloud Review (1 credit)",
     "ai.deslopBtn": "Cloud Rewrite (2 credits)",
     "ai.trackChanges": "Keep Word Track Changes",
-    "ai.anonHint": "Cloud buttons need a free sign-in (30 credits/mo, shared with Remote MCP).",
+    "ai.anonHint": "Sign in for 30 free credits a month, shared with remote MCP.",
     "ai.claimLink": "Sign in / bind key",
     "ai.lowCreditLink": "Low credits · join waitlist ↓",
     "voice.drawerTitle": "Match my writing style (optional)",
-    "voice.drawerDesc": "Paste 1-3 clean paragraphs you wrote (separated by blank lines). Local stats stay in this tab; saved profiles apply automatically to Cloud Rewrite.",
-    "voice.offlineBtn": "Local style stats (0 credits)",
-    "voice.extractBtn": "Cloud style extract (2 credits)",
+    "voice.drawerDesc": "Paste 1–3 paragraphs you wrote, separated by blank lines. Local analysis stays in this tab. Cloud rewrites use your saved style.",
+    "voice.offlineBtn": "Analyze locally (free)",
+    "voice.extractBtn": "Extract style in the cloud (2 credits)",
     "voice.clearBtn": "Clear saved style",
     "wb.modeProof": "Show highlights",
     "wb.modeEdit": "Edit text",
@@ -422,53 +422,53 @@ const I18N = {
     "legend.error": "Red solid: Defect",
     "legend.warn": "Blue dashed: Suggestion (cliché / template)",
 
-    "surf.title": "Set up dislop",
+    "surf.title": "Set up dislop for your agent",
     "surf.desc":
-      "For private drafts, use the installed CLI in a terminal outside your agent.",
-    "surf.readTools": "Local checks and GitHub Actions tutorial →",
-    "surf.w1Title": "Let your agent check and edit",
-    "surf.w1Desc": "Your agent runs dislop on the original, fixes defects and weighs suggestions in context. It then checks the revision. Even with local MCP, your agent may send tool output to a model.",
-    "surf.w2Title": "Check a file from the terminal",
-    "surf.w2Desc": "Try the demo with Node.js 20 or later. The first npx run may download the package. For your own file, replace draft.md with its path. The --no-llm flag runs local rules only.",
-    "surf.w3Title": "Cloud MCP",
-    "surf.w3Desc": "Remote MCP sends submitted text to dislop.com, even for free checks. Rule checks need no account. Sign in for 30 monthly credits for review and rewriting.",
+      "If the text must stay on your device, run the installed CLI in a terminal outside your agent.",
+    "surf.readTools": "CLI and MCP setup guide →",
+    "surf.w1Title": "Have your agent edit a copy",
+    "surf.w1Desc": "Tell your agent which file to edit and who will read it. The editing prompt asks it to work on a copy and check the result against the original. Even with local MCP, your agent may send tool output to a model.",
+    "surf.w2Title": "Try a sample file",
+    "surf.w2Desc": "Use Node.js 20 or later. The first npx run may download dislop. For your own file, replace draft.md in the CLI tab with the file path. The --no-llm flag runs local rules only.",
+    "surf.w3Title": "Connect via remote MCP",
+    "surf.w3Desc": "Add the remote MCP URL to your agent’s settings. Rule checks require no account and send the text to dislop.com. Sign in for 30 free credits a month for cloud review and rewriting.",
     "snip.prompt": "Editing prompt",
-    "snip.cloud": "Cloud MCP",
+    "snip.cloud": "Remote MCP",
     "snip.plugin": "Plugin",
     "snip.localMcp": "Official MCP",
     "snip.cli": "CLI",
 
-    "price.title": "Free local checks and cloud pricing",
+    "price.title": "Free local checks and cloud credits",
     "price.desc":
-      "Local checks work offline. Remote MCP rule checks send text to the server and require no account. Sign in for cloud review and rewrites with 30 free credits a month.",
+      "Local checks work offline. Remote MCP checks are free and send your text to dislop.com. Cloud reviews and rewrites cost credits.",
     "price.benchLink": "Read 30-draft benchmark →",
     "price.t1Name": "Local checks",
     "price.t1Price": "$0 · Forever free",
-    "price.t1Sub": "Paste text or open a file in the workbench. Local checks need no account and use no cloud credits.",
-    "price.t1F1": "The CLI, SDK, local stdio MCP server and Markdown Skill are available under Apache-2.0.",
+    "price.t1Sub": "Paste text or open a file. No account or credits needed.",
+    "price.t1F1": "The CLI, SDK, local MCP server and skill are available under Apache-2.0.",
     "price.t1F2": "The CLI includes 17 rule packs for drafts, web pages, images, Word, PowerPoint and PDF files.",
-    "price.t1F3": "Run checks in CI and compare edits with dislop verify. Stop hooks are off by default.",
-    "price.t1F4": "Local checks work offline. A remote model receives text when you choose to use it.",
-    "price.t1Cta": "Install Skill / CLI ↑",
-    "price.t2Name": "Cloud Free (Remote MCP)",
+    "price.t1F3": "Compare revisions with dislop verify or run checks in CI.",
+    "price.t1F4": "If you choose a remote model, that service receives the text.",
+    "price.t1Cta": "See setup options ↑",
+    "price.t2Name": "Free cloud credits",
     "price.t2Price": "$0 · 30 credits / mo",
-    "price.t2Sub": "Sign in with Google, GitHub or an email code. Cloud features in the workbench share credits with remote MCP. No card required.",
-    "price.t2F1": "Connect https://dislop.com/mcp via zero-config OAuth or API keys (up to 12,000 chars/call)",
-    "price.t2F2": "Cloud review costs 1 credit and suggests edits for clichés and filler.",
-    "price.t2F3": "A rewrite costs 2 credits and includes a check for changed numbers and qualifiers.",
-    "price.t2F4": "Layout-preserving Word/PPT & voice profiles (2-3 credits): keeps formatting and syncs style to MCP",
+    "price.t2Sub": "The workbench and remote MCP share your credits. Use an email code, GitHub or Google to sign in. No card required.",
+    "price.t2F1": "Connect to https://dislop.com/mcp with OAuth or an API key. Each request can include up to 12,000 characters.",
+    "price.t2F2": "Cloud review costs 1 credit. It flags filler and suggests edits.",
+    "price.t2F3": "A rewrite costs 2 credits and includes a check for changes to numbers and qualifiers.",
+    "price.t2F4": "Rewriting Word or PowerPoint files preserves the layout. Document rewrites and style tools cost 2–3 credits. Remote MCP can use your saved style.",
     "price.t2Cta": "Sign in below ↓",
     "price.t3Name": "Pro · Credit Packs · Team",
     "price.t3Price": "$12/mo · Waitlist",
-    "price.t3Sub": "Paid plans are on the waitlist. Leave your email to hear when they open.",
+    "price.t3Sub": "If a plan is on the waitlist, leave your email and we’ll let you know when it opens.",
     "price.t3F1": "Pro ($12/mo or $108/yr): 1,500 credits/mo (up to 50,000 chars/call) + 20 cloud voice cards",
     "price.t3F2": "PAYGO Pack ($10 / 800 credits): one-time purchase, never expires, unlocks 50,000 chars/call",
     "price.t3F3": "Team ($29/seat/mo): 5,000 credits/seat + 50 shared brand voice cards & PR review",
     "price.t3F4": "Paid-tier Google Gemini API only—no draft storage and never used for training",
     "price.t3Cta": "Join waitlist ↓",
 
-    "cloud.tokenTitle": "Sign in for 30 free credits/mo & Remote MCP",
-    "cloud.tokenDesc": "Sign in with Google, GitHub, or a 6-digit email code—no password or card required. Review and rewrite text or Word/PPT files, and manage plans, MCP keys, connected apps, and voice cards (zero draft storage).",
+    "cloud.tokenTitle": "Sign in for 30 free credits a month",
+    "cloud.tokenDesc": "Enter the 6-digit code we email you, or use GitHub or Google. No password or card required. Sign in to review or rewrite Word and PowerPoint files, manage MCP keys and save your writing style.",
     "cloud.tokenBtn": "Send code",
     "cloud.otpVerifyBtn": "Verify & sign in",
     "cloud.otpChangeBtn": "Change email",
@@ -477,7 +477,7 @@ const I18N = {
     "cloud.legacyKeySummary": "Already have a dslp_... key? Bind it here",
     "cloud.legacyKeyBtn": "Verify & bind",
     "cloud.wlTitle": "Join Pro / Credit Pack / Team waitlist",
-    "cloud.wlDesc": "Self-serve billing isn't live yet. Leave your email and preferred plan, and we'll notify you when it opens.",
+    "cloud.wlDesc": "Pick a plan and enter your email to get a launch notice.",
     "cloud.planPro": "Pro ($12/mo · 1,500 credits)",
     "cloud.planCredits": "PAYGO Pack ($10 / 800 credits · never expires)",
     "cloud.planTeam": "Team ($29/seat · shared voice)",
@@ -499,49 +499,49 @@ const I18N = {
     "ep.method": "Voice & design guide",
     "ep.full": "Single-file rule digest",
 
-    "awesome.title": "Awesome Anti-Slop: checked tools, guides, and papers",
+    "awesome.title": "Anti-slop tools and writing guides",
     "awesome.desc":
       "Start with Vale for prose or Impeccable for web design. The directory also lists writing guides, code review policies and research papers. Links last checked on 2026-11-21.",
     "awesome.openFull": "Open full list →",
-    "awesome.ecoTitle": "Filter by use case, or feed it to an agent",
-    "awesome.ecoDesc": "Filter by writing, web UI, code, or research, or show only tools with automated checks. Detectors and bypass tools are kept separate at the bottom.",
-    "awesome.browseBtn": "Open the filterable list →",
+    "awesome.ecoTitle": "Filter by task",
+    "awesome.ecoDesc": "Browse writing, web design, code and research resources. Filter for automated checks if you have a batch of files to review.",
+    "awesome.browseBtn": "Filter tools →",
     "awesome.ghBtn": "View on GitHub",
     "awesome.shareBtn": "Copy list blurb",
-    "awesome.posTitle": "Typography and layout references outside AI templates",
-    "awesome.posDesc": "Print, type foundry, and independent publishing sites to study before you lay out a page.",
+    "awesome.posTitle": "Type and layout references",
+    "awesome.posDesc": "Explore typography in print, type foundries and independent publications.",
     "awesome.posAll": "All references (.md) →",
     "stat.entries": "entries",
     "stat.sections": "topics",
     "stat.det": "automated tools",
     "stat.zh": "zh / multilingual",
     "guides.title": "Editing and setup guides",
-    "guides.desc": "Start with a file you need to check. Compare the edits and see which steps you can run locally.",
+    "guides.desc": "Pick a guide for the file you’re working on.",
     "guides.all": "All guides →",
     "guides.g1Cat": "Writing & Editing · 3 min",
-    "guides.g1Title": "Remove AI slop from writing",
-    "guides.g1Desc": "Start with the reader’s task. Keep the time limit and the retry condition.",
+    "guides.g1Title": "Cut the filler, keep the instructions",
+    "guides.g1Desc": "Edit an export notice so readers know how long to wait and when to retry.",
     "guides.g2Cat": "UI & Visual Craft · 2 min",
-    "guides.g2Title": "Ask an agent to clarify export times on a web page",
-    "guides.g2Desc": "Keep the limit tied to the right workspaces. Ask for a verified support address.",
+    "guides.g2Title": "Edit a help page with your agent",
+    "guides.g2Desc": "Show who might wait 12 minutes and what to do when the support address is missing.",
     "guides.g3Cat": "Docs & Decks · 4 min",
-    "guides.g3Title": "Check Word, PowerPoint and PDF files locally",
-    "guides.g3Desc": "Check Word paragraphs and PowerPoint tables for unfinished copy, then review the exported PDF.",
+    "guides.g3Title": "Check Word, PPT and PDF files locally",
+    "guides.g3Desc": "Have your agent fill in the annual fee from a price list, keep the renewal terms and check the exported PDF.",
     "guides.g4Cat": "Setup & CI · 4 min",
-    "guides.g4Title": "How your agent edits with dislop",
-    "guides.g4Desc": "See how an agent handles defects and suggestions and checks the revision. Includes CLI and GitHub Actions examples.",
+    "guides.g4Title": "Connect your agent to dislop",
+    "guides.g4Desc": "Check a release note and see where your text goes when you use the CLI or remote MCP.",
     "guides.g5Cat": "Selection & Benchmarks · 3 min",
     "guides.g5Title": "Linters, AI detectors and writing skills",
-    "guides.g5Desc": "See which finding stops a release and which edit is optional.",
+    "guides.g5Desc": "Use one release note to compare defects with optional edits.",
     "guides.g6Cat": "Fundamentals · 3 min",
     "guides.g6Title": "What is AI slop?",
-    "guides.g6Desc": "A travel guide leaves out the last bus time. See what that tells you about the writing.",
+    "guides.g6Desc": "A test report lists the number of gateways but omits the latency. See how to explain the gap.",
     "guides.g7Cat": "Benchmarks · 7 min",
-    "guides.g7Title": "4 anti-slop skills on 30 drafts",
-    "guides.g7Desc": "Raw defects that slipped past Humanizer, stop-slop, and Humanizer-zh before gating.",
+    "guides.g7Title": "Four editing skills tested on 30 drafts",
+    "guides.g7Desc": "See what humanizer, stop-slop, Humanizer-zh and lieflat miss, with and without dislop.",
 
     "share.title": "Share dislop with your team",
-    "share.c1Desc": "Copy a short introduction with links to the workbench and GitHub. Your draft stays out of the message.",
+    "share.c1Desc": "Copy a short introduction with links to the workbench and GitHub. Your text stays out of the message.",
     "share.copySiteBtn": "Copy introduction",
     "share.copyCasesBtn": "Copy cases link",
     "share.issueCta": "Suggest a case or tool on GitHub",
@@ -561,10 +561,10 @@ const I18N = {
     "cov.r6Name": "Images",
     "cov.r6Scope": "Find prompts and generation settings stored in image metadata.",
 
-    "rules.title": "Browse workbench rules",
-    "rules.desc": "Filter by file type to see what each rule flags and how to fix it.",
-    "rules.readCases": "Browse the rule catalog →",
-    "rules.foldTitle": "Expand built-in rules and filter online",
+    "rules.title": "What dislop flags",
+    "rules.desc": "Filter by file type and compare the original passage with the suggested edit.",
+    "rules.readCases": "All rules →",
+    "rules.foldTitle": "Find a rule",
     "rules.modAll": "All formats",
     "rules.sevAll": "All levels",
     "rules.sevError": "Defect",
@@ -591,7 +591,7 @@ const I18N = {
     "pos.the-type": "Chinese and multilingual typography critique, CJK punctuation mechanics, and editorial layout standards.",
     "pos.arena": "Research-oriented visual channels for archival print, editorial systems, and signage.",
 
-    "footer.selfAudit": "The browser and CLI use different rules. Review edits against the original.",
+    "footer.selfAudit": "The browser and CLI use different rules. Check edits against the original.",
     "footer.agentHint": "For agents, start at /llms.txt.",
     "footer.guides": "Guides",
     "footer.awesome": "Awesome list",
@@ -613,25 +613,25 @@ const HERO_PROOF_BY_LANG = {
     filename: "release-notes.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "好的，以下是通知：值得注意的是，商品改价和上下架的操作会在 30 秒内生效。类目调整仍在夜间更新。客服电话：【待补充】。",
-    good: "商品改价和上下架会在 30 秒内生效。调整类目仍要等到夜间。",
+    bad: "当然可以！以下是修改后的通知：值得注意的是，商品改价和上下架会在 30 秒内生效。类目调整仍在夜间更新。客服电话：【待补充】。",
+    good: "商品改价、上架和下架都在 30 秒内生效。类目调整仍在夜间更新。",
     badNotes: [
-      { kind: "warn", label: "修改建议　", text: "从生效时间写起，保留 30 秒的上限和夜间更新的例外。" },
-      { kind: "error", label: "待确认　", text: "客服电话没填。先向客服团队核实号码。" },
+      { kind: "warn", label: "修改建议　", text: "删掉开场白。类目调整单独写，免得读者以为它也在 30 秒内生效。" },
+      { kind: "error", label: "待确认　", text: "发布前向客服团队核实电话号码。" },
     ],
-    goodVerdict: "已保留 30 秒的时限和夜间更新的例外。发布前还要确认客服电话。",
+    goodVerdict: "30 秒只适用于改价和上下架。客服电话还要向客服团队确认。",
   },
   en: {
     filename: "recordings.md",
     modality: "markdown",
     pack: "business-brief",
-    bad: "Certainly, here is your draft. It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. Support: [insert email].",
+    bad: "Of course! Here’s the revised email. It is worth noting that unpinned recordings expire 90 days after the meeting. Only the host can pin a recording. Support: [insert email].",
     good: "Only the host can pin a recording. Unpinned recordings expire 90 days after the meeting.",
     badNotes: [
-      { kind: "warn", label: "Suggestion · ", text: "Lead with who can pin a recording. Keep the 90-day limit tied to unpinned recordings." },
-      { kind: "error", label: "To confirm · ", text: "Ask the support team for the missing email address." },
+      { kind: "warn", label: "Suggestion · ", text: "Skip the introduction. Tell readers who can pin a recording and when unpinned recordings expire." },
+      { kind: "error", label: "To confirm · ", text: "Ask support which email address to publish." },
     ],
-    goodVerdict: "The edit keeps the host’s role and the 90-day limit. Confirm the support address before publishing.",
+    goodVerdict: "The 90-day limit applies to unpinned recordings. Confirm the support address before sending.",
   },
 };
 
@@ -648,22 +648,22 @@ const SPECIMENS_BY_LANG = {
       filename: "support.md",
       modality: "markdown",
       bad: [
-        "好的，以下是修改后的通知：",
+        "好的，以下是润色后的通知：",
         "工作日 9:00 至 18:00 提交的紧急工单，客服会在 15 分钟内回复。其他时段提交的，次日 10:00 前回复。",
-        "这不是一次普通的派单调整，而是服务标准的全面重塑。",
+        "这不仅是一次流程优化，更是服务体验的全面升级。",
         "值班电话：【待补充】。",
       ].join("\n"),
-      good: "工作日 9:00 至 18:00 提交的紧急工单，客服会在 15 分钟内回复。其他时段提交的，次日 10:00 前回复。",
-      notes: { good: "待确认　发布前请向客服团队核实值班电话。" },
+      good: "工作日 9:00 至 18:00 提交紧急工单，客服会在 15 分钟内回复。\n其他时间提交，客服会在次日 10:00 前回复。",
+      notes: { good: "15 分钟是回复时限。原文没说多久能解决。值班电话还需核实。" },
     },
     {
       id: "eng-postmortem",
-      label: "研发 PR 与复盘",
+      label: "连接池故障复盘",
       pack: "engineering-spec",
       filename: "postmortem-412.md",
       modality: "markdown",
       bad: [
-        "本次 PR 旨在通过重构连接池管理逻辑进一步提升整体系统的可维护性。",
+        "本次复盘旨在全面梳理问题，进一步提升系统稳定性。",
         "",
         "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
         "",
@@ -675,7 +675,7 @@ const SPECIMENS_BY_LANG = {
         "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
         "",
         "- [ ] 检查重连后旧连接是否关闭。",
-        "- [ ] 验证延迟超过 400ms 时能否收到告警。",
+        "- [ ] 模拟延迟超过 400ms 的情况，检查告警是否触发。",
       ].join("\n"),
     },
     {
@@ -684,13 +684,13 @@ const SPECIMENS_BY_LANG = {
       pack: "deck-and-ui",
       filename: "export.html",
       modality: "html",
-      bad: "<p>值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。</p><p>支持邮箱：【待补充】</p>",
-      good: "<p>工作区超过 500,000 行时，导出最多需要 12 分钟。</p>",
-      notes: { good: "请向支持团队核实邮箱，单独列为发布前待确认的问题。" },
+      bad: "<p>值得一提的是，导出 CSV 最多需要 12 分钟，适用于超过 500,000 行的工作区。</p><p>支持邮箱：【待补充】</p>",
+      good: "<p>如果工作区超过 500,000 行，导出 CSV 最多需要 12 分钟。</p>",
+      notes: { good: "超过 500,000 行才适用这个上限。发布前还要向支持团队核实邮箱。" },
     },
     {
       id: "exec-deck",
-      label: "管理汇报提纲",
+      label: "季度留存汇报",
       pack: "executive-deck",
       filename: "q3-retention-slides.md",
       modality: "markdown",
@@ -709,33 +709,35 @@ const SPECIMENS_BY_LANG = {
         "## 第三季度老客月留存率从 72% 升至 81%",
         "",
         "首次配置耗时从 24 分钟降到 8 分钟。",
+        "",
+        "团队调整了新客引导流程，建了看板，每周跟踪数据。",
       ].join("\n"),
     },
     {
       id: "stealth-vapor",
       label: "客服周报",
       pack: "business-brief",
-      filename: "stealth-vapor.md",
+      filename: "support-weekly.md",
       modality: "markdown",
       notes: {
-        good: "两周的工单数能说明超时少了，还不能说明是分流表起了作用。",
+        good: "只看两周的数字，还无法判断是不是分流表起了作用。",
       },
       bad: [
         "周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。",
         "",
         "上周有 42 条工单超时，本周有 7 条。",
       ].join("\n"),
-      good: "周一启用了工单分流表。上周有 42 条工单超时，本周有 7 条。",
+      good: "超时工单从上周的 42 条降到本周的 7 条。客服团队周一开始用分流表。",
     },
     {
       id: "essay",
       label: "修表铺随笔",
       pack: "literary-essay",
       filename: "watchmaker.md",
-      notes: { good: "停在修表匠关灯的动作上，保留了时间和齿轮的数量。" },
+      notes: { good: "写到关灯就收笔，让读者自己体会这家小店的节奏。" },
       modality: "markdown",
-      bad: "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。\n\n这或许就是慢工出细活在喧嚣时代真正的意义所在。",
-      good: "傍晚 18:30，修表匠把拆下的 3 枚铜齿轮泡进煤油皿里，关掉台灯。",
+      bad: "18:30，修表师傅把拆下的 3 枚铜齿轮放进盛着煤油的小碟，关掉台灯。\n\n这或许就是慢工出细活在喧嚣时代真正的意义所在。",
+      good: "18:30，修表师傅把拆下的 3 枚铜齿轮放进盛着煤油的小碟，关掉台灯。",
     },
     {
       id: "reg-external",
@@ -769,6 +771,16 @@ const SPECIMENS_BY_LANG = {
         "第二条  借阅人不得将原件转借他人。",
       ].join("\n"),
     },
+    {
+      id: "case-doc",
+      label: "结算系统发版说明",
+      pack: "business-brief",
+      filename: "q4-settlement.md",
+      modality: "markdown",
+      bad: "好的，以下是发版说明：Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
+      good: "Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。",
+      notes: { good: "把两项指标分开写。吞吐量要写清每秒多少笔，延迟要保留 P99。" },
+    },
   ],
   en: [
     homepageSpecimen("en", "Meeting recordings"),
@@ -780,12 +792,13 @@ const SPECIMENS_BY_LANG = {
       modality: "markdown",
       bad: [
         "Sure! Here is your revised email:",
-        "It is worth noting that you can download up to 50 invoices immediately.",
+        "You can download up to 50 invoices immediately.",
         "For larger batches, we’ll email you a link within 10 minutes.",
         "The link expires after [insert duration].",
+        "I hope this helps!",
       ].join("\n"),
-      good: "You can download up to 50 invoices immediately. For larger batches, we’ll email you a link within 10 minutes.",
-      notes: { good: "To confirm · How long does the download link stay active?" },
+      good: "Download up to 50 invoices right away.\nFor larger batches, we’ll email you a download link within 10 minutes.",
+      notes: { good: "The link arrives within 10 minutes. Confirm when it expires before sending the email." },
     },
     {
       id: "eng-postmortem",
@@ -801,12 +814,12 @@ const SPECIMENS_BY_LANG = {
         "- [ ] Add more monitoring.",
       ].join("\n"),
       good: [
-        "Checkout stalled after a series of HTTP 503 responses during incident 412. The 400 ms latency alert never fired.",
+        "During incident 412, checkout stalled after repeated HTTP 503 responses.",
         "",
-        "Root cause: the retry middleware ignored the 8-second backoff cap.",
+        "The retry middleware ignored the 8-second backoff cap. The 400 ms latency alert never fired.",
         "",
-        "- [ ] Test the 8-second backoff cap after repeated HTTP 503 responses.",
-        "- [ ] Find out why the 400 ms checkout alert didn’t fire.",
+        "- [ ] Replay the failed requests and measure the delay between retries.",
+        "- [ ] Simulate a slow checkout and check whether the alert fires.",
       ].join("\n"),
     },
     {
@@ -815,9 +828,9 @@ const SPECIMENS_BY_LANG = {
       pack: "deck-and-ui",
       filename: "export.html",
       modality: "html",
-      bad: "<p>It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.</p><p>Support: [insert email].</p>",
+      bad: "<p>It is important to note that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.</p><p>Support: [insert email].</p>",
       good: "<p>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</p>",
-      notes: { good: "Ask the support team for a verified address before publishing." },
+      notes: { good: "Put the row count first. Ask support which address to publish." },
     },
     {
       id: "exec-deck",
@@ -849,21 +862,21 @@ const SPECIMENS_BY_LANG = {
       filename: "support-update.md",
       modality: "markdown",
       notes: {
-        good: "The queues changed and replies got faster in the same week. The figures alone don’t tell us why.",
+        good: "The timing alone can’t tell us whether the new queues sped up replies.",
       },
       bad: [
-        "On Monday we split incoming tickets into P0 and P1 queues. The new queues are not just a process change, but a major leap forward for customer support.",
+        "We split tickets into P0 and P1 queues on Monday. This is not just a process change, but a leap forward for customer support.",
         "",
-        "Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
+        "Median first reply time fell from 110 seconds last week to 42 seconds this week across 312 tickets.",
       ].join("\n"),
-      good: "On Monday we split incoming tickets into P0 and P1 queues. Median time to first reply fell from 110 seconds last week to 42 seconds this week. The comparison covers 312 tickets.",
+      good: "Across 312 tickets, the median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split tickets into P0 and P1 queues on Monday.",
     },
     {
       id: "essay",
       label: "At the ferry terminal",
       pack: "literary-essay",
       filename: "ferry-deck.md",
-      notes: { good: "The last line leaves the reader on deck with the smell of wet rope and diesel." },
+      notes: { good: "End on the smell of wet rope and diesel. Let the reader decide what the departure means." },
       modality: "markdown",
       bad: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
       good: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel.",
@@ -885,7 +898,7 @@ const SPECIMENS_BY_LANG = {
       filename: "archive-rules.md",
       modality: "markdown",
       notes: {
-        good: "The chatbot sign-off is gone. Each clause still names the borrower so readers can quote it on its own.",
+        good: "Cut the chatbot sign-off. Keep “the borrower” in both clauses so each can stand alone.",
       },
       bad: [
         "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
@@ -900,152 +913,41 @@ const SPECIMENS_BY_LANG = {
         "Section 2. The borrower shall not lend the documents to anyone else.",
       ].join("\n"),
     },
+    {
+      id: "case-doc",
+      label: "Settlement release note",
+      pack: "business-brief",
+      filename: "q4-settlement.md",
+      modality: "markdown",
+      bad: "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and P99 latency fell from 210 ms to 42 ms.",
+      good: "In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
+      notes: { good: "The greeting names the system. Move “settlement” into the first sentence and keep the units for both measurements." },
+    },
   ],
 };
 
-// ---------- Real Cases & Share Blurbs (100% Language-Pure) ----------
-
+// The case cards use the same before and after text as the workbench.
 const CASES_BY_LANG = {
   zh: [
-    {
-      id: "doc",
-      kicker: "发版说明",
-      title: "保留吞吐量和延迟的具体数字",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "改前",
-          text: "好的，以下是发版说明：值得注意的是，Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
-        },
-        {
-          cls: "is-good",
-          label: "改后",
-          text: "Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。",
-        },
-      ],
-      loadSpecimenId: "brief",
-      loadLabel: "在工作台打开 ↑",
-      shareLabel: "复制案例",
-      note: "把吞吐量和延迟分成两句。保留每秒的单位和 P99，读者才能比较前后的数值。",
-    },
-    {
-      id: "autopsy",
-      kicker: "本站首页",
-      title: "说明检查后怎么改",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "改前",
-          text: "把稿子、PPT 或网页贴进来。不能发的硬伤，dislop 直接划掉；听着像套话的地方，它在页边问你一句；等你改完，再拿原稿逐条对一遍。它不替你改稿，笔一直在你手里。",
-        },
-        {
-          cls: "is-good",
-          label: "改后",
-          text: I18N.zh["lead.title"] + "。" + I18N.zh["lead.sub"],
-        },
-      ],
-      note: "说明你的 Agent 如何根据检查结果和建议改稿，也写清本地检查时文件留在哪里。",
-      linkHref: "/cases/dogfood-audit.md",
-      linkLabel: "看本站自查记录 →",
-      shareLabel: "复制案例",
-    },
-    {
-      id: "ui",
-      kicker: "网页帮助",
-      title: "说清 12 分钟适用于谁",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "改前",
-          text: "值得注意的是，工作区超过 500,000 行时，导出最多需要 12 分钟。支持邮箱：【待补充】",
-        },
-        {
-          cls: "is-good",
-          label: "改后",
-          text: "工作区超过 500,000 行时，导出最多需要 12 分钟。",
-        },
-      ],
-      note: "保留超过 500,000 行的条件。支持邮箱没有出处，发布前单独向支持团队核实。",
-      loadSpecimenId: "ui-chrome",
-      loadLabel: "在工作台打开 ↑",
-      shareLabel: "复制案例",
-    },
+    { id: "doc", sample: "case-doc", kicker: "发版说明", title: "删掉 AI 导语，留下实测数据" },
+    { id: "weekly", sample: "stealth-vapor", kicker: "客服周报", title: "超时工单少了，原因还没查明" },
+    { id: "ui", sample: "ui-chrome", kicker: "网页帮助", title: "把等待时间的适用条件写在前面" },
   ],
   en: [
-    {
-      id: "doc",
-      kicker: "Release note",
-      title: "Q4 settlement update",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "Before",
-          text: "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and p99 latency fell from 210 ms to 42 ms.",
-        },
-        {
-          cls: "is-good",
-          label: "After",
-          text: "In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
-        },
-      ],
-      loadSpecimenId: "brief",
-      loadLabel: "Open in workbench ↑",
-      shareLabel: "Copy example",
-      note: "The greeting names the subject. Move it into the first sentence. Keep the units and report throughput and p99 latency separately.",
-    },
-    {
-      id: "autopsy",
-      kicker: "Our homepage",
-      title: "Show the next step",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "Before",
-          text: "A dedicated linter for AI slop. Flags leftover chat greetings, filler phrases, 'Not X, but Y' slogans, and stock template UI across docs, web pages, Word, PowerPoint, and PDF before you ship. Connects in one command and runs offline by default.",
-        },
-        {
-          cls: "is-good",
-          label: "After",
-          text: I18N.en["lead.title"] + ". " + I18N.en["lead.sub"],
-        },
-      ],
-      note: "Show how your agent uses the findings and where the check runs.",
-      linkHref: "/cases/dogfood-audit.md",
-      linkLabel: "Read our site review →",
-      shareLabel: "Copy example",
-    },
-    {
-      id: "ui",
-      kicker: "Help page",
-      title: "Say when the 12-minute limit applies",
-      steps: [
-        {
-          cls: "is-bad",
-          label: "Before",
-          text: "It is worth noting that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows. Support: [insert email].",
-        },
-        {
-          cls: "is-good",
-          label: "After",
-          text: "For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.",
-        },
-      ],
-      note: "Keep the threshold of more than 500,000 rows. Ask the support team for the address before publishing.",
-      loadSpecimenId: "ui-chrome",
-      loadLabel: "Open in workbench ↑",
-      shareLabel: "Copy example",
-    },
+    { id: "doc", sample: "case-doc", kicker: "Release note", title: "Cut the greeting, keep the subject" },
+    { id: "weekly", sample: "stealth-vapor", kicker: "Support report", title: "Report faster replies without guessing why" },
+    { id: "ui", sample: "ui-chrome", kicker: "Help page", title: "Say who might wait 12 minutes" },
   ],
 };
 
 const SHARE_BLURBS_BY_LANG = {
   zh: {
-    site: "发布前用 dislop 检查邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据检查结果和建议自行修改，再对照原稿复查。浏览器本地免费检查，无需登录或上传。\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: I18N.zh["lead.sub"] + "\nhttps://dislop.com/zh/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "中英文写作指南、网页检查工具和相关论文，按用途筛选：https://dislop.com/zh/awesome/",
     cases: "https://dislop.com/zh/#cases",
   },
   en: {
-    site: "Use dislop to find chatbot replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses the findings and suggestions to revise your work, then checks the edit against the original. Free local checks without a login or upload.\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
+    site: I18N.en["lead.sub"] + "\nhttps://dislop.com/#workbench\nhttps://github.com/dislop-ai/dislop",
     awesome: "Filter writing guides, UI checks and papers by topic at https://dislop.com/awesome/",
     cases: "https://dislop.com/#cases",
   },
@@ -2047,9 +1949,6 @@ function homepageSpecimen(lang, label) {
 
 function getCustomSpecimenOptionLabel(ruleTitle) {
   const isZh = currentLang === "zh";
-  if (ruleTitle === "case-doc") {
-    return isZh ? "来自案例：季度结算说明" : "Q4 settlement update";
-  }
   if (ruleTitle && ruleTitle !== "user-draft" && ruleTitle !== "shared-draft") {
     const title = getRuleUiTitle(ruleTitle, currentLang);
     return isZh ? `来自规则：${title}` : `From Rules: ${title}`;
@@ -3132,87 +3031,37 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
   if (scroll) focusWorkbench();
 }
 
-function loadCaseIntoWorkbench(caseObj, version = "bad") {
-  if (!caseObj) return;
-  if (caseObj.id === "doc") {
-    if (wbPlace === "draft") {
-      snapshotCurrentToSlot();
-    }
-    const badText = caseObj.steps.find((s) => s.cls === "is-bad")?.text || "";
-    const goodText = caseObj.steps.find((s) => s.cls === "is-good")?.text || null;
-    uploadSeq += 1;
-    clearWorkbenchTransientPanels();
-    wbPlace = "example";
-    exampleVersion = version === "good" && goodText ? "good" : "bad";
-    binaryAuditResult = null;
-    lastUploadedFile = null;
-    lastUploadedBinaryBuffer = null;
-    uploadedOriginalText = null;
-    lastUploadedPreviewDataUrl = null;
-    customRuleTitle = "case-doc";
-    activeSpecimen = {
-      id: "case-doc",
-      pack: "business-brief",
-      filename: "q4-settlement.md",
-      modality: "markdown",
-      bad: badText,
-      good: goodText,
-    };
-    currentPackId = "business-brief";
-    currentFilename = "q4-settlement.md";
-    currentModality = "markdown";
-    baselineText = badText;
-    currentText = activeSpecimen[exampleVersion];
-    focusedFindingIdx = -1;
-    expandedFindingIdx = -1;
-    currentRegister = "auto";
-    const packSel = document.getElementById("pack-select");
-    if (packSel) packSel.value = "business-brief";
-    const regSel = document.getElementById("register-select");
-    if (regSel) regSel.value = "auto";
-    setViewMode("proof");
-    setMobileWbPane("sheet");
-    renderSourcePicker();
-    renderWorkbench();
-    focusWorkbench();
-    return;
-  }
-  loadSpecimenById(caseObj.loadSpecimenId, true);
-}
-
 function renderCases() {
   const grid = document.getElementById("cases-grid");
   if (!grid) return;
-  const cases = CASES_BY_LANG[currentLang] || CASES_BY_LANG.zh;
+  const cases = CASES_BY_LANG[currentLang];
+  const labels = I18N[currentLang];
   grid.innerHTML = cases
     .map((c) => {
-      const stepsHtml = c.steps
-        .map((st) => {
-          const body = st.html ? st.html : escapeHtml(st.text);
-          return `<div class="case-step ${escapeHtml(st.cls)}"><span class="case-step-label">${escapeHtml(st.label)}</span>${body}</div>`;
-        })
-        .join("");
-      const noteHtml = c.note ? `<p class="case-note">${escapeHtml(c.note)}</p>` : "";
-      const primaryAction = c.loadSpecimenId
-        ? `<button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="${escapeHtml(c.id)}">${escapeHtml(c.loadLabel)}</button>`
-        : `<a href="${escapeHtml(c.linkHref)}" class="ctrl-btn ctrl-btn-sm">${escapeHtml(c.linkLabel)}</a>`;
+      const sample = SPECIMENS_BY_LANG[currentLang].find((s) => s.id === c.sample);
+      const asText = (text) => escapeHtml(
+        sample.modality === "html" ? text.replace(/<\/?p>/g, " ").replace(/\s+/g, " ").trim() : text,
+      );
       return `<article class="case-card">
         <span class="case-kicker">${escapeHtml(c.kicker)}</span>
         <h3 class="case-title">${escapeHtml(c.title)}</h3>
-        <div class="case-body">${stepsHtml}${noteHtml}</div>
+        <div class="case-body">
+          <div class="case-step is-bad"><span class="case-step-label">${labels["hp.tabBad"]}</span>${asText(sample.bad)}</div>
+          <div class="case-step is-good"><span class="case-step-label">${labels["hp.tabGood"]}</span>${asText(sample.good)}</div>
+          <p class="case-note">${escapeHtml(sample.notes.good)}</p>
+        </div>
         <div class="case-actions">
-          ${primaryAction}
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="${escapeHtml(c.id)}">${escapeHtml(c.shareLabel)}</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="${c.id}">${currentLang === "zh" ? "在工作台打开 ↑" : "Open in workbench ↑"}</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="${c.id}">${currentLang === "zh" ? "复制案例" : "Copy example"}</button>
         </div>
       </article>`;
     })
-    .join("");
+    .join("\n      ");
 
   grid.querySelectorAll("[data-load-case]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const cid = btn.getAttribute("data-load-case");
-      const found = cases.find((c) => c.id === cid || c.loadSpecimenId === cid);
-      loadCaseIntoWorkbench(found);
+      const found = cases.find((c) => c.id === btn.dataset.loadCase);
+      if (found) loadSpecimenById(found.sample);
     });
   });
 
@@ -3838,7 +3687,7 @@ function applyI18n() {
     const llmsHref = escapeHtml(siteAssetUrl("llms.txt"));
     agentHintEl.innerHTML =
       currentLang === "zh"
-        ? `给 Agent 读的话，从 <a href="${llmsHref}">/llms.txt</a> 开始。`
+        ? `Agent 文档索引 <a href="${llmsHref}">/llms.txt</a>`
         : `For agents, start at <a href="${llmsHref}">/llms.txt</a>.`;
   }
 
@@ -8867,10 +8716,7 @@ function init() {
       const nextList = SPECIMENS_BY_LANG[currentLang] || SPECIMENS_BY_LANG.zh;
       wbPlace = "example";
       const nextVer = exObj.text ? "edited" : exObj.exampleVersion === "good" ? "good" : "bad";
-      if (nextVer !== "edited" && exObj.customRuleTitle === "case-doc") {
-        const docCase = (CASES_BY_LANG[currentLang] || []).find((c) => c.id === "doc");
-        if (docCase) loadCaseIntoWorkbench(docCase, nextVer);
-      } else if (nextVer !== "edited" && exObj.customRuleTitle && findRuleById(exObj.customRuleTitle)) {
+      if (nextVer !== "edited" && exObj.customRuleTitle && findRuleById(exObj.customRuleTitle)) {
         loadRuleInWorkbench(exObj.customRuleTitle, nextVer);
       } else {
         activeSpecimenIdx = exObj.activeSpecimenIdx ?? 0;
