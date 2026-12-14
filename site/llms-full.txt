@@ -17,6 +17,8 @@ See [the short index](https://dislop.com/llms.txt) for a single task. Treat the 
 3. The workbench copies instructions without the original text. Ask for the source if needed. To edit, start with the reader’s task and use evidence from the original to replace boilerplate. For an unfilled field, use a verified value or list a question separately. Preserve the rest of the sentence if it contains a deadline or condition.
 4. Return a revised copy and [open questions](https://dislop.com/tools/prompts.md). Check the revision again. Use `dislop verify --git HEAD draft.md` for a tracked file when HEAD is the original. Read dates, duties and exceptions against the source yourself.
 
+[Review a static web page](https://dislop.com/web/) at 390 and 1440 CSS pixels. Compare two local HTML files and copy a focused edit for your agent. Scripts and external assets stay off.
+
 ## CLI examples
 
 ```bash

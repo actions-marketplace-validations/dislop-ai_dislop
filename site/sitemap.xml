@@ -3,10 +3,17 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dislop.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dislop.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dislop.com/" />
+  </url>
+  <url>
+    <loc>https://dislop.com/web/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dislop.com/web/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/web/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dislop.com/web/" />
   </url>
   <url>
     <loc>https://dislop.com/awesome/</loc>
@@ -388,10 +395,17 @@
   </url>
   <url>
     <loc>https://dislop.com/zh/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://dislop.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dislop.com/" />
+  </url>
+  <url>
+    <loc>https://dislop.com/zh/web/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dislop.com/web/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/web/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dislop.com/web/" />
   </url>
   <url>
     <loc>https://dislop.com/zh/awesome/</loc>

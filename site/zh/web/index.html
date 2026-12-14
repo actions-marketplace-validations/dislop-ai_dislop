@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>检查网页设计 · dislop</title>
+<meta name="description" content="在手机和桌面尺寸下预览静态 HTML，定位抢眼的装饰和缺少说明的图表，把局部修改建议交给 Agent。">
+<link rel="canonical" href="https://dislop.com/zh/web/">
+<link rel="alternate" hreflang="en" href="https://dislop.com/web/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/web/">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../web/review.css">
+<script type="module" src="../../web/review.mjs"></script>
+</head>
+<body>
+<header><a class="brand-lockup" href="../"><img src="../../assets/logo.svg" width="30" height="30" alt=""><span class="brand-wordmark">dislop</span></a>
+<a href="../../web/" lang="en">English</a></header>
+<main>
+<h1>检查网页设计</h1>
+<p>打开内嵌样式的 HTML 文件，浏览器会在本地检查两种尺寸。文件不上传，脚本和外部资源不会加载。</p>
+<div class="tools">
+<button class="btn-primary" id="open">打开 HTML</button><input hidden id="file" type="file" accept=".html,.htm">
+<button class="ctrl-btn" id="second" hidden>打开改稿对照</button><button class="ctrl-btn" id="reset" hidden>回到示例</button>
+<span id="label"></span>
+</div>
+<div id="error" role="alert"></div>
+<div class="bar">
+<div role="group" aria-label="版本"><button id="original" aria-pressed="true">改前</button><button id="revision" aria-pressed="false">改后</button></div>
+<div role="group" aria-label="预览宽度"><button id="phone" aria-pressed="true">手机 · 390</button><button id="desktop" aria-pressed="false">桌面 · 1440</button></div>
+</div>
+<section class="review">
+<a class="jump" href="#review-notes">查看建议并复制给 Agent ↓</a>
+<div class="canvas"><div id="stage"></div></div>
+<aside id="review-notes">
+<h2>先看这里</h2>
+<div id="notes" aria-live="polite"></div>
+<button class="ctrl-btn" id="copy">复制给 Agent</button>
+<textarea id="manual" hidden readonly aria-label="给 Agent 的修改要求"></textarea>
+<p class="fine">修改要求含元素选择器，分享前请核对。数字和按钮去向仍需在实际页面确认。</p>
+</aside>
+</section>
+<noscript>请启用 JavaScript 运行本地检查。</noscript>
+</main>
+</body>
+</html>

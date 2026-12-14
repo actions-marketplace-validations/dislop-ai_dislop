@@ -1,7 +1,7 @@
 {
   "schema": "dislop.catalog/1",
   "version": "1.3.8",
-  "snapshotDate": "2026-12-13",
+  "snapshotDate": "2026-12-14",
   "baseUrl": "https://dislop.com",
   "pillars": [
     "methodology",
@@ -20,13 +20,13 @@
   "entryPoints": {
     "llmsTxt": {
       "path": "/llms.txt",
-      "bytes": 3958,
-      "approxTokens": 990
+      "bytes": 4146,
+      "approxTokens": 1037
     },
     "llmsFullTxt": {
       "path": "/llms-full.txt",
-      "bytes": 49516,
-      "approxTokens": 12379
+      "bytes": 49704,
+      "approxTokens": 12426
     },
     "awesomeJson": {
       "path": "/awesome/index.json",

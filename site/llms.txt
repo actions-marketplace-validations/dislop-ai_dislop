@@ -8,6 +8,8 @@
 - [CLI and GitHub Actions](https://dislop.com/guides/agent-cli-mcp-tutorial/) explains the sample run. Use Node.js 20 or later. Try `npx --yes dislop demo` or check one file with `npx --yes dislop check draft.md --no-llm --format agent`. No `init` step is required. `npx` may download the package.
 - A `Defect` marked `error` returns 1 by default. Add `--fail-on warning` to include warnings. Suggestions alone return 0. Check the report for skipped files.
 
+[Review a static web page](https://dislop.com/web/) at 390 and 1440 CSS pixels. Compare two local HTML files and copy a focused edit for your agent. Scripts and external assets stay off.
+
 ## Revise a draft
 
 - Check the original with dislop. Ask for the source if it is missing. If asked only for a review, return findings without editing.

@@ -1,0 +1,36 @@
+[hidden]{display:none!important}
+body{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px) 56px}
+header,.bar,.tools,.bar [role=group]{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--rule)}
+h1{font:600 clamp(26px,4vw,40px)/1.2 var(--font-sans);letter-spacing:-.03em;margin:32px 0 10px}
+h2{font-size:20px;margin:0 0 14px}p{line-height:1.65;color:var(--ink-2);margin:8px 0}
+.tools{margin:18px 0 26px}.tools span,.fine{font-size:14px;color:var(--ink-3);overflow-wrap:anywhere}
+.bar{border-block:1px solid var(--rule);padding:10px 0;gap:10px}
+.bar [role=group]{gap:2px}
+.bar button,.note{appearance:none;cursor:pointer;background:transparent;border:0}.bar button{font:500 14px var(--font-sans);padding:9px 12px;border-radius:5px;color:var(--ink-2)}
+.bar button[aria-pressed=true]{color:var(--stage);background:var(--ink)}
+.bar button:disabled{opacity:.5}
+.review{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:clamp(20px,4vw,48px);padding-top:22px}
+.canvas{background:var(--inset);padding:16px;min-width:0;border:1px solid var(--rule);overflow:hidden}
+#stage{position:relative;margin:auto}
+#stage>div{position:absolute;inset:0;transform-origin:0 0;background:white}
+iframe{display:block;border:0;width:100%;height:100%;}
+.mark{pointer-events:none;position:absolute;outline:2px solid #d0321d;outline-offset:3px;}
+.mark b{position:absolute;top:-16px;left:-6px;color:white;background:#be311d;font:bold 14px/24px system-ui;min-width:24px;text-align:center;border-radius:50%}
+aside{min-width:0}.note{width:100%;font-size:15px;line-height:1.6;display:block;text-align:left;border-block-start:1px solid var(--rule);padding:14px 0;color:var(--ink)}
+.note code{font:13px/1.5 var(--font-mono);display:block;color:var(--mark-error);overflow-wrap:anywhere;margin-bottom:6px}
+.note:hover code,.note:focus-visible code{text-decoration:underline}
+#copy{margin:14px 0 4px}
+textarea{width:100%;height:160px;margin-top:10px}
+#error{color:var(--mark-error)}
+.jump{display:none}
+@media(max-width:740px){
+.jump{display:block;font-size:14px}
+.review{display:flex;flex-direction:column;gap:20px}.canvas{padding:10px}
+.bar button{font-size:13px;padding:9px 7px}
+h1{margin-top:22px}.tools{margin:14px 0}
+#stage{overflow:hidden}
+}
+
+#stage{overflow:hidden}.note{font-family:inherit}.bar button:hover:not([aria-pressed=true]){background:var(--raised)}.bar button:disabled{cursor:default}

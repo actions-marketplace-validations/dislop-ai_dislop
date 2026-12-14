@@ -218,3 +218,13 @@ test("published discovery files refer to the same resources and exact bytes", ()
     assert.equal(entry.digest, "sha256:" + sha(read(new URL(entry.url).pathname)), entry.url);
   }
 });
+
+test("the static site uses the CLI sampler and visual rules verbatim", () => {
+  for (const [source, file] of [
+    ["src/runtime", "web-snapshot.mjs"],
+    ["packs/common/modality/web-ui/scripts", "visual.mjs"],
+  ]) {
+    const contents = filePath => readFileSync(new URL("../" + filePath, import.meta.url), "utf8");
+    assert.ok(contents(source + "/" + file) === contents("site/web/" + file), "Sync " + file);
+  }
+});
