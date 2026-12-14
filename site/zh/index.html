@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="../styles.css?v=20261213e">
-  <script type="module" src="../app.js?v=20261214b"></script>
+  <script type="module" src="../app.js?v=20261214c"></script>
   <script src="../lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop 实用指南（中文）">
   <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Resource Index">
@@ -539,44 +539,47 @@
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
       <article class="case-card">
-        <span class="case-kicker">发版说明</span>
-        <h3 class="case-title">删掉 AI 导语，留下实测数据</h3>
+        <span class="case-kicker">到店取货通知</span>
+        <h3 class="case-title">写清 3 天从什么时候算起</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">改前</span>好的，以下是发版说明：Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。</div>
-          <div class="case-step is-good"><span class="case-step-label">改后</span>Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。</div>
-          <p class="case-note">把两项指标分开写。吞吐量要写清每秒多少笔，延迟要保留 P99。</p>
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>您可凭取件码在收到短信后 3 天内到店取货，逾期未取的订单将自动取消。
+取货地址：【待补充】。
+希望以上内容对您有所帮助。</div>
+          <div class="case-step is-good"><span class="case-step-label">改后</span>收到短信后，请在 3 天内凭取件码到店取货。
+逾期未取，订单会自动取消。</div>
+          <p class="case-note">取货期限从收到短信算起。发送通知前，先向门店核实取货地址。</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">在工作台打开 ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">复制案例</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="brief">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="brief">复制案例</button>
         </div>
       </article>
       <article class="case-card">
         <span class="case-kicker">客服周报</span>
-        <h3 class="case-title">超时工单少了，原因还没查明</h3>
+        <h3 class="case-title">用数字替换“全面提升”</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">改前</span>周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。
-
-上周有 42 条工单超时，本周有 7 条。</div>
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。上周有 42 条工单超时，本周有 7 条。</div>
           <div class="case-step is-good"><span class="case-step-label">改后</span>超时工单从上周的 42 条降到本周的 7 条。客服团队周一开始用分流表。</div>
           <p class="case-note">只看两周的数字，还无法判断是不是分流表起了作用。</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="weekly">在工作台打开 ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="weekly">复制案例</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="stealth-vapor">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="stealth-vapor">复制案例</button>
         </div>
       </article>
       <article class="case-card">
-        <span class="case-kicker">网页帮助</span>
-        <h3 class="case-title">把等待时间的适用条件写在前面</h3>
+        <span class="case-kicker">修表铺随笔</span>
+        <h3 class="case-title">写到关灯就收笔</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">改前</span>值得一提的是，导出 CSV 最多需要 12 分钟，适用于超过 500,000 行的工作区。 支持邮箱：【待补充】</div>
-          <div class="case-step is-good"><span class="case-step-label">改后</span>如果工作区超过 500,000 行，导出 CSV 最多需要 12 分钟。</div>
-          <p class="case-note">超过 500,000 行才适用这个上限。发布前还要向支持团队核实邮箱。</p>
+          <div class="case-step is-bad"><span class="case-step-label">改前</span>傍晚，师傅把最后一枚齿轮放进小碟，关掉台灯。
+
+这或许就是慢工出细活在喧嚣时代真正的意义所在。</div>
+          <div class="case-step is-good"><span class="case-step-label">改后</span>傍晚，师傅把最后一枚齿轮放进小碟，关掉台灯。</div>
+          <p class="case-note">关灯的动作已经写出了收工时的安静，最后一句可以省掉。</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">在工作台打开 ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">复制案例</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="essay">在工作台打开 ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="essay">复制案例</button>
         </div>
       </article>
       </div>

@@ -29,7 +29,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://dislop.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://dislop.com/">
   <link rel="stylesheet" href="./styles.css?v=20261213e">
-  <script type="module" src="./app.js?v=20261214b"></script>
+  <script type="module" src="./app.js?v=20261214c"></script>
   <script src="./lang-init.js?v=20261212"></script>
   <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="dislop Guides (EN)">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Resource Index">
@@ -539,44 +539,47 @@
       <!-- dislop-quote-start -->
       <div class="cases-grid" id="cases-grid">
       <article class="case-card">
-        <span class="case-kicker">Release note</span>
-        <h3 class="case-title">Cut the greeting, keep the subject</h3>
+        <span class="case-kicker">Invoice email</span>
+        <h3 class="case-title">Say when the link will arrive</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">Before</span>Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and P99 latency fell from 210 ms to 42 ms.</div>
-          <div class="case-step is-good"><span class="case-step-label">After</span>In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.</div>
-          <p class="case-note">The greeting names the system. Move “settlement” into the first sentence and keep the units for both measurements.</p>
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>You can download up to 50 invoices immediately. For larger batches, we’ll email you a link within 10 minutes.
+The link expires after [insert duration].
+I hope this helps!</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>Download up to 50 invoices right away.
+For larger batches, we’ll email you a download link within 10 minutes.</div>
+          <p class="case-note">The link arrives within 10 minutes. Check when it expires before sending the email.</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="doc">Open in workbench ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="doc">Copy example</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="brief">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="brief">Copy example</button>
         </div>
       </article>
       <article class="case-card">
         <span class="case-kicker">Support report</span>
-        <h3 class="case-title">Report faster replies without guessing why</h3>
+        <h3 class="case-title">Replace “a leap forward” with numbers</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">Before</span>We split tickets into P0 and P1 queues on Monday. This is not just a process change, but a leap forward for customer support.
-
-Median first reply time fell from 110 seconds last week to 42 seconds this week across 312 tickets.</div>
-          <div class="case-step is-good"><span class="case-step-label">After</span>Across 312 tickets, the median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split tickets into P0 and P1 queues on Monday.</div>
-          <p class="case-note">The timing alone can’t tell us whether the new queues sped up replies.</p>
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>We split the support queue on Monday. This is not just a process change, but a leap forward for customer support. Median first reply time fell from 110 seconds last week to 42 seconds this week.</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>The median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split the support queue on Monday.</div>
+          <p class="case-note">The figures don’t tell us whether the new queues made replies faster.</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="weekly">Open in workbench ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="weekly">Copy example</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="stealth-vapor">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="stealth-vapor">Copy example</button>
         </div>
       </article>
       <article class="case-card">
-        <span class="case-kicker">Help page</span>
-        <h3 class="case-title">Say who might wait 12 minutes</h3>
+        <span class="case-kicker">Travel essay</span>
+        <h3 class="case-title">Let the scene carry the ending</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">Before</span>It is important to note that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows. Support: [insert email].</div>
-          <div class="case-step is-good"><span class="case-step-label">After</span>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</div>
-          <p class="case-note">Put the row count first. Ask support which address to publish.</p>
+          <div class="case-step is-bad"><span class="case-step-label">Before</span>We ran for the ferry with our coats over our heads. On deck, the air smelled of wet rope and diesel.
+
+Ultimately, this reminds us that every ending is a new beginning.</div>
+          <div class="case-step is-good"><span class="case-step-label">After</span>We ran for the ferry with our coats over our heads. On deck, the air smelled of wet rope and diesel.</div>
+          <p class="case-note">The smell of wet rope and diesel puts the reader on deck. The closing moral adds little.</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="ui">Open in workbench ↑</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="ui">Copy example</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="essay">Open in workbench ↑</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="essay">Copy example</button>
         </div>
       </article>
       </div>

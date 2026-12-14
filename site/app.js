@@ -640,303 +640,84 @@ const HERO_PROOF_BY_LANG = {
 const DEFAULT_EXAMPLE_ID = "brief";
 const SPECIMENS_BY_LANG = {
   zh: [
-    homepageSpecimen("zh", "商品更新说明"),
     {
       id: "brief",
-      label: "紧急工单",
+      label: "到店取货通知",
+      caseTitle: "写清 3 天从什么时候算起",
       pack: "business-brief",
-      filename: "support.md",
+      filename: "pickup.md",
       modality: "markdown",
       bad: [
-        "好的，以下是润色后的通知：",
-        "工作日 9:00 至 18:00 提交的紧急工单，客服会在 15 分钟内回复。其他时段提交的，次日 10:00 前回复。",
-        "这不仅是一次流程优化，更是服务体验的全面升级。",
-        "值班电话：【待补充】。",
+        "您可凭取件码在收到短信后 3 天内到店取货，逾期未取的订单将自动取消。",
+        "取货地址：【待补充】。",
+        "希望以上内容对您有所帮助。",
       ].join("\n"),
-      good: "工作日 9:00 至 18:00 提交紧急工单，客服会在 15 分钟内回复。\n其他时间提交，客服会在次日 10:00 前回复。",
-      notes: { good: "15 分钟是回复时限。原文没说多久能解决。值班电话还需核实。" },
-    },
-    {
-      id: "eng-postmortem",
-      label: "连接池故障复盘",
-      pack: "engineering-spec",
-      filename: "postmortem-412.md",
-      modality: "markdown",
-      bad: [
-        "本次复盘旨在全面梳理问题，进一步提升系统稳定性。",
-        "",
-        "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
-        "",
-        "根本原因：人为操作不当。",
-        "",
-        "- [ ] 加强监控与告警",
-      ].join("\n"),
-      good: [
-        "故障单 412：重连时旧连接未关闭。连接上限为 64，告警阈值为 400ms。",
-        "",
-        "- [ ] 检查重连后旧连接是否关闭。",
-        "- [ ] 模拟延迟超过 400ms 的情况，检查告警是否触发。",
-      ].join("\n"),
-    },
-    {
-      id: "ui-chrome",
-      label: "网页导出说明",
-      pack: "deck-and-ui",
-      filename: "export.html",
-      modality: "html",
-      bad: "<p>值得一提的是，导出 CSV 最多需要 12 分钟，适用于超过 500,000 行的工作区。</p><p>支持邮箱：【待补充】</p>",
-      good: "<p>如果工作区超过 500,000 行，导出 CSV 最多需要 12 分钟。</p>",
-      notes: { good: "超过 500,000 行才适用这个上限。发布前还要向支持团队核实邮箱。" },
-    },
-    {
-      id: "exec-deck",
-      label: "季度留存汇报",
-      pack: "executive-deck",
-      filename: "q3-retention-slides.md",
-      modality: "markdown",
-      bad: [
-        "## 关于第三季度客户留存的分析汇报",
-        "",
-        "- **洞察**：全面复盘转化链路。",
-        "- **协同**：推动跨部门机制。",
-        "- **赋能**：打磨新客引导体验。",
-        "- **闭环**：建立周度追踪看板。",
-        "- **沉淀**：形成标准化方法论。",
-        "",
-        "季度记录：老客月留存率从 72% 升至 81%。首次配置耗时从 24 分钟降到 8 分钟。",
-      ].join("\n"),
-      good: [
-        "## 第三季度老客月留存率从 72% 升至 81%",
-        "",
-        "首次配置耗时从 24 分钟降到 8 分钟。",
-        "",
-        "团队调整了新客引导流程，建了看板，每周跟踪数据。",
-      ].join("\n"),
+      good: "收到短信后，请在 3 天内凭取件码到店取货。\n逾期未取，订单会自动取消。",
+      notes: { good: "取货期限从收到短信算起。发送通知前，先向门店核实取货地址。" },
     },
     {
       id: "stealth-vapor",
       label: "客服周报",
+      caseTitle: "用数字替换“全面提升”",
       pack: "business-brief",
       filename: "support-weekly.md",
       modality: "markdown",
-      notes: {
-        good: "只看两周的数字，还无法判断是不是分流表起了作用。",
-      },
-      bad: [
-        "周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。",
-        "",
-        "上周有 42 条工单超时，本周有 7 条。",
-      ].join("\n"),
+      bad: "周一启用了工单分流表。这不仅是一次流程调整，更是客服效率的全面提升。上周有 42 条工单超时，本周有 7 条。",
       good: "超时工单从上周的 42 条降到本周的 7 条。客服团队周一开始用分流表。",
+      notes: { good: "只看两周的数字，还无法判断是不是分流表起了作用。" },
     },
     {
       id: "essay",
       label: "修表铺随笔",
+      caseTitle: "写到关灯就收笔",
       pack: "literary-essay",
       filename: "watchmaker.md",
-      notes: { good: "写到关灯就收笔，让读者自己体会这家小店的节奏。" },
       modality: "markdown",
-      bad: "18:30，修表师傅把拆下的 3 枚铜齿轮放进盛着煤油的小碟，关掉台灯。\n\n这或许就是慢工出细活在喧嚣时代真正的意义所在。",
-      good: "18:30，修表师傅把拆下的 3 枚铜齿轮放进盛着煤油的小碟，关掉台灯。",
+      bad: "傍晚，师傅把最后一枚齿轮放进小碟，关掉台灯。\n\n这或许就是慢工出细活在喧嚣时代真正的意义所在。",
+      good: "傍晚，师傅把最后一枚齿轮放进小碟，关掉台灯。",
+      notes: { good: "关灯的动作已经写出了收工时的安静，最后一句可以省掉。" },
     },
-    {
-      id: "reg-external",
-      label: "维护通知",
-      pack: "regulated-comms",
-      filename: "maintenance.md",
-      modality: "markdown",
-      bad: "值得注意的是，合同约定月度可用性至少 99.95%。计划维护不计入停机时间。\n我们会提前【待补充】天通知你。",
-      good: "合同约定月度可用性至少 99.95%。计划维护不计入停机时间。",
-      notes: { good: "待确认　向运维团队核实需要提前几天通知客户。" },
-    },
-    {
-      id: "loan-terms",
-      label: "档案借阅须知",
-      pack: "business-brief",
-      filename: "loan-terms.md",
-      modality: "markdown",
-      notes: {
-        good: "删去聊天结尾。两条规定都写明“借阅人”，方便单独引用。",
-      },
-      bad: [
-        "第一条  借阅人应当在当日闭馆前归还原件。",
-        "",
-        "第二条  借阅人不得将原件转借他人。",
-        "",
-        "希望以上内容对您有所帮助。",
-      ].join("\n"),
-      good: [
-        "第一条  借阅人应当在当日闭馆前归还原件。",
-        "",
-        "第二条  借阅人不得将原件转借他人。",
-      ].join("\n"),
-    },
-    {
-      id: "case-doc",
-      label: "结算系统发版说明",
-      pack: "business-brief",
-      filename: "q4-settlement.md",
-      modality: "markdown",
-      bad: "好的，以下是发版说明：Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔，P99 延迟从 210ms 降至 42ms。",
-      good: "Q4 结算引擎改用异步队列后，峰值吞吐量从每秒 1,200 笔升至 4,800 笔。P99 延迟从 210ms 降至 42ms。",
-      notes: { good: "把两项指标分开写。吞吐量要写清每秒多少笔，延迟要保留 P99。" },
-    },
+    homepageSpecimen("zh", "商品更新通知"),
   ],
   en: [
-    homepageSpecimen("en", "Meeting recordings"),
     {
       id: "brief",
-      label: "Invoices",
+      label: "Invoice email",
+      caseTitle: "Say when the link will arrive",
       pack: "business-brief",
       filename: "invoices.md",
       modality: "markdown",
       bad: [
-        "Sure! Here is your revised email:",
-        "You can download up to 50 invoices immediately.",
-        "For larger batches, we’ll email you a link within 10 minutes.",
+        "You can download up to 50 invoices immediately. For larger batches, we’ll email you a link within 10 minutes.",
         "The link expires after [insert duration].",
         "I hope this helps!",
       ].join("\n"),
       good: "Download up to 50 invoices right away.\nFor larger batches, we’ll email you a download link within 10 minutes.",
-      notes: { good: "The link arrives within 10 minutes. Confirm when it expires before sending the email." },
-    },
-    {
-      id: "eng-postmortem",
-      label: "Checkout incident",
-      pack: "engineering-spec",
-      filename: "postmortem-412.md",
-      modality: "markdown",
-      bad: [
-        "During incident 412, checkout stalled after a series of HTTP 503 responses. The retry middleware ignored the 8-second backoff cap. The 400 ms latency alert never fired.",
-        "",
-        "Root cause: human error.",
-        "",
-        "- [ ] Add more monitoring.",
-      ].join("\n"),
-      good: [
-        "During incident 412, checkout stalled after repeated HTTP 503 responses.",
-        "",
-        "The retry middleware ignored the 8-second backoff cap. The 400 ms latency alert never fired.",
-        "",
-        "- [ ] Replay the failed requests and measure the delay between retries.",
-        "- [ ] Simulate a slow checkout and check whether the alert fires.",
-      ].join("\n"),
-    },
-    {
-      id: "ui-chrome",
-      label: "Export help page",
-      pack: "deck-and-ui",
-      filename: "export.html",
-      modality: "html",
-      bad: "<p>It is important to note that CSV exports can take up to 12 minutes for workspaces with more than 500,000 rows.</p><p>Support: [insert email].</p>",
-      good: "<p>For workspaces with more than 500,000 rows, CSV exports can take up to 12 minutes.</p>",
-      notes: { good: "Put the row count first. Ask support which address to publish." },
-    },
-    {
-      id: "exec-deck",
-      label: "Q3 retention slide",
-      pack: "executive-deck",
-      filename: "q3-retention-slides.md",
-      modality: "markdown",
-      bad: [
-        "## Analysis of Q3 net retention",
-        "",
-        "- Coordinated onboarding with account managers.",
-        "- Updated welcome emails for mid-market customers.",
-        "- Shortened the renewal checklist.",
-        "",
-        "In Q3, net retention rose from 88% to 94%. Setup time fell from 24 to 8 minutes.",
-      ].join("\n"),
-      good: [
-        "## Q3 net retention rose from 88% to 94%",
-        "",
-        "Setup time fell from 24 to 8 minutes.",
-        "",
-        "We coordinated onboarding with account managers, revised welcome emails for mid-market customers and shortened the renewal checklist.",
-      ].join("\n"),
+      notes: { good: "The link arrives within 10 minutes. Check when it expires before sending the email." },
     },
     {
       id: "stealth-vapor",
-      label: "Support queue update",
+      label: "Support report",
+      caseTitle: "Replace “a leap forward” with numbers",
       pack: "business-brief",
       filename: "support-update.md",
       modality: "markdown",
-      notes: {
-        good: "The timing alone can’t tell us whether the new queues sped up replies.",
-      },
-      bad: [
-        "We split tickets into P0 and P1 queues on Monday. This is not just a process change, but a leap forward for customer support.",
-        "",
-        "Median first reply time fell from 110 seconds last week to 42 seconds this week across 312 tickets.",
-      ].join("\n"),
-      good: "Across 312 tickets, the median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split tickets into P0 and P1 queues on Monday.",
+      bad: "We split the support queue on Monday. This is not just a process change, but a leap forward for customer support. Median first reply time fell from 110 seconds last week to 42 seconds this week.",
+      good: "The median wait for a first reply fell from 110 seconds last week to 42 seconds this week. We split the support queue on Monday.",
+      notes: { good: "The figures don’t tell us whether the new queues made replies faster." },
     },
     {
       id: "essay",
-      label: "At the ferry terminal",
+      label: "Travel essay",
+      caseTitle: "Let the scene carry the ending",
       pack: "literary-essay",
-      filename: "ferry-deck.md",
-      notes: { good: "End on the smell of wet rope and diesel. Let the reader decide what the departure means." },
+      filename: "ferry.md",
       modality: "markdown",
-      bad: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel. Ultimately, this reminds us that departures are always quieter than arrivals.",
-      good: "The clock above the ticket window stopped at 4:10, just before the rain. The last two passengers pulled their coats over their heads and ran for the ferry.\n\nOn deck, the air smelled of wet rope and diesel.",
+      bad: "We ran for the ferry with our coats over our heads. On deck, the air smelled of wet rope and diesel.\n\nUltimately, this reminds us that every ending is a new beginning.",
+      good: "We ran for the ferry with our coats over our heads. On deck, the air smelled of wet rope and diesel.",
+      notes: { good: "The smell of wet rope and diesel puts the reader on deck. The closing moral adds little." },
     },
-    {
-      id: "reg-external",
-      label: "Maintenance notice",
-      pack: "regulated-comms",
-      filename: "maintenance.md",
-      modality: "markdown",
-      bad: "It is worth noting that the agreement requires at least 99.95% uptime each month. Scheduled maintenance does not count as downtime.\nWe’ll notify you [insert duration] before maintenance starts.",
-      good: "The agreement requires at least 99.95% uptime each month. Scheduled maintenance does not count as downtime.",
-      notes: { good: "To confirm · Ask the operations team how much notice customers get." },
-    },
-    {
-      id: "loan-terms",
-      label: "Archive lending rules",
-      pack: "business-brief",
-      filename: "archive-rules.md",
-      modality: "markdown",
-      notes: {
-        good: "Cut the chatbot sign-off. Keep “the borrower” in both clauses so each can stand alone.",
-      },
-      bad: [
-        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
-        "",
-        "Section 2. The borrower shall not lend the documents to anyone else.",
-        "",
-        "I hope this helps!",
-      ].join("\n"),
-      good: [
-        "Section 1. The borrower shall return the original documents before the archive closes on the day of checkout.",
-        "",
-        "Section 2. The borrower shall not lend the documents to anyone else.",
-      ].join("\n"),
-    },
-    {
-      id: "case-doc",
-      label: "Settlement release note",
-      pack: "business-brief",
-      filename: "q4-settlement.md",
-      modality: "markdown",
-      bad: "Certainly! Here is the settlement update. In Q4 we switched to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second and P99 latency fell from 210 ms to 42 ms.",
-      good: "In Q4 we moved settlement processing to asynchronous queues. Peak throughput rose from 1,200 to 4,800 transactions per second. P99 latency fell from 210 ms to 42 ms.",
-      notes: { good: "The greeting names the system. Move “settlement” into the first sentence and keep the units for both measurements." },
-    },
-  ],
-};
-
-// The case cards use the same before and after text as the workbench.
-const CASES_BY_LANG = {
-  zh: [
-    { id: "doc", sample: "case-doc", kicker: "发版说明", title: "删掉 AI 导语，留下实测数据" },
-    { id: "weekly", sample: "stealth-vapor", kicker: "客服周报", title: "超时工单少了，原因还没查明" },
-    { id: "ui", sample: "ui-chrome", kicker: "网页帮助", title: "把等待时间的适用条件写在前面" },
-  ],
-  en: [
-    { id: "doc", sample: "case-doc", kicker: "Release note", title: "Cut the greeting, keep the subject" },
-    { id: "weekly", sample: "stealth-vapor", kicker: "Support report", title: "Report faster replies without guessing why" },
-    { id: "ui", sample: "ui-chrome", kicker: "Help page", title: "Say who might wait 12 minutes" },
+    homepageSpecimen("en", "Meeting recordings"),
   ],
 };
 
@@ -3034,47 +2815,36 @@ function loadSpecimenById(specimenId, scroll = true, version = "bad") {
 function renderCases() {
   const grid = document.getElementById("cases-grid");
   if (!grid) return;
-  const cases = CASES_BY_LANG[currentLang];
   const labels = I18N[currentLang];
-  grid.innerHTML = cases
-    .map((c) => {
-      const sample = SPECIMENS_BY_LANG[currentLang].find((s) => s.id === c.sample);
-      const asText = (text) => escapeHtml(
-        sample.modality === "html" ? text.replace(/<\/?p>/g, " ").replace(/\s+/g, " ").trim() : text,
-      );
+  grid.innerHTML = SPECIMENS_BY_LANG[currentLang]
+    .filter((sample) => sample.caseTitle)
+    .map((sample) => {
       return `<article class="case-card">
-        <span class="case-kicker">${escapeHtml(c.kicker)}</span>
-        <h3 class="case-title">${escapeHtml(c.title)}</h3>
+        <span class="case-kicker">${escapeHtml(sample.label)}</span>
+        <h3 class="case-title">${escapeHtml(sample.caseTitle)}</h3>
         <div class="case-body">
-          <div class="case-step is-bad"><span class="case-step-label">${labels["hp.tabBad"]}</span>${asText(sample.bad)}</div>
-          <div class="case-step is-good"><span class="case-step-label">${labels["hp.tabGood"]}</span>${asText(sample.good)}</div>
+          <div class="case-step is-bad"><span class="case-step-label">${labels["hp.tabBad"]}</span>${escapeHtml(sample.bad)}</div>
+          <div class="case-step is-good"><span class="case-step-label">${labels["hp.tabGood"]}</span>${escapeHtml(sample.good)}</div>
           <p class="case-note">${escapeHtml(sample.notes.good)}</p>
         </div>
         <div class="case-actions">
-          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="${c.id}">${currentLang === "zh" ? "在工作台打开 ↑" : "Open in workbench ↑"}</button>
-          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="${c.id}">${currentLang === "zh" ? "复制案例" : "Copy example"}</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm" data-load-case="${sample.id}">${currentLang === "zh" ? "在工作台打开 ↑" : "Open in workbench ↑"}</button>
+          <button type="button" class="ctrl-btn ctrl-btn-sm sheet-btn" data-share-case="${sample.id}">${currentLang === "zh" ? "复制案例" : "Copy example"}</button>
         </div>
       </article>`;
     })
     .join("\n      ");
 
   grid.querySelectorAll("[data-load-case]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const found = cases.find((c) => c.id === btn.dataset.loadCase);
-      if (found) loadSpecimenById(found.sample);
-    });
+    btn.addEventListener("click", () => loadSpecimenById(btn.dataset.loadCase));
   });
 
   grid.querySelectorAll("[data-share-case]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const caseId = btn.getAttribute("data-share-case");
-      const found = cases.find((x) => x.id === caseId);
-      if (found) {
-        const card = btn.closest(".case-card");
-        const excerpt = Array.from(card.querySelectorAll("h3, .case-step, .case-note"), (el) => el.innerText);
-        const url = currentLang === "zh" ? "https://dislop.com/zh/#cases" : "https://dislop.com/#cases";
-        await copyTextWithFeedback(btn, [...excerpt, url].join("\n\n"));
-      }
+      const card = btn.closest(".case-card");
+      const excerpt = Array.from(card.querySelectorAll("h3, .case-step, .case-note"), (el) => el.innerText);
+      const url = currentLang === "zh" ? "https://dislop.com/zh/#cases" : "https://dislop.com/#cases";
+      await copyTextWithFeedback(btn, [...excerpt, url].join("\n\n"));
     });
   });
 }
