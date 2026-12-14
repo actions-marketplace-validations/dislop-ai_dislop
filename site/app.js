@@ -49,7 +49,7 @@ const I18N = {
     "btn.copy": "复制",
     "btn.copied": "已复制",
 
-    "lead.strike": "值得注意的是，",
+    "lead.strike": "当然可以！以下是润色后的版本：",
     "lead.title": "发布前先去 AI 味",
     "lead.sub": "找出邮件、报告、PPT 和网页里的 AI 导语、套话和占位符。你的 Agent 会根据 dislop 的检查结果和建议自行修改。本地免费，无需登录或上传。",
     "lead.promptText": "请在本机运行 dislop check <原稿路径> --no-llm --format agent，不要上传。\n保留原稿，根据检查结果另存一份改稿。先修硬伤，再结合上下文逐条判断建议。\n去掉 AI 导语，把套话换成有依据的事实。占位符只用已核实的资料补全。\n用同一命令复查改稿，再运行 dislop verify <原稿路径> <改稿路径>。\n对照原稿核实数字、期限和例外。先给改稿，再单列待确认的问题。",
@@ -335,7 +335,7 @@ const I18N = {
     "btn.copy": "Copy",
     "btn.copied": "Copied",
 
-    "lead.strike": "It is worth noting that",
+    "lead.strike": "Sure! Here’s a polished version:",
     "lead.title": "Check for AI slop",
     "lead.sub": "Find chat replies, filler and placeholders in emails, reports, slides and web pages. Your agent uses dislop’s findings and suggestions to revise your work. Free local checks. No sign-in or upload.",
     "lead.promptText": "Run dislop check <original> --no-llm --format agent locally. Do not upload the file.\nKeep the original. Edit a copy using the results. Fix defects first, then weigh each suggestion in context.\nRemove chatbot replies. Replace filler with facts from the source. Fill gaps only from verified material.\nRecheck the revision and run dislop verify <original> <revision>.\nCompare figures, deadlines and exceptions. Return the edit first and list open questions separately.",
