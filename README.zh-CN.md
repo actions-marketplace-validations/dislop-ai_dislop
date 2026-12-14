@@ -71,6 +71,22 @@ npx --yes dislop verify draft.md revised.md
 | 幻灯片和 Word（`.pptx`、`.docx`） | 报告里留下的对话、占位符和裸 Markdown | 根据原始记录补全数据，把单位、脚注和限定词一起带回正文。 |
 | PDF 和图片（`.pdf`、`.png`） | 可提取文字里的套话、图片元数据里的提示词 | 修改源文件，重新导出，再看读者拿到的成品。 |
 
+## 检查网页设计
+
+[在浏览器打开内嵌样式的 HTML 文件](https://dislop.com/zh/web/)即可试用。动态页面先启动可信的本地预览。在项目目录安装 Playwright 1.48 或更高版本，浏览器用 Chromium 或 Chrome。日常源码检查无需安装这些工具。
+
+```bash
+npm install -D playwright
+npx playwright install chromium
+dislop web http://localhost:3000/ --out review-before
+# 让 Agent 修改源码中的一个区域，刷新本地预览。
+dislop web http://localhost:3000/ --out review-after --compare review-before
+```
+
+打开 `review-after/index.html`，对照 390 和 1440 像素下的两版首屏。把 `agent.md` 里的元素定位和局部改法交给 Agent。对照页展示两次渲染，按钮去向和适用条件仍需实际核对。视觉建议不会阻断 CI。
+
+每次运行指定新目录。省略 `--out` 时，命令会打印临时目录路径。截图和选择器可能含私有信息，请妥善保管。单文件模式关闭脚本和外部资源。本地 URL 在全新的浏览器上下文中执行页面脚本，只放行同源 GET 和 HEAD 请求。请使用跳转后的地址。缺少资源可能影响结果。
+
 ## 哪些结果会阻断 CI
 
 - `Defect` 表示交付硬伤。默认遇到 `error` 返回 `1`，加上 `--fail-on warning` 后，`warning` 也会阻断检查。
@@ -235,6 +251,7 @@ npx --yes skills add dislop-ai/dislop --skill dislop
 dislop demo [--doc-lang en|zh] [--json]     试查自带的发版说明，比较两种改法
 dislop check <files/globs... | -> [options] 只读检查（`-` 从 stdin 读取，配 `--stdin-filename`；`--changed` / `--since <ref>` 只查 Git 变更）
 dislop fix <files/globs...> [options]       终端逐块交互审阅，或批量自动清理安全项（`--auto`）
+dislop web <page.html|local-url> [--out dir] [--compare prior-dir] [--json]
 dislop verify <before> <after> [--json]     比对改稿前后数字、单位、增减方向、限定词与链接有没有变动
 dislop verify --git [ref] <file> [--json]   对比 Git 历史版本检查当前工作区改稿有没有丢事实
 dislop hook [--fail-on error|warning]       可选 Agent 钩子运行器（默认关闭；默认回合结束 Stop 模式，读 stdin 或 `--tool-event <json>`）

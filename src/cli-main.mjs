@@ -28,6 +28,9 @@ export function buildHelpText(env = process.env) {
 Usage:
   dislop check <files/globs...> [options]     Read-only Dual-Track audit (Defects & Suggestions)
   dislop fix <files/globs...> [options]       Interactive hunk review in TTY, or batch safe fixes (--auto)
+  dislop web <page.html|local-url> [--out dir] [--compare prior-dir] [--json]
+                                              Review two rendered widths and save an agent brief
+                                              Requires project Playwright and Chromium or Chrome
   dislop verify <before> <after> [--json]     Verify edits preserved facts, units, links, and entities
   dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
   dislop demo [--doc-lang en|zh] [--json]     Run a built-in zero-clone check + Fact Gate showcase
@@ -92,6 +95,8 @@ function splitCommaValues(values) {
 }
 
 const OPTIONS_WITH_VALUE = new Set([
+  "--out",
+  "--compare",
   "--format",
   "--pack",
   "--voice",
@@ -187,6 +192,8 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
           auto: { type: "boolean" },
           yes: { type: "boolean", short: "y" },
           json: { type: "boolean" },
+          out: { type: "string" },
+          compare: { type: "string" },
           format: { type: "string" },
           "stdin-filename": { type: "string" },
           changed: { type: "boolean" },
@@ -318,6 +325,13 @@ export async function runCli(argv = process.argv.slice(2), io = {}) {
       olderThan: values["older-than"] || null,
     };
 
+    if (subcommand === "web") {
+      const { runWebCommand } = await import("./commands/web.mjs");
+      return await runWebCommand(restPositionals, values, io);
+    }
+    if (values.out !== undefined || values.compare !== undefined) {
+      throw new DislopConfigError("--out and --compare are only available with dislop web.");
+    }
     switch (subcommand) {
       case "check":
         return await runCheckCommand(restPositionals, flags, io);

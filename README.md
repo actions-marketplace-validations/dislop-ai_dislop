@@ -71,6 +71,22 @@ Rules live in 17 built-in packs under `packs/<scope-or-lang>/<core|modality|genr
 | Slides and Word files (`.pptx`, `.docx`) | Chat replies, placeholders and raw Markdown | Check figures against the source table. Keep units, footnotes and qualifiers attached to the claim. |
 | PDFs and images (`.pdf`, `.png`) | Filler in readable text and prompts in image metadata | Edit the source, export it again and inspect the file your reader will see. |
 
+## Review a rendered page
+
+[Open a self-contained HTML file in your browser](https://dislop.com/web/) to try the visual review. For a running app, start a trusted local preview. In the project that serves the page, install Playwright 1.48 or later and Chromium or Chrome once. The ordinary source checks need neither.
+
+```bash
+npm install -D playwright
+npx playwright install chromium
+dislop web http://localhost:3000/ --out review-before
+# Edit one region in the source and reload the preview.
+dislop web http://localhost:3000/ --out review-after --compare review-before
+```
+
+Open `review-after/index.html` to compare the first screen at 390 and 1440 CSS pixels. Give your agent `agent.md` for selectors and suggested edits. The comparison shows the two renders. Try the controls and check conditions yourself. A visual suggestion never fails CI.
+
+Use a fresh output directory for each run. Without `--out` the CLI prints a temporary path. Keep the screenshots and selectors private. Standalone HTML renders without scripts or external assets. A local URL runs page scripts in a fresh browser context with same-origin GET and HEAD requests. Use the final URL because redirects are blocked. Missing assets can affect the results.
+
 ## Which findings fail CI?
 
 - A `Defect` marked `error` returns `1` by default. With `--fail-on warning`, warnings also block the run.
@@ -236,6 +252,7 @@ Deterministic script packs (`--no-llm`) catch objective delivery `Defect`s and s
 dislop demo [--doc-lang en|zh] [--json]     Try a sample release note and compare edits
 dislop check <files/globs... | -> [options] Read-only linter (`-` reads stdin with `--stdin-filename`; `--changed` / `--since <ref>` scans git diffs)
 dislop fix <files/globs...> [options]       Interactive TTY hunk review, or batch safe fixes (`--auto`)
+dislop web <page.html|local-url> [--out dir] [--compare prior-dir] [--json]
 dislop verify <before> <after> [--json]     Check for changes in numbers, qualifiers, polarity, links and metrics
 dislop verify --git [ref] <file> [--json]   Verify working-tree edits against a Git revision
 dislop hook [--fail-on error|warning]       Opt-in agent hook runner (off by default; Stop hook default; stdin or `--tool-event <json>`)
